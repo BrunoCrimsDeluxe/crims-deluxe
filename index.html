@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v49</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v50</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -2882,6 +2882,8 @@ body:has(#uim:not([hidden])) #l21-fab{display:none}
 .l49-cm>div{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid #222c38}.l49-cm span{flex:1;min-width:0;overflow-wrap:anywhere}.l49-cm small{color:#7f8fa3;flex:none}.l49-cm button{flex:none;min-width:0;padding:4px 8px}
 .l49-acc{width:100%;text-align:left}
 @media(min-width:1200px){.l49-kv{grid-template-columns:repeat(4,1fr)}}
+.l50-nk{display:flex;justify-content:flex-end;margin:6px 0}
+.l50-nk button{width:auto;padding:6px 12px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -2909,7 +2911,8 @@ function uiShow(opt){
   if(opt.input){inp=document.createElement("input");inp.className="uim-in";inp.type=opt.password?"password":"text";inp.autocomplete="off";inp.value=opt.def==null?"":String(opt.def);
    if(choices.length)inp.placeholder="Ou digite o código";
    const numDef=opt.def!=null&&String(opt.def).trim()!==""&&isFinite(Number(opt.def)),numMsg=/valor|quantidade|quanto|número|nível|preço|aposta|membros|capítulo|índice|duração|prêmio/i.test(opt.msg||"");
-   if(!choices.length&&(numDef||numMsg)&&!/negativ|−|\+ ou|separad|vazio|timestamp/i.test(opt.msg||""))inp.inputMode="decimal";
+   const txtMsg=opt.kb==="text"||/letra|nome|apelido|e-mail|senha|texto|título|frase|mensagem|JSON|caminho/i.test((opt.title||"")+" "+(opt.msg||""));
+   if(opt.kb==="num"||(!txtMsg&&!choices.length&&(numDef||numMsg)&&!/negativ|−|\+ ou|separad|vazio|timestamp/i.test(opt.msg||"")))inp.inputMode="decimal";
    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();close(inp.value)}});bd.appendChild(inp)}
   const ft=document.createElement("div");ft.className="uim-ft";
   const no=document.createElement("button");no.type="button";no.className="s2";no.textContent=opt.cancel||"Cancelar";no.onclick=()=>close(opt.input?null:false);
@@ -12561,7 +12564,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v49"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v50"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -13086,6 +13089,21 @@ VW.admc=function(){if(!l49Adm())return C("🔒 Área administrativa",`<p class="
  <div class="l44-list">${L.map(r=>`<button class="l44-rw l49-acc" data-a="l49Open" data-p="${r.user_id}"><div class="l44-nm"><b>${esc(l49Name(r.user_id))}</b><small>dia ${f(r.day)} · nível ${f(r.lv)} · ${r.client_ver||"?"} · salvo ${l47Hora(r.updated_at)}</small></div><span class="l44-v">${M(r.stats&&r.stats.nw!=null?r.stats.nw:r.money)}</span></button>`).join("")}</div>`)};
 function l49AdmCard(){return `<div class="card l30-adm"><h2>👥 Contas dos jogadores</h2><p class="rpg-hint">Veja e controle a conta de qualquer jogador com save na nuvem: dinheiro, banco, negócios, fábricas, imóveis, ações e qualquer campo do save. O servidor só deixa a conta do administrador.</p>${B("👥 Abrir contas","l49Go","","y")}</div>`}
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{if(l49Adm()){const k='<div class="card l30-adm">';const i=h.indexOf(k);const c=l49AdmCard();h=i>=0?h.slice(0,i)+c+h.slice(i):c+h}h=h.replace(/versão 4[3-8]/g,"versão 49")}catch(e){}return h}}
+
+/* ===== LOTE 50: nome do jogador pelo admin, roubos iniciais +20%, correções gerais ===== */
+/* 1. Roubos iniciais (nível até 5) pagam 20% a mais */
+try{CR.forEach(c=>{if(c[6]<=5){c[3]=Math.round(c[3]*1.2);c[4]=Math.round(c[4]*1.2)}})}catch(e){console.error("L50 CR",e)}
+/* 2. Admin troca o nome (apelido) do jogador. O servidor confere se é administrador. */
+A.l50Nick=async function(u){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");const s=await l43Tok().catch(()=>null);if(!s)return;
+ const v=await uiShow({title:"✏️ Trocar nome do jogador",msg:"Novo nome (apelido) de "+l49Name(u)+". Use de 3 a 16 letras ou números.",input:true,kb:"text",def:L49.nick[u]||"",ok:"Trocar"});if(v==null)return;
+ const n=String(v).trim();if(!/^[A-Za-zÀ-ÿ0-9_ .-]{3,16}$/.test(n))return toast("Use de 3 a 16 letras ou números.");
+ try{await l43Fetch("/rest/v1/rpc/admin_nick",{m:"POST",tok:s.at,b:{alvo:u,novo:n}});L49.nick[u]=n;
+  if(s.uid===u&&typeof L44!=="undefined"&&L44.prof)L44.prof.nick=n;
+  toast("✏️ Agora o jogador se chama "+n+".");log("🛡️ Admin: nome trocado para "+n+".");try{if(V==="admc")R(1)}catch(e){}}
+ catch(e){const m=String(e&&e.message||"");toast("⚠️ "+(/42883|404|admin_nick/i.test(m)&&!/apelido|Nome/.test(m)?"O servidor ainda não tem a troca de nome.":/42501|permission|administrador/i.test(m)?"O servidor não reconhece esta conta como administrador.":/uso|23505|unique|duplicate/i.test(m)?"Esse apelido já está em uso. Escolha outro.":m||"Erro"))}};
+try{ADMIN_ACTIONS.add("l50Nick")}catch(e){}
+{const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);if(L49.save)h=h.replace('<div class="l49-kv">',`<div class="l50-nk">${B("✏️ Trocar nome","l50Nick",u,"s2")}</div><div class="l49-kv">`);return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 49/g,"versão 50")}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
