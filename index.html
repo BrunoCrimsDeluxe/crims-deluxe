@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v43</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v44</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -2794,6 +2794,21 @@ body.pc .l42-tg2{grid-template-columns:repeat(3,1fr)}body.pc .l42-orad canvas{he
 .l43-home{border-color:#4aa3df;background:#10202e;display:flex;flex-direction:column;gap:4px}
 .l43-home b{display:block}.l43-home small{color:#cfe6f7}
 body:has(#uim:not([hidden])) #l21-fab{display:none}
+/* Lote 44: ranking online */
+.l44-me{border-color:#4aa3df!important;background:#10202e!important;display:flex;flex-direction:column;gap:4px}
+.l44-me small{color:#cfe6f7}
+.l44-mer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.l44-mer small{display:block;font-size:11px;letter-spacing:.06em;color:#8fb6d3}
+.l44-mer b{font-size:18px;word-break:break-all}.l44-pos{text-align:right}.l44-pos b{font-size:24px;color:#ffd27a}
+.l44-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.l44-tabs button{min-width:0;font-size:13px}
+.l44-list{display:flex;flex-direction:column;gap:4px}
+.l44-rw{display:flex;align-items:center;gap:8px;background:#151d27;border:1px solid #243244;border-radius:10px;padding:7px 9px}
+.l44-rw.top{background:#1d1a10;border-color:#5a4a1c}.l44-rw.me{border-color:#4aa3df;box-shadow:0 0 0 1px #4aa3df inset;background:#10243a}
+.l44-n{width:34px;text-align:center;font-weight:700;font-size:15px;flex:none}
+.l44-nm{flex:1;min-width:0}.l44-nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l44-nm small{color:#9fb3c8;font-size:11px}
+.l44-v{font-weight:700;color:#9be7bd;text-align:right;flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.l44-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.l44-foot small{color:#8fa3b8}
+@media(min-width:1200px){.l44-tabs{grid-template-columns:repeat(4,1fr)}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12394,6 +12409,65 @@ function l43Flush(){try{const s=l43Sess();if(!s||L43.paused||Date.now()>=s.exp)r
  l43Fetch("/rest/v1/saves?on_conflict=user_id,slot",{m:"POST",tok:s.at,keep:1,h:{"Prefer":"resolution=merge-duplicates,return=minimal"},b:{user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER}}).then(()=>{l43Set(L43_MK,Object.assign(l43Meta(),{at:null,day:o.day,t:Date.now(),flush:1}))}).catch(()=>{L43.last=""})}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)l43Flush()});window.addEventListener("pagehide",l43Flush);
 setTimeout(()=>{try{l43Boot()}catch(e){}},1200);
+
+/* ===== Lote 44 (2026-12-04): Fase 2 da versão online. Ranking entre jogadores (Supabase).
+   O servidor monta o ranking a partir do save enviado para a nuvem: o jogo só manda alguns números a mais (patrimônio, respeito, poder, prestígio).
+   Para aparecer, o jogador escolhe um apelido. Quem não quiser aparecer pode sair do ranking a qualquer hora. ===== */
+const L44_CATS=[["nw","💎","Patrimônio"],["lv","⭐","Nível"],["res","😎","Respeito"],["pw","💪","Poder"]];
+const L44={cat:"nw",rows:null,pos:null,prof:undefined,err:"",busy:0,t:0,cat0:""};
+function l44Stats(){const n=(fn)=>{try{const v=Number(fn());return isFinite(v)?Math.round(v):0}catch(e){return 0}};
+ return {nw:n(()=>nw()),res:n(()=>S.res),pw:n(()=>pw()),pres:n(()=>S.pres)}}
+/* todo envio do save para a nuvem leva junto os números do ranking */
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.stats=l44Stats()}catch(e){}return _f.apply(this,arguments)}}
+function l44Val(c,r){const v=Number(r[c])||0;if(c==="nw")return M(v);if(c==="lv")return "nível "+f(v);return f(v)}
+function l44Err(e){const m=String(e&&e.message||"");if(e&&e.st===409||/duplicate|23505|unique/i.test(m))return "Esse apelido já está em uso. Escolha outro.";
+ if(/23514|check constraint|violates check/i.test(m))return "Use de 3 a 16 letras, números, espaço, ponto, traço ou _.";return m||"Erro no ranking."}
+async function l44Prof(){const s=await l43Tok();if(!s){L44.prof=null;return null}
+ const r=await l43Fetch("/rest/v1/profiles?select=nick,hidden&user_id=eq."+s.uid,{tok:s.at});L44.prof=r&&r[0]||null;return L44.prof}
+async function l44Load(force){if(L44.busy)return;const needP=!!l43Sess()&&L44.prof===undefined;if(!force&&!needP&&L44.rows&&L44.cat0===L44.cat&&Date.now()-L44.t<60000)return;L44.busy=1;L44.err="";
+ try{const c=L44.cat,ord=c==="lv"?"lv.desc,nw.desc":c+".desc";
+  L44.rows=await l43Fetch("/rest/v1/ranking?select=user_id,nick,lv,day,nw,res,pw,pres&order="+ord+"&limit=50")||[];L44.cat0=c;L44.t=Date.now();
+  const s=l43Sess();L44.pos=null;if(s){try{if(L44.prof===undefined)await l44Prof();L44.pos=await l43Fetch("/rest/v1/rpc/ranking_pos",{m:"POST",b:{cat:c,uid:s.uid}})}catch(e){}}}
+ catch(e){L44.err=e.net?"Sem conexão com a internet agora. Tente de novo daqui a pouco.":l44Err(e)}
+ finally{L44.busy=0;try{if(V==="rko")R(1)}catch(e){}}}
+A.l44Cat=function(c){if(!L44_CATS.some(x=>x[0]===c))return;L44.cat=c;L44.rows=null;l44Load(true)};
+A.l44Ref=function(){l44Load(true)};
+A.l44Go=function(){A.go("rko")};
+A.l44Nick=async function(){const s=await l43Tok().catch(()=>null);if(!s)return toast("Crie uma conta ou entre primeiro (Sistema).");
+ const cur=L44.prof&&L44.prof.nick||"";const v=await uiShow({title:"🌐 Seu apelido no ranking",msg:"Como os outros jogadores vão te ver (3 a 16 letras ou números). Não use seu nome completo nem seu e-mail.",input:true,def:cur,ok:"Salvar"});
+ if(v==null)return;const nick=String(v).trim().replace(/\s+/g," ");if(!/^[A-Za-zÀ-ÿ0-9_ .-]{3,16}$/.test(nick))return toast("Use de 3 a 16 letras, números, espaço, ponto, traço ou _.");
+ try{await l43Fetch("/rest/v1/profiles?on_conflict=user_id",{m:"POST",tok:s.at,h:{"Prefer":"resolution=merge-duplicates,return=minimal"},b:{user_id:s.uid,nick,hidden:false}});
+  L44.prof={nick,hidden:false};toast("✅ Apelido salvo: "+nick);await l43Up(true);L44.rows=null;await l44Load(true)}
+ catch(e){toast("⚠️ "+l44Err(e))}try{R(1)}catch(e){}};
+A.l44Hide=async function(){const s=await l43Tok().catch(()=>null);if(!s||!L44.prof)return;const hid=!L44.prof.hidden;
+ if(hid&&!await uiConfirm("Sair do ranking? Seu apelido some da lista. Você pode voltar quando quiser."))return;
+ try{await l43Fetch("/rest/v1/profiles?user_id=eq."+s.uid,{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{hidden:hid}});L44.prof.hidden=hid;toast(hid?"🙈 Você saiu do ranking.":"👀 Você voltou ao ranking.");await l44Load(true)}
+ catch(e){toast("⚠️ "+l44Err(e))}try{R(1)}catch(e){}};
+function l44Me(){const s=l43Sess();
+ if(!s)return `<div class="card l44-me"><b>Quer aparecer no ranking?</b><small>Crie uma conta grátis na nuvem (em Sistema) e escolha um apelido.</small>${B("☁️ Criar conta ou entrar","l43Go","","y")}</div>`;
+ if(L44.prof===undefined)return `<div class="card l44-me"><small>Carregando seu perfil…</small></div>`;
+ if(!L44.prof)return `<div class="card l44-me"><b>Escolha um apelido para entrar no ranking</b><small>Seu e-mail nunca aparece para os outros jogadores.</small>${B("✏️ Escolher apelido","l44Nick","","y")}</div>`;
+ const P=L44.prof,cat=L44_CATS.find(x=>x[0]===L44.cat);
+ return `<div class="card l44-me"><div class="l44-mer"><div><small>VOCÊ</small><b>${esc(P.nick)}</b></div><div class="l44-pos"><small>${cat[1]} ${cat[2]}</small><b>${P.hidden?"oculto":L44.pos?L44.pos+"º":"—"}</b></div></div>
+ ${P.hidden?`<small>Você está fora do ranking. Ninguém vê seu apelido.</small>`:L44.pos?"":`<small>Sua posição aparece depois do próximo envio para a nuvem (até 1 minuto).</small>`}
+ <div class="l43-row">${B("✏️ Trocar apelido","l44Nick","","s2")}${B(P.hidden?"👀 Voltar ao ranking":"🙈 Sair do ranking","l44Hide","","s2")}</div></div>`}
+function l44List(){if(L44.err)return `<p class="l43-msg">${esc(L44.err)}</p>${B("🔄 Tentar de novo","l44Ref","","y")}`;
+ if(!L44.rows)return `<p class="rpg-hint">🔄 Carregando o ranking…</p>`;
+ if(!L44.rows.length)return `<p class="rpg-hint">Ninguém no ranking ainda. Escolha seu apelido e seja o primeiro!</p>`;
+ const s=l43Sess(),uid=s&&s.uid,c=L44.cat;
+ return `<div class="l44-list">${L44.rows.map((r,i)=>`<div class="l44-rw${r.user_id===uid?" me":""}${i<3?" top":""}"><span class="l44-n">${i<3?["🥇","🥈","🥉"][i]:(i+1)+"º"}</span><div class="l44-nm"><b>${esc(r.nick)}</b><small>nível ${f(r.lv)} · dia ${f(r.day)}${r.pres?" · 🌟 "+r.pres:""}</small></div><span class="l44-v">${l44Val(c,r)}</span></div>`).join("")}</div>`}
+VW.rko=function(){if(!L44.busy&&(!L44.rows&&!L44.err||l43Sess()&&L44.prof===undefined))setTimeout(()=>l44Load(false),0);
+ const tabs=`<div class="l44-tabs">${L44_CATS.map(x=>`<button class="${L44.cat===x[0]?"y":"s2"}" data-a="l44Cat" data-p="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div>`;
+ const age=L44.t?Math.max(0,Math.round((Date.now()-L44.t)/1000)):null;
+ return C("🌐 Ranking online",`<p class="rpg-hint">Jogadores do Crims Deluxe de verdade, todos no mesmo ranking. Atualiza quando cada um salva na nuvem.</p>`+l44Me()+tabs+l44List()+
+  `<div class="l44-foot"><small>${age!=null?"Atualizado há "+(age<60?age+" s":Math.round(age/60)+" min"):""}</small>${B("🔄 Atualizar","l44Ref","","s2",!!L44.busy)}</div>`)};
+/* entradas: cartão em "Você" (Início e menu do PC) e botão no painel da nuvem */
+try{const g=HOME_GROUPS.find(x=>x.id==="pers");if(g&&!g.cards.some(c=>c[0]==="rko"))g.cards.splice(Math.min(3,g.cards.length),0,["rko","🌐","Ranking online","Jogadores de verdade"]);HOME_PARENT.rko="pers"}catch(e){}
+{const _p=l43Panel;l43Panel=function(){let h=_p.apply(this,arguments);try{h=h.replace(/<\/div>$/,`<div class="l43-row">${B("🌐 Ranking online","l44Go","","g")}</div></div>`)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 43/g,"versão 44")}catch(e){}return h}}
+/* ao entrar na conta, esquece o perfil anterior */
+{const _o=A.l43Out;A.l43Out=async function(){await _o.apply(this,arguments);if(!l43Sess()){L44.prof=undefined;L44.pos=null}}}
+{const _i=A.l43In;A.l43In=async function(){L44.prof=undefined;L44.pos=null;return _i.apply(this,arguments)}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
