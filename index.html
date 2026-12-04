@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v50</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v51</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -2884,6 +2884,9 @@ body:has(#uim:not([hidden])) #l21-fab{display:none}
 @media(min-width:1200px){.l49-kv{grid-template-columns:repeat(4,1fr)}}
 .l50-nk{display:flex;justify-content:flex-end;margin:6px 0}
 .l50-nk button{width:auto;padding:6px 12px}
+/* telas estreitas (320 px): decks prontos quebram linha em vez de vazar */
+@media (max-width:359px){.mc-dk{flex-wrap:wrap}.mc-dk>div{min-width:0;flex:1 1 60%}.mc-dk button{flex:1 1 40%}}
+.l50-nk{gap:8px;flex-wrap:wrap}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12564,7 +12567,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v50"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v51"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -13104,6 +13107,46 @@ A.l50Nick=async function(u){if(!l49Adm())return toast("🔒 Área administrativa
 try{ADMIN_ACTIONS.add("l50Nick")}catch(e){}
 {const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);if(L49.save)h=h.replace('<div class="l49-kv">',`<div class="l50-nk">${B("✏️ Trocar nome","l50Nick",u,"s2")}</div><div class="l49-kv">`);return h}}
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 49/g,"versão 50")}catch(e){}return h}}
+/* 3. Proteção do dinheiro: pagamento com valor inválido não mexe no saldo, e um saldo quebrado (NaN) é recuperado */
+{const _p=pay;pay=function(c){c=Number(c);if(!Number.isFinite(c)||c<0){console.warn("L50 pagamento inválido",c);return 0}return _p.call(this,c)}}
+function l50Heal(){try{for(const k of ["money","bank","loan","res","xp"]){if(k in S&&!Number.isFinite(Number(S[k]))){const sn=S.l7&&S.l7.snap,bk=k==="money"?sn&&sn.m:k==="bank"?sn&&sn.b:0;S[k]=Number.isFinite(bk)?bk:0;console.warn("L50 corrigiu "+k)}}}catch(e){}}
+setInterval(l50Heal,5000);
+{const _n=newDay;newDay=function(){l50Heal();const r=_n.apply(this,arguments);l50Heal();return r}}
+
+/* ===== LOTE 51: administrador reseta a conta de um jogador =====
+   O servidor (admin_reset) troca os saves da nuvem por um jogo novo marcado com l51r e deixa a ordem "l51_reset".
+   Cada aparelho do jogador confere essa ordem antes de enviar o save: se o jogo daqui é de antes do reset, zera.
+   O servidor também recusa saves sem a marca do último reset, então um save antigo nunca volta. */
+const L51={t:0,busy:0};
+const l51Mk=u=>"crims3_l51_"+u+"_"+CD3_SLOT;
+function l51Wipe(r,uid){const n=fix({});n.l51r=r;n.last=Date.now();
+ try{localStorage.removeItem("crims3_prev_"+CD3_SLOT);localStorage.removeItem("crims3_bk_"+CD3_SLOT);localStorage.setItem(l51Mk(uid),r);localStorage.setItem("crims3_l51_msg","1");localStorage.removeItem(L46_FK)}catch(e){}
+ S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){}L43.last="";try{l43Set(L43_MK,null)}catch(e){}cd3Reload()}
+/* devolve "wipe" quando zerou este aparelho */
+async function l51Check(force){if(L51.busy)return "";if(!force&&Date.now()-L51.t<20000)return "";if(!l43Sess())return "";L51.busy=1;L51.t=Date.now();
+ try{const s=await l43Tok();if(!s)return "";const L=await l43Fetch("/rest/v1/adm_cmd?select=id,v,at,aplicado_at&alvo=eq."+s.uid+"&path=eq.l51_reset&order=id.desc&limit=1",{tok:s.at})||[];const c=L[0];if(!c)return "";
+  const r=typeof c.v==="string"?c.v:String(c.at);
+  if(!c.aplicado_at){try{await l43Fetch("/rest/v1/adm_cmd?id=eq."+c.id,{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{aplicado_at:new Date().toISOString()}})}catch(e){}}
+  if(S.l51r===r)return "";
+  let mk="";try{mk=localStorage.getItem(l51Mk(s.uid))||""}catch(e){}
+  if(mk===r){S.l51r=r;try{save()}catch(e){}return ""}   // jogo começado neste aparelho depois do reset: só marca
+  l51Wipe(r,s.uid);return "wipe"}
+ catch(e){return ""}finally{L51.busy=0}}
+{const _u=l43Up;l43Up=async function(force){if(await l51Check())return false;const r=await _u.apply(this,arguments);
+  if(!r&&/l51_reset|resetad/i.test(String(L43.msg||""))){L43.msg="";if(await l51Check(true))return false}return r}}
+/* ordens de reset não passam pelo editor de campos */
+{const _p=l49SetPath;l49SetPath=function(o,path){if(path==="l51_reset")return false;return _p.apply(this,arguments)}}
+setTimeout(()=>{try{if(localStorage.getItem("crims3_l51_msg")){localStorage.removeItem("crims3_l51_msg");log("🛡️ O administrador resetou sua conta. Você recomeçou do zero.");toast("🛡️ O administrador resetou sua conta. Você recomeçou do zero.")}}catch(e){}},4500);
+/* botão do administrador */
+A.l51Reset=async function(u){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");const s=await l43Tok().catch(()=>null);if(!s)return;
+ const nm=l49Name(u);const v=await uiShow({title:"🧨 Resetar conta",msg:"Isso zera a conta de "+nm+": dinheiro, banco, XP, nível, rendimentos, negócios, fábricas, casas, imóveis, carros e todo o resto. Vale em todos os aparelhos e não dá para desfazer.\n\nO login, o apelido e os cargos políticos continuam.\n\nPara confirmar, digite RESETAR.",input:true,kb:"text",def:"",ok:"Resetar",okClass:""});
+ if(v==null)return;if(String(v).trim().toUpperCase()!=="RESETAR")return toast("Reset cancelado (precisa digitar RESETAR).");
+ try{await l43Fetch("/rest/v1/rpc/admin_reset",{m:"POST",tok:s.at,b:{alvo:u}});toast("🧨 Conta de "+nm+" resetada.");log("🛡️ Admin: conta de "+nm+" resetada.");
+  if(s.uid===u){await l51Check(true);return}await l49LoadOne(u)}
+ catch(e){const m=String(e&&e.message||"");toast("⚠️ "+(/42883|admin_reset/i.test(m)&&!/administrador/.test(m)?"O servidor ainda não tem o reset.":/42501|permission|administrador/i.test(m)?"O servidor não reconhece esta conta como administrador.":m||"Erro"))}};
+try{ADMIN_ACTIONS.add("l51Reset")}catch(e){}
+{const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);if(L49.save)h=h.replace('<div class="l50-nk">','<div class="l50-nk">'+B("🧨 Resetar conta","l51Reset",u,""));else if(L49.sel&&!L49.busy)h=h.replace(/(<p class="rpg-hint">Essa conta ainda não tem save na nuvem\.<\/p>)/,'$1<div class="l50-nk">'+B("🧨 Resetar conta","l51Reset",u,"")+'</div>');return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 50/g,"versão 51")}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
