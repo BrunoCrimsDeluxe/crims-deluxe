@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v45</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v46</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -2827,6 +2827,15 @@ body:has(#uim:not([hidden])) #l21-fab{display:none}
 .l45-rr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px solid #222c38}.l45-rr.w b{color:#9be7bd}
 .l45-banner{display:flex;align-items:center;gap:10px;border-color:#e0a030!important}.l45-banner>span{font-size:24px}.l45-banner>div{flex:1;min-width:0}.l45-banner b{display:block}.l45-banner small{color:#e7c27a}
 @media(min-width:1200px){.l45-decg,.l45-cg{grid-template-columns:repeat(2,1fr)}}
+/* Lote 46: guerra online */
+.l46-me{border-color:#c8553d!important;background:linear-gradient(160deg,#2a1210,#161a22)!important;display:flex;flex-direction:column;gap:4px}
+.l46-me small{color:#f1c9bf}.l46-me .l44-pos b{color:#ff9c7a}
+.l46-st{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#e8d7d2}
+.l46-why{flex:none;font-size:12px;color:#9fb3c8;max-width:40%;text-align:right}
+.l46-h{display:flex;flex-direction:column;gap:4px}.l46-h>div{display:flex;gap:8px;align-items:center;background:#151d27;border-radius:10px;padding:6px 9px;border-left:4px solid #3a7a55}
+.l46-h>div.l{border-left-color:#a03a2c}.l46-h span{font-size:18px}.l46-h b{display:block;font-size:13px}.l46-h small{color:#9fb3c8;font-size:11px}
+.l46-banner{display:flex;align-items:center;gap:10px;border-color:#c8553d!important}.l46-banner.w{border-color:#3a7a55!important}.l46-banner>span{font-size:24px}.l46-banner>div{flex:1;min-width:0}.l46-banner b{display:block}.l46-banner small{color:#f1c9bf}
+.l46-me .l44-mer b{word-break:normal;overflow-wrap:anywhere}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12504,7 +12513,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v45"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v46"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -12580,6 +12589,85 @@ try{const g=HOME_GROUPS.find(x=>x.id==="cit")||HOME_GROUPS.find(x=>x.id==="pers"
 /* aviso no Início quando há decreto online valendo */
 {const _i=VW.ini;VW.ini=function(){let h=_i.apply(this,arguments);try{const g=l45Gov(),d=g&&g.dec&&L45_DEC[g.dec];if(d)h=`<div class="card l45-banner"><span>📜</span><div><b>Decreto do Presidente ${esc(g.pres||"")}</b><small>${d[0]} ${d[1]} · vale até ${l45When(l45Fim(g.c))}</small></div>${B("Ver","l45Go","","s2")}</div>`+h}catch(e){}return h}}
 {const _o=A.l43Out;A.l43Out=async function(){await _o.apply(this,arguments);if(!l43Sess()){l43Set(L45_DK,null);L45.vot={};l45Seat()}}}
+
+/* ===== Lote 46 (2026-12-04): com conta na nuvem, o jogo não pergunta mais "Qual save manter?".
+   Decide sozinho: fica o save mais avançado (dia maior). Empate: fica o deste aparelho, que é enviado para a nuvem.
+   O outro não se perde: fica nas Versões anteriores da nuvem e em Sistema > Recuperação. ===== */
+/* carregar de propósito um save antigo (versão anterior, código de backup, slot) vale mais que a nuvem: ele é enviado sem perguntar */
+const L46_FK="crims3_cloud_keep_local";let L46_PULL=0;
+{const _p=l43Pull;l43Pull=async function(){L46_PULL=1;try{return await _p.apply(this,arguments)}finally{L46_PULL=0}}}
+{const _a=l37Apply;l37Apply=function(){try{if(!L46_PULL)localStorage.setItem(L46_FK,"1")}catch(e){}return _a.apply(this,arguments)}}
+l43Ask=async function(){if(L43.asked)return;L43.asked=1;
+ try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!r){L43.paused=0;return await l43Up(true)}
+  const rd=r.day|0,ld=S.day|0;let force=false;try{force=!!localStorage.getItem(L46_FK);localStorage.removeItem(L46_FK)}catch(e){}
+  if(rd>ld&&!force){try{log("☁️ Save da nuvem (dia "+rd+") era mais avançado que o deste aparelho (dia "+ld+"); o jogo carregou o da nuvem.")}catch(e){}L43.paused=0;await l43Pull(s)}
+  else{L43.paused=0;await l43Up(true)}}
+ catch(e){L43.st=e.net?"net":"err";L43.msg=e.message}
+ finally{L43.asked=0;try{if(V==="sys")R(1)}catch(e){}}};
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 45/g,"versão 46").replace("O jogo envia sozinho a cada minuto quando algo mudou, e ao fechar.","O jogo envia sozinho a cada minuto quando algo mudou, e ao fechar. Se outro aparelho salvou, fica sempre o save mais avançado, sem perguntar.")}catch(e){}return h}}
+
+/* ===== Fase 4 da versão online: ataques entre gangues de jogadores =====
+   O servidor guarda o poder de cada gangue (só sobe aos poucos, trava contra trapaça) e calcula o combate.
+   Novatos (antes do dia 20) protegidos; 3 ataques por dia; 1 por alvo por dia; escudo de 6 h para quem perdeu;
+   proibido atacar gangue com menos da metade do seu poder. Saque de até 5% do dinheiro do derrotado. */
+const L46={rows:null,hist:null,err:"",busy:0,t:0};
+function l46Gang(){try{const O=ggState();return O?{gp:Math.round(ggPower(O))||0,gn:String(O.n||"Gangue").slice(0,24),m:O.m|0}:null}catch(e){return null}}
+function l46L(){if(!S.l46)S.l46={ap:[],news:[]};if(!Array.isArray(S.l46.ap))S.l46.ap=[];if(!Array.isArray(S.l46.news))S.l46.news=[];return S.l46}
+/* o save leva o poder e o nome da gangue */
+{const _st=l44Stats;l44Stats=function(){const o=_st.apply(this,arguments);try{const g=l46Gang();o.gp=g?g.gp:0;o.gn=g?g.gn:""}catch(e){}return o}}
+/* aba Gangues no Ranking online */
+try{if(!L44_CATS.some(x=>x[0]==="gp"))L44_CATS.push(["gp","☠️","Gangues"])}catch(e){}
+{const _v=l44Val;l44Val=function(c,r){if(c==="gp")return "⚡ "+f(Number(r.gp)||0);return _v.apply(this,arguments)}}
+{const _l=l44Load;l44Load=async function(force){if(L44.cat==="gp"){const o=l43Fetch;l43Fetch=function(path){if(/^\/rest\/v1\/ranking\?/.test(path))path=path.replace("select=user_id,nick,","select=user_id,nick,gp,gang,").replace(/&order=[^&]*/,"&order=gp.desc")+"&gp=gt.0";return o.apply(this,[path].concat([].slice.call(arguments,1)))};try{return await _l.apply(this,arguments)}finally{l43Fetch=o}}return _l.apply(this,arguments)}}
+/* ataques sofridos: aplica a perda uma vez só e marca como visto */
+async function l46Def(){const s=await l43Tok().catch(()=>null);if(!s)return;const E=l46L();
+ const L=await l43Fetch("/rest/v1/gg_ataque?select=id,nick_a,gang_a,venceu,saque,at&defensor=eq."+s.uid+"&visto=eq.false&order=at",{tok:s.at})||[];
+ for(const a of L){if(!E.ap.includes(a.id)){E.ap.push(a.id);E.ap=E.ap.slice(-60);const who=(a.gang_a?a.gang_a+" de ":"")+a.nick_a;
+   if(a.venceu){const loss=Math.min(Math.max(0,S.money||0),Math.round(a.saque||0));S.money-=loss;S.res=Math.max(0,(S.res||0)-2);const t="☠️ "+who+" atacou sua gangue e levou "+M(loss)+".";E.news.unshift({t,d:Date.now(),w:0});try{log(t)}catch(e){}}
+   else{S.res=(S.res||0)+3;const t="🛡️ Sua gangue resistiu ao ataque de "+who+". +3 respeito.";E.news.unshift({t,d:Date.now(),w:1});try{log(t)}catch(e){}}
+   E.news=E.news.slice(0,12);E.unseen=(E.unseen|0)+1}
+  try{await l43Fetch("/rest/v1/gg_ataque?id=eq."+a.id,{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{visto:true}})}catch(e){}}
+ if(L.length){try{save()}catch(e){}try{R(1)}catch(e){}}}
+setTimeout(()=>{try{if(l43Sess())l46Def().catch(()=>{})}catch(e){}},3500);
+setInterval(()=>{try{if(l43Sess()&&!document.hidden)l46Def().catch(()=>{})}catch(e){}},300000);
+async function l46Load(force){if(L46.busy)return;if(!force&&L46.rows&&Date.now()-L46.t<60000)return;L46.busy=1;L46.err="";
+ try{L46.rows=await l43Fetch("/rest/v1/ranking?select=user_id,nick,gang,gp,day&gp=gt.0&order=gp.desc&limit=60")||[];L46.t=Date.now();L46.hist=null;
+  const s=await l43Tok().catch(()=>null);if(s){try{if(L44.prof===undefined)await l44Prof()}catch(e){}
+   L46.hist=await l43Fetch("/rest/v1/gg_ataque?select=id,atacante,defensor,nick_a,gang_a,nick_d,gang_d,venceu,saque,chance,at&or=(atacante.eq."+s.uid+",defensor.eq."+s.uid+")&order=at.desc&limit=20",{tok:s.at})||[];l46Def().catch(()=>{})}}
+ catch(e){L46.err=e.net?"Sem conexão com a internet agora. Tente de novo daqui a pouco.":String(e.message||"Erro na guerra online.")}
+ finally{L46.busy=0;try{if(V==="ggo")R(1)}catch(e){}}}
+function l46Day(){const s=l43Sess(),H=L46.hist||[],ago=Date.now()-864e5;const mine=s?H.filter(a=>a.atacante===s.uid&&Date.parse(a.at)>ago):[];return {n:mine.length,tg:new Set(mine.map(a=>a.defensor))}}
+A.l46Go=function(){A.go("ggo")};
+A.l46Ref=function(){l46Load(true)};
+A.l46Atk=async function(uid){const s=await l43Tok().catch(()=>null);if(!s)return toast("Crie uma conta ou entre primeiro (Sistema).");const g=l46Gang();if(!g)return toast("Monte sua gangue primeiro (Crime › Gangue).");
+ if((S.day|0)<20)return toast("Novatos (antes do dia 20) não atacam nem são atacados.");const x=(L46.rows||[]).find(r=>r.user_id===uid);if(!x)return;
+ if(!await uiConfirm("Atacar a gangue "+(x.gang||"sem nome")+" de "+x.nick+" (⚡ "+f(x.gp)+")? O resultado é decidido pelo servidor. Gasta 1 dos 3 ataques do dia."))return;
+ try{await l43Up(true);const r=await l43Fetch("/rest/v1/gg_ataque?select=id,venceu,saque,chance,nick_d,gang_d",{m:"POST",tok:s.at,h:{"Prefer":"return=representation"},b:{defensor:uid}});const a=r&&r[0];if(!a)throw new Error("Sem resposta do servidor.");
+  const who=(a.gang_d?a.gang_d+" de ":"")+a.nick_d;let msg;
+  if(a.venceu){S.money+=Math.round(a.saque||0);S.res=(S.res||0)+5;msg="Vitória! Sua gangue invadiu "+who+" e trouxe "+M(a.saque||0)+". +5 respeito.";try{log("⚔️ "+msg)}catch(e){}}
+  else{S.res=Math.max(0,(S.res||0)-3);msg="Derrota. "+who+" resistiu ao ataque. −3 respeito.";try{log("⚔️ "+msg)}catch(e){}}
+  try{save()}catch(e){}await uiShow({title:a.venceu?"🏆 Vitória na guerra online":"💥 Ataque fracassado",msg:msg+"\n\nChance calculada pelo servidor: "+Math.round((a.chance||0)*100)+"%.",ok:"OK"});await l46Load(true)}
+ catch(e){toast("⚠️ "+String(e.message||"").replace(/^Erro da nuvem: /,""))}try{R(1)}catch(e){}};
+function l46Ch(my,pw){const pa=my,pd=pw*1.1;return Math.round(Math.max(.1,Math.min(.9,pa/(pa+pd)))*100)}
+VW.ggo=function(){if(!L46.busy&&!L46.rows&&!L46.err)setTimeout(()=>l46Load(false),0);const s=l43Sess(),g=l46Gang(),E=l46L();E.unseen=0;
+ const mine=s&&L46.rows?L46.rows.find(r=>r.user_id===s.uid):null,myp=mine?mine.gp:0,D=l46Day(),left=Math.max(0,3-D.n);
+ let top;if(!s)top=`<div class="card l44-me"><b>Quer entrar na guerra online?</b><small>Crie uma conta grátis na nuvem (em Sistema) e escolha um apelido no Ranking online.</small>${B("☁️ Criar conta ou entrar","l43Go","","y")}</div>`;
+ else if(!g)top=`<div class="card l44-me"><b>Você ainda não tem gangue</b><small>Monte sua gangue em Crime › Gangue para atacar e ser atacado por jogadores reais.</small></div>`;
+ else top=`<div class="card l46-me"><div class="l44-mer"><div><small>SUA GANGUE</small><b>${esc(g.gn)}</b></div><div class="l44-pos"><small>⚡ Poder no servidor</small><b>${mine?f(myp):"—"}</b></div></div>
+  <div class="l46-st"><span>🎯 Ataques hoje: <b>${left} de 3</b></span><span>📅 ${(S.day|0)<20?"🛡️ Novato até o dia 20":"Liberado para a guerra"}</span><span>⚡ Poder no jogo: ${f(g.gp)}</span></div>
+  ${!mine?`<small>Sua gangue aparece aqui depois do próximo envio para a nuvem (até 1 minuto)${L44.prof&&!L44.prof.hidden?"":", e é preciso ter apelido no Ranking online"}.</small>`:myp<g.gp?`<small>O servidor sobe o poder aos poucos (trava contra trapaça). Ele alcança o do jogo com o tempo.</small>`:""}</div>`;
+ let list="";if(L46.err)list=`<p class="l43-msg">${esc(L46.err)}</p>${B("🔄 Tentar de novo","l46Ref","","y")}`;else if(!L46.rows)list=`<p class="rpg-hint">🔄 Carregando as gangues…</p>`;
+ else{const R_=L46.rows.filter(r=>!s||r.user_id!==s.uid);list=R_.length?`<div class="l44-list">${R_.map(r=>{const nov=(r.day|0)<20,weak=myp&&r.gp<myp*.5,done=D.tg.has(r.user_id),ch=myp?l46Ch(myp,r.gp):null;
+   const why=nov?"🛡️ novato":weak?"fraca demais":done?"já atacada hoje":"";
+   return `<div class="l44-rw"><div class="l44-nm"><b>☠️ ${esc(r.gang||"Gangue")}</b><small>${esc(r.nick)} · ⚡ ${f(r.gp)}${ch!=null&&!why?" · chance "+ch+"%":""}</small></div>${s&&g&&mine?(why?`<span class="l46-why">${why}</span>`:B("⚔️ Atacar","l46Atk",r.user_id,"r",left<=0||(S.day|0)<20)):""}</div>`}).join("")}</div>`:`<p class="rpg-hint">Nenhuma outra gangue de jogador ainda. Chame seus amigos!</p>`}
+ const H=L46.hist||[];const hist=H.length?`<h3 class="l20-h">📰 Seus combates</h3><div class="l46-h">${H.map(a=>{const atk=s&&a.atacante===s.uid,win=atk?a.venceu:!a.venceu;
+   return `<div class="${win?"w":"l"}"><span>${atk?"⚔️":"🛡️"}</span><div><b>${atk?"Você atacou "+esc(a.gang_d||a.nick_d):esc(a.gang_a||a.nick_a)+" atacou você"}</b><small>${win?"Vitória":"Derrota"}${a.venceu&&a.saque?" · "+(atk?"+":"−")+M(a.saque):""} · ${l45When(new Date(a.at))}</small></div></div>`}).join("")}</div>`:"";
+ return C("⚔️ Guerra online",`<p class="rpg-hint">Gangues de jogadores reais. O servidor guarda o poder e decide cada combate, então ninguém trapaceia o resultado.</p>`+top+`<h3 class="l20-h">🎯 Gangues para atacar</h3>`+list+hist+
+  `<div class="l44-foot"><small>Regras: novatos protegidos até o dia 20 · 3 ataques por dia · 1 por gangue por dia · escudo de 6 h após perder · saque de até 5% do dinheiro.</small>${B("🔄 Atualizar","l46Ref","","s2",!!L46.busy)}</div>`)};
+/* entradas: grupo Crime (perto da gangue) e painel da nuvem; aviso no Início quando foi atacado */
+try{const g=HOME_GROUPS.find(x=>x.id==="cri")||HOME_GROUPS.find(x=>x.id==="pers");if(g&&!g.cards.some(c=>c[0]==="ggo"))g.cards.push(["ggo","⚔️","Guerra online","Gangues de jogadores reais"]);HOME_PARENT.ggo=g.id}catch(e){}
+{const _p=l43Panel;l43Panel=function(){let h=_p.apply(this,arguments);try{h=h.replace(/<\/div>$/,`<div class="l43-row">${B("⚔️ Guerra online","l46Go","","g")}</div></div>`)}catch(e){}return h}}
+{const _i=VW.ini;VW.ini=function(){let h=_i.apply(this,arguments);try{const E=S.l46;if(E&&E.unseen>0&&E.news&&E.news[0])h=`<div class="card l46-banner ${E.news[0].w?"w":"l"}"><span>${E.news[0].w?"🛡️":"☠️"}</span><div><b>Guerra online</b><small>${esc(E.news[0].t)}${E.unseen>1?" (+"+(E.unseen-1)+")":""}</small></div>${B("Ver","l46Go","","s2")}</div>`+h}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
