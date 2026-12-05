@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v55</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v56</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3064,6 +3064,69 @@ body.pc .l55-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .l55-fr.hd{background:transparent;border:0;color:#8e9db1;font-size:10.5px;padding:2px 6px}.l55-fr.me{border-color:#f0b43c;background:#221c0c}
 .l55-fr strong{color:#ffe08a}
 .l55-accs .l52-kpi b{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+/* ===== LOTE 56 · Gestão da Estação Espacial ===== */
+.l56{background:linear-gradient(180deg,#07111d,#0a0f17)!important;border:1px solid #1f4a66!important;font-family:inherit}
+.l56-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.l56-top>button{margin:0;flex:none;padding:7px 10px}
+.l56-top>div{flex:1;min-width:0}.l56-top small{display:block;font-size:9.5px;letter-spacing:.14em;color:#5fd0ff;font-weight:800;font-family:ui-monospace,monospace}.l56-top b{display:block;font-size:17px}
+.l56-sci{flex:none;font-size:12px;padding:4px 9px;border-radius:20px;background:#0c2233;border:1px solid #1f6f9a;color:#9fe3ff;font-family:ui-monospace,monospace}
+.l56-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.l56-hud>div{padding:6px 4px;border-radius:8px;background:#0a1a28;border:1px solid #17405a;text-align:center;min-width:0}
+.l56-hud small{display:block;font-size:8.5px;letter-spacing:.1em;color:#5fa8cf;font-family:ui-monospace,monospace}.l56-hud b{display:block;font-size:12px;color:#d8f3ff;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l56-scene{position:relative;border-radius:14px;overflow:hidden;border:2px solid #1f6f9a;box-shadow:0 0 0 1px #000,0 0 24px #1f9fff33;background:#000}
+.l56-scene.alarm{border-color:#ff3b3b;box-shadow:0 0 0 1px #000,0 0 28px #ff3b3b66;animation:l56b 1s infinite}
+@keyframes l56b{50%{box-shadow:0 0 0 1px #000,0 0 8px #ff3b3b33}}
+.l56-svg{display:block;width:100%;height:auto}
+.l56-alarm{animation:l56a 1s infinite}@keyframes l56a{50%{opacity:.25}}
+.l56-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,#ffffff06 0 2px,transparent 2px 4px)}
+.l56-tag{position:absolute;left:8px;top:6px;font-size:9px;letter-spacing:.1em;color:#9fe3ff;background:#04101bcc;padding:2px 7px;border-radius:6px;font-family:ui-monospace,monospace;border:1px solid #1f6f9a}
+.l56-spot{position:absolute;margin:0!important;padding:4px 7px!important;border-radius:9px!important;background:#04101bd9!important;border:1px solid #2f8fc0!important;color:#d8f3ff;display:flex;align-items:center;gap:4px;width:auto!important;min-width:0;line-height:1.05;text-align:left;box-shadow:0 0 10px #1f9fff44}
+.l56-spot i{font-style:normal;font-size:15px}.l56-spot b{font-size:11px}.l56-spot small{font-size:9.5px;color:#7fc8ea;font-family:ui-monospace,monospace}
+.l56-spot.on{background:linear-gradient(135deg,#0fa4e0,#0b6fa8)!important;border-color:#bff0ff!important;color:#fff}.l56-spot.on small{color:#e6f8ff}
+.l56-spot::after{content:"";position:absolute;inset:-4px;border-radius:12px;border:1px solid #5fd0ff;opacity:0;animation:l56p 2.4s infinite}.l56-spot.on::after{opacity:1}
+@keyframes l56p{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+.l56-ev{position:relative;margin-top:8px;padding:9px;border-radius:12px;background:#140608f2;border:1px solid #ff4d4d;box-shadow:0 0 20px #ff3b3b55;color:#ffe9e9}
+.l56-ev>b{display:block;font-size:12.5px;letter-spacing:.06em;color:#ff8a8a;font-family:ui-monospace,monospace}.l56-ev>small{display:block;font-size:11px;line-height:1.35;margin:3px 0 6px;color:#f3d2d2}
+.l56-ev.ali{background:#06140cf2;border-color:#3dff8a;box-shadow:0 0 20px #3dff8a44}.l56-ev.ali>b{color:#7dffb0}.l56-ev.ali>small{color:#cdeedd}
+.l56-ev.sol{background:#1a1204f2;border-color:#ffb02e}.l56-ev.sol>b{color:#ffcf6e}
+.l56-tm{display:block;height:4px;border-radius:4px;background:#ffffff22;overflow:hidden;margin-bottom:6px}.l56-tm u{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3b3b,#ffb02e);transition:width .2s linear}
+.l56-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.l56-opts.two{grid-template-columns:1fr 1fr}.l56-opts button{margin:0;padding:7px 4px;font-size:12px;line-height:1.1;min-width:0}.l56-opts button small{display:block;font-size:10px;opacity:.85}
+.l56-band{position:relative;height:30px;margin:2px 4px 8px;border-radius:6px;background:#22080a;border:1px solid #5a1d22}
+.l56-band em{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#ff3b3b88 0 5px,#ff3b3b44 5px 10px);border-left:1px solid #ff6b6b;border-right:1px solid #ff6b6b}
+.l56-band span{position:absolute;top:2px;transform:translateX(-50%);font-size:13px}.l56-band small{position:absolute;bottom:-1px;transform:translateX(-50%);font-size:8.5px;color:#d9a3a3;font-family:ui-monospace,monospace}
+.l56-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.l56-cells button{margin:0;padding:8px 0;font-size:17px;border-radius:8px;background:#0e1f14!important;border:1px solid #2a6a3e!important;min-width:0}
+.l56-cells button.bad{background:#3a0b0e!important;border-color:#ff4d4d!important;animation:l56a .6s infinite}.l56-cells button.new{background:#123a22!important;border-color:#3dff8a!important}
+.l56-msg{font-size:24px;letter-spacing:.3em;text-align:center;color:#7dffb0;font-family:ui-monospace,monospace;padding:4px 0;text-shadow:0 0 8px #3dff8a}
+.l56-key{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 7px}.l56-key span{font-size:11px;padding:2px 6px;border-radius:6px;background:#0b2416;border:1px solid #2a6a3e;font-family:ui-monospace,monospace}.l56-key i{font-style:normal;color:#7dffb0;margin-right:3px;font-size:13px}
+.l56-valv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.l56-valv button{margin:0;padding:8px 0;font-size:18px;line-height:1.1;border-radius:50%!important;aspect-ratio:1;background:#1d2733!important;border:2px solid #5a6676!important;min-width:0}
+.l56-valv button small{display:block;font-size:9px;color:#9fb0c6}.l56-valv button.done{background:#123a22!important;border-color:#3dff8a!important}
+.l56-valv.show button{animation:l56v .8s var(--d) 1 both}@keyframes l56v{0%,100%{background:#1d2733;border-color:#5a6676;transform:scale(1)}40%{background:#ffd54a;border-color:#fff;transform:scale(1.12)}}
+.l56-res{margin-top:8px;padding:7px 9px;border-radius:10px;font-size:11.5px;background:#06140cf0;border:1px solid #3dff8a;color:#d6ffe6}.l56-res.bad{background:#140608f0;border-color:#ff4d4d;color:#ffd6d6}
+.l56-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 6px}
+.l56-mt{padding:6px;border-radius:9px;background:#0a1a28;border:1px solid #17405a;min-width:0}.l56-mt span{display:block;font-size:10px;color:#8fc4e0}.l56-mt b{display:block;font-size:14px;font-family:ui-monospace,monospace}
+.l56-mt i{display:block;height:5px;border-radius:5px;background:#04101b;overflow:hidden;margin-top:3px}.l56-mt u{display:block;height:100%}.l56-mt .en u{background:#ffd54a}.l56-mt .hu u{background:#5fd0ff}.l56-mt .mo u{background:#3dff8a}
+.l56-fix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.l56-fix button{margin:0;padding:6px 2px;font-size:11px;min-width:0}
+.l56-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0}.l56-out>div{padding:7px 8px;border-radius:10px;background:linear-gradient(135deg,#0b2233,#081622);border:1px solid #1f6f9a;min-width:0}
+.l56-out small{display:block;font-size:10.5px;color:#8fc4e0}.l56-out b{display:block;font-size:15px;color:#7dffb0;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.l56-mod{padding:10px;border-radius:12px;background:#08131e;border:1px solid #1f6f9a}
+.l56-mh{display:flex;gap:9px;align-items:center}.l56-mh>span{width:40px;height:40px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#0b2a40;border:1px solid #2f8fc0}
+.l56-mh>div{flex:1;min-width:0}.l56-mh small{display:block;font-size:9px;letter-spacing:.12em;color:#5fa8cf;font-family:ui-monospace,monospace}.l56-mh b{display:block;font-size:14.5px}.l56-mh em{display:block;font-style:normal;font-size:11px;color:#9fe3ff}
+.l56-mh strong{flex:none;font-size:13px;color:#ffd54a;font-family:ui-monospace,monospace}
+.l56-lv{display:block;height:6px;border-radius:6px;background:#04101b;overflow:hidden;margin:8px 0 6px}.l56-lv u{display:block;height:100%;background:linear-gradient(90deg,#0fa4e0,#7dffb0)}
+.l56-mod p{font-size:11.5px;color:#c7dceb;margin:0 0 8px;line-height:1.35}
+.l56-mr{display:flex;gap:8px;align-items:stretch}.l56-mr>button{flex:1;margin:0;padding:7px 6px;line-height:1.1}.l56-mr>button small{display:block;font-size:10px;opacity:.85}
+.l56-crew{flex:none;padding:4px 6px;border-radius:9px;background:#0a1a28;border:1px solid #17405a}.l56-crew small{display:block;font-size:9.5px;color:#8fc4e0;text-align:center}
+.l56-crew>div{display:flex;align-items:center;gap:4px}.l56-crew button{margin:0;width:28px!important;height:28px;padding:0!important}.l56-crew b{font-size:13px;white-space:nowrap}
+.l56-log{margin-top:8px;padding:8px;border-radius:10px;background:#04101b;border:1px solid #17405a;font-size:11px;line-height:1.4;font-family:ui-monospace,monospace;color:#bfe6ff}.l56-log small{display:block;font-size:9.5px;letter-spacing:.08em;color:#5fa8cf;margin-bottom:3px}.l56-log div{border-top:1px solid #0f2a3d;padding:3px 0}
+.l56-go{position:absolute;right:8px;top:8px;margin:0!important;padding:6px 10px!important;font-size:12px!important;border-radius:20px!important;background:#0b6fa8!important;border:1px solid #9fe3ff!important;color:#fff;width:auto!important;z-index:2}
+@media (max-width:380px){.l56-spot b{display:none}.l56-hud b{font-size:10.5px}}
+body.pc .l56-scene{max-width:900px;margin:0 auto}body.pc .l56-out{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Liga Nacional única */
+.l56-lh{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:linear-gradient(135deg,#0f2a17,#0b1510);border:1px solid #2f6b3e;margin-bottom:8px}
+.l56-lh>div:first-child{flex:1;min-width:0}.l56-lh small{display:block;font-size:9.5px;letter-spacing:.12em;color:#7fe0a0;font-weight:800}.l56-lh b{display:block;font-size:16px}.l56-lh span{display:block;font-size:11.5px;color:#bfe6cc}
+.l56-lr{flex:none;text-align:center;padding:6px 9px;border-radius:10px;background:#081a0e;border:1px solid #2f6b3e}.l56-lr b{font-size:20px;color:#7fffa8}.l56-lr small{font-size:9.5px;letter-spacing:0;color:#9fc9ad;font-weight:400}
+.l56-lst{margin:6px 0;padding:8px 10px;border-radius:10px;background:#0b1a24;border:1px dashed #2f8fc0;font-size:12px;color:#bfe6ff}
+.l56-ltb .liga-row b small{display:block;font-size:10px;color:#8e9db1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l56-ltb .liga-row b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12744,7 +12807,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v55"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v56"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -13708,6 +13771,194 @@ setInterval(()=>{try{if(l43Sess()&&!document.hidden)l55FutLoad(true)}catch(e){}}
 
 /* ---------- 5. Versão ---------- */
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 54/g,"versão 55")}catch(e){}return h}}
+
+/* ================= LOTE 56 (2026-12-05) — Gestão da Estação Espacial =================
+   No radar da órbita, tocar em "Estação espacial" troca o radar pelo interior da estação (ilustração inspirada no módulo
+   Destiny da ISS). 4 módulos (Laboratório, Energia, Defesa orbital, Habitação), tripulação distribuída entre eles,
+   energia, casco e moral. Rende ciência, dinheiro por dia e força na guerra. Com a tela aberta acontecem emergências. */
+const L56_MOD=[
+ ["lab","🔬","Laboratório Destiny","Ciência por dia",20],
+ ["sol","☀️","Treliça solar","Renda por dia",20],
+ ["def","🛡️","Defesa orbital","Força na guerra (tropas e frentes)",20],
+ ["hab","🛏️","Habitação e Cúpula","Tripulação, moral e menos falhas",5]];
+const L56={ev:null,next:0,res:null};
+function l56S(){const P=l40Sp();let I=P.iss;if(!I||typeof I!=="object")I=P.iss={};I.lv=I.lv&&typeof I.lv==="object"?I.lv:{};L56_MOD.forEach(m=>{I.lv[m[0]]=clamp(I.lv[m[0]]|0,0,m[4])});
+ I.cr=I.cr&&typeof I.cr==="object"?I.cr:{};["en","hull","mor"].forEach(k=>{if(!Number.isFinite(I[k]))I[k]=k==="mor"?80:100});I.sel=I.sel||"lab";I.ok=I.ok|0;I.fail=I.fail|0;I.alien=clamp(I.alien|0,0,5);I.log=Array.isArray(I.log)?I.log.slice(0,8):[];return I}
+function l56Cap(){return 3+l56S().lv.hab}
+function l56CrewUsed(){const I=l56S();return L56_MOD.reduce((a,m)=>a+(I.cr[m[0]]|0),0)}
+function l56Eff(){const I=l56S(),P=l40Sp();return (P.est/3)*(.5+.5*I.en/100)*(.5+.5*I.hull/100)*(.7+.3*I.mor/100)*(1+.05*I.alien)}
+function l56Out(){const I=l56S(),e=l56Eff(),c=k=>1+.25*(I.cr[k]|0);
+ return {sci:Math.round(I.lv.lab*2*c("lab")*e),inc:Math.round(I.lv.sol*15e6*c("sol")*e),war:+(I.lv.def*1.2*c("def")*e).toFixed(1),push:+(I.lv.def*.4*c("def")*e).toFixed(2)}}
+function l56Cost(k){const lv=l56S().lv[k];return {m:Math.round(150e6*Math.pow(1.6,lv)*(k==="hab"?2:1)),s:15*(lv+1)}}
+function l56Log(t){const I=l56S();I.log.unshift("Dia "+S.day+": "+t);I.log=I.log.slice(0,8)}
+/* abrir/fechar a gestão a partir do radar */
+{const _o=A.l42OSel;A.l42OSel=function(id){if(id==="est"&&l40Sp().est>=1){const I=l56S();I.open=1;L56.next=Date.now()+12000;try{window.scrollTo(0,0)}catch(e){}return}return _o.apply(this,arguments)}}
+A.l56Open=function(){if(l40Sp().est<1)return toast("Leve o 1º módulo da estação à órbita primeiro.");const I=l56S();I.open=1;L56.next=Date.now()+12000};
+A.l56Close=function(){const I=l56S();I.open=0;L56.ev=null;L56.res=null};
+A.l56Sel=function(k){if(L56_MOD.some(m=>m[0]===k))l56S().sel=k};
+A.l56Up=function(k){const I=l56S(),m=L56_MOD.find(x=>x[0]===k);if(!m)return;if(I.lv[k]>=m[4])return toast("Módulo no nível máximo.");const c=l56Cost(k),P=l40Sp();
+ if(P.sci<c.s)return toast(`Precisa de ${c.s} de ciência.`);if(S.money<c.m)return toast("Dinheiro insuficiente.");if(!pay(c.m))return;P.sci-=c.s;I.lv[k]++;l56Log(`${m[1]} ${m[2]} subiu para o nível ${I.lv[k]}.`);toast(`${m[1]} ${m[2]} nível ${I.lv[k]}!`)};
+A.l56Crew=function(p){const [k,d]=String(p).split("|"),I=l56S();if(!L56_MOD.some(m=>m[0]===k))return;const n=+d;if(n>0&&l56CrewUsed()>=l56Cap())return toast("Toda a tripulação já está trabalhando. Melhore a Habitação para receber mais astronautas.");
+ I.cr[k]=clamp((I.cr[k]|0)+(n>0?1:-1),0,8)};
+A.l56Fix=function(k){const I=l56S(),lv=S.lv||1;if(k==="hull"){if(I.hull>=100)return toast("Casco inteiro.");const c=Math.round((100-I.hull)*2e6);if(!pay(c))return;I.hull=100;l56Log("🔧 Casco reparado ("+M(c)+").")}
+ else if(k==="en"){if(I.en>=100)return toast("Baterias cheias.");const c=Math.round((100-I.en)*1.5e6);if(!pay(c))return;I.en=100;l56Log("🔋 Baterias trocadas ("+M(c)+").")}
+ else if(k==="mor"){if(I.mor>=100)return toast("A tripulação está ótima.");if(I.fol===S.day)return toast("A tripulação já folgou hoje.");I.fol=S.day;I.mor=clamp(I.mor+25,0,100);l56Log("🎉 Folga da tripulação: moral +25.")}};
+/* virada do dia: desgaste, rendimento e moral */
+function l56Day(){const P=l40Sp();if(!P.on||P.est<1)return;const I=l56S(),o=l56Out();
+ if(o.inc){S.money+=o.inc}if(o.sci)P.sci+=o.sci;I.y={d:S.day,inc:o.inc,sci:o.sci};
+ I.en=clamp(I.en-8+I.lv.sol*2,0,100);I.hull=clamp(I.hull-3+(I.lv.hab>=3?1:0),0,100);I.mor=clamp(I.mor-4+I.lv.hab*2+(l56CrewUsed()>l56Cap()?-5:0),0,100);
+ if(o.inc||o.sci)log(`🛰️ Estação espacial: +${M(o.inc)} e +${o.sci} de ciência.`)}
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{l56Day()}catch(e){console.error("L56 dia",e)}return r}}
+/* guerra: força e empurrão nas frentes */
+{const _o=l23Our;l23Our=function(){let v=_o.apply(this,arguments);try{if(l40Sp().on)v+=l56Out().war}catch(e){}return v}}
+{const _wb=l23WarBattle;l23WarBattle=function(){const r=_wb.apply(this,arguments);try{const P=l40Sp();if(!P.on||P.est<1)return r;const W=L23().war,pu=l56Out().push;if(W&&W.fr&&pu>0){Object.keys(W.fr).forEach(k=>{W.fr[k]=clamp(W.fr[k]+pu,0,100)});if(Array.isArray(W.log))W.log.unshift(`🛡️ Defesa orbital da estação: +${String(pu).replace(".",",")} em todas as frentes.`)}}catch(e){}return r}}
+
+/* ---------- emergências (só com a tela da estação aberta) ---------- */
+const L56_WORDS=["VIDA","OURO","LUAR","MAPA","SOLO","FOGO","PAZES","TERRA","ALMA","RAIO","NAVE","ASTRO"];
+const L56_SYM=["◈","⟁","⌬","⍟","⎔","⏃","⏚","⟟","⧖","⨀","⩫","⫷","⬡","⭘","⌖","⍜","⎈","⏣"];
+function l56NewEv(){const k=["ast","bat","ali","vaz","sol"][ri(0,4)],now=Date.now();let ev={k,t0:now};
+ if(k==="ast"){const c=+(408+(Math.random()*4-2)).toFixed(1),r=+(.6+Math.random()*.8).toFixed(1);ev.c=c;ev.r=r;ev.opt=[-2,-1,1,2];ev.end=now+15000}
+ else if(k==="bat"){ev.cells=Array.from({length:8},()=>0);const ix=[...Array(8).keys()].sort(()=>Math.random()-.5).slice(0,3);ix.forEach(i=>ev.cells[i]=1);ev.sp=0;ev.end=now+18000}
+ else if(k==="ali"){const w=L56_WORDS[ri(0,L56_WORDS.length-1)],letters=[...new Set(w.split(""))];const sy=L56_SYM.slice().sort(()=>Math.random()-.5);const key={};letters.forEach((l,i)=>key[l]=sy[i]);
+  const extra="BCDEGHJKMNQSUXZ".split("").filter(x=>!key[x]).sort(()=>Math.random()-.5).slice(0,Math.max(0,6-letters.length));extra.forEach((l,i)=>key[l]=sy[letters.length+i]);
+  const dec=L56_WORDS.filter(x=>x!==w&&x.length===w.length).sort(()=>Math.random()-.5).slice(0,2);while(dec.length<2)dec.push(w.split("").reverse().join("")+(dec.length?"S":""));
+  ev.w=w;ev.msg=w.split("").map(l=>key[l]).join(" ");ev.key=Object.entries(key).sort(()=>Math.random()-.5);ev.opt=[w,...dec].sort(()=>Math.random()-.5);ev.end=now+20000}
+ else if(k==="vaz"){ev.seq=[0,1,2,3].sort(()=>Math.random()-.5);ev.got=[];ev.show=now+3600;ev.end=now+15600}
+ else {ev.end=now+20000}
+ L56.ev=ev;L56.res=null}
+function l56Done(ok,txt){const I=l56S(),P=l40Sp(),ev=L56.ev;if(!ev)return;L56.ev=null;L56.next=Date.now()+ri(30000,50000);if(ok)I.ok++;else I.fail++;I.mor=clamp(I.mor+(ok?4:-6),0,100);
+ L56.res={ok,txt,t:Date.now()};l56Log((ok?"✅ ":"❌ ")+txt);try{toast((ok?"✅ ":"⚠️ ")+txt)}catch(e){}try{save()}catch(e){}}
+function l56Fail(){const I=l56S(),ev=L56.ev;if(!ev)return;const k=ev.k;
+ if(k==="ast"){I.hull=clamp(I.hull-25,0,100);l56Done(false,"O asteroide atingiu a estação: casco −25.")}
+ else if(k==="bat"){I.en=clamp(I.en-30,0,100);l56Done(false,"As baterias falharam: energia −30.")}
+ else if(k==="ali"){l56Done(false,"O sinal alienígena se perdeu sem tradução.")}
+ else if(k==="vaz"){I.hull=clamp(I.hull-15,0,100);I.mor=clamp(I.mor-6,0,100);l56Done(false,"Vazamento de ar: casco −15 e a tripulação se assustou.")}
+ else {const r=Math.random()<.5;if(r){I.hull=clamp(I.hull-20,0,100);l56Done(false,"Ninguém decidiu e a tempestade solar danificou os painéis: casco −20.")}else{I.en=clamp(I.en-10,0,100);l56Done(false,"Ninguém decidiu; a tempestade passou com energia −10.")}}}
+A.l56Ast=function(d){const ev=L56.ev;if(!ev||ev.k!=="ast")return;const alt=408+(+d),hit=Math.abs(alt-ev.c)<=ev.r,P=l40Sp(),I=l56S();
+ if(hit){I.hull=clamp(I.hull-25,0,100);l56Done(false,`Manobra para ${alt} km: bem na rota do asteroide! Casco −25.`)}else{P.sci+=5;I.en=clamp(I.en-3,0,100);l56Done(true,`Rota mudada para ${alt} km: o asteroide passou longe. +5 de ciência.`)}};
+A.l56Bat=function(i){const ev=L56.ev;if(!ev||ev.k!=="bat")return;i=+i;if(ev.cells[i]!==1){ev.miss=(ev.miss|0)+1;if(ev.miss>=3)return l56Fail();return}ev.cells[i]=2;
+ if(!ev.cells.includes(1)&&ev.sp>=2){const I=l56S();I.en=100;l56Done(true,"Baterias trocadas a tempo: energia 100%.")}};
+A.l56Ali=function(w){const ev=L56.ev;if(!ev||ev.k!=="ali")return;const P=l40Sp(),I=l56S();if(w===ev.w){P.sci+=15;let ex="";if(I.alien<5&&Math.random()<.35){I.alien++;ex=` Tecnologia alienígena ${I.alien}/5: a estação rende +5% para sempre.`}l56Done(true,`Sinal traduzido: "${ev.w}". +15 de ciência.${ex}`)}else l56Done(false,`Tradução errada ("${w}"). Era "${ev.w}".`)};
+A.l56Vaz=function(i){const ev=L56.ev;if(!ev||ev.k!=="vaz"||Date.now()<ev.show)return;i=+i;const need=ev.seq[ev.got.length];if(i!==need)return l56Fail();ev.got.push(i);if(ev.got.length>=4){const I=l56S();I.hull=clamp(I.hull+5,0,100);l56Done(true,"Válvulas fechadas na ordem certa: vazamento contido, casco +5.")}};
+A.l56Sol=function(o){const ev=L56.ev;if(!ev||ev.k!=="sol")return;const I=l56S();if(o==="rec"){I.en=clamp(I.en-15,0,100);l56Done(true,"Painéis recolhidos: a estação ficou segura (energia −15).")}
+ else{if(Math.random()<.6){const g=Math.round(25e6*(1+l56S().lv.sol));S.money+=g;I.en=100;l56Done(true,`Arriscou e deu certo: a tempestade carregou as baterias e rendeu ${M(g)}.`)}else{I.hull=clamp(I.hull-20,0,100);l56Done(false,"Arriscou e a tempestade danificou os painéis: casco −20.")}}};
+/* relógio das emergências: só roda com a tela aberta */
+setInterval(()=>{try{if(V!=="esp"||document.hidden)return;const P=l40Sp();if(!P.on||P.tab!=="sat"||P.est<1)return;const I=l56S();if(!I.open)return;const now=Date.now();
+ if(!L56.ev){if(!L56.next)L56.next=now+12000;if(now>=L56.next&&!uiModalOpen()){l56NewEv();R(1);try{const sc=document.querySelector('.l56-scene');if(sc){const r=sc.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-120)sc.scrollIntoView({block:'center',behavior:'smooth'})}}catch(e){}}return}
+ const ev=L56.ev;if(ev.k==="bat"){const el=now-ev.t0;if(ev.sp<2&&el>(ev.sp+1)*5000){const free=ev.cells.map((c,i)=>c!==1?i:-1).filter(i=>i>=0);if(free.length){ev.cells[free[ri(0,free.length-1)]]=1}ev.sp++;R(1)}}
+ if(ev.k==="vaz"&&now>=ev.show&&!ev.shown){ev.shown=1;R(1)}
+ if(now>=ev.end){l56Fail();R(1)}}catch(e){}},500);
+setInterval(()=>{try{const ev=L56.ev;const b=document.querySelector(".l56-tm u");if(b&&ev){b.style.width=clamp((ev.end-Date.now())/(ev.end-ev.t0)*100,0,100)+"%"}}catch(e){}},200);
+
+/* ---------- interior da estação (ilustração) ---------- */
+function l56Svg(){const I=l56S(),al=!!L56.ev,lt=I.en<25?"#ff9a6b":"#e8f4ff";
+ const rack=(pts,c)=>`<polygon points="${pts}" fill="${c}" stroke="#8b98a8" stroke-width="1"/>`;
+ return `<svg class="l56-svg" viewBox="0 0 400 250" role="img" aria-label="Interior da estação espacial"><defs>
+ <linearGradient id="l56w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6de"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
+ <linearGradient id="l56wr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#c3cbd4"/><stop offset="1" stop-color="#e9eef3"/></linearGradient>
+ <linearGradient id="l56c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dde3ea"/><stop offset="1" stop-color="#f5f7fa"/></linearGradient>
+ <linearGradient id="l56f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b9c2cc"/><stop offset="1" stop-color="#e3e8ee"/></linearGradient>
+ <radialGradient id="l56e" cx=".4" cy=".35"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".55" stop-color="#1f6fb8"/><stop offset="1" stop-color="#0a2a55"/></radialGradient>
+ <radialGradient id="l56al" cx=".5" cy=".5"><stop offset="0" stop-color="#ff2a2a" stop-opacity="0"/><stop offset="1" stop-color="#ff2a2a" stop-opacity=".55"/></radialGradient></defs>
+ <rect width="400" height="250" fill="#0b1018"/>
+ ${rack("0,0 150,85 150,165 0,250","url(#l56w)")}${rack("400,0 250,85 250,165 400,250","url(#l56wr)")}${rack("0,0 400,0 250,85 150,85","url(#l56c)")}${rack("0,250 400,250 250,165 150,165","url(#l56f)")}
+ ${[0,1,2,3].map(i=>{const t=i/4,x=150*t,y1=85*t,y2=250-85*t;return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#9aa6b4" stroke-width="1.2"/><line x1="${400-x}" y1="${y1}" x2="${400-x}" y2="${y2}" stroke="#9aa6b4" stroke-width="1.2"/>`}).join("")}
+ ${[0,1,2,3].map(i=>{const t=i/4,y=85*t,x1=150*t;return `<line x1="${x1}" y1="${y}" x2="${400-x1}" y2="${y}" stroke="#a9b3bf" stroke-width="1"/><line x1="${x1}" y1="${250-y}" x2="${400-x1}" y2="${250-y}" stroke="#a9b3bf" stroke-width="1"/>`}).join("")}
+ <polygon points="40,40 110,78 110,92 40,62" fill="${lt}" opacity=".9"/><polygon points="360,40 290,78 290,92 360,62" fill="${lt}" opacity=".9"/>
+ <polygon points="14,92 70,118 70,152 14,136" fill="#1c2430" stroke="#5a6676"/><polygon points="18,96 66,119 66,147 18,132" fill="#2f8ff0" opacity=".85"/><polyline points="22,124 32,118 40,126 50,112 62,120" stroke="#7fffb0" stroke-width="1.6" fill="none"/>
+ <polygon points="80,124 128,146 128,170 80,160" fill="#1c2430" stroke="#5a6676"/><polygon points="84,128 124,147 124,166 84,157" fill="#14a37f" opacity=".85"/>
+ <polygon points="386,92 330,118 330,152 386,136" fill="#1c2430" stroke="#5a6676"/><polygon points="382,96 334,119 334,147 382,132" fill="#c0392b" opacity=".8"/><text x="358" y="128" font-size="9" text-anchor="middle" fill="#fff" font-weight="700">DEF</text>
+ <polygon points="20,170 60,180 60,205 20,200" fill="#2a5fa8"/><polygon points="62,182 96,190 96,210 62,206" fill="#f3f3f3" stroke="#bbb"/><polygon points="380,170 340,180 340,205 380,200" fill="#e8a33a"/>
+ <polyline points="0,60 60,92 120,120 150,130" stroke="#f2c14e" stroke-width="3" fill="none"/><polyline points="400,60 340,92 280,120 250,130" stroke="#f2c14e" stroke-width="3" fill="none"/>
+ <path d="M10 228 C 60 200, 100 215, 150 175" stroke="#3a3a3a" stroke-width="2" fill="none"/><path d="M390 228 C 340 205, 300 214, 250 175" stroke="#2f6fd0" stroke-width="2" fill="none"/>
+ <rect x="150" y="85" width="100" height="80" fill="#a9b3bf"/><circle cx="200" cy="125" r="34" fill="#6f7b8a" stroke="#d6dde5" stroke-width="5"/><circle cx="200" cy="125" r="27" fill="#050a14"/>
+ <circle cx="200" cy="141" r="20" fill="url(#l56e)"/><path d="M186 136 q6 -6 12 -2 q4 4 10 1" stroke="#5fd08a" stroke-width="3" fill="none" opacity=".8"/><circle cx="192" cy="110" r="1" fill="#fff"/><circle cx="214" cy="106" r="1" fill="#fff"/><circle cx="206" cy="114" r=".8" fill="#fff"/>
+ <g transform="translate(268 150) rotate(-18)"><ellipse cx="0" cy="0" rx="9" ry="10" fill="#f4f4f4" stroke="#999"/><rect x="-7" y="9" width="14" height="22" rx="5" fill="#f4f4f4" stroke="#999"/><rect x="-4" y="-4" width="8" height="6" rx="2" fill="#f2c14e" opacity=".8"/><rect x="-16" y="12" width="9" height="5" rx="2" fill="#f4f4f4" stroke="#999"/><rect x="7" y="8" width="11" height="5" rx="2" fill="#f4f4f4" stroke="#999" transform="rotate(-30 7 8)"/><rect x="-6" y="30" width="5" height="14" rx="2" fill="#f4f4f4" stroke="#999"/><rect x="1" y="30" width="5" height="12" rx="2" fill="#f4f4f4" stroke="#999" transform="rotate(15 1 30)"/></g>
+ <text x="200" y="80" font-size="7" text-anchor="middle" fill="#56606e" font-family="monospace">NODE 2 · HARMONY</text>
+ ${al?`<rect width="400" height="250" fill="url(#l56al)" class="l56-alarm"/>`:""}
+ </svg>`}
+function l56Bar(ic,n,v,c){return `<div class="l56-mt"><span>${ic} ${n}</span><b>${Math.round(v)}%</b><i class="${c}"><u style="width:${clamp(v,0,100)}%"></u></i></div>`}
+function l56EvBox(){const ev=L56.ev;if(!ev){const r=L56.res;return r&&Date.now()-r.t<9000?`<div class="l56-res ${r.ok?"ok":"bad"}">${r.ok?"✅":"⚠️"} ${esc(r.txt)}</div>`:""}
+ const tm=`<i class="l56-tm"><u></u></i>`;let h="";
+ if(ev.k==="ast")h=`<b>☄️ ASTEROIDE EM ROTA DE COLISÃO</b><small>O radar calcula a passagem a <b>${String(ev.c).replace(".",",")} km ± ${String(ev.r).replace(".",",")} km</b>. A estação está a 408 km. Escolha a nova altitude fora dessa faixa.</small>
+  <div class="l56-band"><em style="left:${clamp((ev.c-ev.r-405)/6*100,0,100)}%;width:${ev.r*2/6*100}%"></em><span style="left:${(408-405)/6*100}%">🛰️</span>${[405,406,407,408,409,410,411].map(x=>`<small style="left:${(x-405)/6*100}%">${x}</small>`).join("")}</div>
+  <div class="l56-opts">${ev.opt.map(d=>`<button class="y" data-a="l56Ast" data-p="${d}">${d>0?"⬆ +":"⬇ "}${d} km<small>${408+d} km</small></button>`).join("")}</div>`;
+ else if(ev.k==="bat")h=`<b>🔋 FALHA NAS BATERIAS</b><small>Toque nas células vermelhas para trocá-las. Outras podem falhar durante o reparo.</small><div class="l56-cells">${ev.cells.map((c,i)=>`<button class="${c===1?"bad":c===2?"new":""}" data-a="l56Bat" data-p="${i}">${c===1?"⚠️":"🔋"}</button>`).join("")}</div>`;
+ else if(ev.k==="ali")h=`<b>👽 SINAL ALIENÍGENA RECEBIDO</b><small>Use a tabela do decodificador e traduza a mensagem antes que o sinal suma.</small><div class="l56-msg">${esc(ev.msg)}</div><div class="l56-key">${ev.key.map(([l,s])=>`<span><i>${s}</i>${l}</span>`).join("")}</div><div class="l56-opts">${ev.opt.map(w=>`<button class="y" data-a="l56Ali" data-p="${w}">${w}</button>`).join("")}</div>`;
+ else if(ev.k==="vaz"){const show=Date.now()<ev.show;h=`<b>💨 VAZAMENTO DE AR</b><small>${show?"Memorize a ordem em que as válvulas piscam…":"Feche as válvulas na mesma ordem em que piscaram."}</small><div class="l56-valv${show?" show":""}">${[0,1,2,3].map(i=>`<button data-a="l56Vaz" data-p="${i}" class="${ev.got.includes(i)?"done":""}" style="--d:${ev.seq.indexOf(i)*.8}s"${show?" disabled":""}>🔧<small>V${i+1}</small></button>`).join("")}</div>`}
+ else h=`<b>☀️ TEMPESTADE SOLAR CHEGANDO</b><small>Recolher os painéis protege a estação. Manter pode carregar as baterias e render dinheiro, mas há 40% de chance de dano.</small><div class="l56-opts two">${B("🛡️ Recolher painéis","l56Sol","rec","g")}${B("⚡ Manter abertos","l56Sol","risk","y")}</div>`;
+ return `<div class="l56-ev ${ev.k}">${tm}${h}</div>`}
+function l56View(){const P=l40Sp(),I=l56S(),o=l56Out(),sel=L56_MOD.find(m=>m[0]===I.sel)||L56_MOD[0],lv=I.lv[sel[0]],c=l56Cost(sel[0]),cap=l56Cap(),used=l56CrewUsed(),eff=Math.round(l56Eff()*100);
+ const spots=[["lab",3,16],["sol",36,2],["def",70,16],["hab",36,74]];
+ const hud=`<div class="l56-hud"><div><small>ÓRBITA</small><b>408 km</b></div><div><small>VELOCIDADE</small><b>7,66 km/s</b></div><div><small>TRIPULAÇÃO</small><b>👨‍🚀 ${used}/${cap}</b></div><div><small>EFICIÊNCIA</small><b>${eff}%</b></div></div>`;
+ const scene=`<div class="l56-scene${L56.ev?" alarm":""}">${l56Svg()}<span class="l56-scan"></span><span class="l56-tag">ISS · ESTAÇÃO ${P.est>=3?"COMPLETA":"MÓDULOS "+P.est+"/3"} · DIA ${S.day}</span>
+  ${spots.map(([k,x,y])=>{const m=L56_MOD.find(z=>z[0]===k);return `<button class="l56-spot${I.sel===k?" on":""}" style="left:${x}%;top:${y}%" data-a="l56Sel" data-p="${k}"><i>${m[1]}</i><b>${m[2].split(" ")[0]}</b><small>Nv ${I.lv[k]}</small></button>`}).join("")}
+  </div>${l56EvBox()}`;
+ const bars=`<div class="l56-bars">${l56Bar("⚡","Energia",I.en,"en")}${l56Bar("🛡️","Casco",I.hull,"hu")}${l56Bar("🙂","Moral",I.mor,"mo")}</div><div class="l56-fix">${B("🔋 Trocar baterias","l56Fix","en","s2",I.en>=100)}${B("🔧 Reparar casco","l56Fix","hull","s2",I.hull>=100)}${B("🎉 Folga","l56Fix","mor","s2",I.mor>=100||I.fol===S.day)}</div>`;
+ const out=`<div class="l56-out"><div><small>🔬 Ciência/dia</small><b>+${o.sci}</b></div><div><small>💰 Renda/dia</small><b>${M(o.inc)}</b></div><div><small>🪖 Força na guerra</small><b>+${String(o.war).replace(".",",")}</b></div><div><small>🗺️ Frentes/batalha</small><b>+${String(o.push).replace(".",",")}</b></div></div>`;
+ const eff2=sel[0]==="lab"?`+${Math.round(2*(1+.25*(I.cr.lab|0))*l56Eff())} de ciência por nível`:sel[0]==="sol"?`+${M(Math.round(15e6*(1+.25*(I.cr.sol|0))*l56Eff()))} por dia por nível`:sel[0]==="def"?`+1,2 de força e +0,4 nas frentes por nível (×eficiência)`:`+1 vaga de astronauta e +2 de moral por dia por nível`;
+ const mod=`<div class="l56-mod"><div class="l56-mh"><span>${sel[1]}</span><div><small>MÓDULO SELECIONADO</small><b>${sel[2]}</b><em>${sel[3]}</em></div><strong>Nv ${lv}/${sel[4]}</strong></div><i class="l56-lv"><u style="width:${lv/sel[4]*100}%"></u></i>
+  <p>${eff2}.${sel[0]!=="hab"?` Cada astronauta aqui dá +25%.`:""}</p>
+  <div class="l56-mr">${sel[0]!=="hab"?`<div class="l56-crew"><small>Astronautas</small><div>${B("−","l56Crew",sel[0]+"|-1","s2",!(I.cr[sel[0]]|0))}<b>👨‍🚀 ${I.cr[sel[0]]|0}</b>${B("+","l56Crew",sel[0]+"|1","s2",used>=cap)}</div></div>`:`<div class="l56-crew"><small>Vagas</small><div><b>👨‍🚀 ${cap}</b></div></div>`}
+  ${B(lv>=sel[4]?"Nível máximo":`⬆️ Melhorar<small>${M(c.m)} · 🔬 ${c.s}</small>`,"l56Up",sel[0],"y",lv>=sel[4]||S.money<c.m||P.sci<c.s)}</div></div>`;
+ const lg=I.log.length?`<div class="l56-log"><small>REGISTRO DE BORDO · ✅ ${I.ok} · ❌ ${I.fail}${I.alien?" · 👽 tecnologia "+I.alien+"/5":""}</small>${I.log.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:"";
+ return `<div class="card l56"><div class="l56-top">${B("⬅ Radar","l56Close","","s2")}<div><small>GESTÃO</small><b>🛰️ Estação Espacial</b></div><span class="l56-sci">🔬 ${P.sci}</span></div>${hud}${scene}${bars}${out}${mod}${lg}<p class="rpg-hint">Enquanto esta tela estiver aberta, emergências acontecem: asteroides, baterias, sinais alienígenas, vazamentos e tempestades solares. Resolver rende ciência, energia e moral; ignorar estraga a estação e baixa a eficiência.</p></div>`}
+{const _sv=l42SatView;l42SatView=function(){let h=_sv.apply(this,arguments);try{const P=l40Sp();if(P.est<1)return h;const I=l56S();
+ if(I.open){const k='<div class="card l42-orc">',i=h.indexOf(k);if(i>=0){const e=l24DivEnd(h,i);if(e>i)return h.slice(0,i)+l56View()+h.slice(e)}return l56View()+h}
+ h=h.replace('<span class="l42-orl">',`<button class="l56-go" data-a="l56Open">🛰️ Gestão da Estação</button><span class="l42-orl">`)}catch(e){console.error("L56",e)}return h}}
+{const _t=A.l40SpTab;A.l40SpTab=function(k){if(k!=="sat"){try{l56S().open=0;L56.ev=null}catch(e){}}return _t.apply(this,arguments)}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 55/g,"versão 56")}catch(e){}return h}}
+
+/* ================= Liga Nacional ÚNICA (servidor) =================
+   Uma só Liga Nacional para todos os jogadores reais: o servidor joga uma rodada a cada 30 min (18 rodadas por temporada).
+   Clubes de jogadores entram no lugar de times da liga sorteados. Prêmios chegam pelo servidor (liga_premio).
+   Para voltar à liga de cada jogador (código "voltar projeto futebol"): trocar L56_LIGA_ON para false. */
+const L56_LIGA_ON=true;
+const L56L={T:null,hist:[],times:null,jogos:null,at:0,busy:0,err:""};
+function l56LP(){if(!S.l56lp||typeof S.l56lp!=="object")S.l56lp={ids:[],ref:0};if(!Array.isArray(S.l56lp.ids))S.l56lp.ids=[];return S.l56lp}
+async function l56LigaLoad(force){if(!L56_LIGA_ON||L56L.busy)return;if(!force&&L56L.at&&Date.now()-L56L.at<60000)return;L56L.busy=1;
+ try{const s=l43Sess()?await l43Tok().catch(()=>null):null,o=s?{tok:s.at}:{};
+  const ts=await l43Fetch("/rest/v1/liga_temp?select=id,rodada,total,proxima,fim,campeao,inicio&order=id.desc&limit=9",o)||[];const T=ts.find(x=>!x.fim)||null;L56L.T=T;L56L.hist=ts.filter(x=>x.fim&&x.campeao);
+  if(T){const [tm,jg]=await Promise.all([l43Fetch("/rest/v1/liga_time?select=slot,user_id,nick,nome,forca,pts,j,v,e,d,gp,gc&temporada=eq."+T.id,o),l43Fetch("/rest/v1/liga_jogo?select=rodada,casa,fora,gc,gf&temporada=eq."+T.id+"&rodada=in.("+[T.rodada,T.rodada+1].filter(x=>x>0).join(",")+")",o)]);L56L.times=tm||[];L56L.jogos=jg||[]}
+  L56L.err="";L56L.at=Date.now()}
+ catch(e){L56L.err=e&&e.net?"Sem conexão com a nuvem agora.":"A Liga Nacional não respondeu.";L56L.at=Date.now()}
+ finally{L56L.busy=0;try{if(document.querySelector("#v .l56-liga"))R(1)}catch(e){}}}
+/* prêmios e resultados do seu clube, pagos uma vez só */
+async function l56Premios(){if(!L56_LIGA_ON)return;const s=await l43Tok().catch(()=>null);if(!s)return;const E=l56LP();
+ const L=await l43Fetch("/rest/v1/liga_premio?select=id,temporada,rodada,valor,txt,tipo&visto=eq.false&order=id",{tok:s.at})||[];let n=0;
+ for(const p of L){if(!E.ids.includes(p.id)){E.ids.push(p.id);E.ids=E.ids.slice(-150);const v=Math.max(0,Math.round(Number(p.valor)||0)),t=S.clubTeam;S.money+=v;if(t)t.cash=(t.cash||0)+v;
+   if(p.tipo==="titulo"){try{if(t)t.ligaTitles=(t.ligaTitles||0)+1;S.st.fut=(S.st.fut||0)+1;L7().ligaWon=true;gain(40)}catch(e){}}
+   try{log("⚽ "+p.txt+(v?" · prêmio "+M(v):"")+".")}catch(e){}n++}
+  try{await l43Fetch("/rest/v1/liga_premio?id=eq."+p.id,{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{visto:true}})}catch(e){}}
+ if(n){try{save()}catch(e){}try{R(1)}catch(e){}}}
+if(L56_LIGA_ON){
+ /* a liga local para de rodar; apostas abertas da liga antiga são devolvidas */
+ {const _ld=ligaDaily;ligaDaily=function(){return}}
+ try{l55FutMerge=function(){return false}}catch(e){}
+ {const _b=betCard;betCard=function(){try{const B_=L18().bet;if(B_&&Array.isArray(B_.open)&&B_.open.length){const back=B_.open.reduce((a,b)=>a+(Number(b.st)||0),0);B_.open=[];if(back>0){S.money+=back;log("🎟️ Apostas da liga antiga devolvidas: "+M(back)+".")}}}catch(e){}return ""}}
+ setTimeout(()=>{try{if(l43Sess())l56Premios().catch(()=>{})}catch(e){}},5000);
+ setInterval(()=>{try{if(l43Sess()&&!document.hidden)l56Premios().catch(()=>{})}catch(e){}},120000);
+ setInterval(()=>{try{if(!document.hidden&&document.querySelector("#v .l56-liga"))l56LigaLoad()}catch(e){}},15000);
+}
+function l56Min(iso){const m=Math.ceil((Date.parse(iso)-Date.now())/6e4);return !(m>0)?"em instantes":m<60?"em ~"+m+" min":"em ~"+Math.round(m/60)+" h"}
+function l56LigaCard(){if(!L56L.at&&!L56L.busy)setTimeout(()=>l56LigaLoad(true),0);else if(Date.now()-L56L.at>60000)setTimeout(()=>l56LigaLoad(),0);
+ const T=L56L.T,me=(l43Sess()||{}).uid,tm=(L56L.times||[]).slice().sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp),byS={};tm.forEach(x=>byS[x.slot]=x);
+ const mine=tm.find(x=>x.user_id&&x.user_id===me),reais=tm.filter(x=>x.user_id).length;
+ const nm=x=>x?esc(x.nome):"?";
+ let st="";if(!l43Sess())st=`<div class="warn">☁️ A Liga Nacional agora é uma só para todos os jogadores. Entre na sua conta (Sistema &gt; Nuvem) e crie seu clube para disputar.</div>`;
+ else if(!S.clubTeam)st=`<div class="warn">⚽ Crie seu clube para entrar na Liga Nacional de todos os jogadores.</div>`;
+ else if(!mine)st=reais>=10?`<div class="warn">🏟️ A liga está cheia de clubes de jogadores nesta temporada. Seu clube entra na próxima.</div>`:`<div class="l56-lst">⏳ Seu clube ${esc(S.clubTeam.name)} entra no lugar de um time sorteado em até 5 minutos.</div>`;
+ if(!T)return C("🏆 Liga Nacional",`<div class="l56-liga">${st}<p class="rpg-hint">${L56L.busy?"🔄 Carregando a Liga Nacional…":L56L.err?esc(L56L.err):"A primeira temporada começa em instantes."}</p>${B("🔄 Atualizar","l56LigaRef","","s2",!!L56L.busy)}</div>`);
+ const nx=L56L.jogos?L56L.jogos.filter(g=>g.rodada===T.rodada+1):[],ls=L56L.jogos?L56L.jogos.filter(g=>g.rodada===T.rodada&&g.gc!=null):[];
+ const myg=mine?nx.find(g=>g.casa===mine.slot||g.fora===mine.slot):null;
+ const head=`<div class="l56-lh"><div><small>LIGA NACIONAL · TODOS OS JOGADORES</small><b>Temporada ${T.id}</b><span>Rodada ${T.rodada}/${T.total} · próxima ${l56Min(T.proxima)}</span></div><div class="l56-lr"><b>${reais}</b><small>clube${reais===1?"":"s"} de jogador</small></div></div><div class="liga-prog"><i style="width:${T.rodada/T.total*100}%"></i><span>Rodada ${T.rodada}/${T.total}</span></div>`;
+ const next=myg?`<div class="liga-next"><small>SEU PRÓXIMO JOGO · RODADA ${T.rodada+1} · ${l56Min(T.proxima).toUpperCase()}</small><b>${nm(byS[myg.casa])} × ${nm(byS[myg.fora])}</b><span>${myg.casa===mine.slot?"🏟️ Em casa":"✈️ Fora de casa"} · força ${mine.forca} × ${(byS[myg.casa===mine.slot?myg.fora:myg.casa]||{}).forca||"?"}</span></div>`:"";
+ const table=`<div class="liga-tb l56-ltb"><div class="liga-row hd"><span>#</span><b>Time</b><span>P</span><span>J</span><span>V-E-D</span><span>SG</span></div>${tm.map((x,p)=>`<div class="liga-row${x.user_id&&x.user_id===me?" me":""}${p===0?" lead":""}"><span>${p+1}</span><b>${x.user_id?"🌐 ":""}${esc(x.nome)}${x.user_id?`<small>${esc(x.nick||"jogador")} · ⚡ ${x.forca}</small>`:""}</b><span><strong>${x.pts}</strong></span><span>${x.j}</span><span>${x.v}-${x.e}-${x.d}</span><span>${x.gp-x.gc}</span></div>`).join("")}</div>`;
+ const last=ls.length?`<h3 class="liga-h3">📋 Rodada ${T.rodada}</h3>${ls.map(g=>{const h=byS[g.casa],a=byS[g.fora],me2=(h&&h.user_id===me)||(a&&a.user_id===me);return `<div class="liga-res${me2?" me":""}"><span>${nm(h)}</span><b>${g.gc} × ${g.gf}</b><span>${nm(a)}</span></div>`}).join("")}`:"";
+ const hist=L56L.hist.length?`<h3 class="liga-h3">🏆 Campeões</h3>${L56L.hist.map(x=>`<div class="it">Temporada ${x.id}: 🏆 ${esc(x.campeao)}</div>`).join("")}`:"";
+ return C(`🏆 Liga Nacional · Temporada ${T.id}`,`<div class="l56-liga">${head}${st}<p class="rpg-hint">Uma só liga para todos: 10 clubes, turno e returno (18 rodadas), uma rodada a cada 30 minutos, jogada pelo servidor mesmo com o jogo fechado. Clubes de jogadores (🌐) entram no lugar de times sorteados. Vitória ${M(LIGA_PZ.w)}, empate ${M(LIGA_PZ.d)}; no fim, 1º ${M(LIGA_FINAL[0])}, 2º ${M(LIGA_FINAL[1])}, 3º ${M(LIGA_FINAL[2])}.</p>${next}${table}${last}${hist}<div class="l7-row">${B("🔄 Atualizar","l56LigaRef","","s2",!!L56L.busy)}</div></div>`)}
+A.l56LigaRef=function(){l56LigaLoad(true);if(l43Sess())l56Premios().catch(()=>{})};
+if(L56_LIGA_ON){const _lc=ligaCard;ligaCard=function(){try{return l56LigaCard()}catch(e){console.error("L56 liga",e);return _lc.apply(this,arguments)}}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
