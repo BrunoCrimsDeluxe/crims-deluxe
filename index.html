@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v51</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v52</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -2887,6 +2887,70 @@ body:has(#uim:not([hidden])) #l21-fab{display:none}
 /* telas estreitas (320 px): decks prontos quebram linha em vez de vazar */
 @media (max-width:359px){.mc-dk{flex-wrap:wrap}.mc-dk>div{min-width:0;flex:1 1 60%}.mc-dk button{flex:1 1 40%}}
 .l50-nk{gap:8px;flex-wrap:wrap}
+/* ---- Lote 52 ---- */
+/* Favela: dica para virar Dono */
+.l52-fhint{display:flex;flex-direction:column;gap:4px;border:1px dashed #6b5a2e}.l52-fhint small{color:#b8ad92}
+/* Todas as contas */
+.l52-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.l52-kpi>div{background:#121a27;border:1px solid #273449;border-radius:12px;padding:8px 10px;min-width:0}
+.l52-kpi small{display:block;font-size:11px;color:#93a3b8}.l52-kpi b{display:block;font-size:15px;color:#f3d27a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l52-tools{display:flex;gap:8px}.l52-tools button:first-child{flex:1}.l52-tools button:last-child{width:52px!important;flex:none}
+.l52-sort{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:2px;scrollbar-width:none}.l52-sort::-webkit-scrollbar{display:none}
+.l52-sort button{flex:none;width:auto!important;padding:6px 10px!important;font-size:12px!important;border-radius:999px!important}
+.l52-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+.l52-acc{display:flex!important;align-items:center;gap:10px;width:100%!important;text-align:left;padding:10px!important;border-radius:14px!important;background:linear-gradient(135deg,#161f2e,#111723)!important;border:1px solid #2a3850!important;color:#e9eef6!important;min-height:0!important}
+.l52-acc:active{transform:scale(.99)}
+.l52-av{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#0b0f17;background:var(--c)}
+.l52-av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#3ddc84;border:2px solid #111723}
+.l52-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.l52-nm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l52-nm small{font-size:11.5px;color:#9fb0c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l52-nm .l52-mt{color:#7f8ea3}
+.l52-me{font-style:normal;font-size:10px;background:#f0b43c;color:#111;border-radius:6px;padding:1px 5px;vertical-align:middle}
+.l52-val{flex:none;text-align:right;display:flex;flex-direction:column;max-width:42%}
+.l52-val b{font-size:14px;color:#6ee7a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l52-val small{font-size:10.5px;color:#8e9db1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.pc .l52-kpi{grid-template-columns:repeat(4,1fr)}body.pc .l52-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Delegacia */
+.l52-dtabs{position:sticky;top:0;z-index:3}
+.l52-del .l17-cell{padding:14px;border-radius:16px}
+.l52-heat{display:block;height:7px;border-radius:6px;background:#2a3140;overflow:hidden;margin-top:6px;width:100%}
+.l52-heat i{display:block;height:100%;background:linear-gradient(90deg,#3ddc84,#f0b43c,#ff5a5a);border-radius:6px}
+.l52-del .l17-dbt{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.l52-del .l17-dbt>div{display:flex!important;flex-direction:column;gap:6px;padding:12px!important;border-radius:14px!important;border:1px solid #2c3a52;background:#141c2a;min-width:0}
+.l52-del .l17-dbt>div:nth-child(1){border-top:3px solid #5fd0a0}.l52-del .l17-dbt>div:nth-child(2){border-top:3px solid #f0b43c}
+.l52-del .l17-dbt>div:nth-child(3){grid-column:1/-1;border-top:3px solid #c08cff}
+.l52-del .l17-dbt b{font-size:14px}.l52-del .l17-dbt small{flex:1;font-size:11.5px;line-height:1.35;color:#a9b6c8}
+.l52-del .l17-dbt button{width:100%!important;margin-top:auto}
+.l52-shift .l23-kv{grid-template-columns:repeat(3,minmax(0,1fr))}
+.l52-lad{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.l52-lad>div{display:grid!important;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px!important;border-radius:12px!important;border:1px solid #2a3547;background:#131a26;min-width:0;position:relative}
+.l52-lad>div>span{grid-row:1/3;width:34px;text-align:center;font-size:17px;letter-spacing:-5px;white-space:nowrap;overflow:hidden}
+.l52-lad>div>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l52-lad>div>small{font-size:10.5px;color:#93a3b8;line-height:1.3}
+.l52-lad>div.done{border-color:#2f6b4e;background:#11221a}.l52-lad>div.done::after{content:"✓";position:absolute;top:4px;right:8px;color:#3ddc84;font-weight:800;font-size:12px}
+.l52-lad>div.cur{border:2px solid #f0b43c;background:linear-gradient(135deg,#2a2210,#161b26);box-shadow:0 0 12px #f0b43c33}
+.l52-lad>div.nx{border-style:dashed;border-color:#6aa8ff}
+.l52-lad>div.lk{opacity:.55}
+body.pc .l52-lad{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Briga de bar */
+.l52-bf{position:fixed;inset:0;z-index:9500;background:#000b;display:grid;place-items:center;padding:16px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.l52-bfx{width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(160deg,#2a1a10,#151018);border:2px solid #f0b43c;border-radius:18px;padding:16px;color:#f3ead8;box-shadow:0 10px 40px #000a}
+body.pc .l52-bfx{max-width:560px;padding:22px}
+.l52-bfh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.l52-bfh span{font-size:26px}.l52-bfh b{font-size:19px;flex:1}.l52-bfh em{font-style:normal;font-size:13px;color:#f3d27a}
+.l52-bfx p{margin:6px 0;font-size:14px;line-height:1.4}.l52-bfx small{display:block;color:#c8b9a0;font-size:12px;line-height:1.4}
+.l52-pz{background:#3a2a10;border-radius:10px;padding:8px 10px}.l52-pz b{color:#6ee7a8}
+.l52-bfb{display:flex;gap:10px;margin-top:12px}.l52-bfb button{flex:1;width:auto!important;padding:12px 8px!important;font-size:15px!important}
+.l52-bfb.big button{padding:18px 8px!important;font-size:18px!important;border-radius:14px!important}
+.l52-ring{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0}
+.l52-f{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:10px 6px;border-radius:14px;background:#0006;transition:transform .08s}
+.l52-f span{font-size:46px;line-height:1}.l52-f b{font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l52-f small{font-size:11px;color:#c8b9a0}
+.l52-f.hit{animation:l52hit .25s}.l52-f.wind{background:#5a1a1a;animation:l52sh .2s infinite}.l52-f.stun{background:#1a3a5a}
+.l52-vs{font-weight:900;font-size:18px;color:#f3d27a}
+.l52-hp{display:block;width:100%;height:8px;border-radius:6px;background:#0008;overflow:hidden}.l52-hp i{display:block;height:100%;transition:width .15s}.l52-hp.g i{background:#3ddc84}.l52-hp.r i{background:#ff5a5a}
+.l52-msg{min-height:22px;text-align:center;font-weight:700}.l52-msg.warn{color:#ff8a5a}
+.l52-res{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.l52-res span{font-size:54px}.l52-res b{font-size:19px}.l52-res.ok b{color:#6ee7a8}.l52-res.ko b{color:#ff7a7a}.l52-res button{width:100%!important;margin-top:8px}
+@keyframes l52hit{0%{transform:translateX(0)}30%{transform:translateX(-6px) scale(.96)}60%{transform:translateX(5px)}100%{transform:none}}
+@keyframes l52sh{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.l52-f.hit,.l52-f.wind{animation:none}}
+.l52-nm b{display:flex;align-items:center;gap:6px;min-width:0}.l52-nm .l52-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.l52-me{flex:none}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12567,7 +12631,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v51"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v52"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -13147,6 +13211,117 @@ A.l51Reset=async function(u){if(!l49Adm())return toast("🔒 Área administrativ
 try{ADMIN_ACTIONS.add("l51Reset")}catch(e){}
 {const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);if(L49.save)h=h.replace('<div class="l50-nk">','<div class="l50-nk">'+B("🧨 Resetar conta","l51Reset",u,""));else if(L49.sel&&!L49.busy)h=h.replace(/(<p class="rpg-hint">Essa conta ainda não tem save na nuvem\.<\/p>)/,'$1<div class="l50-nk">'+B("🧨 Resetar conta","l51Reset",u,"")+'</div>');return h}}
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 50/g,"versão 51")}catch(e){}return h}}
+
+/* ===== LOTE 52 (2026-12-05): admin dá dinheiro e zera FII, contas com layout novo, menus,
+   Favela com cartão próprio, Delegacia com layout novo e briga de bar na boate ===== */
+
+/* 1. MENUS: O.A.B. e Guerra online em Gestão do País, Programa Espacial em Negócios, Favela em Serviços */
+try{const G=id=>HOME_GROUPS.find(x=>x.id===id),cri=G("cri"),imp=G("imp"),cit=G("cit");
+ const take=k=>{for(const g of HOME_GROUPS){const i=g.cards.findIndex(c=>c[0]===k);if(i>=0)return g.cards.splice(i,1)[0]}return null};
+ const oab=take("oab"),ggo=take("ggo"),esp=take("esp");
+ if(cit){if(oab)cit.cards.push(oab);if(ggo)cit.cards.push(ggo)}
+ if(imp&&esp)imp.cards.push(esp);
+ if(cri&&!cri.cards.some(c=>c[0]==="fav")){const i=cri.cards.findIndex(c=>c[0]==="acoes");cri.cards.splice(i>=0?i+1:0,0,["fav","🏘️","Favela","Dono, bandidos, lojinha e armas"])}
+ HOME_PARENT.oab="cit";HOME_PARENT.ggo="cit";HOME_PARENT.esp="imp";HOME_PARENT.fav="cri";
+ if(typeof HOME_TITLES==="object")HOME_TITLES.fav=["🏘️","Favela"];
+ if(cit)cit.desc="Cidades, vizinhos, governo, O.A.B. e guerra";
+}catch(e){console.error("L52 menus",e)}
+
+/* 2. FAVELA: sai de Roubos e ganha tela própria */
+function l52Cut(h,cls){const s=h.indexOf('<div class="card '+cls);if(s<0)return [h,""];const e=l24DivEnd(h,s);if(e<=s)return [h,""];return [h.slice(0,s)+h.slice(e),h.slice(s,e)]}
+{const _a=VW.acoes;VW.acoes=function(){let h=_a.apply(this,arguments);try{h=l52Cut(h,"l30-fav")[0];h=l52Cut(h,"l36-fav")[0]}catch(e){console.error("L52 acoes",e)}return h}}
+VW.fav=function(){let fav="",mgr="";try{fav=l52Cut(l30RoubosCards(),"l30-fav")[1]}catch(e){console.error("L52 favela",e)}
+ try{if(l36Dono())mgr=l36FavMgr()}catch(e){console.error("L52 morro",e)}
+ const hint=l36Dono()?"":`<div class="card l52-fhint"><b>👑 Gestão do morro</b><small>Vire o Dono da favela (Golpe de estado, precisa de gangue) para contratar bandidos, abrir a lojinha e comprar armas.</small></div>`;
+ return fav+mgr+hint};
+try{if(!NAV.some(n=>n[0]==="fav"))NAV.push(["fav","🏘️","Favela"])}catch(e){}
+
+/* 3. ADMIN: inserir dinheiro e zerar FII */
+A.l52Money=async function(u){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");
+ const v=await uiShow({title:"💵 Inserir dinheiro",msg:"Quanto dinheiro colocar na conta de "+l49Name(u)+"? (valor em R$)",input:true,kb:"num",def:"100000",ok:"Inserir"});if(v==null)return;
+ const n=l49Num(v);if(n==null||n<=0)return toast("Digite um valor maior que zero.");await l49Send(u,"add","money",Math.round(n),"dinheiro +"+M(Math.round(n)))};
+A.l52Fii=async function(u){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");const o=L49.save&&L49.save.o;
+ if(!await uiConfirm("Zerar o fundo imobiliário (FII) de "+l49Name(u)+"? O valor aplicado"+(o&&o.fii?" ("+M(o.fii.principal||0)+")":"")+" e os rendimentos somem."))return;
+ await l49Send(u,"set","fii",{principal:0,earned:0,lastPaidDay:(o&&o.day)||1},"FII zerado")};
+["l52Money","l52Fii","l52Sort"].forEach(k=>{try{ADMIN_ACTIONS.add(k)}catch(e){}});
+{const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);if(!L49.save)return h;try{
+ h=h.replace('<div class="l50-nk">','<div class="l50-nk">'+B("💵 Inserir dinheiro","l52Money",u,"g"));
+ h=h.replace(/(<b>FII<\/b><em>[^<]*<\/em>)/,'$1'+B("Zerar","l52Fii",u,"s2"))}catch(e){}return h}}
+
+/* 4. ADMIN: layout novo de Todas as contas */
+const L52={sort:"nw"};try{if(typeof HOME_TITLES==="object")HOME_TITLES.admc=["👥","Contas dos jogadores"]}catch(e){}
+A.l52Sort=function(k){L52.sort=["nw","day","rec","nome"].includes(k)?k:"nw"};
+function l52Nw(r){return Number(r.stats&&r.stats.nw!=null?r.stats.nw:r.money)||0}
+function l52Ago(iso){const m=(Date.now()-Date.parse(iso))/6e4;if(!(m>=0))return "";if(m<10)return "agora";if(m<60)return Math.round(m)+" min";if(m<1440)return Math.round(m/60)+" h";return Math.round(m/1440)+" d"}
+function l52Col(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return ["#f0b43c","#5fd0a0","#6aa8ff","#ff7a7a","#c08cff","#ffa15f","#4fd1d9","#e070b0"][h%8]}
+{const _v=VW.admc;VW.admc=function(){if(!l49Adm()||L49.sel||!L49.list||L49.err)return _v.apply(this,arguments);
+ const me=(l43Sess()||{}).uid,q=L49.q.toLowerCase();let L=L49.list.filter(r=>!q||l49Name(r.user_id).toLowerCase().includes(q));
+ const sorts={nw:(a,b)=>l52Nw(b)-l52Nw(a),day:(a,b)=>(b.day|0)-(a.day|0),rec:(a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at),nome:(a,b)=>l49Name(a.user_id).localeCompare(l49Name(b.user_id))};L=L.slice().sort(sorts[L52.sort]||sorts.nw);
+ const all=L49.list,act=all.filter(r=>Date.now()-Date.parse(r.updated_at)<864e5).length,tot=all.reduce((a,r)=>a+Math.max(0,l52Nw(r)),0),top=all.slice().sort(sorts.nw)[0];
+ const kpi=`<div class="l52-kpi"><div><small>Contas</small><b>${f(all.length)}</b></div><div><small>Ativas (24 h)</small><b>${f(act)}</b></div><div><small>Patrimônio total</small><b>${M(tot)}</b></div><div><small>Mais rico</small><b>${top?esc(l49Name(top.user_id).replace(/ \(você\)$/,"")):"—"}</b></div></div>`;
+ const tools=`<div class="l52-tools">${B("🔎 "+(q?esc(L49.q):"Procurar"),"l49Find","",q?"y":"s2")}${B("🔄","l49Ref","","s2",!!L49.busy)}</div><div class="l52-sort">${[["nw","💎 Patrimônio"],["day","📅 Dia"],["rec","🕒 Recentes"],["nome","🔤 Nome"]].map(x=>B(x[1],"l52Sort",x[0],L52.sort===x[0]?"y":"s2")).join("")}</div>`;
+ const rows=L.length?L.map((r,i)=>{const nm=l49Name(r.user_id).replace(/ \(você\)$/,""),ago=l52Ago(r.updated_at),on=ago==="agora",st=r.stats||{};
+  return `<button class="l52-acc l49-acc" data-a="l49Open" data-p="${r.user_id}"><span class="l52-av" style="--c:${l52Col(r.user_id)}">${esc((nm.trim()[0]||"?").toUpperCase())}${on?'<i></i>':""}</span>
+  <div class="l52-nm"><b><span class="l52-n">${esc(nm)}</span>${r.user_id===me?'<em class="l52-me">você</em>':""}</b><small>📅 dia ${f(r.day)} · ⭐ nível ${f(r.lv)}${st.gn?" · 🕶️ "+esc(st.gn):""}</small><small class="l52-mt">${on?"🟢 jogando agora":"salvo há "+ago} · ${esc(r.client_ver||"?")}</small></div>
+  <div class="l52-val"><small>Patrimônio</small><b>${M(l52Nw(r))}</b><small>💵 ${M(Number(r.money)||0)}</small></div></button>`}).join(""):`<p class="rpg-hint">Nenhuma conta com "${esc(L49.q)}".</p>`;
+ return `<div class="card l52-accs"><h2>👥 Todas as contas</h2>${kpi}${tools}<div class="l52-list">${rows}</div><small class="rpg-hint">Toque numa conta para ver patrimônio, banco, fábricas, propriedades e mudar o que quiser.</small></div>`}}
+
+/* 5. DELEGACIA: layout novo de Cela e fiança e Carreira policial */
+{const _d=VW.del;VW.del=function(){let h=_d.apply(this,arguments);try{const L=L23(),t=L.cop.on?"pol":(L.dtab||"cela");
+ if(t==="cela"){const heat=Math.max(0,Math.min(100,Math.round(S.heat||0)));
+  h=h.replace(/(<div class="l17-cell[^"]*">[\s\S]*?<em>[^<]*<\/em>)/,`$1<span class="l52-heat" title="Procurado"><i style="width:${heat}%"></i></span>`);
+  h=h.replace('<div class="card l17-del">','<div class="card l17-del l52-del">')}
+ else{let seen=0,k=0;h=h.replace(/<div class="l23-lad">([\s\S]*?)<\/div><\/div>/,(m,inner)=>{const cur=(inner.match(/<div class="(cur|)">/g)||[]).findIndex(x=>/cur/.test(x));
+   const out=inner.replace(/<div class="(cur|)">/g,(mm,c)=>{const i=k++;const cls=i<cur?"done":i===cur?"cur":i===cur+1?"nx":"lk";return `<div class="${cls}">`});
+   return `<div class="l23-lad l52-lad">${out}</div></div>`});
+  h=h.replace('<div class="card l23-shift">','<div class="card l23-shift l52-shift">')}
+ h=h.replace('<div class="l23-tabs">','<div class="l23-tabs l52-dtabs">')}catch(e){console.error("L52 del",e)}return h}}
+
+/* 6. BOATE: briga de bar aleatória ao entrar (prêmio R$ 25 mil) */
+const L52_BF_PRIZE=25000,L52_BF_CH=.35;
+const L52_RIV=[["🦍","Brutamontes"],["🧔","Barbudo Nervoso"],["💪","Marombeiro"],["🤬","Bêbado Bravo"],["🥊","Ex-lutador"]];
+let L52BF=null;
+function l52Bf(){S.l52=S.l52||{};return S.l52}
+{const wrap=k=>{const _f=A[k];A[k]=function(){const b=JSON.stringify(S.club||null);const r=_f.apply(this,arguments);try{if(S.club&&JSON.stringify(S.club)!==b){const D=l52Bf();if(D.bf!==S.day&&!L52BF&&Math.random()<L52_BF_CH){D.bf=S.day;setTimeout(()=>l52BfOpen(),700)}}}catch(e){}return r}};wrap("ncenter");wrap("ocenter")}
+function l52BfOpen(){if(L52BF)return;const rv=L52_RIV[ri(0,L52_RIV.length-1)];
+ const el=document.createElement("div");el.className="l52-bf";el.setAttribute("role","dialog");el.setAttribute("aria-label","Briga de bar");document.body.appendChild(el);
+ L52BF={el,rv,st:"ask",me:100,op:100,ph:"idle",t:0,next:0,stun:0,cd:0,dodge:0,msg:"",t0:0,iv:0,hits:0};
+ el.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-bf]");if(!b||b.disabled)return;e.preventDefault();l52BfAct(b.dataset.bf)});
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-bf]");if(b&&e.detail===0)l52BfAct(b.dataset.bf)});
+ l52BfDraw()}
+function l52BfAct(a){const G=L52BF;if(!G)return;const now=performance.now();
+ if(a==="go"){G.st="fight";G.t0=now;G.next=now+900+Math.random()*700;G.msg="Briga! Soque e esquive quando ele armar o golpe.";G.iv=setInterval(l52BfStep,50);return l52BfDraw()}
+ if(a==="run"){l52BfEnd("run");return}
+ if(a==="close"){clearInterval(G.iv);G.el.remove();L52BF=null;try{R(1)}catch(e){}return}
+ if(G.st!=="fight")return;
+ if(a==="soco"){if(now<G.cd||now<G.dodge)return;G.cd=now+550;const stun=now<G.stun;
+  if(!stun&&G.ph==="idle"&&Math.random()<.35){G.msg="🛡️ "+G.rv[1]+" bloqueou!"}else{const d=Math.round((6+Math.random()*3)*(stun?2:1));G.op=Math.max(0,G.op-d);G.hits++;G.msg=(stun?"💥 Contra-ataque! ":"👊 Acertou! ")+"−"+d}
+  G.fx="op";if(G.op<=0)return l52BfEnd("win")}
+ if(a==="esq"){if(now<G.dodge)return;G.dodge=now+400;if(G.ph==="wind"){G.ph="idle";G.next=now+900+Math.random()*800;G.stun=now+900;G.msg="💨 Esquivou! Ele ficou aberto: soque agora!"}else G.msg="💨 Esquivou do nada…"}
+ l52BfDraw()}
+function l52BfStep(){const G=L52BF;if(!G||G.st!=="fight")return;if(document.hidden){G.next+=50;G.t0+=50;return}const now=performance.now();
+ if(G.ph==="idle"&&now>=G.next&&now>=G.stun){G.ph="wind";G.wend=now+700;G.msg="⚠️ "+G.rv[1]+" vai bater! Esquive!"}
+ else if(G.ph==="wind"&&now>=G.wend){const d=Math.round(14+Math.random()*8);G.me=Math.max(0,G.me-d);G.ph="idle";G.next=now+900+Math.random()*800;G.msg="🤕 Levou um soco: −"+d;G.fx="me";if(G.me<=0)return l52BfEnd("lose")}
+ if(now-G.t0>45000)return l52BfEnd("draw");
+ l52BfDraw()}
+function l52BfEnd(k){const G=L52BF;if(!G)return;clearInterval(G.iv);G.st="end";G.res=k;
+ if(k==="win"){S.money+=L52_BF_PRIZE;S.res=(S.res||0)+5;try{gain(10)}catch(e){}log("🍺 Briga de bar: você venceu "+G.rv[1]+"! +"+M(L52_BF_PRIZE)+" e +5 de respeito.");l52Bf().bfw=(l52Bf().bfw||0)+1}
+ else if(k==="lose"){S.hp=Math.max(5,(S.hp||0)-15);S.en=Math.max(0,(S.en||0)-10);log("🍺 Briga de bar: "+G.rv[1]+" te derrubou. −15 de vida e −10 de energia.")}
+ else if(k==="draw")log("🍺 Briga de bar: o segurança separou a briga.");
+ else log("🍺 Você saiu de fininho da briga de bar.");
+ try{save()}catch(e){}
+ if(k==="run"){clearInterval(G.iv);G.el.remove();L52BF=null;try{R(1)}catch(e){}return}
+ l52BfDraw()}
+function l52BfDraw(){const G=L52BF;if(!G)return;const now=performance.now(),bar=(v,c)=>`<span class="l52-hp ${c}"><i style="width:${v}%"></i></span>`;
+ let body;
+ if(G.st==="ask")body=`<div class="l52-bfh"><span>🍺</span><b>Briga de bar!</b></div><p>${G.rv[0]} <b>${G.rv[1]}</b> esbarrou em você e derramou sua bebida. Ele quer briga.</p><p class="l52-pz">Vencer: <b>${M(L52_BF_PRIZE)}</b> e +5 de respeito</p><small>Toque em 👊 Socar para bater. Quando ele armar o golpe (⚠️), toque em 💨 Esquivar e contra-ataque.</small><div class="l52-bfb"><button class="s2" data-bf="run">🚪 Sair de fininho</button><button class="r" data-bf="go">👊 Brigar</button></div>`;
+ else if(G.st==="fight"){const wind=G.ph==="wind",left=Math.max(0,45-Math.floor((now-G.t0)/1000));
+  body=`<div class="l52-bfh"><span>🍺</span><b>Briga de bar</b><em>⏱️ ${left}s</em></div>
+  <div class="l52-ring"><div class="l52-f me${G.fx==="me"?" hit":""}"><span>🧍</span><b>Você</b>${bar(G.me,"g")}<small>${G.me}</small></div><div class="l52-vs">${wind?"⚠️":"VS"}</div><div class="l52-f op${wind?" wind":""}${now<G.stun?" stun":""}${G.fx==="op"?" hit":""}"><span>${G.rv[0]}</span><b>${G.rv[1]}</b>${bar(G.op,"r")}<small>${G.op}</small></div></div>
+  <p class="l52-msg${wind?" warn":""}">${esc(G.msg)}</p><div class="l52-bfb big"><button class="s2" data-bf="esq">💨 Esquivar</button><button class="r" data-bf="soco"${now<G.cd?" disabled":""}>👊 Socar</button></div>`;G.fx=""}
+ else{const w=G.res==="win",d=G.res==="draw";body=`<div class="l52-res ${w?"ok":d?"":"ko"}"><span>${w?"🏆":d?"🤝":"🤕"}</span><b>${w?"Você venceu a briga!":d?"O segurança separou a briga":"Você perdeu a briga"}</b><p>${w?"+"+M(L52_BF_PRIZE)+" · +5 de respeito · +10 XP":d?"Ninguém ganhou nada.":"−15 de vida e −10 de energia."}</p><button class="g" data-bf="close">Continuar</button></div>`}
+ G.el.innerHTML=`<div class="l52-bfx">${body}</div>`}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 51/g,"versão 52")}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
