@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v52</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v53</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -2951,6 +2951,8 @@ body.pc .l52-bfx{max-width:560px;padding:22px}
 @keyframes l52sh{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.l52-f.hit,.l52-f.wind{animation:none}}
 .l52-nm b{display:flex;align-items:center;gap:6px;min-width:0}.l52-nm .l52-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.l52-me{flex:none}
+.l53-fii{display:flex;gap:6px;padding:4px 0 8px 32px;border-bottom:1px solid #222c38}
+.l53-fii button{flex:1;width:auto!important;padding:8px 6px!important;font-size:12.5px!important;white-space:nowrap}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12631,7 +12633,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v52"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v53"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -13322,6 +13324,51 @@ function l52BfDraw(){const G=L52BF;if(!G)return;const now=performance.now(),bar=
  else{const w=G.res==="win",d=G.res==="draw";body=`<div class="l52-res ${w?"ok":d?"":"ko"}"><span>${w?"🏆":d?"🤝":"🤕"}</span><b>${w?"Você venceu a briga!":d?"O segurança separou a briga":"Você perdeu a briga"}</b><p>${w?"+"+M(L52_BF_PRIZE)+" · +5 de respeito · +10 XP":d?"Ninguém ganhou nada.":"−15 de vida e −10 de energia."}</p><button class="g" data-bf="close">Continuar</button></div>`}
  G.el.innerHTML=`<div class="l52-bfx">${body}</div>`}
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 51/g,"versão 52")}catch(e){}return h}}
+
+/* ===== LOTE 53 (2026-12-05): alterações do admin valem NA HORA no servidor; FII do jogador: inserir, retirar, zerar =====
+   O servidor aplica cada ordem direto no save da nuvem (gatilho saves_l53_admin) e marca l53a = última ordem aplicada.
+   O jogo do jogador só copia as ordens novas (id > S.l53a) para o aparelho, para não mandar de volta um save sem elas. */
+let L53_BUSY=0,L53_T=0;
+l49Cmds=async function(){if(L53_BUSY||!l43Sess())return;L53_BUSY=1;L53_T=Date.now();try{const s=await l43Tok();if(!s)return;
+ const has=Number.isFinite(+S.l53a)&&S.l53a!==null&&S.l53a!==undefined;
+ const q=has?"&id=gt."+(+S.l53a):"&aplicado_at=is.null";
+ const L=(await l43Fetch("/rest/v1/adm_cmd?select=id,op,path,v,aplicado_at&alvo=eq."+s.uid+q+"&order=id",{tok:s.at})||[]).filter(c=>c.path!=="l51_reset");
+ let mx=has?+S.l53a:0;
+ if(!has){try{const last=await l43Fetch("/rest/v1/adm_cmd?select=id&alvo=eq."+s.uid+"&order=id.desc&limit=1",{tok:s.at})||[];if(last[0])mx=Math.max(mx,+last[0].id)}catch(e){}}
+ const ok=[];L.forEach(c=>{try{if(l49SetPath(S,c.path,c.op,c.v))ok.push(c)}catch(e){}mx=Math.max(mx,+c.id)});
+ const changed=!has||mx!==+S.l53a;S.l53a=mx;
+ if(!changed&&!L.length)return;
+ try{save()}catch(e){}
+ if(ok.length){try{log("🛡️ O administrador ajustou sua conta ("+ok.length+" alteraç"+(ok.length>1?"ões":"ão")+").")}catch(e){}try{toast("🛡️ O administrador ajustou sua conta.")}catch(e){}}
+ const pend=L.filter(c=>!c.aplicado_at);if(pend.length){try{await l43Fetch("/rest/v1/adm_cmd?id=in.("+pend.map(c=>c.id).join(",")+")",{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{aplicado_at:new Date().toISOString()}})}catch(e){}}
+ try{R(1)}catch(e){}}catch(e){}finally{L53_BUSY=0}};
+/* antes de cada envio para a nuvem, copia as ordens novas (no máximo a cada 15 s) */
+{const _u=l43Up;l43Up=async function(){try{if(Date.now()-L53_T>15000)await l49Cmds()}catch(e){}return _u.apply(this,arguments)}}
+setInterval(()=>{try{if(l43Sess()&&!document.hidden)l49Cmds()}catch(e){}},30000);
+/* painel do admin: mensagens e ordens já aplicadas no servidor */
+l49Send=async function(u,op,path,v,label){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");const s=await l43Tok().catch(()=>null);if(!s)return;
+ try{await l43Fetch("/rest/v1/adm_cmd",{m:"POST",tok:s.at,h:{"Prefer":"return=minimal"},b:{alvo:u,op,path,v}});toast("✅ Feito na hora: "+label+".");
+  if(s.uid===u){L53_T=0;await l49Cmds()}await l49LoadOne(u)}
+ catch(e){toast("⚠️ "+(/row-level|42501|permission/i.test(String(e.message))?"O servidor não reconhece esta conta como administrador.":String(e.message||"Erro")))}};
+{const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);if(!L49.save)return h;try{
+ h=h.replace(/<button[^>]*data-a="l52Money"[^>]*>[^<]*<\/button>/,"");
+ h=h.replace(/<button[^>]*data-a="l52Fii"[^>]*>[^<]*<\/button>/,"");
+ h=h.replace(/(<b>FII<\/b><em>[^<]*<\/em>(?:<span[^>]*><\/span>)?<\/div>)/,'$1<div class="l53-fii">'+B("➕ Inserir","l53FiiAdd",u,"g")+B("➖ Retirar","l53FiiSub",u,"s2")+B("🗑️ Zerar","l52Fii",u,"s2")+'</div>');
+ h=h.replace(/O jogo do jogador aplica cada ordem uma vez, quando abrir \(ou em até 2 minutos se estiver jogando\), e manda o save novo para a nuvem\./,"Cada alteração vale na hora, direto no servidor. Se o jogador estiver jogando, o jogo dele recebe em até 30 segundos.");
+ (L49.cmds||[]).forEach(c=>{if(c.srv_at)h=h.replace(new RegExp('<span>⏳ ('+c.path.replace(/[.]/g,"\\.")+' )'),'<span>✅ $1')});
+ (L49.cmds||[]).forEach(c=>{if(c.srv_at)h=h.replace(new RegExp('<button[^>]*data-a="l49Cancel" data-p="'+c.id+'"[^>]*>[^<]*</button>'),"")});
+}catch(e){console.error("L53 det",e)}return h}}
+/* o painel busca srv_at junto com as ordens */
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(/^\/rest\/v1\/adm_cmd\?select=/.test(path)&&/aplicado_at/.test(path.split("&")[0])&&!/srv_at/.test(path))path=path.replace(/^(\/rest\/v1\/adm_cmd\?select=[^&]*)/,"$1,srv_at")}catch(e){}return _f.call(this,path,o)}}
+function l53FiiCur(){const o=L49.save&&L49.save.o;return Number(o&&o.fii&&o.fii.principal)||0}
+A.l53FiiAdd=async function(u){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");
+ const v=await uiShow({title:"🏢 Inserir no fundo imobiliário",msg:"Quanto colocar no FII de "+l49Name(u)+"? Hoje tem "+M(l53FiiCur())+".",input:true,kb:"num",def:"100000",ok:"Inserir"});if(v==null)return;
+ const n=l49Num(v);if(n==null||n<=0)return toast("Digite um valor maior que zero.");await l49Send(u,"add","fii.principal",Math.round(n),"FII +"+M(Math.round(n)))};
+A.l53FiiSub=async function(u){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");const cur=l53FiiCur();if(cur<=0)return toast("O FII desse jogador já está zerado.");
+ const v=await uiShow({title:"🏢 Retirar do fundo imobiliário",msg:"Quanto retirar do FII de "+l49Name(u)+"? Hoje tem "+M(cur)+".",input:true,kb:"num",def:String(Math.round(cur)),ok:"Retirar"});if(v==null)return;
+ let n=l49Num(v);if(n==null||n<=0)return toast("Digite um valor maior que zero.");n=Math.min(Math.round(n),Math.round(cur));await l49Send(u,"add","fii.principal",-n,"FII −"+M(n))};
+["l53FiiAdd","l53FiiSub"].forEach(k=>{try{ADMIN_ACTIONS.add(k)}catch(e){}});
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 52/g,"versão 53")}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
