@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v58</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v59</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -12845,7 +12845,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v58"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v59"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14047,6 +14047,34 @@ async function l58LigaPush(){if(!L56_LIGA_ON||!S.clubTeam||!l43Sess())return;L58
   if(!tm.some(x=>x.user_id===me)){if(tm.filter(x=>x.user_id).length<10&&Date.now()-L58L.t>45000)setTimeout(()=>l58LigaPush(),0);
    h=h.replace(/entra no lugar de um time sorteado em até 5 minutos\./,"está sendo enviado para a liga agora e aparece na tabela em instantes.")}}}catch(e){}return h}}
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 5[67]/g,"versão 58")}catch(e){}return h}}
+
+/* =================== LOTE 59 (2026-12-07): o save de uma conta nunca vai para outra conta ===================
+   Falha: no mesmo aparelho, um jogo carregado de outra pessoa (jogo anterior, código de backup, recuperação) ligava a marca
+   "manter o deste aparelho" do Lote 46 e, ao entrar na conta, esse jogo era enviado por cima do save mais avançado da conta.
+   Agora todo save leva o dono (S.l59u). Jogo de outra conta nunca é enviado: a nuvem da sua conta é carregada.
+   A marca "manter o deste aparelho" só vale para um jogo da própria conta. */
+function l59Uid(){try{const s=l43Sess();return s&&s.uid||""}catch(e){return ""}}
+function l59Foreign(){const u=l59Uid();return !!(u&&S&&S.l59u&&S.l59u!==u)}
+function l59Tag(){const u=l59Uid();if(u&&S)S.l59u=u}
+/* puxou da nuvem ou de uma versão anterior da própria conta: o jogo é desta conta */
+{const _p=l43Pull;l43Pull=async function(){const r=await _p.apply(this,arguments);l59Tag();try{localStorage[K]=JSON.stringify(S)}catch(e){}return r}}
+{const _h=A.l43Hist;A.l43Hist=async function(){const d0=S;const r=await _h.apply(this,arguments);if(S!==d0){l59Tag();try{localStorage[K]=JSON.stringify(S)}catch(e){}}return r}}
+/* entrar ou sair da conta apaga a marca "manter o deste aparelho" */
+{const _i=A.l43In;A.l43In=async function(){try{if(S&&S.l59u)localStorage.setItem("crims3_l59_was",S.l59u)}catch(e){}return _i.apply(this,arguments)}}
+{const _o=A.l43Out;A.l43Out=async function(){const r=await _o.apply(this,arguments);try{if(!l43Sess())localStorage.removeItem(L46_FK)}catch(e){}return r}}
+async function l59PullOwn(why){const t=await l43Tok();if(!t)return false;const r=await l43Remote(t,"day,updated_at");if(!r)return false;
+ try{localStorage.removeItem(L46_FK)}catch(e){}const ld=S.day|0;L43.paused=0;await l43Pull(t);
+ try{log("☁️ O jogo deste aparelho (dia "+ld+") era de outra conta; carregamos o save da sua conta (dia "+(r.day|0)+"). O outro ficou em Sistema > Recuperação.")}catch(e){}try{toast("☁️ Save da sua conta carregado.")}catch(e){}try{R(1)}catch(e){}return true}
+/* decisão ao abrir/entrar: jogo de outra conta nunca sobe; marca "manter" só vale para jogo desta conta */
+{const _a=l43Ask;l43Ask=async function(){try{if(l59Foreign()){if(await l59PullOwn())return}
+  else if(S&&!S.l59u){/* jogo sem dono (antigo): não força o envio por cima de um save mais avançado */try{localStorage.removeItem(L46_FK)}catch(e){}}}catch(e){}
+ const r=await _a.apply(this,arguments);try{if(!l59Foreign())l59Tag()}catch(e){}return r}}
+/* envio: nunca manda jogo de outra conta */
+{const _u=l43Up;l43Up=async function(){try{if(l59Foreign()){L43.paused=1;L43.st="conf";if(await l59PullOwn())return false;
+  /* conta ainda sem save: este jogo passa a ser dela */l59Tag()}}catch(e){return false}
+ const ok=await _u.apply(this,arguments);try{if(ok&&!l59Foreign())l59Tag()}catch(e){}return ok}}
+{const _f=l43Flush;l43Flush=function(){if(l59Foreign())return;return _f.apply(this,arguments)}}
+setInterval(()=>{try{if(l59Foreign()){L43.paused=1;if(!L43.asked)l43Ask()}}catch(e){}},5000);
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
