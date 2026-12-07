@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v62</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v63</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -12864,7 +12864,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v62"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v63"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14161,7 +14161,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"62";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"63";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -14171,6 +14171,26 @@ async function l62Fix(){if(!/l61_guard/.test(L43.msg||"")||Date.now()-L62_T<2000
   try{log("☁️ Este aparelho tinha um jogo do dia "+ld+"; carregamos o save da sua conta (dia "+(r.day|0)+"). O outro ficou em Sistema > Recuperação.")}catch(e){}
   try{toast("☁️ Save da sua conta (dia "+(r.day|0)+") carregado.")}catch(e){}try{R(1)}catch(e){}return true}catch(e){return false}}
 {const _u=l43Up;l43Up=async function(){const ok=await _u.apply(this,arguments);try{if(!ok&&/l61_guard/.test(L43.msg||""))await l62Fix()}catch(e){}return ok}}
+
+/* =================== LOTE 63 (2026-12-07): prestígio e jogo novo livres na nuvem ===================
+   A guarda do servidor do Lote 61 foi desligada (barrava prestígio, que volta o jogo ao dia 1).
+   1) Prestígio conta como progresso: quem tem mais prestígio vale mais que quem tem mais dias.
+   2) Depois do prestígio o jogo envia na hora para a nuvem.
+   3) Sistema > Conta na nuvem ganha "🆕 Começar jogo novo nesta conta" (o save antigo fica em Versões anteriores). */
+function l63Pres(o){try{return Number(o&&o.stats&&o.stats.pres)||0}catch(e){return 0}}
+{const _a=l43Ask;l43Ask=async function(){try{if(!L43.asked){const s=await l43Tok();if(s){const r=await l43Remote(s,"day,updated_at,stats");
+   if(r&&(S.pres|0)>l63Pres(r)){L43.paused=0;try{localStorage.removeItem(L46_FK)}catch(e){}await l43Up(true);try{if(V==="sys")R(1)}catch(e){}return}}}}catch(e){}
+ return _a.apply(this,arguments)}}
+{const _p=A.pres;A.pres=async function(){const p0=S.pres|0;const r=await _p.apply(this,arguments);try{if((S.pres|0)>p0&&l43Sess()){L43.paused=0;await l43Up(true)}}catch(e){}return r}}
+A.l63New=async function(){const s=l43Sess();if(!s)return toast("Entre na sua conta da nuvem primeiro.");
+ if(!await uiConfirm("Começar um JOGO NOVO nesta conta?\n\nO jogo atual (dia "+(S.day|0)+") sai da nuvem. Ele continua guardado em Versões anteriores e em Recuperação, se quiser voltar."))return;
+ if(!await uiConfirm("Tem certeza? O jogo novo começa no dia 1 e substitui o atual na nuvem."))return;
+ try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur)}catch(e){}
+ const old=S;const n=fix({});n.last=Date.now();if(old&&old.l51r)n.l51r=old.l51r;n.l59u=s.uid;
+ S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){}L43.last="";L43.paused=0;try{l43Set(L43_MK,null)}catch(e){}try{localStorage.removeItem(L46_FK)}catch(e){}
+ let ok=false;try{ok=await l43Up(true)}catch(e){}
+ toast(ok?"🆕 Jogo novo começou e já está salvo na nuvem.":"🆕 Jogo novo começou. Ele vai para a nuvem no próximo envio.");try{cd3Reload()}catch(e){try{R(1)}catch(_){}}};
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{if(l43Sess()){const b=B("🕘 Versões anteriores","l43Hist","","s2");const i=h.indexOf(b);if(i>=0&&h.indexOf("l63New")<0)h=h.slice(0,i+b.length)+B("🆕 Começar jogo novo nesta conta","l63New","","s2")+h.slice(i+b.length)}}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
