@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v59</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v60</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3165,6 +3165,25 @@ body.pc .l56-scene{max-width:900px;margin:0 auto}body.pc .l56-out{grid-template-
 body.pc .l58-lb{font-size:13px;padding:5px 11px 5px 7px}body.pc .l58-lb i{font-size:18px}body.pc .l58-lb b{font-size:13.5px}body.pc .l58-lb small{font-size:11px}
 body.pc .l58-dot{width:16px;height:16px;left:-8px;top:-8px}body.pc .l58-spot.b .l58-lb{top:14px}body.pc .l58-spot.t .l58-lb{bottom:14px}
 .l58-ph~.l56-tag,.l56-scene .l56-tag{top:auto;bottom:6px}
+/* LOTE 60 · carta grande no centro */
+.l60-ov{position:fixed;inset:0;z-index:9500;background:#000c;display:grid;place-items:center;padding:14px;overflow:auto;animation:l60f .15s}
+@keyframes l60f{from{opacity:0}}
+.l60-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(440px,100%);width:100%}
+.l60-cw{width:calc(150px*var(--s));height:calc(214px*var(--s));flex:none}
+.l60-cw .mc-card.l60c{transform:scale(var(--s));transform-origin:0 0;margin:0;pointer-events:none;animation:l60z .2s ease-out}
+@keyframes l60z{from{transform:scale(calc(var(--s)*.8));opacity:.4}}
+.l60-inf{width:100%;box-sizing:border-box;background:linear-gradient(170deg,#1a1530,#0c0a16);border:1px solid #4a3d78;border-radius:14px;padding:11px 13px;color:#eee}
+.l60-inf>b{display:block;font-size:17px}.l60-inf>small{display:block;font-size:12px;color:#bbb;margin-top:2px;line-height:1.4}
+.l60-inf p{margin:8px 0 0;font-size:14px;line-height:1.35}.l60-inf .l60-no{color:#999;font-size:12.5px}
+.l60-inf ul,.l60-hk ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.35;color:#ddd}
+.l60-live{margin-top:8px;font-size:12.5px;background:#0006;border-radius:8px;padding:5px 8px}
+.l60-own{color:#aaa!important;margin-top:6px!important}
+.l60-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.l60-act button{flex:1 1 120px;margin:0}
+/* mão do duelo */
+.mc-zoom.l60-hz{top:0!important;bottom:0!important;flex-direction:column;align-items:center!important;justify-content:center!important;background:#000b!important;gap:12px;overflow:auto}
+.mc-zoom.l60-hz>.mc-card.big{transform:scale(var(--s));transform-origin:50% 50%;margin:calc(107px*(var(--s) - 1)) 0;flex:none}
+.mc-zoom.l60-hz .mc-zb{width:min(320px,92vw)}.mc-zoom.l60-hz .mc-zb button{width:100%}
+.l60-hk{background:#1a1530ee;border:1px solid #4a3d78;border-radius:10px;padding:7px 10px;color:#eee}.l60-hk p{margin:0;font-size:13.5px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12845,7 +12864,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v59"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v60"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14075,6 +14094,57 @@ async function l59PullOwn(why){const t=await l43Tok();if(!t)return false;const r
  const ok=await _u.apply(this,arguments);try{if(ok&&!l59Foreign())l59Tag()}catch(e){}return ok}}
 {const _f=l43Flush;l43Flush=function(){if(l59Foreign())return;return _f.apply(this,arguments)}}
 setInterval(()=>{try{if(l59Foreign()){L43.paused=1;if(!L43.asked)l43Ask()}}catch(e){}},5000);
+
+/* =================== LOTE 60 (2026-12-07): Magia Arcana · carta grande no centro da tela ===================
+   Tocar numa carta (Mercado, Coleção, pacotes, campo do duelo) abre a carta grande no meio da tela com as habilidades explicadas.
+   No campo: toque na criatura do oponente (sem atacante escolhido) ou numa sua que não pode atacar abre a carta; segurar o dedo
+   em qualquer carta também abre. Na mão, o 1º toque já mostrava a carta: agora ela aparece no centro e maior. */
+const L60_KW={gua:["🛡️","Guardião","precisa ser atacado antes de tudo."],shield:["🧱","Defesa","enquanto houver criatura do oponente na mesa, ataque a criatura primeiro."],voa:["🪽","Voa","só criaturas que voam podem atacá-la."],
+ esc:["✨","Escudo","ignora o primeiro dano."],dre:["🩸","Drena","o dano que causa vira vida para você."],pre:["⚡","Pressa","ataca no turno em que entra."],ren:["🔥","Renasce","volta ao campo uma vez."],
+ frz:["🧊","Congelar","a criatura atingida perde o próximo ataque."],root:["🌿","Raízes","a criatura atingida perde o próximo ataque."]};
+function l60Kw(c){return String(c[7]||"").split(/\s+/).filter(k=>L60_KW[k]).map(k=>{const x=L60_KW[k];return `<li><b>${x[0]} ${x[1]}</b>: ${x[2]}</li>`}).join("")}
+function l60Scale(){const w=innerWidth,h=innerHeight;return Math.max(1.2,Math.min(2.2,(w-48)/150,(h-300)/214))}
+/* cada carta leva o id para ser aberta */
+{const _c=maCard;maCard=function(id){const h=_c.apply(this,arguments);return h.replace('<button class="mc-card',`<button data-cid="${id}" class="mc-card`)}}
+{const _u=maUnitH;maUnitH=function(u){const h=_u.apply(this,arguments);return u&&u.id?h.replace('<button class="mc-u',`<button data-cid="${u.id}" class="mc-u`):h}}
+function l60Close(){document.querySelectorAll(".l60-ov").forEach(e=>e.remove())}
+function l60Open(id,ctx,u){const c=MA_ID[id];if(!c)return;l60Close();const G=MAS(),el=MA_EL[c[2]],rr=MA_RAR[c[10]],s=l60Scale(),own=(G.col&&G.col[id])||0;
+ const live=u?`<div class="l60-live">No campo agora: ⚔️ <b>${u.a}</b> · ❤️ <b>${u.h}</b>${u.mh&&u.h<u.mh?` de ${u.mh}`:""}${u.sick?" · 💤 chegou agora":""}${u.frz?" · 🧊 presa":""}${u.esc?" · ✨ escudo":""}</div>`:"";
+ let act="";try{if(ctx==="mk"&&c[10]!=="x"){const p=maPrice(id);act=`<button class="g" data-l60="buy" ${S.money<p?"disabled":""}>Comprar ${l39S(p)}</button><button class="s2" data-l60="sell" ${own?"":"disabled"}>Vender ${l39S(maSell(id))}</button>`}
+  else if(ctx==="col"){const full=maInDeck(id)>=Math.min(own,maMaxCopies(id));act=`<button class="y" data-l60="add" ${full?"disabled":""}>➕ Pôr no meu deck (${maInDeck(id)}/${own})</button>`}}catch(e){}
+ const ov=document.createElement("div");ov.className="l60-ov";ov.setAttribute("role","dialog");ov.style.setProperty("--s",s.toFixed(2));
+ ov.innerHTML=`<div class="l60-box"><div class="l60-cw">${maCard(id,{cls:" big l60c"})}</div><div class="l60-inf"><b>${c[8]} ${esc(c[1])}</b>
+  <small><span style="color:${rr[1]}">◆ ${rr[0]}</span> · ${c[3]==="c"?"Criatura":"Feitiço"} · ${el[0]} ${el[1]} · 🔮 custo ${c[4]}${c[3]==="c"?` · ⚔️ ${c[5]} · ❤️ ${c[6]}`:""}</small>
+  ${c[9]?`<p>${esc(c[9])}</p>`:`<p class="l60-no">Sem habilidade especial.</p>`}${l60Kw(c)?`<ul>${l60Kw(c)}</ul>`:""}${live}
+  ${ctx==="mk"||ctx==="col"?`<small class="l60-own">Você tem ${own}${maInDeck(id)?` · ${maInDeck(id)} no deck`:""}</small>`:""}
+  <div class="l60-act">${act}<button class="s2" data-l60="x">Fechar</button></div></div></div>`;
+ ov.addEventListener("click",e=>{const b=e.target.closest("[data-l60]");if(!b){if(!e.target.closest(".l60-box"))l60Close();return}e.stopPropagation();const k=b.dataset.l60;
+  if(k==="x")return l60Close();try{if(k==="buy")A.maBuy(id);if(k==="sell")A.maSellC(id);if(k==="add")A.maAdd(id)}catch(err){}try{R(1)}catch(err){}l60Open(id,ctx)});
+ document.body.appendChild(ov)}
+A.l60Open=function(id){l60Open(id,"")};
+/* toque: decide quando abrir a carta grande */
+document.addEventListener("click",e=>{try{if(Date.now()-(window.L60_LP||0)<500){e.preventDefault();e.stopPropagation();return}
+ const t=e.target.closest&&e.target.closest("[data-cid]");if(!t||t.closest(".l60-ov"))return;const id=t.dataset.cid;
+ const flip=t.closest(".mc-flip");if(flip){if(!flip.classList.contains("fl"))return;e.stopPropagation();return l60Open(id,"")}
+ if(t.closest(".mc-zoom")||t.closest(".mc-cast"))return;
+ const a=t.dataset.a;
+ if(!a){e.stopPropagation();return l60Open(id,t.closest(".mc-mrow")?"mk":"")}
+ if(a==="maAdd"){e.preventDefault();e.stopPropagation();return l60Open(id,"col")}
+ if(a==="maEnemy"||a==="maMine"){const g=MAS().g;if(!g)return;const i=+t.dataset.p,my=g.who==="me"&&!g.end&&!g.busy;
+  if(a==="maEnemy"&&(!my||!g.sel)){e.stopPropagation();return l60Open(id,"",g.ai.bd[i])}
+  if(a==="maMine"){const u=g.me.bd[i];const spell=g.sel&&g.sel.t==="spell";if(!my||(!spell&&u&&(u.sick||u.used||u.a<=0))){e.stopPropagation();return l60Open(id,"",u)}}}
+}catch(err){}},true);
+/* segurar o dedo em qualquer carta também abre */
+{let tm=0;const st=e=>{const t=e.target.closest&&e.target.closest("[data-cid]");if(!t||t.closest(".l60-ov"))return;clearTimeout(tm);tm=setTimeout(()=>{let u=null;try{const g=MAS().g;if(g&&t.dataset.a==="maEnemy")u=g.ai.bd[+t.dataset.p];if(g&&t.dataset.a==="maMine")u=g.me.bd[+t.dataset.p]}catch(err){}
+  window.L60_LP=Date.now();l60Open(t.dataset.cid,t.closest(".mc-mrow")?"mk":t.dataset.a==="maAdd"?"col":"",u)},480)};let x0=0,y0=0;const en=()=>clearTimeout(tm);
+ document.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;st(e)},true);["pointerup","pointercancel","scroll"].forEach(k=>document.addEventListener(k,en,true));
+ document.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>12)en()},true);
+ document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("[data-cid]"))e.preventDefault()},true)}
+/* mudou de tela: fecha */
+{const _R=R;R=function(){try{if(V!=="cards")l60Close()}catch(e){}return _R.apply(this,arguments)}}
+/* mão do duelo: carta do 1º toque no centro, maior, com as habilidades explicadas */
+{const _g=maGame;maGame=function(){let h=_g.apply(this,arguments);try{const g=MAS().g;if(g&&g.zoom>=0&&g.me.hand[g.zoom]){const c=MA_ID[g.me.hand[g.zoom]];const kw=l60Kw(c);
+  h=h.replace('<div class="mc-zoom">',`<div class="mc-zoom l60-hz" style="--s:${l60Scale().toFixed(2)}">`).replace('<div class="mc-zb">',`<div class="mc-zb">${c[9]||kw?`<div class="l60-hk">${c[9]?`<p>${esc(c[9])}</p>`:""}${kw?`<ul>${kw}</ul>`:""}</div>`:""}`)}}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
