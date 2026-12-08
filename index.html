@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v74</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v75</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3466,6 +3466,133 @@ body.pc .l71-br .mc-bp{font-size:13px;padding:5px 8px}
 @media(max-width:560px){.l74-cia{gap:6px}.l74-rc{padding:8px!important}.l74-rc h2{font-size:12px}.l74-in{font-size:10px}.l74-in h2,.l74-in h3{font-size:12px}}
 .l74-in>h2:first-child{display:none}
 @media(max-width:560px){.l74-in .l56-go{display:none}}
+/* Lote 75: Refinaria, Mineração, Estação CPR, Jarvis/Ultron menores */
+.factory-nav:has(.l75-ftab){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+.factory-nav:has(.l75-ftab) button{min-width:0;margin:0;padding:9px 2px;font-size:12.5px}
+.l75-ftab.on{background:linear-gradient(180deg,#ff9a3c,#c2410c)!important;color:#fff!important;border-color:#ffb36b!important}
+/* minério e lingote */
+.l75-ore{display:inline-grid;place-items:center;width:30px;height:26px;flex:0 0 30px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;background:radial-gradient(circle at 30% 30%,#7a7f86 0,#3c4046 55%,#1c1e22 100%);position:relative;box-shadow:inset -3px -3px 6px #0008,0 2px 3px #0006;vertical-align:middle;font-style:normal}
+.l75-ore:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 30% 40%,var(--c) 0 2.5px,transparent 3.5px),radial-gradient(circle at 65% 30%,var(--c) 0 2px,transparent 3px),radial-gradient(circle at 55% 70%,var(--c) 0 3px,transparent 4px),radial-gradient(circle at 25% 72%,var(--c) 0 1.5px,transparent 2.5px);filter:drop-shadow(0 0 2px var(--c))}
+.l75-ore em{position:relative;font-style:normal;font-size:9px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;opacity:.9}
+.l75-ing{display:inline-grid;place-items:center;width:40px;height:20px;flex:0 0 40px;position:relative;vertical-align:middle;font-style:normal;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);background:linear-gradient(180deg,#fff9 0,var(--c) 22%,var(--c) 60%,#0005 100%),var(--c);box-shadow:inset 0 0 0 1px #fff4}
+.l75-ing em{font-style:normal;font-size:9px;font-weight:900;color:#0008;text-shadow:0 1px 0 #fff6}
+/* cena da refinaria */
+.l75-hd{background:#0d0f14!important;border-color:#ff8a3c!important;padding:0!important;overflow:hidden}
+.l75-hd>:not(.l75-plant){margin-left:12px;margin-right:12px}
+.l75-hd>.rpg-hint{display:block;margin-bottom:12px}
+.l75-plant{position:relative;height:250px;overflow:hidden;background:linear-gradient(180deg,#1b1530 0,#4a2a3a 45%,#9a4a2a 72%,#2a1e18 72.2%,#1a1512 100%)}
+.l75-sky{position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 38% 10%,#fff6,transparent),radial-gradient(1px 1px at 82% 14%,#fff7,transparent),radial-gradient(60% 40% at 70% 70%,#ff7a2a44,transparent)}
+.l75-sign{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:800 11px/1 sans-serif;letter-spacing:.14em;color:#ffd7a8;background:#000a;border:1px solid #ff8a3c88;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.l75-silo{position:absolute;left:3%;bottom:28%;width:11%;min-width:38px;height:52%;border-radius:40% 40% 4px 4px/18% 18% 4px 4px;background:linear-gradient(90deg,#5a616b,#a9b1bb 35%,#6a717a 70%,#3c4148);overflow:hidden;box-shadow:0 0 0 2px #2a2e33}
+.l75-sf{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,#6b5a4a 0 4px,#4a3e33 4px 8px);opacity:.9}
+.l75-silo b,.l75-silo small{position:absolute;left:0;right:0;text-align:center;font-size:8px;color:#fff;text-shadow:0 1px 2px #000;letter-spacing:.06em}.l75-silo b{top:30%}.l75-silo small{top:44%;font-size:10px;font-weight:800}
+.l75-pipe{position:absolute;left:12%;bottom:44%;width:8%;height:6px;background:linear-gradient(180deg,#9aa,#455);border-radius:3px}
+.l75-furs{position:absolute;left:19%;right:17%;bottom:28%;height:62%;display:grid;grid-template-columns:repeat(5,1fr);gap:4%;align-items:end}
+.l75-fu{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.l75-ch{position:relative;width:22%;height:34%;background:linear-gradient(90deg,#3a2a24,#6a4a3a,#3a2a24);border-radius:2px 2px 0 0}
+.l75-ch i{position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#9997;opacity:0}
+.l75-fu.on .l75-ch i{animation:l75sm 3s infinite}.l75-fu.on .l75-ch i:nth-child(2){animation-delay:1s}.l75-fu.on .l75-ch i:nth-child(3){animation-delay:2s}
+@keyframes l75sm{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(10px,-50px) scale(2.4)}}
+.l75-fb{position:relative;width:100%;height:58%;background:linear-gradient(90deg,#4a3428,#8a5a3c 40%,#5a3c2c);border-radius:40% 40% 6px 6px/22% 22% 6px 6px;box-shadow:inset 0 -6px 0 #2a1a14,0 0 0 1px #1a0e0a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.l75-fn{position:absolute;top:4px;font:900 10px sans-serif;color:#ffd7a8;background:#0008;border-radius:9px;padding:1px 6px}
+.l75-mouth{width:56%;height:34%;border-radius:50% 50% 4px 4px;background:#160c08;box-shadow:inset 0 0 0 2px #2a1a12;overflow:hidden;position:relative}
+.l75-fu.on .l75-mouth{background:radial-gradient(circle at 50% 90%,#fff7c0 0,var(--c) 35%,#ff5a1a 75%,#5a1a08);box-shadow:0 0 14px var(--c),0 0 26px #ff7a2a;animation:l75gl 1.2s infinite alternate}
+@keyframes l75gl{to{filter:brightness(1.35)}}
+.l75-fb small{margin-top:3px;font:900 10px sans-serif;color:#fff;text-shadow:0 0 6px var(--c)}
+.l75-cru{width:50%;height:7px;margin-top:2px;border-radius:0 0 5px 5px;background:#333}
+.l75-fu.on .l75-cru{background:linear-gradient(90deg,#555,var(--c),#555);box-shadow:0 0 8px var(--c)}
+.l75-belt{position:absolute;left:19%;right:4%;bottom:21%;height:9px;border-radius:5px;background:#222;box-shadow:inset 0 0 0 2px #444;overflow:hidden}
+.l75-belt i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#666 0 6px,#222 6px 14px);animation:l75bl 1s linear infinite}@keyframes l75bl{to{background-position:14px 0}}
+.l75-vault{position:absolute;right:2%;bottom:28%;width:15%;min-width:52px;height:38%;background:linear-gradient(180deg,#3a4250,#20252e);border:2px solid #6a7484;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:3px}
+.l75-vault span{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:1px}.l75-vault .l75-ing{width:22px;height:11px;flex-basis:22px}.l75-vault .l75-ing em{display:none}.l75-vault span em{font-size:9px;color:#9aa}
+.l75-vault b{font:800 8px sans-serif;letter-spacing:.08em;color:#cfd8e3;margin-top:2px}
+.l75-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.l75-kp>div{background:#0006;border:1px solid #ffffff1a;border-radius:10px;padding:7px 8px;min-width:0}
+.l75-kp small{display:block;font-size:10px;opacity:.7;text-transform:uppercase}.l75-kp b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l75-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 12px 6px}.l75-acts button{margin:0!important;padding:12px 6px;font-size:14px}
+.l75-opb.on{animation:l75op 1.6s infinite}@keyframes l75op{50%{box-shadow:0 0 16px #5fe08a}}
+/* fornos (slots) */
+.l75-sls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.l75-sl{background:linear-gradient(180deg,#221a16,#141110);border:1px solid #4a3a30;border-top:3px solid var(--c);border-radius:12px;padding:8px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.l75-sl.on{box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.l75-slh{display:flex;justify-content:space-between;align-items:center}.l75-slh b{font-size:13px}.l75-emp{font-size:11px;opacity:.6}
+.l75-sli b{display:block}.l75-sli small{display:block;font-size:11px;opacity:.85}.l75-slp{font-size:11px;opacity:.7;margin:0}
+.l75-bar{display:block;height:8px;border-radius:9px;background:#ffffff1a;overflow:hidden;margin:4px 0}.l75-bar u{display:block;height:100%;background:linear-gradient(90deg,#ff7a2a,var(--c,#ffd54a));transition:width .9s linear}
+.l75-bar.big{height:12px}
+.l75-btns{display:flex;flex-wrap:wrap;gap:5px}.l75-btns button{flex:1 1 auto;margin:0!important;padding:7px 6px;font-size:12px;min-width:0}
+.l75-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.l75-pick button{margin:0!important;padding:5px 2px!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;min-width:0}.l75-pick b{font-size:10px}.l75-pick small{font-size:10px;opacity:.8}
+.l75-sl.pk{grid-column:1/-1}.l75-sl.pk .l75-pick{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.l75-fa{width:100%;margin-top:8px!important}
+/* armazém */
+.l75-whg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:8px 0}
+.l75-wi{display:flex;flex-direction:column;align-items:center;gap:2px;background:#0005;border:1px solid #ffffff14;border-radius:10px;padding:7px 4px;text-align:center}
+.l75-wi b{font-size:12px}.l75-wi small{font-size:11px;opacity:.85}.l75-wi small i{font-style:normal;font-weight:800;color:#ffd54a}
+.l75-ups{display:grid;grid-template-columns:1fr 1fr;gap:6px}.l75-ups button{margin:0!important;font-size:12px;padding:9px 4px}
+/* mina */
+.l75-mine{text-align:center}
+.l75-rock{margin:6px auto 0!important;width:140px;height:110px;display:grid;place-items:center;position:relative;border-radius:46% 54% 40% 60%/55% 45% 55% 45%!important;background:radial-gradient(circle at 30% 28%,#8a8f96,#4a4e55 55%,#24262a)!important;border:0!important;box-shadow:inset -10px -12px 20px #0009,0 10px 18px #0008;cursor:pointer;overflow:visible}
+.l75-rock:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 30% 40%,#f7c948 0 4px,transparent 5px),radial-gradient(circle at 66% 32%,#7dff5a 0 3px,transparent 4px),radial-gradient(circle at 58% 70%,#e08a4f 0 5px,transparent 6px),radial-gradient(circle at 24% 70%,#cfe0f2 0 3px,transparent 4px),radial-gradient(circle at 80% 58%,#eef0f5 0 3px,transparent 4px)}
+.l75-rock span{font-size:0}
+.l75-mine.hit .l75-rock{animation:l75hit .18s}@keyframes l75hit{30%{transform:translate(3px,2px) rotate(2deg)}60%{transform:translate(-3px,-1px) rotate(-2deg)}}
+.l75-spk{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff,#ffd54a 40%,transparent 70%);animation:l75spk .6s forwards;pointer-events:none}
+@keyframes l75spk{to{transform:scale(3);opacity:0}}
+.l75-hits{font-size:18px;letter-spacing:4px;margin:6px 0 8px;min-height:22px}
+/* loja */
+.l75-shop{position:fixed!important;inset:0!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;z-index:9800;background:#000b;display:grid;place-items:center;padding:12px}
+.l75-shw{width:min(560px,100%);max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:linear-gradient(180deg,#1a1420,#0e0c12);border:1px solid #ff9a3c;border-radius:16px;box-shadow:0 20px 60px #000;overflow:hidden}
+.l75-shop.cpr .l75-shw{background:radial-gradient(120% 80% at 50% 0,#0f2a3a,#060a12 70%);border-color:#7dff5a}
+.l75-shtop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #ffffff1a;background:#0006}.l75-shtop b{font-size:16px}
+.l75-back{margin:0!important;padding:8px 12px!important}
+.l75-shb{overflow-y:auto;padding:12px}
+.l75-shh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.l75-shh>span{font-size:38px}.l75-shh small{display:block;font-size:11px;letter-spacing:.14em;color:#ffb36b;font-weight:800}.l75-shh b{display:block;font-size:20px}.l75-shh em{display:block;font-style:normal;font-size:12px;opacity:.85}
+.l75-shop.cpr .l75-shh small{color:#7dff5a}.l75-cpri{filter:drop-shadow(0 0 12px #7dff5a)}
+.l75-shk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.l75-shk>div{background:#0007;border:1px solid #ffffff1a;border-radius:10px;padding:7px}.l75-shk small{display:block;font-size:10px;opacity:.7;text-transform:uppercase}.l75-shk b{font-size:15px}
+.l75-shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.l75-shi{display:flex;flex-direction:column;align-items:center;gap:3px;background:#0006;border:1px solid #ffffff1a;border-radius:12px;padding:10px 6px;text-align:center}.l75-shi .l75-ing{width:56px;height:26px;flex-basis:auto}
+.l75-shi small i{font-style:normal;font-weight:800;color:#ffd54a}.l75-pr{display:flex;gap:6px;font-size:11px;opacity:.9}.l75-pr span{background:#ffffff10;border-radius:6px;padding:2px 5px}
+.l75-shi .l75-btns{width:100%}.l75-shi .l75-btns button{flex:1 1 45%;font-size:11px;padding:6px 2px}
+.l75-sa{width:100%;margin-top:10px!important;padding:12px!important}
+.l75-cprl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;background:#0007;border:1px solid #7dff5a55;border-radius:12px;padding:10px;margin-bottom:8px}.l75-cprl small{display:block;font-size:12px;opacity:.85}.l75-cprl .l75-btns{grid-column:1/-1}
+body.pc .l75-shop{padding:0;background:#05060a}
+body.pc .l75-shw{width:100vw;max-height:none;height:100vh;border-radius:0;border:0}
+body.pc .l75-shb{padding:24px 40px}body.pc .l75-shtop{padding:14px 40px}body.pc .l75-shtop b{font-size:22px}
+body.pc .l75-shg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}body.pc .l75-shi{padding:18px 10px}body.pc .l75-shi .l75-ing{width:90px;height:40px}body.pc .l75-shi b{font-size:16px}
+body.pc .l75-shb>*{max-width:1400px;margin-left:auto;margin-right:auto}
+.l75-dockb{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9650;padding:12px 18px!important;box-shadow:0 0 20px #7dff5a}
+/* mineração */
+.l42-tabs:has(.l75-tab){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:560px){.l42-tabs:has(.l75-tab){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.l75-mh{background:radial-gradient(120% 140% at 100% 0,#2a1e3a,#0a0812 70%)!important;border-color:#b07aff!important;overflow:hidden}
+.l75-belt2{position:relative;height:110px;margin:-4px -4px 8px;border-radius:10px;overflow:hidden;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1px 1px at 45% 85%,#fff8,transparent),linear-gradient(180deg,#05040c,#120a22)}
+.l75-belt2 i{position:absolute;left:105%;border-radius:46% 54% 40% 60%;background:radial-gradient(circle at 30% 30%,#9a8f86,#3a3430);box-shadow:inset -2px -2px 3px #0008;animation:l75ast 12s linear infinite}
+@keyframes l75ast{from{left:105%;transform:rotate(0)}to{left:-8%;transform:rotate(360deg)}}
+.l75-shp{position:absolute;bottom:calc(8% + var(--d) * 12%);left:4%;font-size:20px;transition:left .9s linear;filter:drop-shadow(0 0 6px #b07aff)}
+.l75-mht small{display:block;font-size:11px;letter-spacing:.14em;color:#d9b8ff;font-weight:800}.l75-mht b{display:block;font-size:20px}.l75-mht em{display:block;font-style:normal;font-size:12px;opacity:.85}
+.l75-shs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.l75-sh{background:#120f1c;border:1px solid #3a2e5a;border-radius:12px;padding:10px;min-width:0}.l75-sh.go{border-color:#b07aff;box-shadow:0 0 12px #b07aff33}
+.l75-shr{display:flex;gap:10px;align-items:flex-start}.l75-shi2{font-size:30px}.l75-shr b{display:block}.l75-shr small{display:block;font-size:11px;opacity:.85}
+.l75-trk{display:flex;align-items:center;gap:8px}.l75-trk .l75-bar{flex:1;--c:#b07aff}.l75-trk em{font-style:normal;font-size:11px;min-width:48px;text-align:right}
+.l75-last{display:block;font-size:11px;color:#9fe8a8;margin-bottom:6px}
+.l75-upg{display:grid;gap:6px;margin-top:8px}
+.l75-up{display:flex;align-items:center;gap:8px;background:#0006;border-radius:10px;padding:6px 8px}.l75-up>span{font-size:22px}.l75-up>div{flex:1;min-width:0}.l75-up b{font-size:12px}.l75-up b i{font-style:normal;opacity:.7;font-weight:400}.l75-up small{display:block;font-size:10px;opacity:.8}
+.l75-up button{margin:0!important;padding:6px 8px;font-size:11px;white-space:nowrap}
+.l75-lv{display:flex;gap:2px;margin-top:3px}.l75-lv u{flex:1;height:4px;border-radius:2px;background:#ffffff1a}.l75-lv u.on{background:#b07aff}
+.l75-tg{display:flex;flex-wrap:wrap;gap:4px}.l75-tg button{margin:0!important;padding:5px 7px;font-size:11px;display:inline-flex;align-items:center;gap:4px}.l75-tg .l75-ore{width:20px;height:17px;flex-basis:20px}.l75-tg .l75-ore em{display:none}
+.l75-buy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.l75-bi{display:flex;flex-direction:column;align-items:center;gap:2px;background:#0006;border:1px solid #ffffff1a;border-radius:12px;padding:8px 4px;text-align:center}.l75-bi>span{font-size:30px}.l75-bi small{font-size:10px;opacity:.8}.l75-bi button{margin:4px 0 0!important;width:100%;font-size:12px;padding:7px 2px}
+/* Jarvis e Ultron menores */
+.l74-ais.l75-sm>.card{padding:8px 10px!important}
+.l74-ais.l75-sm .l41-jvh{gap:6px;margin-bottom:6px;flex-wrap:nowrap}
+.l74-ais.l75-sm .l41-jvi,.l74-ais.l75-sm .l72-uli{width:30px;height:30px;flex:0 0 30px;font-size:16px}
+.l74-ais.l75-sm .l41-jvh b{font-size:12px;letter-spacing:.12em}.l74-ais.l75-sm .l41-jvh small{font-size:10.5px;line-height:1.25}
+.l74-ais.l75-sm button{padding:7px 4px!important;font-size:12px!important}
+.l74-ais.l75-sm .l41-jvr,.l74-ais.l75-sm .l72-r{padding:5px;margin-top:5px}.l74-ais.l75-sm .l41-jvr p,.l74-ais.l75-sm .l72-r p{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.l74-ais.l75-sm .l41-jvr span{font-size:14px}
+body.pc .l74-ais.l75-sm{grid-template-columns:repeat(2,minmax(0,340px));justify-content:start}
+@media(max-width:560px){
+ .l75-plant{height:200px}.l75-silo b{font-size:6.5px;letter-spacing:0}.l75-sign{font-size:9px}.l75-kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .l75-sls{grid-template-columns:repeat(2,minmax(0,1fr))}.l75-sl.pk .l75-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .l75-ups{grid-template-columns:1fr}.l75-shs{grid-template-columns:1fr}.l75-buy{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .l75-shg{grid-template-columns:repeat(2,minmax(0,1fr))}.l75-shk b{font-size:13px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13154,7 +13281,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v74"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v75"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14451,7 +14578,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"74";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"75";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -15215,6 +15342,222 @@ A.l74GoAir=function(){l26Air().tab="radar";A.homeGo("aero")};A.l74GoEsp=function
 /* radares vivos dentro da C.I.A. */
 (function l74Loop(){let last=0;const f=t=>{try{if(V==="pent"&&L23().ptab==="cia"&&!document.hidden){if(!L42_ORAF&&document.querySelector('canvas[data-k="orad"]'))L42_ORAF=requestAnimationFrame(l42OradFrame);
   if(t-last>=60){last=t;const A_=l26Air();if(A_.al&&document.querySelector(".l74-cia .l33-pl,.l74-cia [data-rq]")){const v0=V,t0=A_.tab;V="aero";A_.tab="radar";try{l34RadTick()}finally{V=v0;A_.tab=t0}}}}}catch(e){}requestAnimationFrame(f)};requestAnimationFrame(f)})();
+
+/* Lote 75: Indústria › Refinaria (minérios, 5 fornos, armazém, Operador, loja de barras por ciência) · Programa Espacial › Mineração em asteroides · Estação CPR (loja no espaço que compra urânio) · Jarvis e Ultron menores */
+/* ---------- dados ---------- */
+/* k, nome, símbolo, cor, ciência por barra (a loja paga), segundos por barra, peso na mineração */
+const L75_O=[["fe","Ferro","Fe","#9aa3ad",2,2,30],["si","Silício","Si","#7c8bb8",3,2.5,18],["mg","Magnésio","Mg","#d6dde4",3,2.5,14],["cu","Cobre","Cu","#e08a4f",4,3,14],["ni","Níquel","Ni","#b8b07e",5,3.5,10],
+ ["ag","Prata","Ag","#eef0f5",8,4,6],["au","Ouro","Au","#f7c948",15,6,4],["pt","Platina","Pt","#cfe0f2",25,8,2],["u","Urânio","U","#7dff5a",30,10,2]];
+const L75_RAW=2/* brutos por barra */,L75_SLOTS=5,L75_SCAP=200,L75_BUY=1.6/* loja vende a barra por 1,6× */;
+const L75_CPR_BAR=400,L75_CPR_RAW=120;/* Estação CPR: ciência por barra / por minério bruto de urânio */
+const L75_OPH=30e6,L75_OPS=1e6;/* Operador: contratação e salário por dia */
+/* naves mineradoras: k, nome, ícone, preço, carga, segundos por viagem */
+const L75_SH=[["gar","Garimpeira","🛸",50e6,40,60],["esc","Escavadeira","🚜",300e6,160,90],["lev","Leviatã","🛳️",2e9,700,120]];
+/* upgrades: k, nome, ícone, efeito */
+const L75_UP=[["br","Broca","🔩","+12% de minério por viagem"],["ca","Carga","📦","+20% de capacidade"],["mo","Motor","🔥","−7% no tempo da viagem"],["sc","Scanner","📡","acha mais do minério procurado"],["bl","Blindagem","🛡️","menos acidentes no cinturão"]];
+const L75_UPMAX=10,L75_SHMAX=8,L75_PMAX=8;
+function l75O(k){return L75_O.find(x=>x[0]===k)}
+function L75(){if(!S.l75||typeof S.l75!=="object")S.l75={};const G=S.l75;
+ G.wh=G.wh&&typeof G.wh==="object"?G.wh:{};G.bar=G.bar&&typeof G.bar==="object"?G.bar:{};G.bb=G.bb&&typeof G.bb==="object"?G.bb:{};
+ L75_O.forEach(o=>{G.wh[o[0]]=Math.max(0,Math.floor(+G.wh[o[0]]||0));G.bar[o[0]]=Math.max(0,Math.floor(+G.bar[o[0]]||0));G.bb[o[0]]=clamp(Math.floor(+G.bb[o[0]]||0),0,G.bar[o[0]])});
+ G.sl=Array.isArray(G.sl)?G.sl:[];while(G.sl.length<L75_SLOTS)G.sl.push({k:null,raw:0,p:0});G.sl=G.sl.slice(0,L75_SLOTS);
+ G.whl=clamp(G.whl|0,0,9);G.fl=clamp(G.fl|0,0,10);G.op=G.op&&typeof G.op==="object"?G.op:{h:0,on:0};G.hit=G.hit|0;G.st=G.st&&typeof G.st==="object"?G.st:{bars:0,mined:0,sci:0,cpr:0};
+ G.sh=Array.isArray(G.sh)?G.sh:[];G.pil=Array.isArray(G.pil)?G.pil:[];G.cand=G.cand&&typeof G.cand==="object"?G.cand:{d:-1,list:[]};G.log=Array.isArray(G.log)?G.log:[];
+ if(!G.ts)G.ts=Date.now();return G}
+var L75_SEQ=0;function l75Id(p){return p+Date.now().toString(36)+(++L75_SEQ)+ri(100,999)}
+function l75Log(t){const G=L75();G.log.unshift("Dia "+S.day+": "+t);G.log=G.log.slice(0,10)}
+function l75Cap(){return 5000*(L75().whl+1)}
+function l75WhTot(){const G=L75();return L75_O.reduce((a,o)=>a+G.wh[o[0]],0)}
+function l75Spd(){return 1+L75().fl*.3}
+function l75Sci(){const P=L40().sp;return Math.floor(+P.sci||0)}
+function l75SciAdd(v){const P=L40().sp;P.sci=Math.max(0,Math.floor((+P.sci||0)+v))}
+function l75N(v){return Math.floor(v).toLocaleString("pt-BR")}
+/* coloca minério no armazém; devolve quanto coube */
+function l75Store(k,n){const G=L75(),room=Math.max(0,l75Cap()-l75WhTot()),q=Math.min(room,Math.max(0,Math.floor(n)));G.wh[k]+=q;G.st.mined+=q;return q}
+function l75Pick(w8){const W=L75_O.map(o=>o[6]*(w8&&w8[o[0]]||1));let r=Math.random()*W.reduce((a,b)=>a+b,0);for(let i=0;i<L75_O.length;i++){r-=W[i];if(r<=0)return L75_O[i][0]}return "fe"}
+/* ---------- refino (tempo real) ---------- */
+let L75_STR=0;
+function l75Refine(dt){const G=L75(),sp=l75Spd();let ch=0;
+ G.sl.forEach((s,i)=>{if(!s.k)return;const o=l75O(s.k);if(!o){s.k=null;s.raw=0;s.p=0;return}
+  if(s.raw<L75_RAW){G.wh[s.k]+=s.raw;s.k=null;s.raw=0;s.p=0;ch=1;L75_STR=1;return}
+  s.p+=dt*sp;let n=0;while(s.p>=o[5]&&s.raw>=L75_RAW&&n<1e5){s.p-=o[5];s.raw-=L75_RAW;G.bar[s.k]++;G.st.bars++;n++}
+  if(n)ch=1;if(s.raw<L75_RAW){G.wh[s.k]+=s.raw;s.k=null;s.raw=0;s.p=0;L75_STR=1}});
+ if(G.op.on&&l75OpFill()){ch=1;L75_STR=1}return ch}
+/* Operador: abastece os fornos vazios com o minério que mais tem no armazém */
+function l75OpFill(){const G=L75();let ch=0;G.sl.forEach(s=>{if(s.k)return;const used=G.sl.filter(x=>x.k).map(x=>x.k);
+ const L=L75_O.map(o=>o[0]).filter(k=>G.wh[k]>=L75_RAW).sort((a,b)=>(used.includes(a)-used.includes(b))||G.wh[b]-G.wh[a]);const k=L[0];if(!k)return;
+ const q=Math.min(L75_SCAP,G.wh[k]-G.wh[k]%L75_RAW);if(q<L75_RAW)return;G.wh[k]-=q;s.k=k;s.raw=q;s.p=0;ch=1});return ch}
+/* ---------- mineração em asteroides (tempo real) ---------- */
+function l75ShT(s){return L75_SH.find(x=>x[0]===s.t)||L75_SH[0]}
+function l75ShCargo(s){const t=l75ShT(s);return Math.round(t[4]*(1+s.up.ca*.2)*(1+s.up.br*.12))}
+function l75ShTime(s){const t=l75ShT(s),p=s.pil&&L75().pil.find(x=>x.id===s.pil);return Math.max(10,t[5]*Math.max(.35,1-s.up.mo*.07)/(p?1+p.s*.05:1))}
+function l75ShRisk(s){return .1*Math.pow(.8,s.up.bl)}
+function l75ShShare(s){return s.tgt&&s.tgt!=="all"?Math.min(.85,.25+s.up.sc*.06):0}
+function l75Trip(s){const G=L75(),n=l75ShCargo(s),t=l75ShT(s);s.trips=(s.trips|0)+1;
+ if(Math.random()<l75ShRisk(s)){l75Log(`☄️ ${t[2]} ${s.n} bateu num asteroide e voltou sem carga.`);s.last="☄️ Acidente: voltou sem carga";return 0}
+ const got={};const sh=l75ShShare(s);let k1=0;if(sh)k1=Math.round(n*sh),got[s.tgt]=k1;for(let i=0;i<n-k1;i++){const k=l75Pick(sh?null:(s.tgt&&s.tgt!=="all"?{[s.tgt]:3}:null));got[k]=(got[k]||0)+1}
+ let st=0,lost=0;Object.keys(got).forEach(k=>{const q=l75Store(k,got[k]);st+=q;lost+=got[k]-q});s.tot=(s.tot|0)+st;
+ s.last=`+${st} minério${st===1?"":"s"}`+(lost?` (${lost} perdidos: armazém cheio)`:"");if(lost&&!G.full){G.full=1;try{toast("⚠️ Armazém da refinaria cheio! Refine ou amplie o armazém.")}catch(e){}}if(!lost)G.full=0;return st}
+function l75Mine(now){const G=L75();let ch=0;G.sh.forEach(s=>{let n=0;while(s.go&&now>=s.go+l75ShTime(s)*1000&&n<500){const end=s.go+l75ShTime(s)*1000;l75Trip(s);ch=1;L75_STR=1;n++;
+  const p=s.pil&&G.pil.find(x=>x.id===s.pil);if(p&&s.auto&&l75WhTot()<l75Cap())s.go=end;else s.go=0}
+  if(!s.go&&s.auto&&s.pil&&l75WhTot()<l75Cap()){s.go=now;ch=1;L75_STR=1}});return ch}
+/* ---------- laço de 1 s ---------- */
+let L75_T=0;
+function l75Tick(){const G=L75(),now=Date.now();let dt=(now-(G.ts||now))/1000;G.ts=now;if(!(dt>0))return;dt=Math.min(dt,4*3600);
+ let ch=0,d=dt;while(d>0){const x=Math.min(d,30);if(l75Refine(x))ch=1;d-=x}ch=l75Mine(now)||ch;l75Live(ch)}
+function l75Live(ch){try{if(uiModalOpen())return}catch(e){}
+ const onR=V==="brw"&&L75().tab==="ref",onM=V==="esp"&&L40().sp.on&&L40().sp.tab==="min";
+ if(L75_SHOP)l75ShopSync();if(!onR&&!onM)return;
+ const G=L75();if(L75_STR&&!L75_HOLD&&Date.now()-L75_RT>2500){L75_STR=0;L75_RT=Date.now();R(1);return}
+ if(ch){L75_O.forEach(o=>{document.querySelectorAll(`[data-l75n="wh-${o[0]}"]`).forEach(e=>e.textContent=l75N(G.wh[o[0]]));document.querySelectorAll(`[data-l75n="bar-${o[0]}"]`).forEach(e=>e.textContent=l75N(G.bar[o[0]]))});
+  G.sl.forEach((s,i)=>{const e=document.querySelector(`[data-l75n="raw-${i}"]`);if(e&&s.k)e.textContent=`${l75N(s.raw)} brutos → ${l75N(Math.floor(s.raw/L75_RAW))} barras`});const t=document.querySelector('[data-l75n="tot"]');if(t)t.textContent=l75N(l75WhTot())}G.sl.forEach((s,i)=>{const e=document.querySelector(`[data-l75p="s${i}"]`);if(e&&s.k)e.style.width=Math.min(100,s.p/l75O(s.k)[5]*100)+"%"});
+ G.sh.forEach(s=>{const e=document.querySelector(`[data-l75p="sh-${s.id}"]`);if(!e)return;const T=l75ShTime(s)*1000,f=s.go?clamp((Date.now()-s.go)/T,0,1):0;e.style.width=f*100+"%";
+  const t=document.querySelector(`[data-l75n="she-${s.id}"]`);if(t)t.textContent=s.go?Math.ceil((T-(Date.now()-s.go))/1000)+" s":"parada";const r=document.querySelector(`[data-l75r="${s.id}"]`);if(r){const x=f<.5?f*2:2-f*2;r.style.left=(4+x*78)+"%"}})}
+let L75_HOLD=0,L75_RT=0;
+setInterval(()=>{try{if(typeof S==="object"&&S)l75Tick()}catch(e){console.error("L75 tick",e)}},1000);
+/* salários na virada do dia */
+function l75Day(){const G=L75();let c=0;if(G.op.on){if(S.money>=L75_OPS){S.money-=L75_OPS;c+=L75_OPS}else{G.op.on=0;l75Log("🧑‍🏭 Sem dinheiro para o salário: o Operador parou.")}}
+ G.pil.forEach(p=>{const v=l75PSal(p);if(S.money>=v){S.money-=v;c+=v}else{G.sh.forEach(s=>{if(s.pil===p.id)s.auto=0})}});if(c)try{log(`⚗️ Refinaria e mineração: salários de ${M(c)}.`)}catch(e){}}
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{l75Day()}catch(e){console.error("L75 dia",e)}return r}}
+function l75PSal(p){return 2e6*p.s}
+function l75PPrice(s){return Math.round(15e6*Math.pow(s,1.5)/1e5)*1e5}
+/* ---------- ações: refinaria ---------- */
+A.l75RefTab=function(){L75().tab="ref";S.factoryTab="production"};
+{const _f=A.factoryTab;A.factoryTab=function(){L75().tab="";return _f.apply(this,arguments)}}
+A.l75Pick=function(i){const G=L75();G.pick=G.pick===+i?-1:+i};
+A.l75Load=function(p){const [i,k]=String(p).split("|"),G=L75(),s=G.sl[+i];if(!s||!l75O(k))return;if(s.k&&s.k!==k)return toast("Esvazie o forno antes de trocar o minério.");
+ const room=L75_SCAP-(s.k?s.raw:0),q=Math.min(room,G.wh[k]-G.wh[k]%L75_RAW);if(q<L75_RAW)return toast(`Precisa de pelo menos ${L75_RAW} de ${l75O(k)[1]} bruto no armazém.`);
+ G.wh[k]-=q;if(!s.k){s.k=k;s.p=0;s.raw=0}s.raw+=q;G.pick=-1;toast(`🔥 Forno ${+i+1}: ${q} de ${l75O(k)[1]} bruto.`)};
+A.l75Empty=function(i){const G=L75(),s=G.sl[+i];if(!s||!s.k)return;G.wh[s.k]+=s.raw;s.k=null;s.raw=0;s.p=0};
+A.l75FillAll=function(){const G=L75(),o=G.op.on;G.op.on=1;const ch=l75OpFill();G.op.on=o;if(!ch)toast("Nada para abastecer (fornos cheios ou armazém sem minério).")};
+A.l75Op=async function(){const G=L75();if(!G.op.h){if(!await uiConfirm(`Contratar o Operador da refinaria por ${M(L75_OPH)}?\n\nEle abastece os 5 fornos sozinho com o minério que mais tem no armazém e refina tudo automaticamente.\nSalário: ${M(L75_OPS)} por dia enquanto estiver ligado.`))return;if(!pay(L75_OPH))return;G.op.h=1;G.op.on=1;l75OpFill();l75Log("🧑‍🏭 Operador contratado: refino automático ligado.");return toast("🧑‍🏭 Operador trabalhando!")}
+ G.op.on=G.op.on?0:1;if(G.op.on)l75OpFill();toast(G.op.on?"🧑‍🏭 Operador ligado: refino automático.":"🧑‍🏭 Operador desligado.")};
+A.l75UpWh=function(){const G=L75();if(G.whl>=9)return;const c=l75UpWhC();if(!pay(c))return;G.whl++;toast(`🏗️ Armazém ampliado: ${l75N(l75Cap())} unidades.`)};
+A.l75UpF=function(){const G=L75();if(G.fl>=10)return;const c=l75UpFC();if(!pay(c))return;G.fl++;toast(`🔥 Fornos nível ${G.fl}: ${String(l75Spd().toFixed(1)).replace(".",",")}× mais rápidos.`)};
+function l75UpWhC(){return Math.round(20e6*Math.pow(2,L75().whl))}
+function l75UpFC(){return Math.round(15e6*Math.pow(1.8,L75().fl))}
+/* mina da refinaria: 4 golpes quebram a rocha */
+function l75Hit(el){const G=L75();if(l75WhTot()>=l75Cap())return toast("Armazém cheio!");G.hit=(G.hit|0)+1;const rock=el.closest(".l75-mine");
+ if(rock){rock.classList.remove("hit");void rock.offsetWidth;rock.classList.add("hit");const sp=document.createElement("i");sp.className="l75-spk";sp.style.left=(30+Math.random()*40)+"%";sp.style.top=(25+Math.random()*40)+"%";rock.querySelector(".l75-rock").appendChild(sp);setTimeout(()=>sp.remove(),600);
+  const b=rock.querySelector(".l75-hits");if(b)b.textContent="⛏️".repeat(G.hit%4)+"·".repeat(4-G.hit%4)}
+ if(G.hit%4)return;const got={},n=ri(3,8);for(let i=0;i<n;i++){const k=l75Pick();got[k]=(got[k]||0)+1}let t=[];Object.keys(got).forEach(k=>{const q=l75Store(k,got[k]);if(q)t.push(q+" "+l75O(k)[2])});
+ toast("⛏️ Rocha quebrada: +"+(t.join(", ")||"nada (armazém cheio)"));L75_HOLD=0;R(1);try{save()}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest('[data-l75="hit"]');if(!b)return;e.preventDefault();L75_HOLD=1;clearTimeout(l75Hit.t);l75Hit.t=setTimeout(()=>{L75_HOLD=0},2500);l75Hit(b)});
+/* ---------- loja de barras (centro da tela; tela cheia no PC) e Estação CPR ---------- */
+let L75_SHOP=null;
+function l75ShopOpen(mode){l75ShopClose();const el=document.createElement("div");el.className="l75-shop "+(mode==="cpr"?"cpr":"bar");el.setAttribute("role","dialog");el.setAttribute("aria-label",mode==="cpr"?"Estação CPR":"Loja de barras");
+ (document.fullscreenElement||document.body).appendChild(el);L75_SHOP={el,mode};el.addEventListener("click",e=>{if(e.target===el)l75ShopClose()});l75ShopSync();return el}
+function l75ShopClose(){if(L75_SHOP){L75_SHOP.el.remove();L75_SHOP=null}}
+A.l75Shop=function(){l75ShopOpen("bar")};A.l75ShopX=function(){l75ShopClose()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L75_SHOP){l75ShopClose()}});
+function l75Price(k){const o=l75O(k);return {sell:o[4],buy:Math.ceil(o[4]*L75_BUY)}}
+function l75ShopSync(){if(!L75_SHOP)return;const el=L75_SHOP.el,G=L75(),sci=l75Sci(),cpr=L75_SHOP.mode==="cpr";const keep=el.querySelector(".l75-shb");const sc=keep?keep.scrollTop:0;
+ let body;if(cpr){const own=G.bar.u-G.bb.u,raw=G.wh.u;body=`<div class="l75-shh"><span class="l75-cpri">🛸</span><div><small>LOJA ESPACIAL</small><b>Estação CPR</b><em>Compramos urânio. Pagamos em ciência, e pagamos muito bem.</em></div></div>
+  <div class="l75-shk"><div><small>Sua ciência</small><b>🔬 ${l75N(sci)}</b></div><div><small>Barras de urânio</small><b>${l75N(own)}</b></div><div><small>Urânio bruto</small><b>${l75N(raw)}</b></div></div>
+  <div class="l75-cprl">${l75Ingot("u")}<div><b>Barra de urânio</b><small>Pagamos 🔬 ${L75_CPR_BAR} por barra (a loja da refinaria paga ${L75_O[8][4]}).</small></div><div class="l75-btns">${B("Vender 1","l75Cpr","bar|1","y",own<1)}${B("Vender 10","l75Cpr","bar|10","y",own<10)}${B("Vender todas · 🔬 "+l75N(own*L75_CPR_BAR),"l75Cpr","bar|all","g",own<1)}</div></div>
+  <div class="l75-cprl">${l75Ore("u")}<div><b>Urânio bruto</b><small>Pagamos 🔬 ${L75_CPR_RAW} por minério.</small></div><div class="l75-btns">${B("Vender 10","l75Cpr","raw|10","y",raw<10)}${B("Vender todo · 🔬 "+l75N(raw*L75_CPR_RAW),"l75Cpr","raw|all","g",raw<1)}</div></div>
+  <p class="rpg-hint">Barras de urânio compradas na loja da refinaria não são aceitas aqui: só o urânio que você minerou e refinou. Total recebido na Estação: 🔬 ${l75N(G.st.cpr)}.</p>`}
+ else body=`<div class="l75-shh"><span>🏪</span><div><small>REFINARIA</small><b>Loja de barras</b><em>Venda e compre barras de minério. A moeda aqui é a ciência 🔬 do Programa Espacial.</em></div></div>
+  <div class="l75-shk"><div><small>Sua ciência</small><b>🔬 ${l75N(sci)}</b></div><div><small>Barras no cofre</small><b>${l75N(L75_O.reduce((a,o)=>a+G.bar[o[0]],0))}</b></div><div><small>Valor de venda</small><b>🔬 ${l75N(L75_O.reduce((a,o)=>a+G.bar[o[0]]*o[4],0))}</b></div></div>
+  <div class="l75-shg">${L75_O.map(o=>{const k=o[0],p=l75Price(k),n=G.bar[k];return `<div class="l75-shi">${l75Ingot(k)}<b>${o[1]}</b><small>No cofre: <i>${l75N(n)}</i></small><div class="l75-pr"><span>Vende <b>🔬 ${p.sell}</b></span><span>Compra <b>🔬 ${p.buy}</b></span></div>
+   <div class="l75-btns">${B("Vender 1","l75Sell",k+"|1","y",n<1)}${B("Vender tudo","l75Sell",k+"|all","g",n<1)}${B("Comprar 1","l75BuyB",k+"|1","s2",sci<p.buy)}${B("Comprar 10","l75BuyB",k+"|10","s2",sci<p.buy*10)}</div></div>`}).join("")}</div>
+  ${B("💰 Vender todas as barras · 🔬 "+l75N(L75_O.reduce((a,o)=>a+G.bar[o[0]]*o[4],0)),"l75SellAll","","y l75-sa",!L75_O.some(o=>G.bar[o[0]]))}`;
+ const html=`<div class="l75-shw"><div class="l75-shtop"><button class="s2 l75-back" data-a="l75ShopX">⬅ Voltar</button><b>${cpr?"🛸 Estação CPR":"🏪 Loja de barras"}</b></div><div class="l75-shb">${body}</div></div>`;if(L75_SHOP.h===html)return;L75_SHOP.h=html;el.innerHTML=html;const nb=el.querySelector(".l75-shb");if(nb)nb.scrollTop=sc}
+A.l75Sell=function(p){const [k,q]=String(p).split("|"),G=L75(),o=l75O(k);if(!o)return;const n=q==="all"?G.bar[k]:Math.min(+q||0,G.bar[k]);if(n<1)return;G.bar[k]-=n;G.bb[k]=Math.min(G.bb[k],G.bar[k]);const v=n*o[4];l75SciAdd(v);G.st.sci+=v;toast(`🏪 ${n} barra${n>1?"s":""} de ${o[1]}: +🔬 ${l75N(v)}`)};
+A.l75SellAll=function(){const G=L75();let v=0,n=0;L75_O.forEach(o=>{const q=G.bar[o[0]];if(q){v+=q*o[4];n+=q;G.bar[o[0]]=0;G.bb[o[0]]=0}});if(!n)return;l75SciAdd(v);G.st.sci+=v;toast(`🏪 ${l75N(n)} barras vendidas: +🔬 ${l75N(v)}`)};
+A.l75BuyB=function(p){const [k,q]=String(p).split("|"),G=L75(),o=l75O(k);if(!o)return;const n=Math.max(1,+q||1),c=n*l75Price(k).buy;if(l75Sci()<c)return toast(`Ciência insuficiente: precisa de 🔬 ${l75N(c)}.`);l75SciAdd(-c);G.bar[k]+=n;G.bb[k]+=n;toast(`🏪 Comprou ${n} barra${n>1?"s":""} de ${o[1]} por 🔬 ${l75N(c)}`)};
+A.l75Cpr=function(p){const [w,q]=String(p).split("|"),G=L75();let n,v;if(w==="bar"){const own=G.bar.u-G.bb.u;n=q==="all"?own:Math.min(+q||0,own);if(n<1)return;G.bar.u-=n;v=n*L75_CPR_BAR}
+ else{n=q==="all"?G.wh.u:Math.min(+q||0,G.wh.u);if(n<1)return;G.wh.u-=n;v=n*L75_CPR_RAW}l75SciAdd(v);G.st.cpr+=v;l75Log(`🛸 Estação CPR: vendeu ${n} ${w==="bar"?"barra(s)":"minério(s) bruto(s)"} de urânio por 🔬 ${l75N(v)}.`);toast(`🛸 +🔬 ${l75N(v)} de ciência!`)};
+/* desenhos: lingote e minério bruto */
+function l75Ingot(k){const o=l75O(k);return `<i class="l75-ing" style="--c:${o[3]}"><em>${o[2]}</em></i>`}
+function l75Ore(k){const o=l75O(k);return `<i class="l75-ore" style="--c:${o[3]}"><em>${o[2]}</em></i>`}
+/* ---------- tela da Refinaria ---------- */
+function l75RefView(){const G=L75(),cap=l75Cap(),tot=l75WhTot(),sp=l75Spd(),act=G.sl.filter(s=>s.k).length;
+ const fur=G.sl.map((s,i)=>{const o=s.k&&l75O(s.k);return `<div class="l75-fu${o?" on":""}" style="--c:${o?o[3]:"#444"}"><div class="l75-ch"><i></i><i></i><i></i></div><div class="l75-fb"><span class="l75-fn">${i+1}</span><div class="l75-mouth"><i></i></div><small>${o?o[2]:"—"}</small></div><div class="l75-cru"></div></div>`}).join("");
+ const scene=`<div class="l75-plant"><div class="l75-sky"></div><div class="l75-silo"><div class="l75-sf" style="height:${Math.min(100,tot/cap*100)}%"></div><b>ARMAZÉM</b><small>${Math.round(tot/cap*100)}%</small></div><div class="l75-pipe"></div>
+  <div class="l75-furs">${fur}</div><div class="l75-belt"><i></i></div><div class="l75-vault"><span>${L75_O.filter(o=>G.bar[o[0]]).slice(0,6).map(o=>l75Ingot(o[0])).join("")||"<em>vazio</em>"}</span><b>COFRE</b></div>
+  <div class="l75-sign">⚗️ REFINARIA DE MINÉRIOS</div></div>`;
+ const head=`<div class="card l75-hd">${scene}<div class="l75-kp"><div><small>Armazém</small><b><span data-l75n="tot">${l75N(tot)}</span> / ${l75N(cap)}</b></div><div><small>Fornos ativos</small><b>${act}/${L75_SLOTS}</b></div><div><small>Velocidade</small><b>${String(sp.toFixed(1)).replace(".",",")}×</b></div><div><small>Ciência 🔬</small><b>${l75N(l75Sci())}</b></div></div>
+  <div class="l75-acts">${B(`🧑‍🏭 Operador ${G.op.h?(G.op.on?"· LIGADO":"· desligado"):"· contratar "+l39S(L75_OPH)}`,"l75Op","",G.op.on?"g l75-opb on":"y l75-opb")}${B("🏪 Loja de barras","l75Shop","","y l75-shopb")}</div>
+  <small class="rpg-hint">${G.op.on?`O Operador abastece e refina tudo sozinho (salário ${l39S(L75_OPS)}/dia).`:`Sem Operador, você abastece cada forno. ${L75_RAW} minérios brutos viram 1 barra.`}</small></div>`;
+ const slots=`<div class="card"><h2>🔥 Fornos (${L75_SLOTS} slots)</h2><div class="l75-sls">${G.sl.map((s,i)=>{const o=s.k&&l75O(s.k);const pk=G.pick===i;
+  return `<div class="l75-sl${o?" on":""}${pk?" pk":""}" style="--c:${o?o[3]:"#3a4050"}"><div class="l75-slh"><b>Forno ${i+1}</b>${o?l75Ore(s.k):'<span class="l75-emp">vazio</span>'}</div>
+   ${o?`<div class="l75-sli"><b>${o[1]}</b><small data-l75n="raw-${i}">${l75N(s.raw)} brutos → ${l75N(Math.floor(s.raw/L75_RAW))} barras</small><i class="l75-bar"><u data-l75p="s${i}" style="width:${Math.min(100,s.p/o[5]*100)}%"></u></i><small>${String((o[5]/sp).toFixed(1)).replace(".",",")} s por barra</small></div>`:`<p class="l75-slp">Coloque minério bruto para refinar.</p>`}
+   <div class="l75-btns">${B(o?"➕ Mais":"⛽ Abastecer","l75Pick",i,"y")}${o?B("Esvaziar","l75Empty",i,"s2"):""}</div>
+   ${pk?`<div class="l75-pick">${L75_O.map(x=>B(`${l75Ore(x[0])}<b>${x[1]}</b><small>${l75N(G.wh[x[0]])}</small>`,"l75Load",i+"|"+x[0],"s2",G.wh[x[0]]<L75_RAW||(o&&o[0]!==x[0]))).join("")}</div>`:""}</div>`}).join("")}</div>
+  ${B("⛽ Abastecer todos os fornos vazios","l75FillAll","","s2 l75-fa")}</div>`;
+ const wh=`<div class="card"><h2>🏬 Armazém da refinaria <small>(${l75N(tot)} / ${l75N(cap)})</small></h2><i class="l75-bar big"><u style="width:${Math.min(100,tot/cap*100)}%"></u></i>
+  <div class="l75-whg">${L75_O.map(o=>`<div class="l75-wi">${l75Ore(o[0])}<b>${o[1]}</b><small>Bruto <i data-l75n="wh-${o[0]}">${l75N(G.wh[o[0]])}</i></small><small>Barras <i data-l75n="bar-${o[0]}">${l75N(G.bar[o[0]])}</i></small></div>`).join("")}</div>
+  <div class="l75-ups">${B(G.whl>=9?"🏗️ Armazém no máximo":`🏗️ Ampliar armazém para ${l75N(5000*(G.whl+2))} · ${l39S(l75UpWhC())}`,"l75UpWh","","s2",G.whl>=9||S.money<l75UpWhC())}${B(G.fl>=10?"🔥 Fornos no máximo":`🔥 Fornos nível ${G.fl+1} (${String((1+(G.fl+1)*.3).toFixed(1)).replace(".",",")}×) · ${l39S(l75UpFC())}`,"l75UpF","","s2",G.fl>=10||S.money<l75UpFC())}</div></div>`;
+ const mine=`<div class="card l75-mine"><h2>⛏️ Mina da refinaria</h2><p class="rpg-hint">Toque na rocha para minerar: a cada 4 golpes ela quebra e os minérios vão para o armazém. Para minerar em grande escala, use as naves em Programa Espacial › Mineração.</p>
+  <button class="l75-rock" data-l75="hit" aria-label="Minerar a rocha"><span>🪨</span></button><div class="l75-hits">${"⛏️".repeat(G.hit%4)+"·".repeat(4-G.hit%4)}</div>${B("🛰️ Abrir Mineração em asteroides","l75GoMin","","s2")}</div>`;
+ const lg=G.log.length?`<div class="card"><h2>📜 Diário da refinaria</h2>${G.log.map(x=>`<div class="l40-lg">${esc(x)}</div>`).join("")}</div>`:"";
+ return head+slots+wh+mine+lg}
+A.l75GoMin=function(){const P=L40().sp;if(!P.on){A.homeGo("esp");return toast("Funde a Agência Espacial para minerar asteroides.")}P.tab="min";A.homeGo("esp")};
+A.l75GoRef=function(){L75().tab="ref";S.factoryTab="production";A.homeGo("brw")};
+{const _v=VW.brw;VW.brw=function(){const G=L75();if(G.tab!=="ref"){let h=_v.apply(this,arguments);try{h=h.replace(/(<div class="factory-nav">[\s\S]*?)(<\/div>)/,(m,a,b)=>a+B("⚗️ Refinaria","l75RefTab","","s2 l75-ftab")+b)}catch(e){}return h}
+ S.factoryTab="production";let h=_v.apply(this,arguments);try{if(!/<div class="factory-nav">/.test(h))return h;/* bloqueado: devolve como veio */
+  h=h.replace(/(<div class="factory-nav">[\s\S]*?)(<\/div>)/,(m,a,b)=>a.replace(/class="on"/g,'class="s2"')+B("⚗️ Refinaria","l75RefTab","","on l75-ftab")+b);
+  const a=l74Cut(h,'<div class="card f6">');if(a){let top=a.s;const k=l74Cut(top,'<div class="f6-kpis">');if(k)top=top.slice(0,k.i)+top.slice(k.j);h=h.slice(0,a.i)+top+l75RefView()}}catch(e){console.error("L75 brw",e)}return h}}
+/* ---------- Programa Espacial › Mineração ---------- */
+function l75Cand(){const G=L75();if(G.cand.d!==S.day){const L=[];for(let i=0;i<4;i++){const x=Math.random(),s=x<.35?1:x<.65?2:x<.85?3:x<.96?4:5;L.push({id:l75Id("c"),n:l74Name(),s})}G.cand={d:S.day,list:L}}return G.cand.list}
+A.l75ShBuy=async function(k){const G=L75(),t=L75_SH.find(x=>x[0]===k);if(!t)return;if(G.sh.length>=L75_SHMAX)return toast(`Máximo de ${L75_SHMAX} naves.`);if(!await uiConfirm(`Comprar a nave ${t[2]} ${t[1]} por ${M(t[3])}?`))return;if(!pay(t[3]))return;
+ const n=G.sh.filter(x=>x.t===k).length+1;G.sh.push({id:l75Id("s"),t:k,n:t[1]+" "+n,up:{br:0,ca:0,mo:0,sc:0,bl:0},tgt:"all",pil:null,auto:0,go:0,trips:0,tot:0});l75Log(`${t[2]} Nave ${t[1]} comprada.`);toast(`${t[2]} ${t[1]} pronta para minerar!`)};
+function l75UpC(s,u){return Math.round(l75ShT(s)[3]*.2*Math.pow(1.55,s.up[u])/1e5)*1e5}
+A.l75ShUp=function(p){const [id,u]=String(p).split("|"),s=L75().sh.find(x=>x.id===id);if(!s||!(u in s.up))return;if(s.up[u]>=L75_UPMAX)return toast("Já está no nível máximo.");const c=l75UpC(s,u);if(!pay(c))return;s.up[u]++;const x=L75_UP.find(y=>y[0]===u);toast(`${x[2]} ${x[1]} nível ${s.up[u]}`)};
+A.l75ShTgt=function(p){const [id,k]=String(p).split("|"),s=L75().sh.find(x=>x.id===id);if(!s)return;s.tgt=k==="all"||l75O(k)?k:"all"};
+A.l75ShGo=function(id){const G=L75(),s=G.sh.find(x=>x.id===id);if(!s)return;if(s.go)return toast("A nave já está minerando.");if(l75WhTot()>=l75Cap())return toast("Armazém da refinaria cheio!");s.go=Date.now();toast(`🚀 ${s.n} partiu para o cinturão de asteroides.`)};
+A.l75ShAuto=function(id){const G=L75(),s=G.sh.find(x=>x.id===id);if(!s)return;if(!s.pil)return toast("Escolha um piloto para minerar no automático.");s.auto=s.auto?0:1;if(s.auto&&!s.go&&l75WhTot()<l75Cap())s.go=Date.now()};
+A.l75ShOpen=function(id){const G=L75();G.open=G.open===id?"":id};
+A.l75ShSell=async function(id){const G=L75(),s=G.sh.find(x=>x.id===id);if(!s)return;const v=Math.round(l75ShT(s)[3]*.4);if(!await uiConfirm(`Vender ${s.n} por ${M(v)}?`))return;G.sh=G.sh.filter(x=>x!==s);S.money+=v};
+A.l75PHire=function(id){const G=L75(),L=l75Cand(),i=L.findIndex(x=>x.id===id);if(i<0)return;if(G.pil.length>=L75_PMAX)return toast(`Máximo de ${L75_PMAX} pilotos.`);const c=L[i];if(!pay(l75PPrice(c.s)))return;L.splice(i,1);G.pil.push({id:l75Id("p"),n:c.n,s:c.s});l75Log(`🧑‍✈️ ${c.n} (${l74Stars(c.s)}) contratado(a) para minerar.`);toast(`🧑‍✈️ ${c.n} contratado(a).`)};
+A.l75PFire=async function(id){const G=L75(),p=G.pil.find(x=>x.id===id);if(!p)return;if(!await uiConfirm(`Dispensar ${p.n}?`))return;G.sh.forEach(s=>{if(s.pil===id){s.pil=null;s.auto=0}});G.pil=G.pil.filter(x=>x!==p)};
+A.l75PSet=function(p){const [sid,pid]=String(p).split("|"),G=L75(),s=G.sh.find(x=>x.id===sid);if(!s)return;if(pid==="-"){s.pil=null;s.auto=0;return}const pl=G.pil.find(x=>x.id===pid);if(!pl)return;G.sh.forEach(x=>{if(x.pil===pid){x.pil=null;x.auto=0}});s.pil=pid;s.auto=1;if(!s.go&&l75WhTot()<l75Cap())s.go=Date.now();toast(`🧑‍✈️ ${pl.n} vai minerar sozinho com ${s.n}.`)};
+function l75MinView(){const G=L75(),cap=l75Cap(),tot=l75WhTot(),cand=l75Cand(),auto=G.sh.filter(s=>s.auto&&s.pil).length;
+ const perH=G.sh.filter(s=>s.auto&&s.pil).reduce((a,s)=>a+l75ShCargo(s)*(1-l75ShRisk(s))*3600/l75ShTime(s),0);
+ const head=`<div class="card l75-mh"><div class="l75-belt2">${Array.from({length:16},(_,i)=>`<i style="top:${8+(i*37)%72}%;width:${8+(i*7)%16}px;height:${6+(i*5)%12}px;animation-duration:${10+(i*3)%9}s;animation-delay:-${(i*1.7).toFixed(1)}s"></i>`).join("")}${G.sh.slice(0,6).map((s,i)=>`<span class="l75-shp" style="--d:${i}" data-l75r="${s.id}">${l75ShT(s)[2]}</span>`).join("")}</div>
+  <div class="l75-mht"><small>CINTURÃO DE ASTEROIDES</small><b>⛏️ Mineração</b><em>Naves vão ao cinturão buscar Ouro, Urânio, Ferro, Prata, Magnésio, Silício, Cobre, Platina e Níquel. Tudo vai direto para o armazém da refinaria.</em></div>
+  <div class="l75-kp"><div><small>Naves</small><b>${G.sh.length}/${L75_SHMAX}</b></div><div><small>No automático</small><b>${auto}</b></div><div><small>Minério por hora</small><b>~${l75N(perH)}</b></div><div><small>Armazém</small><b>${l75N(tot)} / ${l75N(cap)}</b></div></div>
+  ${B("⚗️ Abrir a Refinaria","l75GoRef","","s2")}</div>`;
+ const ships=G.sh.length?`<div class="card"><h2>🚀 Frota de mineração</h2><div class="l75-shs">${G.sh.map(s=>{const t=l75ShT(s),p=s.pil&&G.pil.find(x=>x.id===s.pil),T=l75ShTime(s),f=s.go?clamp((Date.now()-s.go)/(T*1000),0,1):0,op=G.open===s.id,tg=s.tgt!=="all"&&l75O(s.tgt);
+  return `<div class="l75-sh${s.go?" go":""}"><div class="l75-shr"><span class="l75-shi2">${t[2]}</span><div><b>${esc(s.n)}</b><small>${t[1]} · carga ${l75N(l75ShCargo(s))} · ${Math.round(T)} s por viagem · risco ${(l75ShRisk(s)*100).toFixed(1).replace(".",",")}%</small>
+   <small>${p?`🧑‍✈️ ${esc(p.n)} ${l74Stars(p.s)}`:"🧑‍✈️ sem piloto"} · 🎯 ${tg?tg[1]:"todos os minérios"} · ${s.trips|0} viagens · ${l75N(s.tot|0)} minérios</small></div></div>
+   <div class="l75-trk"><i class="l75-bar"><u data-l75p="sh-${s.id}" style="width:${f*100}%"></u></i><em data-l75n="she-${s.id}">${s.go?Math.ceil(T*(1-f))+" s":"parada"}</em></div>${s.last?`<small class="l75-last">Última viagem: ${esc(s.last)}</small>`:""}
+   <div class="l75-btns">${B(s.go?"⛏️ Minerando…":"🚀 Minerar","l75ShGo",s.id,"y",!!s.go)}${B(s.auto&&p?"🔁 Automático ligado":"🔁 Automático","l75ShAuto",s.id,s.auto&&p?"g":"s2",!p)}${B(op?"▲ Fechar":"🔧 Upgrades e piloto","l75ShOpen",s.id,"s2")}</div>
+   ${op?`<div class="l75-upg">${L75_UP.map(u=>{const lv=s.up[u[0]],c=l75UpC(s,u[0]);return `<div class="l75-up"><span>${u[2]}</span><div><b>${u[1]} <i>nv ${lv}/${L75_UPMAX}</i></b><small>${u[3]}</small><i class="l75-lv">${Array.from({length:L75_UPMAX},(_,j)=>`<u class="${j<lv?"on":""}"></u>`).join("")}</i></div>${B(lv>=L75_UPMAX?"Máx":l39S(c),"l75ShUp",s.id+"|"+u[0],"y",lv>=L75_UPMAX||S.money<c)}</div>`}).join("")}</div>
+    <h3 class="l74-h3">🎯 Procurar por</h3><div class="l75-tg">${B("Todos","l75ShTgt",s.id+"|all",s.tgt==="all"?"y":"s2")}${L75_O.map(o=>B(`${l75Ore(o[0])}${o[1]}`,"l75ShTgt",s.id+"|"+o[0],s.tgt===o[0]?"y":"s2")).join("")}</div><small class="rpg-hint">${tg?`Com o Scanner nível ${s.up.sc}, ${Math.round(l75ShShare(s)*100)}% da carga é ${tg[1]}.`:"Sem alvo: minérios comuns aparecem mais que os raros."}</small>
+    <h3 class="l74-h3">🧑‍✈️ Piloto (minera sozinho)</h3><div class="l75-tg">${B("Nenhum","l75PSet",s.id+"|-",!s.pil?"y":"s2")}${G.pil.map(x=>{const busy=G.sh.find(z=>z.pil===x.id&&z!==s);return B(`${esc(x.n.split(" ")[0])} ${"★".repeat(x.s)}${busy?" · em "+esc(busy.n):""}`,"l75PSet",s.id+"|"+x.id,s.pil===x.id?"y":"s2")}).join("")}</div>
+    <div class="l75-btns">${B("Vender nave · "+l39S(t[3]*.4),"l75ShSell",s.id,"s2")}</div>`:""}</div>`}).join("")}</div></div>`:"";
+ const shop=`<div class="card"><h2>🛒 Comprar naves mineradoras</h2><div class="l75-buy">${L75_SH.map(t=>`<div class="l75-bi"><span>${t[2]}</span><b>${t[1]}</b><small>Carga ${t[4]} · ${t[5]} s por viagem</small>${B(l39S(t[3]),"l75ShBuy",t[0],"y",S.money<t[3]||G.sh.length>=L75_SHMAX)}</div>`).join("")}</div></div>`;
+ const pil=`<div class="card"><h2>🧑‍✈️ Pilotos de mineração (${G.pil.length}/${L75_PMAX})</h2><p class="rpg-hint">Com piloto, a nave minera no automático, sem parar. Cada estrela deixa a viagem 5% mais rápida. Salário: ${l39S(2e6)} por estrela por dia.</p>
+  ${G.pil.length?`<div class="l74-rl">${G.pil.map(x=>{const s=G.sh.find(z=>z.pil===x.id);return `<div class="l74-rr"><span>🧑‍✈️</span><div><b>${esc(x.n)}</b><small>${l74Stars(x.s)} · ${l39S(l75PSal(x))}/dia · ${s?"pilotando "+esc(s.n):"livre"}</small></div>${B("Dispensar","l75PFire",x.id,"s2")}</div>`}).join("")}</div>`:""}
+  <h3 class="l74-h3">📝 Candidatos de hoje</h3><div class="l74-cands">${cand.map(x=>`<div class="l74-cd2 r-pil"><span>🧑‍✈️</span><b>${esc(x.n)}</b><small>Piloto minerador<br><i>${l74Stars(x.s)}</i></small>${B(l39S(l75PPrice(x.s)),"l75PHire",x.id,"y",S.money<l75PPrice(x.s)||G.pil.length>=L75_PMAX)}</div>`).join("")||'<p class="rpg-hint">Amanhã chegam novos candidatos.</p>'}</div></div>`;
+ return head+ships+shop+pil}
+{const _v=VW.esp;VW.esp=function(){const P=L40().sp;let h=_v.apply(this,arguments);try{if(!P.on)return h;const t=P.tab||"rk";
+ h=h.replace(/(<button class="[^"]*l74-tab" data-a="l40SpTab" data-p="ag">[\s\S]*?<\/button>)/,`$1<button class="${t==="min"?"on":""} l75-tab" data-a="l40SpTab" data-p="min"><span>⛏️</span><b>Mineração</b></button>`);
+ if(t==="min"){const a=l74Cut(h,'<div class="l42-tabs">');if(a){const k=h.indexOf('<div class="card"><h2>📜 Diário da missão</h2>',a.j);const end=k>0?k:h.lastIndexOf("</div>");h=h.slice(0,a.j)+l75MinView()+h.slice(end)}}}catch(e){console.error("L75 esp",e)}return h}}
+/* ---------- Estação CPR (campanha + ponto no mapa do voo) ---------- */
+const L75_DOCK=300e3;
+(function(){try{if(!L42_B.some(b=>b.k==="cpr")){const b={k:"cpr",n:"Estação CPR",pre:"na",ic:"🛸",kind:"cpr",R:3000,g:.01,D:5.5e6,ang:140,atm:0,col:["#d9e2ec","#7a8796","#2a323c"]};const a=b.ang*Math.PI/180;b.x=b.D*Math.cos(a);b.y=b.D*Math.sin(a);b.mu=b.g*b.R*b.R;b.soi=L75_DOCK;L42_B.push(b)}
+ if(!L40_MS.some(x=>x[0]==="cpr")){const i=L40_MS.findIndex(x=>x[0]==="lua");const m=["cpr","Estação CPR","🛸","Voe até a Estação CPR e atraque (chegue a menos de 300 km). A loja da estação compra seu urânio por muita ciência.","cap",1,300e6,40];if(i>=0)L40_MS.splice(i,0,m);else L40_MS.push(m)}
+ L41_NEED.cpr=4600}catch(e){console.error("L75 cpr",e)}})();
+function l75Near(G){const b=L42_B.find(z=>z.k==="cpr");return b?Math.hypot(G.x-b.x,G.y-b.y)<L75_DOCK:false}
+{const _o=l42ObjNow;l42ObjNow=function(G){if(G&&G.m&&G.m[0]==="cpr")return G.l75dock?"✅ Atracou na Estação CPR! 🛸 A loja está aberta.":"";return _o.apply(this,arguments)}}
+{const _f=l40LnFrame;l40LnFrame=function(t){const r=_f.apply(this,arguments);try{const G=L40LN;if(G&&!G.done&&G.go){const near=l75Near(G);
+  if(near&&!G.l75dock){G.l75dock=1;G.l75in=1;try{l40Msg("🛸 Atracou na Estação CPR! A loja abriu.")}catch(e){}l75ShopOpen("cpr");const P=l40Sp();P.cprv=(P.cprv|0)+1}
+  else if(near&&!G.l75in){G.l75in=1;l75ShopOpen("cpr")}else if(!near&&G.l75in){G.l75in=0}
+  let bt=G.el.querySelector(".l75-dockb");if(near&&!bt){bt=document.createElement("button");bt.className="y l75-dockb";bt.textContent="🛸 Abrir loja da Estação CPR";bt.onclick=()=>l75ShopOpen("cpr");(G.el.querySelector(".l40-lnb")||G.el).appendChild(bt)}else if(!near&&bt)bt.remove()}}catch(e){}return r}}
+{const _e=l40LnEnd;l40LnEnd=function(G){const r=_e.apply(this,arguments);try{if(L75_SHOP&&L75_SHOP.mode==="cpr")l75ShopClose()}catch(e){}return r}}
+/* desenho da estação no mapa */
+{const _d=typeof l68Deco==="function"?l68Deco:null;l68Deco=function(c,B,p,R){if(B&&B.k==="cpr"){try{const s=Math.max(9,Math.min(R,60));c.save();c.translate(p[0],p[1]);
+  c.strokeStyle="#9fe8ff88";c.lineWidth=1;c.setLineDash([2,4]);c.beginPath();c.arc(0,0,s*2.2,0,7);c.stroke();c.setLineDash([]);
+  c.fillStyle="#2b5d9a";c.fillRect(-s*2,-s*.35,s*1.2,s*.7);c.fillRect(s*.8,-s*.35,s*1.2,s*.7);c.strokeStyle="#9fd0ff";c.strokeRect(-s*2,-s*.35,s*1.2,s*.7);c.strokeRect(s*.8,-s*.35,s*1.2,s*.7);
+  c.strokeStyle="#cfd8e3";c.lineWidth=Math.max(1.5,s*.18);c.beginPath();c.arc(0,0,s*.75,0,7);c.stroke();c.fillStyle="#e6edf5";c.beginPath();c.arc(0,0,s*.38,0,7);c.fill();
+  c.fillStyle=Date.now()%1000<500?"#7dff5a":"#2a6a1a";c.beginPath();c.arc(0,-s*.75,Math.max(1.5,s*.1),0,7);c.fill();c.restore()}catch(e){}return}if(_d)return _d.apply(this,arguments)}}
+/* ---------- Jarvis e Ultron menores ---------- */
+{const _r=l40RkView;l40RkView=function(){let h=_r.apply(this,arguments);try{h=h.replace(/(<div class="card l41-jv">[\s\S]*?<small>)[^<]*(<\/small>)/,"$1Monta o foguete mais barato que cumpre a missão.$2").replace(/(<div class="card l72-ul">[\s\S]*?<small>)[^<]*(<\/small>)/,`$1A melhor nave: mais combustível e alcance (custo ×1,6 + ${l39S(L72_FEE)}).$2`).replace('<div class="l74-ais">','<div class="l74-ais l75-sm">')}catch(e){}return h}}
+/* a loja acompanha cada ação (R redesenha a tela) */
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{if(L75_SHOP)l75ShopSync()}catch(e){}return r}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
