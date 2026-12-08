@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v71</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v72</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3359,6 +3359,17 @@ body.pc .l71-br .mc-bp{font-size:13px;padding:5px 8px}
 @media(max-width:700px){.mc-tabs>button{flex:1 1 30%}}
 .l71-bar+.mc-ah{margin-top:0}
 @media(max-width:520px){.l71-live{font-size:0}.l71-live:before{content:"●";font-size:12px}}
+/* Lote 72: Voo livre e Ultron */
+.l72-ul{background:radial-gradient(120% 120% at 0 0,#4a0e14,#1a0608 70%)!important;border-color:#ff3b4e!important}
+.l72-ul .l41-jvh small{color:#ffc9cf}
+.l72-uli{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle,#ff8a8a 0,#b0121f 60%,#3a0408);box-shadow:0 0 18px #ff3b4e;animation:l72pu 1.6s infinite}
+@keyframes l72pu{50%{box-shadow:0 0 30px #ff3b4e,0 0 8px #fff3}}
+.l72-r{background:#2a0a0e!important;border-color:#9a2a36!important}
+.l72-badge{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,#b0121f,#ff3b4e);border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:6px;box-shadow:0 0 10px #ff3b4e88}
+.l72-on{border-color:#ff3b4e!important;box-shadow:0 0 0 1px #ff3b4e55,0 0 18px #ff3b4e33}
+.l72-fm{border-style:dashed!important;background:linear-gradient(135deg,#1a1240,#0a0820)!important}
+.l72-fm span{filter:drop-shadow(0 0 6px #9a7aff)}
+.l72-free{font-style:normal;font-size:10px;font-weight:800;color:#d9ccff;background:#3a2a7a;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.05em}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13047,7 +13058,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v71"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v72"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14344,7 +14355,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"71";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"72";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -14945,6 +14956,60 @@ function l71View(){const u=l71Uid(),G=l71G();if(Date.now()-L71.t>8000)setTimeout
   h=h.replace(/(<button class="(?:y|s2)" data-a="maTab" data-p="tor">[^<]*<\/button>)/,`$1<button class="${G.tab==="onl"?"y":"s2"} l71-tab" data-a="maTab" data-p="onl">🌐 Online</button>`);
   if(G.tab==="onl"){const i=h.indexOf('<div class="l39-tabs mc-tabs">');const j=h.indexOf("</div>",i)+6;h=h.slice(0,j)+l71View()}}catch(e){console.error("L71",e)}return h}}
 setTimeout(()=>{try{const g=MAS().g;if(g&&g.on){g.busy=0;if(!g.on.tt)g.on.tt=Date.now()}}catch(e){}},700);
+
+/* Lote 72: Programa Espacial — campanha "Voo livre" (sem tempo nem objetivo, 53% de alienígenas) e o Ultron (nave muito melhor que a do Jarvis) */
+/* ---------- 1. Voo livre ---------- */
+const L72_ALI=.53;
+try{if(!L40_MS.some(x=>x[0]==="livre"))L40_MS.push(["livre","Voo livre","🌌","Sem missão: voe para onde quiser, sem tempo e sem objetivo. Só precisa de combustível. Chance de 53% de encontrar alienígenas.","cap",1,0,0]);L41_NEED.livre=6000}catch(e){}
+function l72Free(G){return !!(G&&G.m&&G.m[0]==="livre")}
+/* contratos do dia nunca pedem o voo livre */
+{const _ct=l41Ct;l41Ct=function(){const L=_ct.apply(this,arguments);try{L.forEach(k=>{if(k.ms==="livre"){const m=L40_MS.find(x=>x[0]==="orb");k.ms="orb";k.pay=Math.round(m[6]*.6/1e6)*1e6}})}catch(e){}return L}}
+{const _s=l40LnStart;l40LnStart=function(c,m){const r=_s.apply(this,arguments);try{const G=L40LN;if(G&&l72Free(G)){G.l72={dm:0};
+  const tip=G.q_("tip");if(tip)tip.textContent="🌌 Voo livre: não há missão. Voe para onde quiser, pelo tempo que quiser: Lua, Marte, Sol, Plutão… O voo só depende do combustível. Pesquise o que encontrar e toque em 🏁 Encerrar voo quando cansar. Chance de 53% de encontrar alienígenas.";
+  const h=G.el.querySelector(".l40-lnh b");if(h)h.insertAdjacentHTML("beforeend",' <em class="l72-free">SEM OBJETIVO</em>')}}catch(e){console.error("L72 start",e)}return r}}
+{const _f=l40LnFrame;l40LnFrame=function(t){const r=_f.apply(this,arguments);try{const G=L40LN;if(G&&!G.done&&l72Free(G)){const d=Math.hypot(G.x,G.y)-L40_R;if(G.l72&&d>G.l72.dm)G.l72.dm=d;
+  if(G.go&&!G.objOk){G.objOk=1;G.objTxt="";const f=G.el.querySelector('[data-x="fin"]');if(f){f.hidden=false;f.textContent="🏁 Encerrar voo"}const ab=G.el.querySelector('[data-x="ab"]');if(ab){ab.textContent="🏁 Encerrar voo";ab.className="g"}}}}catch(e){}return r}}
+/* alienígenas: 53% no voo livre */
+{const _t=l68Tick;l68Tick=function(G,t){if(G&&!G.l68&&l72Free(G))G.l68={need:Math.random()<L72_ALI?rnd(6,30):-1,s:0,lt:t,done:0};return _t.apply(this,arguments)}}
+function l72Sum(G){const vis=Object.keys(G.vis||{}).map(k=>L42_B.find(b=>b.k===k)).filter(b=>b&&b.k!=="terra"),ex=Object.keys(G.ex||{}).length;
+ return `🌌 Voo livre de ${l42T(G.t)}. Mais longe da Terra: ${l42Km((G.l72&&G.l72.dm)||G.maxAlt||0)}.${vis.length?" Passou perto de "+vis.map(b=>b.ic+" "+b.n).join(", ")+".":""} ${ex} pesquisa${ex===1?"":"s"} no voo.`}
+{const _o=l41Obj;l41Obj=function(G){if(!l72Free(G))return _o.apply(this,arguments);const el=G.el&&G.el.querySelector('[data-k="ob"]');if(!el)return;const dv=l40DvLeft(G),vis=Object.keys(G.vis||{}).filter(k=>k!=="terra").map(k=>(L42_B.find(b=>b.k===k)||{}).ic||"").join(" "),ex=Object.keys(G.ex).length,an=G.an.filter(a=>a.got).length;
+ el.innerHTML=`<div class="l41-obl"><span class="ok">🌌 Voo livre · sem objetivo</span><span>${G.go?"🚀 Voando há "+l42T(G.t):"Decole quando quiser"}</span><span>📏 Mais longe: ${l42Km((G.l72&&G.l72.dm)||0)}</span>${vis?`<span>🪐 Visitou: ${vis}</span>`:""}<span class="l42-obx">🔬 ${ex} pesquisa${ex===1?"":"s"} · ✨ ${an}/${G.an.length} sinais</span></div><div class="l41-dv"><small>Δv restante</small><i><u style="width:${Math.min(100,dv/Math.max(1,G.c.dv)*100)}%"></u></i><b>${Math.round(dv)} m/s</b></div>`}}
+{const _e=l40LnEnd;l40LnEnd=function(G,ok,txt,boom){if(G.done||!l72Free(G))return _e.apply(this,arguments);if(ok)txt=l72Sum(G);const P=l40Sp(),h0=P.hist.length;const r=_e.call(this,G,ok,txt,boom);
+ try{if(ok){const box=G.el.querySelector(".l40-lnr");if(box){box.querySelector("b").textContent="🌌 Voo livre encerrado";const em=box.querySelector("em");if(em){em.textContent=em.textContent.replace(/^\s*\+[^+]*?\+0 de ciência\.\s*/,"").trim();if(!em.textContent)em.remove()}}
+  const i=P.hist.findIndex(x=>/Voo livre/.test(x)&&/\+0 de ciência/.test(x));if(i>=0)P.hist[i]="Dia "+S.day+": "+l72Sum(G)}}catch(e){console.error("L72 end",e)}return r}}
+/* ---------- 2. Ultron ---------- */
+const L72_ISP=1.12,L72_DRY=.8,L72_FUEL=1.15,L72_COST=1.6,L72_FEE=150e6;
+function l72Sig(st){return JSON.stringify(st)}
+function l72On(rk){return !!(rk&&rk.ul&&rk.ul.sig===l72Sig(rk.st))}
+{const _c=l40Calc;l40Calc=function(rk){if(!l72On(rk))return _c.apply(this,arguments);const P=l40Sp(),lig=(P.tech.lig?.8:1)*L72_DRY,bic=(P.tech.bic?1.06:1)*L72_ISP;const pl=L40_PL.find(x=>x[0]===rk.pl)||L40_PL[0];
+ const st=rk.st.map(s=>{const e=L40_ENG.find(x=>x[0]===s.e)||L40_ENG[0];let fuel=0,dry=e[4]*s.ne*L72_DRY,cost=e[5]*s.ne;for(const k in s.t){const t=L40_TK.find(x=>x[0]===k);if(!t)continue;fuel+=t[2]*s.t[k]*L72_FUEL;dry+=t[3]*lig*s.t[k];cost+=t[4]*s.t[k]}return {e,ne:s.ne,fuel,dry,cost:cost*L72_COST,th:e[2]*s.ne,isp:e[3]*bic}});
+ let above=pl[2];let dvT=0;const out=[];for(let i=st.length-1;i>=0;i--){const s=st[i],m0=above+s.dry+s.fuel,m1=above+s.dry,dv=s.fuel>0?s.isp*9.81*Math.log(m0/m1):0;out[i]={...s,m0,m1,dv,twr:s.th/(m0*9.81)};dvT+=dv;above=m0}
+ const cost=st.reduce((a,s)=>a+s.cost,0)+pl[3]+L72_FEE;return {st:out,mass:above,dv:dvT,cost,pl,twr:out[0]?out[0].twr:0,ul:1}}}
+/* procura o foguete de MAIOR Δv que cabe na plataforma (com as melhorias do Ultron) */
+function l72Ultron(ms){const P=l40Sp(),lig=(P.tech.lig?.8:1)*L72_DRY,bic=(P.tech.bic?1.06:1)*L72_ISP,m=L40_MS.find(x=>x[0]===ms),pl=L40_PL.find(x=>x[0]===m[4]),maxM=L40_PADM[P.pad]*1000;
+ const engs=L40_ENG.filter(e=>e[6]<=P.hg),tks=L40_TK.filter(t=>t[5]<=P.hg);
+ const cands=first=>{const out=[];engs.forEach(e=>{for(let ne=1;ne<=(first?9:3);ne++)tks.forEach(t=>{for(let n=1;n<=16;n++){const fuel=t[2]*n*1000*L72_FUEL,dry=(e[4]*ne*L72_DRY+t[3]*lig*n)*1000;out.push({e:e[0],ne,t:{[t[0]]:n},fuel,dry,th:e[2]*ne*1000,isp:e[3]*bic,cost:(e[5]*ne+t[4]*n)*L72_COST})}})});return out};
+ const cF=cands(true),cU=cands(false);let best=null;
+ for(let N=1;N<=P.pad;N++){let parts=[{mass:pl[2]*1000,dv:0,cost:pl[3],st:[]}];
+  for(let k=0;k<N;k++){const first=k===N-1,list=first?cF:cU,nx=[];
+   for(const p of parts)for(const c of list){const m1=p.mass+c.dry,m0=m1+c.fuel;if(m0>maxM)continue;const twr=c.th/(m0*9.81);if(first?(twr<1.3||twr>3.4):twr<.6)continue;
+    const dv=p.dv+c.isp*9.81*Math.log(m0/m1);if(first){if(!best||dv>best.dv*1.01||(dv>best.dv*.99&&p.cost+c.cost<best.cost))best={cost:p.cost+c.cost,dv,mass:m0,twr,st:[c].concat(p.st)}}else nx.push({mass:m0,dv,cost:p.cost+c.cost,st:[c].concat(p.st)})}
+   if(!first){const bins={};nx.forEach(x=>{const b=Math.floor(x.dv/150);(bins[b]=bins[b]||[]).push(x)});parts=[];
+    Object.values(bins).forEach(a=>{a.sort((x,y)=>x.mass-y.mass);parts.push(...a.slice(0,3));a.sort((x,y)=>x.cost-y.cost);parts.push(...a.slice(0,1))});if(parts.length>300){parts.sort((x,y)=>y.dv/y.mass-x.dv/x.mass);parts=parts.slice(0,300)}}}}
+ if(!best)return null;return {st:best.st.map(c=>({e:c.e,ne:c.ne,t:Object.assign({},c.t)})),dv:best.dv,mass:best.mass/1000,twr:best.twr}}
+function l72Reach(dv){return dv>=12000?"dá para ir até Plutão e voltar a pesquisar pelo caminho":dv>=9000?"dá para chegar aos planetas gigantes":dv>=7000?"dá para Marte, Vênus e Mercúrio com folga":"bom para a Lua e órbitas altas"}
+A.l72Ultron=function(){const P=l40Sp(),rk=P.rk,ms=rk.ms,m=L40_MS.find(x=>x[0]===ms);if(!m||!l40MsOk(m))return toast("Essa missão precisa de um Centro de Controle melhor.");
+ const r=l72Ultron(ms);if(!r){P.ul={ok:0,ms,txt:"Não consegui montar uma nave com a base atual. Melhore a Plataforma e o Hangar."};return toast("🦾 Ultron: "+P.ul.txt)}
+ rk.st=r.st;rk.pl=m[4];rk.ul={sig:l72Sig(rk.st),ms,d:S.day};const c=l40Calc(rk);let jd=0;try{const j=l41Jarvis(ms);if(j)jd=Math.round(j.dv)}catch(e){}
+ P.ul={ok:1,ms,txt:`Montei ${r.st.length} estágio${r.st.length>1?"s":""} no máximo: Δv ${Math.round(c.dv).toLocaleString("pt-BR")} m/s${jd?` (o Jarvis faria ${jd.toLocaleString("pt-BR")})`:""}, empuxo/peso ${c.twr.toFixed(2)}, ${c.mass.toFixed(1)} t, custo ${l39S(c.cost)}. Motores ajustados (+12% de eficiência), tanques com +15% de combustível e estrutura 20% mais leve: ${l72Reach(c.dv)}.`};
+ toast("🦾 Ultron: nave de longo alcance pronta.")};
+{const _v=l40RkView;l40RkView=function(){let h=_v.apply(this,arguments);try{const P=l40Sp(),rk=P.rk,m=L40_MS.find(x=>x[0]===rk.ms),on=l72On(rk);
+ const res=P.ul&&P.ul.ms===rk.ms?`<div class="l41-jvr ${P.ul.ok?"ok":"bad"} l72-r"><span>🦾</span><p>${esc(P.ul.txt)}${P.ul.ok&&!on?" <b>(você mudou a nave: os ajustes do Ultron saíram)</b>":""}</p></div>`:"";
+ const card=`<div class="card l72-ul"><div class="l41-jvh"><div class="l72-uli">🦾</div><div><b>ULTRON</b><small>Também monta a nave sozinho, mas a melhor possível: mais combustível, motores no máximo da eficiência e estrutura ultraleve. Muito melhor e mais caro que o Jarvis (custo ×1,6 + ${l39S(L72_FEE)}). Feito para viagens longas.</small></div></div>${B("🦾 Ultron, monte a nave","l72Ultron","","r",!m||!l40MsOk(m))}${res}</div>`;
+ const i=h.indexOf('<div class="card l41-bld">');if(i>=0)h=h.slice(0,i)+card+h.slice(i);
+ if(on)h=h.replace('<div class="card l41-bld"><h2>🛠️ Foguete</h2>','<div class="card l41-bld l72-on"><h2>🛠️ Foguete <em class="l72-badge">🦾 ULTRON</em></h2>');
+ h=h.replace(/(<button class="l41-mi[^"]*)("[^>]*data-p="livre"[^>]*>[\s\S]*?<small>)[^<]*(<\/small>)/,(x,a,b,c)=>a+' l72-fm'+b+(P.done.livre?"voos ×"+P.done.livre:"sem objetivo")+c)}catch(e){console.error("L72 view",e)}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
