@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v83</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v84</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -13427,7 +13427,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v83"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v84"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14724,7 +14724,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"83";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"84";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -16042,6 +16042,17 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 83"))L81_LOG.
 - Agora o destino fica travado na órbita da Terra (o botão 🎯 Destino não muda nessa missão).
 - Ao chegar em órbita, o módulo é acoplado sozinho e a missão termina, sem precisar tocar em Finalizar.
 - A ficha da Campanha mostra quantos módulos a estação já tem (3 módulos = estação completa, com ciência e dinheiro todo dia).`])}catch(e){}
+
+/* Lote 84: piloto automático não passa do ponto na circularização (naves muito fortes, como a do Robert, escapavam da Terra) */
+{const _a=l40Auto;l40Auto=function(G){const r=_a.apply(this,arguments);try{if(G.m&&G.m[0]!=="sub"&&(G.ph===2||G.ph===0)){const s=G.st[G.si],m=l40Mass(G),acc=s&&s.fuel>0?s.th/m:0;
+  if(acc>0){const cap=G.ph===2?12:30;if(acc*G.thr>cap)G.thr=Math.max(.05,cap/acc)}
+  const o=l40Orbit(G),alt=Math.hypot(G.x,G.y)-L40_R;if(G.ph===0&&alt>15000){const r_=Math.hypot(G.x,G.y),vr=(G.x*G.vx+G.y*G.vy)/r_;if(o.ap<62000&&o.pe>-250000)G.pit=Math.min(G.pit,40);if(vr<250)G.pit=Math.min(G.pit,vr<0?5:vr<120?20:35)}
+  if(G.ph===2&&(o.esc||o.pe>=51000||(o.ap>1500000&&o.pe>=45000))){G.thr=0;G.ph=3}
+  }}catch(e){}return r}}
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 84"))L81_LOG.unshift(["Lote 84","08/12/2026","Piloto automático com a nave do Robert",`PILOTO AUTOMÁTICO (corrigido)
+- Com a nave do Robert (muito forte), o piloto automático passava do ponto: subia quase na horizontal, queimava demais na hora de entrar em órbita e a nave escapava da Terra, seguindo para longe (até Saturno). Por isso a missão Estação espacial não era cumprida.
+- Agora o piloto dosa o empuxo de naves fortes, sobe mais inclinado quando a nave perde altura e desliga o motor assim que a órbita fica estável.
+- Testado com a nave do Robert e com a do Cleitim, com a base média e com a base no máximo: o módulo da estação é entregue em todos os casos.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
