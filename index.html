@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v77</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v78</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3636,6 +3636,12 @@ body.pc .l76-sel{padding:24px max(40px,calc(50% - 600px))}
 .l77-cia .l77-rad{height:300px}
 @media(max-width:900px){.l74-cia.l77-3{grid-template-columns:repeat(2,minmax(0,1fr))}.l74-cia.l77-3>.l77-cia{grid-column:1/-1}}
 @media(max-width:560px){.l77-rad{height:300px}.l77-rad.full{height:340px}.l77-cia .l77-rad{height:260px}}
+/* Lote 78 */
+.l23-tabs:has([data-p="cia"]){grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}
+.l78-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.l78-tabs button{margin:0!important;padding:11px 6px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.l78-tabs button span{font-size:18px}
+.l78-cur{outline:2px solid #ffb84a88;outline-offset:-2px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13324,7 +13330,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v77"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v78"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14621,7 +14627,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"77";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"78";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -15380,8 +15386,8 @@ function l74CiaView(){const war=l23War();return `<div class="card l74-ciah"><spa
  <div class="l74-cia"><div class="card l74-rc"><h2>✈️ Radar do Aeroporto</h2>${l74AirRadar()}<div class="l74-rb">${B("Abrir Aeroporto","l74GoAir","","s2")}</div></div><div class="card l74-rc"><h2>🛰️ Radar do Programa Espacial</h2>${l74SpRadar()}<div class="l74-rb">${B("Abrir Programa Espacial","l74GoEsp","","s2")}</div></div></div>`}
 A.l74GoAir=function(){l26Air().tab="radar";A.homeGo("aero")};A.l74GoEsp=function(){const P=L40().sp;if(P&&P.on)P.tab="sat";A.homeGo("esp")};
 {const _v=VW.pent;VW.pent=function(){const L=L23();let h=_v.apply(this,arguments);try{const t=L.mil.on?"mil":L.ptab;
- h=h.replace(/(<div class="l23-tabs">[\s\S]*?)(<\/div>)/,(m,a,b)=>a+B(`<span>🕵️</span>C.I.A.`,"l23PTab","cia",t==="cia"?"y":"s2")+b);
- if(t==="cia"){const a=l74Cut(h,'<div class="l23-tabs">');if(a)h=h.slice(0,a.j)+l74CiaView()}}catch(e){console.error("L74 cia",e)}return h}}
+ h=h.replace(/(<div class="l23-tabs[^"]*">[\s\S]*?)(<\/div>)/,(m,a,b)=>a+B(`<span>🕵️</span>C.I.A.`,"l23PTab","cia",t==="cia"?"y":"s2")+b);
+ if(t==="cia"){const mt=h.match(/<div class="l23-tabs[^"]*">/);const a=mt&&l74Cut(h,mt[0]);if(a){h=h.slice(0,a.j)+l74CiaView();h=h.replace(/(<button class=")y(" data-a="l23PTab" data-p="(?:ger|cmd)">)/g,"$1s2$2")}}}catch(e){console.error("L74 cia",e)}return h}}
 /* radares vivos dentro da C.I.A. */
 (function l74Loop(){let last=0;const f=t=>{try{if(V==="pent"&&L23().ptab==="cia"&&!document.hidden){if(!L42_ORAF&&document.querySelector('canvas[data-k="orad"]'))L42_ORAF=requestAnimationFrame(l42OradFrame);
   if(t-last>=60){last=t;const A_=l26Air();if(A_.al&&document.querySelector(".l74-cia .l33-pl,.l74-cia [data-rq]")){const v0=V,t0=A_.tab;V="aero";A_.tab="radar";try{l34RadTick()}finally{V=v0;A_.tab=t0}}}}}catch(e){}requestAnimationFrame(f)};requestAnimationFrame(f)})();
@@ -15760,6 +15766,26 @@ function l77CiaCard(){const P=L40().sp;const body=P&&P.on?l77Radar(0)+`<div clas
  return `<div class="card l74-rc l77-cia"><h2>⛏️ Radar de Minério</h2>${body}<div class="l74-rb">${B("Abrir Mineração","l77GoMin","","s2")}</div></div>`}
 A.l77GoMin=function(){const P=L40().sp;if(!P.on){A.homeGo("esp");return}P.tab="min";L75().mtab="radar";A.homeGo("esp")};
 {const _c=l74CiaView;l74CiaView=function(){let h=_c.apply(this,arguments);try{const a=l74Cut(h,'<div class="l74-cia">');if(a){const s=a.s.slice(0,-6)+l77CiaCard()+"</div>";h=h.slice(0,a.i)+s.replace('<div class="l74-cia">','<div class="l74-cia l77-3">')+h.slice(a.j)}}catch(e){console.error("L77 cia",e)}return h}}
+
+/* Lote 78: C.I.A. também para General · Banco › Bolsa de Valores · Imóveis › Casa · Favela › Território · Cidades › Vizinhos · sem Calendário */
+const L78_TABS=[["bco","🏦","Banco","bol","📈","Bolsa de Valores"],["imv","🏘️","Imóveis","casa","🏠","Casa"],["fav","🏘️","Favela","cid","🗺️","Território"],["bai","🏙️","Cidades","viz","🏘️","Vizinhos"]];
+const L78_GONE=["bol","casa","cid","viz","cal"];
+/* tira dos menus as telas que viraram abas e o Calendário */
+try{HOME_GROUPS.forEach(G=>{G.cards=G.cards.filter(c=>!L78_GONE.includes(c[0]))})}catch(e){console.error("L78 menus",e)}
+try{if(typeof NAV!=="undefined"){for(let i=NAV.length-1;i>=0;i--)if(L78_GONE.includes(NAV[i][0]))NAV.splice(i,1)}}catch(e){}
+function l78Host(v){const t=L78_TABS.find(x=>x[0]===v||x[3]===v);return t||null}
+function l78Bar(v){const t=l78Host(v);if(!t)return "";const on=v===t[3]?1:0;
+ return `<div class="l78-tabs pcfull">${B(`<span>${t[1]}</span>${t[2]}`,"homeGo",t[0],on?"s2":"y")}${B(`<span>${t[4]}</span>${t[5]}`,"homeGo",t[3],on?"y":"s2")}</div>`}
+/* barra de abas logo depois do cabeçalho (Voltar) de cada tela */
+L78_TABS.forEach(t=>[t[0],t[3]].forEach(v=>{const _v=VW[v];if(typeof _v!=="function")return;VW[v]=function(){let h=_v.apply(this,arguments);try{const a=l74Cut(h,'<div class="backbar">');const bar=l78Bar(v);
+  if(a&&a.i<20){let bb=a.s;if(v===t[3])bb=bb.replace(/data-p="grp:[a-z]+"/,`data-p="${t[0]}"`);h=bb+bar+h.slice(a.j)}else h=bar+h}catch(e){console.error("L78 "+v,e)}return h}}));
+/* o Voltar de uma aba leva para a tela-mãe */
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{const t=l78Host(V);if(t&&V===t[3])document.querySelectorAll('.backbar [data-a="homeGo"]').forEach(b=>{if(/^grp:/.test(b.dataset.p||""))b.dataset.p=t[0]})}catch(e){}return r}}
+/* Calendário removido: quem tentar abrir vai para o Início */
+{const _g=A.homeGo;A.homeGo=function(k){if(k==="cal")k="ini";return _g.call(this,k)}}
+try{if(V==="cal")V="ini"}catch(e){}
+/* o menu lateral do PC marca a tela-mãe quando a aba está aberta */
+setInterval(()=>{try{if(!document.body.classList.contains("pc"))return;const t=l78Host(V);if(!t||V===t[0])return;document.querySelectorAll(`[data-a="homeGo"][data-p="${t[0]}"]`).forEach(e=>{if(!e.closest("#v"))e.classList.add("l78-cur")})}catch(e){}},400);
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
