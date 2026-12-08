@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v75</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v76</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3593,6 +3593,36 @@ body.pc .l74-ais.l75-sm{grid-template-columns:repeat(2,minmax(0,340px));justify-
  .l75-sls{grid-template-columns:repeat(2,minmax(0,1fr))}.l75-sl.pk .l75-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
  .l75-ups{grid-template-columns:1fr}.l75-shs{grid-template-columns:1fr}.l75-buy{grid-template-columns:repeat(3,minmax(0,1fr))}
  .l75-shg{grid-template-columns:repeat(2,minmax(0,1fr))}.l75-shk b{font-size:13px}}
+/* Lote 76: minigame Refinar, Sair da Estação */
+.l75-leave{background:linear-gradient(180deg,#e0524a,#9a1f18)!important;color:#fff!important;font-weight:800}
+.l76-mb{display:flex;gap:8px;flex-wrap:wrap}.l76-mb button{flex:1 1 140px;margin:0!important}
+.l76-rb{animation:l76p 2s infinite}@keyframes l76p{50%{box-shadow:0 0 16px #ffb84a}}
+.l76-mg{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;z-index:9800;background:#000d;display:grid;place-items:center;padding:10px;box-sizing:border-box}
+.l76-w{width:min(760px,100%);height:min(900px,100%);display:flex;flex-direction:column;background:#07060e;border:1px solid #b07aff;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #000}
+body.pc .l76-mg,.l76-mg:fullscreen{padding:0;background:#030308}
+body.pc .l76-w,.l76-mg:fullscreen .l76-w{width:100%;height:100%;border-radius:0;border:0}
+.l76-top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0008;border-bottom:1px solid #ffffff1a}.l76-top b{flex:1;font-size:15px}.l76-top button{margin:0!important;padding:7px 10px}
+.l76-sel{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+body.pc .l76-sel{padding:24px max(40px,calc(50% - 600px))}
+.l76-intro{display:flex;gap:12px;align-items:center}.l76-intro span{font-size:40px;filter:drop-shadow(0 0 10px #b07aff)}.l76-intro p{margin:0;font-size:13px;opacity:.9}
+.l76-ores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.l76-o{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0!important;padding:10px 4px!important;background:#120f1c!important;border:1px solid #3a2e5a!important;color:#e8e8f5!important;border-radius:12px;min-width:0}
+.l76-o b{font-size:13px}.l76-o small{font-size:10px;opacity:.8}.l76-o .l75-ore{width:40px;height:34px;flex-basis:40px}
+.l76-o.on{border-color:var(--c)!important;box-shadow:0 0 0 2px var(--c),0 0 18px var(--c);background:linear-gradient(180deg,#221a36,#120f1c)!important}
+.l76-help{display:grid;grid-template-columns:1fr 1fr;gap:6px}.l76-help span{font-size:11.5px;background:#ffffff0c;border:1px solid #ffffff14;border-radius:8px;padding:6px 8px}
+.l76-go{width:100%;font-size:17px!important;padding:14px!important;margin:0!important}
+.l76-play{position:relative;flex:1;min-height:0}
+.l76-cv{position:absolute!important;top:0;left:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;touch-action:none;cursor:crosshair;display:block}
+.l76-hud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.l76-hud>span{background:#000a;border:1px solid #ffffff22;border-radius:999px;padding:4px 10px;font-size:13px;display:inline-flex;align-items:center;gap:5px}.l76-hud .l75-ore{width:20px;height:17px;flex-basis:20px}.l76-hud .l75-ore em{display:none}
+.l76-heat{flex:1;min-width:110px}.l76-heat small{font-size:10px;opacity:.8}.l76-heat i{flex:1;height:8px;border-radius:9px;background:#ffffff1a;overflow:hidden}.l76-heat u{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ab0ff,#ffb84a);transition:width .1s}.l76-heat u.hot{background:linear-gradient(90deg,#ffb84a,#ff5a3a)}.l76-heat u.over{background:#ff3a3a;animation:l76bl .3s infinite alternate}@keyframes l76bl{to{opacity:.4}}
+.l76-msg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#000c;border:1px solid #ff9a3c;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}.l76-msg.on{opacity:1}
+.l76-end{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;justify-content:center}
+.l76-big{font-size:64px}.l76-end>b{font-size:22px}.l76-end p{margin:0;opacity:.85}
+.l76-res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.l76-res>div{display:flex;flex-direction:column;align-items:center;background:#ffffff0c;border:1px solid #ffffff1a;border-radius:12px;padding:10px 14px}.l76-res b{font-size:18px;color:#5fe08a}.l76-res small{font-size:11px}
+.l76-rec{font-style:normal;color:#ffd54a;font-weight:800}
+.l76-eb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.l76-eb button{margin:0!important;padding:10px 14px}
+@media(max-width:560px){.l76-help{grid-template-columns:1fr}.l76-hud>span{font-size:12px;padding:3px 8px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13281,7 +13311,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v75"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v76"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14578,7 +14608,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"75";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"76";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -15361,12 +15391,13 @@ function L75(){if(!S.l75||typeof S.l75!=="object")S.l75={};const G=S.l75;
  G.wh=G.wh&&typeof G.wh==="object"?G.wh:{};G.bar=G.bar&&typeof G.bar==="object"?G.bar:{};G.bb=G.bb&&typeof G.bb==="object"?G.bb:{};
  L75_O.forEach(o=>{G.wh[o[0]]=Math.max(0,Math.floor(+G.wh[o[0]]||0));G.bar[o[0]]=Math.max(0,Math.floor(+G.bar[o[0]]||0));G.bb[o[0]]=clamp(Math.floor(+G.bb[o[0]]||0),0,G.bar[o[0]])});
  G.sl=Array.isArray(G.sl)?G.sl:[];while(G.sl.length<L75_SLOTS)G.sl.push({k:null,raw:0,p:0});G.sl=G.sl.slice(0,L75_SLOTS);
- G.whl=clamp(G.whl|0,0,9);G.fl=clamp(G.fl|0,0,10);G.op=G.op&&typeof G.op==="object"?G.op:{h:0,on:0};G.hit=G.hit|0;G.st=G.st&&typeof G.st==="object"?G.st:{bars:0,mined:0,sci:0,cpr:0};
+ G.whl=clamp(G.whl|0,0,10);G.fl=clamp(G.fl|0,0,10);G.op=G.op&&typeof G.op==="object"?G.op:{h:0,on:0};G.hit=G.hit|0;G.st=G.st&&typeof G.st==="object"?G.st:{bars:0,mined:0,sci:0,cpr:0};
  G.sh=Array.isArray(G.sh)?G.sh:[];G.pil=Array.isArray(G.pil)?G.pil:[];G.cand=G.cand&&typeof G.cand==="object"?G.cand:{d:-1,list:[]};G.log=Array.isArray(G.log)?G.log:[];
  if(!G.ts)G.ts=Date.now();return G}
 var L75_SEQ=0;function l75Id(p){return p+Date.now().toString(36)+(++L75_SEQ)+ri(100,999)}
 function l75Log(t){const G=L75();G.log.unshift("Dia "+S.day+": "+t);G.log=G.log.slice(0,10)}
-function l75Cap(){return 5000*(L75().whl+1)}
+function l75CapAt(l){return Math.min(5e6,5000*Math.pow(2,l))}
+function l75Cap(){return l75CapAt(L75().whl)}
 function l75WhTot(){const G=L75();return L75_O.reduce((a,o)=>a+G.wh[o[0]],0)}
 function l75Spd(){return 1+L75().fl*.3}
 function l75Sci(){const P=L40().sp;return Math.floor(+P.sci||0)}
@@ -15432,7 +15463,7 @@ A.l75Empty=function(i){const G=L75(),s=G.sl[+i];if(!s||!s.k)return;G.wh[s.k]+=s.
 A.l75FillAll=function(){const G=L75(),o=G.op.on;G.op.on=1;const ch=l75OpFill();G.op.on=o;if(!ch)toast("Nada para abastecer (fornos cheios ou armazém sem minério).")};
 A.l75Op=async function(){const G=L75();if(!G.op.h){if(!await uiConfirm(`Contratar o Operador da refinaria por ${M(L75_OPH)}?\n\nEle abastece os 5 fornos sozinho com o minério que mais tem no armazém e refina tudo automaticamente.\nSalário: ${M(L75_OPS)} por dia enquanto estiver ligado.`))return;if(!pay(L75_OPH))return;G.op.h=1;G.op.on=1;l75OpFill();l75Log("🧑‍🏭 Operador contratado: refino automático ligado.");return toast("🧑‍🏭 Operador trabalhando!")}
  G.op.on=G.op.on?0:1;if(G.op.on)l75OpFill();toast(G.op.on?"🧑‍🏭 Operador ligado: refino automático.":"🧑‍🏭 Operador desligado.")};
-A.l75UpWh=function(){const G=L75();if(G.whl>=9)return;const c=l75UpWhC();if(!pay(c))return;G.whl++;toast(`🏗️ Armazém ampliado: ${l75N(l75Cap())} unidades.`)};
+A.l75UpWh=function(){const G=L75();if(G.whl>=10)return;const c=l75UpWhC();if(!pay(c))return;G.whl++;toast(`🏗️ Armazém ampliado: ${l75N(l75Cap())} unidades.`)};
 A.l75UpF=function(){const G=L75();if(G.fl>=10)return;const c=l75UpFC();if(!pay(c))return;G.fl++;toast(`🔥 Fornos nível ${G.fl}: ${String(l75Spd().toFixed(1)).replace(".",",")}× mais rápidos.`)};
 function l75UpWhC(){return Math.round(20e6*Math.pow(2,L75().whl))}
 function l75UpFC(){return Math.round(15e6*Math.pow(1.8,L75().fl))}
@@ -15446,13 +15477,13 @@ document.addEventListener("click",e=>{const b=e.target.closest('[data-l75="hit"]
 /* ---------- loja de barras (centro da tela; tela cheia no PC) e Estação CPR ---------- */
 let L75_SHOP=null;
 function l75ShopOpen(mode){l75ShopClose();const el=document.createElement("div");el.className="l75-shop "+(mode==="cpr"?"cpr":"bar");el.setAttribute("role","dialog");el.setAttribute("aria-label",mode==="cpr"?"Estação CPR":"Loja de barras");
- (document.fullscreenElement||document.body).appendChild(el);L75_SHOP={el,mode};el.addEventListener("click",e=>{if(e.target===el)l75ShopClose()});l75ShopSync();return el}
+ (document.fullscreenElement||document.body).appendChild(el);L75_SHOP={el,mode};el.addEventListener("click",e=>{if(e.target===el&&mode!=="cpr")l75ShopClose()});l75ShopSync();return el}
 function l75ShopClose(){if(L75_SHOP){L75_SHOP.el.remove();L75_SHOP=null}}
-A.l75Shop=function(){l75ShopOpen("bar")};A.l75ShopX=function(){l75ShopClose()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L75_SHOP){l75ShopClose()}});
+A.l75Shop=function(){l75ShopOpen("bar")};A.l75Leave=function(){l75ShopClose();try{const G=L40LN;if(G&&!G.done){l40Msg("🛸 Você saiu da Estação CPR. Boa viagem!")}}catch(e){}};A.l75ShopX=function(){l75ShopClose()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L75_SHOP&&L75_SHOP.mode!=="cpr"){l75ShopClose()}});
 function l75Price(k){const o=l75O(k);return {sell:o[4],buy:Math.ceil(o[4]*L75_BUY)}}
 function l75ShopSync(){if(!L75_SHOP)return;const el=L75_SHOP.el,G=L75(),sci=l75Sci(),cpr=L75_SHOP.mode==="cpr";const keep=el.querySelector(".l75-shb");const sc=keep?keep.scrollTop:0;
- let body;if(cpr){const own=G.bar.u-G.bb.u,raw=G.wh.u;body=`<div class="l75-shh"><span class="l75-cpri">🛸</span><div><small>LOJA ESPACIAL</small><b>Estação CPR</b><em>Compramos urânio. Pagamos em ciência, e pagamos muito bem.</em></div></div>
+ let body;if(cpr){const own=G.bar.u-G.bb.u,raw=G.wh.u;body=`<div class="l75-shh"><span class="l75-cpri">🛸</span><div><small>LOJA ESPACIAL</small><b>Estação CPR</b><em>Compramos urânio. Pagamos em ciência, e pagamos muito bem. Fique o tempo que quiser: a nave está atracada e só parte quando você tocar em Sair da Estação.</em></div></div>
   <div class="l75-shk"><div><small>Sua ciência</small><b>🔬 ${l75N(sci)}</b></div><div><small>Barras de urânio</small><b>${l75N(own)}</b></div><div><small>Urânio bruto</small><b>${l75N(raw)}</b></div></div>
   <div class="l75-cprl">${l75Ingot("u")}<div><b>Barra de urânio</b><small>Pagamos 🔬 ${L75_CPR_BAR} por barra (a loja da refinaria paga ${L75_O[8][4]}).</small></div><div class="l75-btns">${B("Vender 1","l75Cpr","bar|1","y",own<1)}${B("Vender 10","l75Cpr","bar|10","y",own<10)}${B("Vender todas · 🔬 "+l75N(own*L75_CPR_BAR),"l75Cpr","bar|all","g",own<1)}</div></div>
   <div class="l75-cprl">${l75Ore("u")}<div><b>Urânio bruto</b><small>Pagamos 🔬 ${L75_CPR_RAW} por minério.</small></div><div class="l75-btns">${B("Vender 10","l75Cpr","raw|10","y",raw<10)}${B("Vender todo · 🔬 "+l75N(raw*L75_CPR_RAW),"l75Cpr","raw|all","g",raw<1)}</div></div>
@@ -15462,7 +15493,7 @@ function l75ShopSync(){if(!L75_SHOP)return;const el=L75_SHOP.el,G=L75(),sci=l75S
   <div class="l75-shg">${L75_O.map(o=>{const k=o[0],p=l75Price(k),n=G.bar[k];return `<div class="l75-shi">${l75Ingot(k)}<b>${o[1]}</b><small>No cofre: <i>${l75N(n)}</i></small><div class="l75-pr"><span>Vende <b>🔬 ${p.sell}</b></span><span>Compra <b>🔬 ${p.buy}</b></span></div>
    <div class="l75-btns">${B("Vender 1","l75Sell",k+"|1","y",n<1)}${B("Vender tudo","l75Sell",k+"|all","g",n<1)}${B("Comprar 1","l75BuyB",k+"|1","s2",sci<p.buy)}${B("Comprar 10","l75BuyB",k+"|10","s2",sci<p.buy*10)}</div></div>`}).join("")}</div>
   ${B("💰 Vender todas as barras · 🔬 "+l75N(L75_O.reduce((a,o)=>a+G.bar[o[0]]*o[4],0)),"l75SellAll","","y l75-sa",!L75_O.some(o=>G.bar[o[0]]))}`;
- const html=`<div class="l75-shw"><div class="l75-shtop"><button class="s2 l75-back" data-a="l75ShopX">⬅ Voltar</button><b>${cpr?"🛸 Estação CPR":"🏪 Loja de barras"}</b></div><div class="l75-shb">${body}</div></div>`;if(L75_SHOP.h===html)return;L75_SHOP.h=html;el.innerHTML=html;const nb=el.querySelector(".l75-shb");if(nb)nb.scrollTop=sc}
+ const html=`<div class="l75-shw"><div class="l75-shtop">${cpr?`<button class="r l75-back l75-leave" data-a="l75Leave">🚪 Sair da Estação</button>`:`<button class="s2 l75-back" data-a="l75ShopX">⬅ Voltar</button>`}<b>${cpr?"🛸 Estação CPR":"🏪 Loja de barras"}</b></div><div class="l75-shb">${body}</div></div>`;if(L75_SHOP.h===html)return;L75_SHOP.h=html;el.innerHTML=html;const nb=el.querySelector(".l75-shb");if(nb)nb.scrollTop=sc}
 A.l75Sell=function(p){const [k,q]=String(p).split("|"),G=L75(),o=l75O(k);if(!o)return;const n=q==="all"?G.bar[k]:Math.min(+q||0,G.bar[k]);if(n<1)return;G.bar[k]-=n;G.bb[k]=Math.min(G.bb[k],G.bar[k]);const v=n*o[4];l75SciAdd(v);G.st.sci+=v;toast(`🏪 ${n} barra${n>1?"s":""} de ${o[1]}: +🔬 ${l75N(v)}`)};
 A.l75SellAll=function(){const G=L75();let v=0,n=0;L75_O.forEach(o=>{const q=G.bar[o[0]];if(q){v+=q*o[4];n+=q;G.bar[o[0]]=0;G.bb[o[0]]=0}});if(!n)return;l75SciAdd(v);G.st.sci+=v;toast(`🏪 ${l75N(n)} barras vendidas: +🔬 ${l75N(v)}`)};
 A.l75BuyB=function(p){const [k,q]=String(p).split("|"),G=L75(),o=l75O(k);if(!o)return;const n=Math.max(1,+q||1),c=n*l75Price(k).buy;if(l75Sci()<c)return toast(`Ciência insuficiente: precisa de 🔬 ${l75N(c)}.`);l75SciAdd(-c);G.bar[k]+=n;G.bb[k]+=n;toast(`🏪 Comprou ${n} barra${n>1?"s":""} de ${o[1]} por 🔬 ${l75N(c)}`)};
@@ -15488,7 +15519,7 @@ function l75RefView(){const G=L75(),cap=l75Cap(),tot=l75WhTot(),sp=l75Spd(),act=
   ${B("⛽ Abastecer todos os fornos vazios","l75FillAll","","s2 l75-fa")}</div>`;
  const wh=`<div class="card"><h2>🏬 Armazém da refinaria <small>(${l75N(tot)} / ${l75N(cap)})</small></h2><i class="l75-bar big"><u style="width:${Math.min(100,tot/cap*100)}%"></u></i>
   <div class="l75-whg">${L75_O.map(o=>`<div class="l75-wi">${l75Ore(o[0])}<b>${o[1]}</b><small>Bruto <i data-l75n="wh-${o[0]}">${l75N(G.wh[o[0]])}</i></small><small>Barras <i data-l75n="bar-${o[0]}">${l75N(G.bar[o[0]])}</i></small></div>`).join("")}</div>
-  <div class="l75-ups">${B(G.whl>=9?"🏗️ Armazém no máximo":`🏗️ Ampliar armazém para ${l75N(5000*(G.whl+2))} · ${l39S(l75UpWhC())}`,"l75UpWh","","s2",G.whl>=9||S.money<l75UpWhC())}${B(G.fl>=10?"🔥 Fornos no máximo":`🔥 Fornos nível ${G.fl+1} (${String((1+(G.fl+1)*.3).toFixed(1)).replace(".",",")}×) · ${l39S(l75UpFC())}`,"l75UpF","","s2",G.fl>=10||S.money<l75UpFC())}</div></div>`;
+  <div class="l75-ups">${B(G.whl>=10?"🏗️ Armazém no máximo (5.000.000)":`🏗️ Ampliar armazém para ${l75N(l75CapAt(G.whl+1))} · ${l39S(l75UpWhC())}`,"l75UpWh","","s2",G.whl>=10||S.money<l75UpWhC())}${B(G.fl>=10?"🔥 Fornos no máximo":`🔥 Fornos nível ${G.fl+1} (${String((1+(G.fl+1)*.3).toFixed(1)).replace(".",",")}×) · ${l39S(l75UpFC())}`,"l75UpF","","s2",G.fl>=10||S.money<l75UpFC())}</div></div>`;
  const mine=`<div class="card l75-mine"><h2>⛏️ Mina da refinaria</h2><p class="rpg-hint">Toque na rocha para minerar: a cada 4 golpes ela quebra e os minérios vão para o armazém. Para minerar em grande escala, use as naves em Programa Espacial › Mineração.</p>
   <button class="l75-rock" data-l75="hit" aria-label="Minerar a rocha"><span>🪨</span></button><div class="l75-hits">${"⛏️".repeat(G.hit%4)+"·".repeat(4-G.hit%4)}</div>${B("🛰️ Abrir Mineração em asteroides","l75GoMin","","s2")}</div>`;
  const lg=G.log.length?`<div class="card"><h2>📜 Diário da refinaria</h2>${G.log.map(x=>`<div class="l40-lg">${esc(x)}</div>`).join("")}</div>`:"";
@@ -15543,7 +15574,9 @@ const L75_DOCK=300e3;
  L41_NEED.cpr=4600}catch(e){console.error("L75 cpr",e)}})();
 function l75Near(G){const b=L42_B.find(z=>z.k==="cpr");return b?Math.hypot(G.x-b.x,G.y-b.y)<L75_DOCK:false}
 {const _o=l42ObjNow;l42ObjNow=function(G){if(G&&G.m&&G.m[0]==="cpr")return G.l75dock?"✅ Atracou na Estação CPR! 🛸 A loja está aberta.":"";return _o.apply(this,arguments)}}
-{const _f=l40LnFrame;l40LnFrame=function(t){const r=_f.apply(this,arguments);try{const G=L40LN;if(G&&!G.done&&G.go){const near=l75Near(G);
+function l75Docked(G){return !!(L75_SHOP&&L75_SHOP.mode==="cpr"&&G&&G.l75dock&&!G.done)}
+function l75Hold(G){const b=L42_B.find(z=>z.k==="cpr");if(!G.l75pos)G.l75pos=[G.x-b.x,G.y-b.y];G.x=b.x+G.l75pos[0];G.y=b.y+G.l75pos[1];G.vx=0;G.vy=0;try{if(typeof l42SetThr==="function")l42SetThr(G,0)}catch(e){}G.auto=0}
+{const _f=l40LnFrame;l40LnFrame=function(t){const G0=L40LN;if(l75Docked(G0))l75Hold(G0);else if(G0)G0.l75pos=null;const r=_f.apply(this,arguments);try{const G=L40LN;if(l75Docked(G))l75Hold(G);if(G&&!G.done&&G.go){const near=l75Near(G);
   if(near&&!G.l75dock){G.l75dock=1;G.l75in=1;try{l40Msg("🛸 Atracou na Estação CPR! A loja abriu.")}catch(e){}l75ShopOpen("cpr");const P=l40Sp();P.cprv=(P.cprv|0)+1}
   else if(near&&!G.l75in){G.l75in=1;l75ShopOpen("cpr")}else if(!near&&G.l75in){G.l75in=0}
   let bt=G.el.querySelector(".l75-dockb");if(near&&!bt){bt=document.createElement("button");bt.className="y l75-dockb";bt.textContent="🛸 Abrir loja da Estação CPR";bt.onclick=()=>l75ShopOpen("cpr");(G.el.querySelector(".l40-lnb")||G.el).appendChild(bt)}else if(!near&&bt)bt.remove()}}catch(e){}return r}}
@@ -15558,6 +15591,109 @@ function l75Near(G){const b=L42_B.find(z=>z.k==="cpr");return b?Math.hypot(G.x-b
 {const _r=l40RkView;l40RkView=function(){let h=_r.apply(this,arguments);try{h=h.replace(/(<div class="card l41-jv">[\s\S]*?<small>)[^<]*(<\/small>)/,"$1Monta o foguete mais barato que cumpre a missão.$2").replace(/(<div class="card l72-ul">[\s\S]*?<small>)[^<]*(<\/small>)/,`$1A melhor nave: mais combustível e alcance (custo ×1,6 + ${l39S(L72_FEE)}).$2`).replace('<div class="l74-ais">','<div class="l74-ais l75-sm">')}catch(e){}return h}}
 /* a loja acompanha cada ação (R redesenha a tela) */
 {const _R=R;R=function(){const r=_R.apply(this,arguments);try{if(L75_SHOP)l75ShopSync()}catch(e){}return r}}
+
+/* Lote 76: minigame "Refinar" — nave minerando um asteroide (Programa Espacial › Mineração) */
+const L76_T=60;/* segundos de partida */
+/* k: [tempo de perfuração de um veio (s), minério por pepita] */
+const L76_D={fe:[.9,5],si:[1,5],mg:[1,5],cu:[1.2,4],ni:[1.3,4],ag:[1.6,3],au:[2,3],pt:[2.4,2],u:[2.6,2]};
+let L76=null;
+function l76Bonus(){const n=L75().sh.length;return Math.min(.8,n*.1)}
+A.l76Open=function(){l76Open()};
+function l76Open(){l76Close();const el=document.createElement("div");el.className="l76-mg";el.setAttribute("role","dialog");el.setAttribute("aria-label","Refinar: mineração de asteroide");
+ document.body.appendChild(el);L76={el,ph:"sel",k:L75().mgk||"au"};l76Sel();return el}
+function l76Close(){if(!L76)return;try{cancelAnimationFrame(L76.raf)}catch(e){}try{if(document.fullscreenElement===L76.el)document.exitFullscreen()}catch(e){}L76.el.remove();L76=null;try{R(1)}catch(e){}}
+function l76Top(t){return `<div class="l76-top"><b>⛏️ Refinar · ${t}</b>${document.body.classList.contains("pc")?`<button class="s2" data-x="fs">⛶ Tela cheia</button>`:""}<button class="s2" data-x="x">✖ Sair</button></div>`}
+function l76Wire(){const el=L76.el;el.querySelectorAll('[data-x="x"]').forEach(b=>b.onclick=()=>l76Close());el.querySelectorAll('[data-x="fs"]').forEach(b=>b.onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}})}
+function l76Sel(){const M_=L75().mg||{};const el=L76.el;L76.ph="sel";
+ el.innerHTML=`<div class="l76-w">${l76Top("escolha o minério")}<div class="l76-sel"><div class="l76-intro"><span>🛸</span><p>Pilote a nave em volta do asteroide e use o laser nos veios do minério escolhido. Os pedaços soltos flutuam: passe perto para puxar com o raio trator. Cuidado com os meteoros e com o laser superaquecido.</p></div>
+ <div class="l76-ores">${L75_O.map(o=>{const d=L76_D[o[0]];const df=Math.round(d[0]/.55);return `<button class="l76-o${L76.k===o[0]?" on":""}" data-o="${o[0]}" style="--c:${o[3]}">${l75Ore(o[0])}<b>${o[1]}</b><small>${"●".repeat(Math.min(5,df))}${"○".repeat(Math.max(0,5-df))} dificuldade</small><small>${d[1]} por pedaço</small></button>`}).join("")}</div>
+ <div class="l76-help"><span>🖱️/👆 Mova o dedo ou o mouse em volta do asteroide para pilotar</span><span>🔥 Segure para atirar o laser (no PC: Espaço; ←/→ também pilotam)</span><span>🧲 Passe perto dos pedaços para coletar</span><span>🚀 Bônus da frota: +${Math.round(l76Bonus()*100)}%</span></div>
+ <button class="y l76-go" data-x="go">⛏️ Começar a minerar ${l75O(L76.k)[1]}</button>${M_.best?`<small class="rpg-hint">Recorde: ${l75N(M_.best)} minérios numa partida · ${M_.n|0} partida(s)</small>`:""}</div></div>`;
+ l76Wire();el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{L76.k=b.dataset.o;L75().mgk=L76.k;l76Sel()});el.querySelector('[data-x="go"]').onclick=()=>l76Start()}
+/* ---------- partida ---------- */
+function l76Start(){const el=L76.el,k=L76.k;el.innerHTML=`<div class="l76-w">${l76Top(l75O(k)[1])}<div class="l76-play"><canvas class="l76-cv"></canvas>
+ <div class="l76-hud"><span class="l76-t">⏱️ <b data-h="t">60</b></span><span>${l75Ore(k)} <b data-h="g">0</b></span><span data-h="hp">❤️❤️❤️</span><span class="l76-heat"><small>Laser</small><i><u data-h="heat"></u></i></span></div>
+ <div class="l76-msg" data-h="msg"></div></div></div>`;l76Wire();
+ const cv=el.querySelector("canvas");const G={k,cv,c:cv.getContext("2d"),t:L76_T,ang:-Math.PI/2,tg:-Math.PI/2,rot:0,laser:0,heat:0,over:0,hp:3,inv:0,shake:0,got:0,gk:{},vn:[],ng:[],mt:[],pt:[],pop:[],next:1.2,keys:{},last:performance.now(),end:0,veins:0,stars:[],rocks:[],crt:[]};
+ for(let i=0;i<140;i++)G.stars.push([Math.random(),Math.random(),Math.random()*1.5+.3,Math.random()*.6+.2]);
+ for(let i=0;i<48;i++)G.rocks.push(.86+Math.random()*.16+(i%7===0?-.06:0));
+ for(let i=0;i<9;i++)G.crt.push([Math.random()*7,Math.random()*.62,.07+Math.random()*.12]);
+ for(let i=0;i<5;i++)l76Vein(G,k,i/5*7+Math.random()*.5);for(let i=0;i<2;i++)l76Vein(G,"fe",i*3.1+.6);
+ L76.G=G;L76.ph="play";l76Size();l76Input(G);L76.raf=requestAnimationFrame(l76Frame);return G}
+function l76Vein(G,k,a){const d=L76_D[k]||L76_D.fe;G.vn.push({a:((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI),w:.2+Math.random()*.1,k,hp:d[0],max:d[0],ok:1,re:0})}
+function l76Size(){if(!L76||!L76.G)return;const G=L76.G,cv=G.cv,r=cv.parentNode.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(200,r.width*dp);cv.height=Math.max(200,r.height*dp);G.W=cv.width;G.H=cv.height;G.dp=dp;
+ G.cx=G.W/2;G.cy=G.H/2;G.Ra=Math.min(G.W,G.H)*.2;G.Ro=G.Ra*1.85;G.sr=G.Ra*.16}
+window.addEventListener("resize",()=>{try{l76Size()}catch(e){}});document.addEventListener("fullscreenchange",()=>{setTimeout(()=>{try{l76Size()}catch(e){}},80)});
+function l76Input(G){const cv=G.cv;const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*G.dp,(e.clientY-r.top)*G.dp]};
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=pos(e);G.tg=Math.atan2(p[1]-G.cy,p[0]-G.cx);G.laser=1});
+ cv.addEventListener("pointermove",e=>{const p=pos(e);if(e.pointerType==="mouse"||e.buttons)G.tg=Math.atan2(p[1]-G.cy,p[0]-G.cx)});
+ const up=()=>{G.laser=G.keys[" "]?1:0};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("contextmenu",e=>e.preventDefault());
+ G.kd=e=>{if(!L76||L76.G!==G)return;if([" ","ArrowLeft","ArrowRight","a","d","A","D"].includes(e.key)){e.preventDefault();G.keys[e.key]=1;if(e.key===" ")G.laser=1}if(e.key==="Escape"&&!document.fullscreenElement)l76Close()};
+ G.ku=e=>{G.keys[e.key]=0;if(e.key===" ")G.laser=0};document.addEventListener("keydown",G.kd);document.addEventListener("keyup",G.ku)}
+function l76Wrap(a){a%=2*Math.PI;return a<-Math.PI?a+2*Math.PI:a>Math.PI?a-2*Math.PI:a}
+function l76Surf(G,la){/* raio da superfície no ângulo local */const n=G.rocks.length,f=(((la%(2*Math.PI))+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*n,i=Math.floor(f)%n,j=(i+1)%n,t=f-Math.floor(f);return G.Ra*(G.rocks[i]*(1-t)+G.rocks[j]*t)}
+function l76Burst(G,x,y,col,n,sp){for(let i=0;i<n;i++){const a=Math.random()*7,v=(Math.random()*.8+.2)*sp*G.dp;G.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5+Math.random()*.5,c:col,s:(1+Math.random()*2)*G.dp})}}
+function l76Pop(G,x,y,t,col){G.pop.push({x,y,t,c:col||"#fff",l:1.1})}
+function l76Step(G,dt){G.t-=dt;G.rot+=.22*dt;G.inv=Math.max(0,G.inv-dt);G.shake=Math.max(0,G.shake-dt*2.5);
+ /* pilotagem */let kv=(G.keys.ArrowLeft||G.keys.a||G.keys.A?-1:0)+(G.keys.ArrowRight||G.keys.d||G.keys.D?1:0);if(kv)G.tg=G.ang+kv*.6;
+ const da=l76Wrap(G.tg-G.ang),mx=3.2*dt;G.ang+=Math.abs(da)<mx?da:Math.sign(da)*mx;
+ const sx=G.cx+Math.cos(G.ang)*G.Ro,sy=G.cy+Math.sin(G.ang)*G.Ro;G.sx=sx;G.sy=sy;
+ /* laser e calor */const fire=G.laser&&!G.over;if(fire){G.heat+=.42*dt;if(G.heat>=1){G.heat=1;G.over=1;l76Msg("🔥 Laser superaquecido! Espere esfriar.")}}else{G.heat=Math.max(0,G.heat-.38*dt);if(G.over&&G.heat<=.25){G.over=0;l76Msg("")}}
+ G.fire=fire;if(fire){const la=((G.ang-G.rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),r=l76Surf(G,la),hx=G.cx+Math.cos(G.ang)*r,hy=G.cy+Math.sin(G.ang)*r;G.hx=hx;G.hy=hy;
+  const v=G.vn.find(v=>v.ok&&Math.abs(l76Wrap(la-v.a))<v.w);const col=v?l75O(v.k)[3]:"#c9b8a0";if(Math.random()<.8)l76Burst(G,hx,hy,col,2,90);
+  if(v){v.hp-=dt;if(v.hp<=0){v.ok=0;v.re=5+Math.random()*3;G.veins++;G.shake=.35;const d=L76_D[v.k]||L76_D.fe,n=v.k===G.k?ri(3,5):ri(2,3);l76Burst(G,hx,hy,col,26,220);l76Pop(G,hx,hy,"💥 Veio aberto!",col);
+    for(let i=0;i<n;i++){const a=G.ang+(Math.random()-.5)*.9,sp=(80+Math.random()*90)*G.dp;G.ng.push({x:hx,y:hy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,k:v.k,n:d[1],l:14,rr:(4+Math.random()*3)*G.dp,sp:Math.random()*7})}}}
+  /* o feixe destrói meteoros */G.mt.forEach(m=>{const t=clamp(((m.x-sx)*(hx-sx)+(m.y-sy)*(hy-sy))/((hx-sx)**2+(hy-sy)**2||1),0,1),px=sx+(hx-sx)*t,py=sy+(hy-sy)*t;if(Math.hypot(m.x-px,m.y-py)<m.r+4*G.dp){m.hp-=dt*4;if(m.hp<=0){m.dead=1;l76Burst(G,m.x,m.y,"#ffb36b",18,160);l76Pop(G,m.x,m.y,"☄️ +bônus","#ffb36b");G.mb=(G.mb|0)+1}}})}
+ G.vn.forEach(v=>{if(!v.ok){v.re-=dt;if(v.re<=0){v.ok=1;v.hp=v.max;v.a=(v.a+1.3+Math.random()*2)%(2*Math.PI)}}});
+ /* pedaços soltos e raio trator */const cr=G.Ra*.55;G.ng.forEach(g=>{const dx=g.x-G.cx,dy=g.y-G.cy,r=Math.hypot(dx,dy);const ds=Math.hypot(g.x-sx,g.y-sy);
+  if(ds<cr){const k=Math.min(1,(cr-ds)/cr)*900*G.dp;g.vx+=(sx-g.x)/ds*k*dt;g.vy+=(sy-g.y)/ds*k*dt;g.vx*=.9;g.vy*=.9;if(ds<G.sr*1.1){g.got=1;G.gk[g.k]=(G.gk[g.k]||0)+g.n;if(g.k===G.k)G.got+=g.n;l76Pop(G,g.x,g.y,`+${g.n} ${l75O(g.k)[2]}`,l75O(g.k)[3]);l76Burst(G,g.x,g.y,l75O(g.k)[3],8,80)}}
+  else{const damp=r>G.Ro*1.05?.94:.985;g.vx*=damp;g.vy*=damp;/* deriva em volta do asteroide */g.vx+=-dy/r*12*G.dp*dt;g.vy+=dx/r*12*G.dp*dt}
+  g.x+=g.vx*dt;g.y+=g.vy*dt;g.l-=dt;g.sp+=dt*3});G.ng=G.ng.filter(g=>!g.got&&g.l>0);
+ /* meteoros */G.next-=dt;if(G.next<=0){const lvl=1-G.t/L76_T;G.next=Math.max(.7,2.4-lvl*1.6)*(.6+Math.random()*.8);const a=Math.random()*7,R_=Math.hypot(G.W,G.H)*.6,x=G.cx+Math.cos(a)*R_,y=G.cy+Math.sin(a)*R_,ta=Math.random()*7,tx=G.cx+Math.cos(ta)*G.Ro,ty=G.cy+Math.sin(ta)*G.Ro,d=Math.hypot(tx-x,ty-y),sp=(110+Math.random()*90+lvl*80)*G.dp;
+  G.mt.push({x,y,vx:(tx-x)/d*sp,vy:(ty-y)/d*sp,r:(6+Math.random()*9)*G.dp,hp:.35,sp:Math.random()*7})}
+ G.mt.forEach(m=>{m.x+=m.vx*dt;m.y+=m.vy*dt;m.sp+=dt*2;if(Math.hypot(m.x-G.cx,m.y-G.cy)<G.Ra*.92){m.dead=1;l76Burst(G,m.x,m.y,"#c9b8a0",14,120)}
+  if(!m.dead&&!G.inv&&Math.hypot(m.x-sx,m.y-sy)<m.r+G.sr*.8){m.dead=1;G.hp--;G.inv=1.2;G.shake=.6;l76Burst(G,sx,sy,"#ff5a5a",30,200);l76Msg(G.hp>0?"💥 A nave foi atingida!":"💥 Nave destruída!");if(G.hp<=0)G.t=0}
+  if(Math.hypot(m.x-G.cx,m.y-G.cy)>Math.hypot(G.W,G.H))m.dead=1});G.mt=G.mt.filter(m=>!m.dead);
+ G.pt.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.l-=dt});G.pt=G.pt.filter(p=>p.l>0);G.pop.forEach(p=>{p.y-=30*G.dp*dt;p.l-=dt});G.pop=G.pop.filter(p=>p.l>0);
+ if(G.t<=0&&!G.end){G.end=1;setTimeout(()=>l76End(G),G.hp>0?300:900)}}
+function l76Msg(t){if(!L76)return;const e=L76.el.querySelector('[data-h="msg"]');if(e){e.textContent=t;e.classList.toggle("on",!!t)}}
+function l76Draw(G){const c=G.c,W=G.W,H=G.H,dp=G.dp;c.save();if(G.shake){c.translate((Math.random()-.5)*14*G.shake*dp,(Math.random()-.5)*14*G.shake*dp)}
+ const bg=c.createRadialGradient(W*.7,H*.25,0,W*.5,H*.5,Math.max(W,H)*.8);bg.addColorStop(0,"#2a1446");bg.addColorStop(.45,"#0c0a1e");bg.addColorStop(1,"#030308");c.fillStyle=bg;c.fillRect(-20,-20,W+40,H+40);
+ G.stars.forEach(s=>{const x=((s[0]*W-G.rot*20*s[2]*dp)%W+W)%W,y=s[1]*H;c.globalAlpha=s[3]*(.7+.3*Math.sin(G.t*3+s[0]*40));c.fillStyle="#fff";c.fillRect(x,y,s[2]*dp,s[2]*dp)});c.globalAlpha=1;
+ /* órbita da nave */c.strokeStyle="#ffffff14";c.setLineDash([4*dp,8*dp]);c.beginPath();c.arc(G.cx,G.cy,G.Ro,0,7);c.stroke();c.setLineDash([]);
+ /* asteroide */c.save();c.translate(G.cx,G.cy);c.rotate(G.rot);const n=G.rocks.length;c.beginPath();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,r=G.Ra*G.rocks[i%n];i?c.lineTo(Math.cos(a)*r,Math.sin(a)*r):c.moveTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();
+ const ag=c.createRadialGradient(-G.Ra*.35,-G.Ra*.35,G.Ra*.1,0,0,G.Ra*1.05);ag.addColorStop(0,"#9a8a7a");ag.addColorStop(.55,"#5a4c40");ag.addColorStop(1,"#241c16");c.fillStyle=ag;c.fill();c.lineWidth=2*dp;c.strokeStyle="#00000066";c.stroke();
+ c.save();c.clip();G.crt.forEach(k=>{const x=Math.cos(k[0])*k[1]*G.Ra,y=Math.sin(k[0])*k[1]*G.Ra,r=k[2]*G.Ra;const g=c.createRadialGradient(x+r*.3,y+r*.3,r*.1,x,y,r);g.addColorStop(0,"#00000066");g.addColorStop(.8,"#00000022");g.addColorStop(1,"#ffffff10");c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()});
+ G.vn.forEach(v=>{const col=l75O(v.k)[3],r=l76Surf(G,v.a),al=v.ok?1:.25;c.globalAlpha=al;c.shadowColor=col;c.shadowBlur=v.ok?14*dp:0;c.strokeStyle=col;c.lineWidth=G.Ra*.09*(v.ok?.4+.6*v.hp/v.max:.3);c.beginPath();c.arc(0,0,r*.93,v.a-v.w,v.a+v.w);c.stroke();
+  for(let j=0;j<4;j++){const a=v.a+(j-1.5)*v.w*.45,rr=r*(.8-j%2*.08);c.fillStyle=col;c.beginPath();const px=Math.cos(a)*rr,py=Math.sin(a)*rr,s=G.Ra*.05;c.moveTo(px,py-s);c.lineTo(px+s*.6,py);c.lineTo(px,py+s);c.lineTo(px-s*.6,py);c.fill()}c.shadowBlur=0;c.globalAlpha=1});
+ c.restore();c.restore();
+ /* pedaços */G.ng.forEach(g=>{const col=l75O(g.k)[3];c.save();c.translate(g.x,g.y);c.rotate(g.sp);c.globalAlpha=Math.min(1,g.l/2);c.shadowColor=col;c.shadowBlur=12*dp;c.fillStyle=col;c.beginPath();c.moveTo(0,-g.rr);c.lineTo(g.rr*.8,-g.rr*.2);c.lineTo(g.rr*.5,g.rr);c.lineTo(-g.rr*.6,g.rr*.7);c.lineTo(-g.rr*.9,-g.rr*.3);c.closePath();c.fill();c.restore()});c.globalAlpha=1;c.shadowBlur=0;
+ /* meteoros */G.mt.forEach(m=>{c.strokeStyle="#ffb36b55";c.lineWidth=m.r*.8;c.beginPath();c.moveTo(m.x,m.y);c.lineTo(m.x-m.vx*.12,m.y-m.vy*.12);c.stroke();c.save();c.translate(m.x,m.y);c.rotate(m.sp);c.fillStyle="#7a6a5a";c.beginPath();for(let i=0;i<7;i++){const a=i/7*7,r=m.r*(.75+(i%3)*.15);i?c.lineTo(Math.cos(a)*r,Math.sin(a)*r):c.moveTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.restore()});
+ /* laser */if(G.fire&&G.hx!=null){const col=G.heat>.75?"#ff4a3a":"#ff9a3c";c.save();c.globalCompositeOperation="lighter";c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=18*dp;c.lineWidth=(5+Math.random()*2)*dp;c.beginPath();c.moveTo(G.sx,G.sy);c.lineTo(G.hx,G.hy);c.stroke();c.strokeStyle="#fff";c.lineWidth=1.6*dp;c.stroke();
+  c.fillStyle=col;c.beginPath();c.arc(G.hx,G.hy,(7+Math.random()*5)*dp,0,7);c.fill();c.restore()}
+ /* raio trator */c.strokeStyle="#7dd3ff22";c.lineWidth=1*dp;c.beginPath();c.arc(G.sx,G.sy,G.Ra*.55,0,7);c.stroke();
+ /* nave */if(!(G.inv&&Math.floor(G.inv*10)%2)&&G.hp>0){c.save();c.translate(G.sx,G.sy);c.rotate(G.ang+Math.PI);const s=G.sr;
+  c.fillStyle=`rgba(125,211,255,${.5+Math.random()*.4})`;c.beginPath();c.arc(-s*1.05,-s*.45,s*.28,0,7);c.arc(-s*1.05,s*.45,s*.28,0,7);c.fill();
+  const sg=c.createLinearGradient(0,-s,0,s);sg.addColorStop(0,"#e9eef5");sg.addColorStop(.5,"#9aa8b8");sg.addColorStop(1,"#4a5868");c.fillStyle=sg;c.beginPath();c.moveTo(s*1.2,0);c.lineTo(-s*.2,-s*.95);c.lineTo(-s*.95,-s*.7);c.lineTo(-s*.7,0);c.lineTo(-s*.95,s*.7);c.lineTo(-s*.2,s*.95);c.closePath();c.fill();c.strokeStyle="#20262e";c.lineWidth=1.2*dp;c.stroke();
+  c.fillStyle="#ffb84a";c.fillRect(-s*.3,-s*.95,s*.5,s*.16);c.fillRect(-s*.3,s*.79,s*.5,s*.16);c.fillStyle="#3ab0ff";c.beginPath();c.ellipse(s*.35,0,s*.3,s*.2,0,0,7);c.fill();c.fillStyle="#ff5a3a";c.fillRect(s*1.05,-s*.08,s*.25,s*.16);c.restore()}
+ /* partículas */c.save();c.globalCompositeOperation="lighter";G.pt.forEach(p=>{c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;c.fillRect(p.x,p.y,p.s,p.s)});c.restore();c.globalAlpha=1;
+ c.textAlign="center";c.font=`800 ${14*dp}px sans-serif`;G.pop.forEach(p=>{c.globalAlpha=Math.min(1,p.l);c.fillStyle="#000a";c.fillText(p.t,p.x+1,p.y+1);c.fillStyle=p.c;c.fillText(p.t,p.x,p.y)});c.globalAlpha=1;c.restore()}
+function l76Hud(G){const q=k=>L76.el.querySelector(`[data-h="${k}"]`);const t=q("t");if(t)t.textContent=Math.max(0,Math.ceil(G.t));const g=q("g");if(g)g.textContent=l75N(G.got);const hp=q("hp");if(hp)hp.textContent="❤️".repeat(Math.max(0,G.hp))+"🖤".repeat(Math.max(0,3-G.hp));
+ const h=q("heat");if(h){h.style.width=G.heat*100+"%";h.className=G.over?"over":G.heat>.7?"hot":""}}
+function l76Frame(t){if(!L76||!L76.G||L76.ph!=="play")return;const G=L76.G;let dt=Math.min(.05,(t-G.last)/1000);G.last=t;if(document.hidden)dt=0;
+ {const r=G.cv.parentNode.getBoundingClientRect();if(Math.abs(r.width*G.dp-G.W)>2||Math.abs(r.height*G.dp-G.H)>2)l76Size()}if(!G.end)l76Step(G,dt);l76Draw(G);l76Hud(G);L76.raf=requestAnimationFrame(l76Frame)}
+function l76End(G){if(!L76||L76.G!==G)return;L76.ph="end";cancelAnimationFrame(L76.raf);document.removeEventListener("keydown",G.kd);document.removeEventListener("keyup",G.ku);
+ const b=1+l76Bonus(),mb=(G.mb|0)*2,dead=G.hp<=0,keep=dead?.5:1;const out={};let tot=0,lost=0;Object.keys(G.gk).forEach(k=>{const q=Math.round(G.gk[k]*b*keep)+(k===G.k?mb:0);const s_=l75Store(k,q);out[k]=s_;tot+=s_;lost+=q-s_});
+ if(!Object.keys(G.gk).length&&mb){const s_=l75Store(G.k,mb);out[G.k]=s_;tot+=s_}
+ const M_=L75();M_.mg=M_.mg||{best:0,n:0};M_.mg.n++;const rec=tot>(M_.mg.best||0);if(rec)M_.mg.best=tot;if(tot)l75Log(`⛏️ Refinar: minerou ${l75N(tot)} minério(s) no asteroide.`);try{save()}catch(e){}
+ L76.el.innerHTML=`<div class="l76-w">${l76Top("resultado")}<div class="l76-end"><span class="l76-big">${dead?"💥":tot?"🏆":"🛸"}</span><b>${dead?"A nave foi destruída":"Fim da mineração!"}</b>
+  <p>${G.veins} veio(s) aberto(s) · ${G.mb|0} meteoro(s) destruído(s)${dead?" · perdeu metade da carga":""}</p>
+  <div class="l76-res">${Object.keys(out).length?Object.keys(out).map(k=>`<div>${l75Ore(k)}<b>+${l75N(out[k])}</b><small>${l75O(k)[1]}</small></div>`).join(""):'<p class="rpg-hint">Nenhum minério coletado. Passe perto dos pedaços para puxá-los com o raio trator.</p>'}</div>
+  <small>Bônus da frota: +${Math.round(l76Bonus()*100)}% · meteoros: +${mb} · tudo foi para o armazém da refinaria${lost?` (${l75N(lost)} não couberam)`:""}.</small>${rec&&tot?`<em class="l76-rec">⭐ Novo recorde!</em>`:""}
+  <div class="l76-eb"><button class="y" data-x="again">⛏️ Jogar de novo</button><button class="s2" data-x="sel">Trocar minério</button><button class="s2" data-x="x">Sair</button></div></div></div>`;
+ l76Wire();L76.el.querySelector('[data-x="again"]').onclick=()=>l76Start();L76.el.querySelector('[data-x="sel"]').onclick=()=>l76Sel();L76.res={tot,out,dead}}
+/* botão Refinar ao lado de Abrir a Refinaria */
+{const _m=l75MinView;l75MinView=function(){let h=_m.apply(this,arguments);try{h=h.replace(B("⚗️ Abrir a Refinaria","l75GoRef","","s2"),`<div class="l76-mb">${B("⚗️ Abrir a Refinaria","l75GoRef","","s2")}${B("⛏️ Refinar","l76Open","","y l76-rb")}</div>`)}catch(e){}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
