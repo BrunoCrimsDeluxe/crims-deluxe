@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v76</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v77</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3623,6 +3623,19 @@ body.pc .l76-sel{padding:24px max(40px,calc(50% - 600px))}
 .l76-rec{font-style:normal;color:#ffd54a;font-weight:800}
 .l76-eb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.l76-eb button{margin:0!important;padding:10px 14px}
 @media(max-width:560px){.l76-help{grid-template-columns:1fr}.l76-hud>span{font-size:12px;padding:3px 8px}}
+/* Lote 77: Radar de Minério */
+.l77-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.l77-tabs button{margin:0!important;padding:10px 4px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.l77-rc{background:#030a07!important;border-color:#1aff8a66!important}
+.l77-rad{position:relative;width:100%;height:min(56vh,380px);border-radius:12px;overflow:hidden;border:1px solid #1aff8a44;box-shadow:inset 0 0 40px #1aff8a14}
+.l77-rad.full{height:min(62vh,460px)}body.pc .l77-rad.full{height:560px}
+.l77-rad canvas{position:absolute!important;top:0;left:0;width:100%!important;height:100%!important;max-width:none!important;display:block}
+.l77-leg{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0;font-size:11px}.l77-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.l77-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}.l77-list.sm{grid-template-columns:1fr;max-height:160px;overflow-y:auto}
+.l77-li{display:flex;gap:8px;align-items:center;background:#0a1a12;border:1px solid #1aff8a33;border-radius:10px;padding:6px 8px;min-width:0}.l77-li>span{font-size:22px}.l77-li>div{min-width:0}.l77-li b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l77-li b .l75-ore{width:16px;height:14px;flex-basis:16px}.l77-li b .l75-ore em{display:none}.l77-li small{font-size:11px;opacity:.9}.l77-li small em,.l77-li small i{font-style:normal}
+.l74-cia.l77-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.l77-cia .l77-rad{height:300px}
+@media(max-width:900px){.l74-cia.l77-3{grid-template-columns:repeat(2,minmax(0,1fr))}.l74-cia.l77-3>.l77-cia{grid-column:1/-1}}
+@media(max-width:560px){.l77-rad{height:300px}.l77-rad.full{height:340px}.l77-cia .l77-rad{height:260px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13311,7 +13324,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v76"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v77"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14608,7 +14621,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"76";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"77";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -15694,6 +15707,59 @@ function l76End(G){if(!L76||L76.G!==G)return;L76.ph="end";cancelAnimationFrame(L
  l76Wire();L76.el.querySelector('[data-x="again"]').onclick=()=>l76Start();L76.el.querySelector('[data-x="sel"]').onclick=()=>l76Sel();L76.res={tot,out,dead}}
 /* botão Refinar ao lado de Abrir a Refinaria */
 {const _m=l75MinView;l75MinView=function(){let h=_m.apply(this,arguments);try{h=h.replace(B("⚗️ Abrir a Refinaria","l75GoRef","","s2"),`<div class="l76-mb">${B("⚗️ Abrir a Refinaria","l75GoRef","","s2")}${B("⛏️ Refinar","l76Open","","y l76-rb")}</div>`)}catch(e){}return h}}
+
+/* Lote 77: Mineração › Radar Minério (rotas e asteroides em tempo real) · Pentágono › C.I.A. com o Radar de Minério */
+/* asteroides do cinturão: nome, minério principal, posição (0..1) */
+const L77_AST=[["Ceres-7","fe",.62,.2],["Vesta-2","si",.78,.3],["Palas","mg",.88,.5],["Hígia","cu",.8,.72],["Juno-4","ni",.63,.83],["Eros","ag",.5,.66],["Ida","au",.58,.44],["Psique","pt",.74,.52],["Bennu-U","u",.9,.16]];
+const L77_BASE=[.14,.5];
+function l77Ast(s){if(s.tgt&&s.tgt!=="all"){const i=L77_AST.findIndex(a=>a[1]===s.tgt);if(i>=0)return i}let h=0;String(s.id).split("").forEach(c=>h=(h*31+c.charCodeAt(0))>>>0);return h%L77_AST.length}
+/* posição da nave: 0–40% indo, 40–60% minerando, 60–100% voltando */
+function l77Pos(s,W,H,now){const a=L77_AST[l77Ast(s)],bx=L77_BASE[0]*W,by=L77_BASE[1]*H,ax=a[2]*W,ay=a[3]*H;
+ if(!s.go)return {x:bx+((l77Ast(s)%3)-1)*8,y:by+(Math.floor(l77Ast(s)/3)-1)*8,st:"park",f:0};const T=l75ShTime(s)*1000,f=clamp((now-s.go)/T,0,1);
+ if(f<.4){const t=f/.4,e=t*t*(3-2*t);return {x:bx+(ax-bx)*e,y:by+(ay-by)*e,st:"go",f,ang:Math.atan2(ay-by,ax-bx)}}
+ if(f<.6){const t=(f-.4)/.2*Math.PI*2,r=Math.min(W,H)*.035;return {x:ax+Math.cos(t)*r,y:ay+Math.sin(t)*r,st:"mine",f,ang:t+Math.PI/2}}
+ const t=(f-.6)/.4,e=t*t*(3-2*t);return {x:ax+(bx-ax)*e,y:ay+(by-ay)*e,st:"back",f,ang:Math.atan2(by-ay,bx-ax)}}
+const L77_ST={park:"🅿️ Parada na base",go:"➡️ Indo",mine:"⛏️ Minerando",back:"⬅️ Voltando com carga"};
+function l77Draw(cv,t){const dp=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect();if(r.width<10)return;const W=Math.round(r.width*dp),H=Math.round(r.height*dp);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const c=cv.getContext("2d"),G=L75(),now=Date.now(),sw=(t/1000*1.2)%(Math.PI*2),cx=W*.52,cy=H*.5,R_=Math.hypot(W,H)*.55;
+ c.fillStyle="#020a06";c.fillRect(0,0,W,H);
+ /* grade e anéis */c.strokeStyle="#1aff8a14";c.lineWidth=1;for(let x=0;x<W;x+=W/12){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=H/8){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ c.strokeStyle="#1aff8a26";for(let i=1;i<=4;i++){c.beginPath();c.arc(cx,cy,i*Math.min(W,H)*.14,0,7);c.stroke()}
+ /* varredura */const g=c.createConicGradient?c.createConicGradient(sw-.6,cx,cy):null;if(g){g.addColorStop(0,"#1aff8a00");g.addColorStop(.09,"#1aff8a40");g.addColorStop(.1,"#1aff8a00");g.addColorStop(1,"#1aff8a00");c.fillStyle=g;c.beginPath();c.arc(cx,cy,R_,0,7);c.fill()}
+ c.strokeStyle="#5affb0aa";c.lineWidth=1.5*dp;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(sw)*R_,cy+Math.sin(sw)*R_);c.stroke();
+ const lit=(x,y)=>{let d=sw-Math.atan2(y-cy,x-cx);d=((d%(2*Math.PI))+2*Math.PI)%(2*Math.PI);return Math.max(.35,1-d/2.4)};
+ /* cinturão */c.save();c.strokeStyle="#8a7a6a22";c.lineWidth=Math.min(W,H)*.22;c.beginPath();c.ellipse(W*.74,H*.5,W*.2,H*.42,0,0,7);c.stroke();c.restore();
+ for(let i=0;i<40;i++){const a=i*2.39,x=W*.74+Math.cos(a)*W*(.17+(i%5)*.012),y=H*.5+Math.sin(a)*H*(.36+(i%4)*.02);c.fillStyle=`rgba(160,150,130,${.25*lit(x,y)})`;c.fillRect(x,y,2*dp,2*dp)}
+ /* rotas ativas */const used={};G.sh.forEach(s=>{if(!s.go)return;const a=L77_AST[l77Ast(s)];used[l77Ast(s)]=1;c.strokeStyle="#5affb055";c.setLineDash([5*dp,6*dp]);c.lineDashOffset=-t/40;c.lineWidth=1.2*dp;c.beginPath();c.moveTo(L77_BASE[0]*W,L77_BASE[1]*H);c.lineTo(a[2]*W,a[3]*H);c.stroke();c.setLineDash([])});
+ /* asteroides */const fs=Math.max(9,Math.min(12,W/60))*dp;c.font=`700 ${fs}px monospace`;c.textAlign="center";
+ L77_AST.forEach((a,i)=>{const x=a[2]*W,y=a[3]*H,o=l75O(a[1]),rr=Math.min(W,H)*.03,l=lit(x,y);c.save();c.translate(x,y);c.rotate(t/4000+i);c.fillStyle=`rgba(120,110,95,${l})`;c.beginPath();for(let j=0;j<8;j++){const an=j/8*Math.PI*2,q=rr*(.75+((i+j)%3)*.13);j?c.lineTo(Math.cos(an)*q,Math.sin(an)*q):c.moveTo(Math.cos(an)*q,Math.sin(an)*q)}c.closePath();c.fill();c.restore();
+  c.globalAlpha=l;c.fillStyle=o[3];c.shadowColor=o[3];c.shadowBlur=used[i]?12*dp:4*dp;c.beginPath();c.arc(x,y,rr*.32,0,7);c.fill();c.shadowBlur=0;
+  if(used[i]){c.strokeStyle=o[3];c.lineWidth=1.2*dp;c.beginPath();c.arc(x,y,rr*(1.5+.3*Math.sin(t/300)),0,7);c.stroke()}
+  c.fillStyle="#bfffd8";c.fillText(`${a[0]} · ${o[2]}`,x,y+rr+fs*1.1);c.globalAlpha=1});
+ /* base (refinaria) */const bx=L77_BASE[0]*W,by=L77_BASE[1]*H;c.fillStyle="#3ab0ff";c.shadowColor="#3ab0ff";c.shadowBlur=14*dp;c.beginPath();c.arc(bx,by,Math.min(W,H)*.04,0,7);c.fill();c.shadowBlur=0;c.fillStyle="#cfe9ff";c.fillText("⚗️ BASE · REFINARIA",bx,by+Math.min(W,H)*.04+fs*1.2);
+ /* naves */G.sh.forEach(s=>{const p=l77Pos(s,W,H,now),col=p.st==="mine"?"#ffd54a":p.st==="back"?"#5affb0":p.st==="go"?"#9fe8ff":"#7a8a80";
+  if(p.st!=="park"){c.strokeStyle=col+"66";c.lineWidth=2*dp;c.beginPath();const q=l77Pos({...s,go:s.go+400},W,H,now);c.moveTo(q.x,q.y);c.lineTo(p.x,p.y);c.stroke()}
+  c.save();c.translate(p.x,p.y);c.rotate(p.ang||0);c.fillStyle=col;c.shadowColor=col;c.shadowBlur=10*dp;c.beginPath();const z=5*dp;c.moveTo(z*1.6,0);c.lineTo(-z,-z);c.lineTo(-z*.5,0);c.lineTo(-z,z);c.closePath();c.fill();c.restore();c.shadowBlur=0;
+  if(p.st!=="park"){c.fillStyle=col;c.font=`700 ${fs*.9}px monospace`;c.textAlign="left";c.fillText(s.n,p.x+8*dp,p.y-6*dp);c.textAlign="center";c.font=`700 ${fs}px monospace`}});
+ c.fillStyle="#5affb0";c.textAlign="left";c.font=`700 ${fs}px monospace`;c.fillText(`RADAR DE MINÉRIO · ${G.sh.filter(s=>s.go).length}/${G.sh.length} NAVES EM ROTA · ${new Date().toLocaleTimeString("pt-BR")}`,8*dp,fs*1.4);c.textAlign="center"}
+function l77List(){const G=L75(),now=Date.now();if(!G.sh.length)return '<p class="rpg-hint">Nenhuma nave mineradora ainda. Compre uma na aba Frota.</p>';
+ return G.sh.map(s=>{const a=L77_AST[l77Ast(s)],p=l77Pos(s,100,100,now),T=l75ShTime(s),left=s.go?Math.max(0,Math.ceil(T*(1-p.f))):0,pl=s.pil&&G.pil.find(x=>x.id===s.pil);
+  return `<div class="l77-li" data-l77="${s.id}"><span>${l75ShT(s)[2]}</span><div><b>${esc(s.n)} → ${a[0]} ${l75Ore(a[1])}</b><small><em data-l77s>${L77_ST[p.st]}</em> · <i data-l77e>${s.go?left+" s":"—"}</i> · ${pl?"🧑‍✈️ "+esc(pl.n.split(" ")[0])+(s.auto?" (auto)":""):"sem piloto"}</small></div></div>`}).join("")}
+function l77Radar(full){return `<div class="l77-rad${full?" full":""}"><canvas data-k="mrad"></canvas></div><div class="l77-leg"><span><i style="background:#9fe8ff"></i>Indo</span><span><i style="background:#ffd54a"></i>Minerando</span><span><i style="background:#5affb0"></i>Voltando</span><span><i style="background:#7a8a80"></i>Na base</span></div>`}
+/* laço dos radares (Mineração e C.I.A.) */
+(function l77Loop(){let lt=0;const f=t=>{try{const cs=(V==="esp"||V==="pent")?document.querySelectorAll('canvas[data-k="mrad"]'):[];if(cs.length&&!document.hidden){cs.forEach(cv=>l77Draw(cv,t));
+  if(t-lt>500){lt=t;const now=Date.now();L75().sh.forEach(s=>{const e=document.querySelector(`[data-l77="${s.id}"]`);if(!e)return;const p=l77Pos(s,100,100,now),T=l75ShTime(s);const a=e.querySelector("[data-l77s]"),b=e.querySelector("[data-l77e]");if(a)a.textContent=L77_ST[p.st];if(b)b.textContent=s.go?Math.max(0,Math.ceil(T*(1-p.f)))+" s":"—"})}}}catch(e){}requestAnimationFrame(f)};requestAnimationFrame(f)})();
+/* sub-abas da Mineração */
+A.l77MTab=function(t){L75().mtab=t==="radar"?"radar":"frota"};
+{const _m=l75MinView;l75MinView=function(){const G=L75(),t=G.mtab==="radar"?"radar":"frota";let h=_m.apply(this,arguments);try{const a=l74Cut(h,'<div class="card l75-mh">');if(!a)return h;
+ const tabs=`<div class="l77-tabs">${B("<span>🚀</span>Frota","l77MTab","frota",t==="frota"?"y":"s2")}${B("<span>📡</span>Radar Minério","l77MTab","radar",t==="radar"?"y":"s2")}</div>`;
+ if(t==="radar")return h.slice(0,a.j)+tabs+`<div class="card l77-rc"><h2>📡 Radar Minério</h2><p class="rpg-hint">Rotas de mineração em tempo real: cada nave vai da base da refinaria até o asteroide do minério que procura, minera e volta com a carga.</p>${l77Radar(1)}<div class="l77-list">${l77List()}</div></div>`;
+ return h.slice(0,a.j)+tabs+h.slice(a.j)}catch(e){console.error("L77 min",e)}return h}}
+/* C.I.A.: terceiro radar */
+function l77CiaCard(){const P=L40().sp;const body=P&&P.on?l77Radar(0)+`<div class="l77-list sm">${l77List()}</div>`:`<div class="l74-lock"><span>🔒</span><p>Funde a Agência Espacial e compre naves mineradoras para ver o Radar de Minério.</p></div>`;
+ return `<div class="card l74-rc l77-cia"><h2>⛏️ Radar de Minério</h2>${body}<div class="l74-rb">${B("Abrir Mineração","l77GoMin","","s2")}</div></div>`}
+A.l77GoMin=function(){const P=L40().sp;if(!P.on){A.homeGo("esp");return}P.tab="min";L75().mtab="radar";A.homeGo("esp")};
+{const _c=l74CiaView;l74CiaView=function(){let h=_c.apply(this,arguments);try{const a=l74Cut(h,'<div class="l74-cia">');if(a){const s=a.s.slice(0,-6)+l77CiaCard()+"</div>";h=h.slice(0,a.i)+s.replace('<div class="l74-cia">','<div class="l74-cia l77-3">')+h.slice(a.j)}}catch(e){console.error("L77 cia",e)}return h}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
