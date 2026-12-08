@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v70</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v71</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3307,6 +3307,58 @@ body.pc .l69-fs{padding:5px 12px!important;font-size:12px!important;border-radiu
 .l70-deck .mc-dl{display:flex;flex-direction:column;gap:4px}
 .l70-grid .mc-card.full{opacity:1}.l70-grid .mc-cc.l70-in em{background:#2f8f55}
 .l70-grid .mc-cc.l70-in::after{content:"✓ no deck";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:3;font-size:9px;font-weight:800;background:#2f8f55;color:#fff;border-radius:8px;padding:1px 6px;white-space:nowrap}
+/* Lote 71: Campeonato Arcano online */
+.l71-tab{position:relative}
+.l71-hd{display:flex;gap:10px;align-items:center;justify-content:space-between;background:radial-gradient(120% 140% at 0 0,#123c5a 0,#0d1522 60%)!important;border-color:#2f6d9a!important}
+.l71-hd>div{display:flex;flex-direction:column;min-width:0;gap:2px}
+.l71-hd small{font-size:9.5px;letter-spacing:.12em;color:#8fd0ff}
+.l71-hd b{font-size:18px}
+.l71-hd em{font-style:normal;font-size:12px;color:#cfe6f7;line-height:1.35}
+.l71-br{grid-template-columns:repeat(var(--nr,3),minmax(0,1fr))!important;overflow-x:auto;margin-top:8px}
+.l71-m{position:relative}
+.l71-m.live{border-color:#ff4d6d;box-shadow:0 0 0 1px #ff4d6d55,0 0 12px #ff4d6d44}
+.l71-lv{position:absolute;right:3px;top:-1px;font-style:normal;font-size:8px;font-weight:800;color:#fff;background:#e0284f;border-radius:0 0 5px 5px;padding:0 4px;letter-spacing:.05em}
+.mc-bp.me b{color:#ffd76a}
+.l71-wo{display:block;text-align:center;font-size:9px;color:#aaa;padding:1px}
+.l71-my{border:1px solid #5b3a8c;background:linear-gradient(135deg,#2a1745,#151022);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:stretch;margin:6px 0}
+.l71-my>span{font-weight:700;color:#ffd76a}
+.l71-my small{color:#cbbbe6;font-size:11.5px}
+.l71-my.ok{border-color:#2e7d4f;background:#12261a}.l71-my.ok>span{color:#7ee2a4}
+.l71-my.out{border-color:#5a2a2a;background:#221212}.l71-my.out>span{color:#f19a9a}
+.l71-vs{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}
+.l71-vs>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:1}
+.l71-vs>div span{font-size:38px;line-height:1}
+.l71-vs>div b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l71-vs>i{font-style:normal;font-weight:900;color:#ff6b8b;font-size:18px}
+.l71-vs.sm{margin:2px 0}.l71-vs.sm>div b{font-size:14px}
+.l71-wait{text-align:center;background:radial-gradient(120% 120% at 50% 0,#2a1745 0,#110c1a 70%)!important;border-color:#5b3a8c!important}
+.l71-wait>small{font-size:10px;letter-spacing:.1em;color:#b9a3e0}
+.l71-spin{display:flex;align-items:center;gap:10px;text-align:left;background:#ffffff0a;border-radius:10px;padding:10px;margin:6px 0}
+.l71-spin i{flex:0 0 22px;height:22px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#ffd76a;animation:l71r 1s linear infinite}
+@keyframes l71r{to{transform:rotate(360deg)}}
+.l71-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;margin:0 0 8px;background:#0d1522e6;border:1px solid #2f6d9a;border-radius:10px;font-size:12.5px;position:relative;z-index:2}
+.l71-bar b{flex:1;min-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l71-live{color:#ff4d6d;font-weight:800;font-size:11px;letter-spacing:.05em;animation:l71p 1.4s ease-in-out infinite}
+@keyframes l71p{50%{opacity:.4}}
+.l71-who{font-weight:700}
+.l71-tm{font-weight:800;font-variant-numeric:tabular-nums;background:#ffffff12;border-radius:8px;padding:2px 8px}
+.l71-tm.lo{background:#7a1a2c;color:#fff}
+.l71-er{flex-basis:100%;color:#f5b36b}
+.l71-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}
+.l71-kp>div{background:#ffffff0a;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;min-width:0}
+.l71-kp small{font-size:10px;color:#aaa}.l71-kp b{font-size:13px}
+.l71-ins{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.l71-ins span{background:#1b2535;border:1px solid #2f4a6a;border-radius:999px;padding:3px 9px;font-size:12px}
+.l71-ins span.me{border-color:#ffd76a;color:#ffd76a}
+.l71-act{display:flex;flex-wrap:wrap;gap:6px}
+.l71-pc{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff0d}
+.l71-pc>span{font-size:22px}.l71-pc>div{display:flex;flex-direction:column;min-width:0}.l71-pc small{color:#aaa;font-size:11px}
+.l71-prem{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:linear-gradient(135deg,#4a3a0a,#1a1408)!important;border-color:#c9a227!important}
+@media(max-width:520px){.l71-kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.pc .l71-br .mc-bp{font-size:13px;padding:5px 8px}
+@media(max-width:700px){.mc-tabs>button{flex:1 1 30%}}
+.l71-bar+.mc-ah{margin-top:0}
+@media(max-width:520px){.l71-live{font-size:0}.l71-live:before{content:"●";font-size:12px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -12995,7 +13047,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v70"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v71"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14292,7 +14344,7 @@ try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("
 
 /* =================== LOTE 62 (2026-12-07): quando o servidor recusa um save atrasado, o jogo carrega o da sua conta =================== */
 /* número da versão em Sistema segue o título (antes ficou parado em "versão 58") */
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"70";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{const v=(/v(\d+)\s*$/.exec(document.title)||[])[1]||"71";h=h.replace(/versão \d+/g,"versão "+v)}catch(e){}return h}}
 /* a guarda do servidor (Lote 61) recusou o envio: este aparelho tem um jogo bem mais atrasado que o da sua conta.
    Regra do jogo: fica o save mais avançado, sem perguntar. Carrega o da nuvem; o deste aparelho fica em Sistema > Recuperação. */
 let L62_T=0;
@@ -14747,6 +14799,152 @@ function l70View(){const G=MAS(),f=G.l70f||{},el=f.el||"all",ty=f.ty||"all",ra=f
  if(G.tab==="dk")h=h.replace('<div class="card"><h2>📚 Coleção (',`<div class="card l70-open"><button class="y l70-big" data-a="l70Col" data-p="1">📚 Abrir a coleção em tela cheia</button></div><div class="card"><h2>📚 Coleção (`);
 }catch(e){console.error("L70",e)}return h}}
 document.addEventListener("keydown",e=>{try{if(e.key==="Escape"&&document.querySelector(".l70-fs")&&!document.querySelector(".l60-ov")){A.l70Col("0");R(1)}}catch(_){}});
+
+/* Lote 71: Campeonato Arcano ONLINE — card game ao vivo entre jogadores reais (chave eliminatória no servidor) */
+const L71={tor:null,next:null,ins:[],ms:[],hist:[],t:0,busy:0,err:"",tick:0,pr:0,pu:0,dirty:0,poll:0};
+const L71_FEE=10000000,L71_BON=100000000;
+function l71G(){const G=MAS();if(!G.l71||typeof G.l71!=="object")G.l71={paid:{},got:{}};G.l71.paid=G.l71.paid||{};G.l71.got=G.l71.got||{};return G.l71}
+function l71Uid(){const s=l43Sess();return s&&s.uid||null}
+function l71Nick(){return (typeof L44!=="undefined"&&L44.prof&&L44.prof.nick)||"Você"}
+async function l71Rpc(fn,b){const s=await l43Tok();if(!s)throw new Error("Entre na sua conta da nuvem (Sistema) para jogar online.");return l43Fetch("/rest/v1/rpc/"+fn,{m:"POST",tok:s.at,b:b||{}})}
+async function l71Get(path){const s=await l43Tok();if(!s)return null;return l43Fetch("/rest/v1/"+path,{tok:s.at})}
+function l71Err(e){const m=String(e&&e.message||"");if(e&&e.net)return "Sem conexão com a internet agora.";return m||"Algo deu errado."}
+function l71Hora(ts){try{const d=new Date(ts),h=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),hoje=new Date().toDateString()===d.toDateString(),am=new Date(Date.now()+864e5).toDateString()===d.toDateString();return (hoje?"hoje":am?"amanhã":d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}))+" às "+h}catch(e){return ""}}
+function l71RdName(r,tam){const R=Math.max(1,Math.round(Math.log2(tam||2))),f=R-r;return f===0?"Final":f===1?"Semifinal":f===2?"Quartas de final":f===3?"Oitavas de final":"Rodada "+r}
+function l71Prize(t,w){const pool=(t.fee||L71_FEE)*(t.n||0);return w===1?Math.round(pool*.7+(t.bonus||L71_BON)):Math.round(pool*.3+(t.bonus||L71_BON)*.25)}
+/* ---------- carregar o campeonato ---------- */
+async function l71Load(force){if(L71.busy)return;if(!force&&Date.now()-L71.t<8000)return;L71.busy=1;L71.err="";
+ try{const s=await l43Tok();if(!s){L71.tor=null;return}
+  if(Date.now()-L71.tick>60000){L71.tick=Date.now();try{await l71Rpc("cg_tick")}catch(e){}}
+  if(typeof L44!=="undefined"&&L44.prof===undefined){try{await l44Prof()}catch(e){}}
+  const ts=await l71Get("cg_tor?select=*&order=id.desc&limit=8")||[];
+  L71.tor=ts.find(t=>t.status==="jogo")||null;L71.next=ts.find(t=>t.status==="insc")||null;L71.hist=ts.filter(t=>t.status==="fim");
+  if(!L71.next){try{await l71Rpc("cg_open");const n=await l71Get("cg_tor?select=*&status=eq.insc&order=id.desc&limit=1")||[];L71.next=n[0]||null}catch(e){}}
+  L71.ins=L71.next?(await l71Get("cg_insc?select=user_id,nick,at&ativo=eq.true&tor_id=eq."+L71.next.id+"&order=at")||[]):[];
+  const tm=L71.tor||L71.hist[0];L71.cur=tm||null;
+  L71.ms=tm?(await l71Get("cg_match?select=id,rodada,slot,p1,p2,n1,n2,status,vencedor,motivo,ver,turno,prazo,wo&tor_id=eq."+tm.id+"&order=rodada,slot")||[]):[];
+  L71.t=Date.now()}
+ catch(e){L71.err=l71Err(e)}finally{L71.busy=0;try{if(V==="cards"&&MAS().tab==="onl"&&!MAS().g)R(1)}catch(e){}}}
+/* ---------- ações da tela ---------- */
+A.l71Ins=async function(){const G=l71G(),t=L71.next;if(!l71Uid())return toast("Entre na sua conta da nuvem (Sistema) para jogar online.");if(!t)return toast("Carregando o campeonato…");
+ const deck=maMyList();if(deck.length<MA_DMIN||deck.length>MA_DMAX)return toast(`O deck precisa ter de ${MA_DMIN} a ${MA_DMAX} cartas.`);
+ const fee=G.paid[t.id]?0:(t.fee||L71_FEE);if(!await uiConfirm(`Inscrever-se no ${t.nome||"Campeonato Arcano"}?\n\nInscrição: ${M(fee)}. Você joga com o deck em uso agora (${deck.length} cartas). Começa ${l71Hora(t.starts_at)} (Brasília). Campeão leva 70% das inscrições + ${M(t.bonus||L71_BON)}.`))return;
+ if(fee&&!pay(fee))return;try{await l71Rpc("cg_inscrever",{deck});if(fee)G.paid[t.id]=fee;toast("✅ Inscrição feita! Seu deck foi enviado.");log("🌐 Campeonato Arcano online: inscrição feita.")}
+ catch(e){if(fee)S.money+=fee;toast("⚠️ "+l71Err(e))}await l71Load(true);try{R(1)}catch(e){}};
+A.l71Deck=async function(){try{await l71Rpc("cg_inscrever",{deck:maMyList()});toast("✅ Deck do campeonato atualizado.")}catch(e){toast("⚠️ "+l71Err(e))}await l71Load(true)};
+A.l71Sair=async function(){const G=l71G(),t=L71.next;if(!t)return;if(!await uiConfirm("Sair do campeonato? A inscrição volta para você."))return;
+ try{await l71Rpc("cg_sair");const f=G.paid[t.id]||0;if(f){S.money+=f;delete G.paid[t.id]}toast("Você saiu do campeonato.")}catch(e){toast("⚠️ "+l71Err(e))}await l71Load(true);try{R(1)}catch(e){}};
+A.l71Go=async function(){if(!await uiConfirm("Começar o campeonato agora com os inscritos atuais?"))return;try{await l71Rpc("cg_comecar");toast("🏁 Campeonato começou!")}catch(e){toast("⚠️ "+(/administrador/i.test(String(e.message))?"O servidor não reconhece esta conta como administrador.":l71Err(e)))}await l71Load(true);try{R(1)}catch(e){}};
+A.l71Ref=function(){l71Load(true)};
+A.l71Prem=function(id){const G=l71G(),t=L71.hist.find(x=>String(x.id)===String(id))||(L71.cur&&String(L71.cur.id)===String(id)?L71.cur:null),u=l71Uid();if(!t||!u||G.got[t.id])return;
+ const w=t.campeao===u?1:t.vice===u?2:0;if(!w)return;const p=l71Prize(t,w);S.money+=p;G.got[t.id]=p;toast(`${w===1?"🏆":"🥈"} Prêmio recebido: ${M(p)}`);log(`${w===1?"🏆 Campeão":"🥈 Vice"} do Campeonato Arcano online: ${M(p)}.`)};
+A.l71Mesa=function(id){const G=MAS(),u=l71Uid(),m=L71.ms.find(x=>String(x.id)===String(id));if(!m||!u)return;if(G.g&&!G.g.end)return toast("Termine o duelo atual.");
+ const me=m.p1===u?1:m.p2===u?2:0;if(!me)return;const opn=me===1?m.n2:m.n1;
+ G.g={on:{mid:m.id,me,uids:[m.p1,m.p2],nk:[m.n1||"Mago",m.n2||"Mago"],ver:0,wait:1,rd:l71RdName(m.rodada,(L71.cur||{}).tam),prazo:m.prazo,sent:"",lw:"",t0:Date.now()},op:[opn||"Mago","🧙‍♀️",0,0,20,0],
+  me:maSide([],20),ai:maSide([],20),turn:1,who:"me",first:"me",sel:null,tgt:null,log:["Esperando o oponente…"],end:0,busy:0,fx:[],zoom:-1,mul:0};
+ L71.pr=0;l71Tick()};
+/* ---------- duelo ao vivo ---------- */
+function l71Ts(o,d){/* desloca carimbos de hora (animações) entre aparelhos */if(!o)return;if(o.t)o.t+=d;if(o.at)o.at+=d;if(o.nw)o.nw+=d;if(o.dr)o.dr+=d}
+function l71Canon(g){const O=g.on,mi=O.me,ot=3-mi;const st={turn:g.turn,w:g.who==="me"?mi:ot,f:g.first==="me"?mi:ot,log:g.log,end:g.end?(g.end===1?mi:ot):0,ts:Date.now()};
+ st["s"+mi]=g.me;st["s"+ot]=g.ai;st.fx=(g.fx||[]).map(x=>Object.assign({},x,{s:x.s==="me"?mi:ot}));if(g.cast)st.cast=Object.assign({},g.cast,{w:g.cast.w==="me"?mi:ot});if(g.tb)st.tb=Object.assign({},g.tb,{w:g.tb.w==="me"?mi:ot});return st}
+function l71Sig(st){const c=Object.assign({},st);delete c.ts;return JSON.stringify(c)}
+function l71Apply(g,st){const O=g.on,mi=O.me,d=Date.now()-(st.ts||Date.now()),side=n=>n===mi?"me":"ai";
+ g.me=st["s"+mi];g.ai=st["s"+(3-mi)];[g.me,g.ai].forEach(P=>{l71Ts(P,d);(P.bd||[]).forEach(u=>l71Ts(u,d))});
+ g.turn=st.turn;const prev=g.who;g.who=side(st.w);g.first=side(st.f);g.log=st.log||[];g.fx=(st.fx||[]).map(x=>Object.assign({},x,{s:side(x.s),t:x.t+d}));
+ g.cast=st.cast?Object.assign({},st.cast,{w:side(st.cast.w),t:st.cast.t+d}):null;g.tb=st.tb?Object.assign({},st.tb,{w:side(st.tb.w),t:st.tb.t+d}):null;
+ if(st.end&&!g.end){g.end=st.end===mi?1:2;g.prize=0}g.busy=0;g.mul=0;if(g.who!==prev||!O.tt)O.tt=Date.now();if(g.who==="me")g.sel=g.sel||null;else{g.sel=null;g.tgt=null;g.zoom=-1}
+ O.sent=l71Sig(l71Canon(g));O.lw=g.who}
+async function l71Push(){const G=MAS(),g=G.g;if(!g||!g.on||g.on.wait)return;if(L71.pu){L71.dirty=1;return}L71.pu=1;L71.dirty=0;const O=g.on;
+ try{const st=l71Canon(g),sig=l71Sig(st),nver=O.ver+1,prox=O.uids[(g.who==="me"?O.me:3-O.me)-1],fim=!!g.end,venc=fim?O.uids[(g.end===1?O.me:3-O.me)-1]:null;
+  await l71Rpc("cg_jogar",{mid:O.mid,est:st,nver,prox,fim,venc});O.ver=nver;O.sent=sig;if(g.who!==O.lw)O.tt=Date.now();O.lw=g.who;O.err="";if(fim)O.done=1}
+ catch(e){O.err=l71Err(e);if(/conflito|vez|terminou/i.test(O.err)){O.resync=1}}finally{L71.pu=0;if(L71.dirty&&G.g===g){L71.dirty=0;setTimeout(()=>{try{if(G.g===g&&g.on.lw==="me"&&l71Sig(l71Canon(g))!==g.on.sent)l71Push()}catch(e){}},50)}}}
+function l71OppNick(g){return g.on.nk[2-g.on.me]}
+function l71Take(){const g=MAS().g,O=g.on;if(g.end||g.who==="me")return;const op=l71OppNick(g);
+ maLog(`⏰ ${op} demorou demais: a vez passou.`);if(g.first==="me")g.turn++;O.lw="me";O.take=1;maTurnStart("me");O.tt=Date.now();l71Push();try{R(1)}catch(e){}}
+async function l71Init(m){const G=MAS(),g=G.g,O=g.on;
+ const d1=(m.d1||[]).filter(id=>MA_ID[id]),d2=(m.d2||[]).filter(id=>MA_ID[id]);const s1=maSide(d1,20),s2=maSide(d2,20);
+ const f=Math.random()<.5?1:2;const nk=O.nk;const fs=f===1?s1:s2,os=f===1?s2:s1;
+ const T={on:O,me:O.me===1?s1:s2,ai:O.me===1?s2:s1,turn:1,first:f===O.me?"me":"ai",who:f===O.me?"me":"ai",log:[],fx:[],end:0,busy:0,sel:null,tgt:null,zoom:-1,mul:0};
+ const prevG=G.g;G.g=T;try{maDraw(fs,3);maDraw(os,4);os.hand.push("coin");T.log=[`🪙 Cara ou coroa: ${nk[f-1]} começa. ${nk[2-f]} ganhou a Moeda Arcana.`];
+  const P=fs;T.who=f===O.me?"me":"ai";T.tb={w:T.who,t:Date.now()};P.mm=1;P.mana=1;
+  const st=l71Canon(T);await l71Rpc("cg_jogar",{mid:O.mid,est:st,nver:1,prox:O.uids[f-1],fim:false,venc:null});
+  O.ver=1;O.wait=0;O.sent=l71Sig(st);O.lw=T.who;O.tt=Date.now();Object.assign(prevG,T);G.g=prevG;G.g.op=prevG.op}
+ catch(e){G.g=prevG;O.err=/não está na mesa/i.test(l71Err(e))?"":l71Err(e)}}
+async function l71Tick(){const G=MAS(),g=G.g;if(!g||!g.on||L71.poll||L71.pu)return;const O=g.on;if(O.done&&g.end)return;L71.poll=1;
+ try{const now=Date.now();
+  if(O.wait){if(now-L71.pr>10000){L71.pr=now;try{await l71Rpc("cg_pronto",{mid:O.mid})}catch(e){O.err=l71Err(e)}}
+   const r=(await l71Get("cg_match?select=id,ver,st,turno,status,vencedor,motivo,d1,d2,v1,v2&id=eq."+O.mid)||[])[0];if(!r)return;
+   if(r.status==="fim"){l71EndSrv(g,r);return}
+   if(r.ver>=1&&r.st){O.wait=0;O.ver=r.ver;l71Apply(g,r.st);if(g.op)g.op[0]=l71OppNick(g);try{R(1)}catch(e){}return}
+   if(O.me===1&&r.v2){await l71Init(r);if(!O.wait)try{R(1)}catch(e){}}return}
+  if(g.end&&O.done)return;
+  /* minha vez: envia o que mudou */
+  if(O.lw==="me"||O.take){const sig=l71Sig(l71Canon(g));if(sig!==O.sent){O.take=0;await l71Push();return}}
+  const mine=g.who==="me"&&!g.end;if(mine&&!O.resync&&now-(O.lp||0)<2500)return;O.lp=now;
+  const r=(await l71Get("cg_match?select=ver,st,turno,status,vencedor,motivo&id=eq."+O.mid)||[])[0];if(!r)return;
+  if(r.ver>O.ver&&r.st){O.ver=r.ver;O.resync=0;l71Apply(g,r.st);try{R(1)}catch(e){}}else if(O.resync){O.resync=0;if(r.st&&r.ver>=O.ver){O.ver=r.ver;l71Apply(g,r.st);try{R(1)}catch(e){}}}
+  if(r.status==="fim")l71EndSrv(g,r)}
+ catch(e){O.err=l71Err(e)}finally{L71.poll=0}}
+function l71EndSrv(g,r){const O=g.on,u=l71Uid();O.done=1;O.wait=0;O.mot=r.motivo||"duelo";if(!g.end){g.end=r.vencedor===u?1:2;g.prize=0;g.busy=0}L71.t=0;try{R(1)}catch(e){}}
+/* relógio do duelo: puxa/empurra o estado, conta o tempo do turno */
+setInterval(()=>{try{const g=MAS().g;if(!g||!g.on)return;const O=g.on,now=Date.now();
+  if(!O.wait&&!g.end){const el=Math.floor((now-(O.tt||now))/1000);
+   if(g.who==="me"&&el>=90&&!g.busy&&!L71.pu){maLog("⏰ Tempo esgotado: turno encerrado.");A.maEnd();try{R(1)}catch(e){}}
+   else if(g.who==="ai"&&el>=105&&!L71.pu&&!L71.poll)l71Take();
+   const x=document.querySelector(".l71-tm");if(x){const left=Math.max(0,(g.who==="me"?90:100)-el);x.textContent=`⏱ ${left}s`;x.classList.toggle("lo",left<=15)}}
+  l71Tick()}catch(e){}},1200);
+/* ---------- ganchos no motor do duelo ---------- */
+{const _ts=maTurnStart;maTurnStart=function(w){_ts.apply(this,arguments);const g=MAS().g;if(g&&g.on)g.busy=0}}
+{const _ai=maAiStep;maAiStep=function(){const g=MAS().g;if(g&&g.on){g.busy=0;return}return _ai.apply(this,arguments)}}
+{const _fi=maFinish;maFinish=function(win){const g=MAS().g;if(g&&g.on){g.end=win?1:2;g.busy=0;g.prize=0;return}return _fi.apply(this,arguments)}}
+{const _lg=maLog;maLog=function(t){const g=MAS().g;if(g&&g.on&&typeof t==="string"){const me=g.on.nk[g.on.me-1],op=l71OppNick(g);
+  t=t.replace(/criaturas suas/g,"criaturas de "+me).replace(/\bdo oponente\b/g,"de "+op).replace(/\bno oponente\b/g,"em "+op).replace(/\bo oponente\b/g,op).replace(/\bem oponente\b/g,"em "+op).replace(/\bOponente\b/g,op).replace(/\boponente\b/g,op)
+   .replace(/no você/g,"em "+me).replace(/em você/g,"em "+me).replace(/Você/g,me).replace(/você/g,me)}return _lg.call(this,t)}}
+{const _en=A.maEnd;A.maEnd=function(){const g=MAS().g;if(!g||!g.on)return _en.apply(this,arguments);if(g.end||g.who!=="me"||g.busy||g.on.wait)return;
+  g.sel=null;g.tgt=null;g.zoom=-1;maLog(`⏳ Vez de ${l71OppNick(g)}…`);if(g.first!=="me")g.turn++;maTurnStart("ai");g.on.tt=Date.now();l71Push()}}
+{const _q=A.maQuit;A.maQuit=async function(){const G=MAS(),g=G.g;if(!g||!g.on)return _q.apply(this,arguments);
+  if(g.on.wait){G.g=null;G.tab="onl";L71.t=0;return}
+  if(!g.end){if(!await uiConfirm("Desistir da partida? Você perde e sai do Campeonato Arcano online."))return;try{await l71Rpc("cg_desistir",{mid:g.on.mid});g.end=2;g.on.mot="desistiu";g.on.done=1}catch(e){return toast("⚠️ "+l71Err(e))}return}
+  G.g=null;G.tab="onl";L71.t=0;l71Load(true)}}
+{const _mg=maGame;maGame=function(){const G=MAS(),g=G.g;if(!g||!g.on)return _mg.apply(this,arguments);const O=g.on,me=O.nk[O.me-1],op=l71OppNick(g);
+ if(O.wait)return `<div class="card l71-wait"><small>🌐 CAMPEONATO ARCANO ONLINE · ${esc(O.rd||"")}</small><h2>Mesa do duelo</h2><div class="l71-vs"><div><span>🧙‍♂️</span><b>${esc(me)}</b></div><i>VS</i><div><span>🧙‍♀️</span><b>${esc(op)}</b></div></div>
+  <div class="l71-spin"><i></i><span>Esperando <b>${esc(op)}</b> entrar na mesa… O duelo começa sozinho quando os dois estiverem aqui.</span></div><p class="rpg-hint">Prazo da partida: ${l71Hora(O.prazo)}. Se só você aparecer até lá, você vence por W.O.${O.err?`<br>⚠️ ${esc(O.err)}`:""}</p>${B("⬅ Sair da mesa","maQuit","","s2")}</div>`;
+ g.op=g.op||[op,"🧙‍♀️",0,0,20,0];g.op[0]=op;let h=_mg.apply(this,arguments);
+ if(g.end){const mot=O.mot||"duelo",w=g.end===1;const txt=w?(mot==="desistiu"?`${op} desistiu. Você avança no campeonato!`:mot==="ausente"?`${op} sumiu da mesa. Você avança no campeonato!`:mot==="prazo"?"Vitória no prazo. Você avança!":"Você avança no Campeonato Arcano!"):(mot==="desistiu"?"Você desistiu e saiu do campeonato.":mot==="ausente"?"Você ficou ausente 3 vezes e perdeu.":"Você foi eliminado do Campeonato Arcano.");
+  h=h.replace(/(<div class="mc-end (?:w|l)"><b>[^<]*<\/b><span>)[\s\S]*?(<\/span>)/,`$1${esc(txt)}$2`).replace(/(data-a="maQuit"[^>]*>)Voltar</,"$1Voltar ao campeonato<")}
+ const el=Math.floor((Date.now()-(O.tt||Date.now()))/1000),left=Math.max(0,(g.who==="me"?90:100)-el);
+ const bar=`<div class="l71-bar"><span class="l71-live">● AO VIVO</span><b>🌐 ${esc(O.rd||"Campeonato Arcano")}</b><span class="l71-who">${g.end?"Fim do duelo":g.who==="me"?"🎴 Sua vez":"⏳ Vez de "+esc(op)}</span>${g.end?"":`<span class="l71-tm${left<=15?" lo":""}">⏱ ${left}s</span>`}${O.err&&!g.end?`<small class="l71-er">⚠️ ${esc(O.err)}</small>`:""}</div>`;
+ const h2=h.replace(/(<div class="card mc-table[^"]*">)/,"$1"+bar);return h2===h?bar+h:h2}}
+/* ---------- tela do campeonato online ---------- */
+function l71Bracket(t){const ms=L71.ms.filter(m=>m.rodada>0),u=l71Uid(),tam=t.tam||2,R=Math.max(1,Math.round(Math.log2(tam)));let cols="";
+ for(let r=1;r<=R;r++){const list=ms.filter(m=>m.rodada===r),need=tam>>r;let cells=list.map(m=>{const p=(id,n)=>{const w=m.status==="fim"&&m.vencedor;return `<div class="mc-bp${w?(m.vencedor===id?" w":" l"):""}${id&&id===u?" me":""}"><span>${id?"🧙":"·"}</span><b>${id?esc(n||"Mago"):"folga"}</b></div>`};
+  return `<div class="mc-m l71-m${m.status==="live"?" live":""}">${m.status==="live"?'<em class="l71-lv">AO VIVO</em>':""}${p(m.p1,m.n1)}${p(m.p2,m.n2)}${m.status==="fim"&&m.wo?'<small class="l71-wo">W.O.</small>':""}</div>`}).join("");
+  for(let k=list.length;k<need;k++)cells+='<div class="mc-m empty">—</div>';cols+=`<div class="mc-rd"><small>${l71RdName(r,tam)}</small>${cells}</div>`}
+ return `<div class="mc-br l71-br" style="--nr:${R}">${cols}</div>`}
+function l71View(){const u=l71Uid(),G=l71G();if(Date.now()-L71.t>8000)setTimeout(()=>l71Load(),0);
+ const head=`<div class="card l71-hd"><div><small>JOGADORES REAIS · AO VIVO</small><b>🌐 Campeonato Arcano online</b><em>Mata-mata entre os jogadores com conta. Cada partida é um duelo ao vivo, turno a turno pela internet (90 s por turno). Começa às 21h (Brasília); cada rodada tem 24 h de prazo.</em></div>${B("🔄","l71Ref","","s2")}</div>`;
+ if(!u)return head+`<div class="card"><p class="rpg-hint">Entre na sua conta da nuvem (aba Sistema) para jogar o campeonato online.</p></div>`;
+ if(!L71.t&&!L71.err)return head+`<div class="card"><p class="rpg-hint">Carregando o campeonato…</p></div>`;
+ let h=head;if(L71.err)h+=`<div class="card"><p class="rpg-hint">⚠️ ${esc(L71.err)}</p></div>`;
+ const t=L71.tor;
+ if(t){const mm=L71.ms.find(m=>m.status!=="fim"&&(m.p1===u||m.p2===u)),out=!mm&&L71.ms.some(m=>m.status==="fim"&&(m.p1===u||m.p2===u)&&m.vencedor!==u),inT=L71.ms.some(m=>m.p1===u||m.p2===u);
+  const my=mm?`<div class="l71-my"><span>⚔️ Sua partida · ${l71RdName(mm.rodada,t.tam)}</span><div class="l71-vs sm"><div><b>${esc(mm.p1===u?mm.n1:mm.n2)}</b></div><i>VS</i><div><b>${esc(mm.p1===u?mm.n2:mm.n1)}</b></div></div><small>${mm.status==="live"?"O duelo já começou: volte para a mesa.":`Prazo: ${l71Hora(mm.prazo)}. Entre na mesa: o duelo começa quando os dois estiverem lá.`}</small>${B(mm.status==="live"?"▶ Voltar para a mesa":"⚔️ Entrar na mesa","l71Mesa",mm.id,"y")}</div>`
+   :inT?`<div class="l71-my ${out?"out":"ok"}"><span>${out?"💀 Você foi eliminado. Acompanhe a chave até o fim.":"✅ Você venceu esta rodada. Espere a próxima rodada começar."}</span></div>`:"";
+  h+=`<div class="card"><h2>🏆 ${esc(t.nome||"Campeonato Arcano")} · em andamento</h2><p class="rpg-hint">${t.n} magos · ${l71RdName(t.rodada,t.tam)} · prêmio do campeão ${M(l71Prize(t,1))}</p>${my}${l71Bracket(t)}</div>`}
+ else if(L71.cur&&L71.cur.status==="fim"&&L71.ms.length){const c=L71.cur;h+=`<div class="card"><h2>🏁 Último campeonato</h2><div class="mc-champ"><span>🏆 Campeão: <b>${esc(c.campeao_nick||"—")}</b></span>${c.vice_nick?`<span>🥈 Vice: <b>${esc(c.vice_nick)}</b></span>`:""}</div>${l71Bracket(c)}</div>`}
+ /* prêmios a receber */
+ L71.hist.forEach(x=>{const w=x.campeao===u?1:x.vice===u?2:0;if(w&&!G.got[x.id])h+=`<div class="card l71-prem"><b>${w===1?"🏆 Você é o campeão":"🥈 Você foi vice"} do ${esc(x.nome||"Campeonato Arcano")} #${x.id}!</b>${B("Receber "+M(l71Prize(x,w)),"l71Prem",x.id,"y")}</div>`});
+ const n=L71.next;if(n){const ins=L71.ins.some(x=>x.user_id===u),deck=maMyList();
+  h+=`<div class="card"><h2>📝 Próximo campeonato · inscrições abertas</h2><div class="l71-kp"><div><small>Começa</small><b>${l71Hora(n.starts_at)}</b></div><div><small>Inscritos</small><b>${L71.ins.length}</b></div><div><small>Inscrição</small><b>${l39S(n.fee||L71_FEE)}</b></div><div><small>Campeão leva</small><b>70% + ${l39S(n.bonus||L71_BON)}</b></div></div>
+   <p class="rpg-hint">Você joga com o deck em uso na hora da inscrição (agora: ${deck.length} cartas). Vice leva 30% das inscrições + ${l39S((n.bonus||L71_BON)*.25)}. Com menos de 2 inscritos, o campeonato passa para o dia seguinte.</p>
+   <div class="l71-ins">${L71.ins.map(x=>`<span class="${x.user_id===u?"me":""}">🧙 ${esc(x.nick||"Mago")}</span>`).join("")||'<small class="rpg-hint">Ninguém inscrito ainda.</small>'}</div>
+   <div class="l71-act">${ins?B("🔁 Enviar meu deck atual","l71Deck","","s2")+B("Sair do campeonato","l71Sair","","s2"):B(`✍️ Inscrever-me · ${l39S(l71G().paid[n.id]?0:(n.fee||L71_FEE))}`,"l71Ins","","y",!l71G().paid[n.id]&&S.money<(n.fee||L71_FEE))}${adminOn()?B("🛡️ Começar agora (admin)","l71Go","","g",L71.ins.length<2):""}</div></div>`}
+ const past=L71.hist.filter(x=>x.campeao_nick);if(past.length)h+=`<div class="card"><h2>🏅 Campeões</h2>${past.map(x=>`<div class="l71-pc"><span>🏆</span><div><b>${esc(x.campeao_nick)}</b><small>${esc(x.nome||"Campeonato Arcano")} #${x.id}${x.vice_nick?" · vice "+esc(x.vice_nick):""} · ${x.n} magos</small></div></div>`).join("")}</div>`;
+ return h}
+{const _v=VW.cards;VW.cards=function(){const G=MAS();let h=_v.apply(this,arguments);try{if(G.g)return h;
+  h=h.replace(/(<button class="(?:y|s2)" data-a="maTab" data-p="tor">[^<]*<\/button>)/,`$1<button class="${G.tab==="onl"?"y":"s2"} l71-tab" data-a="maTab" data-p="onl">🌐 Online</button>`);
+  if(G.tab==="onl"){const i=h.indexOf('<div class="l39-tabs mc-tabs">');const j=h.indexOf("</div>",i)+6;h=h.slice(0,j)+l71View()}}catch(e){console.error("L71",e)}return h}}
+setTimeout(()=>{try{const g=MAS().g;if(g&&g.on){g.busy=0;if(!g.on.tt)g.on.tt=Date.now()}}catch(e){}},700);
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
