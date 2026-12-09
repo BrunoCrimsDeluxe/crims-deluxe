@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v84</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v85</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3739,6 +3739,165 @@ body.pc .l82-mg{grid-template-columns:repeat(4,1fr)}
 .mc-pko.l82-pko{top:0!important;left:0!important;width:100vw!important;height:100vh!important;z-index:9000!important;background:#000e!important}
 .l82-pko .mc-pkb{width:min(96vw,980px)}
 .l83-mod{display:block;font-size:11px;color:#ffd27a;margin-top:2px}
+/* ===== Lote 85 ===== */
+/* VIP (CCoin) */
+button.l85-vip{white-space:normal;line-height:1.25;background:linear-gradient(180deg,#2a2140,#1a1430)!important;color:#f3e6ff!important;border:1px solid #b48cff!important;box-shadow:0 0 0 1px #00000040 inset,0 0 10px #8a5cff40}
+button.l85-vip b{color:#ffd76a}button.l85-vip i{font-style:normal;font-size:9px;font-weight:800;background:#ffd76a;color:#2a1a00;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+button.l85-vip:disabled{opacity:.55;filter:saturate(.6)}
+
+/* Refinaria: cadeado */
+.l85-rlock{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1f2328,#2c3137)!important;border:1px solid #4a5058!important;color:#d9dde1}
+.l85-rl-ic{font-size:42px;width:64px;height:64px;display:grid;place-items:center;border-radius:12px;background:#15181b;border:1px solid #3a4046;filter:grayscale(1)}
+.l85-rlock small{color:#9aa1a8;letter-spacing:.08em;font-size:10px}.l85-rlock b{display:block;font-size:18px;color:#eef0f2;margin:2px 0}.l85-rlock p{margin:4px 0;font-size:13px;color:#c4c9ce}
+.l85-rl-bar{height:8px;border-radius:4px;background:#111417;overflow:hidden;margin:6px 0 3px;border:1px solid #333a40}.l85-rl-bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#d6a21e 0 8px,#2b2b2b 8px 16px)}
+.l85-rlock em{font-style:normal;font-size:12px;color:#d6a21e}
+/* Refinaria: visual industrial (cinza, aço, concreto; só as bocas dos fornos acesas) */
+.l85-ref .card{background:linear-gradient(180deg,#24282d,#1c1f23)!important;border:1px solid #3b4148!important;color:#d6dadf;box-shadow:0 2px 0 #0006}
+.l85-ref .card h2{color:#e6e9ec;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;font-size:14px;text-transform:uppercase;border-bottom:1px solid #3b4148;padding-bottom:6px}
+.l85-ref .card h2 small{color:#9aa1a8;text-transform:none}
+.l85-ref .l75-hd{padding:0!important;overflow:hidden}
+.l85-plant{position:relative;aspect-ratio:12/5;max-height:320px;background:#1a1e23;border-bottom:3px solid #d6a21e}
+.l85-plant svg{width:100%;height:100%;display:block}
+.l85-plate{position:absolute;left:10px;top:10px;background:#0f1215e6;border:1px solid #4a5058;border-left:4px solid #d6a21e;padding:5px 10px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.l85-plate b{display:block;color:#eef0f2;font-size:12px;letter-spacing:.12em}.l85-plate small{color:#9aa1a8;font-size:9px;letter-spacing:.1em}
+.l85-smk{animation:l85smk 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.l85-smk.s2{animation-delay:1.6s}
+@keyframes l85smk{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:.25}100%{transform:translateY(-18px) scale(1.6);opacity:0}}
+.l85-glow{animation:l85gl 1.8s ease-in-out infinite}@keyframes l85gl{50%{opacity:.08}}
+.l85-flow{animation:l85fl 1.2s linear infinite}@keyframes l85fl{to{stroke-dashoffset:-20}}
+.l85-ref .l75-kp{background:#15181b;border-top:1px solid #333a40;padding:8px 10px}
+.l85-ref .l75-kp div{background:#1d2125;border:1px solid #333a40;border-radius:6px}
+.l85-ref .l75-kp small{color:#8e959c;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;font-size:9px;letter-spacing:.08em}
+.l85-ref .l75-kp b{color:#f0f2f4;font-family:ui-monospace,Menlo,Consolas,monospace}
+.l85-ref .l75-acts,.l85-ref .l75-hd>small{padding:0 10px 10px}
+.l85-ref button.y{background:#d6a21e!important;color:#1a1400!important;border:0!important}
+.l85-ref button.s2{background:#2e3338!important;color:#dfe3e7!important;border:1px solid #4a5058!important}
+.l85-ref button.g,.l85-ref .l75-opb.on{background:#3d5a40!important;color:#e6f2e6!important}
+.l85-ref .l75-sl{background:#1a1d21!important;border:1px solid #3b4148!important;border-top:3px solid var(--c,#555)!important;filter:saturate(.45)}
+.l85-ref .l75-sl.on{filter:saturate(.7)}
+.l85-ref .l75-slh b{color:#e6e9ec;font-family:ui-monospace,Menlo,Consolas,monospace}
+.l85-ref .l75-bar{background:#0f1215!important;border:1px solid #333a40}.l85-ref .l75-bar u{background:linear-gradient(90deg,#8a6a2a,#d6a21e)!important}
+.l85-ref .l75-wi{background:#1a1d21!important;border:1px solid #333a40!important;filter:saturate(.4)}
+.l85-ref .l75-wi b{color:#e6e9ec}.l85-ref .l75-wi small{color:#9aa1a8}
+.l85-ref .l75-rock{filter:grayscale(.7) contrast(1.1);background:radial-gradient(circle at 40% 35%,#5a5f66,#2a2d31)!important;border:2px solid #4a5058!important}
+.l85-ref .l40-lg{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#b9bfc5;border-bottom:1px dashed #333a40}
+.l85-ref .rpg-hint{color:#9aa1a8}
+
+/* Régua do salário mínimo */
+.l85-tabs4{grid-template-columns:repeat(4,1fr)!important}
+.l85-tabs4 button{font-size:12px}
+.l85-smh{background:linear-gradient(135deg,#13291d,#1d3b2a)!important;border:1px solid #2f6b47!important}
+.l85-smb{display:flex;flex-direction:column;align-items:center;padding:6px 0 10px;border-bottom:1px dashed #2f6b47}
+.l85-smb small{letter-spacing:.14em;color:#9fd8b4;font-size:10px}.l85-smb b{font-size:26px;color:#eafff1}.l85-smb em{font-style:normal;color:#9fd8b4;font-size:12px}
+.l85-smkp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.l85-smkp div{background:#0d1c14;border:1px solid #2f6b47;border-radius:8px;padding:6px;text-align:center}.l85-smkp small{display:block;color:#9fd8b4;font-size:10px}.l85-smkp b{color:#fff;font-size:14px}
+.l85-sr{display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid #ffffff12;font-size:13px}
+.l85-sr span{font-size:18px;text-align:center}.l85-sr b{font-weight:600}.l85-sr em{font-style:normal;color:#cfd8dc;white-space:nowrap}
+.l85-sr i{font-style:normal;font-weight:800;color:#7fe0a5;background:#0d1c14;border:1px solid #2f6b47;border-radius:6px;padding:2px 6px;font-size:11px;white-space:nowrap}
+
+/* Cassino: lobby e mesa no centro */
+.l85-lobby{display:flex;align-items:center;gap:12px;background:radial-gradient(ellipse at 30% 20%,#1d6b43,#0b3320 70%)!important;border:3px solid #5a3418!important;box-shadow:inset 0 0 0 2px #8a5a2b,0 6px 18px #0008}
+.l85-lbi span{font-size:40px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0006;border:2px solid #d8b56a}
+.l85-lbt{flex:1}.l85-lbt small{color:#d8b56a;letter-spacing:.14em;font-size:10px}.l85-lbt b{display:block;font-size:18px;color:#fff}.l85-lbt em{font-style:normal;color:#cde8d6;font-size:12px}
+.l85-sit{white-space:nowrap}
+#l85-stage{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at center,#0b0f0dcc,#000000f2);display:flex;align-items:center;justify-content:center;padding:10px;animation:l85in .25s ease-out}
+@keyframes l85in{from{opacity:0}}
+.l85-stw{width:min(560px,100%);max-height:calc(100vh - 20px);overflow:auto;border-radius:18px;background:#101411;border:1px solid #3a2a18;box-shadow:0 20px 60px #000c}
+@media(min-width:1100px){.l85-stw{width:min(920px,92vw)}}
+.l85-stb{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,#2a1c10,#1a120a);border-bottom:2px solid #8a5a2b;position:sticky;top:0;z-index:2}
+.l85-stt{display:flex;gap:8px;align-items:center;flex:1}.l85-stt span{font-size:26px}.l85-stt b{display:block;color:#f3e2bf}.l85-stt small{color:#b89a6a;font-size:11px}
+.l85-sts{text-align:right}.l85-sts small{display:block;color:#b89a6a;font-size:10px}.l85-sts b{color:#ffe08a}
+.l85-x{background:#3a1d14!important;color:#ffd9c9!important;border:1px solid #8a3a24!important;white-space:nowrap;font-size:12px}
+.l85-stc{padding:8px 10px 0}.l85-stc .l15-chips{margin:0}
+.l85-felt{padding:10px}
+.l85-felt>.card{margin:0;border-radius:14px}
+.l85-f-pk>.card{background:radial-gradient(ellipse at center,#1b6a43 0,#0e4229 60%,#0a2c1c 100%)!important;border:6px solid #5a3418!important;box-shadow:inset 0 0 0 2px #a07040}
+.l85-f-rol>.card{background:radial-gradient(ellipse at center,#16653f,#0b3a24)!important;border:6px solid #4a2a12!important}
+.l85-f-sin>.card{background:linear-gradient(180deg,#2a1a0e,#1a1008)!important;border:1px solid #5a3418!important}
+.l85-f-dar>.card{background:linear-gradient(180deg,#2b2118,#17110b)!important;border:1px solid #5a3418!important}
+.l85-f-dama>.card,.l85-f-xad>.card{background:linear-gradient(135deg,#4a2d16,#2a1a0c)!important;border:1px solid #8a5a2b!important}
+/* Blackjack real */
+.l85-bj{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.l85-tbl{position:relative;min-height:380px;border-radius:0 0 200px 200px/0 0 120px 120px;background:radial-gradient(ellipse at 50% 0%,#23845a 0,#13623f 45%,#0b4129 100%);border:12px solid #5a3418;border-top:0;box-shadow:inset 0 0 0 3px #a8743e,inset 0 -30px 60px #0006,0 10px 30px #000a;padding:16px 12px 84px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:10px}
+.l85-tbl:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 30%,#ffffff05 0 2px,transparent 2px 4px);pointer-events:none}
+.l85-arc{width:90%;text-align:center;color:#e9d58f;font:700 10px/1.2 Georgia,serif;letter-spacing:.18em;border-top:1px solid #e9d58f66;border-bottom:1px solid #e9d58f66;padding:4px 0;opacity:.75}
+.l85-shoe{position:absolute;right:10px;top:10px;width:46px;height:34px;border-radius:6px;background:linear-gradient(135deg,#3a2414,#20140a);border:1px solid #8a5a2b;box-shadow:inset -10px 0 0 #b02828}
+.l85-zone{position:relative;text-align:center;z-index:1}.l85-zone small{display:block;color:#e9d58f;font:700 11px Georgia,serif;letter-spacing:.14em;margin:4px 0}.l85-zone small b{color:#fff;background:#0007;border-radius:10px;padding:1px 8px;margin-left:4px}
+.l85-zone small b.bust{background:#9b1c1c}
+.l85-zone{width:100%}
+.l85-hand{display:flex;justify-content:center;min-height:96px}
+.l85-hand .l85-pc+.l85-pc{margin-left:-26px}
+.l85-pc{position:relative;width:64px;height:92px;border-radius:7px;background:linear-gradient(160deg,#fff,#f1efe8);color:#1a1a1a;box-shadow:0 3px 8px #0007,inset 0 0 0 1px #0002;font-family:Georgia,"Times New Roman",serif;}
+.l85-pc.nw{animation:l85deal .35s ease-out both}
+@keyframes l85deal{from{transform:translate(120px,-140px) rotate(25deg);opacity:0}}
+.l85-pc.red{color:#c0161d}
+.l85-pc .tl,.l85-pc .br{position:absolute;font-size:13px;font-weight:700;line-height:1;text-align:center}.l85-pc .tl{left:5px;top:5px}.l85-pc .br{right:5px;bottom:5px;transform:rotate(180deg)}
+.l85-pc em{position:absolute;inset:18px 12px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.l85-pc em.ace{font-size:38px}.l85-pc em.pips{font-size:11px;flex-wrap:wrap;align-content:center;gap:0 4px;line-height:1.25;text-align:center}
+.l85-pc em.fc{font-size:28px;font-weight:700;border:1.5px solid currentColor;border-radius:4px;flex-direction:column;background:linear-gradient(180deg,#fff7df,#f3e3b8);line-height:1}.l85-pc em.fc u{text-decoration:none;font-size:16px}
+.l85-pc.back{background:repeating-linear-gradient(45deg,#8e1b1b 0 4px,#a82424 4px 8px);border:4px solid #fff}
+.l85-pc.back i{position:absolute;inset:6px;border:1px solid #ffffff80;border-radius:3px}
+.l85-ph{color:#ffffffaa;font:italic 13px Georgia,serif;align-self:center;border:2px dashed #ffffff55;border-radius:8px;padding:30px 12px}
+.l85-bet{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
+.l85-bet:before{content:"";position:absolute;top:-6px;width:62px;height:62px;border:2px solid #e9d58f88;border-radius:50%}
+.l85-bet small{color:#e9d58f;font-size:10px;margin-top:2px}
+.l85-chip{position:relative;width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 3px 0 #0008,inset 0 0 0 4px #fff,inset 0 0 0 5px var(--c),inset 0 0 0 7px #ffffffaa;border:3px dashed #ffffffcc}
+.l85-chip b{color:#fff;font-size:11px;text-shadow:0 1px 1px #000}
+.l85-res{position:relative;z-index:3;padding:8px 16px;border-radius:12px;font:700 15px Georgia,serif;text-align:center;box-shadow:0 6px 20px #0009;animation:l85pop .3s ease-out}
+.l85-res.win{background:#e9c44a;color:#2a1a00}.l85-res.lose{background:#2a0d0d;color:#ffb3b3;border:1px solid #8a2a2a}.l85-res.push{background:#1d2a33;color:#d6ecff}
+@keyframes l85pop{from{transform:scale(.6);opacity:0}}
+.l85-acts{display:flex;gap:8px;justify-content:center;padding:12px 4px 4px;flex-wrap:wrap}.l85-acts button{min-width:100px}
+.l85-wait{display:flex;align-items:center;gap:8px;color:#e9d58f;font:italic 14px Georgia,serif}.l85-wait i{width:14px;height:14px;border:2px solid #e9d58f;border-top-color:transparent;border-radius:50%;animation:l85sp 1s linear infinite}
+@keyframes l85sp{to{transform:rotate(360deg)}}
+
+/* Card Game */
+.l85-cg .card{background:linear-gradient(180deg,#1b1530,#120e22)!important;border:1px solid #3d2f6b!important;color:#e7e1ff}
+.l85-cg .card h2{color:#e7d7ff}
+.l85-mh{padding:0!important;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,#3a2470,#140f26 70%)!important;border:1px solid #6b4fc0!important}
+.l85-mhb{display:flex;gap:12px;align-items:center;padding:14px}
+.l85-mrk{width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#2a1d55,#0d0a1a);border:2px solid #c9a2ff;box-shadow:0 0 18px #8a5cff66}
+.l85-mrk span{font-size:28px;line-height:1}.l85-mrk small{font-size:9px;color:#d9c6ff;margin-top:2px}
+.l85-mhi{flex:1;min-width:0}.l85-mhi small{color:#b9a3ff;letter-spacing:.12em;font-size:10px}.l85-mhi b{display:block;font-size:20px;color:#fff}.l85-mhi em{font-style:normal;font-size:11px;color:#c7b8ff}
+.l85-mbar{height:8px;background:#0b0816;border-radius:4px;overflow:hidden;margin:6px 0 3px;border:1px solid #3d2f6b}.l85-mbar i{display:block;height:100%;background:linear-gradient(90deg,#7a4cff,#ffd76a)}.l85-mbar.sm{height:6px;margin:4px 0 2px}
+.l85-mst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px 10px}
+.l85-mst div{background:#0d0a1acc;border:1px solid #3d2f6b;border-radius:8px;padding:6px;text-align:center;position:relative;overflow:hidden}
+.l85-mst small{display:block;font-size:10px;color:#b9a3ff}.l85-mst b{font-size:14px;color:#fff}.l85-mst b.gd{color:#7fe0a5}.l85-mst b.bad{color:#ff8a8a}
+.l85-mst i{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:#ffd76a}
+.l85-mq{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.l85-mq button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;background:linear-gradient(135deg,#2a1d55,#1a1235)!important;border:1px solid #6b4fc0!important;color:#fff!important;border-radius:12px;padding:8px 10px}
+.l85-mq button span{grid-row:span 2;font-size:26px}.l85-mq button b{font-size:13px}.l85-mq button small{font-size:10px;color:#c7b8ff}
+.l85-chest:not(.open){animation:l85ch 2.2s ease-in-out infinite;border-color:#ffd76a!important}@keyframes l85ch{50%{box-shadow:0 0 16px #ffd76a66}}
+.l85-cg .mc-tabs{display:flex;flex-wrap:wrap;gap:6px}.l85-cg .mc-tabs button{flex:1 1 30%;border-radius:10px;font-size:12px;white-space:nowrap;padding-left:4px;padding-right:4px}
+.l85-cg .mc-tabs button.y{background:linear-gradient(180deg,#ffd76a,#d9a93a)!important;color:#2a1a00!important}
+.l85-cg .mc-tabs button.s2{background:#1d1638!important;color:#d9c6ff!important;border:1px solid #3d2f6b!important}
+.l85-cg .mc-op{background:linear-gradient(90deg,#221a42,#160f2c);border:1px solid #3d2f6b;border-radius:12px;padding:8px;margin:6px 0}
+.l85-cg .mc-op>span{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#0d0a1a;border:1px solid #6b4fc0}
+.l85-mi{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#140f26;border:1px solid #3d2f6b;margin:8px 0}
+.l85-mi>span{font-size:24px;text-align:center}.l85-mi b{font-size:13px}.l85-mi small{font-size:11px;color:#c7b8ff}.l85-mi em{font-style:normal;font-size:20px}
+.l85-mi.rdy{border-color:#ffd76a;box-shadow:0 0 12px #ffd76a33}.l85-mi.ok{opacity:.65}
+
+/* Guerra mundial online */
+.l85-gw{background:linear-gradient(180deg,#1f1a14,#15110c)!important;border:1px solid #6b4a24!important}
+.l85-gw h2{display:flex;align-items:center;justify-content:space-between}.l85-rf{min-width:0!important;padding:2px 10px!important}
+.l85-gwh{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;background:#0e0b08;border:1px solid #4a3418}
+.l85-gwh>span{font-size:30px}.l85-gwh small{color:#e3b45a;letter-spacing:.1em;font-size:10px}.l85-gwh b{display:block;font-size:16px}.l85-gwh em{font-style:normal;font-size:11px;color:#c9b08a}
+.l85-gwh.on{border-color:#c0392b;box-shadow:0 0 14px #c0392b44}.l85-gwh.win small{color:#7fe0a5}.l85-gwh.lose small{color:#ff8a8a}
+.l85-gwp{position:relative;height:22px;border-radius:11px;background:#0e0b08;border:1px solid #4a3418;overflow:hidden;margin:8px 0}
+.l85-gwp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#8a2a1a,#e3b45a)}.l85-gwp span{position:relative;display:block;text-align:center;font-size:11px;line-height:22px;color:#fff;text-shadow:0 1px 2px #000}
+.l85-gwm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.l85-gwm div{background:#0e0b08;border:1px solid #4a3418;border-radius:8px;padding:6px;text-align:center}.l85-gwm small{display:block;font-size:10px;color:#c9b08a}
+.l85-gwj{width:100%;margin-top:8px}
+.l85-gwt{margin-top:8px}.l85-gwt div{display:grid;grid-template-columns:30px 1fr auto;padding:4px 2px;border-bottom:1px solid #ffffff10;font-size:13px}.l85-gwt i{font-style:normal;color:#e3b45a}.l85-gwt em{font-style:normal;font-weight:700}
+.l85-gwd{margin-top:10px;padding:8px;border-radius:10px;background:#2a0f0a;border:1px solid #8a2a1a}.l85-gwd b{display:block}.l85-gwd small{color:#e8b9a8;font-size:11px}
+.l85-gwd>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.l85-gwd button{font-size:12px}
+#l85-conv{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:#000a;animation:l85in .2s}
+.l85-cvb{width:min(380px,92vw);text-align:center;padding:18px 16px;border-radius:18px;background:radial-gradient(ellipse at top,#4a1410,#1a0806);border:2px solid #e3b45a;box-shadow:0 0 40px #c0392b88;color:#fff}
+.l85-cvb small{color:#e3b45a;letter-spacing:.1em;font-size:11px}.l85-cvb p{margin:6px 0 12px;font-size:13px;color:#f3d9c9}
+.l85-cvbtn{width:100%;padding:16px 10px;font-size:17px;font-weight:900;border-radius:14px;background:linear-gradient(180deg,#e74c3c,#a5281b)!important;color:#fff!important;border:2px solid #ffd76a!important;animation:l85pulse .8s ease-in-out infinite}
+@keyframes l85pulse{50%{transform:scale(1.04);box-shadow:0 0 22px #ff5a4a}}
+.l85-cvt{height:6px;border-radius:3px;background:#0006;margin:12px 0 4px;overflow:hidden}.l85-cvt i{display:block;height:100%;background:#e3b45a;animation:l85cd 5s linear forwards}@keyframes l85cd{from{width:100%}to{width:0}}
+.l85-cvb em{font-style:normal;font-size:12px;color:#e3b45a}
+.l85-dban{background:linear-gradient(90deg,#3a0d0d,#1a0606)!important;border:1px solid #c0392b!important;color:#ffd9d9;font-size:13px}
+.l85-gwban{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#4a1410,#1a0806)!important;border:1px solid #c0392b!important;color:#fff}
+.l85-gwban>span{font-size:28px}.l85-gwban div{flex:1}.l85-gwban small{color:#e3b45a;font-size:10px;letter-spacing:.08em}.l85-gwban b{display:block}.l85-gwban em{font-style:normal;font-size:11px;color:#f3d9c9}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13427,7 +13586,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v84"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v85"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14758,8 +14917,8 @@ A.l63New=async function(){const s=l43Sess();if(!s)return toast("Entre na sua con
 /* ================= Lote 64/65: salários dos cargos políticos =================
    Política dos jogadores (com conta, cargo vindo da eleição online): Presidente R$ 200 mil, Senador R$ 250 mil, Deputado R$ 150 mil por dia.
    Jogo sem conta (eleição do jogo): Senador R$ 150 mil por dia. Pago na virada de cada dia de jogo, uma vez por dia. */
-const L64_SEN_SAL=150000;
-const L65_SAL={pres:[200000,"👑","Presidente"],sen:[250000,"⚖️","Senador"],dep:[150000,"🏛️","Deputado Federal"]};
+const L64_SEN_SAL=46500;
+const L65_SAL={pres:[46500,"👑","Presidente"],sen:[46500,"⚖️","Senador"],dep:[46500,"🏛️","Deputado Federal"]};
 function l65Cargo(){try{if(typeof l47On==="function"&&l47On()){const k=l47Me();return L65_SAL[k]?k:null}}catch(e){}return null}
 function l64IsSen(){try{const s=l36Seat();return !!(s&&s.k==="sen"&&s.on==null)}catch(e){return false}}
 /* devolve [valor, ícone, cargo, online?] ou null */
@@ -14768,8 +14927,8 @@ function l65Sal(){const k=l65Cargo();if(k)return [L65_SAL[k][0],L65_SAL[k][1],L6
 function l64Pay(){try{const x=l65Sal();if(!x)return;if(S.l64d===S.day)return;S.l64d=S.day;S.money+=x[0];
  S.l64tot=(S.l64tot||0)+x[0];log(x[1]+" Salário de "+x[2]+(x[3]?" (política dos jogadores)":"")+": +"+M(x[0])+".")}catch(e){console.error("L64 sal",e)}}
 {const _n=newDay;newDay=function(){const r=_n.apply(this,arguments);l64Pay();return r}}
-try{L36_CUR.sen[3]="No Senado você aprova ou nega as leis do Presidente e ganha (ou paga) por isso. Salário: R$ 150 mil por dia (na política dos jogadores: R$ 250 mil)."}catch(e){}
-try{L36_CUR.dep[3]=L36_CUR.dep[3]+" Na política dos jogadores: salário de R$ 150 mil por dia."}catch(e){}
+try{L36_CUR.sen[3]="No Senado você aprova ou nega as leis do Presidente e ganha (ou paga) por isso. Salário: R$ 46.500 por dia (31 salários mínimos)."}catch(e){}
+try{L36_CUR.dep[3]=L36_CUR.dep[3]+" Na política dos jogadores: salário de R$ 46.500 por dia."}catch(e){}
 {const _p=VW.polit;if(_p)VW.polit=function(){let h=_p.apply(this,arguments);try{const x=l65Sal();if(x){const sal=` · salário <b>${M(x[0])}</b>/dia${S.l64tot?` (já recebeu ${M(S.l64tot)})`:""}`;
  const j=h.indexOf('<div class="l36-seat">');
  if(j>=0&&!x[3]){const k=h.indexOf("</div>",j);h=h.slice(0,k)+sal+h.slice(k)}
@@ -15348,7 +15507,7 @@ function l72Sum(G){const vis=Object.keys(G.vis||{}).map(k=>L42_B.find(b=>b.k===k
  try{if(ok){const box=G.el.querySelector(".l40-lnr");if(box){box.querySelector("b").textContent="🌌 Voo livre encerrado";const em=box.querySelector("em");if(em){em.textContent=em.textContent.replace(/^\s*\+[^+]*?\+0 de ciência\.\s*/,"").trim();if(!em.textContent)em.remove()}}
   const i=P.hist.findIndex(x=>/Voo livre/.test(x)&&/\+0 de ciência/.test(x));if(i>=0)P.hist[i]="Dia "+S.day+": "+l72Sum(G)}}catch(e){console.error("L72 end",e)}return r}}
 /* ---------- 2. Ultron ---------- */
-const L72_ISP=1.12,L72_DRY=.8,L72_FUEL=1.15,L72_COST=1.6,L72_FEE=150e6;
+const L72_ISP=1.12,L72_DRY=.8,L72_FUEL=1.15,L72_COST=1.6,L72_FEE=15e6;
 function l72Sig(st){return JSON.stringify(st)}
 function l72On(rk){return !!(rk&&rk.ul&&rk.ul.sig===l72Sig(rk.st))}
 {const _c=l40Calc;l40Calc=function(rk){if(!l72On(rk))return _c.apply(this,arguments);const P=l40Sp(),lig=(P.tech.lig?.8:1)*L72_DRY,bic=(P.tech.bic?1.06:1)*L72_ISP;const pl=L40_PL.find(x=>x[0]===rk.pl)||L40_PL[0];
@@ -15496,7 +15655,7 @@ const L75_O=[["fe","Ferro","Fe","#9aa3ad",2,2,30],["si","Silício","Si","#7c8bb8
  ["ag","Prata","Ag","#eef0f5",8,4,6],["au","Ouro","Au","#f7c948",15,6,4],["pt","Platina","Pt","#cfe0f2",25,8,2],["u","Urânio","U","#7dff5a",30,10,2]];
 const L75_RAW=2/* brutos por barra */,L75_SLOTS=5,L75_SCAP=200,L75_BUY=1.6/* loja vende a barra por 1,6× */;
 const L75_CPR_BAR=400,L75_CPR_RAW=120;/* Estação CPR: ciência por barra / por minério bruto de urânio */
-const L75_OPH=30e6,L75_OPS=1e6;/* Operador: contratação e salário por dia */
+const L75_OPH=3e6,L75_OPS=1e5;/* Operador: contratação e salário por dia */
 /* naves mineradoras: k, nome, ícone, preço, carga, segundos por viagem */
 const L75_SH=[["gar","Garimpeira","🛸",50e6,40,60],["esc","Escavadeira","🚜",300e6,160,90],["lev","Leviatã","🛳️",2e9,700,120]];
 /* upgrades: k, nome, ícone, efeito */
@@ -16053,6 +16212,293 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 84"))L81_LOG.
 - Com a nave do Robert (muito forte), o piloto automático passava do ponto: subia quase na horizontal, queimava demais na hora de entrar em órbita e a nave escapava da Terra, seguindo para longe (até Saturno). Por isso a missão Estação espacial não era cumprida.
 - Agora o piloto dosa o empuxo de naves fortes, sobe mais inclinado quando a nave perde altura e desliga o motor assim que a órbita fica estável.
 - Testado com a nave do Robert e com a do Cleitim, com a base média e com a base no máximo: o módulo da estação é entregue em todos os casos.`])}catch(e){}
+
+/* Lote 85 (2026-12-09): CCoin compra upgrades de carros, Ferrari, boates de luxo e Copa do Mundo · Refinaria a partir de 10 prestígios e com visual industrial ·
+   economia com régua do salário mínimo (R$ 1.500) · cassino jogado no centro da tela (Blackjack com mesa real) · Card Game com hub, missões e baú ·
+   guerra mundial online (Presidente eleito ou General) com convocação de 5 s · Ditadura para o Presidente online */
+function L85(){if(!S.l85||typeof S.l85!=="object")S.l85={};const G=S.l85;if(!G.gw||typeof G.gw!=="object")G.gw={};if(!G.ma||typeof G.ma!=="object")G.ma={};return G}
+const L85_SM=1500;
+function l85Sm(v){const n=(+v||0)/L85_SM;return (n>=100?Math.round(n).toLocaleString("pt-BR"):String(+n.toFixed(n>=10?1:2)).replace(".",","))+" SM"}
+function l85R4(x){return Math.max(0.0001,Math.round((+x||0)*1e4)/1e4)}
+
+/* =================== 1. CCoin: itens VIP =================== */
+const L85_FERRARI=0.25,L85_WC=0.02;
+function l85ClubCC(p){return l85R4((+p||0)/1e8)}
+function l85UpgCC(car,kind,lv){const i=Math.max(0,CARS.findIndex(c=>c[0]===car)),f={engine:1.35,tires:1,brakes:1.1}[kind]||1;return l85R4(0.0005*(1+i*.5)*((+lv||0)+1)*f)}
+function l85Has(cc){return L82().cc+1e-12>=cc}
+L82_VIP.ferrari=L85_FERRARI;L82_VIP.copa=L85_WC;L82_VIP.upg="por nível";L82_VIP.boate="por boate";
+/* paga em CCoin usando a ação original (que cobraria em reais): o valor em reais é devolvido e a CCoin é descontada */
+async function l85ViaCC(cc,what,brl,fn){if(!l85Has(cc)){toast(`💱 Item VIP: custa ${l82C(cc)} e você tem ${l82C(L82().cc)}. Troque minério ou ciência no Banco › Câmbio.`);return false}
+ if(!await uiConfirm(`💎 Item VIP (só CCoin)\n\n${what}\nPreço: ${l82C(cc)}\nSeu saldo: ${l82C(L82().cc)}`))return false;
+ const m0=S.money,c0=window.uiConfirm;S.money=m0+brl;window.uiConfirm=async()=>true;let r;try{r=await fn()}finally{window.uiConfirm=c0}
+ const done=S.money<=m0+brl*.5;S.money=m0;if(done){l82Pay(cc,what);toast(`💎 ${what} · −${l82C(cc)}`)}return done}
+/* upgrades de carro: só CCoin */
+A.garageUpgrade=async function(kind){const g=S.raceGarage,n=g.active;if(!["engine","tires","brakes"].includes(kind))return;g.upgrades=g.upgrades||{};const u=g.upgrades[n]||(g.upgrades[n]={engine:0,tires:0,brakes:0}),lv=clamp(Number(u[kind])||0,0,5);
+ if(lv>=5)return toast("Esta melhoria já está no nível máximo.");const cc=l85UpgCC(n,kind,lv),nm={engine:"Motor",tires:"Pneus",brakes:"Freios"}[kind];
+ if(!l85Has(cc))return toast(`💱 Upgrade de carro é VIP: ${l82C(cc)} (você tem ${l82C(L82().cc)}).`);
+ if(!await uiConfirm(`💎 Upgrade VIP\n\n${nm} do ${n}: nível ${lv} → ${lv+1}\nPreço: ${l82C(cc)}\nSeu saldo: ${l82C(L82().cc)}`))return;
+ if(!l82Pay(cc,`${nm} ${lv+1} · ${n}`))return;u[kind]=lv+1;log(`🔧 ${nm} do ${n} no nível ${lv+1} por ${l82C(cc)}.`);toast(`🔧 ${nm} nível ${lv+1}!`);try{if(S.race&&!S.race.res)newRace()}catch(e){}};
+/* Ferrari: só CCoin (nova ou usada) */
+{const _b=A.garageBuy;A.garageBuy=function(name){if(name!=="Ferrari")return _b.apply(this,arguments);if(S.raceGarage.owned.includes(name))return toast("Você já possui este carro.");
+ const c=CARS.find(x=>x[0]===name);return l85ViaCC(L85_FERRARI,"Ferrari",carPrice(c),()=>_b.call(A,name))}}
+{const _b=A.garageBuyUsed;if(_b)A.garageBuyUsed=function(name){if(name!=="Ferrari")return _b.apply(this,arguments);const o=((S.raceMgmt||{}).usedCars||[]).find(x=>x.name===name);if(!o)return _b.apply(this,arguments);
+ return l85ViaCC(l85R4(L85_FERRARI*.8),"Ferrari usada",o.price,()=>_b.call(A,name))}}
+/* boates caras (de luxo): só CCoin */
+{const _b=A.ncbuy;A.ncbuy=function(i){const c=S.nc&&S.nc[+i];if(!c||c.p<L26_LUX)return _b.apply(this,arguments);return l85ViaCC(l85ClubCC(c.p),"Boate de luxo "+c.n,c.p,()=>_b.call(A,i))}}
+/* Copa do Mundo: inscrição só com CCoin */
+A.wcRegister=async function(){const W=S.football.worldCup;if(!S.clubTeam)return toast("Crie seu time antes de se inscrever.");if(!W||W.status!=="signup"||S.day>=W.startDay)return toast("As inscrições não estão abertas.");if(W.registered)return toast("Seu time já está inscrito.");
+ if(!l85Has(L85_WC))return toast(`💱 A Copa do Mundo é VIP: inscrição de ${l82C(L85_WC)} (você tem ${l82C(L82().cc)}).`);
+ if(!await uiConfirm(`💎 Copa do Mundo (VIP)\n\nInscrever ${S.clubTeam.name}\nPreço: ${l82C(L85_WC)}\nSeu saldo: ${l82C(L82().cc)}`))return;if(!l82Pay(L85_WC,"Copa do Mundo"))return;
+ W.registered=true;W.entryPaid=0;W.entryCC=L85_WC;log(`🌍 ${S.clubTeam.name} inscrito na Copa do Mundo por ${l82C(L85_WC)}.`);toast("🌍 Inscrito na Copa do Mundo!")};
+/* rótulos dos botões (depois de cada desenho da tela) */
+function l85Vip(b,txt,cc){if(b.dataset.l85==="1"&&b.dataset.cc===String(cc))return;b.dataset.l85="1";b.dataset.cc=String(cc);b.classList.add("l85-vip");b.innerHTML=`${txt} · <b>${l82C(cc)}</b> <i>VIP</i>`;b.disabled=!l85Has(cc)}
+function l85Post(root){if(!root)return;try{
+ const g=S.raceGarage;if(g){root.querySelectorAll('[data-a="garageUpgrade"]').forEach(b=>{const k=b.dataset.p,lv=clamp(Number(((g.upgrades||{})[g.active]||{})[k])||0,0,5);if(lv>=5){b.disabled=true;return}l85Vip(b,"Instalar",l85UpgCC(g.active,k,lv))})}
+ root.querySelectorAll('[data-a="garageBuy"][data-p="Ferrari"]').forEach(b=>l85Vip(b,"Comprar",L85_FERRARI));
+ root.querySelectorAll('[data-a="garageBuyUsed"][data-p="Ferrari"]').forEach(b=>l85Vip(b,"Comprar usado",l85R4(L85_FERRARI*.8)));
+ root.querySelectorAll('[data-a="ncbuy"]').forEach(b=>{const c=S.nc&&S.nc[+b.dataset.p];if(c&&c.p>=L26_LUX)l85Vip(b,"Comprar boate",l85ClubCC(c.p))});
+ root.querySelectorAll('[data-a="wcRegister"]').forEach(b=>{const W=S.football&&S.football.worldCup;if(W&&W.registered)return;l85Vip(b,"Inscrever meu time",L85_WC)});
+ root.querySelectorAll('.l85-ccfix').forEach(e=>e.remove());
+}catch(e){console.error("L85 vip",e)}}
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{l85Post(document.getElementById("v"));l85CasSync();l85StagePost()}catch(e){console.error("L85 R",e)}return r}}
+/* textos com preço em reais da Copa: troca por CCoin */
+{const _v=VW.club;if(_v)VW.club=function(){let h=_v.apply(this,arguments);try{h=h.replace(/Taxa de inscrição: <b>[^<]*<\/b>/,`Taxa de inscrição: <b>${l82C(L85_WC)} (VIP · só CCoin)</b>`).replace(/As inscrições custam [^.]*\./,`As inscrições custam ${l82C(L85_WC)} (só CCoin).`)}catch(e){}return h}}
+
+/* =================== 2. Refinaria: 10 prestígios + visual industrial =================== */
+const L85_REF_PRES=10;
+function l85RefOk(){return (+S.pres||0)>=L85_REF_PRES}
+function l85RefLock(){const p=+S.pres||0;return `<div class="card l85-rlock"><div class="l85-rl-ic">⚗️</div><div><small>INDÚSTRIA PESADA · ACESSO RESTRITO</small><b>Refinaria de Minérios</b><p>Para operar a refinaria você precisa de <b>${L85_REF_PRES} prestígios</b>.</p>
+ <div class="l85-rl-bar"><i style="width:${Math.min(100,p/L85_REF_PRES*100)}%"></i></div><em>${p} de ${L85_REF_PRES} prestígios</em></div></div>`}
+function l85RefScene(){const G=L75(),cap=l75Cap(),tot=l75WhTot(),pc=Math.min(100,tot/cap*100);
+ const fur=G.sl.map((s,i)=>{const o=s.k&&l75O(s.k);return `<g transform="translate(${150+i*62},0)"><rect x="0" y="118" width="46" height="62" fill="url(#l85st)" stroke="#2b2f33"/><rect x="6" y="40" width="10" height="78" fill="#3a3f44"/><rect x="5" y="36" width="12" height="6" fill="#55595e"/>
+  ${o?`<circle cx="11" cy="28" r="9" fill="#9aa0a6" opacity=".25" class="l85-smk"/><circle cx="16" cy="16" r="12" fill="#8b9096" opacity=".18" class="l85-smk s2"/>`:""}
+  <rect x="11" y="140" width="24" height="18" rx="3" fill="${o?"#ff7a1a":"#1c1f22"}" opacity="${o?".85":"1"}"/>${o?`<rect x="11" y="140" width="24" height="18" rx="3" fill="#ffd27a" opacity=".35" class="l85-glow"/>`:""}
+  <text x="23" y="132" fill="#c9cdd1" font-size="9" text-anchor="middle" font-family="monospace">F${i+1}</text><text x="23" y="174" fill="#9da3a8" font-size="7" text-anchor="middle" font-family="monospace">${o?esc(o[1]).slice(0,7).toUpperCase():"OCIOSO"}</text></g>`}).join("");
+ return `<div class="l85-plant"><svg viewBox="0 0 480 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Refinaria">
+ <defs><linearGradient id="l85sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1e23"/><stop offset="1" stop-color="#3b4048"/></linearGradient>
+ <linearGradient id="l85st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4f55"/><stop offset=".5" stop-color="#6b7178"/><stop offset="1" stop-color="#3d4247"/></linearGradient>
+ <linearGradient id="l85si" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b6067"/><stop offset=".45" stop-color="#8a9096"/><stop offset="1" stop-color="#4a4f55"/></linearGradient>
+ <pattern id="l85gr" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#ffffff10"/></pattern></defs>
+ <rect width="480" height="200" fill="url(#l85sky)"/><rect y="180" width="480" height="20" fill="#2a2d31"/><rect y="180" width="480" height="20" fill="url(#l85gr)"/>
+ <g opacity=".5"><rect x="20" y="96" width="30" height="84" fill="#2b2f34"/><rect x="420" y="80" width="40" height="100" fill="#2b2f34"/><rect x="455" y="60" width="8" height="40" fill="#2b2f34"/></g>
+ <g><rect x="34" y="70" width="70" height="110" rx="6" fill="url(#l85si)" stroke="#2b2f33"/><rect x="40" y="${70+110-(pc/100*100)}" width="58" height="${pc/100*100}" fill="#7f6a4d" opacity=".55"/>
+  <rect x="34" y="70" width="70" height="8" fill="#3a3f44"/><text x="69" y="100" fill="#e3e6e8" font-size="9" text-anchor="middle" font-family="monospace">SILO A1</text><text x="69" y="114" fill="#f0c24b" font-size="11" text-anchor="middle" font-family="monospace">${Math.round(pc)}%</text></g>
+ <path d="M104 128H150" stroke="#55595e" stroke-width="6"/><path d="M104 128H150" stroke="#2e3236" stroke-width="2" stroke-dasharray="4 6" class="l85-flow"/>
+ ${fur}<rect x="140" y="182" width="320" height="6" fill="#1d2023"/><rect x="140" y="182" width="320" height="6" fill="url(#l85gr)" class="l85-belt"/>
+ <g transform="translate(0,0)"><rect x="438" y="140" width="34" height="40" fill="#34383d" stroke="#1d2023"/><text x="455" y="164" fill="#c8a24a" font-size="8" text-anchor="middle" font-family="monospace">COFRE</text></g>
+ <g fill="#f0c24b"><rect x="0" y="0" width="480" height="3" opacity=".4"/></g></svg>
+ <div class="l85-plate"><b>REFINARIA DE MINÉRIOS</b><small>UNIDADE 01 · OPERAÇÃO ${G.op&&G.op.on?"AUTOMÁTICA":"MANUAL"}</small></div></div>`}
+{const _r=l75RefView;l75RefView=function(){if(!l85RefOk())return l85RefLock();let h=_r.apply(this,arguments);try{const a=l74Cut(h,'<div class="l75-plant">');if(a)h=h.slice(0,a.i)+l85RefScene()+h.slice(a.j)}catch(e){console.error("L85 ref",e)}return `<div class="l85-ref">${h}</div>`}}
+["l75Load","l75Empty","l75FillAll","l75Op","l75UpWh","l75UpF","l75Shop","l75Sell","l75SellAll","l75BuyB","l75Pick"].forEach(k=>{const _a=A[k];if(_a)A[k]=function(){if(!l85RefOk())return toast(`⚗️ A Refinaria exige ${L85_REF_PRES} prestígios (você tem ${+S.pres||0}).`);return _a.apply(this,arguments)}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-l75]");if(b&&!l85RefOk()){e.stopImmediatePropagation();e.preventDefault()}},true);
+
+/* =================== 3. Economia: régua do salário mínimo (R$ 1.500) =================== */
+/* profissões: salário do expediente em salários mínimos (1 expediente por dia; 1 dia de jogo ≈ 1 mês) */
+const L85_JOB_SM={jar:1,pes:1.2,car:2,mus:2,sol:2.5,mec:3,ele:3.5,pol:4,mil:5,hac:6,den:8,adv:9,med:12};
+jobPay=function(j){const k=L85_JOB_SM[j[0]]||1;return Math.round(L85_SM*k/JOB_REPS*JOB_RANKS[jobRank(j[0])][2]*(1+(S.lv||1)*.02)/10)*10};
+/* carros: preço real em salários mínimos */
+const L85_CAR_SM={"Fusca Turbo":25,"Opala SS":60,"Camaro":250,"Mustang":300,"Skyline":350,"Lancer Evo":200,"Porsche 911":600,"Ferrari":2000};
+{const _p=carPrice;carPrice=function(c){const n=c&&c[0];return L85_CAR_SM[n]?L85_CAR_SM[n]*L85_SM:_p.apply(this,arguments)}}
+/* sistemas grandes (espaço e mineração): preços e prêmios ÷10 */
+const L85_BIG=.1;
+(function(){if(window.__l85big)return;window.__l85big=1;const sc=(arr,cols)=>{try{arr.forEach(r=>cols.forEach(c=>{if(typeof r[c]==="number")r[c]=Math.round(r[c]*L85_BIG)}))}catch(e){console.error("L85 big",e)}};
+ sc(L40_ENG,[5]);sc(L40_TK,[4]);sc(L40_PL,[3]);sc(L40_MS,[6]);sc(L74_NM,[3,4]);sc(L75_SH,[3])})();
+/* evento VIP das boates: lucro de 35% a 60% sobre o investimento (antes rendia até 3×) */
+A.ocVip=function(i){const c=S.oc[+i];if(!c)return;if(c.lastVipDay===S.day)return toast("Esta boate já realizou seu evento VIP hoje.");const cost=Math.max(5000,Math.round(c.p*.08));if(!pay(cost))return;
+ const lv=Number(c.level)||0,revenue=Math.round(cost*(1.35+.05*lv)*(1+(c.dj?c.dj.s*.02:0)));c.lastVipDay=S.day;S.money+=revenue;S.res+=5;log("🎟️ Evento VIP em "+c.n+": investimento "+M(cost)+", receita "+M(revenue)+" e +5 respeito.")};
+/* aba Salário mínimo no Banco */
+function l85Ref(){const rows=[["👷","Salário mínimo (1 expediente de Jardineiro)",L85_SM],["🩺","Médico Estagiário (por expediente)",L85_SM*12],["👑","Presidente / Senador / Deputado (por dia)",L65_SAL.pres[0]],
+ ["🚗","Fusca Turbo",carPrice(CARS[0])],["🏎️","Porsche 911",carPrice(CARS.find(c=>c[0]==="Porsche 911"))],["🥖","Padaria (1º negócio)",BIZ.find(b=>b[0]==="pad")[2]],["🍺","Bar (1º negócio)",BIZ.find(b=>b[0]==="bar")[2]],
+ ["🏨","Hotel (1º negócio)",BIZ.find(b=>b[0]==="hot")[2]],["🚀","Voo suborbital (prêmio)",L40_MS[0][6]],["🌙","Missão à Lua (prêmio)",(L40_MS.find(m=>m[0]==="lua")||[])[6]||0]];
+ return rows.map(r=>`<div class="l85-sr"><span>${r[0]}</span><b>${r[1]}</b><em>${M(r[2])}</em><i>${l85Sm(r[2])}</i></div>`).join("")}
+VW.sm=function(){let nwv=0;try{nwv=nw()}catch(e){}const di=Math.max(0,inc());
+ const vip=[["🔧","Upgrade de carro (por nível)",`${l82C(l85UpgCC("Fusca Turbo","tires",0))} a ${l82C(l85UpgCC("Ferrari","engine",4))}`],["🏎️","Ferrari",l82C(L85_FERRARI)],["🪩","Boate de luxo (10 a 40 mi)",`${l82C(.1)} a ${l82C(.4)}`],["🌍","Copa do Mundo (inscrição)",l82C(L85_WC)]];
+ return l78Bar("sm")+`<div class="card l85-smh"><div class="l85-smb"><small>RÉGUA DA ECONOMIA</small><b>1 SM = ${M(L85_SM)}</b><em>1 dia de jogo ≈ 1 mês</em></div>
+  <div class="l85-smkp"><div><small>Seu patrimônio</small><b>${l85Sm(nwv)}</b></div><div><small>Renda passiva por dia</small><b>${l85Sm(di)}</b></div><div><small>Dinheiro na mão</small><b>${l85Sm(S.money)}</b></div></div>
+  <p class="rpg-hint">Toda a economia usa o salário mínimo de ${M(L85_SM)} como referência: salários, carros, prêmios e preços mostram quantos salários mínimos (SM) valem.</p></div>
+ <div class="card"><h2>📏 Tabela de referência</h2>${l85Ref()}</div>
+ <div class="card"><h2>👷 Salários das profissões (Estagiário, por expediente)</h2>${JOBS.map(j=>`<div class="l85-sr"><span>${j[1]}</span><b>${j[2]}</b><em>${M(L85_SM*(L85_JOB_SM[j[0]]||1))}</em><i>${L85_JOB_SM[j[0]]||1} SM</i></div>`).join("")}<p class="rpg-hint">Promoções multiplicam o salário (Júnior ×1,3 até Chefe ×3) e cada nível do personagem soma 2%.</p></div>
+ <div class="card"><h2>💎 Itens VIP (só CCoin)</h2>${vip.map(r=>`<div class="l85-sr"><span>${r[0]}</span><b>${r[1]}</b><em>${r[2]}</em><i>VIP</i></div>`).join("")}${B("💱 Ir ao Câmbio","homeGo","cam","s2")}</div>`};
+try{HOME_TITLES.sm=["📏","Salário mínimo"];HOME_PARENT.sm=HOME_PARENT.bco||"neg"}catch(e){}
+{const _b=l78Bar;l78Bar=function(v){if(!["bco","bol","cam","sm"].includes(v))return _b.apply(this,arguments);const t=[["bco","🏦","Banco"],["bol","📈","Bolsa"],["cam","💱","Câmbio"],["sm","📏","Salário mínimo"]];
+ return `<div class="l78-tabs l82-tabs l85-tabs4 pcfull">${t.map(x=>B(`<span>${x[1]}</span>${x[2]}`,"homeGo",x[0],v===x[0]?"y":"s2")).join("")}</div>`}}
+try{if(typeof l78Host==="function"){const _h=l78Host;l78Host=function(v){if(v==="sm")return _h("cam")||["bco","🏦","Banco","sm"];return _h.apply(this,arguments)}}}catch(e){}
+
+/* =================== 4. Cassino no centro da tela =================== */
+const L85C={open:"",html:"",last:"",seen:{}};
+const L85_TB={bj:["🃏","Blackjack","Mesa de 21 · paga 3 para 2"],pk:["♠️","Poker Texas Hold'em","Mesa oval · contra a banca"],dama:["⚪","Dama","Tabuleiro de madeira"],xad:["♞","Xadrez","Tabuleiro de madeira"],sin:["🎱","Sinuca","Mesa oficial de feltro"],dar:["🎯","Dardos","Alvo do bar"],rol:["🎡","Roleta","Roleta europeia · zero verde"]};
+function l85CasSub(){const K=L15().cas,cat=CAS_CATS.some(c=>c[0]===K.cat)?K.cat:"carta";if(cat==="camp")return "";if(cat==="rol")return "rol";const subs=CAS_SUBS[cat];return subs?(subs.some(s=>s[0]===(K.sub||{})[cat])?K.sub[cat]:subs[0][0]):"rol"}
+A.l85CasOpen=function(){const s=l85CasSub();if(s)L85C.open=s};
+A.l85CasClose=function(){if(S.bj&&!S.bj.done&&L85C.open==="bj")return toast("Termine a mão antes de sair da mesa.");L85C.open=""};
+{const _c=A.casSub;A.casSub=function(){const r=_c.apply(this,arguments);L85C.open=l85CasSub();return r}}
+{const _c=A.casCat;A.casCat=function(){const r=_c.apply(this,arguments);L85C.open="";return r}}
+{const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{const sub=l85CasSub();if(!sub){L85C.html="";return h}
+  /* jogo em andamento abre a mesa sozinho */
+  if(!L85C.open&&sub==="bj"&&S.bj&&!S.bj.done)L85C.open="bj";
+  const a=l74Cut(h,'<div class="card l15-game');if(!a)return h;const ban=h.slice(0,a.i).match(/<div class="l22-ban">[\s\S]*?<\/div>$/);
+  const chips=(h.match(/<div class="l15-chips">[\s\S]*?<\/div>/)||[""])[0],tb=L85_TB[sub]||["🎰","Mesa",""];
+  L85C.html=L85C.open===sub?`<div class="l85-stb"><div class="l85-stt"><span>${tb[0]}</span><div><b>${tb[1]}</b><small>${tb[2]}</small></div></div><div class="l85-sts"><small>Saldo</small><b data-l85sal>${M(S.money)}</b></div><button class="l85-x" data-a="l85CasClose">✕ Sair da mesa</button></div>
+   <div class="l85-stc">${chips}</div>${ban?ban[0]:""}<div class="l85-felt l85-f-${sub}">${a.s}</div>`:"";
+  if(L85C.open!==sub)L85C.open="";
+  const lobby=`<div class="card l85-lobby l85-lb-${sub}"><div class="l85-lbi"><span>${tb[0]}</span></div><div class="l85-lbt"><small>MESA DISPONÍVEL</small><b>${tb[1]}</b><em>${tb[2]}</em></div>${B(L85C.open?"🪑 Você está na mesa":"🪑 Sentar à mesa","l85CasOpen","","y l85-sit")}</div>`;
+  h=h.slice(0,a.i)+lobby+h.slice(a.j)}catch(e){console.error("L85 cas",e)}return h}}
+function l85CasSync(){let el=document.getElementById("l85-stage");const on=V==="cas"&&L85C.open&&L85C.html;if(!on){if(el)el.remove();L85C.last="";return}
+ if(!el){el=document.createElement("div");el.id="l85-stage";el.innerHTML=`<div class="l85-stw"></div>`;document.body.appendChild(el);L85C.last=""}
+ el.className="l85-s-"+L85C.open;const key=L85C.html.replace(/<b data-l85sal>[^<]*<\/b>/,"");if(key!==L85C.last){el.firstChild.innerHTML=L85C.html;L85C.last=key}else{const b=el.querySelector("[data-l85sal]");if(b)b.textContent=M(S.money)}}
+function l85StagePost(){const el=document.getElementById("l85-stage");if(el)l85Post(el)}
+/* Blackjack de verdade: mesa, cartas com naipe, ficha na aposta, Dobrar */
+function l85Seed(){const g=S.bj;if(g&&!g.sd)g.sd=ri(1,1e9);return g?g.sd:1}
+function l85Card(r,k,down){if(down)return `<div class="l85-pc back"><i></i></div>`;const su=["♠","♥","♦","♣"][Math.floor(maH(l85Seed()+":"+k)*4)%4],rk=["A","2","3","4","5","6","7","8","9","10","J","Q","K"][r-1]||"?",red=su==="♥"||su==="♦";
+ const mid=r>10?`<em class="fc">${rk}<u>${su}</u></em>`:r===1?`<em class="ace">${su}</em>`:`<em class="pips">${su.repeat(Math.min(r,10))}</em>`;
+ const nw=!L85C.seen[l85Seed()+k];L85C.seen[l85Seed()+k]=1;return `<div class="l85-pc${red?" red":""}${nw?" nw":""}"><span class="tl">${rk}<br>${su}</span>${mid}<span class="br">${rk}<br>${su}</span></div>`}
+function l85Chip(v){const c=v>=100000?"#111":v>=20000?"#6b2fa0":v>=5000?"#1f6fb5":v>=1000?"#1d8a4c":v>=500?"#c0392b":"#e8e8e8";return `<span class="l85-chip" style="--c:${c}"><b>${v>=1e6?Math.round(v/1e6)+"mi":v>=1000?Math.round(v/1000)+"k":v}</b></span>`}
+A.l85BjDbl=function(){const g=S.bj;if(!g||g.done||g.p.length!==2)return;if(typeof L38_CAS!=="undefined"&&L38_CAS.bj)return toast("Aguarde: a banca está jogando.");if(!pay(g.b))return toast("Saldo insuficiente para dobrar.");g.b*=2;g.dbl=1;g.p.push(ri(1,13));if(tot(g.p)>21){end(0);return}return A.stand()};
+{const _b=A.bj;A.bj=function(v){const r=_b.apply(this,arguments);try{if(S.bj){if(!S.bj.sd)S.bj.sd=ri(1,1e9);if(!S.bj.done)L85C.open="bj"}}catch(e){}return r}}
+bjView=function(){const g=S.bj,bet=l15Bet(),live=!!(g&&!g.done),wait=typeof L38_CAS!=="undefined"&&!!L38_CAS.bj;
+ const dc=g?g.d.map((r,i)=>l85Card(r,"d"+i,live&&i===1&&!wait)).join(""):l85Card(1,"x",1)+l85Card(1,"y",1),pc=g?g.p.map((r,i)=>l85Card(r,"p"+i)).join(""):"";
+ const dt=g?(live&&!wait?tot([g.d[0]]):tot(g.d)):0,pt=g?tot(g.p):0;
+ const res=g&&g.done?(/ganhou/.test(g.m)?"win":/Empate/.test(g.m)?"push":"lose"):"";
+ let act;if(live&&wait)act=`<div class="l85-wait"><i></i>A banca vira as cartas…</div>`;
+ else if(live)act=B("✋ Pedir","hit","","y")+B("🛑 Parar","stand","","g")+(g.p.length===2?B("✖2 Dobrar","l85BjDbl","","s2",S.money<g.b):"");
+ else act=B(`🂠 ${g?"Nova mão":"Apostar"} · ${M(bet)}`,"bj",bet,"y",S.money<bet);
+ return `<div class="card l15-game l15-bj l85-bj"><div class="l85-tbl">
+  <div class="l85-shoe"></div>
+  <div class="l85-zone dl"><small>BANCA ${g?`<b>${dt}</b>`:""}</small><div class="l85-hand">${dc}</div></div>
+  ${g&&g.m&&g.done?`<div class="l85-res ${res}">${esc(g.m)}</div>`:`<div class="l85-arc">BLACKJACK PAGA 3 PARA 2 · A BANCA PARA NO 17</div>`}
+  <div class="l85-zone pl"><div class="l85-hand">${pc||`<div class="l85-ph">Faça sua aposta</div>`}</div><small>VOCÊ ${g?`<b class="${pt>21?"bust":""}">${pt}${pt>21?" · estourou":""}</b>`:""}</small></div>
+  <div class="l85-bet">${g?l85Chip(g.b):l85Chip(bet)}${g&&g.dbl?`<small>dobrada</small>`:""}</div></div>
+  <div class="l15-act l85-acts">${act}</div><small class="l15-foot">Pedir compra uma carta · Parar passa a vez para a banca · Dobrar dobra a aposta e compra só mais uma carta.</small></div>`};
+
+/* =================== 5. Card Game: hub, missões do dia e baú =================== */
+const L85_MIS=[["w","⚔️","Vença {n} duelo(s)",[1,2,3]],["d","🃏","Jogue {n} duelo(s)",[2,3,5]],["pk","📦","Abra {n} pacote(s)",[1,2,3]]];
+function l85MaDay(){const G=MAS(),Z=L85().ma;if(Z.d!==S.day){const sd=maH("m"+S.day);Z.d=S.day;Z.b={w:G.w||0,l:G.l||0,pk:G.pk||0};Z.ok={};Z.chest=0;
+  Z.m=L85_MIS.map((m,i)=>({k:m[0],n:m[3][Math.floor(maH(sd+":"+i)*3)%3]}))}return Z}
+function l85MaProg(m){const G=MAS(),Z=l85MaDay(),b=Z.b;const v=m.k==="w"?(G.w||0)-b.w:m.k==="d"?((G.w||0)+(G.l||0))-(b.w+b.l):(G.pk||0)-b.pk;return Math.max(0,Math.min(m.n,v))}
+function l85MaRew(m){return {sm:m.k==="w"?3*m.n:m.k==="d"?1.5*m.n:2*m.n,rp:m.k==="w"?8*m.n:4*m.n}}
+function l85MaGive(rar){const pool=MA_C.filter(c=>c[10]===rar);const c=pool[ri(0,pool.length-1)];if(!c)return null;const G=MAS();G.col[c[0]]=(G.col[c[0]]||0)+1;return c}
+A.l85MaClaim=function(i){const Z=l85MaDay(),m=Z.m[+i];if(!m||Z.ok[i])return;if(l85MaProg(m)<m.n)return toast("Missão ainda não concluída.");Z.ok[i]=1;const r=l85MaRew(m),G=MAS();
+ const v=Math.round(r.sm*L85_SM);S.money+=v;G.rp=(G.rp||0)+r.rp;let c=null;if(Object.keys(Z.ok).length===Z.m.length)c=l85MaGive(Math.random()<.25?"r":"u");
+ log(`📜 Missão do Card Game: +${M(v)} e +${r.rp} pontos de ranking${c?" · carta "+c[1]:""}.`);toast(`📜 +${M(v)} · +${r.rp} pts${c?" · 🎴 "+c[1]:""}`)};
+A.l85MaChest=function(){const Z=l85MaDay();if(Z.chest)return toast("O baú de hoje já foi aberto. Volte amanhã.");Z.chest=1;const c=l85MaGive(Math.random()<.3?"u":"c"),v=2*L85_SM;S.money+=v;
+ log(`🎁 Baú diário do Card Game: ${c?c[1]+" e ":""}${M(v)}.`);toast(`🎁 Baú: ${c?"🎴 "+c[1]+" · ":""}+${M(v)}`)};
+A.l85MaTab=function(){MAS().tab="mis"};
+function l85MaHero(){const G=MAS(),rk=maRank(G.rp||0),i=MA_RANK.findIndex(x=>x===rk),nx=MA_RANK[i+1],pc=nx?Math.round(((G.rp||0)-rk[0])/(nx[0]-rk[0])*100):100;
+ const own=MA_C.filter(c=>G.col[c[0]]).length,tot=MA_C.length,gm=(G.w||0)+(G.l||0),wr=gm?Math.round((G.w||0)/gm*100):0,Z=l85MaDay(),done=Z.m.filter((m,j)=>Z.ok[j]).length;
+ return `<div class="card l85-mh"><div class="l85-mhb"><div class="l85-mrk"><span>${rk[1]}</span><small>${rk[2]}</small></div><div class="l85-mhi"><small>MAGIA ARCANA · ARENA DOS MAGOS</small><b>🪄 Card Game</b>
+  <div class="l85-mbar"><i style="width:${pc}%"></i></div><em>${nx?`${G.rp||0} / ${nx[0]} pontos para ${nx[1]} ${nx[2]}`:"Topo do ranking: Lenda"}</em></div></div>
+  <div class="l85-mst"><div><small>Coleção</small><b>${own}/${tot}</b><i style="--p:${own/tot*100}%"></i></div><div><small>Vitórias</small><b>${G.w||0}</b></div><div><small>Aproveitamento</small><b>${wr}%</b></div><div><small>Saldo</small><b class="${(G.earn||0)>=0?"gd":"bad"}">${l39S(G.earn||0)}</b></div></div>
+  <div class="l85-mq"><button class="l85-chest${Z.chest?" open":""}" data-a="l85MaChest"${Z.chest?" disabled":""}><span>${Z.chest?"📭":"🎁"}</span><b>${Z.chest?"Baú aberto":"Baú diário"}</b><small>${Z.chest?"volte amanhã":"carta + "+M(2*L85_SM)}</small></button>
+   <button class="l85-mqb" data-a="l85MaTab"><span>📜</span><b>Missões do dia</b><small>${done}/${Z.m.length} concluídas</small></button></div></div>`}
+function l85MaView(){const Z=l85MaDay();return `<div class="card l85-mis"><h2>📜 Missões do dia</h2><p class="rpg-hint">Três missões novas a cada dia de jogo. Concluindo as três você ganha também uma carta Incomum ou Rara.</p>
+ ${Z.m.map((m,i)=>{const d=L85_MIS.find(x=>x[0]===m.k),p=l85MaProg(m),r=l85MaRew(m),ok=Z.ok[i];return `<div class="l85-mi${ok?" ok":p>=m.n?" rdy":""}"><span>${d[1]}</span><div><b>${d[2].replace("{n}",m.n)}</b><div class="l85-mbar sm"><i style="width:${p/m.n*100}%"></i></div><small>${p}/${m.n} · prêmio ${M(Math.round(r.sm*L85_SM))} + ${r.rp} pts</small></div>${ok?`<em>✅</em>`:B(p>=m.n?"Receber":"Em andamento","l85MaClaim",i,p>=m.n?"y":"s2",p<m.n)}</div>`}).join("")}</div>`}
+{const _v=VW.cards;VW.cards=function(){const G=MAS();let h;if(G.tab==="mis"){G.tab="reg";try{h=_v.apply(this,arguments)}finally{G.tab="mis"}}else h=_v.apply(this,arguments);
+ try{if(G.g)return h;const a=l74Cut(h,'<div class="card mc-hd">');if(a)h=h.slice(0,a.i)+l85MaHero()+h.slice(a.j);
+  const t=l74Cut(h,'<div class="l39-tabs mc-tabs');if(t){let tabs=t.s.replace(/<\/div>$/,`<button class="${G.tab==="mis"?"y":"s2"}" data-a="l85MaTab">📜 Missões</button></div>`);if(G.tab==="mis")tabs=tabs.replace(/class="y" data-a="maTab"/g,'class="s2" data-a="maTab"');
+   h=h.slice(0,t.i)+tabs+(G.tab==="mis"?l85MaView():h.slice(t.j))}}catch(e){console.error("L85 cards",e)}return `<div class="l85-cg">${h}</div>`}}
+
+/* =================== 6. Guerra mundial online =================== */
+const L85W={st:null,t:0,busy:0,err:"",conv:0};
+{const _pn=polName;polName=function(k){if(k==="gw"){try{return L85().gwNick||"Presidente"}catch(e){return "Presidente"}}return _pn.apply(this,arguments)}}
+function l85IsMil(){try{const J=jobState(),M_=L23().mil;return J.k==="mil"||(M_.rank||0)>0||(M_.xp||0)>0}catch(e){return false}}
+function l85GwCan(){try{return !!l43Sess()&&(l74Pres()||(L23().mil.rank||0)>=8)}catch(e){return false}}
+function l85GwCargo(){try{if(l74Pres())return "Presidente"}catch(e){}return "General"}
+function l85GwOn(){const w=L85W.st&&L85W.st.war;return !!(w&&w.status==="on"&&Date.parse(w.ends_at)>Date.now())}
+async function l85GwPoll(force){if(L85W.busy)return;try{if(!l43Sess())return}catch(e){return}if(!force&&Date.now()-L85W.t<15000)return;L85W.busy=1;
+ try{const r=await l71Rpc("gw_estado",{});L85W.st=r;L85W.t=Date.now();L85W.err="";await l85GwSync()}catch(e){L85W.err=e.net?"Sem conexão agora.":String(e.message||e).slice(0,120)}finally{L85W.busy=0}}
+function l85GwPts(){const W=L23().war,M_=L23().mil;let p=3+(M_.rank||0)*.6;try{if(W&&W.on){p+=Math.max(0,(l23Avg()-50)*.15);const e=+W.eff||0,Z=L85().gw;p+=Math.max(0,e-(Z.eff0||0))*.5;Z.eff0=e}}catch(e){}if(l85IsMil())p+=2;return +Math.min(40,p).toFixed(1)}
+async function l85GwSync(){const w=L85W.st&&L85W.st.war,Z=L85().gw;if(!w)return;
+ if(w.status==="on"&&Date.parse(w.ends_at)>Date.now()){
+  if(Z.id!==w.id){Object.assign(Z,{id:w.id,conv:0,paid:0,seen:0,eff0:0,en:w.en});
+   try{if(!l23War()){L85().gwNick=w.by_nick||"Presidente";l23WarStart("gw");const W=L23().war;W.en=w.en;W.gw=w.id;W.log.unshift(`🌍 Guerra mundial online declarada por ${w.by_nick} (${w.cargo}).`)}}catch(e){console.error("L85 gw local",e)}
+   if(l85IsMil()){Z.conv=1;toast("🎖️ Você é militar: foi convocado automaticamente para a guerra mundial!")}
+   if(!Z.seen){Z.seen=1;l85GwConvoke(w)}}
+  if(Z.conv){const add=l85GwPts();try{await l71Rpc("gw_pontos",{p_war:w.id,p_pts:add,p_mil:l85IsMil(),p_conv:true})}catch(e){}}}
+ else if(Z.id===w.id&&!Z.paid&&(w.status==="win"||w.status==="lose")){Z.paid=1;const me=L85W.st.me,pts=me?+me.pts||0:0;
+  if(w.status==="win"&&pts>0){const v=Math.round((30+Math.min(pts,300)*.2)*L85_SM);S.money+=v;log(`🌍 Guerra mundial VENCIDA: ${Math.round(w.total)} de ${Math.round(w.meta)} pontos. Você somou ${pts} e recebeu ${M(v)}.`);l23Queue("🏆","GUERRA MUNDIAL: VITÓRIA!",`Os jogadores somaram ${Math.round(w.total)} pontos (meta ${Math.round(w.meta)}). Seus ${pts} pontos renderam ${M(v)}.`,"win")}
+  else if(w.status==="win")l23Queue("🏆","GUERRA MUNDIAL: VITÓRIA!",`Os jogadores somaram ${Math.round(w.total)} pontos. Você não foi convocado, então não recebeu prêmio.`,"win");
+  else l23Queue("🏳️","GUERRA MUNDIAL: DERROTA",`Os jogadores somaram ${Math.round(w.total)} de ${Math.round(w.meta)} pontos. ${pts?`Você contribuiu com ${pts}.`:""}`,"lose")}}
+function l85GwConvoke(w){document.querySelectorAll("#l85-conv").forEach(e=>e.remove());const el=document.createElement("div");el.id="l85-conv";const en=L23_EN[w.en]||L23_EN[0];
+ el.innerHTML=`<div class="l85-cvb"><small>🌍 GUERRA MUNDIAL · ${esc(en[1]+" "+en[0])}</small><p>${esc(w.by_nick)} (${esc(w.cargo||"")}) declarou guerra.</p><button class="l85-cvbtn" data-cv="1">🎖️ CONVOCADO PARA A GUERRA</button><div class="l85-cvt"><i></i></div><em><b>5</b> s</em></div>`;
+ document.body.appendChild(el);const t0=Date.now(),iv=setInterval(()=>{const s=Math.max(0,5-Math.floor((Date.now()-t0)/1000)),b=el.querySelector("em b");if(b)b.textContent=s;if(Date.now()-t0>=5000){clearInterval(iv);el.remove()}},200);
+ el.addEventListener("click",async e=>{if(!e.target.closest("[data-cv]"))return;e.stopPropagation();clearInterval(iv);el.remove();const Z=L85().gw;Z.conv=1;toast("🎖️ Convocado! Seus pontos de guerra já contam.");
+  try{await l71Rpc("gw_pontos",{p_war:w.id,p_pts:5,p_mil:l85IsMil(),p_conv:true})}catch(x){}try{save();R(1)}catch(x){}})}
+A.l85GwStart=async function(i){i=+i;const en=L23_EN[i];if(!en)return;if(!l85GwCan())return toast("Só o Presidente eleito pelos jogadores ou um General pode declarar a guerra mundial.");
+ if(!await uiConfirm(`🌍 GUERRA MUNDIAL contra ${en[0]}?\n\nTodos os jogadores online entram na guerra. Aparece para eles o botão "Convocado para a Guerra" por 5 s; militares são convocados sozinhos.\nDura 15 minutos. Custo: ${M(L23_WAR_COST)}.`))return;
+ if(!pay(L23_WAR_COST))return;try{await l71Rpc("gw_start",{p_en:i,p_cargo:l85GwCargo()});log(`🌍 Você declarou GUERRA MUNDIAL contra ${en[0]}.`);await l85GwPoll(true)}catch(e){S.money+=L23_WAR_COST;toast("🌍 "+String(e.message||e).slice(0,140))}};
+A.l85GwConv=async function(){const w=L85W.st&&L85W.st.war;if(!l85GwOn())return;const Z=L85().gw;Z.conv=1;try{await l71Rpc("gw_pontos",{p_war:w.id,p_pts:5,p_mil:l85IsMil(),p_conv:true});await l85GwPoll(true)}catch(e){toast(String(e.message||e).slice(0,120))}};
+A.l85GwRef=function(){return l85GwPoll(true)};
+function l85GwCard(){let s=null;try{s=l43Sess()}catch(e){}if(!s)return `<div class="card l85-gw"><h2>🌍 Guerra mundial online</h2><p class="rpg-hint">Entre na sua conta da nuvem (Sistema) para participar das guerras mundiais entre jogadores.</p></div>`;
+ const st=L85W.st,w=st&&st.war,on=l85GwOn(),Z=L85().gw;let body="";
+ if(w){const en=L23_EN[w.en]||L23_EN[0],left=Math.max(0,Date.parse(w.ends_at)-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left%60000/1000),pc=Math.min(100,(+w.total||0)/(+w.meta||1)*100),me=st.me;
+  body=`<div class="l85-gwh ${on?"on":w.status}"><span>${en[1]}</span><div><small>${on?"EM ANDAMENTO":w.status==="win"?"VITÓRIA DOS JOGADORES":"DERROTA"}</small><b>${esc(en[0])}</b><em>Declarada por ${esc(w.by_nick)} (${esc(w.cargo||"")})${on?` · faltam ${mm}:${String(ss).padStart(2,"0")}`:""}</em></div></div>
+  <div class="l85-gwp"><i style="width:${pc}%"></i><span>${Math.round(w.total)} / ${Math.round(w.meta)} pontos · ${w.n} jogador(es)</span></div>
+  <div class="l85-gwm"><div><small>Seus pontos</small><b>${me?me.pts:0}</b></div><div><small>Situação</small><b>${me&&me.conv||Z.conv&&Z.id===w.id?"🎖️ Convocado":"—"}</b></div><div><small>Militar</small><b>${l85IsMil()?"Sim":"Não"}</b></div></div>
+  ${on&&!(Z.conv&&Z.id===w.id)?B("🎖️ Apresentar-se para a guerra","l85GwConv","","r l85-gwj"):""}
+  <div class="l85-gwt">${(st.top||[]).map((x,i)=>`<div><i>${i+1}º</i><b>${esc(x.nick)}${x.mil?" 🎖️":""}</b><em>${x.pts}</em></div>`).join("")||"<p class='rpg-hint'>Ninguém pontuou ainda.</p>"}</div>`}
+ else body=`<p class="rpg-hint">Nenhuma guerra mundial nas últimas horas.</p>`;
+ const can=l85GwCan()&&!on;
+ return `<div class="card l85-gw"><h2>🌍 Guerra mundial online ${B("↻","l85GwRef","","s2 l85-rf")}</h2>${body}
+  ${can?`<div class="l85-gwd"><b>Declarar guerra mundial (${l85GwCargo()})</b><small>Custo ${M(L23_WAR_COST)} · 15 min · todos os jogadores online entram</small><div>${L23_EN.map((e,i)=>B(`${e[1]} ${e[0]}`,"l85GwStart",i,"s2")).join("")}</div></div>`:on?"":`<p class="rpg-hint">Só o Presidente eleito pelos jogadores ou um General pode declarar a guerra mundial. Militares são convocados sozinhos e contam pontos; os outros jogadores tocam em "Convocado para a Guerra".</p>`}
+  ${L85W.err?`<p class="rpg-hint">⚠️ ${esc(L85W.err)}</p>`:""}<p class="rpg-hint">Cada convocado soma pontos a cada 20 s: patente militar, domínio das frentes na guerra do seu jogo e reforços que você financiar. Se os jogadores chegarem à meta, todos os convocados recebem prêmio.</p></div>`}
+{const _w=l23WarView;l23WarView=function(){let h=_w.apply(this,arguments);try{h=l85GwCard()+h}catch(e){console.error("L85 gw card",e)}return h}}
+A.l85GwGo=function(){L23().ptab="war";A.homeGo("pent")};
+{const _v=VW.ini;if(_v)VW.ini=function(){let h=_v.apply(this,arguments);try{if(l85GwOn()){const w=L85W.st.war,en=L23_EN[w.en]||L23_EN[0],Z=L85().gw,left=Math.max(0,Date.parse(w.ends_at)-Date.now());
+ h=`<div class="card l85-gwban"><span>🌍</span><div><small>GUERRA MUNDIAL EM ANDAMENTO · faltam ${Math.ceil(left/60000)} min</small><b>${esc(en[1]+" "+en[0])}</b><em>${Math.round(w.total)} / ${Math.round(w.meta)} pontos · ${Z.conv&&Z.id===w.id?"🎖️ você está convocado":"apresente-se no Pentágono"}</em></div>${B("Ver","l85GwGo","","r")}</div>`+h}}catch(e){}return h}}
+setTimeout(()=>l85GwPoll(true),6000);setInterval(()=>{try{if(!document.hidden)l85GwPoll()}catch(e){}},20000);
+
+/* =================== 7. Ditadura do Presidente online =================== */
+const L85_T0=Date.parse("2026-12-04T03:00:00Z"),L85_CYC=259200000;
+function l85PresOn(){try{return l47On()&&l47Me()==="pres"}catch(e){return false}}
+{const _c=l30DitCan;l30DitCan=function(){try{if(l85PresOn())return !l30DitOn()&&L85().ditC!==l45C()}catch(e){}return _c.apply(this,arguments)}}
+{const _d=A.l30Dit;A.l30Dit=async function(){if(!l85PresOn())return _d.apply(this,arguments);if(l30DitOn())return toast("A ditadura já está em andamento.");
+ if(!await uiConfirm(`👑 DITADURA ONLINE por ${M(L30_DIT_COST)}?\n\nVocê, Presidente eleito pelos jogadores, continua no poder também no próximo mandato (3 dias), sem eleição para Presidente.\nVocê ganha os poderes do ditador (Senado aprova tudo, crédito sem dívida, Tesouro 3×, guerra mais forte…).\n\nNo fim vem o IMPEACHMENT, igual ao modo offline: sai do governo e do partido, reputação negativa por 20 dias, mais batidas por 10 dias, banco −55% por 5 dias, fábricas −40% por 2 dias, boates vendidas e gangue −30%.`))return;
+ if(!pay(L30_DIT_COST))return;let c;try{c=await l71Rpc("dit_start",{})}catch(e){S.money+=L30_DIT_COST;return toast("👑 "+String(e.message||e).slice(0,140))}
+ L85().ditC=l45C();l30DitStart(false);try{const D=L30().dit,end=L85_T0+((+c||l45C()+1)+1)*L85_CYC,days=Math.max(L30_DIT_DAYS,Math.ceil((end-Date.now())/(DAY*1000)));D.end=S.day+days;D.online=1;POL().next=D.end+1}catch(e){}
+ try{await l45GovLoad()}catch(e){}try{l47Load(true)}catch(e){}}}
+{const _s=l47Sync;l47Sync=function(){const r=_s.apply(this,arguments);try{if(l30DitOn()&&L30().dit.online&&l85PresOn())POL().pres="me"}catch(e){}return r}}
+/* aviso para todos: ditadura online em vigor */
+const L85D={t:0,row:null};
+async function l85DitLoad(){try{if(!l43Sess()||Date.now()-L85D.t<60000)return;L85D.t=Date.now();const s=await l43Tok();if(!s)return;const r=await l43Fetch("/rest/v1/dit_online?select=ciclo,nick&ciclo=gte."+l45C()+"&order=ciclo&limit=1",{tok:s.at});L85D.row=r&&r[0]||null}catch(e){}}
+setTimeout(l85DitLoad,8000);setInterval(()=>{try{if(!document.hidden)l85DitLoad()}catch(e){}},90000);
+{const _v=VW.polit;if(_v)VW.polit=function(){let h=_v.apply(this,arguments);try{const d=L85D.row;if(d){const end=new Date(L85_T0+(d.ciclo+1)*L85_CYC);h=`<div class="card l85-dban">👑 <b>Ditadura online:</b> ${esc(d.nick||"o Presidente")} governa sem eleição para Presidente até ${end.toLocaleDateString("pt-BR")} ${end.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}.</div>`+h}}catch(e){}return h}}
+
+/* =================== 8. Dev Log =================== */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 85"))L81_LOG.unshift(["Lote 85","09/12/2026","CCoin, salário mínimo, cassino e guerra mundial",`CCOIN COM USO DE VERDADE (ITENS VIP)
+- Upgrades de carros (motor, pneus e freios) agora só com CCoin.
+- Ferrari: só com CCoin (₵ 0,25; usada ₵ 0,20).
+- Boates caras (de luxo, de R$ 10 a 40 mi): só com CCoin (₵ 0,10 a ₵ 0,40).
+- Copa do Mundo: inscrição só com CCoin (₵ 0,02).
+- Os botões mostram o preço em CCoin com o selo VIP.
+
+REFINARIA
+- Só abre com 10 prestígios. Antes disso aparece o cadeado com a barra de progresso.
+- Visual novo, realista e sem cores de desenho: silo de aço, fornos com chaminé e fumaça cinza, esteira e cofre, painel industrial.
+
+ECONOMIA COM RÉGUA DO SALÁRIO MÍNIMO (R$ 1.500)
+- Nova aba Banco › Salário mínimo: mostra a régua, seu patrimônio e sua renda em salários mínimos (SM) e a tabela de referência.
+- Profissões: de 1 SM (Jardineiro) a 12 SM (Médico) por expediente, com promoções e nível.
+- Política: Presidente, Senador e Deputado ganham 31 SM por dia (R$ 46.500).
+- Carros com preço real: Fusca 25 SM, Porsche 600 SM, Ferrari 2.000 SM.
+- Programa Espacial e Mineração: preços e prêmios divididos por 10.
+- Evento VIP das boates: lucro de 35% a 60% (antes rendia até 3 vezes o investimento).
+
+CASSINO NO CENTRO DA TELA
+- Todos os jogos abrem numa mesa no centro da tela (botão "Sentar à mesa"; "Sair da mesa" para voltar).
+- Blackjack novo: mesa de feltro verde com borda de madeira, cartas de baralho reais com naipes, ficha na aposta, botão Dobrar.
+
+CARD GAME
+- Painel novo: patente com barra de progresso, coleção, vitórias, aproveitamento e saldo.
+- Baú diário (carta + prêmio) e 3 Missões do dia (vencer, jogar duelos, abrir pacotes). Concluindo as três ganha uma carta Incomum ou Rara.
+- Visual escuro e arcano nas abas, oponentes e cartões.
+
+GUERRA MUNDIAL ONLINE
+- O Presidente eleito pelos jogadores ou um General declara a guerra mundial no Pentágono › Guerra.
+- Ela começa para todos os jogadores online, com o mesmo sistema da guerra offline (frentes, boletins, reforços).
+- Aparece no centro da tela, por 5 segundos, o botão "Convocado para a Guerra". Militares são convocados sozinhos.
+- Cada convocado soma pontos de guerra. Se os jogadores chegarem à meta em 15 minutos, todos os convocados recebem prêmio.
+
+DITADURA ONLINE
+- O Presidente eleito pelos jogadores pode começar a Ditadura, com a mesma mecânica do modo offline: fica também no próximo mandato sem eleição para Presidente e, no fim, vem o impeachment.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
