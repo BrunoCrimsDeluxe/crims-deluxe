@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v89</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v90</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3971,6 +3971,129 @@ body.pc .mc-mulb{padding:10px 14px!important}
 .l88-vig .l88-tot{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.l88-tot span{background:#1d3a26;border:1px solid #3e8a52;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;color:#bff0c8}
 body.pc .l88-scene{max-width:760px;margin:0 auto;border-radius:12px;overflow:hidden}
 .l88-rm.on small{color:#3a2600!important;opacity:1}
+/* ===== Lote 90: Minha Loja e Forja ===== */
+.l85-cg .mc-tabs.l87-tabs{grid-template-columns:repeat(4,1fr)!important}
+@media(min-width:900px){.l85-cg .mc-tabs.l87-tabs{grid-template-columns:repeat(8,1fr)!important}}
+/* cartas autorais */
+.mc-art.l90-art,.mc-uf.l90-uf{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #0008,inset 0 -8px 12px #0006}
+.mc-art.l90-art span,.mc-uf.l90-uf .mc-ua{transform:scaleX(var(--fl,1));filter:drop-shadow(0 0 6px #fff6) drop-shadow(0 3px 3px #000a)}
+.mc-card.l90-cc{box-shadow:0 3px 8px #0009,inset 0 0 0 1px #ffe6a033}
+.l90-qb{position:absolute;left:3px;top:22px;font-style:normal;font-size:9px;line-height:1;background:#000a;border-radius:50%;padding:2px;pointer-events:none}
+.mc-card.big .l90-qb{font-size:13px;left:7px;top:38px}
+/* sub-abas */
+.l90-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.l90-sub button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px!important}
+.l90-sub i{font-style:normal;font-size:17px}
+.l90-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.l90-h h2{margin:0}.l90-h button{padding:5px 10px!important}
+.l90-err{color:#ff8a80;font-size:13px}
+.l90-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.l90-row>button{flex:1 1 140px}
+.l90-lb{display:block;font-size:12px;opacity:.9;margin:10px 0 6px}
+.l90-in{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff33;background:#0d0a14;color:#fff;font-size:15px}
+/* fachada da loja */
+.l90-fac{--a:#b3261e;--b:#fff3dc;position:relative;width:150px;margin:0 auto;font-family:inherit;color:#222}
+.l90-fac.big{width:min(100%,420px);margin-bottom:10px}
+.l90-sign{position:relative;z-index:2;background:linear-gradient(180deg,#5a3a1c,#3a2410);border:2px solid #c9a56a;border-radius:6px;padding:4px 6px;text-align:center;box-shadow:0 3px 6px #0008;margin:0 8px -2px}
+.l90-sign b{display:block;color:#ffe9b0;font-size:12px;letter-spacing:.04em;text-shadow:0 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Georgia,serif}
+.l90-sign small{display:block;color:#e9d2a0;font-size:9px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l90-fac.big .l90-sign b{font-size:20px}.l90-fac.big .l90-sign small{font-size:11px}
+.l90-awn{height:20px;background:repeating-linear-gradient(90deg,var(--a) 0 14px,var(--b) 14px 28px);border-radius:3px 3px 0 0;position:relative;box-shadow:0 4px 5px #0006}
+.l90-awn:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 7px 0,var(--a) 7px,transparent 7.5px) 0 0/28px 8px,radial-gradient(circle at 21px 0,var(--b) 7px,transparent 7.5px) 0 0/28px 8px}
+.l90-fac.big .l90-awn{height:30px}
+.l90-front{display:flex;gap:6px;padding:12px 6px 6px;background:linear-gradient(180deg,#d9c7a8,#bba380);border:2px solid #7a5f3c;border-top:0;box-shadow:inset 0 0 0 3px #e9dcc2}
+.l90-fac:not(.big) .l90-front{background:repeating-linear-gradient(0deg,#b98b5c 0 8px,#a87a4c 8px 9px),#b98b5c}
+.l90-fac.big .l90-front{background:repeating-linear-gradient(0deg,#c9946a 0 12px,#b47f55 12px 13px),repeating-linear-gradient(90deg,transparent 0 30px,#9a6a42 30px 31px)}
+.l90-win{position:relative;flex:1;min-height:58px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:4px;background:linear-gradient(180deg,#1b2a36,#0d151c);border:3px solid #5a3a1c;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 12px #000c}
+.l90-fac.big .l90-win{min-height:118px;padding:8px 6px 6px;gap:4px}
+.l90-win:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(#ffe7a0,transparent);opacity:.35}
+.l90-wc{width:30px;height:43px;flex:none;position:relative}
+.l90-wc .mc-card{transform:scale(.36);transform-origin:0 0;pointer-events:none}
+.l90-fac.big .l90-wc{width:58px;height:83px}.l90-fac.big .l90-wc .mc-card{transform:scale(.69)}
+.l90-glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff26 38%,transparent 46%,transparent 60%,#ffffff14 66%,transparent 72%);pointer-events:none}
+.l90-empty{color:#9fb3c8;font-size:9px;align-self:center;font-style:italic}
+.l90-door{width:34px;flex:none;background:linear-gradient(180deg,#5a3a1c,#3a2410);border:2px solid #2a180a;border-radius:16px 16px 0 0;position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.l90-fac.big .l90-door{width:58px;border-radius:28px 28px 0 0}
+.l90-door i{position:absolute;right:5px;top:55%;width:4px;height:4px;border-radius:50%;background:#e8c060}
+.l90-door em{font-style:normal;font-size:6px;font-weight:800;letter-spacing:.05em;background:#2e7d32;color:#fff;padding:1px 2px;border-radius:2px}
+.l90-fac.big .l90-door em{font-size:9px;padding:2px 4px}
+.l90-walk{height:8px;background:repeating-linear-gradient(90deg,#8d8d8d 0 18px,#7a7a7a 18px 19px);border-radius:0 0 4px 4px;box-shadow:0 3px 6px #0007}
+/* rua */
+.l90-street{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 12px;scroll-snap-type:x mandatory;background:linear-gradient(180deg,transparent 0 70%,#2b2b33 70%);border-radius:10px}
+.l90-shop{cursor:pointer;flex:none;scroll-snap-align:start;background:none!important;border:0!important;padding:4px!important;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:none!important}
+.l90-shop small{font-size:10px;color:#ddd}
+.l90-shop.on{outline:2px solid #f0c040;background:#f0c04018!important}
+/* prateleiras */
+.l90-ord{margin-top:6px}
+.l90-cab{margin-top:10px;padding:10px 8px 4px;border-radius:10px;background:linear-gradient(180deg,#3b2614,#2a1a0c);border:3px solid #5a3a1c;box-shadow:inset 0 0 20px #000a}
+.l90-cab>p{color:#e9d2a0}
+.l90-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;justify-items:center;align-items:start;padding:4px 0 6px;background:linear-gradient(180deg,#c08a52,#8a5a2c 60%,#5a3a1c) 0 124px/100% 11px no-repeat}
+.l90-slot .l90-cw{margin-bottom:12px;filter:drop-shadow(0 6px 4px #000a)}
+.l90-plank{display:block;height:2px;margin:2px 0 12px;background:#00000066}
+.l90-slot{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0}
+.l90-slot>button{width:100%;padding:6px 2px!important;font-size:12px!important}
+.l90-cw{width:84px;height:120px;flex:none;position:relative}
+.l90-cw .mc-card{transform:none}
+.l90-cw.sm{width:63px;height:90px}.l90-cw.sm .mc-card{transform:scale(.75);transform-origin:0 0}
+.l90-tag{position:relative;background:linear-gradient(180deg,#fff8e0,#f1dfae);color:#3a2410;border-radius:4px 4px 4px 4px;padding:3px 6px;text-align:center;box-shadow:0 2px 3px #0008;min-width:70px;transform:rotate(-2deg)}
+.l90-tag:before{content:"";position:absolute;left:50%;top:-5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2a1a0c;box-shadow:0 0 0 2px #fff8e0}
+.l90-tag b{display:block;font-size:12px;white-space:nowrap}.l90-tag small{display:block;font-size:8.5px;opacity:.75;white-space:nowrap}
+.l90-from{font-size:9.5px;color:#e9d2a0;opacity:.85;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l90-rr{display:block;font-size:11px;font-weight:700}
+/* minha loja */
+.l90-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;border-radius:8px;background:#1f3b2c;border:6px solid #6b4423;box-shadow:inset 0 0 18px #000b;font-family:"Comic Sans MS","Chalkboard SE",cursive}
+.l90-board div{text-align:center;color:#f2f2e8}.l90-board small{display:block;font-size:11px;opacity:.8}.l90-board b{display:block;font-size:16px;white-space:nowrap}
+.l90-est{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.l90-est button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px!important;background:#ffffff0d!important;border:2px solid transparent!important}
+.l90-est button.on{border-color:#f0c040!important;background:#f0c04022!important}
+.l90-est i{width:100%;height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--a) 0 8px,var(--b) 8px 16px)}
+.l90-est small{font-size:10px}
+.l90-pick{display:flex;gap:6px;overflow-x:auto;padding:8px 2px}
+.l90-pc{cursor:pointer;flex:none;position:relative;padding:3px!important;background:#ffffff0a!important;border:2px solid transparent!important;border-radius:9px}
+.l90-pc.on{border-color:#f0c040!important;background:#f0c04022!important}
+.l90-pc b{position:absolute;right:2px;top:2px;background:#000c;color:#fff;font-size:10px;border-radius:8px;padding:1px 5px}
+.l90-sell{display:flex;gap:10px;align-items:flex-start;margin-top:6px;padding:10px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff1a}
+.l90-sf{flex:1;min-width:0}.l90-sf>b{display:block;font-size:15px}.l90-sf>small{display:block;font-size:11.5px;opacity:.8}
+.l90-sf>button{width:100%;margin-top:8px}
+.l90-ledger{background:repeating-linear-gradient(180deg,#fbf6e6 0 25px,#d9cfb4 25px 26px);border-radius:6px;padding:4px 10px 4px 30px;color:#2a1a0c;position:relative;box-shadow:inset 0 0 0 1px #0002}
+.l90-ledger:before{content:"";position:absolute;left:20px;top:0;bottom:0;width:1px;background:#d9534f}
+.l90-ledger div{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;height:26px;font-size:12.5px}
+.l90-ledger div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l90-ledger small{opacity:.7}.l90-ledger b{color:#1b6b2a}
+.l90-ledger p{margin:0;height:26px;line-height:26px;font-size:12.5px;font-style:italic}
+.l90-pl{display:grid;gap:8px}.l90-pli{display:flex;gap:10px;align-items:center}.l90-pli>div:last-child{flex:1;min-width:0}.l90-pli b{display:block}.l90-pli small{display:block;font-size:11px;opacity:.8}.l90-pli button{margin-top:4px;width:100%}
+/* forja */
+.l90-forge{background:radial-gradient(ellipse at 50% 0,#4a2a16 0,transparent 60%),repeating-linear-gradient(0deg,#25201d 0 22px,#1d1916 22px 24px),repeating-linear-gradient(90deg,transparent 0 46px,#15120f 46px 48px)!important;border:1px solid #6b4423!important}
+.l90-anv{display:grid;place-items:center;height:90px;font-size:56px;filter:drop-shadow(0 0 18px #ff8a2a)}
+.l90-fh{display:flex;justify-content:space-between;align-items:center}.l90-fh h2{margin:0}.l90-fh small{opacity:.7}
+.l90-cfg{display:grid;gap:10px;margin:10px 0}
+.l90-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.l90-els{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.l90-els button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px!important;background:color-mix(in srgb,var(--ec) 18%,#140f1c)!important;border:2px solid transparent!important}
+.l90-els button.on{border-color:var(--ec)!important;box-shadow:0 0 12px color-mix(in srgb,var(--ec) 60%,transparent)}
+.l90-els i{font-style:normal;font-size:20px}.l90-els small{font-size:10px}
+.l90-mana{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.l90-mana b{font-size:17px;min-width:48px;text-align:center}.l90-mana button{padding:6px 14px!important}.l90-mana small{flex-basis:100%;font-size:11px;opacity:.75}
+.l90-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.l90-rules div{background:#0006;border:1px solid #6b442366;border-radius:8px;padding:6px 8px}.l90-rules b{display:block;font-size:12px;color:#ffcf8a}.l90-rules small{display:block;font-size:10.5px;opacity:.85}
+.l90-forge>button.y,.l90-go{width:100%;margin-top:10px}
+.l90-altar{position:relative;display:grid;place-items:center;padding:16px 0 40px;margin:6px 0;background:radial-gradient(ellipse at 50% 92%,#000 0,#000 18%,transparent 19%),linear-gradient(180deg,transparent 70%,#3a2a20 70%,#2a1d15)}
+.l90-altar:after{content:"";position:absolute;left:50%;bottom:8px;width:200px;height:26px;margin-left:-100px;border-radius:6px;background:linear-gradient(180deg,#6d6d75,#3b3b42);box-shadow:0 6px 10px #000a,inset 0 2px 0 #9a9aa5}
+.l90-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,var(--rc) 0,transparent 55%);opacity:.45;animation:l90p 2.4s ease-in-out infinite}
+@keyframes l90p{50%{opacity:.7}}
+.l90-big{position:relative;z-index:1;width:150px;height:214px}
+.l90-big .mc-card.big{transform:none!important;margin:0!important}
+.l90-locks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.l90-locks button{display:flex;justify-content:space-between;align-items:center;padding:7px 8px!important;font-size:12px!important;background:#0007!important;border:1px solid #ffffff22!important}
+.l90-locks button.lk,.l90-rune.lk{border-color:#f0c040!important;box-shadow:0 0 10px #f0c04055}
+.l90-locks em,.l90-rune em{font-style:normal}
+.l90-runes{display:grid;gap:6px}
+.l90-rune{display:grid!important;grid-template-columns:40px 1fr auto;grid-template-areas:"i b e" "i s e";align-items:center;column-gap:8px;text-align:left!important;padding:6px 10px!important;background:radial-gradient(circle at 20px 50%,#7a5cff55 0,transparent 40px),#120d1c!important;border:1px solid #7a5cff55!important;border-radius:12px}
+.l90-rune.bon{background:radial-gradient(circle at 20px 50%,#ffb34755 0,transparent 40px),#1a120a!important;border-color:#ffb34755!important}
+.l90-rune i{grid-area:i;font-style:normal;font-size:22px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8a95,#3a3a44);box-shadow:inset 0 -3px 4px #0008,0 0 8px #7a5cff88}
+.l90-rune.bon i{box-shadow:inset 0 -3px 4px #0008,0 0 8px #ffb347aa}
+.l90-rune b{grid-area:b;font-size:13.5px}.l90-rune small{grid-area:s;font-size:11px;opacity:.8}.l90-rune em{grid-area:e;font-size:18px}
+.l90-st{display:flex;justify-content:center;gap:14px;margin:10px 0 0;font-size:13px}.l90-st b{font-size:16px}
+body.pc .l90-fac.big{width:520px}
+
+.l90-pc .mc-card,.l90-shop .mc-card{pointer-events:none}
+body.pc .l90{max-width:1000px;margin:0 auto}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13659,7 +13782,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v89"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v90"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -16843,6 +16966,234 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 89"))L81_LOG.
 - Vale contra os oponentes do jogo e no Campeonato Arcano online.
 - Quem joga em segundo continua ganhando a 🪙 Moeda Arcana além das 5 cartas.
 - Regras do jogo atualizadas.`])}catch(e){}
+
+/* ===== LOTE 90 (2026-12-10): Card Game › 🏪 Minha Loja (lojas dos jogadores, vitrine, compra e venda de cartas) e ⚒️ Forja (cartas criadas pelos jogadores, com poderes, bônus e desenho aleatórios) ===== */
+const L90={lojas:[],anu:[],minhas:[],t:0,busy:0,err:"",ct:0,cbusy:0,rt:0,css:{}};
+const L90_LOJA=500000,L90_ROLL=25000,L90_ART=10000,L90_PRN=5,L90_DAY=3;
+const L90_FORJA={c:150000,u:500000,r:1500000,l:6000000};
+const L90_CK="cd3_l90cc";
+const L90_EST=[["#b3261e","#fff3dc","Rubi"],["#1f5fa8","#e8f1ff","Safira"],["#2e7d32","#eaf7e4","Esmeralda"],["#6a1b9a","#f3e5ff","Ametista"],["#c58b10","#fff6d6","Ouro"],["#37474f","#eceff1","Ferro"],["#ad1457","#ffe4ef","Rosa"],["#00838f","#dcfbff","Turquesa"]];
+/* ---------- poderes e bônus (runas) ---------- */
+const L90_RP={pre:["Pressa","⚡",1,1,"Pressa"],gua:["Guardião","🛡️",1,1,"Guardião"],esc:["Escudo","✨",1,1,"Escudo"],ping1:["Faísca","🎯",1,1,"Ao entrar: 1 de dano no oponente"],cur2:["Cura","💚",1,1,"Ao entrar: cura 2"],
+ voa:["Voo","🪽",2,2,"Voa"],dre:["Drenar","🩸",2,2,"Drena"],draw1:["Sabedoria","📖",2,2,"Ao entrar: compre 1 carta"],cur3:["Cura maior","💖",2,3,"Ao entrar: cura 3"],rally1:["Grito de guerra","📯",2,3,"Ao entrar: +1/+1 nas suas criaturas"],
+ ren:["Renascer","🔥",3,4,"Renasce 1 vez"],aoe2:["Onda arcana","🌊",3,4,"Ao entrar: 2 de dano nas criaturas inimigas"],sum2:["Necromancia","💀",3,4,"Ao entrar: invoca 2 Esqueletos"],frz:["Congelar","🧊",4,5,"Ao entrar: congela todos os inimigos"],slay:["Ceifar","☠️",5,6,"Ao entrar: destrói a criatura inimiga mais forte"]};
+const L90_RB={fur:["Fúria","💪",2,0,"+2 de ataque"],pel:["Pele de pedra","🪨",0,3,"+3 de vida"],ben:["Bênção","🌟",1,1,"+1/+1"]};
+const L90_SP={dmg2:["Fagulha","🎯",1,"2 de dano em qualquer alvo"],root:["Raízes","🪢",1,"Uma criatura inimiga não ataca no próximo turno"],shield:["Égide","🔰",1,"Dá Escudo a uma criatura sua"],pact:["Pacto","📜",1,"Compre 2 cartas e perca 2 de vida"],
+ dmg3:["Lança","🗡️",2,"3 de dano em qualquer alvo"],buff2:["Fortalecer","🌱",2,"+2/+2 em uma criatura sua"],draw2:["Visão","🔮",2,"Compre 2 cartas"],heal5:["Cura","💚",2,"Cure 5 de vida"],
+ dmg4:["Explosão","💥",3,"4 de dano em qualquer alvo"],heal6:["Restaurar","🍃",3,"Cure 6 de vida"],aoe2:["Onda","🌊",4,"2 de dano nas criaturas inimigas"],cdmg5:["Julgar","⚖️",4,"5 de dano em uma criatura"],kill:["Morte","🩸",5,"Destrói uma criatura inimiga"],aoe3:["Tempestade","☄️",6,"3 de dano nas criaturas inimigas"]};
+const L90_AF={fo:["pre","ping1","fur","ren","dmg2","dmg3","dmg4","aoe3"],ag:["draw1","frz","gua","pel","draw2","root","aoe2"],na:["cur2","cur3","rally1","gua","pel","buff2","heal5","heal6"],so:["dre","sum2","slay","fur","kill","pact","aoe2"],lu:["esc","cur2","voa","ben","shield","heal5","cdmg5"]};
+const L90_RAR=[["c",.55],["u",.3],["r",.12],["l",.03]],L90_SLOT={c:1,u:2,r:2,l:3},L90_RBON={c:0,u:1,r:2,l:3};
+const L90_EMO={fo:{c:["🐉","🦎","👹","😈","🦂","🦁","🐂","🦏","🐗","🧌","🦅","🐲"],s:["🔥","☄️","💥","🌋","🧨"]},ag:{c:["🐙","🦈","🐊","🐳","🦭","🐢","🦀","🐡","🦞","🐬","🐋","🦦"],s:["🌊","❄️","🧊","💧","🌀"]},
+ na:{c:["🦌","🐻","🦉","🐍","🦍","🐘","🦊","🐝","🦋","🐸","🦔","🐆"],s:["🌿","🍄","🌪️","🌱","🍃"]},so:{c:["🦇","👻","💀","🕷️","🧟","🧛","🐀","🦑","👁️","🐺","🦂","🥷"],s:["🕸️","⚰️","🌑","🔮","🩸"]},lu:{c:["🦄","🕊️","🦢","🦚","🦅","🧚","🧝","🤺","🐎","🦁","👼","🐓"],s:["✨","⚡","🌞","💫","🔆"]}};
+const L90_EMOK=new Set([].concat(...Object.values(L90_EMO).map(x=>x.c.concat(x.s))));
+const L90_NM={c:["Sentinela","Colosso","Titã","Espectro","Quimera","Caçador","Arauto","Golem","Serpe","Lorde","Fera","Vigia","Campeão","Druida","Ceifador","Behemoth"],
+ s:["Explosão","Lâmina","Chuva","Toque","Selo","Furacão","Raio","Prisão","Bênção","Maldição","Pulso","Véu"],
+ fo:["de Brasa","Ardente","das Cinzas","do Vulcão","Infernal","de Magma","Rubro"],ag:["das Marés","Abissal","do Gelo","Glacial","das Profundezas","Cristalino","Tempestuoso"],na:["do Bosque","Ancestral","das Raízes","Selvagem","de Musgo","da Floresta","Verdejante"],so:["Sombrio","do Abismo","Noturno","Profano","das Trevas","Maldito","Espectral"],lu:["Celeste","Radiante","Dourado","Sagrado","da Aurora","Solar","Divino"]};
+const L90_PAL={fo:[["#1d0505","#6e1608","#ff7a2a","#ffd27a"],["#14060f","#561024","#ff4d2e","#ffb36b"],["#220a02","#7c3200","#ffa62b","#fff0a8"]],ag:[["#020c1f","#0b3e74","#38b6ff","#c9f3ff"],["#03141a","#0b5560","#3fe0d0","#d8fffb"],["#060a24","#22306e","#6ea0ff","#e4ecff"]],
+ na:[["#04140a","#14502a","#62d26f","#e4ffcf"],["#0d1405","#3d5a12","#a8d64a","#f6ffd2"],["#031210","#0d4d3d","#44d4a0","#d4fff0"]],so:[["#07040d","#2b1046","#a64dff","#e8cfff"],["#0a0306","#3d0a1f","#ff3d7f","#ffd0e0"],["#030306","#1b1b2e","#7a7aff","#d8d8ff"]],
+ lu:[["#1a1405","#6b5212","#ffd54a","#fffbe0"],["#0e1426","#5a6fa8","#ffe08a","#ffffff"],["#1f0f10","#8a4f2a","#ffc27a","#fff3df"]]};
+function l90S(){if(!S.l90||typeof S.l90!=="object")S.l90={};const X=S.l90;if(!X.sub)X.sub="vit";if(!X.f)X.f="all";if(!X.o)X.o="new";if(!X.mf)X.mf="all";if(!X.prn||X.prn.d!==S.day)X.prn={d:S.day,n:0};return X}
+function l90Uid(){try{const s=l43Sess();return s&&s.uid||""}catch(e){return ""}}
+function l90Rng(s){s=s|0;return function(){s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function l90Txt(tp,kw,ru){if(tp==="s")return L90_SP[kw]?L90_SP[kw][3]:"";return (kw||"").split(" ").filter(k=>L90_RP[k]).map(k=>L90_RP[k][4]).join(" · ")}
+function l90Clean(s,n){return String(s||"").replace(/[<>&"'`\\]/g,"").replace(/\s+/g," ").trim().slice(0,n||26)}
+/* ---------- desenho aleatório (cenário em SVG + criatura) ---------- */
+function l90Svg(seed,el,tp){const r=l90Rng(seed),pk=a=>a[Math.floor(r()*a.length)],P=pk(L90_PAL[el]||L90_PAL.fo),f=v=>v.toFixed(1);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".75" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[0]}"/></linearGradient><radialGradient id="a" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${P[3]}" stop-opacity=".9"/><stop offset=".45" stop-color="${P[2]}" stop-opacity=".4"/><stop offset="1" stop-color="${P[2]}" stop-opacity="0"/></radialGradient><radialGradient id="v" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient><radialGradient id="m" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${P[3]}"/><stop offset=".6" stop-color="${P[3]}" stop-opacity=".5"/><stop offset="1" stop-color="${P[3]}" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#g)"/>`;
+ const ns=10+Math.floor(r()*40);for(let i=0;i<ns;i++)s+=`<circle cx="${f(r()*300)}" cy="${f(r()*110)}" r="${f(.4+r()*1.1)}" fill="#fff" opacity="${f(.25+r()*.6)}"/>`;
+ const mx=25+r()*250,my=22+r()*40,mr=9+r()*18;s+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(mr*2.6)}" fill="url(#m)" opacity=".55"/><circle cx="${f(mx)}" cy="${f(my)}" r="${f(mr)}" fill="${P[3]}" opacity=".9"/>`;
+ if(r()<.5)s+=`<circle cx="${f(mx+mr*.45)}" cy="${f(my-mr*.2)}" r="${f(mr*.85)}" fill="${P[0]}" opacity=".85"/>`;
+ const sc=Math.floor(r()*6),dk=(o)=>`fill="${P[0]}" opacity="${o}"`;
+ const ridge=(base,amp,n,o)=>{let p=`M0 200 L0 ${f(base)}`;for(let i=1;i<=n;i++)p+=` L${f(i*300/n)} ${f(base-r()*amp)}`;return `<path d="${p} L300 200Z" ${dk(o)}/>`};
+ if(sc===0){s+=ridge(125,55,7,.55)+ridge(150,40,9,.8)}
+ else if(sc===1){s+=ridge(150,20,6,.6);for(let i=0;i<14;i++){const x=r()*300,h=30+r()*55,b=165+r()*20,w=h*.32;s+=`<path d="M${f(x)} ${f(b-h)} L${f(x+w)} ${f(b)} L${f(x-w)} ${f(b)}Z" ${dk(f(.65+r()*.3))}/>`}}
+ else if(sc===2){s+=ridge(132,18,5,.5);for(let k=0;k<4;k++){const y=150+k*13;let p=`M0 ${y}`;for(let x=0;x<=300;x+=30)p+=` Q${x+15} ${f(y-6-r()*5)} ${x+30} ${y}`;s+=`<path d="${p} L300 200 L0 200Z" fill="${k%2?P[1]:P[0]}" opacity="${f(.55+k*.12)}"/>`}}
+ else if(sc===3){s+=ridge(150,25,6,.6);for(let i=0;i<5;i++){const x=20+i*62+r()*20,h=40+r()*60,w=12+r()*8;s+=`<rect x="${f(x)}" y="${f(175-h)}" width="${f(w)}" height="${f(h)}" ${dk(".8")}/><rect x="${f(x-4)}" y="${f(171-h)}" width="${f(w+8)}" height="6" ${dk(".85")}/>`}}
+ else if(sc===4){s+=ridge(155,22,8,.65);for(let i=0;i<9;i++){const x=r()*300,h=25+r()*55,w=6+r()*10,b=180;s+=`<path d="M${f(x)} ${f(b-h)} L${f(x+w)} ${f(b-h*.45)} L${f(x+w*.6)} ${b} L${f(x-w*.6)} ${b} L${f(x-w)} ${f(b-h*.45)}Z" fill="${P[2]}" opacity="${f(.35+r()*.35)}"/>`}}
+ else{s+=`<path d="M0 0 H300 V200 H262 C262 110 220 52 150 52 C80 52 38 110 38 200 H0Z" ${dk(".88")}/>`}
+ s+=`<ellipse cx="150" cy="178" rx="120" ry="20" fill="#000" opacity=".45"/><ellipse cx="150" cy="108" rx="${f(88+r()*30)}" ry="${f(66+r()*18)}" fill="url(#a)"/>`;
+ const rc=40+r()*16;s+=`<g fill="none" stroke="${P[3]}" opacity=".5"><circle cx="150" cy="110" r="${f(rc)}" stroke-dasharray="3 5"/><circle cx="150" cy="110" r="${f(rc+9)}" stroke-width=".7"/>`;const nr=6+Math.floor(r()*6);for(let i=0;i<nr;i++){const a=i/nr*Math.PI*2,x=150+Math.cos(a)*(rc+4.5),y=110+Math.sin(a)*(rc+4.5);s+=`<path d="M${f(x-2)} ${f(y-2)} L${f(x+2)} ${f(y+2)} M${f(x+2)} ${f(y-2)} L${f(x-2)} ${f(y+2)}"/>`}s+=`</g>`;
+ const np=12+Math.floor(r()*14);for(let i=0;i<np;i++){const x=r()*300,y=30+r()*160,z=1+r()*3;
+  if(el==="fo")s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(z*.8)}" fill="${P[3]}" opacity="${f(.4+r()*.5)}"/>`;
+  else if(el==="ag")s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(z*1.3)}" fill="none" stroke="${P[3]}" opacity="${f(.3+r()*.4)}"/>`;
+  else if(el==="na")s+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(z*1.6)}" ry="${f(z*.7)}" transform="rotate(${Math.floor(r()*180)} ${f(x)} ${f(y)})" fill="${P[2]}" opacity="${f(.4+r()*.4)}"/>`;
+  else if(el==="so")s+=`<path d="M${f(x)} ${f(y)} q ${f(6+r()*10)} -${f(4+r()*8)} ${f(14+r()*12)} 0" stroke="${P[3]}" fill="none" opacity="${f(.25+r()*.35)}"/>`;
+  else s+=`<path d="M${f(x)} ${f(y-z*2)} L${f(x+z*.6)} ${f(y)} L${f(x)} ${f(y+z*2)} L${f(x-z*.6)} ${f(y)}Z" fill="${P[3]}" opacity="${f(.4+r()*.5)}"/>`}
+ if(tp==="s")s+=`<g stroke="${P[3]}" opacity=".35">${Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2;return `<path d="M150 110 L${f(150+Math.cos(a)*170)} ${f(110+Math.sin(a)*170)}"/>`}).join("")}</g>`;
+ return s+`<rect width="300" height="200" fill="url(#v)"/></svg>`}
+function l90Url(seed,el,tp){return `url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(l90Svg(seed,el,tp))}')`}
+function l90Flip(seed){return (seed>>>3)%2?-1:1}
+function l90CssFlush(){let st=document.getElementById("l90-art");if(!st){st=document.createElement("style");st.id="l90-art";document.head.appendChild(st)}st.textContent=Object.values(L90.css).join("\n")}
+/* ---------- registro das cartas dos jogadores no jogo ---------- */
+function l90Reg(r,noFlush){try{const id=String(r.id||"");if(!/^u\d+$/.test(id))return;if(!MA_EL[r.el]||!/^[cs]$/.test(r.tipo)||!MA_RAR[r.rar]||r.rar==="x")return;
+  const kw=r.tipo==="s"?(L90_SP[r.kw]?r.kw:"dmg2"):String(r.kw||"").split(" ").filter(k=>L90_RP[k]).join(" ");
+  const emo=L90_EMOK.has(r.emoji)?r.emoji:(r.tipo==="s"?"✨":"🐲");
+  const arr=[id,l90Clean(r.nome)||"Carta",r.el,r.tipo,clamp(r.custo|0,0,10),r.tipo==="s"?0:clamp(r.atk|0,0,14),r.tipo==="s"?0:clamp(r.hp|0,1,16),kw,emo,l90Txt(r.tipo,kw),r.rar,(r.arte|0)||1,l90Clean(r.nick,16),l90Clean(r.loja,28),String(r.criador||"")];
+  if(MA_ID[id]){const a=MA_ID[id];arr.forEach((v,i)=>a[i]=v)}else{MA_C.push(arr);MA_ID[id]=arr;if(!MA_POOL.includes(id))MA_POOL.push(id)}
+  L90.css[id]=`.l90-a-${id}{background-image:${l90Url(arr[11],arr[2],arr[3])}!important}`;if(!noFlush)l90CssFlush()}catch(e){console.error("L90 reg",e)}}
+function l90Cache(){try{const a=JSON.parse(localStorage.getItem(L90_CK)||"[]");if(Array.isArray(a)){a.forEach(r=>l90Reg(r,1));l90CssFlush()}}catch(e){}}
+async function l90Cards(force){if(L90.cbusy)return;if(!force&&Date.now()-L90.ct<120000)return;L90.cbusy=1;
+ try{const r=await l43Fetch("/rest/v1/cg_carta?select=id,nome,el,tipo,custo,atk,hp,kw,emoji,rar,arte,nick,loja,criador&id=not.is.null&order=num.asc&limit=2000");if(Array.isArray(r)){r.forEach(x=>l90Reg(x,1));l90CssFlush();try{localStorage.setItem(L90_CK,JSON.stringify(r))}catch(e){}}L90.ct=Date.now()}catch(e){}finally{L90.cbusy=0}}
+l90Cache();
+/* cartas autorais: desenho próprio na carta e na mesa */
+{const _c=maCard;maCard=function(id){let h=_c.apply(this,arguments);try{const c=MA_ID[id];if(!c||!/^u\d+$/.test(id))return h;
+  const st=id==="u0"?` style="background-image:${l90Url(c[11],c[2],c[3])};--fl:${l90Flip(c[11])}"`:` style="--fl:${l90Flip(c[11])}"`;
+  h=h.replace(`<div class="mc-art"><span>${c[8]}</span></div>`,`<div class="mc-art l90-art l90-a-${id}"${st} role="img" aria-label="${esc(c[1])}"><span>${c[8]}</span></div>`);
+  h=h.replace('class="mc-card ','class="mc-card l90-cc ');return h.replace(/<\/button>$/,`<i class="l90-qb" title="Carta criada por ${esc(c[12]||"um jogador")}">✒️</i></button>`)}catch(e){return h}}}
+{const _u=maUnitH;maUnitH=function(u){const h=_u.apply(this,arguments);try{const c=u&&MA_ID[u.id];if(!c||!/^u\d+$/.test(u.id))return h;return h.replace(`<div class="mc-uf"><span class="mc-ua">${c[8]}</span></div>`,`<div class="mc-uf l90-uf l90-a-${u.id}" style="--fl:${l90Flip(c[11])}"><span class="mc-ua">${c[8]}</span></div>`)}catch(e){return h}}}
+/* ---------- servidor ---------- */
+async function l90Rpc(fn,b){const s=await l43Tok();if(!s)throw new Error("Entre na sua conta da nuvem (Sistema) para usar a loja.");return l43Fetch("/rest/v1/rpc/"+fn,{m:"POST",tok:s.at,b:b||{}})}
+function l90Err(e){if(e&&e.net)return "Sem conexão com a internet agora.";return String(e&&e.message||"Algo deu errado.")}
+async function l90Load(force){if(L90.busy)return;if(!force&&Date.now()-L90.t<20000)return;L90.busy=1;L90.err="";
+ try{const [lj,an]=await Promise.all([l43Fetch("/rest/v1/cg_loja?select=user_id,nick,nome,estilo,vendas,faturado,criada_at&order=vendas.desc,criada_at.asc&limit=200"),l43Fetch("/rest/v1/cg_anuncio?select=id,vendedor,nick,loja,carta,preco,criada_at&status=eq.ativo&order=criada_at.desc&limit=400")]);
+  L90.lojas=lj||[];L90.anu=an||[];const u=l90Uid();
+  if(u){try{L90.minhas=await l43Fetch("/rest/v1/cg_anuncio?select=id,carta,preco,status,comprador_nick,criada_at,vendido_at&vendedor=eq."+u+"&status=neq.cancelado&order=criada_at.desc&limit=60")||[]}catch(e){}}
+  if((L90.anu||[]).some(a=>!MA_ID[a.carta]))await l90Cards(true);L90.t=Date.now()}
+ catch(e){L90.err=l90Err(e)}finally{L90.busy=0}if(V==="cards")R(1)}
+async function l90Receber(){if(!l90Uid()||Date.now()-L90.rt<30000)return;L90.rt=Date.now();
+ try{const r=await l90Rpc("cg_receber",{});if(!Array.isArray(r)||!r.length)return;const z=l86Z();let tot=0;
+  r.forEach(x=>{if(z&&Date.parse(x.criada_at)<=z)return;const v=+x.preco||0;tot+=v;const c=MA_ID[x.carta];log(`🏪 Sua loja vendeu ${c?c[1]:"uma carta"} para ${l90Clean(x.comprador_nick,16)||"um jogador"}: +${M(v)}.`)});
+  if(tot>0){S.money+=tot;toast(`🏪 Vendas da sua loja: +${M(tot)}`);try{save()}catch(e){}if(V==="cards")R(1)}}catch(e){}}
+setTimeout(()=>{l90Cards(true);l90Receber()},2500);
+setInterval(()=>{try{if(document.hidden)return;l90Receber();if(V==="cards"){l90Cards();const t=MAS().tab;if(t==="mlj")l90Load()}}catch(e){}},45000);
+function l90MyShop(){const u=l90Uid();return u?L90.lojas.find(x=>x.user_id===u):null}
+/* ---------- ações: loja ---------- */
+A.l90Tab=function(){MAS().tab="mlj";l90Load(true)};
+A.l90Sub=function(k){l90S().sub=k;if(k!=="fg")l90Load()};
+A.l90F=function(f){l90S().f=f};A.l90O=function(o){l90S().o=o};A.l90Lj=function(u){const X=l90S();X.lj=X.lj===u?"":u};
+A.l90MF=function(f){l90S().mf=f};A.l90Est=function(i){l90S().est=+i};
+A.l90Abrir=async function(){const X=l90S(),my=l90MyShop();if(!l90Uid())return toast("Entre na sua conta da nuvem (Sistema) para abrir uma loja.");
+ const nm=l90Clean(X.nome||(my&&my.nome)||"",28);if(nm.length<3)return toast("Dê um nome à loja (3 a 28 letras).");
+ if(!my){if(!await uiConfirm(`Abrir a loja "${nm}" por ${M(L90_LOJA)}?\n\nCom loja você vende cartas para os outros jogadores e libera a ⚒️ Forja para criar suas próprias cartas.`))return;if(S.money<L90_LOJA)return toast("Faltam "+M(L90_LOJA-S.money)+".")}
+ try{await l90Rpc("cg_loja_abrir",{p_nome:nm,p_estilo:X.est|0});if(!my){S.money-=L90_LOJA;log(`🏪 Você abriu a loja de cartas "${nm}".`);toast("🏪 Loja aberta! Coloque cartas na vitrine.")}else toast("✅ Fachada atualizada.");X.edit=0}catch(e){return toast("⚠️ "+l90Err(e))}await l90Load(true)};
+A.l90Edit=function(){const X=l90S(),my=l90MyShop();X.edit=X.edit?0:1;if(my){X.nome=my.nome;X.est=my.estilo|0}};
+A.l90Pick=function(id){const X=l90S();X.sel=X.sel===id?"":id;if(X.sel)X.pr=maPrice(id)};
+A.l90Pr=function(k){const X=l90S();if(!X.sel)return;const b=maPrice(X.sel);X.pr=Math.max(100,Math.round(b*(+k)/10000)*100)};
+A.l90Vender=async function(){const X=l90S(),G=MAS(),id=X.sel,c=MA_ID[id];if(!c)return toast("Escolha uma carta.");if(!(G.col[id]>0))return toast("Você não tem essa carta.");
+ const p=Math.round(+X.pr||0);if(!(p>=100))return toast("Preço mínimo: R$ 100.");if(p>1e10)return toast("Preço máximo: R$ 10 bi.");
+ if(!await uiConfirm(`Colocar ${c[1]} na vitrine por ${M(p)}?\n\nA carta sai da sua coleção agora. Quando alguém comprar, o dinheiro cai na sua conta. Você pode retirar a carta enquanto ninguém comprar.`))return;
+ try{await l90Rpc("cg_anunciar",{p_carta:id,p_preco:p});G.col[id]--;while(maInDeck(id)>G.col[id])G.cus.splice(G.cus.indexOf(id),1);if(G.deck==="cus"&&!maDeckOk())G.deck="fen";X.sel="";toast(`🏷️ ${c[1]} está na vitrine por ${M(p)}.`)}catch(e){return toast("⚠️ "+l90Err(e))}await l90Load(true)};
+A.l90Tirar=async function(aid){const a=L90.minhas.find(x=>String(x.id)===String(aid));if(!a)return;try{const c=await l90Rpc("cg_cancelar",{p_id:+aid});const G=MAS();G.col[c]=(G.col[c]||0)+1;toast("↩️ Carta de volta à coleção.")}catch(e){toast("⚠️ "+l90Err(e))}await l90Load(true)};
+A.l90Comprar=async function(aid){const a=L90.anu.find(x=>String(x.id)===String(aid));if(!a)return toast("Esse anúncio não existe mais.");const c=MA_ID[a.carta];if(!c)return toast("Carta desconhecida. Tente de novo em instantes.");
+ if(!l90Uid())return toast("Entre na sua conta da nuvem (Sistema) para comprar.");if(a.vendedor===l90Uid())return toast("Essa carta é da sua loja.");const p=+a.preco;if(S.money<p)return toast("Faltam "+M(p-S.money)+".");
+ if(!await uiConfirm(`Comprar ${c[1]} (${MA_RAR[c[10]][0]}) da loja "${l90Clean(a.loja,28)}" por ${M(p)}?`))return;
+ try{await l90Rpc("cg_comprar",{p_id:+aid});if(!pay(p))return;const G=MAS();G.col[a.carta]=(G.col[a.carta]||0)+1;log(`🃏 Você comprou ${c[1]} na loja "${l90Clean(a.loja,28)}" por ${M(p)}.`);toast(`🃏 ${c[1]} entrou na sua coleção.`)}catch(e){toast("⚠️ "+l90Err(e))}await l90Load(true)};
+A.l90Prensa=async function(id){const X=l90S(),c=MA_ID[id];if(!c||c[14]!==l90Uid())return toast("Só o criador imprime cópias dessa carta.");if(X.prn.n>=L90_PRN)return toast(`A prensa imprime ${L90_PRN} cópias por dia. Volte amanhã.`);
+ const p=MA_RAR[c[10]][2];if(!await uiConfirm(`Imprimir 1 cópia de ${c[1]} por ${M(p)}?\n\n(${X.prn.n}/${L90_PRN} cópias hoje)`))return;if(!pay(p))return;const G=MAS();G.col[id]=(G.col[id]||0)+1;X.prn.n++;toast(`🖨️ 1 cópia de ${c[1]} impressa.`)};
+/* ---------- Forja ---------- */
+function l90RollRar(r){const x=r();let a=0;for(const [k,p] of L90_RAR){a+=p;if(x<a)return k}return "c"}
+function l90Pool(F){if(F.tp==="s")return Object.keys(L90_SP);return Object.keys(L90_RP).filter(k=>L90_RP[k][3]<=F.cu).concat(Object.keys(L90_RB))}
+function l90PickRune(F,taken,r){let pool=l90Pool(F).filter(k=>!taken.includes(k));if(taken.includes("cur2"))pool=pool.filter(k=>k!=="cur3");if(taken.includes("cur3"))pool=pool.filter(k=>k!=="cur2");if(!pool.length)return null;
+ const af=L90_AF[F.el]||[];const w=pool.map(k=>(af.includes(k)?3:1)*(L90_RB[k]?1.3:1));let t=r()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){t-=w[i];if(t<=0)return pool[i]}return pool[pool.length-1]}
+function l90Stats(F){if(F.tp==="s"){const e=L90_SP[F.ru[0]&&F.ru[0].k]||L90_SP.dmg2;F.cu=Math.max(1,e[2]-(F.rar==="r"||F.rar==="l"?1:0));F.atk=0;F.hp=0;return}
+ const r=l90Rng(F.ss||1);let B=F.cu*2+1+L90_RBON[F.rar];F.ru.forEach(x=>{if(L90_RP[x.k])B-=L90_RP[x.k][2];else if(L90_RB[x.k])B-=1});
+ while(B<1&&F.ru.some(x=>L90_RP[x.k]&&!x.lk)){const i=F.ru.map(x=>L90_RP[x.k]&&!x.lk).lastIndexOf(true);B+=L90_RP[F.ru[i].k][2];F.ru.splice(i,1)}
+ B=Math.max(1,B);let atk=Math.round(B*(.3+.4*r()));let hp=B-atk;if(hp<1){hp=1;atk=Math.max(0,B-1)}
+ F.ru.forEach(x=>{const b=L90_RB[x.k];if(b){atk+=b[2];hp+=b[3]}});atk=clamp(atk,0,12);hp=clamp(hp,1,14);while(atk+hp>F.cu*2+9){if(hp>atk&&hp>1)hp--;else atk--}F.atk=atk;F.hp=hp}
+function l90Name(F,r){const nn=L90_NM[F.tp==="s"?"s":"c"],sf=L90_NM[F.el];return l90Clean(nn[Math.floor(r()*nn.length)]+" "+sf[Math.floor(r()*sf.length)],26)}
+function l90Roll(F){const r=l90Rng((Math.random()*2**31)|0);if(!F.rlk)F.rar=l90RollRar(r);const n=F.tp==="s"?1:L90_SLOT[F.rar];
+ const keep=(F.ru||[]).filter(x=>x.lk).slice(0,n),taken=keep.map(x=>x.k);const out=keep.slice();while(out.length<n){const k=l90PickRune(F,taken,r);if(!k)break;taken.push(k);out.push({k,lk:0})}F.ru=out;
+ if(!F.alk){F.seed=1+((r()*2**30)|0);const E=L90_EMO[F.el][F.tp];F.emo=E[Math.floor(r()*E.length)]}if(!F.nlk)F.nome=l90Name(F,r);F.ss=1+((r()*2**30)|0);F.n=(F.n||0)+1;l90Stats(F)}
+function l90F(){const X=l90S();if(!X.fg||typeof X.fg!=="object")X.fg={tp:"c",el:"fo",cu:3};return X.fg}
+function l90Locks(F){return (F.ru||[]).filter(x=>x.lk).length+(F.rlk?1:0)+(F.alk?1:0)}
+function l90RollCost(F){return F.n?L90_ROLL*(1+l90Locks(F)):L90_ROLL}
+A.l90FTp=function(t){const F=l90F();if(F.n)return toast("Comece de novo para trocar o tipo.");F.tp=t==="s"?"s":"c"};
+A.l90FEl=function(e){const F=l90F();if(F.n)return toast("Comece de novo para trocar o elemento.");if(MA_EL[e])F.el=e};
+A.l90FCu=function(d){const F=l90F();if(F.n)return toast("Comece de novo para trocar a mana.");F.cu=clamp((F.cu|0)+(d==="+"?1:-1),1,8)};
+A.l90FRoll=function(){const F=l90F(),c=l90RollCost(F);if(!pay(c))return;l90Roll(F)};
+A.l90FLk=function(i){const F=l90F();if(i==="r")F.rlk=F.rlk?0:1;else if(i==="a")F.alk=F.alk?0:1;else if(i==="n")F.nlk=F.nlk?0:1;else{const x=F.ru&&F.ru[+i];if(x)x.lk=x.lk?0:1}};
+A.l90FArt=function(){const F=l90F();if(!F.n)return;if(!pay(L90_ART))return;F.seed=1+((Math.random()*2**30)|0);const E=L90_EMO[F.el][F.tp];F.emo=E[Math.floor(Math.random()*E.length)]};
+A.l90FNome=async function(){const F=l90F();if(!F.n)return;const v=await uiPrompt("Nome da carta (3 a 26 letras):",F.nome);if(v==null)return;const n=l90Clean(v,26);if(n.length<3)return toast("Nome muito curto.");F.nome=n;F.nlk=1};
+A.l90FNovo=async function(){const X=l90S();if(X.fg&&X.fg.n&&!await uiConfirm("Descartar a carta da bigorna e começar de novo?"))return;X.fg={tp:X.fg&&X.fg.tp||"c",el:X.fg&&X.fg.el||"fo",cu:X.fg&&X.fg.cu||3}};
+A.l90Forjar=async function(){const F=l90F();if(!F.n)return;if(!l90MyShop())return toast("Só quem tem loja pode forjar cartas.");const cost=L90_FORJA[F.rar];
+ if(!await uiConfirm(`Forjar "${F.nome}" (${MA_RAR[F.rar][0]}) por ${M(cost)}?\n\nA carta entra no Card Game para todos os jogadores (pacotes, mercado e duelos) e você recebe 3 cópias. Só você pode imprimir mais cópias na Prensa da sua loja.`))return;
+ if(S.money<cost)return toast("Faltam "+M(cost-S.money)+".");const kw=F.tp==="s"?F.ru[0].k:F.ru.filter(x=>L90_RP[x.k]).map(x=>x.k).join(" ");
+ try{const id=await l90Rpc("cg_carta_criar",{p_nome:F.nome,p_el:F.el,p_tipo:F.tp,p_custo:F.cu,p_atk:F.atk,p_hp:F.hp,p_kw:kw,p_texto:l90Txt(F.tp,kw),p_emoji:F.emo,p_rar:F.rar,p_arte:F.seed,p_runas:F.ru.map(x=>x.k).join(" ")});
+  if(!id||!/^u\d+$/.test(id))throw new Error("O servidor não devolveu a carta.");S.money-=cost;const my=l90MyShop();
+  l90Reg({id,nome:F.nome,el:F.el,tipo:F.tp,custo:F.cu,atk:F.atk,hp:F.hp,kw,emoji:F.emo,rar:F.rar,arte:F.seed,nick:my&&my.nick,loja:my&&my.nome,criador:l90Uid()});
+  const G=MAS();G.col[id]=(G.col[id]||0)+3;log(`⚒️ Você forjou a carta ${F.nome} (${MA_RAR[F.rar][0]}).`);l90S().fg={tp:F.tp,el:F.el,cu:F.cu};L90.ct=0;
+  try{maPackShow(["forja","⚒️","Carta forjada!"],[id,id,id])}catch(e){toast("⚒️ Carta forjada!")}}catch(e){toast("⚠️ "+l90Err(e))}};
+/* ---------- telas ---------- */
+function l90Rar(c){return c?`<small class="l90-rr" style="color:${MA_RAR[c[10]][1]}">◆ ${MA_RAR[c[10]][0]}</small>`:""}
+function l90Facade(lj,cards,big){const E=L90_EST[(lj&&lj.estilo|0)%8]||L90_EST[0];const w=(cards||[]).slice(0,big?5:3);
+ return `<div class="l90-fac${big?" big":""}" style="--a:${E[0]};--b:${E[1]}"><div class="l90-sign"><b>${esc(lj?lj.nome:"Sua loja")}</b><small>${lj?"🃏 cartas · "+esc(lj.nick||""):"cartas mágicas"}</small></div><div class="l90-awn"></div><div class="l90-front"><div class="l90-win">${w.map(id=>MA_ID[id]?`<div class="l90-wc">${maCard(id,{})}</div>`:"").join("")||'<span class="l90-empty">vitrine vazia</span>'}<i class="l90-glare"></i></div><div class="l90-door"><i></i><em>${lj?"ABERTO":"EM BREVE"}</em></div></div><div class="l90-walk"></div></div>`}
+function l90Head(sub){const X=l90S();return `<div class="l90-sub">${[["vit","🛍️","Vitrine"],["minha","🏪","Minha loja"],["fg","⚒️","Forja"]].map(x=>`<button class="${sub===x[0]?"y":"s2"}" data-a="l90Sub" data-p="${x[0]}"><i>${x[1]}</i><span>${x[2]}</span></button>`).join("")}</div>`}
+function l90VitView(){const X=l90S(),f=X.f,o=X.o;
+ const street=L90.lojas.length?`<div class="l90-street">${L90.lojas.map(lj=>{const cs=L90.anu.filter(a=>a.vendedor===lj.user_id).map(a=>a.carta);return `<div role="button" tabindex="0" class="l90-shop${X.lj===lj.user_id?" on":""}" data-a="l90Lj" data-p="${lj.user_id}">${l90Facade(lj,cs)}<small>${cs.length} à venda · ${lj.vendas|0} vendas</small></div>`}).join("")}</div>`:`<p class="rpg-hint">Nenhuma loja aberta ainda. Seja o primeiro: abra a sua em 🏪 Minha loja.</p>`;
+ const fl=[["all","Todas"],["c","Comuns"],["u","Incomuns"],["r","Raras"],["l","Lendárias"],["aut","✒️ Autorais"]];
+ let list=L90.anu.filter(a=>{const c=MA_ID[a.carta];if(!c)return false;if(X.lj&&a.vendedor!==X.lj)return false;if(f==="aut")return /^u\d+$/.test(a.carta);return f==="all"||c[10]===f});
+ if(o==="lo")list.sort((a,b)=>a.preco-b.preco);else if(o==="hi")list.sort((a,b)=>b.preco-a.preco);
+ const me=l90Uid(),lj=X.lj&&L90.lojas.find(x=>x.user_id===X.lj);
+ const rows=[];for(let i=0;i<list.length;i+=3)rows.push(list.slice(i,i+3));
+ const shelf=rows.map(r=>`<div class="l90-shelf">${r.map(a=>{const c=MA_ID[a.carta],mk=maPrice(a.carta),own=a.vendedor===me;return `<div class="l90-slot"><div class="l90-cw">${maCard(a.carta,{})}</div><div class="l90-tag"><b>${l39S(+a.preco)}</b><small>${a.preco<mk*.9?"abaixo do mercado":a.preco>mk*1.5?"acima do mercado":"preço justo"}</small></div><small class="l90-from">${esc(l90Clean(a.loja,28))}</small>${own?`<button class="s2" disabled>Sua loja</button>`:B("Comprar","l90Comprar",a.id,"g",S.money<+a.preco)}</div>`}).join("")}</div><i class="l90-plank"></i>`).join("");
+ return `<div class="card l90-card"><div class="l90-h"><h2>🛍️ Rua dos Magos</h2>${B("🔄","l90Sub","vit","s2",L90.busy)}</div><p class="rpg-hint">Lojas dos jogadores. Toque numa loja para ver só as cartas dela.</p>${street}</div>
+ <div class="card l90-card l90-shop-in"><div class="l90-h"><h2>🃏 ${lj?esc(lj.nome):"Todas as vitrines"}</h2><small>${list.length} carta${list.length===1?"":"s"}</small></div>
+ <div class="mc-chips">${fl.map(x=>`<button class="${f===x[0]?"y":"s2"}" data-a="l90F" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>
+ <div class="mc-chips l90-ord">${[["new","🕒 Recentes"],["lo","⬇️ Menor preço"],["hi","⬆️ Maior preço"]].map(x=>`<button class="${o===x[0]?"y":"s2"}" data-a="l90O" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>
+ ${L90.err?`<p class="l90-err">⚠️ ${esc(L90.err)}</p>`:""}<div class="l90-cab">${shelf||`<p class="rpg-hint">${L90.busy?"Carregando as vitrines…":"Nenhuma carta à venda com esse filtro."}</p>`}</div></div>`}
+function l90MinhaView(){const X=l90S(),G=MAS(),my=l90MyShop(),u=l90Uid();
+ if(!u)return `<div class="card l90-card">${l90Facade(null,[],1)}<h2>🏪 Minha loja</h2><p class="rpg-hint">Para ter uma loja e vender cartas para os outros jogadores, entre na sua conta da nuvem em Sistema.</p></div>`;
+ if(!my||X.edit){const est=X.est|0;return `<div class="card l90-card">${l90Facade({nome:l90Clean(X.nome,28)||"Sua loja",estilo:est,nick:""},[],1)}<h2>${my?"🎨 Reformar fachada":"🏪 Abrir minha loja"}</h2>
+  <p class="rpg-hint">${my?"Troque o nome e a cor da fachada (grátis).":`Custa ${M(L90_LOJA)}. Com a loja você vende cartas da sua coleção para os outros jogadores pelo preço que quiser e libera a ⚒️ Forja de cartas.`}</p>
+  <label class="l90-lb">Nome da loja<input class="l90-in" maxlength="28" value="${esc(X.nome||(my&&my.nome)||"")}" oninput="S.l90.nome=this.value" placeholder="Ex.: Empório Arcano"></label>
+  <div class="l90-est">${L90_EST.map((e,i)=>`<button class="${est===i?"on":""}" style="--a:${e[0]};--b:${e[1]}" data-a="l90Est" data-p="${i}" title="${e[2]}"><i></i><small>${e[2]}</small></button>`).join("")}</div>
+  <div class="l90-row">${B(my?"✅ Salvar fachada":`🏪 Abrir loja · ${l39S(L90_LOJA)}`,"l90Abrir","","y",!my&&S.money<L90_LOJA)}${my?B("Cancelar","l90Edit","","s2"):""}</div></div>`}
+ const at=L90.minhas.filter(a=>a.status==="ativo"),sold=L90.minhas.filter(a=>a.status==="vendido");
+ const fl=[["all","Todas"],["c","Comuns"],["u","Incomuns"],["r","Raras"],["l","Lendárias"],["aut","✒️ Autorais"]],mf=X.mf;
+ const ids=Object.keys(G.col).filter(id=>G.col[id]>0&&MA_ID[id]&&id!=="coin"&&(mf==="all"||(mf==="aut"?/^u\d+$/.test(id):MA_ID[id][10]===mf))).sort((a,b)=>"lrucx".indexOf(MA_ID[a][10])-"lrucx".indexOf(MA_ID[b][10])||MA_ID[a][1].localeCompare(MA_ID[b][1]));
+ const sel=X.sel&&MA_ID[X.sel]&&(G.col[X.sel]>0)?X.sel:"";if(!sel)X.sel="";
+ const pick=`<div class="l90-pick">${ids.map(id=>`<div role="button" tabindex="0" class="l90-pc${sel===id?" on":""}" data-a="l90Pick" data-p="${id}"><div class="l90-cw sm">${maCard(id,{})}</div><b>×${G.col[id]}</b></div>`).join("")||'<p class="rpg-hint">Nenhuma carta com esse filtro.</p>'}</div>`;
+ const pform=sel?(()=>{const c=MA_ID[sel],mk=maPrice(sel);return `<div class="l90-sell"><div class="l90-cw">${maCard(sel,{})}</div><div class="l90-sf"><b>${esc(c[1])}</b>${l90Rar(c)}<small>Mercado hoje: ${l39S(mk)} · você tem ${G.col[sel]}</small>
+   <label class="l90-lb">Seu preço (R$)<input class="l90-in" type="number" inputmode="numeric" min="100" step="100" value="${Math.round(+X.pr||mk)}" oninput="S.l90.pr=+this.value"></label>
+   <div class="mc-chips">${[["80","−20%"],["100","Mercado"],["125","+25%"],["200","2×"]].map(x=>`<button class="s2" data-a="l90Pr" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>${B("🏷️ Colocar na vitrine","l90Vender","","y")}</div></div>`})():"";
+ const mineC=Object.keys(MA_ID).filter(id=>id!=="u0"&&/^u\d+$/.test(id)&&MA_ID[id][14]===u);
+ const prensa=mineC.length?`<div class="card l90-card l90-prensa"><h2>🖨️ Prensa da loja</h2><p class="rpg-hint">Só você imprime cópias das cartas que criou. Preço: o valor base da raridade. ${X.prn.n}/${L90_PRN} cópias hoje.</p><div class="l90-pl">${mineC.map(id=>{const c=MA_ID[id];return `<div class="l90-pli"><div class="l90-cw sm">${maCard(id,{})}</div><div><b>${esc(c[1])}</b>${l90Rar(c)}<small>Você tem ${G.col[id]||0}</small>${B("Imprimir "+l39S(MA_RAR[c[10]][2]),"l90Prensa",id,"g",X.prn.n>=L90_PRN||S.money<MA_RAR[c[10]][2])}</div></div>`}).join("")}</div></div>`:"";
+ return `<div class="card l90-card">${l90Facade(my,at.map(a=>a.carta),1)}<div class="l90-board"><div><small>Vendas</small><b>${my.vendas|0}</b></div><div><small>Faturado</small><b>${l39S(+my.faturado||0)}</b></div><div><small>Na vitrine</small><b>${at.length}/30</b></div></div><div class="l90-row">${B("🎨 Reformar fachada","l90Edit","","s2")}${B("⚒️ Ir para a Forja","l90Sub","fg","s2")}</div></div>
+ <div class="card l90-card"><h2>🏷️ Colocar carta à venda</h2><p class="rpg-hint">Escolha a carta e o preço. Ela sai da coleção e fica na vitrine para todos os jogadores.</p><div class="mc-chips">${fl.map(x=>`<button class="${mf===x[0]?"y":"s2"}" data-a="l90MF" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>${pick}${pform}</div>
+ <div class="card l90-card"><h2>🪟 Na sua vitrine</h2><div class="l90-cab mine">${at.length?`<div class="l90-shelf">${at.map(a=>`<div class="l90-slot"><div class="l90-cw">${maCard(a.carta,{})}</div><div class="l90-tag"><b>${l39S(+a.preco)}</b></div>${B("Retirar","l90Tirar",a.id,"s2")}</div>`).join("")}</div><i class="l90-plank"></i>`:'<p class="rpg-hint">Nada à venda ainda.</p>'}</div></div>
+ <div class="card l90-card"><h2>📒 Livro de vendas</h2><div class="l90-ledger">${sold.length?sold.map(a=>{const c=MA_ID[a.carta];return `<div><span>${c?c[8]+" "+esc(c[1]):esc(a.carta)}</span><small>${esc(l90Clean(a.comprador_nick,16)||"jogador")}</small><b>+${l39S(+a.preco)}</b></div>`}).join(""):'<p>Nenhuma venda ainda.</p>'}</div></div>${prensa}`}
+function l90FgView(){const F=l90F(),my=l90MyShop(),u=l90Uid();
+ if(!u||!my)return `<div class="card l90-card l90-forge"><div class="l90-anv"><span>⚒️</span></div><h2>⚒️ Forja Arcana</h2><p class="rpg-hint">Aqui você cria uma carta nova que entra no Card Game para todos os jogadores. <b>Só quem tem loja pode forjar.</b></p>${B(u?"🏪 Abrir minha loja":"Entre na conta em Sistema","l90Sub","minha","y",!u)}</div>`;
+ const X=l90S(),tp=F.tp,el=F.el;
+ const cfg=`<div class="l90-cfg"><div class="l90-seg">${[["c","🐲 Criatura"],["s","✨ Feitiço"]].map(x=>`<button class="${tp===x[0]?"y":"s2"}" data-a="l90FTp" data-p="${x[0]}"${F.n?" disabled":""}>${x[1]}</button>`).join("")}</div>
+  <div class="l90-els">${Object.keys(MA_EL).map(k=>`<button class="${el===k?"on":""}" style="--ec:${MA_EL[k][2]}" data-a="l90FEl" data-p="${k}"${F.n?" disabled":""}><i>${MA_EL[k][0]}</i><small>${MA_EL[k][1]}</small></button>`).join("")}</div>
+  ${tp==="c"?`<div class="l90-mana"><span>Mana</span>${B("−","l90FCu","-","s2",!!F.n||F.cu<=1)}<b>💧 ${F.cu}</b>${B("+","l90FCu","+","s2",!!F.n||F.cu>=8)}<small>Mais mana = mais força e poderes maiores</small></div>`:`<p class="rpg-hint">No feitiço a mana vem do poder sorteado (Rara e Lendária custam 1 a menos).</p>`}</div>`;
+ if(!F.n)return `${l90Head("fg")}<div class="card l90-card l90-forge"><div class="l90-anv"><span>⚒️</span></div><h2>⚒️ Forja Arcana</h2><p class="rpg-hint">Escolha o tipo, o elemento e a mana. Depois invoque as runas: a raridade, os poderes, os bônus, o nome e o desenho são sorteados. Tranque 🔒 o que gostar e role de novo o resto. Cada runa trancada encarece a próxima rolagem.</p>${cfg}
+  <div class="l90-rules"><div><b>Raridade</b><small>Comum 55% · Incomum 30% · Rara 12% · Lendária 3%</small></div><div><b>Runas</b><small>Comum 1 · Incomum 2 · Rara 2 · Lendária 3 (+força)</small></div><div><b>Forjar</b><small>${["c","u","r","l"].map(r=>MA_RAR[r][0]+" "+l39S(L90_FORJA[r])).join(" · ")}</small></div><div><b>Limite</b><small>${L90_DAY} cartas por dia · você ganha 3 cópias</small></div></div>
+  ${B(`🔮 Invocar runas · ${l39S(L90_ROLL)}`,"l90FRoll","","y",S.money<L90_ROLL)}</div>`;
+ const prev=[ "u0",F.nome,el,tp,F.cu,F.atk,F.hp,tp==="s"?F.ru[0].k:F.ru.filter(x=>L90_RP[x.k]).map(x=>x.k).join(" "),F.emo,"",F.rar,F.seed,my.nick,my.nome,u];prev[9]=l90Txt(tp,prev[7]);MA_ID.u0=prev;
+ const runes=F.ru.map((x,i)=>{const P=L90_RP[x.k],Bn=L90_RB[x.k],Sp=L90_SP[x.k],d=P||Bn||Sp;return `<button class="l90-rune${x.lk?" lk":""}${Bn?" bon":""}" data-a="l90FLk" data-p="${i}"><i>${d[1]}</i><b>${d[0]}</b><small>${P?P[4]:Bn?Bn[4]:Sp[3]}</small><em>${x.lk?"🔒":"🔓"}</em></button>`}).join("");
+ const rc=l90RollCost(F);
+ return `${l90Head("fg")}<div class="card l90-card l90-forge on"><div class="l90-fh"><h2>⚒️ Forja Arcana</h2><small>Rolagem ${F.n}</small></div>
+  <div class="l90-altar"><div class="l90-glow" style="--rc:${MA_RAR[F.rar][1]}"></div><div class="l90-big">${maCard("u0",{cls:" big"})}</div></div>
+  <div class="l90-locks"><button class="${F.rlk?"lk":""}" data-a="l90FLk" data-p="r"><span style="color:${MA_RAR[F.rar][1]}">◆ ${MA_RAR[F.rar][0]}</span><em>${F.rlk?"🔒":"🔓"}</em></button><button class="${F.alk?"lk":""}" data-a="l90FLk" data-p="a"><span>🎨 Desenho</span><em>${F.alk?"🔒":"🔓"}</em></button><button class="${F.nlk?"lk":""}" data-a="l90FLk" data-p="n"><span>✏️ Nome</span><em>${F.nlk?"🔒":"🔓"}</em></button></div>
+  <h3 class="l17-h3">Runas (poderes e bônus)</h3><div class="l90-runes">${runes}</div>
+  ${tp==="c"?`<div class="l90-st"><span>⚔️ Ataque <b>${F.atk}</b></span><span>❤️ Vida <b>${F.hp}</b></span><span>💧 Mana <b>${F.cu}</b></span></div>`:`<div class="l90-st"><span>💧 Mana <b>${F.cu}</b></span></div>`}
+  <div class="l90-row">${B(`🎲 Rolar de novo · ${l39S(rc)}`,"l90FRoll","","g",S.money<rc)}${B(`🎨 Novo desenho · ${l39S(L90_ART)}`,"l90FArt","","s2",S.money<L90_ART||!!F.alk)}</div>
+  <div class="l90-row">${B("✏️ Renomear","l90FNome","","s2")}${B("🗑️ Recomeçar","l90FNovo","","s2")}</div>
+  ${B(`⚒️ Forjar carta · ${l39S(L90_FORJA[F.rar])}`,"l90Forjar","","y l90-go",S.money<L90_FORJA[F.rar])}</div>`}
+function l90View(){const X=l90S();if(L90.t===0&&!L90.busy)setTimeout(()=>l90Load(true),0);
+ const sub=X.sub==="fg"?"fg":X.sub==="minha"?"minha":"vit";if(sub==="fg")return `<div class="l90">${l90FgView().replace(/^(?!<div class="l90-sub">)/,l90Head("fg"))}</div>`;
+ return `<div class="l90">${l90Head(sub)}${sub==="vit"?l90VitView():l90MinhaView()}</div>`}
+{const _v=VW.cards;VW.cards=function(){const G=MAS();let h;if(G.tab==="mlj"&&!G.g){G.tab="reg";try{h=_v.apply(this,arguments)}finally{G.tab="mlj"}}else h=_v.apply(this,arguments);
+ try{if(G.g)return h;const t=l74Cut(h,'<div class="l39-tabs mc-tabs');if(!t)return h;let tabs=t.s;
+  const btn=`<button class="${G.tab==="mlj"?"y":"s2"} l90-tab" data-a="l90Tab"><i>🏪</i><span>Minha Loja</span></button>`;
+  tabs=tabs.replace(/(<button[^>]*data-a="maTab" data-p="reg"[^>]*>)/,btn+"$1");if(!tabs.includes("l90-tab"))tabs=tabs.replace(/<\/div>$/,btn+"</div>");
+  if(G.tab==="mlj"){tabs=tabs.replace(/class="y( l71-tab)?" data-a="(maTab|l85MaTab)"/g,'class="s2$1" data-a="$2"');h=h.slice(0,t.i)+tabs+l90View()+(h.startsWith('<div class="l85-cg">')?"</div>":"")}
+  else h=h.slice(0,t.i)+tabs+h.slice(t.j)}catch(e){console.error("L90 cards",e)}return h}}
+/* regras */
+{const _r=maRules;maRules=function(){const h=_r.apply(this,arguments);return h.replace(/<\/div>$/,`<h3 class="l17-h3">🏪 Minha Loja e ⚒️ Forja</h3><ul class="l39-ul"><li>Abra sua loja (${l39S(L90_LOJA)}) e venda cartas para os outros jogadores pelo preço que quiser.</li><li>Na Vitrine você compra cartas das lojas dos outros jogadores, filtrando por raridade e preço.</li><li>Quem tem loja cria cartas na Forja: raridade, poderes, bônus, nome e desenho são sorteados. A carta entra no jogo para todos e o criador ganha 3 cópias. Só o criador imprime mais na Prensa.</li><li>Cartas criadas por jogadores têm o selo ✒️.</li></ul></div>`)}}
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 90"))L81_LOG.unshift(["Lote 90","10/12/2026","Card Game: Minha Loja e Forja de cartas",`CARD GAME › 🏪 MINHA LOJA (nova aba)
+- Vitrine: a Rua dos Magos mostra as lojas dos jogadores. Toque numa loja para ver as cartas dela, filtre por raridade (ou só cartas autorais) e ordene por preço.
+- Minha loja: abra sua loja por R$ 500 mil, escolha nome e cor da fachada e coloque cartas da sua coleção à venda pelo preço que quiser (até 30 na vitrine). Quando alguém compra, o dinheiro cai na sua conta, mesmo se você estiver fora.
+- Livro de vendas com quem comprou e quanto você ganhou.
+
+⚒️ FORJA (criar cartas)
+- Só quem tem loja pode criar cartas.
+- Escolha criatura ou feitiço, o elemento e a mana. Invoque as runas: raridade, poderes, bônus, nome e desenho saem aleatórios.
+- Tranque as runas que gostar e role de novo o resto. Cada elemento puxa poderes da sua natureza.
+- Ao forjar, a carta entra no Card Game para todos os jogadores (pacotes, mercado e duelos) e você ganha 3 cópias. Só o criador imprime mais cópias na Prensa da loja.
+- Até 3 cartas por dia. Cartas de jogadores têm o selo ✒️ e desenho próprio.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
