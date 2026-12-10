@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v97</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v98</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4382,6 +4382,78 @@ body.pc .l97-bg{grid-template-columns:1fr 1fr;align-items:start}
 @keyframes l97hl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #f1d68a,0 0 22px #f1d68a88}}
 .l97-map{max-width:640px;margin:10px auto 12px}
 @media (max-width:600px){.l97-td{padding-left:40px!important}.l97-tic{width:26px;height:26px;font-size:15px;left:8px;top:9px;border-radius:8px}}
+/* Lote 98 */
+/* ---------- Delegacia ---------- */
+.l98-del{background:linear-gradient(170deg,#0d1522,#070a10);border-color:#24406a}
+.l98-dp{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:-4px -4px 12px;border-radius:12px;background:linear-gradient(90deg,#0b2a5a,#123c7a 60%,#0b2a5a);border-bottom:3px solid #c9a24a}
+.l98-dp small{display:block;font-size:10px;letter-spacing:2px;color:#a9c4ec}.l98-dp b{display:block;font-size:18px;font-family:Georgia,serif;color:#fff}.l98-dp em{font-style:normal;font-size:11px;color:#ffd54a}
+.l98-dp>div:nth-child(2){flex:1}
+.l98-sir{display:flex;gap:4px}.l98-sir i{display:block;width:14px;height:14px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 12px #ff3b3b;animation:l98s 1s infinite}.l98-sir i+i{background:#3b8bff;box-shadow:0 0 12px #3b8bff;animation-delay:.5s}
+@keyframes l98s{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.l98-badge{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#f1d68a,#a8822c);color:#0b2a5a;font-size:22px;font-weight:900;box-shadow:0 0 0 3px #0b2a5a,0 0 0 4px #c9a24a}
+.l98-ficha{position:relative;background:#efe9da;color:#2a2418;border-radius:6px;padding:12px;box-shadow:0 8px 20px #000a;background-image:repeating-linear-gradient(0deg,transparent 0 23px,#d9cfb8 23px 24px);overflow:hidden}
+.l98-fh{display:flex;align-items:center;gap:8px;border-bottom:2px solid #2a2418;padding-bottom:6px;margin-bottom:8px}.l98-fh span{font-size:22px}.l98-fh div{flex:1}
+.l98-fh small{display:block;font-size:9px;letter-spacing:1.5px;color:#5a4a2a}.l98-fh b{font-family:"Courier New",monospace;font-size:16px;letter-spacing:2px}.l98-fh em{font-style:normal;font-family:monospace;font-size:11px;color:#7a2a1a}
+.l98-fb{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:start}
+.l98-mug{width:100px;height:125px;border:2px solid #2a2418;border-radius:3px}
+.l98-fb dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0;font-family:"Courier New",monospace;font-size:13px}
+.l98-fb dt{color:#6a5a3a;font-size:11px;text-transform:uppercase;align-self:center}.l98-fb dd{margin:0;font-weight:700;align-self:center}
+.l98-st{padding:1px 7px;border-radius:4px;color:#fff;font-size:12px}.l98-st.liv{background:#1f7a45}.l98-st.pre{background:#b3261e}
+.l98-heat{display:inline-block;width:70px;height:8px;border:1px solid #2a2418;border-radius:4px;vertical-align:middle;overflow:hidden}.l98-heat i{display:block;height:100%;background:linear-gradient(90deg,#e0a020,#b3261e)}
+.l98-ok{color:#1f7a45}
+.l98-stamp{position:absolute;right:10px;bottom:12px;transform:rotate(-12deg);border:3px solid;border-radius:6px;padding:3px 10px;font-family:"Courier New",monospace;font-weight:900;letter-spacing:2px;font-size:14px;opacity:.75}
+.l98-stamp.liv{color:#1f7a45}.l98-stamp.pre{color:#b3261e}
+.l98-h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a9c4ec;margin:14px 0 8px}
+.l98-gg{display:grid;gap:8px}
+.l98-gui{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#0e1a2a;border:1px solid #22385a;border-top:3px solid #3b8bff}
+.l98-gui.fi{border-top-color:#e0a020}.l98-gui.en{border-top-color:#2a9d68}.l98-gui.pr{border-top-color:#a96aff}
+.l98-gn{display:flex;gap:10px;align-items:flex-start}.l98-gn>span{font-size:22px;width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;background:#07101c}
+.l98-gn b{display:block;font-size:14px}.l98-gn small{display:block;font-size:11.5px;color:#a9b8c9}
+.l98-gui button{margin:auto 0 0;width:100%}
+@media (min-width:700px){.l98-gg{grid-template-columns:repeat(3,1fr)}}
+/* ---------- Caça ---------- */
+.l98-ca{padding:0;overflow:hidden}
+.l98-cah{position:relative}.l98-wd{display:block;width:100%;height:150px}
+.l98-cat{position:absolute;left:14px;bottom:12px;text-shadow:0 2px 6px #000}.l98-cat small{display:block;font-size:10px;letter-spacing:2px;color:#ffe2a8}.l98-cat b{font-size:20px}
+.l98-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}.l98-kp>div{background:#0f1a12;border:1px solid #24402a;border-radius:10px;padding:7px 8px;min-width:0}
+.l98-kp small{display:block;font-size:10px;color:var(--m)}.l98-kp b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l98-kp em{display:block;font-style:normal;font-size:10.5px;color:#9fe3b0}.l98-kp em.bad{color:#ff8a8a}
+.l98-ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.l98-an{display:flex;flex-direction:column;gap:6px;padding:9px;border-radius:14px;background:linear-gradient(180deg,var(--bg),#0b0f0c 75%);border:1px solid #ffffff18}
+.l98-an.risk{border-color:#c97a2a55}
+.l98-ani{position:relative;height:74px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 70%,#ffffff22,transparent 60%)}
+.l98-ani span{font-size:46px;filter:drop-shadow(0 6px 6px #0008)}
+.l98-rk{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:8px;background:#1f7a45;color:#fff}.l98-rk.r{background:#b3561e}
+.l98-an>b{font-size:15px}
+.l98-ch{position:relative;height:16px;border-radius:8px;background:#ffffff14;overflow:hidden}.l98-ch i{display:block;height:100%;background:linear-gradient(90deg,#2a9d68,#9be04a)}
+.l98-ch small{position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;font-weight:800;text-shadow:0 1px 2px #000}
+.l98-ar{display:flex;justify-content:space-between;font-size:11.5px;color:#cfd6df;gap:4px;flex-wrap:wrap}
+.l98-an button{margin:auto 0 0;width:100%}
+.l98-frz{background:linear-gradient(170deg,#0d1a24,#070c12);border-color:#2a4a6a}
+.l98-fz{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#0b1622;border:1px solid #1d3550;margin-bottom:6px}
+.l98-fz.vz{opacity:.55}.l98-fz>span{font-size:26px;text-align:center}.l98-fz b{font-size:14px}.l98-fz b i{font-style:normal;color:#9fe8ff}.l98-fz small{display:block;font-size:11px;color:var(--m)}
+.l98-fb2{display:flex;gap:5px}.l98-fb2 button{margin:0;padding:7px 10px}
+/* ---------- Imóveis ---------- */
+.l98-ph{width:72px!important;height:54px!important;padding:0!important;overflow:hidden;border-radius:10px!important;background:none!important;flex:none}
+.l98-ph svg{display:block;width:100%;height:100%}
+/* ---------- Criar Banco ---------- */
+.l98-bkn{background:linear-gradient(170deg,#0f1828,#070b12);border-color:#2b4a6e}
+.l98-bkhero{display:grid;gap:12px;align-items:center;margin-bottom:10px}
+.l98-fac{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:12px;border:1px solid #2b4a6e}
+.l98-bkhero small{display:block;font-size:10px;letter-spacing:2px;color:#8fb3d9}.l98-bkhero b{display:block;font-size:20px;font-family:Georgia,serif;color:#f1d68a}.l98-bkhero em{display:block;font-style:normal;font-size:13px;color:#cfe0f2;margin-top:4px}
+.l98-feat{list-style:none;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.l98-feat li{background:#0e1a2a;border:1px solid #1e3350;border-radius:12px;padding:10px;font-size:13px}
+.l98-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.l98-plan>div{background:#10243a;border:1px solid #2b4a6e;border-radius:10px;padding:7px 8px}
+.l98-plan small{display:block;font-size:10px;color:#8fb3d9}.l98-plan b{font-size:13.5px}
+.l98-bkh{background:linear-gradient(170deg,#0f1828,#070b12);border-color:#2b4a6e}
+.l98-bkic{width:120px!important;height:70px!important;font-size:0!important;flex:none}.l98-bkic svg{width:120px;height:70px;border-radius:8px}
+.l98-bkg{display:grid;gap:10px}
+.l98-bkg .l39-lb{display:flex!important;flex-direction:row!important;gap:6px}.l98-bkg .l39-lb button{margin:0;padding:8px 14px;min-width:0}
+body.pc .l98-bkg{grid-template-columns:1fr 1fr;align-items:start}body.pc .l98-bkg>.card{margin:0}
+@media (min-width:700px){.l98-bkhero{grid-template-columns:minmax(260px,420px) 1fr}}
+@media (max-width:600px){.l98-kp{grid-template-columns:repeat(2,1fr)}.l98-plan{grid-template-columns:repeat(2,1fr)}.l98-fb{grid-template-columns:84px 1fr}.l98-mug{width:84px;height:105px}.l98-fb dl{font-size:12px}.l98-ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* L98 imóveis: skyline realista atrás da carteira */
+.l33-hero{position:relative;overflow:hidden;background-image:linear-gradient(90deg,rgba(10,30,26,.96) 0%,rgba(10,30,26,.75) 45%,rgba(10,30,26,.35) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='xMaxYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23243b6b'/%3E%3Cstop offset='1' stop-color='%23e08a4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='100' fill='url(%23s)'/%3E%3Cg fill='%23121a2a'%3E%3Crect x='150' y='40' width='22' height='60'/%3E%3Crect x='176' y='22' width='18' height='78'/%3E%3Crect x='198' y='50' width='26' height='50'/%3E%3Crect x='228' y='12' width='20' height='88'/%3E%3Crect x='252' y='35' width='28' height='65'/%3E%3Crect x='284' y='28' width='16' height='72'/%3E%3Crect x='304' y='48' width='30' height='52'/%3E%3Crect x='338' y='18' width='22' height='82'/%3E%3Crect x='364' y='42' width='36' height='58'/%3E%3C/g%3E%3Cg fill='%23ffd27a' opacity='.8'%3E%3Crect x='180' y='30' width='3' height='3'/%3E%3Crect x='186' y='44' width='3' height='3'/%3E%3Crect x='232' y='20' width='3' height='3'/%3E%3Crect x='240' y='36' width='3' height='3'/%3E%3Crect x='232' y='58' width='3' height='3'/%3E%3Crect x='258' y='46' width='3' height='3'/%3E%3Crect x='270' y='62' width='3' height='3'/%3E%3Crect x='342' y='28' width='3' height='3'/%3E%3Crect x='350' y='50' width='3' height='3'/%3E%3Crect x='312' y='60' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 100%,auto 100%;background-position:center,right bottom;background-color:#0a1e1a;background-repeat:no-repeat,repeat-x}
+.l98-ph{border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14070,7 +14142,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v97"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v98"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18363,6 +18435,97 @@ TERRITÓRIO
 - Mapa da cidade com os 9 territórios (seu, rival ou bloqueado). Toque num bairro para ir até ele.
 ADMINISTRADOR
 - Botão para adicionar Ciência em Personagem e economia.`])}catch(e){}
+
+/* Lote 98: layouts novos de Criar Banco, Imóveis, Caça e Delegacia · suborno do Promotor custa ₵ 5 (CCoin) */
+
+/* =================== 1. DELEGACIA (realista) + Promotor em CCoin =================== */
+const L98_PROM=5;
+{const _p=A.delProm;A.delProm=async function(){if(delProt()>=.6)return toast("O promotor já está no máximo (60%).");
+ return l85ViaCC(L98_PROM,"Suborno do promotor (+20% de chance de escapar por 3 dias)",delPromCost(),()=>_p.call(A))}}
+function l98Nick(){try{return (typeof L44!=="undefined"&&L44.prof&&L44.prof.nick)||"Suspeito"}catch(e){return "Suspeito"}}
+function l98Mug(jail){const lines=Array.from({length:8},(_,i)=>`<line x1="0" x2="120" y1="${14+i*18}" y2="${14+i*18}" stroke="#2a3340" stroke-width="1"/><text x="3" y="${12+i*18}" font-size="7" fill="#4a5666">${(1.9-i*.1).toFixed(1)}</text>`).join("");
+ return `<svg viewBox="0 0 120 150" class="l98-mug" aria-hidden="true"><rect width="120" height="150" fill="#cfd5dc"/>${lines}<circle cx="60" cy="58" r="22" fill="#1b2027"/><path d="M22 150 Q24 96 60 92 Q96 96 98 150Z" fill="#1b2027"/>
+  <rect x="26" y="112" width="68" height="26" rx="2" fill="#0d1117"/><text x="60" y="123" font-size="8" fill="#e8edf3" text-anchor="middle" font-family="monospace">POLÍCIA CIVIL</text><text x="60" y="133" font-size="8" fill="#ffd54a" text-anchor="middle" font-family="monospace">CRM-${String(1000+((S.day||1)*37+(L17().del.c||0)*101)%9000)}</text>
+  ${jail?'<g opacity=".85">'+Array.from({length:6},(_,i)=>`<rect x="${6+i*20}" y="0" width="5" height="150" fill="#5a6270"/>`).join("")+"</g>":""}</svg>`}
+function l98DelCard(){const D=L17().del,p=delProt(),j=S.jail>0,heat=Math.max(0,Math.min(100,Math.round(S.heat||0)));
+ const status=j?`<b class="l98-st pre">PRESO</b>`:`<b class="l98-st liv">LIVRE</b>`;
+ const ficha=`<div class="l98-ficha"><div class="l98-fh"><span>🛡️</span><div><small>SECRETARIA DE SEGURANÇA PÚBLICA</small><b>FICHA CRIMINAL</b></div><em>BO nº ${String(20260000+(D.c||0)*13+(S.day||1)).slice(-8)}</em></div>
+  <div class="l98-fb">${l98Mug(j)}<dl>
+   <dt>Nome</dt><dd>${esc(l98Nick())}</dd><dt>Situação</dt><dd>${status}</dd>
+   <dt>${j?"Pena restante":"Prisões"}</dt><dd>${j?f(S.jail)+" s":(D.c||0)}</dd>
+   <dt>Procurado</dt><dd><span class="l98-heat"><i style="width:${heat}%"></i></span> ${heat}%</dd>
+   <dt>Promotor</dt><dd>${p?`<b class="l98-ok">${Math.round(p*100)}% de proteção</b> até o dia ${D.until}`:"sem acordo"}</dd></dl></div>
+  <div class="l98-stamp ${j?"pre":"liv"}">${j?"DETIDO":"SEM PENDÊNCIAS"}</div></div>`;
+ const g=(ic,t,desc,btn,cls)=>`<div class="l98-gui ${cls}"><div class="l98-gn"><span>${ic}</span><div><b>${t}</b><small>${desc}</small></div></div>${btn}</div>`;
+ const atend=`<div class="l98-at"><h3 class="l98-h3">🏢 Atendimento</h3><div class="l98-gg">
+  ${g("💸","Cartório · Fiança","Sai na hora e o procurado cai 30%.",B(j?"Pagar "+M(delBail()):"Você está livre","delBail","","y",!j||S.money<delBail()),"fi")}
+  ${g("🧹","Trabalho na cela","−20 de energia e a pena cai 40%.",B(j?"Trabalhar":"Você está livre","delEn","","g",!j||S.en<20),"en")}
+  ${g("⚖️","Gabinete do Promotor","Suborno: +20% de chance de escapar da próxima prisão (máx. 60%, dura 3 dias). Pago em CCoin.",B(p>=.6?"Máximo (60%)":"Subornar · "+l82C(L98_PROM),"delProm","","s2",p>=.6),"pr")}</div></div>`;
+ return `<div class="card l17-del l98-del"><div class="l98-dp"><div class="l98-sir"><i></i><i></i></div><div><small>POLÍCIA CIVIL DO ESTADO</small><b>13ª Delegacia de Polícia</b><em>Plantão 24 horas</em></div><span class="l98-badge">★</span></div>
+  ${ficha}${atend}<p class="rpg-hint">Sempre que for preso você vem direto para cá. Um advogado contratado nas Cidades deixa a fiança 30% mais barata.</p></div>`}
+{const _d=VW.del;VW.del=function(){let h=_d.apply(this,arguments);try{const L=L23(),t=L.cop.on?"pol":(L.dtab||"cela");if(t!=="cela"||h.indexOf("l17-del")<0)return h;
+ const X=l97Cards(h);if(!X)return h;const i=X.cards.findIndex(c=>c.indexOf('class="card l17-del')>=0);if(i<0)return h;X.cards[i]=l98DelCard();return X.pre+X.cards.join("")}catch(e){console.error("L98 del",e);return h}}}
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{document.querySelectorAll('#v [data-a="delProm"]').forEach(b=>{if(delProt()<.6)l85Vip(b,"Subornar",L98_PROM)})}catch(e){}return r}}
+
+/* =================== 2. CAÇA =================== */
+const L98_HN_IC=["🐇","🦆","🦌","🐗","🐻"],L98_HN_BG=["#2f5a2a","#2a4f5a","#4a5a2a","#5a3f2a","#3a2a22"];
+function l98Woods(){const tr=(x,s,c)=>`<g transform="translate(${x} ${120-s*60}) scale(${s})"><polygon points="0,60 14,20 28,60" fill="${c}"/><polygon points="3,40 14,0 25,40" fill="${c}"/><rect x="12" y="58" width="4" height="10" fill="#2a1a10"/></g>`;
+ const far=Array.from({length:14},(_,i)=>tr(i*30-6,.7+(i%3)*.08,"#1f3a2a")).join(""),near=Array.from({length:10},(_,i)=>tr(i*42-10,1+(i%2)*.15,"#12261a")).join("");
+ return `<svg viewBox="0 0 400 130" class="l98-wd" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="l98sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b26a"/><stop offset=".6" stop-color="#6a7f8a"/><stop offset="1" stop-color="#2a3a3a"/></linearGradient></defs>
+  <rect width="400" height="130" fill="url(#l98sky)"/><circle cx="320" cy="44" r="18" fill="#ffe2a8" opacity=".9"/><path d="M0 92 Q100 70 200 88 T400 84 V130 H0Z" fill="#2a4434"/>${far}<path d="M0 112 Q120 100 240 114 T400 108 V130 H0Z" fill="#183022"/>${near}</svg>`}
+VW.ca=function(){const w=g3(WEP,S.ew),bonus=w&&w[3]?w[3]:0,noW=!S.ew;let tot=0,qty=0;HN.forEach((h,i)=>{const n=S.ht[i]||0;qty+=n;tot+=n*(h[3]+h[4])/2});
+ const hero=`<div class="card l98-ca"><div class="l98-cah">${l98Woods()}<div class="l98-cat"><small>RESERVA DE CAÇA · MATA FECHADA</small><b>🦌 Temporada aberta</b></div></div>
+  <div class="l98-kp"><div><small>Arma equipada</small><b>${noW?"nenhuma":"🔫 "+esc(w[1])}</b>${noW?`<em class="bad">Compre na Loja</em>`:`<em>+${Math.round(bonus/2)}% de chance</em>`}</div><div><small>Caçadas</small><b>${(S.st&&S.st.hn)||0}</b></div><div><small>No freezer</small><b>${qty}</b><em>≈ ${M(tot)}</em></div><div><small>Energia</small><b>⚡ ${Math.round(S.en)}</b></div></div></div>`;
+ const an=HN.map((h,i)=>{const p=Math.min(.92,h[2]+bonus/200),pc=Math.round(p*100),risk=h[5]>0,lv=risk?(h[5]>=30?"Perigoso":h[5]>=10?"Arriscado":"Cuidado"):"Seguro";
+  return `<div class="l98-an${risk?" risk":""}" style="--bg:${L98_HN_BG[i]}"><div class="l98-ani"><span>${L98_HN_IC[i]}</span><em class="l98-rk ${risk?"r":""}">${lv}</em></div>
+   <b>${h[0]}</b><div class="l98-ch"><i style="width:${pc}%"></i><small>Chance ${pc}%</small></div>
+   <div class="l98-ar"><span>⚡ ${h[1]}</span><span>💰 ${M(h[3])}–${M(h[4])}</span></div>
+   ${B("🎯 Caçar","hunt",i,risk?"y":"g",noW||S.en<h[1])}</div>`}).join("");
+ const fr=HN.map((h,i)=>{const n=S.ht[i]||0;return `<div class="l98-fz${n?"":" vz"}"><span>${L98_HN_IC[i]}</span><div><b>${h[0]} <i>×${n}</i></b><small>≈ ${M((h[3]+h[4])/2)} cada · comer: fome +${h[6]}</small></div><div class="l98-fb2">${B("Vender","hsell",i,"g",!n)}${B("Comer","hcomer",i,"s2",!n)}</div></div>`}).join("");
+ return hero+`<div class="card"><h2>🎯 Animais da mata</h2><p class="rpg-hint">${noW?"⚠️ Você precisa de uma arma equipada (Loja). ":""}Armas mais fortes aumentam a chance. Animais grandes podem ferir você se a caçada falhar.</p><div class="l98-ag pcfull">${an}</div></div>
+  <div class="card l98-frz"><h2>🧊 Freezer · ${qty} caça${qty===1?"":"s"}</h2>${fr}</div>`};
+
+/* =================== 3. IMÓVEIS: foto ilustrada de cada imóvel =================== */
+function l98Bld(ic,hue){const c=`hsl(${hue},35%,42%)`,c2=`hsl(${hue},30%,30%)`,w="#ffe08a",sky=`<rect width="80" height="60" fill="hsl(${(hue+200)%360},40%,22%)"/><rect y="50" width="80" height="10" fill="#26382a"/>`;
+ const win=(x,y,ww=6,hh=6)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${w}" opacity=".9"/>`;let b="";
+ switch(ic){case "🏠":b=`<rect x="26" y="22" width="28" height="28" fill="${c}"/>${win(31,28)}${win(43,28)}${win(31,38)}${win(43,38)}`;break;
+  case "🏢":b=`<rect x="28" y="6" width="24" height="44" fill="${c}"/>${[0,1,2,3,4].map(r=>win(31,10+r*8,5,5)+win(37.5,10+r*8,5,5)+win(44,10+r*8,5,5)).join("")}`;break;
+  case "🏡":b=`<polygon points="20,30 40,14 60,30" fill="#8a3b2a"/><rect x="24" y="30" width="32" height="20" fill="${c}"/>${win(28,35,7,6)}${win(45,35,7,6)}<rect x="37" y="38" width="6" height="12" fill="#3a2a1a"/><circle cx="66" cy="42" r="6" fill="#2f6b2f"/>`;break;
+  case "🏬":b=`<rect x="18" y="16" width="44" height="34" fill="${c}"/><rect x="18" y="16" width="44" height="5" fill="${c2}"/>${[0,1,2].map(r=>[0,1,2,3,4].map(k=>win(21+k*8,24+r*8,5,5)).join("")).join("")}`;break;
+  case "🏪":b=`<rect x="20" y="24" width="40" height="26" fill="${c}"/><rect x="18" y="22" width="44" height="6" fill="#c0392b"/>${Array.from({length:6},(_,k)=>`<rect x="${18+k*7.3}" y="22" width="3.6" height="6" fill="#f4efe6"/>`).join("")}<rect x="24" y="32" width="18" height="12" fill="#9fe3f0" opacity=".8"/><rect x="46" y="34" width="9" height="16" fill="#3a2a1a"/>`;break;
+  case "🏭":b=`<polygon points="10,50 10,30 25,22 25,30 40,22 40,30 55,22 55,50" fill="${c}"/><rect x="58" y="14" width="6" height="36" fill="${c2}"/><circle cx="61" cy="10" r="4" fill="#9aa3ad" opacity=".6"/>${win(16,38,6,5)}${win(30,38,6,5)}${win(44,38,6,5)}`;break;
+  case "🌇":b=`<rect x="30" y="10" width="20" height="40" fill="${c2}"/>${[0,1,2,3].map(r=>win(33,18+r*8,5,4)+win(42,18+r*8,5,4)).join("")}<rect x="27" y="6" width="26" height="6" fill="${c}"/><rect x="29" y="7" width="22" height="4" fill="#9fe3f0" opacity=".8"/>`;break;
+  default:b=`<polygon points="10,26 40,10 70,26" fill="#6e4a24"/><rect x="14" y="26" width="52" height="24" fill="${c}"/>${[18,26,48,56].map(x=>win(x,31,5,7)).join("")}${[34,38,42,46].map(x=>`<rect x="${x}" y="27" width="2" height="23" fill="#f2ead8"/>`).join("")}<rect x="38" y="38" width="5" height="12" fill="#3a2a1a"/><rect x="20" y="51" width="40" height="3" fill="#4fc3e8" opacity=".7"/>`}
+ return `<svg viewBox="0 0 80 60" aria-hidden="true">${sky}${b}</svg>`}
+{const _v=VW.imv;VW.imv=function(){let h=_v.apply(this,arguments);try{h=h.replace(/<span class="l33-ic" style="--h:(\d+)">([^<]+)<\/span>/g,(m,hue,ic)=>`<span class="l33-ic l98-ph" style="--h:${hue}">${l98Bld(ic.trim(),+hue)}</span>`)}catch(e){console.error("L98 imv",e)}return h}}
+
+/* =================== 4. CRIAR BANCO =================== */
+function l98Facade(name){const cols=Array.from({length:6},(_,i)=>`<rect x="${52+i*28}" y="62" width="10" height="62" fill="url(#l98col)"/>`).join("");
+ return `<svg viewBox="0 0 260 150" class="l98-fac" aria-hidden="true"><defs><linearGradient id="l98col" x1="0" x2="1"><stop offset="0" stop-color="#b9b2a4"/><stop offset=".5" stop-color="#f2ece0"/><stop offset="1" stop-color="#a8a092"/></linearGradient><linearGradient id="l98bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b44"/><stop offset="1" stop-color="#0a121e"/></linearGradient></defs>
+  <rect width="260" height="150" fill="url(#l98bs)"/><circle cx="220" cy="28" r="10" fill="#f1d68a" opacity=".5"/>
+  <polygon points="36,56 130,18 224,56" fill="#e6dfd0"/><polygon points="50,52 130,26 210,52" fill="#cfc6b4"/><text x="130" y="48" text-anchor="middle" font-size="9" font-weight="800" fill="#6b5a2a" font-family="Georgia,serif">${esc(String(name||"SEU BANCO").toUpperCase().slice(0,20))}</text>
+  <rect x="40" y="56" width="180" height="8" fill="#e6dfd0"/>${cols}<rect x="40" y="122" width="180" height="6" fill="#d8d0c0"/><rect x="32" y="128" width="196" height="6" fill="#c8c0b0"/><rect x="24" y="134" width="212" height="6" fill="#b8b0a0"/>
+  <rect x="121" y="92" width="18" height="30" fill="#3a2a1a"/><rect x="128" y="4" width="2" height="16" fill="#ddd"/><rect x="130" y="4" width="14" height="8" fill="#1f8f4a"/></svg>`}
+{const _v=VW.bco;VW.bco=function(){let h=_v.apply(this,arguments);try{
+ if(h.indexOf('class="card l39-bkn"')>=0){h=h.replace(/<div class="l39-bkhero">[\s\S]*?<\/div><\/div>/,`<div class="l98-bkhero">${l98Facade("Seu Banco")}<div><small>SEU PRÓPRIO BANCO</small><b>Funde a sua instituição financeira</b><em>Você define os juros, a poupança, as tarifas, o cartão e o crédito. Lucro vem de clientes e empréstimos.</em></div></div>`)
+   .replace('<ul class="l39-ul">','<ul class="l39-ul l98-feat">')
+   .replace(/(<button class="y l30-big" data-a="l39BkNew")/,`<div class="l98-plan"><div><small>Capital inicial</small><b>R$ 50 mi</b></div><div><small>Clientes no começo</small><b>40</b></div><div><small>Agências</small><b>1 de 5</b></div><div><small>Caixa por dia</small><b>3 atendimentos</b></div></div>$1`);
+   h=h.replace('class="card l39-bkn"','class="card l39-bkn l98-bkn"')}
+ else if(h.indexOf('class="card l39-bkh"')>=0){const B_=l39Bk();h=h.replace(/(<div class="card l39-bkh">[\s\S]*?<div class="l39-bkhero">)<span>[^<]*<\/span>/,`$1<span class="l98-bkic">${l98Facade(B_&&B_.n)}</span>`).replace('class="card l39-bkh"','class="card l39-bkh l98-bkh"');
+  const X=l97Cards(h);if(X){const a=X.cards.findIndex(c=>c.indexOf('class="card l39-bks"')>=0),b=X.cards.findIndex(c=>c.indexOf('class="card l39-bkl"')>=0);
+   if(a>=0&&b===a+1){X.cards.splice(a,2,`<div class="l98-bkg pcfull">${X.cards[a]}${X.cards[b]}</div>`);h=X.pre+X.cards.join("")}}}}catch(e){console.error("L98 bk",e)}return h}}
+
+/* =================== 5. DEV LOG =================== */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 98"))L81_LOG.unshift(["Lote 98","10/12/2026","Delegacia realista, Caça, Imóveis e Criar Banco com visual novo; Promotor em CCoin",`DELEGACIA
+- Visual de delegacia de verdade: fachada da Polícia Civil com sirene, ficha criminal com foto de registro, carimbo e boletim.
+- Atendimento em guichês: Cartório (fiança), Trabalho na cela e Gabinete do Promotor.
+- O suborno do Promotor agora é VIP: custa ₵ 5 (CCoin).
+CAÇA
+- Cena da mata, arma equipada e bônus, animais em cartões com chance, energia, valor e perigo, e o freezer com as caças.
+IMÓVEIS
+- Cada imóvel tem uma ilustração do tipo (kitnet, prédio, casa, loja, galpão, cobertura, mansão) nas cores do bairro.
+CRIAR BANCO
+- Fachada do banco com o nome dele, plano de negócio antes de fundar e, no banco aberto, regras e pedidos de empréstimo lado a lado no PC.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
