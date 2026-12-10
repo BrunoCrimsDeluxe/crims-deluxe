@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v93</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v94</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4225,6 +4225,17 @@ body.pc .l92-plen{max-width:760px;margin:0 auto}
 .l93-shop .l90-ledger{background:#f4ead2;color:#2a1a10;border-radius:4px;padding:6px 10px;background-image:repeating-linear-gradient(180deg,transparent 0 23px,#c8b89a 23px 24px);font-family:Georgia,serif}
 .l93-shop .l90-ledger p{color:#5a4030}
 @media (min-width:1100px){.l93-crypt{height:360px}.l93-ring{width:300px;height:300px;margin:-150px 0 0 -150px}}
+/* ===== Lote 94 ===== */
+.l94-kw{color:#d4161b;font-weight:800;text-transform:none}
+.mc-rules .l94-kw,.l94-rul .l94-kw,.mc-lg .l94-kw{color:#ff5a5a}
+.mc-card.big .mc-tx{font-size:11px;line-height:1.25}
+.l94-qty{display:flex;gap:6px;align-items:flex-end;margin-top:6px}
+.l94-qty label{flex:1;display:flex;flex-direction:column;font-size:11px;opacity:.85;gap:2px}
+.l94-qty input{width:100%;padding:7px 8px;border-radius:8px;border:1px solid #5a5a70;background:#14141c;color:#fff;font-size:14px}
+.l94-qty button{flex:1.4;white-space:nowrap}
+.l94-sx{border:1px solid #c9a24a55;background:linear-gradient(180deg,#2a2412,#1a170f)}
+.l94-nec{margin:6px 0;padding:6px 10px;border-radius:8px;background:#2a0c12;border:1px solid #b03040;color:#ffc0c0;font-size:12px;text-align:center}
+.l94-rul li{margin-bottom:4px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13913,7 +13924,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v93"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v94"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -17640,6 +17651,197 @@ FERRARI
 CARD GAME
 - Forja Arcana nova: cripta com velas, círculo de runas e fases da lua reais. Rituais (Vela, Lua de sangue, Pacto proibido), arquétipos (Guerreiro, Guardião, Assassino, Místico), altar de sacrifício, Pó Arcano, gravar runa escolhida e runa extra.
 - Minha Loja com layout novo: parede de tijolos, lampiões, balcão com caixa registradora e fichário de cartas.`])}catch(e){}
+
+/* ===== LOTE 94 (2026-12-10): Card Game: ataque direto liberado, Ascender/Guardião, palavras-chave novas,
+   Escudo e Escudo Mágico, 11 Magias, compra de pacotes por quantidade, vender cópias extras ===== */
+
+/* ---------- 1. nomes novos das palavras-chave ---------- */
+function l94Ren(t){return String(t||"").replace(/Ao entrar:?/g,"ENTRADA:").replace(/\bVoa\b/g,"Ascender").replace(/Renasce 1 vez/g,"Renascer (1)").replace(/\bPressa\b/g,"Avanço")}
+const L94_KW=/(ENTRADA:?|Ascender|Avanço|Guardião|Escudo Mágico|Escudo|Drena|Renascer \(1\)|Magia (?:de Sangue|de Fogo|de Água|de Vento|de Luz|de Sombra|de Terra|da Natureza|do Vazio|Sagrada)|Necromancia|Ritual dos Ossos|Congela)/g;
+function l94Hi(t){return String(t).replace(L94_KW,'<b class="l94-kw">$1</b>')}
+/* Guardião só em criatura que não tem Ascender: o Anjo Guardião fica só com Guardião */
+try{const a=MA_ID.l2;if(a){a[7]="gua";a[9]="Guardião"}}catch(e){}
+/* runas da Forja com os nomes novos */
+try{L90_RP.pre[0]="Avanço";L90_RP.pre[4]="Avanço";L90_RP.voa[0]="Ascender";L90_RP.voa[4]="Ascender";L90_RP.ren[4]="Renascer (1)";L90_RP.sum2[0]="Ritual dos Ossos";L90_RP.esc[4]="Escudo";
+ Object.keys(L90_RP).forEach(k=>{L90_RP[k][4]=l94Ren(L90_RP[k][4])})}catch(e){}
+
+/* ---------- 2. as 11 Magias e o Escudo Mágico ---------- */
+const L94_MG={
+ msan:["Magia de Sangue","🩸",3,3,"Magia de Sangue: dano em criatura também acerta o oponente"],
+ mfog:["Magia de Fogo","🔥",3,3,"Magia de Fogo: ENTRADA: dano igual ao poder num alvo"],
+ magu:["Magia de Água","💧",1,2,"Magia de Água: ENTRADA: suas curas dão +1 até o fim do turno do oponente"],
+ mven:["Magia de Vento","🌬️",1,2,"Magia de Vento: ENTRADA: vira Guardião até o fim do turno do oponente"],
+ mluz:["Magia de Luz","☀️",3,4,"Magia de Luz: ENTRADA: até 2 inimigos (poder total 5) não atacam"],
+ msom:["Magia de Sombra","🌑",2,3,"Magia de Sombra: ENTRADA: uma criatura sua ataca o oponente direto neste turno"],
+ mter:["Magia de Terra","⛰️",2,4,"Magia de Terra: ENTRADA: uma criatura sua bate com a resistência neste turno"],
+ mnat:["Magia da Natureza","🌿",2,3,"Magia da Natureza: ENTRADA: ganhe vida igual ao poder de uma criatura sua"],
+ mvaz:["Magia do Vazio","🕳️",4,5,"Magia do Vazio: fim do seu turno: você e o oponente descartam 1 carta"],
+ msag:["Magia Sagrada","✝️",4,5,"Magia Sagrada: fim de cada turno: ambos compram 1 ou ambos sacrificam 1"],
+ mnec:["Necromancia","⚰️",4,5,"Necromancia: ENTRADA: jogue uma carta da mão pagando vida"],
+ escm:["Escudo Mágico","🔮",1,1,"Escudo Mágico"]};
+try{Object.keys(L94_MG).forEach(k=>{L90_RP[k]=L94_MG[k]});
+ const AF={fo:["mfog","msan"],ag:["magu","escm"],na:["mven","mnat","mter"],so:["msan","msom","mvaz","mnec"],lu:["mluz","msag","escm"]};Object.keys(AF).forEach(e=>{if(L90_AF[e])AF[e].forEach(k=>{if(!L90_AF[e].includes(k))L90_AF[e].push(k)})});
+ L93_ARQ.gue[4].push("mfog","msan","mter");L93_ARQ.gua[4].push("mven","escm","magu","msag");L93_ARQ.ass[4].push("msom","msan");L93_ARQ.mis[4].push("mluz","mnec","mvaz","mnat","escm")}catch(e){}
+/* cartas novas (uma para cada Magia) */
+const L94_NEW=[["k1","Vampiro Escarlate","so","c",4,3,4,"msan","🧛‍♂️","","r",1101],["k2","Mago das Chamas","fo","c",4,3,3,"mfog","🧙‍♂️","","r",1202],["k3","Sacerdotisa das Marés","ag","c",3,2,4,"magu","🧜‍♀️","","u",1303],
+ ["k4","Sentinela do Vendaval","na","c",3,2,5,"mven","🌪️","","u",1404],["k5","Oráculo Solar","lu","c",4,3,4,"mluz","🔆","","r",1505],["k6","Espreitador Sombrio","so","c",3,3,2,"msom","🥷","","u",1606],
+ ["k7","Colosso de Pedra","na","c",5,2,8,"mter","🗿","","r",1707],["k8","Anciã do Bosque","na","c",4,2,5,"mnat","🌳","","u",1808],["k9","Arauto do Vazio","so","c",5,4,5,"mvaz","🌌","","l",1909],
+ ["k10","Sumo-Sacerdote","lu","c",5,3,6,"msag","😇","","l",2010],["k11","Lorde Necromante","so","c",6,4,5,"mnec","🧟","","l",2111],["k12","Guardião Arcano","ag","c",3,2,4,"gua escm","🐢","","u",2212]];
+try{L94_NEW.forEach(r=>{const kw=r[7].split(" ");r[9]=kw.map(k=>L94_MG[k]?L94_MG[k][4]:(L90_RP[k]?L90_RP[k][4]:"")).filter(Boolean).join(" · ");const a=r.slice(0,11);a[11]=r[11];
+ if(!MA_ID[r[0]]){MA_C.push(a);MA_ID[r[0]]=a;if(!MA_POOL.includes(r[0]))MA_POOL.push(r[0])}
+ L90.css[r[0]]=`.l90-a-${r[0]}{background-image:${l90Url(r[11],r[2],"c")}!important}`});l90CssFlush()}catch(e){console.error("L94 cartas",e)}
+/* textos de todas as cartas com os nomes novos */
+function l94Fix(){try{MA_C.forEach(c=>{if(c[0]==="l2")return;c[9]=l94Ren(c[9])})}catch(e){}}
+l94Fix();
+{const _r=l90Reg;l90Reg=function(r){const x=_r.apply(this,arguments);try{const c=MA_ID[String(r&&r.id||"")];if(c){c[9]=l94Ren(c[9]);if(maKw(c,"voa")&&maKw(c,"gua")){/* Guardião não vale em quem tem Ascender */}}}catch(e){}return x}}
+/* desenho das cartas novas */
+{const _c=maCard;maCard=function(id){let h=_c.apply(this,arguments);try{const c=MA_ID[id];
+  if(c&&/^k\d+$/.test(id))h=h.replace(`<div class="mc-art"><span>${c[8]}</span></div>`,`<div class="mc-art l90-art l90-a-${id}" style="--fl:${l90Flip(c[11]||1)}" role="img" aria-label="${esc(c[1])}"><span>${c[8]}</span></div>`);
+  const big=arguments[1]&&/big/.test(arguments[1].cls||"");h=h.replace(/(<small class="mc-tx">)([\s\S]*?)(<\/small>)/,(a,b,t,e)=>b+l94Hi(big?t:t.replace(/(Magia [^:·]+|Necromancia): [^·]*/g,"$1").replace(/ +·/g," ·").trim())+e)}catch(e){}return h}}
+{const _u=maUnitH;maUnitH=function(u,side){let h=_u.apply(this,arguments);try{const c=u&&MA_ID[u.id];if(!c)return h;
+  if(/^k\d+$/.test(u.id))h=h.replace(`<div class="mc-uf"><span class="mc-ua">${c[8]}</span></div>`,`<div class="mc-uf l90-uf l90-a-${u.id}" style="--fl:${l90Flip(c[11]||1)}"><span class="mc-ua">${c[8]}</span></div>`);
+  if(maKw(c,"voa")&&maKw(c,"gua"))h=h.replace(" gua\"","\"").replace("🛡️","");
+  const ic=(u.tg&&!maKw(c,"voa")?"🛡️":"")+(u.escm?"🔮":"")+(u.som?"🌑":"")+(u.ter?"⛰️":"")+(c[7].split(" ").filter(k=>L94_MG[k]&&k!=="escm").map(k=>L94_MG[k][1]).join(""));
+  if(ic)h=h.replace('<i class="mc-kw">','<i class="mc-kw">'+ic);if(u.tg&&!maKw(c,"voa"))h=h.replace('class="mc-u ','class="mc-u gua ')}catch(e){}return h}}
+
+/* ---------- 3. motor do duelo ---------- */
+let L94_SRC="c",L94_DL=null,L94_T=null;
+/* Guardião: só criaturas sem Ascender; Magia de Vento dá Guardião por um tempo */
+maGuards=function(P){return P.bd.map((u,i)=>{const c=MA_ID[u.id];if(maKw(c,"voa"))return -1;return maKw(c,"gua")||u.tg?i:-1}).filter(i=>i>=0)};
+/* ataque: qualquer criatura pode atacar o oponente direto (não precisa mais tirar as criaturas primeiro).
+   Só o Guardião obriga a atacar ele. Criatura com Ascender só é atacada por quem também tem Ascender. */
+maCanHit=function(att,E,ti){if(!att)return false;const ac=MA_ID[att.id],fly=maKw(ac,"voa");if(ti<0&&att.som)return true;const gs=maGuards(E);
+ if(ti>=0){const T=E.bd[ti];if(!T)return false;if(maKw(MA_ID[T.id],"voa")&&!fly)return false;if(gs.length&&!gs.includes(ti))return false;return true}return !gs.length};
+/* dano: Escudo bloqueia o 1º dano de criatura; Escudo Mágico o 1º dano de feitiço. Magia de Sangue repete o dano no oponente. */
+maDmg=function(u,n,side,i){if(n<=0)return 0;if(L94_SRC==="s"){if(u.escm){u.escm=0;if(side)maFx(side,i,0,"s");return 0}}else if(u.esc){u.esc=0;if(side)maFx(side,i,0,"s");return 0}
+ u.h-=n;if(side)maFx(side,i,n);const D=L94_DL;
+ if(D&&D.u&&side&&side!==D.w&&maKw(MA_ID[D.u.id],"msan")){maHero(side,n);maLog(`🩸 Magia de Sangue: ${n} de dano também no ${side==="me"?"você":"oponente"}.`)}return n};
+{const _u=maUnit;maUnit=function(id){const u=_u.apply(this,arguments);try{const c=MA_ID[id];u.escm=maKw(c,"escm")?1:0}catch(e){}return u}}
+{const _h=maHeal;maHeal=function(P,n,side){try{if(n>0&&P&&P.agu)n+=1}catch(e){}return _h.call(this,P,n,side)}}
+{const _c=maCast;maCast=function(){const s0=L94_SRC,d0=L94_DL;L94_SRC="s";L94_DL=null;try{return _c.apply(this,arguments)}finally{L94_SRC=s0;L94_DL=d0}}}
+maAttack=function(w,ai,ti,own){const g=MAS().g,P=maP(w),ow=maOther(w),E=maP(ow),A_=P.bd[ai];if(!A_||A_.sick||A_.used)return false;
+ const T=own?P.bd[ti]:(ti>=0?E.bd[ti]:null);if(own){if(!A_.ter||ti===ai||!T)return false}else if(!maCanHit(A_,E,ti))return false;
+ const pw=T&&A_.ter?A_.h:A_.a;if(pw<=0)return false;A_.used=1;A_.at=Date.now();const ac=MA_ID[A_.id];
+ if(!T){maHero(ow,A_.a);if(maKw(ac,"dre"))maHeal(P,A_.a,w);maLog(`${ac[8]} ${ac[1]} atacou ${w==="me"?"o oponente":"você"}: −${A_.a}.`)}
+ else{const ts=own?w:ow,TP=own?P:E,tc=MA_ID[T.id];L94_SRC="c";L94_DL={w,u:A_};let d1=0;try{d1=maDmg(T,pw,ts,ti);L94_DL={w:ts,u:T};maDmg(A_,T.a,w,ai)}finally{L94_DL=null}
+  if(maKw(ac,"dre")&&d1)maHeal(P,d1,w);if(maKw(tc,"dre"))maHeal(TP,T.a,ts);maLog(`${ac[8]} ${ac[1]} atacou ${tc[8]} ${tc[1]}${A_.ter?" com a força da Terra ("+pw+")":""}.`)}
+ maCheck();return true};
+/* efeitos de ENTRADA das Magias */
+function l94BestOwn(P,f){let bi=-1,bv=-Infinity;P.bd.forEach((x,j)=>{const v=f(x);if(v>bv){bv=v;bi=j}});return bi}
+{const _p=maPlay;maPlay=function(w,hi,t){const P=maP(w),id=P.hand[hi],c=MA_ID[id];const necU=P.necUse&&c;const add=necU?(P.necAdd||0):0;
+  L94_T=t||null;let r;try{r=_p.apply(this,arguments)}finally{L94_T=null}
+  if(necU){P.necUse=0;P.necAdd=0;if(r){P.hp-=c[4];P.nec=0;maFx(w,-1,c[4]);maLog(`⚰️ Necromancia: ${c[1]} foi jogada pagando ${c[4]} de vida.`);maCheck()}else P.mana=Math.max(0,P.mana-add)}return r}}
+{const _e=maEnter;maEnter=function(w,u){const s0=L94_SRC,d0=L94_DL;L94_SRC="c";L94_DL={w,u};const t=L94_T;try{_e.apply(this,arguments);l94Enter(w,u,t)}catch(e){console.error("L94 entrada",e)}finally{L94_SRC=s0;L94_DL=d0}}}
+function l94Enter(w,u,t){const P=maP(w),ow=maOther(w),E=maP(ow),c=MA_ID[u.id],me=w==="me";
+ if(maKw(c,"mfog")){const n=u.a;if(n>0){if(!t||t.s==null){let bi=-1,bv=-1;E.bd.forEach((x,j)=>{if(x.h<=n&&!x.esc&&x.a>bv){bv=x.a;bi=j}});t=E.hp<=n||bi<0?{s:ow,i:-1}:{s:ow,i:bi}}
+   if(t.i<0){maHero(t.s,n);maLog(`🔥 Magia de Fogo: ${c[1]} causa ${n} de dano em ${t.s==="me"?"você":"oponente"}.`)}else{const x=maP(t.s).bd[t.i];if(x){maDmg(x,n,t.s,t.i);maLog(`🔥 Magia de Fogo: ${n} de dano em ${MA_ID[x.id][1]}.`)}}}}
+ if(maKw(c,"magu")){P.agu=1;maLog(`💧 Magia de Água: as curas ${me?"suas":"do oponente"} dão +1 até o fim do próximo turno.`)}
+ if(maKw(c,"mven")&&!maKw(c,"voa")){u.tg=1;maLog(`🌬️ Magia de Vento: ${c[1]} vira Guardião até o fim do turno do oponente.`)}
+ if(maKw(c,"mluz")&&E.bd.length){let best=[],bs=-1;for(let a=0;a<E.bd.length;a++){if(E.bd[a].a<=5&&E.bd[a].a>bs){bs=E.bd[a].a;best=[a]}for(let b=a+1;b<E.bd.length;b++){const s=E.bd[a].a+E.bd[b].a;if(s<=5&&s>bs){bs=s;best=[a,b]}}}
+  best.forEach(j=>{E.bd[j].frz=1});if(best.length)maLog(`☀️ Magia de Luz: ${best.map(j=>MA_ID[E.bd[j].id][1]).join(" e ")} não ${best.length>1?"atacam":"ataca"} no próximo turno.`)}
+ if(maKw(c,"msom")){const j=l94BestOwn(P,x=>x.used?-99:x.a);if(j>=0){const x=P.bd[j];x.som=1;x.sick=0;maLog(`🌑 Magia de Sombra: ${MA_ID[x.id][1]} pode atacar o oponente direto neste turno.`)}}
+ if(maKw(c,"mter")){const j=l94BestOwn(P,x=>x.used?-99:x.h);if(j>=0){const x=P.bd[j];x.ter=1;x.sick=0;maLog(`⛰️ Magia de Terra: ${MA_ID[x.id][1]} bate com a resistência (${x.h}) neste turno, em criatura sua ou do oponente.`)}}
+ if(maKw(c,"mnat")){const j=l94BestOwn(P,x=>x.a);if(j>=0){const n=P.bd[j].a;maHeal(P,n,w);maLog(`🌿 Magia da Natureza: +${n} de vida.`)}}
+ if(maKw(c,"mnec")){const can=P.hand.some(id=>id!=="coin"&&MA_ID[id]&&MA_ID[id][4]>0&&MA_ID[id][4]<P.hp);
+  if(can){if(me&&!(MAS().g&&MAS().g.on&&false)){P.nec=1;maLog("⚰️ Necromancia: você pode jogar uma carta da mão pagando vida (toque na carta).");try{toast("⚰️ Necromancia: toque numa carta e escolha pagar com vida.")}catch(e){}}
+   else l94AiNec(w)}}}
+function l94AiNec(w){const P=maP(w);let bi=-1,bc=-1;P.hand.forEach((id,i)=>{const c=MA_ID[id];if(!c||id==="coin"||c[3]!=="c"||c[4]<=0)return;if(P.hp<=c[4]+4||P.bd.length>=MA_BOARD)return;if(c[4]>bc){bc=c[4];bi=i}});
+ if(bi<0)return;P.mana+=bc;P.necUse=1;P.necAdd=bc;maPlay(w,bi)}
+/* fim e começo de turno: duração dos efeitos, Magia do Vazio e Magia Sagrada */
+function l94Discard(P,w){if(!P.hand.length)return null;const i=Math.floor(Math.random()*P.hand.length),id=P.hand.splice(i,1)[0];P.gy=(P.gy||0)+1;return id}
+function l94Sac(P,w){if(P.hand.length)return l94Discard(P,w);if(!P.bd.length)return null;const j=l94BestOwn(P,x=>-(x.a*2+x.h));const x=P.bd[j];x.h=0;return x.id}
+function l94Sag(own,choice){const g=MAS().g;if(!g||g.end)return;if(choice==="compra"){maDraw(g.me,1);maDraw(g.ai,1);maLog("✝️ Magia Sagrada: os dois compram 1 carta.")}
+ else{const a=l94Sac(g.me,"me"),b=l94Sac(g.ai,"ai");maLog(`✝️ Magia Sagrada: os dois sacrificaram 1 carta${a?" (você: "+MA_ID[a][1]+")":""}.`)}maCheck()}
+{const _ts=maTurnStart;maTurnStart=function(w){const g=MAS().g;let sagMe=0;
+ try{if(g&&!g.mul&&!g.end){const prev=g.who;[g.me,g.ai].forEach(P=>P.bd.forEach(u=>{u.som=0;u.ter=0}));const NP=maP(w);NP.bd.forEach(u=>{u.tg=0});NP.agu=0;g.me.nec=0;g.ai.nec=0;
+  if(prev&&prev!==w){const PP=maP(prev),OP=maP(w);
+   const nv=PP.bd.filter(u=>maKw(MA_ID[u.id],"mvaz")).length;for(let k=0;k<nv;k++){const a=l94Discard(PP,prev),b=l94Discard(OP,w);if(a||b)maLog(`🕳️ Magia do Vazio: ${prev==="me"?"você":"o oponente"} e ${prev==="me"?"o oponente":"você"} descartaram 1 carta.`)}
+   ["me","ai"].forEach(s=>{const n=maP(s).bd.filter(u=>maKw(MA_ID[u.id],"msag")).length;if(!n)return;if(s==="me"&&!g.on)sagMe++;else{const A_=maP(s);l94Sag(s,A_.hand.length<5?"compra":"sac")}});
+   maCheck()}}}catch(e){console.error("L94 turno",e)}
+ const r=_ts.apply(this,arguments);
+ if(sagMe&&!g.end){g.sag=1;setTimeout(async()=>{try{const v=await uiShow({title:"✝️ Magia Sagrada",msg:"Fim do turno. Escolha para os dois jogadores:\ncompra — 📖 Ambos compram 1 carta\nsac — 🩸 Ambos sacrificam 1 carta (da mão; sem mão, do campo)",input:true,def:"",ok:"OK"});l94Sag("me",v==="sac"?"sac":"compra")}catch(e){l94Sag("me","compra")}g.sag=0;try{R(1)}catch(e){}},60)}
+ return r}}
+/* o oponente espera a escolha da Magia Sagrada */
+{const _a=maAiStep;maAiStep=function(){const g=MAS().g;if(g&&g.sag){setTimeout(maAiStep,400);return}return _a.apply(this,arguments)}}
+/* jogador: Magia de Fogo pede o alvo; Necromancia paga com vida; Terra ataca criatura sua */
+{const _z=A.maPlayZ;A.maPlayZ=function(){const g=MAS().g;if(!g||g.end||g.who!=="me"||g.busy)return _z.apply(this,arguments);const i=g.zoom,id=g.me.hand[i],c=MA_ID[id];
+ if(c&&c[3]==="c"&&maKw(c,"mfog")&&g.me.mana>=c[4]&&g.me.bd.length<MA_BOARD){g.zoom=-1;g.sel={t:"spell",i,need:"any",cr:1};g.tgt="any";toast("🔥 Escolha o alvo da Magia de Fogo.");return}return _z.apply(this,arguments)}}
+A.l94Nec=function(){const g=MAS().g;if(!g||g.end||g.who!=="me"||!g.me.nec)return;const i=g.zoom,id=g.me.hand[i],c=MA_ID[id];if(!c||id==="coin")return;
+ if(c[4]>=g.me.hp)return toast("Você não tem vida suficiente.");if(c[3]==="c"&&g.me.bd.length>=MA_BOARD)return toast("Seu campo está cheio (5 criaturas).");
+ g.me.mana+=c[4];g.me.necUse=1;g.me.necAdd=c[4];A.maPlayZ();if(!g.sel&&g.me.necUse){g.me.necUse=0;g.me.mana=Math.max(0,g.me.mana-c[4]);g.me.necAdd=0}};
+{const _c=A.maCancel;A.maCancel=function(){const g=MAS().g;try{if(g&&g.me.necUse){g.me.mana=Math.max(0,g.me.mana-(g.me.necAdd||0));g.me.necUse=0;g.me.necAdd=0}}catch(e){}return _c.apply(this,arguments)}}
+{const _m=A.maMine;A.maMine=function(i){const g=MAS().g;try{i=+i;if(g&&!g.end&&g.who==="me"&&!g.busy&&g.sel&&g.sel.t==="atk"&&g.sel.i!==i){const a=g.me.bd[g.sel.i];if(a&&a.ter&&g.me.bd[i]){maAttack("me",g.sel.i,i,true);g.sel=null;g.tgt=null;return}}}catch(e){}return _m.apply(this,arguments)}}
+{const _e=A.maEnemy;A.maEnemy=function(i){const g=MAS().g;try{i=+i;if(g&&!g.end&&g.who==="me"&&g.sel&&g.sel.t==="atk"){const u=g.me.bd[g.sel.i];if(u&&!maCanHit(u,g.ai,i)){const T=i>=0?g.ai.bd[i]:null;
+  return toast(T&&maKw(MA_ID[T.id],"voa")&&!maKw(MA_ID[u.id],"voa")?"Essa criatura tem Ascender 🪽: só quem tem Ascender ataca ela.":"Ataque primeiro o Guardião 🛡️.")}}}catch(e){}return _e.apply(this,arguments)}}
+/* tela do duelo: botão de Necromancia na carta grande e aviso de Terra */
+{const _g=maGame;maGame=function(){let h=_g.apply(this,arguments);try{const g=MAS().g;
+ if(g.me.nec&&g.zoom>=0&&g.me.hand[g.zoom]){const c=MA_ID[g.me.hand[g.zoom]];if(c&&g.me.hand[g.zoom]!=="coin")h=h.replace('<div class="mc-zb">',`<div class="mc-zb">${B(`⚰️ Pagar ${c[4]} de vida`,"l94Nec","","r",c[4]>=g.me.hp)}`)}
+ if(g.me.nec)h=h.replace('<div class="mc-mid">','<div class="l94-nec">⚰️ Necromancia ativa: toque numa carta da mão e pague com vida.</div><div class="mc-mid">');
+ if(g.sel&&g.sel.t==="atk"){const u=g.me.bd[g.sel.i];if(u&&u.ter)h=h.replace("⚔️ Toque no alvo do ataque (criatura inimiga ou o oponente).",`⛰️ Terra: toque numa criatura inimiga ou SUA (dano ${u.h}).`)}
+ if(g.sel&&g.sel.cr)h=h.replace("🎯 Toque no alvo do feitiço.","🔥 Toque no alvo da Magia de Fogo (criatura ou oponente).")}catch(e){}return h}}
+
+/* ---------- 4. loja: comprar pacotes na quantidade que quiser ---------- */
+function l94Q(){const G=MAS();if(!G.l94q||typeof G.l94q!=="object")G.l94q={};return G.l94q}
+A.l82Pack=async function(p){const [k,ns]=String(p).split("|"),n=Math.floor(+ns||0),pk=MA_PACKS.find(x=>x[0]===k);if(!pk)return;if(!(n>=1&&n<=1000))return toast("Escolha de 1 a 1.000 pacotes.");if(n===1)return A.maPack(k);
+ const tot=pk[3]*n;if(!await uiConfirm(`Comprar ${n} × ${pk[2]} por ${M(tot)}?\n\n${n*5} cartas · ${pk[4]}.`))return;if(!pay(tot))return;
+ const G=MAS(),got={};for(let i=0;i<n;i++)maPackRoll(k).forEach(id=>{got[id]=(got[id]||0)+1});const novos=Object.keys(got).filter(id=>!G.col[id]);
+ Object.keys(got).forEach(id=>G.col[id]=(G.col[id]||0)+got[id]);G.pk=(G.pk||0)+n;log(`📦 ${n} × ${pk[2]}: ${n*5} cartas.`);l82PackShow(pk,n,got,novos)};
+A.l94PackQ=function(k){const n=Math.floor(+l94Q()[k]||0);if(!(n>=1))return toast("Digite quantos pacotes quer comprar.");return A.l82Pack(k+"|"+n)};
+/* vender cópias extras de todas as cartas (fica com 4 de cada) */
+const L94_KEEP=4;
+function l94Extras(){const G=MAS();let n=0,v=0,t=0;Object.keys(G.col).forEach(id=>{const c=MA_ID[id];if(!c||id==="coin"||id==="u0"||c[10]==="x")return;const x=(G.col[id]|0)-L94_KEEP;if(x>0){n+=x;t++;v+=x*maSell(id)}});return {n,v,t}}
+A.l94SellX=async function(){const G=MAS(),E=l94Extras();if(!E.n)return toast(`Nenhuma carta tem mais de ${L94_KEEP} cópias.`);
+ if(!await uiConfirm(`Vender ${E.n} cópias extras de ${E.t} cartas por ${M(E.v)}?\n\nVocê continua com ${L94_KEEP} cópias de cada carta.`))return;let v=0,n=0;
+ Object.keys(G.col).forEach(id=>{const c=MA_ID[id];if(!c||id==="coin"||id==="u0"||c[10]==="x")return;const x=(G.col[id]|0)-L94_KEEP;if(x>0){v+=x*maSell(id);n+=x;G.col[id]=L94_KEEP}});
+ S.money+=v;log(`🃏 Vendeu ${n} cópias extras de cartas por ${M(v)}.`);toast(`💰 ${n} cópias vendidas: +${M(v)}`)};
+{const _s=maShopView;maShopView=function(){let h=_s.apply(this,arguments);try{const Q=l94Q();
+ h=h.replace(/(<div class="l82-pb">(?:(?!<\/div>)[\s\S])*?data-p="(\w+)\|1"[\s\S]*?<\/div>)/g,(a,b,k)=>{const p=MA_PACKS.find(x=>x[0]===k);if(!p)return a;const n=Math.floor(+Q[k]||0);
+  return b+`<div class="l94-qty"><label>Quantidade<input type="number" inputmode="numeric" min="1" max="1000" step="1" value="${n||""}" placeholder="ex.: 25" oninput="l94Q()['${k}']=this.value"></label>${B(n>=1?`Comprar ${n} · ${l39S(p[3]*n)}`:"Comprar","l94PackQ",k,"g",!(n>=1)||S.money<p[3]*n)}</div>`});
+ const E=l94Extras();h=h.replace('<div class="card"><h2>🏪 Mercado de cartas</h2>',`<div class="card l94-sx"><h2>💰 Vender cópias extras</h2><p class="rpg-hint">Vende de uma vez todas as cópias acima de ${L94_KEEP} de cada carta da coleção (sempre ficam ${L94_KEEP}). ${E.n?`Agora: <b>${E.n}</b> cópias de ${E.t} cartas, por <b>${l39S(E.v)}</b>.`:"Nenhuma carta passa de "+L94_KEEP+" cópias."}</p>${B(E.n?`💰 Vender ${E.n} cópias · ${l39S(E.v)}`:"Nada para vender","l94SellX","","y",!E.n)}</div><div class="card"><h2>🏪 Mercado de cartas</h2>`)}catch(e){}return h}}
+
+/* ---------- 5. Forja: Ascender e Guardião não vão juntos ---------- */
+{const _p=l90PickRune;l90PickRune=function(F,taken,r){const x=taken.slice();if(x.includes("voa"))x.push("gua");if(x.includes("gua"))x.push("voa");return _p.call(this,F,x,r)}}
+{const _g=A.l93GravK;A.l93GravK=function(k){const F=l93F();try{const others=(F.ru||[]).filter((x,j)=>j!==+F.gv).map(x=>x.k);if((k==="gua"&&others.includes("voa"))||(k==="voa"&&others.includes("gua")))return toast("Guardião não vale em criatura com Ascender.")}catch(e){}return _g.apply(this,arguments)}}
+
+/* ---------- 6. regras ---------- */
+{const _r=maRules;maRules=function(){let h=_r.apply(this,arguments);try{
+ h=h.replace("(menos as com Pressa)","(menos as com Avanço)");
+ h=h.replace(/<h3 class="l17-h3">Palavras-chave<\/h3><ul class="l39-ul">[\s\S]*?<\/ul>/,`<h3 class="l17-h3">Palavras-chave</h3><ul class="l39-ul l94-rul">
+ <li>⚔️ <b>Ataque</b>: qualquer criatura pode atacar o oponente direto. Só o Guardião obriga a atacar ele primeiro.</li>
+ <li>🛡️ <b class="l94-kw">Guardião</b>: precisa ser atacado antes de tudo. Criatura com Ascender não pode ter Guardião.</li>
+ <li>🪽 <b class="l94-kw">Ascender</b>: só criaturas com Ascender podem atacá-la.</li>
+ <li>✨ <b class="l94-kw">Escudo</b>: ignora o primeiro dano causado por criatura(s).</li>
+ <li>🔮 <b class="l94-kw">Escudo Mágico</b>: ignora o primeiro dano causado por feitiço(s).</li>
+ <li>🩸 <b class="l94-kw">Drena</b>: o dano que causa vira vida para você.</li>
+ <li>⚡ <b class="l94-kw">Avanço</b>: ataca no turno em que entra.</li>
+ <li>📥 <b class="l94-kw">ENTRADA</b>: acontece quando a criatura entra no campo.</li>
+ <li>🔥 <b class="l94-kw">Renascer (1)</b>: volta ao campo uma vez.</li>
+ <li>🧊 <b>Congelar/Raízes</b>: a criatura perde o próximo ataque.</li></ul>
+ <h3 class="l17-h3">✨ Magias</h3><ul class="l39-ul l94-rul">
+ <li>🩸 <b class="l94-kw">Magia de Sangue</b>: ao causar dano em uma criatura, causa o mesmo dano ao oponente.</li>
+ <li>🔥 <b class="l94-kw">Magia de Fogo</b>: ENTRADA: causa dano igual ao poder desta carta num alvo (você escolhe).</li>
+ <li>💧 <b class="l94-kw">Magia de Água</b>: ENTRADA: até o fim do turno do oponente, sempre que se curar, cure mais 1.</li>
+ <li>🌬️ <b class="l94-kw">Magia de Vento</b>: ENTRADA: até o fim do turno do oponente, esta criatura é Guardião.</li>
+ <li>☀️ <b class="l94-kw">Magia de Luz</b>: ENTRADA: até o fim do turno do oponente, até 2 criaturas dele com poder total até 5 não atacam.</li>
+ <li>🌑 <b class="l94-kw">Magia de Sombra</b>: ENTRADA: até o fim do turno, uma criatura sua (a mais forte) ataca o oponente direto, ignorando qualquer outro efeito.</li>
+ <li>⛰️ <b class="l94-kw">Magia de Terra</b>: ENTRADA: até o fim do turno, uma criatura sua (a mais resistente) bate com a resistência, em criatura sua ou do oponente.</li>
+ <li>🌿 <b class="l94-kw">Magia da Natureza</b>: ENTRADA: ganhe vida igual ao poder de uma criatura sua (a mais forte).</li>
+ <li>🕳️ <b class="l94-kw">Magia do Vazio</b>: no fim de cada um dos seus turnos, você descarta 1 carta e o oponente também.</li>
+ <li>✝️ <b class="l94-kw">Magia Sagrada</b>: no fim de cada turno, o dono escolhe: os dois compram 1 carta ou os dois sacrificam 1 (da mão; sem mão, do campo).</li>
+ <li>⚰️ <b class="l94-kw">Necromancia</b>: ENTRADA: você pode jogar uma carta da mão pagando vida igual ao custo dela.</li></ul>`)}catch(e){}return h}}
+
+/* ---------- Dev Log ---------- */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 94"))L81_LOG.unshift(["Lote 94","10/12/2026","Card Game: ataque direto, Ascender, 11 Magias, pacotes por quantidade",`DUELOS
+- Não precisa mais tirar as criaturas primeiro: qualquer criatura pode atacar o oponente direto. Só o Guardião obriga a atacar ele.
+- Guardião só existe em criatura sem Ascender (o Anjo Guardião ficou só com Guardião).
+- Escudo agora ignora o primeiro dano de criatura. Novo: Escudo Mágico ignora o primeiro dano de feitiço.
+PALAVRAS-CHAVE
+- Em destaque vermelho na carta. Nomes novos: ENTRADA (Ao entrar), Ascender (Voa), Avanço (Pressa), Renascer (1).
+MAGIAS NOVAS (com 12 cartas novas)
+- Magia de Sangue, de Fogo, de Água, de Vento, de Luz, de Sombra, de Terra, da Natureza, do Vazio, Sagrada e Necromancia. Também entram como runas na Forja.
+LOJA
+- Compra de pacotes na quantidade que você digitar (1 a 1.000), além de 1, 10 e 100.
+- Botão para vender de uma vez as cópias extras de todas as cartas (sempre ficam 4 de cada).`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
