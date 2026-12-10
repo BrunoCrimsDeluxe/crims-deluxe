@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v96</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v97</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4331,6 +4331,57 @@ body.pc .l95-ag{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 /* Lote 96 */
 .l96-note{font-size:12px;color:#bff5d6;background:#0f2a1e;border:1px solid #2a7a52;border-radius:10px;padding:6px 9px;margin:0 0 8px}
 .l96-now{animation:l95gl .9s ease-in-out infinite alternate}
+/* Lote 97 */
+/* ---------- Banco ---------- */
+.l97-acc{background:linear-gradient(165deg,#0c1626,#070b12);border-color:#2b4a6e}
+.l97-ah{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #ffffff14}
+.l97-ah small{display:block;font-size:10px;letter-spacing:2.5px;color:#8fb3d9}.l97-ah b{font-size:20px;letter-spacing:.5px;font-family:Georgia,serif;color:#f1d68a}
+.l97-ah span{font-size:11px;color:#9fe8b8;background:#0f2a1e;border:1px solid #2a7a52;border-radius:12px;padding:3px 9px;white-space:nowrap}
+.l97-pc{display:grid;gap:12px;align-items:center}
+.l97-card{position:relative;aspect-ratio:1.586;max-width:340px;width:100%;margin:0 auto;border-radius:16px;padding:16px 18px;color:#f5ead0;overflow:hidden;
+ background:radial-gradient(120% 140% at 0% 0%,#3a3020 0,#141414 45%,#060606 100%);border:1px solid #c9a24a66;box-shadow:0 14px 30px #000a,inset 0 1px 0 #ffffff22;display:flex;flex-direction:column;justify-content:space-between}
+.l97-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff14 45%,transparent 60%);pointer-events:none}
+.l97-ct{display:flex;justify-content:space-between;align-items:center}.l97-ct b{font-family:Georgia,serif;letter-spacing:3px;font-size:14px;color:#e8c46a}.l97-ct i{font-style:normal;font-size:12px;letter-spacing:-2px;opacity:.7;transform:rotate(0)}
+.l97-chip{width:44px;height:32px;border-radius:7px;background:linear-gradient(135deg,#f3d27a,#a8822c);box-shadow:inset 0 0 0 1px #6b511a;position:relative}
+.l97-chip::before{content:"";position:absolute;inset:7px 10px;border:1px solid #6b511a99;border-radius:3px}
+.l97-num{font-family:"Courier New",monospace;font-size:17px;letter-spacing:2px;text-shadow:0 1px 0 #000}
+.l97-cb{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;letter-spacing:1.5px}.l97-cb em{font-style:normal;font-weight:900;color:#e8c46a;letter-spacing:3px}
+.l97-acc .bank-hero{margin:0;background:linear-gradient(160deg,#10243a,#0a1522);border:1px solid #2b4a6e;border-radius:14px}
+.l97-acc .bank-balance{color:#f1d68a}
+.l97-acc .bank-grid .s{background:#0e1a2a;border:1px solid #1e3350;border-radius:12px}
+.l97-acc h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8fb3d9;margin:14px 0 6px}
+.l97-acc .bank-product{background:#0e1a2a;border:1px solid #1e3350;border-radius:12px}
+.l97-acc .bank-product button,.l97-pr .bank-product button{border-radius:10px}
+.l97-note{font-size:12.5px;color:#cfe0f2;background:#0e1a2a;border:1px solid #1e3350;border-left:3px solid #e8c46a;border-radius:10px;padding:9px 11px;margin:10px 0}
+.l97-bg{display:grid;gap:10px}
+.l97-pr{margin:0;border-radius:16px;background:linear-gradient(170deg,#0f1722,#090d14);border-color:#22324a}
+.l97-pr h2{display:flex;align-items:center;gap:8px;font-size:17px;padding-bottom:8px;border-bottom:1px solid #ffffff12}
+.l97-pr>p{font-size:12.5px;color:#a9b8c9;line-height:1.45}
+.l97-pr .bank-product{background:#0b1320;border:1px solid #1d2c42;border-radius:12px}
+.l97-cdb{border-top:3px solid #3ee08a}.l97-fii{border-top:3px solid #6aa8ff}.l97-cr{border-top:3px solid #ff9a4a}.l97-tax{border-top:3px solid #c9a24a}
+body.pc .l97-pc{grid-template-columns:360px 1fr}
+body.pc .l97-bg{grid-template-columns:1fr 1fr;align-items:start}
+@media (min-width:700px){.l97-pc{grid-template-columns:340px 1fr}}
+/* ---------- Território ---------- */
+.l97-map{margin:10px 0 12px;border-radius:14px;overflow:hidden;border:1px solid #2b4a6e;background:#0d1a2a}
+.l97-map svg{display:block;width:100%;height:auto}
+.l97-ds{cursor:pointer}.l97-ds polygon{stroke:#0d1a2a;stroke-width:2.5;transition:filter .2s}
+.l97-ds.own polygon{fill:#1f6b45}.l97-ds.riv polygon{fill:#6b2430}.l97-ds.lock polygon{fill:#2a3240}
+.l97-ds:hover polygon{filter:brightness(1.35)}
+.l97-ds text{text-anchor:middle;pointer-events:none}.l97-ds .ic{font-size:16px}.l97-ds .nm{font-size:9px;font-weight:800;fill:#eef3f8;paint-order:stroke;stroke:#000a;stroke-width:2.5px}
+.l97-ds.lock .nm{fill:#9aa8b8}
+.l97-map .st{fill:none;stroke:#e6d9a855;stroke-width:3;stroke-dasharray:1 0}.l97-map .st.sm{stroke-width:1.5;stroke:#e6d9a833}
+.l97-map .sea{fill:#7fc8ffaa;font-size:9px;letter-spacing:3px;text-anchor:end;font-weight:800}
+.l97-leg{display:flex;gap:12px;justify-content:center;padding:6px;font-size:11.5px;background:#0a1320}
+.l97-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.l97-leg .own::before{background:#1f6b45}.l97-leg .riv::before{background:#6b2430}.l97-leg .lock::before{background:#2a3240}
+.l97-td{position:relative;padding-left:52px!important}
+.l97-tic{position:absolute;left:10px;top:10px;width:34px;height:34px;display:grid;place-items:center;font-size:20px;border-radius:10px;background:#0a1018;border:1px solid #ffffff1a}
+.t6-d.mine .l97-tic{border-color:#3ee08a88;background:#0f2a1e}
+.l97-hl{animation:l97hl 1.4s ease}
+@keyframes l97hl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #f1d68a,0 0 22px #f1d68a88}}
+.l97-map{max-width:640px;margin:10px auto 12px}
+@media (max-width:600px){.l97-td{padding-left:40px!important}.l97-tic{width:26px;height:26px;font-size:15px;left:8px;top:9px;border-radius:8px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14019,7 +14070,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v96"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v97"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18202,6 +18253,116 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 96"))L81_LOG.
 - Antes de cada negócio, o jogo pega o preço mais novo, para não recusar à toa.
 LOJA DE BARRAS
 - Comprar barras na loja faz o preço do minério subir na Bolsa; vender barras faz cair (com conta na nuvem).`])}catch(e){}
+
+/* Lote 97: Admin adiciona Ciência · Banco com layout de banco de verdade · Território com mapa · preços VIP em CCoin
+   (Ferrari ₵50, boates de luxo ₵10–30, upgrades até ₵2–10, imóveis acima de R$ 10 mi ₵10–100, Cobertura/Mansão/Palácio ₵50/100/250, estádios ₵10–50)
+   · vender a Ferrari dá R$ 3 mi (nunca CCoin) */
+
+/* =================== 1. ADMIN: adicionar Ciência =================== */
+try{ADMIN_ACTIONS.add("l97Sci")}catch(e){}
+A.l97Sci=async function(){const P=L40().sp;const cur=Math.floor(+P.sci||0);const raw=await uiPrompt(`Quanta Ciência adicionar? (atual: ${cur.toLocaleString("pt-BR")})\nUse número negativo para tirar.`,"1000");if(raw==null)return;
+ let n=NaN;try{n=typeof l93Num==="function"?l93Num(raw):Number(String(raw).replace(/\./g,"").replace(",","."))}catch(e){n=Number(raw)}
+ if(!Number.isFinite(n)||n===0)return toast("Valor inválido.");if(Math.abs(n)>1e12)return toast("Valor grande demais (máximo 1 trilhão).");
+ P.sci=Math.max(0,Math.floor(cur+n));log(`🛠️ Administração: Ciência ${n>0?"+":""}${Math.round(n).toLocaleString("pt-BR")} (agora ${P.sci.toLocaleString("pt-BR")}).`);toast(`🔬 Ciência agora: ${P.sci.toLocaleString("pt-BR")}`)};
+{const _v=VW.sys;VW.sys=function(){let h=_v.apply(this,arguments);try{h=h.replace(/(<button[^>]*data-a="adminEdit" data-p="fs"[^>]*>[^<]*<\/button>)/,`$1${B("🔬 Adicionar Ciência","l97Sci","","s2")}`)}catch(e){}return h}}
+
+/* =================== 2. PREÇOS VIP EM CCOIN =================== */
+const L97_FERRARI=50,L97_FERRARI_USED=40,L97_FERRARI_SELL=3e6,L97_HS={4:50,5:100,6:250},L97_STAD=[10,15,22,30,40,50],L97_IMV_MIN=10e6;
+function l97R(x){return Math.round(x*100)/100}
+/* boates de luxo (R$ 10 a 40 mi) → ₵ 10 a 30 */
+l85ClubCC=function(p){p=+p||0;return Math.round(10+Math.max(0,Math.min(1,(p-10e6)/30e6))*20)};
+/* upgrades: o último nível custa de ₵ 2 (carro mais barato) a ₵ 10 (Ferrari) */
+l85UpgCC=function(car,kind,lv){const n=CARS.length,i=Math.max(0,CARS.findIndex(c=>c[0]===car)),top=2+8*(n>1?i/(n-1):1),f={engine:1,tires:.8,brakes:.9}[kind]||1;
+ return Math.max(.1,l97R(top*f*((+lv||0)+1)/5))};
+/* imóveis acima de R$ 10 mi → ₵ 10 a 100 */
+function l97ImvCC(v){return Math.round(10+Math.max(0,Math.min(1,(v-L97_IMV_MIN)/20e6))*90)}
+/* chama a compra antiga sem cobrar a CCoin de novo (a ação do Lote 85 também passa por l85ViaCC) */
+async function l97Pass(fn){const o=l85ViaCC;l85ViaCC=async function(cc,w,brl,f){await f();return true};try{return await fn()}finally{l85ViaCC=o}}
+L82_VIP.ferrari=L97_FERRARI;L82_VIP.imovel="₵ 10 a 100";L82_VIP.casa="₵ 50 / 100 / 250";L82_VIP.estadio="₵ 10 a 50";
+/* Ferrari */
+{const _b=A.garageBuy;A.garageBuy=function(name){if(name!=="Ferrari")return _b.apply(this,arguments);if(S.raceGarage.owned.includes(name))return toast("Você já possui este carro.");
+ const c=CARS.find(x=>x[0]===name);return l85ViaCC(L97_FERRARI,"Ferrari",carPrice(c),()=>l97Pass(()=>_b.call(A,name)))}}
+{const _b=A.garageBuyUsed;if(_b)A.garageBuyUsed=function(name){if(name!=="Ferrari")return _b.apply(this,arguments);const o=((S.raceMgmt||{}).usedCars||[]).find(x=>x.name===name);if(!o)return _b.apply(this,arguments);
+ return l85ViaCC(L97_FERRARI_USED,"Ferrari usada",o.price,()=>l97Pass(()=>_b.call(A,name)))}}
+/* vender a Ferrari: R$ 3 milhões em dinheiro, nunca CCoin */
+{const _s=A.garageSell;A.garageSell=async function(name){if(name!=="Ferrari")return _s.apply(this,arguments);const g=S.raceGarage;
+ if(S.raceChamp&&!S.raceChamp.finished&&name===S.raceChamp.car)return toast("Não é possível vender o veículo inscrito no campeonato.");if(g.owned.length<=1)return toast("Você precisa manter pelo menos um carro.");if(!g.owned.includes(name))return;
+ if(!await uiConfirm(`Vender a Ferrari por ${M(L97_FERRARI_SELL)}?\n\nO valor vem em dinheiro. Venda de veículo nunca devolve CCoin.`))return;
+ g.owned=g.owned.filter(x=>x!==name);if(g.upgrades)delete g.upgrades[name];S.money+=L97_FERRARI_SELL;if(g.active===name)g.active=g.owned[0];log(`🚘 Vendeu a Ferrari por ${M(L97_FERRARI_SELL)}.`);toast(`🚘 Ferrari vendida: +${M(L97_FERRARI_SELL)}`);try{if(S.race&&!S.race.res)newRace()}catch(e){}}}
+/* Casa: Cobertura, Mansão e Palácio só com CCoin */
+{const _b=A.hsBuy;A.hsBuy=async function(i){i=+i;const cc=L97_HS[i];if(!cc)return _b.apply(this,arguments);const h=HS[i],C_=L16().casa;if(!h)return;if(C_.own===i)return toast("Você já mora aqui.");if(C_.own>i)return toast("Você já tem uma moradia melhor.");
+ const cred=C_.own>=0?Math.round(hsValue()*.7):0;return l85ViaCC(cc,h[1]+" (Casa)",Math.max(0,h[2]-cred),()=>_b.call(A,i))}}
+/* Imóveis acima de R$ 10 mi só com CCoin */
+{const _b=A.imvBuy;A.imvBuy=async function(id){const I=imvState(),p=I.market.find(x=>x.id===id);if(!p)return _b.apply(this,arguments);const v=imvValue(p);if(v<=L97_IMV_MIN)return _b.apply(this,arguments);
+ const t=imvT(p.t),b=imvB(p.b);return l85ViaCC(l97ImvCC(v),`${t[1]} ${p.area} m² em ${b[1]}`,Math.round(v*(1+IMV_BUY_TAX)),()=>_b.call(A,id))}}
+{const _o=A.l33ImvOffer;if(_o)A.l33ImvOffer=async function(id){const p=imvState().market.find(x=>x.id===id);if(p&&imvValue(p)>L97_IMV_MIN)return toast("💎 Imóvel VIP (acima de R$ 10 mi): só com CCoin, sem proposta.");return _o.apply(this,arguments)}}
+try{const _sb=imvSmartBuy;imvSmartBuy=function(){const B_=imvAg().buy,mx=B_.max;B_.max=Math.min(+mx||0,L97_IMV_MIN);try{return _sb.apply(this,arguments)}finally{B_.max=mx}}}catch(e){}
+/* Estádios só com CCoin */
+{const _b=A.fbStadBuy;A.fbStadBuy=async function(i){i=Number(i);const s=FB_STADS[i],t=S.clubTeam;if(!t||!s)return _b.apply(this,arguments);const cur=fbStad();if(cur&&cur.i===i)return toast("Este já é o seu estádio.");if(cur&&cur.i>i)return toast("Você já tem um estádio maior.");
+ const credit=cur?Math.round(cur.p*.6):0;return l85ViaCC(L97_STAD[i]||50,s.n+" (estádio)",Math.max(0,s.p-credit),()=>_b.call(A,i))}}
+/* botões com o preço em CCoin */
+function l97Post(root){if(!root)return;try{
+ root.querySelectorAll('[data-a="garageBuy"][data-p="Ferrari"]').forEach(b=>l85Vip(b,"Comprar",L97_FERRARI));
+ root.querySelectorAll('[data-a="garageBuyUsed"][data-p="Ferrari"]').forEach(b=>l85Vip(b,"Comprar usado",L97_FERRARI_USED));
+ root.querySelectorAll('[data-a="garageSell"][data-p="Ferrari"]').forEach(b=>{const t="Vender · "+M(L97_FERRARI_SELL);if(b.textContent!==t)b.textContent=t});
+ root.querySelectorAll('[data-a="hsBuy"]').forEach(b=>{const cc=L97_HS[+b.dataset.p];if(cc)l85Vip(b,"Comprar",cc)});
+ root.querySelectorAll('[data-a="fbStadBuy"]').forEach(b=>{const i=+b.dataset.p;if(b.disabled&&/Menor/.test(b.textContent))return;const st=(()=>{try{return fbStad()}catch(e){return null}})();if(st&&st.i>i)return;l85Vip(b,st?"Trocar":"Comprar",L97_STAD[i]||50)});
+ const I=S.imv;if(I&&I.market)root.querySelectorAll('[data-a="imvBuy"]').forEach(b=>{const p=I.market.find(x=>x.id===b.dataset.p);if(p&&imvValue(p)>L97_IMV_MIN)l85Vip(b,"Comprar",l97ImvCC(imvValue(p)))});
+}catch(e){console.error("L97 vip",e)}}
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{l97Post(document.getElementById("v"))}catch(e){}return r}}
+/* textos com o preço antigo da Ferrari */
+{const _g=VW.gar;VW.gar=function(){let h=_g.apply(this,arguments);try{h=h.split(l82C(0.25)).join(l82C(L97_FERRARI)).split(l82C(0.2)).join(l82C(L97_FERRARI_USED))}catch(e){}return h}}
+{const _s=VW.sm;if(_s)VW.sm=function(){let h=_s.apply(this,arguments);try{h=h.split(`<b>Ferrari</b>`).join(`<b>Ferrari</b>`).replace(/(Ferrari<\/b>[\s\S]*?)₵ 0,25/,`$1${l82C(L97_FERRARI)}`).replace("Boate de luxo (10 a 40 mi)","Boate de luxo (R$ 10 a 40 mi)").replace(/₵ 0,1 a ₵ 0,4/,"₵ 10 a ₵ 30")}catch(e){}return h}}
+
+/* =================== 3. BANCO: layout de banco de verdade =================== */
+function l97Nick(){try{const r=(typeof L44!=="undefined"&&L44.prof&&L44.prof.nick)||"";return String(r||"Cliente Crims").toUpperCase().slice(0,22)}catch(e){return "CLIENTE CRIMS"}}
+function l97Cards(h){/* separa os cartões de primeiro nível */const out=[];let i=h.indexOf('<div class="card');if(i<0)return null;const pre=h.slice(0,i);
+ while(i>=0){let d=0,j=i,re=/<div\b|<\/div>/g;re.lastIndex=i;let m;while((m=re.exec(h))){if(m[0]==="</div>"){d--;if(d===0){j=re.lastIndex;break}}else d++}if(d!==0)return null;out.push(h.slice(i,j));i=h.indexOf('<div class="card',j);if(i>j){const gap=h.slice(j,i).trim();if(gap)out.push(gap)}else if(i<0){const tail=h.slice(j).trim();if(tail)out.push(tail)}}
+ return {pre,cards:out}}
+{const _v=VW.bco;VW.bco=function(){let h=_v.apply(this,arguments);try{if(h.indexOf("Banco Central · Área do cliente")<0)return h;const X=l97Cards(h);if(!X)return h;
+ const find=t=>X.cards.findIndex(c=>c.indexOf(t)>=0);const iAcc=find("Banco Central · Área do cliente"),iTax=find("🧾 Impostos"),iFab=find("🏭 Fábricas no automático"),iFii=find("🏢 Fundo Imobiliário"),iCdb=find("📈 Investimentos"),iCr=find("💳 Crédito");
+ if(iAcc<0)return h;const used=new Set([iAcc,iTax,iFab,iFii,iCdb,iCr].filter(x=>x>=0));
+ let acc=X.cards[iAcc].replace('<div class="card">','<div class="card l97-acc">').replace("<h2>🏦 Banco Central · Área do cliente</h2>",`<div class="l97-ah"><div><small>INTERNET BANKING</small><b>Crims Bank</b></div><span>🔒 Conexão segura</span></div>`);
+ acc=acc.replace('<div class="bank-hero">',`<div class="l97-pc"><div class="l97-card"><div class="l97-ct"><b>CRIMS BANK</b><i>))))</i></div><div class="l97-chip"></div><div class="l97-num">•••• •••• •••• ${String(1000+(S.day*7919)%9000).slice(-4)}</div><div class="l97-cb"><span>${esc(l97Nick())}</span><em>BLACK</em></div></div><div class="bank-hero">`);
+ acc=acc.replace(/(<div class="bank-hero">[\s\S]*?<\/div>)(<div class="bank-grid">)/,"$1</div>$2");
+ const cls=(i,c,ic)=>i<0?"":X.cards[i].replace(/^<div class="card([^"]*)">/,`<div class="card$1 l97-pr ${c}">`);
+ const grid=`<div class="l97-bg pcfull">${cls(iCdb,"l97-cdb")}${cls(iFii,"l97-fii")}${cls(iCr,"l97-cr")}${cls(iTax,"l97-tax")}</div>`;
+ const fab=iFab>=0?`<div class="l97-note">🏭 Fábricas no automático pagam pelo <b>saldo do banco</b>. Deixe saldo na conta para elas não pararem.</div>`:"";
+ const rest=X.cards.filter((c,i)=>!used.has(i)).join("");
+ return X.pre+acc+fab+grid+rest}catch(e){console.error("L97 banco",e);return h}}}
+
+/* =================== 4. TERRITÓRIO: mapa da cidade =================== */
+const L97_MAP={col:[[0,0],[120,0],[110,70],[0,80]],vel:[[120,0],[250,0],[240,75],[110,70]],aer:[[250,0],[360,0],[360,85],[240,75]],
+ ind:[[0,80],[110,70],[105,130],[0,140]],cen:[[110,70],[240,75],[235,135],[105,130]],com:[[240,75],[360,85],[360,145],[235,135]],
+ cas:[[0,140],[105,130],[115,178],[0,186]],doc:[[105,130],[235,135],[230,180],[115,178]],por:[[235,135],[360,145],[360,182],[230,180]]};
+const L97_TIC={cen:"🏙️",doc:"⚓",com:"🏬",vel:"🏚️",ind:"🏭",col:"⛰️",aer:"✈️",cas:"🎰",por:"🚢"};
+function l97Lock(h,name){const re=new RegExp('<div class="t6-dh"><b>'+name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'</b><span>🔒</span>');return re.test(h)}
+function l97Map(h){const own=k=>!!(S.ter&&S.ter[k]);
+ const polys=DIS.map(d=>{const P=L97_MAP[d[0]];if(!P)return "";const st=own(d[0])?"own":l97Lock(h,d[1])?"lock":"riv";const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cy=P.reduce((a,p)=>a+p[1],0)/P.length;
+  return `<g class="l97-ds ${st}" data-a="l97Ter" data-p="${d[0]}" role="button" aria-label="${esc(d[1])}"><polygon points="${P.map(p=>p.join(",")).join(" ")}"/><text x="${cx.toFixed(0)}" y="${(cy-2).toFixed(0)}" class="ic">${L97_TIC[d[0]]||"📍"}</text><text x="${cx.toFixed(0)}" y="${(cy+12).toFixed(0)}" class="nm">${esc(d[1].replace("Distrito ","D. ").replace(" Secundário"," 2"))}</text></g>`}).join("");
+ const streets=`<path d="M0 108 Q180 96 360 114" class="st"/><path d="M175 0 Q172 90 172 182" class="st"/><path d="M60 0 L55 182" class="st sm"/><path d="M300 0 L298 182" class="st sm"/>`;
+ return `<div class="l97-map"><svg viewBox="0 0 360 220" role="img" aria-label="Mapa dos territórios"><defs><pattern id="l97w" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 6 Q6 2 12 6 T24 6" fill="none" stroke="#7fc8ff55" stroke-width="1.2"/></pattern></defs>
+  <rect width="360" height="220" fill="#0d1a2a"/><rect y="178" width="360" height="42" fill="#0b3a5c"/><rect y="178" width="360" height="42" fill="url(#l97w)"/>${polys}${streets}<text x="350" y="212" class="sea">BAÍA</text></svg>
+  <div class="l97-leg"><span class="own">Seu</span><span class="riv">Rival</span><span class="lock">Bloqueado</span></div></div>`}
+A.l97Ter=function(k){setTimeout(()=>{try{const e=document.querySelector(`.t6-d[data-k="${k}"]`);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});e.classList.remove("l97-hl");void e.offsetWidth;e.classList.add("l97-hl")}}catch(x){}},60)};
+{const _v=VW.cid;if(_v)VW.cid=function(){let h=_v.apply(this,arguments);try{if(h.indexOf('<div class="t6-grid">')<0)return h;let i=0;
+ h=h.replace(/<div class="t6-d( mine)?">/g,(m,mine)=>{const d=DIS[i++];if(!d)return m;return `<div class="t6-d${mine||""} l97-td" data-k="${d[0]}"><span class="l97-tic">${L97_TIC[d[0]]||"📍"}</span>`});
+ h=h.replace('<div class="t6-grid">',l97Map(h)+'<div class="t6-grid l97-tg">');h=h.replace('<div class="card t6">','<div class="card t6 l97-ter">')}catch(e){console.error("L97 ter",e)}return h}}
+
+/* =================== 5. DEV LOG =================== */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 97"))L81_LOG.unshift(["Lote 97","10/12/2026","Itens VIP em CCoin (Ferrari, boates, upgrades, imóveis, Casa, estádios), Banco e Território novos",`ITENS VIP (SÓ CCOIN)
+- Ferrari: ₵ 50 (usada ₵ 40). Vender a Ferrari dá R$ 3 milhões em dinheiro; venda de veículo nunca dá CCoin.
+- Boates de luxo: ₵ 10 a ₵ 30.
+- Upgrades de carro: o nível máximo custa de ₵ 2 a ₵ 10, conforme o carro.
+- Imóveis acima de R$ 10 milhões: ₵ 10 a ₵ 100.
+- Casa: Cobertura ₵ 50, Mansão ₵ 100, Palácio ₵ 250.
+- Futebol: estádios de ₵ 10 a ₵ 50.
+BANCO
+- Layout de internet banking: cartão do banco, saldo em destaque, investimentos e crédito organizados.
+TERRITÓRIO
+- Mapa da cidade com os 9 territórios (seu, rival ou bloqueado). Toque num bairro para ir até ele.
+ADMINISTRADOR
+- Botão para adicionar Ciência em Personagem e economia.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
