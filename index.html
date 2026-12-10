@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v90</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v91</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -9888,7 +9888,7 @@ function l24SleepCost(){let v=0;try{v=nw()}catch(e){}return Math.max(1,Math.roun
  const c=l24SleepCost();if(S.money<c)return toast("Dormir custa "+M(c)+" (0,0000003% do patrimônio). Faltam "+M(c-S.money)+".");
  if(!await uiConfirm(`Dormir até amanhã?\n\nO jogo avança para o dia ${S.day+1}.\nCusto: ${M(c)} (0,0000003% do seu patrimônio).\nVocê recupera energia, vida e estresse.`))return;
  if(!pay(c))return;try{L7().last.sleep=-1}catch(e){}try{_sl.apply(this,arguments)}catch(e){console.error(e)}L.slp=Date.now()+8000;L.slept=(L.slept||0)+1;
- S.tn=0;newDay();log(`😴 Você dormiu e acordou no dia ${S.day} (custo ${M(c)}).`);l19Pop("😴","Bom dia! Dia "+S.day,"Você dormiu e o jogo avançou 1 dia. Custo: "+M(c)+".","win")}}
+ let rd=0;try{rd=typeof l91Renda==="function"?l91Renda():0}catch(e){}S.tn=0;newDay();log(`😴 Você dormiu e acordou no dia ${S.day} (custo ${M(c)}${rd>0?", renda do dia pulado +"+M(rd):""}).`);l19Pop("😴","Bom dia! Dia "+S.day,"Você dormiu e o jogo avançou 1 dia. Custo: "+M(c)+"."+(rd>0?" Renda do resto do dia: +"+M(rd)+".":""),"win")}}
 {const _c=VW.casa;VW.casa=function(){let h=_c.apply(this,arguments);try{const c=l24SleepCost();
  h=h.replace("Dormir recupera energia, vida e estresse 1 vez por dia.",`Dormir recupera energia, vida e estresse e <b>avança 1 dia do jogo</b>. Custa 0,0000003% do patrimônio (${M(c)}).`);
  h=h.replace("Dormir em casa recupera energia, saúde e estresse (1 vez por dia).",`Dormir recupera energia, saúde e estresse e avança 1 dia do jogo. Custa 0,0000003% do patrimônio (${M(c)}).`);
@@ -13782,7 +13782,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v90"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v91"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -17194,6 +17194,14 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 90"))L81_LOG.
 - Tranque as runas que gostar e role de novo o resto. Cada elemento puxa poderes da sua natureza.
 - Ao forjar, a carta entra no Card Game para todos os jogadores (pacotes, mercado e duelos) e você ganha 3 cópias. Só o criador imprime mais cópias na Prensa da loja.
 - Até 3 cartas por dia. Cartas de jogadores têm o selo ✒️ e desenho próprio.`])}catch(e){}
+
+/* ===== LOTE 91 (2026-12-10): dormir paga a renda do resto do dia pulado ===== */
+/* Antes: a renda (negócios, territórios, organização, boates…) entra aos poucos a cada segundo (step). Dormir zerava o relógio do dia (S.tn=0) e pulava para o dia seguinte sem pagar a parte do dia que faltava. */
+function l91Renda(){let v=0;try{const fal=Math.max(0,Math.min(DAY,DAY-(+S.tn||0)));v=Math.max(0,inc()*fal/DAY);if(!(v>0)||!isFinite(v))return 0;S.money+=v;const L=L24();L.l91=(L.l91||0)+v}catch(e){console.error("L91 renda",e);return 0}return v}
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 91"))L81_LOG.unshift(["Lote 91","10/12/2026","Dormir paga a renda do dia pulado",`RENDA AO DORMIR
+- Problema: a renda diária (negócios, territórios, organização, boates e o que mais rende por dia) entra aos poucos enquanto o dia passa. Ao dormir, o jogo pulava para o dia seguinte e a parte do dia que faltava não era paga.
+- Agora, ao dormir, você recebe na hora a renda do resto do dia pulado, igual se tivesse esperado o dia acabar.
+- O aviso de "Bom dia" e o histórico mostram quanto entrou.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
