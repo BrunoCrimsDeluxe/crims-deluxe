@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v95</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v96</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4328,6 +4328,9 @@ body.pc .l95-wrap{grid-template-columns:320px minmax(0,1fr) 330px;align-items:st
 body.pc .l95-ch{height:300px}
 body.pc .l95-ag{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 @media (max-width:600px){.l95-ag{grid-template-columns:repeat(2,minmax(0,1fr))}.l95-ar{height:64px}.l95-ar svg{width:70px;height:64px}.l95-st,.l95-my{grid-template-columns:repeat(2,1fr)}.l95-chl span:nth-child(2){display:none}.l95-ch{height:170px}.l95-qs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Lote 96 */
+.l96-note{font-size:12px;color:#bff5d6;background:#0f2a1e;border:1px solid #2a7a52;border-radius:10px;padding:6px 9px;margin:0 0 8px}
+.l96-now{animation:l95gl .9s ease-in-out infinite alternate}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14016,7 +14019,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v95"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v96"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18150,6 +18153,55 @@ PROGRAMA ESPACIAL
 MINERAÇÃO
 - Jazidas: cada asteroide tem reserva e riqueza; esgota e renasce. Sonda acha veio rico (minério em dobro).
 - Tecnologias aumentam a carga, encurtam as viagens e aceleram a refinaria.`])}catch(e){}
+
+/* Lote 96: Loja de barras mexe nos preços da Bolsa · Trader (robô oculto da Bolsa, roda no servidor a cada 10 s) no gráfico */
+
+/* =================== 1. LOJA DE BARRAS → BOLSA =================== */
+/* Toda barra vendida na loja aumenta a oferta do minério na Bolsa (preço cai);
+   toda barra comprada na loja tira cotas do mercado (preço sobe). 1 barra = 10 cotas, até 100 barras por envio. */
+const L96_PEND={};let L96_T=0;
+function l96Snap(){try{const G=L75();const o={};L75_O.forEach(x=>{o[x[0]]=+G.bar[x[0]]||0});return o}catch(e){return null}}
+function l96Diff(a){if(!a)return;try{const b=l96Snap();if(!b)return;let ch=0;for(const k in a){const d=b[k]-a[k];if(d){L96_PEND[k]=(L96_PEND[k]||0)+d;ch=1}}if(ch){clearTimeout(L96_T);L96_T=setTimeout(l96Flush,1200)}}catch(e){}}
+async function l96Flush(){const ks=Object.keys(L96_PEND).filter(k=>L96_PEND[k]);if(!ks.length)return;const s=l43Sess();if(!s){ks.forEach(k=>delete L96_PEND[k]);return}
+ let tk=null;try{tk=await l43Tok()}catch(e){}if(!tk)return;const moved=[];
+ for(const k of ks){const d=L96_PEND[k];delete L96_PEND[k];if(!d)continue;const n=Math.min(100,Math.abs(Math.round(d)));if(n<1)continue;
+  try{await l43Fetch("/rest/v1/rpc/bolsa_loja",{m:"POST",tok:tk.at,b:{p_k:k,p_qtd:n,p_lado:d>0?"c":"v"}});const o=l75O(k);moved.push((d>0?"📈 ":"📉 ")+(o?o[1]:k))}catch(e){}}
+ if(moved.length){try{toast("🏪 Loja de barras mexeu na Bolsa: "+moved.join(", "))}catch(e){}try{l95BLoad(V==="bol")}catch(e){}}}
+["l75Sell","l75SellAll","l75BuyB","l75Cpr"].forEach(n=>{const _a=A[n];if(typeof _a!=="function")return;A[n]=function(){const a=l96Snap();const r=_a.apply(this,arguments);if(r&&typeof r.then==="function")return r.then(v=>{l96Diff(a);return v});l96Diff(a);return r}});
+/* aviso na loja */
+{const _s=l75ShopSync;l75ShopSync=function(){const r=_s.apply(this,arguments);try{if(L75_SHOP&&!L75_SHOP.el.querySelector(".l96-note")){const b=L75_SHOP.el.querySelector(".l75-shb")||L75_SHOP.el;const p=document.createElement("p");p.className="l96-note";p.textContent="📈 Comprar e vender barras aqui mexe no preço do minério na Bolsa (com conta na nuvem).";b.prepend(p)}}catch(e){}return r}}
+
+/* =================== 2. TRADER: pontos do robô no gráfico =================== */
+/* O Trader roda no servidor (pg_cron, a cada 10 s): compra até 10% e vende até 10% das cotas de cada ativo,
+   com leve volta ao preço inicial. Ele é oculto: não aparece na lista de negócios, só move o gráfico. */
+const L96_TK={};
+{const _l=l95BLoad;l95BLoad=async function(full){const r=await _l.apply(this,arguments);if(full!==false){try{const k=L95B.sel;
+  const t=await l43Fetch("/rest/v1/bolsa_tick?select=preco,at&k=eq."+encodeURIComponent(k)+"&order=at.desc&limit=240");if(Array.isArray(t)){L96_TK[k]=t.reverse();try{if(V==="bol")R()}catch(e){}}}catch(e){}}return r}}
+/* antes de negociar, lê o preço mais novo (o Trader mexe a cada 10 s) */
+{const _t=A.l95Trade;A.l95Trade=async function(lado){if(L95B.busy)return;try{const k=L95B.sel;const a=await l43Fetch("/rest/v1/bolsa_ativo?select=k,nome,ic,q,r,p0,vol,n,ord&k=eq."+encodeURIComponent(k));
+  const nx=Array.isArray(a)&&a.find(x=>x&&x.k===k);if(nx){const i=L95B.a.findIndex(x=>x.k===k);if(i>=0)L95B.a[i]=nx}}catch(e){}return _t.apply(this,arguments)}}
+l95Chart=function(a){const T=(L95B.tr[a.k]||[]).map(t=>({p:+t.preco,l:t.lado,t:Date.parse(t.at)||0})),K=(L96_TK[a.k]||[]).map(t=>({p:+t.preco,l:"",t:Date.parse(t.at)||0}));
+ let pts=T.concat(K).filter(x=>x.p>0).sort((x,y)=>x.t-y.t);const p0=+a.p0,cur=l95P(a);if(!K.length)pts.unshift({p:p0,l:"",t:0});pts.push({p:cur,l:"",t:Date.now()});if(pts.length>400)pts=pts.slice(-400);
+ const W=600,H=220,pl=8,pr=8,pt=14,pb=18;let mn=Math.min(p0,...pts.map(x=>x.p)),mx=Math.max(p0,...pts.map(x=>x.p));if(mx-mn<mx*.002){mx*=1.01;mn*=.99}
+ const sx=i=>pl+i*(W-pl-pr)/Math.max(1,pts.length-1),sy=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
+ const line=pts.map((x,i)=>`${i?"L":"M"}${sx(i).toFixed(1)} ${sy(x.p).toFixed(1)}`).join(" "),up=cur>=p0,col=up?"#3ee08a":"#ff5a6a";
+ const area=line+` L${sx(pts.length-1).toFixed(1)} ${H-pb} L${sx(0).toFixed(1)} ${H-pb} Z`;
+ const dots=pts.map((x,i)=>x.l?`<circle cx="${sx(i).toFixed(1)}" cy="${sy(x.p).toFixed(1)}" r="3.2" fill="${x.l==="c"?"#3ee08a":"#ff5a6a"}" stroke="#0a0f14" stroke-width="1"/>`:"").join("");
+ const y0=sy(p0).toFixed(1),lx=sx(pts.length-1).toFixed(1),ly=sy(cur).toFixed(1);
+ return `<svg class="l95-ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Gráfico de preço de ${esc(a.nome)}"><defs><linearGradient id="l95ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+  ${[0,1,2,3].map(j=>`<line x1="0" x2="${W}" y1="${(pt+j*(H-pt-pb)/3).toFixed(1)}" y2="${(pt+j*(H-pt-pb)/3).toFixed(1)}" stroke="#ffffff10"/>`).join("")}
+  <line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="#ffffff40" stroke-dasharray="4 5"/><path d="${area}" fill="url(#l95ga)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${dots}<circle class="l96-now" cx="${lx}" cy="${ly}" r="4.5" fill="${col}"/></svg>
+  <div class="l95-chl"><span>máx ${l82C(mx)}</span><span>${K.length?"últimos "+Math.max(1,Math.round(K.length/6))+" min · ":""}${T.length} negócio${T.length===1?"":"s"} de jogadores · tracejado = preço inicial</span><span>mín ${l82C(mn)}</span></div>`};
+/* atualiza a Bolsa no mesmo ritmo do Trader */
+{const _v=VW.bol;VW.bol=function(){let h=_v.apply(this,arguments);try{h=h.replace("Cada compra empurra o preço para cima e cada venda para baixo, na hora, para todos os jogadores.","Cada compra empurra o preço para cima e cada venda para baixo, na hora, para todos os jogadores. O mercado se mexe sozinho a cada 10 segundos, e comprar ou vender barras na Loja de barras também mexe no preço.")}catch(e){}return h}}
+
+/* =================== 3. DEV LOG =================== */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 96"))L81_LOG.unshift(["Lote 96","10/12/2026","Bolsa viva: mercado se mexe a cada 10 segundos e a Loja de barras mexe nos preços",`BOLSA DE MINÉRIOS
+- O mercado agora se mexe sozinho a cada 10 segundos, em todos os ativos: o gráfico fica vivo mesmo sem ninguém negociando.
+- O gráfico mostra os últimos minutos do mercado e marca com bolinhas as compras (verde) e vendas (vermelho) dos jogadores.
+- Antes de cada negócio, o jogo pega o preço mais novo, para não recusar à toa.
+LOJA DE BARRAS
+- Comprar barras na loja faz o preço do minério subir na Bolsa; vender barras faz cair (com conta na nuvem).`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
