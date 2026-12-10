@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v85</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v86</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3898,6 +3898,7 @@ button.l85-vip:disabled{opacity:.55;filter:saturate(.6)}
 .l85-dban{background:linear-gradient(90deg,#3a0d0d,#1a0606)!important;border:1px solid #c0392b!important;color:#ffd9d9;font-size:13px}
 .l85-gwban{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#4a1410,#1a0806)!important;border:1px solid #c0392b!important;color:#fff}
 .l85-gwban>span{font-size:28px}.l85-gwban div{flex:1}.l85-gwban small{color:#e3b45a;font-size:10px;letter-spacing:.08em}.l85-gwban b{display:block}.l85-gwban em{font-style:normal;font-size:11px;color:#f3d9c9}
+.l64-sal.l86-off{border-color:#a0522d;background:rgba(160,82,45,.14)}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13586,7 +13587,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v85"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v86"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -14933,7 +14934,7 @@ try{L36_CUR.dep[3]=L36_CUR.dep[3]+" Na política dos jogadores: salário de R$ 4
  const j=h.indexOf('<div class="l36-seat">');
  if(j>=0&&!x[3]){const k=h.indexOf("</div>",j);h=h.slice(0,k)+sal+h.slice(k)}
  else{const b=`<div class="l64-sal">${x[1]} Você é <b>${x[2]}</b>${x[3]?" (eleito pelos jogadores)":""}${sal}</div>`;const i=h.search(/<div class="l18-ptabs|<div class="card/);h=i>=0?h.slice(0,i)+b+h.slice(i):b+h}}
- else if(typeof l47On==="function"&&l47On()){const b=`<div class="l64-sal">💼 Salários da política dos jogadores: Presidente <b>${M(200000)}</b>, Senador <b>${M(250000)}</b>, Deputado <b>${M(150000)}</b> por dia.</div>`;const i=h.search(/<div class="card/);h=i>=0?h.slice(0,i)+b+h.slice(i):b+h}}catch(e){}return h}}
+ else if(typeof l47On==="function"&&l47On()){const b=`<div class="l64-sal">💼 Salários da política dos jogadores: Presidente <b>${M(L65_SAL.pres[0])}</b>, Senador <b>${M(L65_SAL.sen[0])}</b>, Deputado <b>${M(L65_SAL.dep[0])}</b> por dia.</div>`;const i=h.search(/<div class="card/);h=i>=0?h.slice(0,i)+b+h.slice(i):b+h}}catch(e){}return h}}
 
 /* ================= Lote 66: Gestão do Morro com layout novo + Boca com mais fluxo de compra =================
    - Boca vende AO VIVO durante o dia (clientes chegando), com 2,5x mais procura que antes. Na virada do dia vende o que faltou da procura do dia.
@@ -16499,6 +16500,56 @@ GUERRA MUNDIAL ONLINE
 
 DITADURA ONLINE
 - O Presidente eleito pelos jogadores pode começar a Ditadura, com a mesma mecânica do modo offline: fica também no próximo mandato sem eleição para Presidente e, no fim, vem o impeachment.`])}catch(e){}
+
+/* ===== LOTE 86 (2026-12-10): reset de conta começa do zero de verdade =====
+   Causa achada: depois de um reset, o save novo não tinha a lista do que já tinha sido recebido dos Vizinhos,
+   então o jogo pagava de novo todos os empréstimos e devoluções antigos (na conta do Bruno: R$ 6,3 mi em 5 minutos).
+   Agora o momento do reset (marca l51r do admin ou l86z do "jogo novo") vira a "hora zero" da conta:
+   nada que aconteceu antes dela volta a pagar (Vizinhos, Liga, gangues, Campeonato Arcano, ordens do admin)
+   e o salário do cargo online só volta no próximo mandato. */
+function l86Z(){let z=0;try{const t=Date.parse(S.l51r);if(t>0)z=t}catch(e){}const m=+S.l86z||0;return Math.max(z,m>0?m:0)}
+function l86Iso(){const z=l86Z();return z?new Date(z).toISOString():""}
+const l86Old=at=>{const z=l86Z(),t=Date.parse(at);return !!(z&&t>0&&t<z)};
+/* buscas na nuvem: só o que veio depois da hora zero */
+{const _f=l43Fetch;l43Fetch=function(path,o){try{const z=l86Iso();if(z&&typeof path==="string"&&(!o||!o.m||o.m==="GET")){
+  if(/^\/rest\/v1\/(liga_premio|gg_ataque)\?/.test(path)&&path.indexOf("&at=gt.")<0)path+="&at=gt."+encodeURIComponent(z);
+  else if(/^\/rest\/v1\/adm_cmd\?select=id,op,path/.test(path)&&path.indexOf("&at=gt.")<0)path+="&at=gt."+encodeURIComponent(z);
+  else if(/^\/rest\/v1\/viz_acao\?select=id,de,para,/.test(path)&&path.indexOf("ref_id")<0)path=path.replace("select=id,de,para,","select=id,de,para,ref_id,")}}catch(e){}
+ return _f.apply(this,[path].concat([].slice.call(arguments,1)))}}
+/* Vizinhos: o que aconteceu antes do reset fica só no histórico, sem pagar de novo */
+{const _a=l48Apply;l48Apply=async function(s){try{if(l86Z()&&s){const E=l48L(),L=L48.acoes||[];
+  L.forEach(a=>{if(a.para!==s.uid||E.ap.includes(a.id))return;let old=l86Old(a.at);
+   if(!old&&a.tipo==="devolver"&&a.ref_id!=null){const ln=L.find(x=>x.id===a.ref_id);if(ln&&l86Old(ln.at))old=true}
+   if(old)E.ap.push(a.id)})}}catch(e){}return _a.apply(this,arguments)}}
+/* Campeonato Arcano: prêmio de campeonato que terminou antes do reset não é pago */
+{const _p=A.l71Prem;if(_p)A.l71Prem=function(id){try{const t=(L71.hist||[]).find(x=>String(x.id)===String(id));if(t&&l86Old(t.ended_at||t.created_at))return toast("Esse campeonato terminou antes do reset da conta. O prêmio não vale para o jogo novo.")}catch(e){}return _p.apply(this,arguments)}}
+/* cargo online: sem salário no resto do mandato em que a conta foi resetada */
+function l86Cy(){const z=l86Z();return z?Math.floor((z-L45_T0)/L45_LEN):-1}
+function l86SalOff(){try{return l86Cy()>=0&&l86Cy()===l45C()}catch(e){return false}}
+{const _c=l65Cargo;l65Cargo=function(){const k=_c.apply(this,arguments);return k&&l86SalOff()?null:k}}
+{const _v=VW.polit;if(_v)VW.polit=function(){let h=_v.apply(this,arguments);try{if(l86SalOff()&&typeof l47Me==="function"&&L65_SAL[l47Me()]){const b=`<div class="l64-sal l86-off">🧨 Conta resetada neste mandato: o cargo continua, mas o salário de ${L65_SAL[l47Me()][2]} só volta no próximo mandato.</div>`;const i=h.search(/<div class="card/);h=i>=0?h.slice(0,i)+b+h.slice(i):b+h}}catch(e){}return h}}
+/* jogo novo (do próprio jogador) e reset do admin: marcam a hora zero e não herdam ordens antigas */
+let L86_NEW=null;
+{const _f=fix;fix=function(o){const d=_f.apply(this,arguments);try{if(L86_NEW&&o&&typeof o==="object"&&!Object.keys(o).length){d.l86z=Date.now();if(L86_NEW.a!=null)d.l53a=L86_NEW.a}}catch(e){}return d}}
+async function l86MaxCmd(s){try{const r=await l43Fetch("/rest/v1/adm_cmd?select=id&alvo=eq."+s.uid+"&order=id.desc&limit=1",{tok:s.at})||[];return r[0]?+r[0].id:null}catch(e){return null}}
+async function l86Seen(s){const z=new Date().toISOString(),h={"Prefer":"return=minimal"};
+ for(const p of ["/rest/v1/liga_premio?user_id=eq."+s.uid+"&visto=eq.false","/rest/v1/gg_ataque?defensor=eq."+s.uid+"&visto=eq.false","/rest/v1/viz_acao?para=eq."+s.uid+"&visto=eq.false&at=lt."+encodeURIComponent(z)])
+  {try{await l43Fetch(p,{m:"PATCH",tok:s.at,h,b:{visto:true}})}catch(e){}}}
+{const _n=A.l63New;if(_n)A.l63New=async function(){let s=null;try{s=await l43Tok()}catch(e){}
+ let a=Number.isFinite(+S.l53a)&&S.l53a!==null&&S.l53a!==undefined?+S.l53a:null;if(s){const m=await l86MaxCmd(s);if(m!=null)a=Math.max(a||0,m)}
+ const d0=S;L86_NEW={a};try{await _n.apply(this,arguments)}finally{L86_NEW=null}
+ if(S!==d0&&s){try{await l86Seen(s)}catch(e){}}}}
+{const _w=l51Wipe;l51Wipe=function(r,uid){const a=Number.isFinite(+S.l53a)&&S.l53a!==null&&S.l53a!==undefined?+S.l53a:null;L86_NEW={a};try{return _w.apply(this,arguments)}finally{L86_NEW=null}}}
+/* "Apagar o progresso deste slot" também marca a hora zero */
+{const _r=A.reset;if(_r)A.reset=async function(){const d0=S;const r=await _r.apply(this,arguments);try{if(S!==d0){S.l86z=Date.now();save()}}catch(e){}return r}}
+/* Dev Log */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 86"))L81_LOG.unshift(["Lote 86","10/12/2026","Reset de conta do zero",`RESET DE CONTA COMEÇA DO ZERO DE VERDADE
+- Corrigido: depois de resetar a conta, o jogo pagava de novo os empréstimos e devoluções antigos dos Vizinhos. Por isso uma conta resetada aparecia com milhões logo no começo.
+- Agora o reset (do administrador ou o "Começar jogo novo nesta conta") vira a hora zero da conta: nada que aconteceu antes dele paga de novo.
+- Vale para Vizinhos (empréstimos, devoluções, presentes, roubos), prêmios da Liga Nacional, ataques de gangue, prêmios do Campeonato Arcano e ordens antigas do administrador.
+- Quem tem cargo na política dos jogadores continua no cargo, mas o salário só volta no próximo mandato.
+- No servidor, o reset do administrador também marca como vistas as pendências antigas da conta.
+- Texto dos salários da política corrigido para R$ 46.500 por dia.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
