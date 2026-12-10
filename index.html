@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v87</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v88</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -3939,6 +3939,38 @@ body.pc .mc-mulb{padding:10px 14px!important}
  .l85-tbl.l87-tbl{border-width:9px;border-radius:110px 110px 160px 160px/56px 56px 110px 110px;min-height:340px}
  .l85-pc{width:58px!important;height:84px!important}
 }
+/* Lote 88: política única */
+.l88-tabs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:5px!important}
+.l88-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px!important;min-width:0}
+.l88-tabs button i{font-style:normal;font-size:18px;line-height:1}.l88-tabs button span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.l88-join{text-align:center;padding:22px 16px!important;background:linear-gradient(180deg,#14233f,#0d1628)!important;border:1px solid #2f4f86!important}
+.l88-join>span{font-size:44px;display:block}.l88-join>b{font-size:19px;display:block;margin:6px 0}.l88-join p{color:#c7d6f0;font-size:13px;margin:6px 0}
+.l88-casa{padding:0!important;overflow:hidden;border:1px solid #c9b27a!important;background:linear-gradient(180deg,#1b1a14,#121109)!important}
+.l88-casa.cam{border-color:#3e8a52!important}.l88-casa.sen{border-color:#3d6fc9!important}
+.l88-hd{display:flex;gap:10px;align-items:center;padding:12px 14px}.l88-hd>span{font-size:30px}.l88-hd small{display:block;color:#c9b27a;font-size:10px;letter-spacing:.14em}
+.l88-hd b{display:block;font-size:18px;color:#fff}.l88-hd em{font-style:normal;font-size:12px;color:#d8d0bb}
+.l88-scene{line-height:0}.l88-svg{width:100%;height:auto;display:block;aspect-ratio:2/1}
+.l88-rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}
+.l88-rm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px!important;min-width:0;background:#221f16!important;border:1px solid #4a4230!important;color:#f1e6c8!important;border-radius:12px}
+.l88-rm.on{background:linear-gradient(180deg,#f0c040,#c8902a)!important;color:#2a1a00!important;border-color:#ffe08a!important}
+.l88-rm i{font-style:normal;font-size:22px;line-height:1}.l88-rm b{font-size:12px}.l88-rm small{font-size:9.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.l88-room .l88-bars{display:flex;gap:10px;margin:6px 0 10px;font-weight:700}
+.l88-mov{display:grid;grid-template-columns:1fr 1fr;gap:8px}.l88-mov div{background:#15130c;border:1px solid #4a4230;border-radius:10px;padding:10px;text-align:center}
+.l88-mov span{font-size:26px;display:block}.l88-mov b{display:block;font-size:12.5px}.l88-mov small{color:#9fd49f;font-size:11px}
+.l88-gab h2 small{font-size:12px;color:#c9b27a;font-weight:400;margin-left:6px}
+.l88-ofs{display:grid;gap:8px;margin:8px 0}
+.l88-of,.l88-lei{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#15130c;border:1px solid #4a4230}
+.l88-lei{grid-template-columns:38px 1fr;margin:8px 0}.l88-lei.ok{border-color:#3e8a52}.l88-lei.rej{opacity:.7;border-color:#8a2a2a}.l88-lei.sen{border-color:#3d6fc9}
+.l88-of>span,.l88-lei>span{font-size:26px;text-align:center}.l88-of b,.l88-lei b{display:block;font-size:14px}
+.l88-of small,.l88-lei small{display:block;font-size:12px;color:#d8d0bb}.l88-of em,.l88-lei em{display:block;font-style:normal;font-size:11px;color:#9fb4d8}
+.l88-of button{white-space:nowrap;font-size:12px!important;padding:8px 10px!important}
+@media(max-width:480px){.l88-of{grid-template-columns:34px 1fr}.l88-of button{grid-column:1/-1}}
+.l88-lei .l7-row{margin-top:6px}.l88-lei>div>button{margin-top:6px}
+.l88-plc{padding:0!important;overflow:hidden;border:1px solid #3d6fc9!important}.l88-plc .rpg-hint{padding:8px 12px}
+.l88-plen{width:100%;height:auto;display:block}
+.l88-vig .l88-tot{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.l88-tot span{background:#1d3a26;border:1px solid #3e8a52;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;color:#bff0c8}
+body.pc .l88-scene{max-width:760px;margin:0 auto;border-radius:12px;overflow:hidden}
+.l88-rm.on small{color:#3a2600!important;opacity:1}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13627,7 +13659,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v87"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v88"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -16642,6 +16674,168 @@ CARD GAME
 BLACKJACK
 - Mesa com borda completa (não fica mais cortada em cima), cartas com naipes organizados, sapato de cartas novo.
 - Cabeçalho compacto no celular: saldo e botão Sair sem quebrar linha.`])}catch(e){}
+
+/* ===== LOTE 88 (2026-12-10): uma política só (a dos jogadores), leis do Deputado com bônus, Senado aprova ou nega,
+   abas Planalto, Câmara e Senado (casas oficiais com Quarto, Geladeira, Móveis e a sala de trabalho) ===== */
+const L88_B={renda:["💰","Renda passiva",2,8],sal:["💼","Salário dos trabalhos",3,12],crime:["🦹","Dinheiro dos crimes",3,12],xp:["⭐","XP ganho",3,10],fab:["🏭","Venda das fábricas",3,12],boate:["💃","Lucro das boates",3,12]};
+const L88_NM={renda:["Lei do Crescimento","Pacote Econômico","Lei da Prosperidade","Plano Real Forte","Lei do Investidor"],sal:["Lei do Trabalhador","Piso Salarial Justo","Lei da CLT Forte","Valoriza Emprego","Lei do Salário Digno"],
+ crime:["Lei da Rua Livre","Vista Grossa","Lei do Malandro","Fiscalização Zero","Lei da Brecha"],xp:["Educação para Todos","Lei do Aprendiz","Brasil Escola","Lei da Experiência","Saber é Poder"],
+ fab:["Zona Franca","Lei da Indústria","Exporta Brasil","Fábrica Forte","Lei do Produtor"],boate:["Noite Livre","Lei da Balada","Turismo Noturno","Lei do Entretenimento","Brasil Festa"]};
+const L88_CAP=30,L88_K="crims3_l88_vig";
+const L88={leis:null,votos:[],t:0,busy:0,err:""};
+function L88S(){if(!S.l88||typeof S.l88!=="object")S.l88={};const Z=S.l88;if(!Z.of)Z.of={d:-1,list:[]};if(!Z.buy)Z.buy={d:-1,n:0};if(!Z.room)Z.room={};return Z}
+const l88SM=()=>typeof L85_SM!=="undefined"?L85_SM:1500;
+const l88On=()=>{try{return !!l43Sess()}catch(e){return false}};
+/* ---------- 1. leis em vigor: bônus para todos os jogadores com conta ---------- */
+function l88Vig(){try{const c=l43Get(L88_K);if(!c||!Array.isArray(c.l))return [];return c.l.filter(x=>Date.parse(x.fim_at)>Date.now())}catch(e){return []}}
+function l88Bon(k){if(!l88On())return 0;let v=0;l88Vig().forEach(x=>{if(x.bonus===k)v+=+x.valor||0});return Math.min(L88_CAP,v)/100}
+{const _i=inc;inc=function(){const v=_i.apply(this,arguments);try{return v*(1+l88Bon("renda"))}catch(e){return v}}}
+{const _j=jobPay;jobPay=function(){const v=_j.apply(this,arguments);try{const b=l88Bon("sal");return b?Math.round(v*(1+b)/10)*10:v}catch(e){return v}}}
+{const _g=gain;gain=function(x){try{const b=l88Bon("xp");if(b&&x>0)x=x*(1+b)}catch(e){}return _g.call(this,x)}}
+{const _c=A.crime;if(_c)A.crime=function(){const m0=S.money;const r=_c.apply(this,arguments);try{const g=S.money-m0,b=l88Bon("crime");if(g>0&&b)S.money+=Math.round(g*b)}catch(e){}return r}}
+["dsell","dsellall"].forEach(k=>{const _a=A[k];if(_a)A[k]=function(){const m0=S.money;const r=_a.apply(this,arguments);try{const g=S.money-m0,b=l88Bon("fab");if(g>0&&b)S.money+=Math.round(g*b)}catch(e){}return r}});
+try{const _m=l24ClubMul;l24ClubMul=function(){const v=_m.apply(this,arguments);try{return v*(1+l88Bon("boate"))}catch(e){return v}}}catch(e){}
+/* ---------- 2. uma política só: sem conta não existe política do próprio jogo ---------- */
+function l88Neutro(){try{const P=POL();(typeof L47_KEYS!=="undefined"?L47_KEYS:[]).forEach(k=>{P[k]=1});P.laws={};P.cam={};P.me=false;if(P.pres==="me"||P.pres==null)P.pres=0;P.next=S.day+POL_CYCLE;
+ try{const L=L36();L.seat=null;L.run={}}catch(e){}try{const D=L30().dit;if(D&&D.on&&!D.online){D.on=0;D.end=0}}catch(e){}}catch(e){}}
+{const _e=polElection;polElection=function(){if(!l88On()){try{POL().next=S.day+POL_CYCLE}catch(e){}return}return _e.apply(this,arguments)}}
+{const _pd=polDay;polDay=function(){const r=_pd.apply(this,arguments);try{if(!l88On())l88Neutro()}catch(e){}return r}}
+/* as leis antigas (lista fixa) saíram: agora só valem as leis dos Deputados */
+{const _s=l47Sync;l47Sync=function(){const r=_s.apply(this,arguments);try{POL().laws={}}catch(e){}return r}}
+try{const _c=l30DitCan;l30DitCan=function(){return l88On()&&_c.apply(this,arguments)}}catch(e){}
+try{const _d=A.l30Dit;A.l30Dit=async function(){if(!l88On())return toast("🌐 A política é feita pelos jogadores: entre na sua conta para participar.");return _d.apply(this,arguments)}}catch(e){}
+["polRun","l36Run","polSet","polPick","polProp","polSen","polFund","l36LawMake","l36LawProp","l36SenVote"].forEach(k=>{const _a=A[k];if(_a)A[k]=function(){if(!l88On()){toast("🌐 A política é feita pelos jogadores: entre na sua conta para participar.");return}return _a.apply(this,arguments)}});
+setTimeout(()=>{try{if(!l88On())l88Neutro()}catch(e){}},3500);
+/* ---------- 3. dados do Congresso ---------- */
+async function l88Load(force){if(L88.busy||!l88On())return;if(!force&&L88.leis&&Date.now()-L88.t<60000)return;L88.busy=1;L88.err="";
+ try{const [l,v]=await Promise.all([l43Fetch("/rest/v1/lei_dep?select=*&order=id.desc&limit=80"),l43Fetch("/rest/v1/lei_dep_voto?select=lei_id,eleitor,nick,sim&order=at.desc&limit=300")]);
+  L88.leis=l||[];L88.votos=v||[];L88.t=Date.now();
+  l43Set(L88_K,{t:Date.now(),l:L88.leis.filter(x=>x.etapa==="ok"&&Date.parse(x.fim_at)>Date.now()).map(x=>({id:x.id,nome:x.nome,bonus:x.bonus,valor:+x.valor,fim_at:x.fim_at,autor_nick:x.autor_nick}))})}
+ catch(e){L88.err=e&&e.net?"Sem conexão com a nuvem agora.":String(e&&e.message||"Erro").slice(0,140)}
+ finally{L88.busy=0;try{if(V==="polit")R(1)}catch(e){}}}
+setTimeout(()=>{try{if(l88On())l88Load(true)}catch(e){}},4000);
+setInterval(()=>{try{if(l88On()&&!document.hidden)l88Load(true)}catch(e){}},120000);
+const l88Err=e=>{const m=String(e&&e.message||"");if(/duplicate|23505/.test(m))return "Você já votou nesta lei.";return e&&e.net?"Sem conexão com a nuvem agora.":m.replace(/^.*?:\s*/,"").slice(0,160)||"Erro"};
+const l88Rpc=async(fn,b)=>{const s=await l43Tok().catch(()=>null);if(!s)throw new Error("Entre na sua conta.");return l43Fetch("/rest/v1/rpc/"+fn,{m:"POST",tok:s.at,b})};
+function l88Pend(){const s=l43Sess();if(!s||l47Me()!=="sen"||!L88.leis)return [];return L88.leis.filter(x=>x.etapa==="sen"&&!L88.votos.some(v=>v.lei_id===x.id&&v.eleitor===s.uid))}
+/* ---------- 4. Câmara: propostas de bônus (10 por vez, 5 compras por dia do jogo) ---------- */
+function l88Gen(){const ks=Object.keys(L88_B);return Array.from({length:10},()=>{const b=ks[ri(0,ks.length-1)],d=L88_B[b],v=+(d[2]+Math.random()*(d[3]-d[2])).toFixed(1),q=(v-d[2])/(d[3]-d[2]);
+ return {b,v,n:L88_NM[b][ri(0,L88_NM[b].length-1)],c:Math.round(l88SM()*(10+q*30+Math.random()*10)),cs:Math.round(l88SM()*ri(5,10)),id:Math.random().toString(36).slice(2,9)}})}
+function l88Of(){const Z=L88S();if(!Z.of.list||!Z.of.list.length){Z.of={d:S.day,list:l88Gen()}}return Z.of.list}
+function l88Buy(){const Z=L88S();if(Z.buy.d!==S.day)Z.buy={d:S.day,n:0};return Z.buy}
+A.l88Novas=function(){if(l47Me()!=="dep")return toast("Só Deputado busca propostas.");L88S().of={d:S.day,list:l88Gen()};toast("🔄 10 propostas novas na mesa.")};
+function l88MineAct(){const s=l43Sess();return (L88.leis||[]).filter(x=>s&&x.autor===s.uid&&(x.etapa==="sen"||(x.etapa==="ok"&&Date.parse(x.fim_at)>Date.now())))}
+A.l88Criar=async function(id){if(l47Me()!=="dep")return toast("Só Deputado eleito pelos jogadores cria leis.");const of=l88Of(),o=of.find(x=>x.id===id);if(!o)return;
+ if(l88MineAct().length>=5)return toast("Você já tem 5 leis ativas (em votação ou em vigor).");const B_=l88Buy();if(B_.n>=5)return toast("Você já criou 5 leis hoje. Volte amanhã (dia do jogo).");
+ if(S.money<o.c)return toast("Dinheiro insuficiente: a lei custa "+M(o.c)+".");
+ const d=L88_B[o.b];if(!await uiConfirm(`Criar a lei "${o.n}"?\n\n${d[0]} +${String(o.v).replace(".",",")}% ${d[1]} para todos os jogadores por 3 dias, se o Senado aprovar.\nCusto: ${M(o.c)}.`))return;
+ if(!pay(o.c))return toast("Dinheiro insuficiente.");
+ try{await l88Rpc("lei_criar",{p_nome:o.n,p_bonus:o.b,p_valor:o.v,p_custo:o.c,p_custo_sen:o.cs});B_.n++;L88S().of.list=of.filter(x=>x!==o);toast("📜 Lei enviada ao Senado!");log("📜 Você criou a lei "+o.n+" ("+M(o.c)+").");await l88Load(true)}
+ catch(e){S.money+=o.c;toast("⚠️ "+l88Err(e))}try{R(1)}catch(e){}};
+A.l88Ren=async function(id){const x=(L88.leis||[]).find(y=>y.id===+id);if(!x)return;const v=await uiShow({title:"✏️ Renomear lei",msg:"Novo nome da lei (3 a 40 letras):",input:true,kb:"text",def:x.nome,ok:"Salvar",okClass:"g"});
+ if(v==null)return;const n=String(v).trim();if(n.length<3)return toast("O nome precisa ter pelo menos 3 letras.");
+ try{await l88Rpc("lei_renomear",{p_id:x.id,p_nome:n.slice(0,40)});toast("✏️ Lei renomeada.");await l88Load(true)}catch(e){toast("⚠️ "+l88Err(e))}try{R(1)}catch(e){}};
+/* ---------- 5. Senado: aprovar (custa 5 a 10 SM) ou negar ---------- */
+A.l88Vot=async function(p){const [id,v]=String(p).split("|"),x=(L88.leis||[]).find(y=>y.id===+id);if(!x)return;if(l47Me()!=="sen")return toast("Só Senador eleito pelos jogadores vota as leis.");
+ const sim=v==="1",c=Math.round(+x.custo_sen||l88SM()*5);if(sim&&S.money<c)return toast("Aprovar custa "+M(c)+".");
+ if(!await uiConfirm(sim?`Aprovar a lei "${x.nome}"? Custa ${M(c)}.`:`Negar a lei "${x.nome}"?`))return;if(sim&&!pay(c))return;
+ try{const r=await l88Rpc("lei_votar",{p_id:x.id,p_sim:sim});toast(r==="ok"?"✅ Lei aprovada: já vale para todos!":r==="rej"?"❌ Lei negada pelo Senado.":"🗳️ Voto registrado.");log((sim?"✅ Você aprovou":"❌ Você negou")+" a lei "+x.nome+(sim?" ("+M(c)+")":"")+".");await l88Load(true)}
+ catch(e){if(sim)S.money+=c;toast("⚠️ "+l88Err(e))}try{R(1)}catch(e){}};
+/* ---------- 6. casas oficiais ---------- */
+const L88_CASA={pla:["🏢","Palácio do Planalto","Casa do Presidente","pres","cia","🕵️","C.I.A."],cam:["🏛️","Câmara dos Deputados","Casa do Deputado","dep","gab","📜","Gabinete"],sen:["⚖️","Senado Federal","Casa do Senador","sen","plen","🏛️","Plenário"]};
+const L88_MOV={pla:[["🛋️","Sofás do Salão Nobre"],["🖼️","Quadros de Portinari"],["🪑","Mesa do gabinete presidencial"],["🛏️","Suíte presidencial"]],cam:[["🪑","Cadeiras de couro verde"],["📚","Biblioteca da Câmara"],["🗄️","Arquivo de projetos"],["🛏️","Apartamento funcional"]],sen:[["🪑","Cadeiras de couro azul"],["🏺","Salão Negro"],["📜","Tribuna de honra"],["🛏️","Apartamento funcional"]]};
+function l88Holder(k){return l47Me()===L88_CASA[k][3]}
+A.l88Room=function(p){const [k,r]=String(p).split("|");if(!L88_CASA[k])return;L88S().room[k]=r};
+A.l88Dorme=function(k){if(!L88_CASA[k]||!l88Holder(k))return toast("Só "+L88_CASA[k][2].replace("Casa do ","o ")+" dorme aqui.");const L=L7();if(L.last.sleep===S.day)return toast("Você já dormiu hoje.");
+ L.last.sleep=S.day;S.hp=100;S.en=100;S.stamina=100+Math.max(0,+S.staminaLevel||0)*5;S.hu=100;S.th=100;S.fun=100;L.stress=0;try{L.inj={}}catch(e){}
+ toast("😴 Noite no "+L88_CASA[k][1]+": 100% recuperado de tudo!");log("😴 Você dormiu no "+L88_CASA[k][1]+" e acordou 100% recuperado.")};
+A.l88Come=function(k){if(!L88_CASA[k]||!l88Holder(k))return toast("A geladeira oficial é só de quem tem o cargo.");S.hu=100;S.th=100;toast("🍽️ Refeição oficial: fome e sede em 100%.")};
+function l88Svg(k){const n=isNight(),sky=n?["#0b1530","#243b6b"]:["#6db8ec","#d6efff"],gr=n?"#1d3a26":"#5c9a4a";
+ const base=`<defs><linearGradient id="l88s${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="l88w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde2"/></linearGradient></defs><rect width="400" height="200" fill="url(#l88s${k})"/>${n?'<circle cx="340" cy="34" r="12" fill="#f4f1d0"/>':'<circle cx="340" cy="38" r="16" fill="#fff4b8"/>'}<rect y="158" width="400" height="42" fill="${gr}"/><rect y="152" width="400" height="8" fill="#9aa3ab"/>`;
+ if(k==="pla"){const cols=Array.from({length:9},(_,i)=>{const x=78+i*31;return `<path d="M${x} 150 Q${x+15} 120 ${x} 92 L${x+6} 92 Q${x+21} 120 ${x+6} 150Z" fill="url(#l88w)" stroke="#b8c0c8" stroke-width=".8"/>`}).join("");
+  return `<svg viewBox="0 0 400 200" class="l88-svg">${base}<rect x="70" y="84" width="270" height="10" fill="#f2f4f6" stroke="#b8c0c8"/><rect x="84" y="94" width="240" height="56" fill="${n?"#ffd77a":"#2f4f6a"}" opacity="${n?.55:.85}"/>${cols}<rect x="60" y="150" width="290" height="6" fill="#eef0f2"/><path d="M40 156 L120 156 L110 162 L50 162Z" fill="#cfd5da"/><line x1="356" y1="70" x2="356" y2="150" stroke="#888" stroke-width="2"/><rect x="357" y="70" width="26" height="17" fill="#169b62"/><path d="M370 72 L381 78.5 L370 85 L359 78.5Z" fill="#ffdf00"/><circle cx="370" cy="78.5" r="3.6" fill="#002776"/></svg>`}
+ const hl=k==="cam"?"#ffe08a":"#fff",hl2=k==="sen"?"#ffe08a":"#fff";
+ return `<svg viewBox="0 0 400 200" class="l88-svg">${base}<rect x="60" y="128" width="280" height="24" fill="url(#l88w)" stroke="#b8c0c8"/><rect x="60" y="128" width="280" height="4" fill="#c9cfd5"/>
+ <rect x="183" y="30" width="15" height="100" fill="url(#l88w)" stroke="#b8c0c8"/><rect x="202" y="30" width="15" height="100" fill="url(#l88w)" stroke="#b8c0c8"/><rect x="198" y="64" width="4" height="8" fill="#d9dde2"/>${Array.from({length:12},(_,i)=>`<line x1="183" y1="${36+i*8}" x2="217" y2="${36+i*8}" stroke="#9fb4c8" stroke-width="1.2"/>`).join("")}
+ <rect x="112" y="118" width="16" height="10" fill="#d9dde2"/><path d="M74 104 L166 104 Q150 124 120 124 Q90 124 74 104Z" fill="${hl}" stroke="#a7b0b8" stroke-width="1.2"/><path d="M74 104 L166 104" stroke="#8d969f" stroke-width="1.5"/>
+ <path d="M258 128 Q290 96 322 128Z" fill="${hl2}" stroke="#a7b0b8"/>
+ <text x="120" y="146" text-anchor="middle" font-size="8" fill="#5a6470">CÂMARA</text><text x="290" y="146" text-anchor="middle" font-size="8" fill="#5a6470">SENADO</text>
+ <line x1="40" y1="96" x2="40" y2="152" stroke="#888" stroke-width="2"/><rect x="41" y="96" width="24" height="16" fill="#169b62"/><path d="M53 98 L63 104 L53 110 L43 104Z" fill="#ffdf00"/><circle cx="53" cy="104" r="3.3" fill="#002776"/></svg>`}
+function l88Plenario(){const seats=[];const rows=[[9,70],[13,92],[17,114],[21,136],[21,156]];let n=0;
+ rows.forEach(([c,r])=>{for(let i=0;i<c&&n<81;i++){const a=Math.PI*(0.08+0.84*i/(c-1));seats.push(`<rect x="${(200-Math.cos(a)*r-4).toFixed(1)}" y="${(178-Math.sin(a)*r*0.82-3).toFixed(1)}" width="8" height="6" rx="1.5" fill="#1f4fa8" stroke="#0d2b66" stroke-width=".6"/>`);n++}});
+ return `<svg viewBox="0 0 400 190" class="l88-plen"><defs><radialGradient id="l88cp" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#2d63c9"/><stop offset="1" stop-color="#132f6e"/></radialGradient></defs>
+ <rect width="400" height="190" fill="#0d1a33"/><path d="M20 182 A180 160 0 0 1 380 182Z" fill="url(#l88cp)"/>${seats.join("")}
+ <rect x="150" y="160" width="100" height="18" rx="3" fill="#6b4a2a" stroke="#3a2614"/><rect x="186" y="150" width="28" height="10" fill="#8a6038"/><text x="200" y="173" text-anchor="middle" font-size="8" fill="#f3e2bf">MESA DO SENADO</text>
+ <rect x="60" y="20" width="280" height="10" fill="#1a2c55"/><text x="200" y="28" text-anchor="middle" font-size="7.5" fill="#cfe0ff" letter-spacing="2">SENADO FEDERAL · PLENÁRIO</text>
+ <line x1="350" y1="60" x2="350" y2="150" stroke="#999" stroke-width="2"/><rect x="351" y="60" width="22" height="15" fill="#169b62"/><path d="M362 62 L371 67.5 L362 73 L353 67.5Z" fill="#ffdf00"/><circle cx="362" cy="67.5" r="3" fill="#002776"/></svg>`}
+function l88LeiRow(x,ctx){const d=L88_B[x.bonus]||["📜",x.bonus],s=l43Sess(),mine=s&&x.autor===s.uid,vs=L88.votos.filter(v=>v.lei_id===x.id),voted=s&&vs.some(v=>v.eleitor===s.uid);
+ const st=x.etapa==="sen"?`⚖️ No Senado · termina em ${l47Falta(x.etapa_ate)}`:x.etapa==="ok"?(Date.parse(x.fim_at)>Date.now()?`✅ Em vigor · mais ${l47Falta(x.fim_at)}`:"⌛ Venceu"):x.etapa==="rej"?"❌ Negada pelo Senado":"⌛ Venceu";
+ let act="";if(ctx==="sen"&&x.etapa==="sen"&&l47Me()==="sen"&&!voted)act=`<div class="l7-row">${B("✅ Aprovar · "+M(+x.custo_sen||0),"l88Vot",x.id+"|1","g",S.money<(+x.custo_sen||0))}${B("❌ Negar","l88Vot",x.id+"|0","r")}</div>`;
+ if(mine&&(x.etapa==="sen"||x.etapa==="ok"))act+=B("✏️ Renomear","l88Ren",x.id,"s2");
+ return `<div class="l88-lei ${x.etapa}"><span>${d[0]}</span><div><b>${esc(x.nome)}</b><small>+${String(+x.valor).replace(".",",")}% ${d[1]} · por ${esc(x.autor_nick||"?")}</small><em>${st}${x.sim||x.nao?` · ${x.sim} sim × ${x.nao} não`:""}</em>
+ ${vs.length&&x.etapa==="sen"?`<div class="l47-vs">${vs.map(v=>`<span class="${v.sim?"s":"n"}">${v.sim?"✅":"❌"} ${esc(v.nick||"?")}</span>`).join("")}</div>`:""}${voted&&x.etapa==="sen"?`<small class="l45-ok">Você já votou.</small>`:""}${act}</div></div>`}
+function l88VigCard(){const L=(L88.leis||[]).filter(x=>x.etapa==="ok"&&Date.parse(x.fim_at)>Date.now());
+ const tot=Object.keys(L88_B).map(k=>[k,Math.round(l88Bon(k)*1000)/10]).filter(x=>x[1]>0);
+ return `<div class="card l88-vig"><h2>📜 Leis em vigor no país</h2>${tot.length?`<div class="l88-tot">${tot.map(([k,v])=>`<span>${L88_B[k][0]} +${String(v).replace(".",",")}% ${L88_B[k][1]}</span>`).join("")}</div>`:""}
+ ${L.length?L.map(x=>l88LeiRow(x,"vig")).join(""):`<p class="rpg-hint">Nenhuma lei em vigor. Deputados criam leis na Câmara e o Senado aprova.</p>`}<p class="rpg-hint">Cada lei vale por 3 dias para todos os jogadores com conta. Bônus do mesmo tipo somam até ${L88_CAP}%.</p></div>`}
+function l88Gab(){const me=l47Me(),dep=me==="dep";const mineAll=(L88.leis||[]).filter(x=>{const s=l43Sess();return s&&x.autor===s.uid}).slice(0,10);
+ let h="";if(dep){const of=l88Of(),B_=l88Buy(),act=l88MineAct().length;
+  h+=`<div class="card l88-gab"><h2>📜 Propostas de lei <small>${B_.n}/5 hoje · ${act}/5 ativas</small></h2><p class="rpg-hint">Escolha um bônus para virar lei. Cada lei custa de 10 a 50 salários mínimos e vai para o Senado.</p>
+  <div class="l88-ofs">${of.map(o=>{const d=L88_B[o.b];return `<div class="l88-of"><span>${d[0]}</span><div><b>${esc(o.n)}</b><small>+${String(o.v).replace(".",",")}% ${d[1]} · 3 dias</small><em>Senado aprova por ${M(o.cs)}</em></div>${B("Criar · "+M(o.c),"l88Criar",o.id,"y",B_.n>=5||act>=5||S.money<o.c)}</div>`}).join("")||`<p class="rpg-hint">Mesa vazia: busque novas propostas.</p>`}</div>
+  ${B("🔄 Buscar novas propostas","l88Novas","","s2")}</div>`}
+ else h+=`<div class="card"><p class="rpg-hint">${me?"Só Deputados criam leis aqui.":"Só Deputados eleitos pelos jogadores entram no gabinete. Quer o cargo? Candidate-se em Eleições."}</p></div>`;
+ const tram=(L88.leis||[]).filter(x=>x.etapa==="sen");
+ h+=`<div class="card"><h2>🗂️ Leis em tramitação (${tram.length})</h2>${tram.length?tram.map(x=>l88LeiRow(x,"cam")).join(""):`<p class="rpg-hint">Nenhuma lei esperando o Senado.</p>`}</div>`;
+ if(dep&&mineAll.length)h+=`<details class="card l45-res"><summary>📚 Minhas leis</summary>${mineAll.map(x=>l88LeiRow(x,"cam")).join("")}</details>`;
+ return h}
+function l88Plen(){const pend=(L88.leis||[]).filter(x=>x.etapa==="sen"),fim=(L88.leis||[]).filter(x=>x.etapa==="ok"||x.etapa==="rej").slice(0,8);
+ return `<div class="card l88-plc">${l88Plenario()}<p class="rpg-hint">${l47Me()==="sen"?"Você é Senador: aprove (custa de 5 a 10 salários mínimos) ou negue as leis dos Deputados. Maioria decide; em 12 horas sem maioria, vale o placar (silêncio aprova).":"Só Senadores eleitos pelos jogadores votam aqui. Todos podem acompanhar."}</p></div>
+ <div class="card"><h2>⚖️ Leis para votar (${pend.length})</h2>${pend.length?pend.map(x=>l88LeiRow(x,"sen")).join(""):`<p class="rpg-hint">Nenhuma lei no Senado agora.</p>`}</div>
+ ${fim.length?`<details class="card l45-res"><summary>📚 Decididas pelo Senado</summary>${fim.map(x=>l88LeiRow(x,"fim")).join("")}</details>`:""}`}
+function l88Casa(k){const C=L88_CASA[k],Z=L88S(),hold=l88Holder(k),room=Z.room[k]||C[4],L=L7(),slept=L.last.sleep===S.day;
+ const gv=((typeof l45Gov==="function"&&l45Gov())||{}).m||[],who=gv.filter(x=>x.k===C[3]).map(x=>esc(x.n)).join(", ");
+ const rooms=[["quarto","🛏️","Quarto",slept?"😴 Já dormiu hoje":"Dormir: 100%"],["gela","🧊","Geladeira","🍔 "+Math.round(S.hu)+" · 💧 "+Math.round(S.th)],["mov","🛋️","Móveis","Mobília oficial"],[C[4],C[5],C[6],k==="pla"?"Radares":k==="cam"?"Criar leis":"Votar leis"]];
+ let body="";
+ if(room==="quarto")body=`<div class="card l88-room"><h2>🛏️ Quarto oficial</h2><p class="rpg-hint">Dormir aqui deixa o personagem 100% recuperado de tudo: vida, energia, fôlego, fome, sede, diversão, estresse e ferimentos. Uma vez por dia do jogo.</p>${B(slept?"😴 Já dormiu hoje":"😴 Dormir no "+C[1],"l88Dorme",k,"y",!hold||slept)}${hold?"":`<p class="rpg-hint">🔒 Só ${C[2].replace("Casa do ","o ")} dorme aqui.</p>`}</div>`;
+ else if(room==="gela")body=`<div class="card l88-room"><h2>🧊 Geladeira oficial</h2><p class="rpg-hint">Abastecida pelo governo: come e bebe de graça.</p><div class="l88-bars"><span>🍔 Fome ${Math.round(S.hu)}%</span><span>💧 Sede ${Math.round(S.th)}%</span></div>${B("🍽️ Refeição completa (grátis)","l88Come",k,"g",!hold)}</div>`;
+ else if(room==="mov")body=`<div class="card l88-room"><h2>🛋️ Mobília oficial</h2><div class="l88-mov">${L88_MOV[k].map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b><small>Incluída</small></div>`).join("")}</div></div>`;
+ else if(room==="cia")body=hold?l74CiaView():`<div class="card"><p class="rpg-hint">🔒 A C.I.A. do Planalto é só do Presidente.</p></div>`;
+ else if(room==="gab")body=l88Gab();else if(room==="plen")body=l88Plen();
+ return `<div class="card l88-casa ${k}"><div class="l88-hd"><span>${C[0]}</span><div><small>${C[2].toUpperCase()}</small><b>${C[1]}</b><em>${who?(k==="pla"?"Presidente: ":k==="cam"?"Deputados: ":"Senadores: ")+who:"Ninguém no cargo agora"}${hold?" · você mora aqui":""}</em></div></div>
+ <div class="l88-scene">${l88Svg(k)}</div><div class="l88-rooms">${rooms.map(([r,ic,n,d])=>`<button class="l88-rm${r===room?" on":""}" data-a="l88Room" data-p="${k}|${r}"><i>${ic}</i><b>${n}</b><small>${d}</small></button>`).join("")}</div></div>`+body}
+/* radares vivos da C.I.A. dentro do Planalto */
+(function l88Loop(){let last=0;const f=t=>{try{if(V==="polit"&&L47.tab==="pla"&&(L88S().room.pla||"cia")==="cia"&&!document.hidden&&document.querySelector(".l74-cia")){if(!L42_ORAF&&document.querySelector('canvas[data-k="orad"]'))L42_ORAF=requestAnimationFrame(l42OradFrame);
+ if(t-last>=60){last=t;const A_=l26Air();if(A_.al&&document.querySelector(".l74-cia .l33-pl,.l74-cia [data-rq]")){const v0=V,t0=A_.tab;V="aero";A_.tab="radar";try{l34RadTick()}finally{V=v0;A_.tab=t0}}}}}catch(e){}requestAnimationFrame(f)};requestAnimationFrame(f)})();
+/* ---------- 7. tela Política: Governo · Planalto · Câmara · Senado · Eleições ---------- */
+A.l47Tab=function(t){if(t==="ele")return A.go("ele");if(t==="leis")t="cam";if(["gov","pla","cam","sen"].includes(t)){L47.tab=t;if(t!=="gov")l88Load(false)}};
+{const _v=l47View;l47View=function(){if(L47.tab==="leis")L47.tab="cam";let h=_v.apply(this,arguments);try{const t=L47.tab,n=l88Pend().length;
+ const tabs=`<div class="l44-tabs l47-tabs l88-tabs">${[["gov","🏛️","Governo"],["pla","🏢","Planalto"],["cam","📜","Câmara"],["sen","⚖️","Senado"+(n?" ("+n+")":"")],["ele","🗳️","Eleições"]].map(x=>`<button class="${t===x[0]?"y":"s2"}" data-a="l47Tab" data-p="${x[0]}"><i>${x[1]}</i><span>${x[2]}</span></button>`).join("")}</div>`;
+ const i=h.indexOf('<div class="l44-tabs l47-tabs">');if(i>=0){const e=h.indexOf("</div>",i)+6;let rest=h.slice(e);
+  if(t!=="gov"){const f=rest.lastIndexOf('<div class="l44-foot">');rest=(L88.err?`<p class="l43-msg">${esc(L88.err)}</p>`:"")+(!L88.leis&&l88On()?`<p class="rpg-hint">🔄 Carregando o Congresso…</p>`:"")+l88Casa(t)+(f>=0?rest.slice(f):"")}
+  else{const f=rest.lastIndexOf('<div class="l44-foot">');rest=(f>=0?rest.slice(0,f)+l88VigCard()+rest.slice(f):rest+l88VigCard())}
+  h=h.slice(0,i)+tabs+rest}}catch(e){console.error("L88 polit",e)}return h}}
+{const _v=VW.polit;VW.polit=function(){if(!l88On())return `<div class="card l88-join"><span>🏛️</span><b>Política dos jogadores</b><p>O Brasil do Crims Deluxe é governado por jogadores de verdade: Presidente no Planalto, Deputados na Câmara criando leis e Senadores aprovando no Senado. As leis valem para todos.</p><p>Para votar, se candidatar e receber os bônus das leis, entre na sua conta grátis.</p>${B("☁️ Criar conta ou entrar","l43Go","","y")}</div>`;
+ if(!l47On()){try{l47GovLoad().then(()=>{try{if(V==="polit")R(1)}catch(e){}}).catch(()=>{})}catch(e){}return `<div class="card"><p class="rpg-hint">🔄 Carregando a política dos jogadores…</p></div>`}
+ return _v.apply(this,arguments)}}
+{const _al=alerts;alerts=function(){let a=_al.apply(this,arguments);try{if(l88On()){const n=l88Pend().length;if(n)a.unshift(["⚖️",n+" lei"+(n>1?"s":"")+" esperando seu voto no Senado","polit"])}}catch(e){}return a}}
+/* Dev Log */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 88"))L81_LOG.unshift(["Lote 88","10/12/2026","Uma política só: Planalto, Câmara e Senado",`POLÍTICA ÚNICA
+- Agora existe um sistema de política só: o dos jogadores reais. Sem conta não há mais política do próprio jogo (eleições de mentira, presidente NPC, cadeiras e ditadura offline saíram).
+- A tela Política tem as abas Governo, Planalto, Câmara, Senado e Eleições.
+
+LEIS DOS DEPUTADOS
+- O Deputado eleito cria leis na Câmara (Gabinete): 10 propostas com bônus aleatórios aparecem na mesa e "Buscar novas propostas" troca todas.
+- Pode criar até 5 por dia do jogo e ter até 5 leis ativas. Cada lei custa de 10 a 50 salários mínimos.
+- O autor pode renomear suas leis.
+- Bônus possíveis: renda passiva, salário dos trabalhos, dinheiro dos crimes, XP, venda das fábricas e lucro das boates. Cada lei vale 3 dias para todos os jogadores com conta; o mesmo tipo soma até 30%.
+- As leis antigas de lista fixa saíram.
+
+SENADO
+- O Senador aprova (custa de 5 a 10 salários mínimos) ou nega as leis no Plenário, com visual do Senado Federal. A maioria decide; em 12 horas sem maioria vale o placar (silêncio aprova).
+
+CASAS OFICIAIS
+- Planalto (Presidente), Câmara (Deputado) e Senado (Senador) têm Quarto, Geladeira e Móveis como uma casa. No Planalto a Gestão virou C.I.A.
+- Dormir na casa oficial deixa o personagem 100% recuperado de tudo. A geladeira oficial é grátis.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
