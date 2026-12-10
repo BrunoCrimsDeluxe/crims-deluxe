@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v92</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v93</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4125,6 +4125,106 @@ body.pc .l92-plen{max-width:760px;margin:0 auto}
 .l92-dec{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;margin:6px 0;border-radius:10px;background:#111;border:1px solid #333}
 .l92-dec small{grid-column:1;font-size:11px;opacity:.8}.l92-dec em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:900;font-size:11px;letter-spacing:.08em;padding:4px 8px;border:2px solid;border-radius:4px;transform:rotate(-4deg)}
 .l92-dec.ok em{color:#2ecc71}.l92-dec.rej em{color:#e74c3c}
+/* ===== Lote 93 ===== */
+.l93-err{border:1px solid #c0504088;background:linear-gradient(180deg,#2a1414,#1a0e0e)}
+.l93-err b{display:block;color:#ffb0a0}.l93-err small{display:block;opacity:.7;font-size:11px;word-break:break-word}
+.l93-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.l93-row>button{flex:1;min-width:120px}
+.l93-prv{margin-top:10px;padding:9px 11px;border-radius:9px;background:#14301c;border:1px solid #3fa66a66}
+.l93-prv b{display:block;color:#8fe3a8}.l93-prv small{display:block;font-size:12px;line-height:1.4;opacity:.9}.l93-prv small b{display:inline;color:#fff}
+.l93-smi{display:flex;align-items:center;gap:10px;margin:8px 0 6px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#2b2412,#1c1a14);border:1px solid #c9a24a55;cursor:pointer}
+.l93-smi>span{font-size:22px}.l93-smi div{flex:1;min-width:0}.l93-smi small{display:block;font-size:10px;letter-spacing:1px;color:#c9a24a}.l93-smi b{font-size:15px}
+.l93-smi em{font-style:normal;font-size:11px;opacity:.8;white-space:nowrap}
+.l93-cc{color:#7fe0ff}
+
+/* ---------- Forja: cripta sombria ---------- */
+.l93-forge{position:relative;overflow:hidden;color:#e9dfd0;background:radial-gradient(ellipse at 50% -10%,#3a0f18 0,transparent 55%),radial-gradient(ellipse at 50% 120%,#1b0710 0,transparent 60%),
+ repeating-linear-gradient(0deg,#151216 0 26px,#100d11 26px 28px),repeating-linear-gradient(90deg,transparent 0 52px,#0c0a0d 52px 54px),#121014!important;border:1px solid #4a1f28!important;box-shadow:inset 0 0 60px #000,0 4px 18px #0008}
+.l93-forge h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:1px;color:#f3d9a4;text-shadow:0 0 12px #ff6a2a66;margin:0}
+.l93-fh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:8px 0 4px}.l93-fh em{font-style:normal;font-size:12px;color:#c9b3ff}
+.l93-h{font-family:Georgia,serif;font-size:13px;letter-spacing:1px;color:#d6b98a;margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid #5a2a3044}
+.l93-crypt{position:relative;isolation:isolate;height:300px;margin:-4px -4px 6px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#3b0d14 0,#14070b 45%,#060406 75%),#060406;box-shadow:inset 0 0 50px #000}
+.l93-crypt:before{content:"";position:absolute;left:8%;right:8%;bottom:10px;height:46px;border-radius:50%;background:radial-gradient(ellipse,#2a2228 0,#17121a 60%,transparent 70%);box-shadow:0 -2px 0 #3a2f3a66 inset}
+.l93-crypt:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,#000a 85%);pointer-events:none}
+.l93-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center}
+.l93-mid .l90-big{filter:drop-shadow(0 0 18px var(--rc,#a0303a)) drop-shadow(0 10px 10px #000)}
+.l93-sk{font-size:64px;filter:drop-shadow(0 0 16px #ff3a3a88);animation:l93float 4s ease-in-out infinite}
+.l93-ring{position:absolute;left:50%;top:52%;width:250px;height:250px;margin:-125px 0 0 -125px;z-index:2;opacity:.55}
+.l93-ring.on{opacity:.9}
+.l93-circ{width:100%;height:100%;animation:l93spin 40s linear infinite;filter:drop-shadow(0 0 6px var(--rc))}
+.l93-circ circle,.l93-circ polygon{fill:none;stroke:var(--rc);stroke-width:1.2;opacity:.8}
+.l93-circ text{fill:var(--rc);font-size:13px;text-anchor:middle;dominant-baseline:middle;font-family:serif}
+.l93-glyph{animation:l93pulse 3s ease-in-out infinite}
+.l93-mist{position:absolute;left:-30%;right:-30%;bottom:-10px;height:110px;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 30% 60%,#b9a7c822 0,transparent 55%),radial-gradient(ellipse at 70% 70%,#a78bb51c 0,transparent 50%);animation:l93mist 14s ease-in-out infinite alternate}
+.l93-mist.b{bottom:30px;opacity:.6;animation-duration:20s;animation-direction:alternate-reverse}
+.l93-moon{position:absolute;right:10px;top:8px;z-index:5;text-align:right;color:#d8d2e6}
+.l93-moon span{display:block;font-size:30px;filter:drop-shadow(0 0 10px #e6e0ff99)}.l93-moon small{font-size:10px;opacity:.85;line-height:1.2}.l93-moon b{color:#ffd27a}
+.l93-cdl{position:absolute;bottom:26px;width:12px;height:56px;z-index:3;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#cbbfa5,#f2ead6 45%,#a99a7c)}
+.l93-cdl.l{left:14%}.l93-cdl.r{right:14%}.l93-cdl.l2{left:5%;height:38px;bottom:22px}.l93-cdl.r2{right:5%;height:44px;bottom:22px}
+.l93-cdl:before{content:"";position:absolute;left:5px;top:-6px;width:2px;height:7px;background:#222}
+.l93-fl{position:absolute;left:50%;top:-24px;width:12px;height:20px;margin-left:-6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff6c8 0,#ffc04a 35%,#ff6a1a 70%,transparent 72%);
+ box-shadow:0 0 18px 6px #ff8a2a55;animation:l93flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.l93-cdl.r .l93-fl{animation-delay:-.5s}.l93-cdl.l2 .l93-fl{animation-delay:-1s}.l93-cdl.r2 .l93-fl{animation-delay:-.3s}
+@keyframes l93spin{to{transform:rotate(360deg)}}
+@keyframes l93pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes l93flick{0%,100%{transform:scale(1,1) rotate(-2deg)}25%{transform:scale(.92,1.08) rotate(2deg)}50%{transform:scale(1.05,.95) rotate(-1deg)}75%{transform:scale(.96,1.06) rotate(3deg)}}
+@keyframes l93mist{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+@keyframes l93float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.l93-rits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.l93-rit{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:8px 5px!important;text-align:center;background:linear-gradient(180deg,#221a20,#140f14)!important;border:1px solid #4a3040!important;color:#e9dfd0!important;border-radius:10px!important}
+.l93-rit i{font-style:normal;font-size:22px}.l93-rit b{font-size:12px}.l93-rit small{font-size:10px;opacity:.75;line-height:1.25}.l93-rit em{font-style:normal;font-size:10px;color:#d6b98a}
+.l93-rit.on{border-color:#e0b050!important;box-shadow:0 0 12px #e0b05055,inset 0 0 14px #e0b05022}
+.l93-rit.k-lua.on{border-color:#e04050!important;box-shadow:0 0 12px #e0405066}.l93-rit.k-pro.on{border-color:#a060ff!important;box-shadow:0 0 14px #a060ff77}
+.l93-arqs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.l93-arqs button{display:flex!important;flex-direction:column;align-items:center;padding:6px 2px!important;background:#1a1418!important;border:1px solid #3a2a34!important;color:#e9dfd0!important;border-radius:9px!important}
+.l93-arqs i{font-style:normal;font-size:18px}.l93-arqs b{font-size:10.5px}.l93-arqs small{font-size:9px;opacity:.65;line-height:1.15}
+.l93-arqs button.on{border-color:#e0b050!important;background:#2a1f16!important}.l93-arqs button:disabled{opacity:.35}
+.l93-odds{display:flex;height:12px;border-radius:6px;overflow:hidden;border:1px solid #0008;box-shadow:inset 0 0 6px #000}
+.l93-odds i{background:linear-gradient(180deg,var(--rc),color-mix(in srgb,var(--rc) 55%,#000))}
+.l93-oddl{display:flex;justify-content:space-between;gap:4px;font-size:10.5px;margin-top:3px;flex-wrap:wrap}
+.l93-alt{margin-top:12px;padding:10px;border-radius:12px;background:radial-gradient(ellipse at 50% 0,#3a0d1488 0,transparent 70%),#140c10;border:1px solid #5a1f2a}
+.l93-alh{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.l93-alh b{font-family:Georgia,serif;color:#ffb0a0}.l93-alh em{font-style:normal;font-size:12px;color:#c9b3ff}.l93-alh em b{color:#fff;font-family:inherit}
+.l93-ofs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+.l93-of{display:flex;flex-direction:column;align-items:center;justify-content:center;height:72px;border-radius:50% 50% 10px 10px;cursor:pointer;background:radial-gradient(circle at 50% 35%,#2a1418,#0d0709);border:1px dashed #6a3040}
+.l93-of span{font-size:24px}.l93-of small{font-size:10px;opacity:.75;text-align:center;line-height:1.1}
+.l93-of.on{border-style:solid;border-color:#ff5050;box-shadow:0 0 14px #ff303066,inset 0 0 14px #ff303033}
+.l93-pick{display:flex;gap:6px;overflow-x:auto;padding:8px 2px}
+.l93-runes{grid-template-columns:1fr}
+.l93-rw{display:flex;gap:5px;align-items:stretch}.l93-rw .l90-rune{flex:1;min-width:0}
+.l93-gb{flex:none;width:42px;padding:0!important;font-size:18px}
+.l93-wide{width:100%;margin-top:6px}
+.l93-grav{margin-top:8px;padding:10px;border-radius:10px;background:#16101c;border:1px solid #6a4ab0}
+.l93-grav>b{display:block;color:#c9b3ff}.l93-grav>small{display:block;font-size:11px;opacity:.8;margin-bottom:6px}
+.l93-gl{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:300px;overflow-y:auto;margin-bottom:6px}
+.l93-gl .l90-rune{grid-template-columns:30px 1fr;grid-template-areas:"i b" "i s";padding:5px 7px!important}
+.l93-gl .l90-rune small{font-size:10px}
+.l93-bds{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}
+.l93-bd{font-size:11px;padding:2px 8px;border-radius:10px;background:#2a2230;border:1px solid #5a4a6a}
+.l93-bd.mal{background:#2a0c12;border-color:#b03040;color:#ffb0b0}.l93-bd.bn{background:#22102a;border-color:#a060ff;color:#e0c8ff}
+.l93-go{width:100%;margin-top:12px;background:linear-gradient(180deg,#7a1a24,#4a0c14)!important;color:#ffe6c0!important;border:1px solid #c04050!important;box-shadow:0 0 14px #ff304044}
+.l93-forge .l90-rules{margin-top:12px}
+.l93-forge .l90-rules>div{background:#1a1418;border-color:#3a2a34}
+
+/* ---------- Minha Loja: loja de verdade ---------- */
+.l93-shop>.card.l90-card{background:linear-gradient(180deg,#00000055,#000a),
+ repeating-linear-gradient(0deg,transparent 0 17px,#2a1a14 17px 19px),repeating-linear-gradient(90deg,#5a2e22 0 36px,#2a1a14 36px 38px),#4a261c!important;border:1px solid #6b4423!important}
+.l93-shop>.card.l90-card:nth-child(n+3){background:linear-gradient(180deg,#2a1d14,#1d140e)!important}
+.l93-shop h2{font-family:Georgia,serif;color:#ffe2a8}
+.l93-counter{position:relative;margin:8px -4px 6px;padding:18px 10px 12px;border-radius:6px;background:repeating-linear-gradient(90deg,#6b4423 0 60px,#5e3b1e 60px 62px);border-top:8px solid #8a5a2e;box-shadow:inset 0 6px 10px #0006,0 6px 10px #0008}
+.l93-reg{position:relative;margin:0 auto;max-width:330px;padding:8px 10px 10px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#5b5f66,#2f3238);border:2px solid #1d1f23;box-shadow:0 6px 0 #1d1f23}
+.l93-regk{position:absolute;left:12px;right:12px;bottom:-14px;height:10px;border-radius:0 0 6px 6px;background:#24262b}
+.l93-regd{border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:5px;background:#0b1a0e;box-shadow:inset 0 0 10px #000;font-family:"Courier New",monospace}
+.l93-regd div{text-align:center;color:#7dff9a;text-shadow:0 0 6px #3aff6a88}.l93-regd small{display:block;font-size:10px;opacity:.75}.l93-regd b{display:block;font-size:14px;white-space:nowrap}
+.l93-lamp{position:absolute;top:-58px;width:22px;height:30px;border-radius:6px 6px 10px 10px;background:radial-gradient(circle at 50% 60%,#fff2b0 0,#ffb84a 40%,#7a4a14 75%);box-shadow:0 0 22px 8px #ffb84a55;animation:l93flick 3s ease-in-out infinite}
+.l93-lamp:before{content:"";position:absolute;left:10px;top:-14px;width:2px;height:14px;background:#2a2a2a}
+.l93-lamp.l{left:12px}.l93-lamp.r{right:12px;animation-delay:-1.2s}
+.l93-binder{position:relative;padding:10px 6px 10px 22px!important;border-radius:6px;background:linear-gradient(90deg,#2a1810 0 16px,#f4ead2 16px)!important;box-shadow:inset 0 0 12px #0005}
+.l93-binder:before{content:"";position:sticky;left:0;flex:none;width:10px;margin-left:-18px;margin-right:4px;background:radial-gradient(circle at 50% 12px,#c8c8c8 0 4px,transparent 5px) 0 0/10px 30px repeat-y}
+.l93-binder .l90-pc{background:#00000010!important}.l93-binder .l90-pc.on{background:#f0c04044!important}
+.l93-shop .l90-sell{background:#f4ead2;color:#2a1a10;border-radius:8px;padding:8px}
+.l93-shop .l90-sell small,.l93-shop .l90-sell .l90-lb{color:#5a4030}
+.l93-shop .l90-ledger{background:#f4ead2;color:#2a1a10;border-radius:4px;padding:6px 10px;background-image:repeating-linear-gradient(180deg,transparent 0 23px,#c8b89a 23px 24px);font-family:Georgia,serif}
+.l93-shop .l90-ledger p{color:#5a4030}
+@media (min-width:1100px){.l93-crypt{height:360px}.l93-ring{width:300px;height:300px;margin:-150px 0 0 -150px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13813,7 +13913,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v92"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v93"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -17316,6 +17416,230 @@ SENADO NOVO
 - As cadeiras dos Senadores eleitos acendem: verde votou sim, vermelho votou não, amarelo falta votar.
 - Painel da lei em votação com placar, barra de votos, voto de cada Senador e botões grandes de APROVAR e NEGAR.
 - Pauta do Senado com todas as leis na fila: toque para levar ao painel.`])}catch(e){}
+
+/* ===== LOTE 93 (2026-12-10): tela não pula mais para o Início, Admin seguro com dinheiro, política só online,
+   Salário mínimo no Início, Ferrari só em CCoin, Forja sombria com rituais e Minha Loja nova ===== */
+
+/* ---------- 1. tela: erro numa tela não leva mais para o Início ---------- */
+/* Causa 1: qualquer erro ao desenhar uma tela fazia o jogo trocar para o Início (Lote 37).
+   Agora a tela com erro mostra um aviso no lugar e você continua onde estava. */
+const L93_ERR={n:0,last:""};
+function l93ErrCard(k,e){const nm=(typeof HOME_TITLES!=="undefined"&&HOME_TITLES[k])?HOME_TITLES[k].join(" "):k;
+ return `<div class="card l93-err"><b>⚠️ Esta tela teve um problema para abrir</b><small>${esc(nm)}</small><p class="rpg-hint">Seu jogo continua normal e nada foi perdido. Tente de novo ou volte ao Início.</p><div class="l93-row">${B("🔄 Tentar de novo","l93Retry","","g")}${B("🏠 Início","go","ini","s2")}</div></div>`}
+A.l93Retry=function(){LH=""};
+function l93Wrap(k){const f=VW[k];if(typeof f!=="function"||f.l93)return;const w=function(){try{return f.apply(this,arguments)}catch(e){
+  if(k==="ini")throw e;L93_ERR.n++;const m=k+": "+(e&&e.message||e);if(m!==L93_ERR.last){L93_ERR.last=m;try{cd3Err(e,"tela "+k)}catch(_){}}try{const a=window.CD3_ERRS;if(a&&a.length>40)a.splice(0,a.length-40)}catch(_){}return l93ErrCard(k,e)}};
+ w.l93=1;w.l93o=f;VW[k]=w}
+function l93WrapAll(){try{Object.keys(VW).forEach(l93Wrap)}catch(e){}}
+setTimeout(l93WrapAll,0);setInterval(l93WrapAll,2000);
+/* Causa 2: quando o save da nuvem era de um dia mais adiantado (outro aparelho aberto, ou o servidor mexeu no save),
+   o jogo carregava esse save e RECARREGAVA a página, voltando para o Início. Agora carrega sem recarregar e fica na mesma tela. */
+let L93_SOFT=0;
+{const _rl=cd3Reload;cd3Reload=function(){if(!L93_SOFT)return _rl.apply(this,arguments);
+ const v=V;try{if(typeof VW[v]!=="function")V="ini"}catch(e){V="ini"}LH="";try{localStorage.crims3_v=V}catch(e){}
+ try{if(typeof l37Sane==="function")l37Sane(S)}catch(e){}try{R(1)}catch(e){try{V="ini";R(1)}catch(_){}}
+ try{toast("☁️ Save mais avançado da sua conta carregado (dia "+S.day+").")}catch(e){}}}
+{const _p=l43Pull;l43Pull=async function(){L93_SOFT=1;try{return await _p.apply(this,arguments)}finally{L93_SOFT=0}}}
+
+/* ---------- 2. Administrador: dinheiro sem bug ---------- */
+/* Erro achado: o campo do Admin apagava TODOS os pontos do número. O dinheiro tem centavos (ex.: 6883.2695),
+   então ao enviar o valor que já vinha no campo, ele virava 68.832.695.820.929 (trilhões). Agora:
+   • "6883.27" é lido como decimal; "1.500.000" ou "1,5 mi" como milhão (aceita mil, mi, bi, tri);
+   • valores acima de R$ 1 trilhão pedem confirmação e acima de R$ 1 quatrilhão são recusados;
+   • a ordem nunca é aplicada duas vezes no aparelho do jogador (mesmo se o save da nuvem chegar no meio). */
+const L93_MAXV=1e15,L93_WARN=1e12;
+function l93Num(t){let s=String(t==null?"":t).trim().toLowerCase().replace(/r\$/g,"").replace(/\s+/g,"");if(!s)return null;
+ let mul=1;const m=s.match(/(mil|k|milh(?:ão|ao|ões|oes)|mi|m|bilh(?:ão|ao|ões|oes)|bi|b|trilh(?:ão|ao|ões|oes)|tri|t)$/);
+ if(m){const u=m[1];mul=/^(mil|k)$/.test(u)?1e3:/^(mi|m|milh)/.test(u)?1e6:/^(bi|b|bilh)/.test(u)?1e9:1e12;s=s.slice(0,-u.length)}
+ let sg=1;if(s[0]==="+")s=s.slice(1);else if(s[0]==="-"||s[0]==="−"){sg=-1;s=s.slice(1)}
+ if(/^\d+(\.\d+)?e[+-]?\d+$/.test(s)){const x=Number(s)*sg*mul;return Number.isFinite(x)?x:null}
+ s=s.replace(/[^\d.,]/g,"");if(!s)return null;
+ if(s.includes(",")){s=s.replace(/\./g,"").replace(",",".")}
+ else if((s.match(/\./g)||[]).length>1||/^\d{1,3}(\.\d{3})+$/.test(s)&&mul===1&&!/^0\./.test(s)){s=s.replace(/\./g,"")}
+ const x=Number(s)*sg*mul;return Number.isFinite(x)?x:null}
+l49Num=l93Num;
+const L93_MONEY=/^(money|bank|loan|fii\.principal|fii\.earned)$/;
+{const _s=l49Send;l49Send=async function(u,op,path,v,label){try{
+  if(typeof v==="number"){if(!Number.isFinite(v))return toast("⚠️ Valor inválido.");
+   if(Math.abs(v)>L93_MAXV)return toast("⚠️ Valor grande demais ("+M(v)+"). O limite do Admin é "+M(L93_MAXV)+" para não quebrar a conta do jogador.");
+   const o=L49.save&&L49.save.o,cur=o?Number(String(path).split(".").reduce((t,k)=>t==null?t:t[k],o)):NaN;
+   if(L93_MONEY.test(path)){v=Math.round(v);const fin=op==="add"?(Number.isFinite(cur)?cur:0)+v:v;
+    if(fin<0&&path!=="loan")return toast("⚠️ O resultado ficaria negativo ("+M(fin)+").");
+    if(Math.abs(fin)>=L93_WARN||Math.abs(v)>=L93_WARN){if(!await uiConfirm("⚠️ Valor muito alto\n\n"+(path==="money"?"Dinheiro":path)+" de "+l49Name(u)+" vai ficar "+M(fin)+".\n\nTem certeza?"))return}
+    label=path+(op==="add"?" "+(v>=0?"+":"−")+M(Math.abs(v)):" = "+M(v))}}}catch(e){}
+ return _s.call(this,u,op,path,v,label)}}
+/* aplicar as ordens no aparelho do jogador: só as que ainda não estão no save (checa de novo depois de cada espera) */
+l49Cmds=async function(){if(L53_BUSY||!l43Sess())return;L53_BUSY=1;L53_T=Date.now();try{const s=await l43Tok();if(!s)return;
+ const has0=Number.isFinite(+S.l53a)&&S.l53a!==null&&S.l53a!==undefined;const q=has0?"&id=gt."+(+S.l53a):"&aplicado_at=is.null";
+ let L=(await l43Fetch("/rest/v1/adm_cmd?select=id,op,path,v,aplicado_at&alvo=eq."+s.uid+q+"&order=id",{tok:s.at})||[]).filter(c=>c.path!=="l51_reset");
+ let mx0=0;if(!has0){try{const last=await l43Fetch("/rest/v1/adm_cmd?select=id&alvo=eq."+s.uid+"&order=id.desc&limit=1",{tok:s.at})||[];if(last[0])mx0=+last[0].id}catch(e){}}
+ /* depois das esperas: o save pode ter sido trocado (nuvem) e já trazer essas ordens */
+ const has=Number.isFinite(+S.l53a)&&S.l53a!==null&&S.l53a!==undefined,base=has?+S.l53a:0;if(has)L=L.filter(c=>+c.id>base);
+ let mx=Math.max(base,mx0);const ok=[];L.forEach(c=>{try{let v=c.v;if(L93_MONEY.test(c.path)){const n=Number(v);if(!Number.isFinite(n)||Math.abs(n)>L93_MAXV*10){mx=Math.max(mx,+c.id);return}}
+   if(l49SetPath(S,c.path,c.op,v))ok.push(c)}catch(e){}mx=Math.max(mx,+c.id)});
+ const changed=!has||mx!==+S.l53a;S.l53a=mx;try{l93Sane(S)}catch(e){}
+ if(!changed&&!L.length)return;try{save()}catch(e){}
+ if(ok.length){try{log("🛡️ O administrador ajustou sua conta ("+ok.length+" alteraç"+(ok.length>1?"ões":"ão")+").")}catch(e){}try{toast("🛡️ O administrador ajustou sua conta.")}catch(e){}}
+ const pend=L.filter(c=>!c.aplicado_at);if(pend.length){try{await l43Fetch("/rest/v1/adm_cmd?id=in.("+pend.map(c=>c.id).join(",")+")",{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{aplicado_at:new Date().toISOString()}})}catch(e){}}
+ try{R(1)}catch(e){}}catch(e){}finally{L53_BUSY=0}};
+/* dinheiro quebrado (NaN, infinito, texto) volta a ser número */
+function l93Sane(o){if(!o)return o;["money","bank","loan","xp"].forEach(k=>{const n=Number(o[k]);if(!Number.isFinite(n))o[k]=0;else if(typeof o[k]!=="number")o[k]=n});
+ try{if(o.fii){["principal","earned"].forEach(k=>{const n=Number(o.fii[k]);o.fii[k]=Number.isFinite(n)?n:0})}}catch(e){}return o}
+try{l93Sane(S)}catch(e){}
+{const _st=step;step=function(){const r=_st.apply(this,arguments);try{if(!Number.isFinite(S.money)||!Number.isFinite(S.bank))l93Sane(S)}catch(e){}return r}}
+
+/* ---------- 3. prestígio: conferido ao vivo no Perfil ---------- */
+function l93PresLive(){try{const p0=S.pres|0;if(!p0)return null;S.pres=0;let a=0;try{a=inc()}finally{S.pres=p0}const b=inc();return {a,b,x:a>0?b/a:1}}catch(e){return null}}
+{const _c=l67PresCard;l67PresCard=function(){let h=_c.apply(this,arguments);try{const L=l93PresLive();if(L&&L.a>0){const pct=Math.round((L.x-1)*100);
+ h=h.replace(/<\/div>\s*$/,`<div class="l93-prv"><b>✅ Bônus de prestígio ativo</b><small>Sua renda passiva sem prestígio seria ${M(L.a)}/dia. Com ${S.pres|0} prestígio${(S.pres|0)>1?"s":""}: <b>${M(L.b)}/dia</b> (+${pct}%, já com o imposto). Conferido agora no seu personagem.</small></div></div>`)}}catch(e){}return h}}
+
+/* ---------- 4. política: só a online (dos jogadores). A política dos NPCs foi apagada ---------- */
+/* Antes: com conta, mas sem a lista do governo baixada, o jogo ainda fazia eleição de NPC (Dr. Otávio, Marta…),
+   eleições do Congresso NPC, guerra declarada por NPC e impostos/juros de governo NPC. Agora nada disso roda. */
+function l93Neutro(){try{const P=POL();(typeof L47_KEYS!=="undefined"?L47_KEYS:["tax","juros","seg"]).forEach(k=>{P[k]=1});P.laws={};P.cam={};P.emp={};P.me=false;P.vote={};P.cands=[];
+ if(P.pres==="me"||P.pres==null)P.pres=0;if(!l47On())P.proj={};P.next=S.day+POL_CYCLE;
+ try{const L=L36();L.seat=null;L.run={}}catch(e){}try{const D=L30().dit;if(D&&D.on&&!D.online){D.on=0;D.end=0}}catch(e){}
+ try{if(S.l19&&Array.isArray(S.l19.deb))S.l19.deb=[]}catch(e){}}catch(e){}}
+polNpcGovern=function(i,P){try{(typeof L47_KEYS!=="undefined"?L47_KEYS:["tax","juros","seg"]).forEach(k=>{P[k]=1})}catch(e){}};
+polElection=function(){try{POL().next=S.day+POL_CYCLE}catch(e){}};
+l36Elect=function(){};
+{const _pd=polDay;polDay=function(){try{POL().next=S.day+1e6}catch(e){}let r;try{r=_pd.apply(this,arguments)}catch(e){console.error("L93 polDay",e)}
+ try{const P=POL();P.next=S.day+POL_CYCLE;if(l47On())l47Sync();else l93Neutro()}catch(e){}return r}}
+{const _n=l88Neutro;l88Neutro=function(){const r=_n.apply(this,arguments);l93Neutro();return r}}
+/* a lista do governo online chegou: copia; se ainda não chegou, fica neutro (sem NPC) */
+setTimeout(()=>{try{if(l47On())l47Sync();else l93Neutro()}catch(e){}},2500);
+setInterval(()=>{try{if(!l47On())l93Neutro()}catch(e){}},60000);
+/* sem conta: nenhuma ação de política NPC */
+["l20Role","l24Ev","l24Talk","l24Ask","l24Crit","l24Don","l24Apur","l22Join","l22Party"].forEach(k=>{const _a=A[k];if(_a)A[k]=function(){toast("🌐 A política agora é só a dos jogadores (aba Política, com conta).");}});
+
+/* ---------- 5. Salário mínimo vai para o Início ---------- */
+try{delete HOME_PARENT.sm}catch(e){}
+{const _b=l78Bar;l78Bar=function(v){if(v==="sm")return "";if(!["bco","bol","cam"].includes(v))return _b.apply(this,arguments);const t=[["bco","🏦","Banco"],["bol","📈","Bolsa"],["cam","💱","Câmbio"]];
+ return `<div class="l78-tabs l82-tabs pcfull">${t.map(x=>B(`<span>${x[1]}</span>${x[2]}`,"homeGo",x[0],v===x[0]?"y":"s2")).join("")}</div>`}}
+try{const _h=l78Host;l78Host=function(v){if(v==="sm")return null;return _h.apply(this,arguments)}}catch(e){}
+{const _i=VW.ini;VW.ini=function(){let h=_i.apply(this,arguments);try{
+ const sm=`<button class="s2" data-a="homeGo" data-p="sm"><span>📏</span><small>Salário mínimo</small></button>`;
+ if(!h.includes('data-p="sm"'))h=h.replace(/(<button class="s2" data-a="homeGo" data-p="rko">[\s\S]*?<\/button>)/,"$1"+sm);
+ const smc=`<div class="l93-smi" data-a="homeGo" data-p="sm" role="button" tabindex="0"><span>📏</span><div><small>SALÁRIO MÍNIMO</small><b>1 SM = ${M(typeof L85_SM!=="undefined"?L85_SM:1500)}</b></div><em>Renda/dia ${typeof l85Sm==="function"?l85Sm(Math.max(0,inc())):""} ›</em></div>`;
+ h=h.replace(/(<div class="home-xp">)/,smc+"$1")}catch(e){}return h}}
+
+/* ---------- 6. Ferrari: só o preço em CCoin ---------- */
+{const _g=VW.gar;VW.gar=function(){let h=_g.apply(this,arguments);try{const cc=typeof l82C==="function"?l82C(L85_FERRARI):"CCoin",cu=typeof l82C==="function"?l82C(l85R4(L85_FERRARI*.8)):"CCoin";
+ h=h.replace(/(<b>Ferrari<\/b>[\s\S]*?)preço R\$ [\d.]+/,`$1preço <b class="l93-cc">${cc}</b> · só CCoin (VIP)`);
+ h=h.replace(/(<b>Ferrari<\/b>(?:(?!<\/small>)[\s\S])*?)R\$ [\d.]+/g,`$1<b class="l93-cc">${cu}</b>`)}catch(e){}return h}}
+
+/* ---------- 7. Forja Arcana nova: rituais, arquétipos, sacrifício, Pó Arcano, gravar runas, fases da lua ---------- */
+const L93_RIT={vel:["🕯️","Vela de cera","Ritual seguro, chances normais",1,[55,30,12,3],0,0],lua:["🩸","Lua de sangue","Mais chance de cartas raras",2,[40,35,18,7],0,0],pro:["💀","Pacto proibido","+2 de força, mas 30% de maldição (−3 de vida)",3,[25,35,25,15],2,.3]};
+const L93_ARQ={eq:["⚖️","Equilibrado","Força dividida",[.3,.7],[]],gue:["⚔️","Guerreiro","Mais ataque",[.55,.75],["fur","ren","pre","ping1","aoe2","slay","dmg2","dmg3","dmg4","aoe3","cdmg5"]],
+ gua:["🛡️","Guardião","Mais vida e defesa",[.15,.35],["gua","esc","pel","cur2","cur3","rally1","heal5","heal6","shield","buff2"]],ass:["🗡️","Assassino","Rápido e letal",[.5,.7],["pre","voa","dre","slay","frz","kill","dmg3","root"]],
+ mis:["🔮","Místico","Magia e cartas",[.3,.5],["draw1","ping1","frz","sum2","ben","cur2","draw2","root","pact","shield"]]};
+const L93_SV={c:[1,1],u:[2,3],r:[4,8],l:[8,20],x:[0,0]},L93_GRAV=[15,50000],L93_SLOTX=[30,150000],L93_SACMAX=3;
+let L93_CF=null;
+function L93S(){if(!S.l93||typeof S.l93!=="object")S.l93={};if(!Number.isFinite(+S.l93.po))S.l93.po=0;return S.l93}
+function l93Moon(){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14),ph=(((Date.now()-ref)/864e5)%syn+syn)%syn/syn;
+ const T=[[.03,"🌑","Lua nova","Maldição cai pela metade","nova"],[.22,"🌒","Lua crescente","",""],[.28,"🌓","Quarto crescente","",""],[.47,"🌔","Gibosa crescente","",""],[.53,"🌕","Lua cheia","+2% de Lendária","cheia"],[.72,"🌖","Gibosa minguante","",""],[.78,"🌗","Quarto minguante","",""],[.97,"🌘","Lua minguante","",""],[1.01,"🌑","Lua nova","Maldição cai pela metade","nova"]];
+ const t=T.find(x=>ph<x[0]);return {ph,ic:t[1],nm:t[2],fx:t[3],k:t[4]}}
+function l93F(){const F=l90F();if(!L93_RIT[F.rit])F.rit="vel";if(!L93_ARQ[F.arq])F.arq="eq";if(!Array.isArray(F.sac))F.sac=[];return F}
+function l93SacPts(F){return (F.sac||[]).reduce((a,id)=>a+((MA_ID[id]&&L93_SV[MA_ID[id][10]])||[0])[0],0)}
+function l93Odds(F){const o=L93_RIT[F.rit][4].slice();let p=l93SacPts(F);while(p-->0&&o[0]>5){o[0]-=1;o[1]+=.4;o[2]+=.4;o[3]+=.2}
+ if(l93Moon().k==="cheia"&&o[0]>=2){o[0]-=2;o[3]+=2}return o.map(x=>Math.round(x*10)/10)}
+{const _r=l90RollRar;l90RollRar=function(r){const F=L93_CF;if(!F)return _r.apply(this,arguments);const o=l93Odds(F),t=o.reduce((a,b)=>a+b,0);let x=r()*t;const k=["c","u","r","l"];for(let i=0;i<4;i++){x-=o[i];if(x<0)return k[i]}return "c"}}
+{const _p=l90PickRune;l90PickRune=function(F,taken,r){const A_=(L93_ARQ[F.arq]||L93_ARQ.eq)[4];if(!A_.length)return _p.apply(this,arguments);
+ let pool=l90Pool(F).filter(k=>!taken.includes(k));if(taken.includes("cur2"))pool=pool.filter(k=>k!=="cur3");if(taken.includes("cur3"))pool=pool.filter(k=>k!=="cur2");if(!pool.length)return null;
+ const af=L90_AF[F.el]||[];const w=pool.map(k=>(af.includes(k)?3:1)*(A_.includes(k)?3:1)*(L90_RB[k]?1.3:1));let t=r()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){t-=w[i];if(t<=0)return pool[i]}return pool[pool.length-1]}}
+{const _s=l90Stats;l90Stats=function(F){const r=_s.apply(this,arguments);try{if(F.tp!=="c")return r;const Q=L93_ARQ[F.arq]||L93_ARQ.eq;let atk=F.atk,hp=F.hp;
+ if(F.arq&&F.arq!=="eq"){const rr=l90Rng(((F.ss||1)^0x5bd1)|0),T=atk+hp,sh=Q[3][0]+(Q[3][1]-Q[3][0])*rr();atk=Math.round(T*sh);hp=T-atk;if(hp<1){hp=1;atk=T-1}}
+ const bn=+F.bn||0;for(let i=0;i<bn;i++){if(F.arq==="gua"||(F.arq==="eq"||F.arq==="mis")&&i%2)hp++;else atk++}
+ if(F.mal)hp=Math.max(1,hp-3);atk=clamp(atk,0,12);hp=clamp(hp,1,14);while(atk+hp>F.cu*2+9){if(hp>atk&&hp>1)hp--;else atk--}F.atk=atk;F.hp=hp}catch(e){}return r}}
+{const _c=l90RollCost;l90RollCost=function(F){return Math.round(_c.apply(this,arguments)*(L93_RIT[F.rit]||L93_RIT.vel)[3])}}
+{const _ro=l90Roll;l90Roll=function(F){l93F();const R_=L93_RIT[F.rit],Z=L93S(),G=MAS();
+ if(!F.rlk&&F.sac.length){F.sac.forEach(id=>{if((G.col[id]|0)>1){G.col[id]--;Z.po+=((MA_ID[id]&&L93_SV[MA_ID[id][10]])||[0,0])[1]}})}
+ L93_CF=F;try{F.bn=R_[5];const ch=R_[6]*(l93Moon().k==="nova"?.5:1);F.mal=ch>0&&Math.random()<ch?1:0;F.gx=0;return _ro.apply(this,arguments)}finally{L93_CF=null;F.sac=[];F.sp=0;F.gv=null}}}
+/* ações */
+A.l93Rit=function(k){const F=l93F();if(L93_RIT[k])F.rit=k};
+A.l93Arq=function(k){const F=l93F();if(F.n)return toast("O arquétipo vale para a próxima carta. Recomece para trocar.");if(L93_ARQ[k])F.arq=k};
+A.l93SacOpen=function(){const F=l93F();F.sp=F.sp?0:1;F.gv=null};
+A.l93Sac=function(id){const F=l93F(),G=MAS();const i=F.sac.indexOf(id);if(i>=0){F.sac.splice(i,1);return}if(F.sac.length>=L93_SACMAX)return toast("O altar aceita "+L93_SACMAX+" oferendas por vez.");if((G.col[id]|0)<2)return toast("Só cartas repetidas podem ser oferecidas (fica sempre 1).");F.sac.push(id)};
+A.l93Des=async function(){const F=l93F(),G=MAS(),Z=L93S();if(!F.sac.length)return toast("Escolha as oferendas no altar.");const po=F.sac.reduce((a,id)=>a+((MA_ID[id]&&L93_SV[MA_ID[id][10]])||[0,0])[1],0);
+ if(!await uiConfirm(`Desfazer ${F.sac.length} carta${F.sac.length>1?"s":""} em ${po} de Pó Arcano?`))return;F.sac.forEach(id=>{if((G.col[id]|0)>1){G.col[id]--}});Z.po+=po;F.sac=[];F.sp=0;toast("💨 +"+po+" de Pó Arcano")};
+A.l93Grav=function(i){const F=l93F();if(!F.n)return;F.gv=F.gv===String(i)?null:String(i);F.sp=0};
+A.l93GravK=function(k){const F=l93F(),Z=L93S();if(F.gv==null)return;const i=+F.gv,add=i>=F.ru.length,cost=add?L93_SLOTX:L93_GRAV;
+ if(Z.po<cost[0])return toast(`Faltam ${cost[0]-Z.po} de Pó Arcano. Desfaça cartas repetidas no altar.`);if(!l90Pool(F).includes(k))return;if(F.ru.some((x,j)=>x.k===k&&j!==i))return toast("Essa runa já está na carta.");
+ if(!pay(cost[1]))return;Z.po-=cost[0];if(F.tp==="s")F.ru=[{k,lk:1}];else if(add)F.ru.push({k,lk:1});else F.ru[i]={k,lk:1};if(add)F.gx=1;F.gv=null;l90Stats(F);toast("✒️ Runa gravada: "+((L90_RP[k]||L90_RB[k]||L90_SP[k])[0]))};
+A.l93Slot=function(){const F=l93F();if(!F.n||F.tp!=="c")return;if(F.gx||F.ru.length>L90_SLOT[F.rar])return toast("Esta carta já tem a runa extra.");F.gv=String(F.ru.length);F.sp=0};
+/* tela */
+function l93Circle(){const g="ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";let t="";for(let i=0;i<24;i++){const a=i/24*Math.PI*2;t+=`<text x="${(100+82*Math.cos(a)).toFixed(1)}" y="${(100+82*Math.sin(a)).toFixed(1)}" transform="rotate(${(i/24*360+90).toFixed(0)} ${(100+82*Math.cos(a)).toFixed(1)} ${(100+82*Math.sin(a)).toFixed(1)})">${g[i]}</text>`}
+ return `<svg class="l93-circ" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="70"/><polygon points="100,30 160.6,135 39.4,135"/><polygon points="100,170 39.4,65 160.6,65"/><g class="l93-glyph">${t}</g></svg>`}
+function l93Odd(F){const o=l93Odds(F),k=["c","u","r","l"];return `<div class="l93-odds">${o.map((v,i)=>`<i style="flex:${Math.max(v,.6)};--rc:${MA_RAR[k[i]][1]}"></i>`).join("")}</div><div class="l93-oddl">${o.map((v,i)=>`<span style="color:${MA_RAR[k[i]][1]}">${MA_RAR[k[i]][0]} ${String(v).replace(".",",")}%</span>`).join("")}</div>`}
+function l93Altar(F){const G=MAS(),Z=L93S();const slots=[0,1,2].map(i=>{const id=F.sac[i];return id&&MA_ID[id]?`<div class="l93-of on" data-a="l93Sac" data-p="${id}" role="button" tabindex="0"><span>${MA_ID[id][8]}</span><small style="color:${MA_RAR[MA_ID[id][10]][1]}">${esc(MA_ID[id][1]).slice(0,12)}</small></div>`:`<div class="l93-of" data-a="l93SacOpen" role="button" tabindex="0"><span>🕯️</span><small>vazio</small></div>`}).join("");
+ let pick="";if(F.sp){const ids=Object.keys(G.col).filter(id=>(G.col[id]|0)>1&&MA_ID[id]&&id!=="coin"&&!/^u0$/.test(id)&&MA_ID[id][10]!=="x").sort((a,b)=>"lruc".indexOf(MA_ID[a][10])-"lruc".indexOf(MA_ID[b][10]));
+  pick=`<div class="l93-pick">${ids.map(id=>`<div role="button" tabindex="0" class="l90-pc${F.sac.includes(id)?" on":""}" data-a="l93Sac" data-p="${id}"><div class="l90-cw sm">${maCard(id,{})}</div><b>×${G.col[id]}</b></div>`).join("")||'<p class="rpg-hint">Você não tem cartas repetidas. Abra pacotes no Card Game.</p>'}</div>`}
+ const pts=l93SacPts(F),po=F.sac.reduce((a,id)=>a+((MA_ID[id]&&L93_SV[MA_ID[id][10]])||[0,0])[1],0);
+ return `<div class="l93-alt"><div class="l93-alh"><b>🩸 Altar de sacrifício</b><em>✨ Pó Arcano: <b>${Z.po|0}</b></em></div><div class="l93-ofs">${slots}</div>
+  <small class="rpg-hint">${F.sac.length?`Oferendas: +${pts} ponto${pts>1?"s":""} de raridade na próxima invocação${F.rlk?" (raridade trancada: não muda)":""} e +${po} de Pó.`:"Ofereça até 3 cartas repetidas: elas somem e aumentam a chance de raridade da próxima invocação, e viram Pó Arcano."}</small>
+  <div class="l93-row">${B(F.sp?"Fechar":"🃏 Escolher oferendas","l93SacOpen","","s2")}${B("💨 Desfazer em Pó","l93Des","","s2",!F.sac.length)}</div>${pick}</div>`}
+function l93GravPick(F){if(F.gv==null)return "";const i=+F.gv,add=i>=F.ru.length,cost=add?L93_SLOTX:L93_GRAV,Z=L93S();const pool=l90Pool(F).filter(k=>!F.ru.some((x,j)=>x.k===k&&j!==i));
+ return `<div class="l93-grav"><b>✒️ ${add?"Despertar runa extra":"Gravar runa no lugar de "+((L90_RP[F.ru[i].k]||L90_RB[F.ru[i].k]||L90_SP[F.ru[i].k])[0])}</b><small>Custa ${cost[0]} de Pó Arcano + ${l39S(cost[1])}. A runa gravada fica trancada. Você tem ${Z.po|0} de Pó.</small>
+  <div class="l93-gl">${pool.map(k=>{const d=L90_RP[k]||L90_RB[k]||L90_SP[k],tx=L90_RP[k]?L90_RP[k][4]:L90_RB[k]?L90_RB[k][4]:L90_SP[k][3];return `<button class="l90-rune${L90_RB[k]?" bon":""}" data-a="l93GravK" data-p="${k}"${Z.po<cost[0]||S.money<cost[1]?" disabled":""}><i>${d[1]}</i><b>${d[0]}</b><small>${tx}</small></button>`}).join("")}</div>${B("Cancelar","l93Grav",F.gv,"s2")}</div>`}
+l90FgView=function(){const F=l93F(),my=l90MyShop(),u=l90Uid(),Mn=l93Moon(),Z=L93S();
+ const scene=inner=>`<div class="l93-crypt"><i class="l93-mist"></i><i class="l93-mist b"></i><div class="l93-moon" title="${Mn.nm}"><span>${Mn.ic}</span><small>${Mn.nm}${Mn.fx?"<br><b>"+Mn.fx+"</b>":""}</small></div>
+  <div class="l93-cdl l"><i class="l93-fl"></i></div><div class="l93-cdl r"><i class="l93-fl"></i></div><div class="l93-cdl l2"><i class="l93-fl"></i></div><div class="l93-cdl r2"><i class="l93-fl"></i></div>
+  <div class="l93-ring${F.n?" on":""}" style="--rc:${F.n?MA_RAR[F.rar][1]:"#a0303a"}">${l93Circle()}</div><div class="l93-mid">${inner}</div></div>`;
+ if(!u||!my)return `<div class="card l90-card l93-forge l90-forge">${scene('<span class="l93-sk">📕</span>')}<h2>⚒️ Forja Arcana</h2><p class="rpg-hint">Na cripta da Forja você cria uma carta nova que entra no Card Game para todos os jogadores. <b>Só quem tem loja pode forjar.</b></p>${B(u?"🏪 Abrir minha loja":"Entre na conta em Sistema","l90Sub","minha","y",!u)}</div>`;
+ const tp=F.tp,el=F.el,R_=L93_RIT[F.rit];
+ const rit=`<h3 class="l93-h">📜 Ritual</h3><div class="l93-rits">${Object.keys(L93_RIT).map(k=>{const r=L93_RIT[k];return `<button class="l93-rit${F.rit===k?" on":""} k-${k}" data-a="l93Rit" data-p="${k}"><i>${r[0]}</i><b>${r[1]}</b><small>${r[2]}</small><em>rolagem ×${r[3]}</em></button>`}).join("")}</div>`;
+ const arq=`<h3 class="l93-h">🧬 Arquétipo</h3><div class="l93-arqs">${Object.keys(L93_ARQ).map(k=>{const a=L93_ARQ[k];return `<button class="${F.arq===k?"on":""}" data-a="l93Arq" data-p="${k}"${F.n&&F.arq!==k?" disabled":""}><i>${a[0]}</i><b>${a[1]}</b><small>${a[2]}</small></button>`}).join("")}</div>`;
+ const cfg=`<div class="l90-cfg"><div class="l90-seg">${[["c","🐲 Criatura"],["s","✨ Feitiço"]].map(x=>`<button class="${tp===x[0]?"y":"s2"}" data-a="l90FTp" data-p="${x[0]}"${F.n?" disabled":""}>${x[1]}</button>`).join("")}</div>
+  <div class="l90-els">${Object.keys(MA_EL).map(k=>`<button class="${el===k?"on":""}" style="--ec:${MA_EL[k][2]}" data-a="l90FEl" data-p="${k}"${F.n?" disabled":""}><i>${MA_EL[k][0]}</i><small>${MA_EL[k][1]}</small></button>`).join("")}</div>
+  ${tp==="c"?`<div class="l90-mana"><span>Mana</span>${B("−","l90FCu","-","s2",!!F.n||F.cu<=1)}<b>💧 ${F.cu}</b>${B("+","l90FCu","+","s2",!!F.n||F.cu>=8)}<small>Mais mana = mais força e poderes maiores</small></div>`:`<p class="rpg-hint">No feitiço a mana vem do poder sorteado (Rara e Lendária custam 1 a menos).</p>`}</div>`;
+ const odds=`<h3 class="l93-h">🎲 Chances da próxima invocação</h3>${l93Odd(F)}`;
+ const rc=l90RollCost(F);
+ if(!F.n)return `${l90Head("fg")}<div class="card l90-card l93-forge">${scene('<span class="l93-sk">📕</span>')}<div class="l93-fh"><h2>⚒️ Forja Arcana</h2><em>✨ ${Z.po|0} de Pó</em></div>
+  <p class="rpg-hint">Escolha o ritual, o arquétipo, o tipo, o elemento e a mana. Ofereça cartas no altar para chamar raridades maiores. Depois invoque as runas: raridade, poderes, bônus, nome e desenho são sorteados. Tranque 🔒 o que gostar e role de novo o resto.</p>
+  ${rit}${arq}${cfg}${odds}${l93Altar(F)}
+  <div class="l90-rules"><div><b>Runas</b><small>Comum 1 · Incomum 2 · Rara 2 · Lendária 3 (+força)</small></div><div><b>Forjar</b><small>${["c","u","r","l"].map(r=>MA_RAR[r][0]+" "+l39S(L90_FORJA[r])).join(" · ")}</small></div><div><b>Pó Arcano</b><small>Gravar runa: ${L93_GRAV[0]} · Runa extra: ${L93_SLOTX[0]}</small></div><div><b>Limite</b><small>${L90_DAY} cartas por dia · você ganha 3 cópias</small></div></div>
+  ${B(`${R_[0]} Invocar runas · ${l39S(rc)}`,"l90FRoll","","y l93-go",S.money<rc)}</div>`;
+ const prev=["u0",F.nome,el,tp,F.cu,F.atk,F.hp,tp==="s"?F.ru[0].k:F.ru.filter(x=>L90_RP[x.k]).map(x=>x.k).join(" "),F.emo,"",F.rar,F.seed,my.nick,my.nome,u];prev[9]=l90Txt(tp,prev[7]);MA_ID.u0=prev;
+ const runes=F.ru.map((x,i)=>{const P=L90_RP[x.k],Bn=L90_RB[x.k],Sp=L90_SP[x.k],d=P||Bn||Sp;return `<div class="l93-rw"><button class="l90-rune${x.lk?" lk":""}${Bn?" bon":""}" data-a="l90FLk" data-p="${i}"><i>${d[1]}</i><b>${d[0]}</b><small>${P?P[4]:Bn?Bn[4]:Sp[3]}</small><em>${x.lk?"🔒":"🔓"}</em></button><button class="s2 l93-gb" data-a="l93Grav" data-p="${i}" title="Gravar outra runa aqui">✒️</button></div>`}).join("");
+ const badges=`${F.mal?'<span class="l93-bd mal">💀 Amaldiçoada · −3 de vida</span>':""}${F.bn?`<span class="l93-bd bn">🩸 Pacto · +${F.bn} de força</span>`:""}${F.arq!=="eq"?`<span class="l93-bd">${L93_ARQ[F.arq][0]} ${L93_ARQ[F.arq][1]}</span>`:""}`;
+ return `${l90Head("fg")}<div class="card l90-card l93-forge on">${scene(`<div class="l90-big">${maCard("u0",{cls:" big"})}</div>`)}<div class="l93-fh"><h2>⚒️ Forja Arcana</h2><em>Rolagem ${F.n} · ✨ ${Z.po|0} de Pó</em></div>
+  ${badges?`<div class="l93-bds">${badges}</div>`:""}
+  <div class="l90-locks"><button class="${F.rlk?"lk":""}" data-a="l90FLk" data-p="r"><span style="color:${MA_RAR[F.rar][1]}">◆ ${MA_RAR[F.rar][0]}</span><em>${F.rlk?"🔒":"🔓"}</em></button><button class="${F.alk?"lk":""}" data-a="l90FLk" data-p="a"><span>🎨 Desenho</span><em>${F.alk?"🔒":"🔓"}</em></button><button class="${F.nlk?"lk":""}" data-a="l90FLk" data-p="n"><span>✏️ Nome</span><em>${F.nlk?"🔒":"🔓"}</em></button></div>
+  <h3 class="l93-h">ᚱ Runas (poderes e bônus)</h3><div class="l90-runes l93-runes">${runes}</div>
+  ${tp==="c"&&!F.gx&&F.ru.length<=L90_SLOT[F.rar]?B(`✨ Despertar runa extra · ${L93_SLOTX[0]} de Pó`,"l93Slot","","s2 l93-wide",Z.po<L93_SLOTX[0]):""}${l93GravPick(F)}
+  ${tp==="c"?`<div class="l90-st"><span>⚔️ Ataque <b>${F.atk}</b></span><span>❤️ Vida <b>${F.hp}</b></span><span>💧 Mana <b>${F.cu}</b></span></div>`:`<div class="l90-st"><span>💧 Mana <b>${F.cu}</b></span></div>`}
+  ${rit}${odds}${l93Altar(F)}
+  <div class="l90-row">${B(`🎲 Rolar de novo · ${l39S(rc)}`,"l90FRoll","","g",S.money<rc)}${B(`🎨 Novo desenho · ${l39S(L90_ART)}`,"l90FArt","","s2",S.money<L90_ART||!!F.alk)}</div>
+  <div class="l90-row">${B("✏️ Renomear","l90FNome","","s2")}${B("🗑️ Recomeçar","l90FNovo","","s2")}</div>
+  ${B(`⚒️ Forjar carta · ${l39S(L90_FORJA[F.rar])}`,"l90Forjar","","y l90-go",S.money<L90_FORJA[F.rar])}</div>`};
+/* recomeçar guarda ritual e arquétipo */
+{const _n=A.l90FNovo;A.l90FNovo=async function(){const F=l93F(),rit=F.rit,arq=F.arq;const r=await _n.apply(this,arguments);try{const G=l90F();G.rit=rit;G.arq=arq}catch(e){}return r}}
+{const _f=A.l90Forjar;A.l90Forjar=async function(){const F=l93F(),rit=F.rit,arq=F.arq;const r=await _f.apply(this,arguments);try{const G=l90F();if(G!==F){G.rit=rit;G.arq=arq}}catch(e){}return r}}
+
+/* ---------- 8. Minha Loja: layout novo (loja de verdade: parede de tijolos, lampiões, balcão e caixa registradora) ---------- */
+{const _m=l90MinhaView;l90MinhaView=function(){let h=_m.apply(this,arguments);try{
+ h=h.replace(/<div class="l90-board">([\s\S]*?)<\/div><div class="l90-row">/,(a,b)=>`<div class="l93-counter"><div class="l93-reg"><i class="l93-regk"></i><div class="l93-regd l90-board">${b}</div></div><div class="l93-lamp l"></div><div class="l93-lamp r"></div></div><div class="l90-row">`);
+ h=h.replace('<div class="l90-pick">','<div class="l90-pick l93-binder">');
+ }catch(e){}return `<div class="l93-shop">${h}</div>`}}
+
+/* ---------- Dev Log ---------- */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 93"))L81_LOG.unshift(["Lote 93","10/12/2026","Tela estável, Admin seguro, política só online, Forja sombria",`TELA
+- O jogo não volta mais sozinho para o Início. Eram 2 causas: um erro ao abrir uma tela mandava para o Início, e o save mais avançado da nuvem era carregado com a página recarregada. Agora a tela com erro mostra um aviso e o save da nuvem entra sem recarregar.
+ADMINISTRADOR
+- O campo do Admin apagava os pontos do número: um valor com centavos (6883.27) virava trilhões. Corrigido: aceita decimal, 1.500.000, 1,5 mi, mil, bi e tri.
+- Acima de R$ 1 trilhão pede confirmação; acima de R$ 1 quatrilhão é recusado. Resultado negativo é recusado.
+- Uma ordem do Admin nunca é aplicada duas vezes no aparelho do jogador.
+PRESTÍGIO
+- Conferido: +25% de renda passiva por prestígio está sendo somado. O Perfil mostra a conta ao vivo.
+POLÍTICA
+- A política dos NPCs foi apagada: sem eleição de NPC, sem Congresso NPC, sem guerra de NPC e sem impostos de governo NPC. Só vale a política online dos jogadores.
+INÍCIO
+- Salário mínimo saiu do Banco e foi para o Início.
+FERRARI
+- Mostra só o preço em CCoin.
+CARD GAME
+- Forja Arcana nova: cripta com velas, círculo de runas e fases da lua reais. Rituais (Vela, Lua de sangue, Pacto proibido), arquétipos (Guerreiro, Guardião, Assassino, Místico), altar de sacrifício, Pó Arcano, gravar runa escolhida e runa extra.
+- Minha Loja com layout novo: parede de tijolos, lampiões, balcão com caixa registradora e fichário de cartas.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
