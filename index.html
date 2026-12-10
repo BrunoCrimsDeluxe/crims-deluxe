@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v88</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v89</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -12611,7 +12611,7 @@ function maFx(side,i,n,kind){const g=MAS().g;if(!g)return;if(!g.fx)g.fx=[];g.fx.
 /* começo do duelo: moeda + mulligan */
 function maNewGame(op,opts){const G=MAS(),me=maMyList();const g=Object.assign({op,me:maSide(me,20),ai:maSide(maAiList(op[2]),op[4]),turn:1,who:"me",sel:null,tgt:null,log:[],end:0,busy:0,fx:[],zoom:-1},opts||{});
  const first=Math.random()<.5?"me":"ai";g.first=first;if(op[5])g.ai.mm=1;
- maDraw(g.me,first==="me"?3:4);maDraw(g.ai,first==="ai"?3:4);if(first==="me")g.ai.hand.push("coin");else g.me.hand.push("coin");
+ maDraw(g.me,5);maDraw(g.ai,5);if(first==="me")g.ai.hand.push("coin");else g.me.hand.push("coin");
  g.mul=1;g.mulSel=[];g.log=[`🪙 Cara ou coroa: ${first==="me"?"você começa":"o oponente começa"}. ${first==="me"?"O oponente":"Você"} ganhou a Moeda Arcana.`];G.g=g;G.tab="jog";return g}
 A.maStart=async function(i){const O=MA_OPP[+i],G=MAS();if(!O)return;if(G.g&&!G.g.end)return toast("Termine o duelo atual.");if(G.deck==="cus"&&!maDeckOk())return toast(`Seu deck montado precisa ter de ${MA_DMIN} a ${MA_DMAX} cartas.`);
  if(!await uiConfirm(`Duelar contra ${O[0]} (nível ${O[2]})?\n\nAposta ${M(O[3])}. Vitória paga ${M(Math.round(O[3]*2.6))}.`))return;if(!pay(O[3]))return;
@@ -12803,7 +12803,7 @@ function maDeckView(){const G=MAS(),ok=maDeckOk();
   <div class="mc-dl">${Object.keys(cnt).sort((a,b)=>MA_ID[a][4]-MA_ID[b][4]).map(id=>{const c=MA_ID[id];return `<button class="mc-dli r-${c[10]}" style="--rc:${MA_RAR[c[10]][1]}" data-a="maRem" data-p="${id}"><i>${c[4]}</i><span>${c[8]} ${esc(c[1])}</span><b>×${cnt[id]}</b><em>−</em></button>`}).join("")||'<p class="rpg-hint">Toque nas cartas da coleção abaixo para colocar no deck.</p>'}</div></div>`;
  const col=`<div class="card"><h2>📚 Coleção (${maColCount()})</h2><p class="rpg-hint">Toque para adicionar ao seu deck. Mais cartas na Loja.</p><div class="mc-col">${MA_POOL.filter(id=>(G.col[id]||0)>0).sort((a,b)=>MA_ID[a][4]-MA_ID[b][4]).map(id=>`<div class="mc-cc">${maCard(id,{a:"maAdd",p:id,cls:maInDeck(id)>=Math.min(G.col[id],maMaxCopies(id))?" full":""})}<em>${maInDeck(id)}/${G.col[id]}</em></div>`).join("")}</div></div>`;
  return my+col+pre}
-function maRules(){return `<div class="card mc-rules"><h2>📖 Como jogar</h2><ol><li>Cara ou coroa decide quem começa. Quem começa tem 3 cartas; o outro tem 4 e a 🪙 Moeda Arcana (+1 de mana uma vez).</li><li>Antes de começar você pode trocar cartas da mão inicial.</li><li>A mana sobe 1 por turno (até 10). Cada turno você compra 1 carta. Mão máxima de 8: a carta extra queima. Sem baralho, você leva dano de cansaço.</li><li>Toque numa carta para ver em tamanho grande e depois em <b>Jogar</b>. Criaturas vão para o campo (até 5).</li><li>Criatura nova só ataca no turno seguinte (menos as com Pressa). Toque na sua criatura e depois no alvo.</li><li>Zere a vida do oponente para vencer.</li></ol>
+function maRules(){return `<div class="card mc-rules"><h2>📖 Como jogar</h2><ol><li>Cara ou coroa decide quem começa. Todos começam com 5 cartas; quem joga em segundo ganha também a 🪙 Moeda Arcana (+1 de mana uma vez).</li><li>Antes de começar você pode trocar cartas da mão inicial.</li><li>A mana sobe 1 por turno (até 10). Cada turno você compra 1 carta. Mão máxima de 8: a carta extra queima. Sem baralho, você leva dano de cansaço.</li><li>Toque numa carta para ver em tamanho grande e depois em <b>Jogar</b>. Criaturas vão para o campo (até 5).</li><li>Criatura nova só ataca no turno seguinte (menos as com Pressa). Toque na sua criatura e depois no alvo.</li><li>Zere a vida do oponente para vencer.</li></ol>
  <h3 class="l17-h3">Palavras-chave</h3><ul class="l39-ul"><li>🛡️ <b>Guardião</b>: precisa ser atacado antes de tudo.</li><li>🧱 <b>Defesa</b>: enquanto o oponente tiver criatura na mesa, você precisa atacar a criatura. Só quem voa 🪽 passa por cima e bate direto no oponente (se não houver Guardião).</li><li>🪽 <b>Voa</b>: só criaturas que voam podem atacá-la.</li><li>✨ <b>Escudo</b>: ignora o primeiro dano.</li><li>🩸 <b>Drena</b>: o dano que causa vira vida para você.</li><li>⚡ <b>Pressa</b>: ataca no turno em que entra.</li><li>🧊 <b>Congelar/Raízes</b>: a criatura perde o próximo ataque.</li><li>🔥 <b>Renasce</b>: volta ao campo uma vez.</li></ul>
  <h3 class="l17-h3">Raridades</h3><ul class="l39-ul">${["c","u","r","l"].map(r=>`<li><b style="color:${MA_RAR[r][1]}">◆ ${MA_RAR[r][0]}</b>: preço base ${l39S(MA_RAR[r][2])}</li>`).join("")}</ul></div>`}
 VW.cards=function(){const G=MAS(),rk=maRank(G.rp);const head=`<div class="card mc-hd"><div><small>LAZER · DUELO DE MAGOS</small><b>🪄 Magia Arcana</b><em>${rk[1]} ${rk[2]} · ${maColCount()} cartas na coleção</em></div><div class="mc-hs"><div><small>Vitórias</small><b>${G.w}</b></div><div><small>Derrotas</small><b>${G.l}</b></div><div><small>Saldo</small><b class="${G.earn>=0?"gd":"bad"}">${l39S(G.earn)}</b></div></div></div>`;
@@ -13659,7 +13659,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v88"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v89"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -15477,7 +15477,7 @@ async function l71Init(m){const G=MAS(),g=G.g,O=g.on;
  const d1=(m.d1||[]).filter(id=>MA_ID[id]),d2=(m.d2||[]).filter(id=>MA_ID[id]);const s1=maSide(d1,20),s2=maSide(d2,20);
  const f=Math.random()<.5?1:2;const nk=O.nk;const fs=f===1?s1:s2,os=f===1?s2:s1;
  const T={on:O,me:O.me===1?s1:s2,ai:O.me===1?s2:s1,turn:1,first:f===O.me?"me":"ai",who:f===O.me?"me":"ai",log:[],fx:[],end:0,busy:0,sel:null,tgt:null,zoom:-1,mul:0};
- const prevG=G.g;G.g=T;try{maDraw(fs,3);maDraw(os,4);os.hand.push("coin");T.log=[`🪙 Cara ou coroa: ${nk[f-1]} começa. ${nk[2-f]} ganhou a Moeda Arcana.`];
+ const prevG=G.g;G.g=T;try{maDraw(fs,5);maDraw(os,5);os.hand.push("coin");T.log=[`🪙 Cara ou coroa: ${nk[f-1]} começa. ${nk[2-f]} ganhou a Moeda Arcana.`];
   const P=fs;T.who=f===O.me?"me":"ai";T.tb={w:T.who,t:Date.now()};P.mm=1;P.mana=1;
   const st=l71Canon(T);await l71Rpc("cg_jogar",{mid:O.mid,est:st,nver:1,prox:O.uids[f-1],fim:false,venc:null});
   O.ver=1;O.wait=0;O.sent=l71Sig(st);O.lw=T.who;O.tt=Date.now();Object.assign(prevG,T);G.g=prevG;G.g.op=prevG.op}
@@ -16836,6 +16836,13 @@ SENADO
 CASAS OFICIAIS
 - Planalto (Presidente), Câmara (Deputado) e Senado (Senador) têm Quarto, Geladeira e Móveis como uma casa. No Planalto a Gestão virou C.I.A.
 - Dormir na casa oficial deixa o personagem 100% recuperado de tudo. A geladeira oficial é grátis.`])}catch(e){}
+
+/* ===== LOTE 89 (2026-12-10): Card Game: todos começam o duelo com 5 cartas na mão (contra o computador e no Campeonato online) ===== */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 89"))L81_LOG.unshift(["Lote 89","10/12/2026","Card Game: 5 cartas iniciais",`CARD GAME
+- Ao iniciar um duelo, todos os jogadores começam com 5 cartas na mão (antes quem começava tinha 3 e o outro 4).
+- Vale contra os oponentes do jogo e no Campeonato Arcano online.
+- Quem joga em segundo continua ganhando a 🪙 Moeda Arcana além das 5 cartas.
+- Regras do jogo atualizadas.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
