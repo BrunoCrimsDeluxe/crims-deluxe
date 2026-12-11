@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v102</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v103</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4513,6 +4513,66 @@ body.pc .l98-bkg{grid-template-columns:1fr 1fr;align-items:start}body.pc .l98-bk
 .l101-pnote{display:block;opacity:.65;font-size:12px}
 .l101-pbt{display:flex;gap:8px;margin-top:12px}
 .l101-pbt button{flex:1}
+/* ===== Lote 103 ===== */
+.l103-fech{background:#3a1216;border-color:#a33;color:#ffb3b3;font-weight:800;text-align:center}
+/* Loteria */
+.l103-lot{background:radial-gradient(120% 140% at 0 0,#2b2208 0%,#141008 55%,#0d0b07 100%);border-color:#d4af37}
+.l103-lh{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 0 10px}
+.l103-lh small{color:#d4af37;font-weight:800;letter-spacing:1px;font-size:11px}
+.l103-lh>b{font:800 20px Georgia,serif}.l103-lh em{font-style:normal;color:#3ddc84;font-size:28px;display:block;text-shadow:0 0 18px #3ddc8455}
+.l103-lh span{color:#c9d3df;font-size:13px}
+.l103-lk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.l103-lk div{background:#0b0f14;border:1px solid #2a3442;border-radius:10px;padding:6px 8px;text-align:center}.l103-lk small{display:block;color:#8fa0b5;font-size:10px}.l103-lk b{font-size:13px}
+.l103-lb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.l103-tk{display:flex;flex-wrap:wrap;gap:6px}.l103-tk span{background:#f6e7b4;color:#3a2c08;font:800 14px ui-monospace,monospace;padding:6px 10px;border-radius:6px;border:2px dashed #b08a2e}
+@media(max-width:520px){.l103-lk{grid-template-columns:repeat(2,1fr)}}
+/* Loja */
+.l103-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.l103-it{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:10px 8px;border-radius:12px;background:#0f1620;border:1px solid #273444}
+.l103-it.on{border-color:#3ddc84;background:#0f2a1c}
+.l103-it>span{font-size:24px}.l103-it b{font-size:13px;line-height:1.2}.l103-it small{color:#9fb0c7;font-size:11px}.l103-it em{font-style:normal;color:#ffd23f;font-weight:800}
+.l103-it button{width:100%;margin-top:4px}
+@media(max-width:520px){.l103-sg{grid-template-columns:1fr 1fr}}
+/* Agência compacta */
+.l103-ag .l74-hd{padding:12px}
+.l103-ag .l74-ht em{font-size:12px}
+.l103-ag .l74-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.l103-ag .l74-kp>div:not(.l74-mor){padding:6px 8px}
+.l103-ag .l74-kp small{font-size:9.5px}.l103-ag .l74-kp b{font-size:14px}
+.l103-ag .l74-kp .l74-mor{grid-column:1/-1}
+.l103-ag .l74-ms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.l103-ag .l74-m{padding:6px 4px;min-height:0}
+.l103-ag .l74-m span{font-size:16px}.l103-ag .l74-m b{font-size:11.5px;line-height:1.15}.l103-ag .l74-m small{font-size:9.5px;line-height:1.15}
+.l103-ag .l74-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.l103-ag .l74-sum>div{padding:6px}.l103-ag .l74-sum small{font-size:9.5px}.l103-ag .l74-sum b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l103-ag .l74-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.l103-ag .l74-roles>div{padding:6px 4px}.l103-ag .l74-roles span{font-size:18px}.l103-ag .l74-roles b{font-size:11px}
+.l103-ag .l74-cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.l103-ag .l74-cd2{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto auto;column-gap:6px;align-items:center;text-align:left;padding:8px}
+.l103-ag .l74-cd2>span{grid-row:1/3;font-size:22px}.l103-ag .l74-cd2>b{font-size:12px}.l103-ag .l74-cd2>small{font-size:10px}
+.l103-ag .l74-cd2>button{grid-column:1/-1;margin-top:6px;padding:6px}
+.l103-agg{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.l103-agg{grid-template-columns:1fr 1.4fr;align-items:start}.l103-agg>.card{margin:0}}
+@media(max-width:520px){.l103-ag .l74-kp{grid-template-columns:repeat(2,1fr)}.l103-ag .l74-sum{grid-template-columns:repeat(3,1fr)}.l103-ag .l74-cands{grid-template-columns:1fr 1fr}}
+/* Sistema */
+.l103-sys .l35-sh{margin-bottom:8px}
+.l103-sc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.l103-sc span{background:#0b1118;border:1px solid #2a3442;border-radius:999px;padding:3px 10px;font-size:12px;color:#c9d3df}
+.l103-st{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:6px}
+.l103-sys .l43 .l43-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.l103-sys .l43 .l43-row button{margin:0}
+@media(max-width:520px){.l103-st button{font-size:11px;padding:6px 2px}}
+/* Meu Aeroporto no centro */
+.l103-aero .l103-own{max-width:1100px;margin-left:auto;margin-right:auto;text-align:center}
+.l103-aero .l103-own .l26-ih{justify-content:center;gap:16px;text-align:center}
+.l103-aero .l103-own .l26-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:900px;margin:10px auto}
+.l103-aero .l103-own .l26-secb{max-width:760px;margin:10px auto}
+.l103-aero .l103-own .l26-up{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:10px auto}
+.l103-aero .l103-own .t6-hist{max-width:760px;margin:0 auto;text-align:left}
+@media(max-width:520px){.l103-aero .l103-own .l26-kpi{grid-template-columns:repeat(2,1fr)}}
+.l103-ag .l74-roles>div{display:flex;flex-direction:column;align-items:center}.l103-ag .l74-roles b{font-size:18px}.l103-ag .l74-roles i{font-style:normal;font-size:10.5px;color:#9fb0c7}
+.l103-ag .l74-cws .rpg-hint{max-width:none}
+@media(min-width:900px){.l103-sys .l35-sk{grid-template-columns:repeat(4,1fr)!important}}
+.l103-ag .l74-cws>.rpg-hint{grid-column:1/-1}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14201,7 +14261,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v102"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v103"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18723,10 +18783,10 @@ try{L81_LOG.unshift(["Lote 100","11/12/2026","Todos os jogadores na mesma versã
    LOTE 101 · 2026-12-11
    Chat global: escolher um jogador (ou todos), digitar e enviar.
    A mensagem aparece no centro da tela de quem recebe (com botão Fechar)
-   e fica guardada no Correio por 5 minutos reais.
+   e fica guardada no Correio por 50 minutos reais.
    Servidor: tabela chat_msg + função chat_enviar (supabase_lote101.sql).
    ============================================================================ */
-const L101_TTL=5*60*1000,L101_SEEN="crims3_l101_seen";
+const L101_TTL=50*60*1000,L101_SEEN="crims3_l101_seen";
 const L101={tab:"esc",para:null,paraNick:"Todos os jogadores",draft:"",msgs:[],pl:[],plT:0,q:"",pick:0,busy:0,err:"",t:0,fetching:0,pop:[],shown:{},first:1};
 function l101Me(){const s=l43Sess();return s&&s.uid||null}
 function l101Seen(){try{return +localStorage.getItem(L101_SEEN)||0}catch(e){return 0}}
@@ -18805,13 +18865,13 @@ VW.chat=function(){
  const me=l101Me(),un=l101Unread();
  if(me&&!L101.fetching&&Date.now()-L101.t>15000)setTimeout(l101Load,0);
  if(me&&L101.pick&&!L101.pl.length&&Date.now()-L101.plT>15000){L101.plT=Date.now();setTimeout(()=>l101Players(1).then(()=>{try{R()}catch(e){}}),0)}
- const head=`<div class="card l101-top"><div class="l101-th"><span>💬</span><div><b>Chat global</b><small>Mande uma mensagem para um jogador ou para todos. Ela aparece no centro da tela dele e fica no Correio por 5 minutos.</small></div><button class="l101-close" data-a="l101Back" aria-label="Fechar o chat">✖</button></div>
+ const head=`<div class="card l101-top"><div class="l101-th"><span>💬</span><div><b>Chat global</b><small>Mande uma mensagem para um jogador ou para todos. Ela aparece no centro da tela dele e fica no Correio por 50 minutos.</small></div><button class="l101-close" data-a="l101Back" aria-label="Fechar o chat">✖</button></div>
   <div class="l101-tabs"><button class="${L101.tab==="esc"?"on":""}" data-a="l101Tab" data-p="esc">✏️ Escrever</button><button class="${L101.tab==="cor"?"on":""}" data-a="l101Tab" data-p="cor">📬 Correio${un?` <em>${un}</em>`:""}</button></div></div>`;
  const foot=`<div class="l101-foot">${B("✖ Fechar chat","l101Back","","s2")}</div>`;
  if(!me)return head+`<div class="card"><p>🔒 O chat é só para quem tem conta online.</p>${B("☁️ Criar conta ou entrar","l101Login","","y")}</div>`+foot;
  if(L101.tab==="cor"){const ib=l101Inbox(),sn=l101Sent();
   return head+`<div class="card l101-cor pcfull"><div class="l101-ch"><b>📥 Recebidas · ${ib.length}</b>${B(L101.fetching?"…":"🔄 Atualizar","l101Refresh","","s2")}</div>
-   ${ib.length?ib.map(m=>l101Msg(m,me)).join(""):'<p class="rpg-hint">Nenhuma mensagem agora. As mensagens somem 5 minutos depois de enviadas.</p>'}
+   ${ib.length?ib.map(m=>l101Msg(m,me)).join(""):'<p class="rpg-hint">Nenhuma mensagem agora. As mensagens somem 50 minutos depois de enviadas.</p>'}
    ${sn.length?`<div class="l101-ch"><b>📤 Enviadas · ${sn.length}</b></div>${sn.map(m=>l101Msg(m,me)).join("")}`:""}
    ${L101.err?`<p class="l101-err">⚠️ ${esc(L101.err)}</p>`:""}</div>`+foot}
  if(L101.pick){const q=String(L101.q||"").toLowerCase();const ls=L101.pl.filter(p=>p.user_id!==me&&(!q||String(p.nick).toLowerCase().includes(q)));
@@ -18825,7 +18885,7 @@ VW.chat=function(){
    <label class="l101-lb" for="l101-tx">Mensagem</label>
    <textarea id="l101-tx" class="l101-tx" maxlength="300" rows="4" placeholder="Digite sua mensagem…" oninput="l101Typ(this)">${esc(L101.draft)}</textarea>
    <div class="l101-row"><small id="l101-cnt">${String(L101.draft).length}/300</small>${B(L101.busy?"Enviando…":"✉️ Enviar","l101Send","","y")}</div>
-   <p class="rpg-hint">A mensagem aparece na hora no centro da tela de quem recebe e fica no Correio por 5 minutos reais.</p>
+   <p class="rpg-hint">A mensagem aparece na hora no centro da tela de quem recebe e fica no Correio por 50 minutos reais.</p>
    ${L101.err?`<p class="l101-err">⚠️ ${esc(L101.err)}</p>`:""}</div>`+foot};
 
 /* ---------- Início: cartão Chat + aviso de Correio ---------- */
@@ -18901,6 +18961,197 @@ try{L81_LOG.unshift(["Lote 102","11/12/2026","Adicionar Ciência corrigido",`ADM
 - As tecnologias de "Ciência extra" não dão mais bônus em cima do valor do Admin.
 - O botão mostra a Ciência atual, e o aviso mostra antes → depois.
 - Para tirar Ciência, use número negativo (não fica abaixo de zero).`])}catch(e){}
+
+/* ============================================================================
+   LOTE 103 · 2026-12-11
+   Bolsa conferida e corrigida · Refinaria conferida · Loteria em CCoin (a cada 10 dias)
+   Loja: Arsenal maior e Proteção (coletes) · Nível 20+ de Negócios/Fábricas em CCoin
+   Habitação máxima = 12 astronautas · Agência compacta · Carro-forte R$ 50–250 mil
+   Venda de veículo 65% · Uma aba Eleições · Sistema e Meu Aeroporto organizados
+   ============================================================================ */
+
+/* ---------- helper: pagar uma ação em CCoin (o dinheiro em R$ fica intacto) ---------- */
+async function l103Cc(cc,what,fn){if(!l85Has(cc)){toast(`💱 Item VIP: custa ${l82C(cc)} e você tem ${l82C(L82().cc)}. Troque minério ou ciência no Banco › Câmbio.`);return false}
+ if(!await uiConfirm(`💎 Pago com CCoin\n\n${what}\nPreço: ${l82C(cc)}\nSeu saldo: ${l82C(L82().cc)}`))return false;
+ const BIG=1e15,m0=S.money,b0=S.bank,c0=window.uiConfirm;S.money=m0+BIG;window.uiConfirm=async()=>true;let ok=false;
+ try{await fn()}finally{window.uiConfirm=c0;ok=S.money<m0+BIG-.5;S.money=m0;S.bank=b0}
+ if(ok){l82Pay(cc,what);toast(`💎 ${what} · −${l82C(cc)}`)}return ok}
+
+/* =================== 1. BOLSA DE VALORES =================== */
+/* a) Bolsa fechada pelo Presidente vale também para a Bolsa de Minérios
+   b) negócio com impacto grande no preço pede confirmação
+   c) a CCoin é salva na nuvem logo depois do negócio
+   d) se a conexão cair depois do servidor aceitar, o saldo é acertado pela posição */
+{const _t=A.l95Trade;A.l95Trade=async function(lado){try{if(polMktClosed())return toast("⛔ A Bolsa está fechada pelo Presidente.")}catch(e){}
+ if(L95B.busy)return;const k=L95B.sel,a=l95BA(k),n=L95B.q;if(!a)return _t.apply(this,arguments);
+ const qt=lado==="c"?l95Buy(a,n):l95Sell(a,n);
+ if(qt&&l43Sess()){const p=l95P(a),avg=qt.tot/n,imp=Math.abs(avg/p-1);
+  if(imp>=.03&&!await uiConfirm(`${lado==="c"?"📈 Comprar":"📉 Vender"} ${n.toLocaleString("pt-BR")} cotas de ${a.nome}\n\n${lado==="c"?"Você paga":"Você recebe"} cerca de ${l82C(qt.tot)}\nPreço médio ${l82C(avg)} (cotação ${l82C(p)})\nImpacto no preço: ${l95Pc(lado==="c"?imp:-imp)}\n\nNegócios grandes mexem muito no preço. Continuar?`))return}
+ const G=L82(),c0=G.cc,q0=(L95B.pos[k]||{}).qtd||0;
+ const r=await _t.apply(this,arguments);
+ try{const q1=(L95B.pos[k]||{}).qtd||0;
+  if(qt&&G.cc===c0){if(lado==="c"&&q1>=q0+n){G.cc=Math.max(0,G.cc-qt.tot);G.h.unshift({t:S.day,k:"bol",q:n,cc:-qt.tot,n:"cotas de "+a.nome+" (acerto)"});log("📈 Bolsa: a conexão caiu, mas a compra entrou. Saldo acertado.")}
+   else if(lado==="v"&&q1<=q0-n){G.cc+=qt.tot;G.h.unshift({t:S.day,k:"bol",q:n,cc:qt.tot,n:"cotas de "+a.nome+" (acerto)"});log("📉 Bolsa: a conexão caiu, mas a venda entrou. Saldo acertado.")}}
+  if(G.cc!==c0){try{save()}catch(e){}try{l43Up(true)}catch(e){}}}catch(e){}
+ return r}}
+{const _v=VW.bol;VW.bol=function(){let h=_v.apply(this,arguments);try{if(polMktClosed())h=h.replace(/(<div class="card)/,`<div class="card l103-fech">⛔ A Bolsa está fechada pelo Presidente: compras e vendas suspensas.</div>$1`)}catch(e){}return h}}
+
+/* =================== 2. REFINARIA =================== */
+/* fora do jogo a refinaria e as naves agora contam até 24 h (antes parava em 4 h) */
+l75Tick=function(){const G=L75(),now=Date.now();let dt=(now-(G.ts||now))/1000;G.ts=now;if(!(dt>0))return;dt=Math.min(dt,24*3600);
+ let ch=0,d=dt;while(d>0){const x=Math.min(d,30);if(l75Refine(x))ch=1;d-=x}ch=l75Mine(now)||ch;l75Live(ch)};
+/* esvaziar o forno não passa do limite do armazém: o que não cabe fica no forno */
+A.l75Empty=function(i){const G=L75(),s=G.sl[+i];if(!s||!s.k)return;const room=Math.max(0,l75Cap()-l75WhTot()),q=Math.min(room,s.raw);if(q<s.raw){if(q<1)return toast("Armazém cheio: venda ou refine antes de esvaziar o forno.");G.wh[s.k]+=q;s.raw-=q;return toast(`Armazém cheio: ${l75N(q)} voltaram, ${l75N(s.raw)} continuam no forno.`)}G.wh[s.k]+=s.raw;s.k=null;s.raw=0;s.p=0};
+
+/* =================== 3. LOTERIA EM CCOIN =================== */
+const L103_LOT_MIN=200000,L103_LOT_MAX=1000000,L103_LOT_DIAS=10;
+function l103Cc0(x){return "₵ "+Math.round(+x||0).toLocaleString("pt-BR")}
+function l103LotPz(){return Math.round((L103_LOT_MIN+Math.random()*(L103_LOT_MAX-L103_LOT_MIN))/1000)*1000}
+function l103Lot(){const L=S.lot;if(!Array.isArray(L.t))L.t=[];if(!Array.isArray(L.h))L.h=[];if(!(+L.nd>S.day))L.nd=Math.ceil((S.day+1)/L103_LOT_DIAS)*L103_LOT_DIAS;if(L.nd<=S.day)L.nd+=L103_LOT_DIAS;if(!(+L.cc>=L103_LOT_MIN))L.cc=l103LotPz();return L}
+draw=function(){};/* o sorteio de 5 em 5 minutos acabou */
+function l103LotDraw(){const L=S.lot;if(!L.cc)L.cc=l103LotPz();const n=ri(1,2000);let cc=0,brl=0;
+ L.t.forEach(x=>{if(+x===n)cc+=L.cc;else if(Math.abs(x-n)<=10)brl+=10000});
+ if(brl)S.money+=brl;if(cc){const G=L82();G.cc+=cc;G.tot+=cc;G.h.unshift({t:S.day,k:"lot",q:1,cc,n:"Prêmio da Loteria"});G.h=G.h.slice(0,12)}
+ const txt=`🎟️ Sorteio da Loteria (dia ${S.day}): número ${n}. `+(cc?`Você ganhou ${l103Cc0(cc)}!`:brl?`Quase! Você ganhou ${M(brl)}.`:L.t.length?"Sem prêmio desta vez.":"Você não tinha bilhete.");
+ log(txt);if(L.t.length){try{l19Pop(cc?"🎉":"🎟️",cc?"GANHOU A LOTERIA!":"Sorteio da Loteria",txt,cc?"win":brl?"win":"lose")}catch(e){}}
+ L.h.unshift(`Dia ${S.day} · nº ${n}`+(cc?" · "+l103Cc0(cc):brl?" · "+M(brl):""));L.h=L.h.slice(0,6);L.t=[];L.nd=S.day+L103_LOT_DIAS;L.cc=l103LotPz()}
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{if(Array.isArray(S.log))S.log=S.log.filter(t=>!/^🎟️ Novo prêmio da loteria/.test(String(t)))}catch(e){}
+ try{const L=S.lot;if(!L.t)L.t=[];if(+L.nd>0&&S.day>=L.nd)l103LotDraw();l103Lot()}catch(e){console.error("L103 lot",e)}return r}}
+{const _b=A.ltbuy;A.ltbuy=function(){l103Lot();return _b.apply(this,arguments)}}
+VW.lot=function(){const L=l103Lot(),left=L.nd-S.day;
+ return `<div class="card l103-lot"><div class="l103-lh"><small>LOTERIA CRIMS · SORTEIO A CADA ${L103_LOT_DIAS} DIAS</small><b>Prêmio: <em>${l103Cc0(L.cc)}</em></b><span>Sorteio no <b>dia ${L.nd}</b> · ${left<=1?"amanhã":"faltam "+left+" dias"}</span></div>
+ <div class="l103-lk"><div><small>Bilhete</small><b>${M(5000)}</b></div><div><small>Números</small><b>1 a 2.000</b></div><div><small>Seus bilhetes</small><b>${L.t.length}/10</b></div><div><small>Errou por até 10</small><b>${M(10000)}</b></div></div>
+ <p class="rpg-hint">O prêmio é pago em CCoin (de ₵ 200 mil a ₵ 1 milhão) e muda a cada sorteio. Compre até 10 bilhetes antes do dia do sorteio.</p>
+ <div class="l103-lb">${B("🎟️ Bilhete aleatório · "+M(5000),"ltbuy","r","y",L.t.length>=10)}${B("🔢 Escolher número","ltbuy","n","s2",L.t.length>=10)}</div></div>
+ <div class="card"><h2>🎫 Seus bilhetes (${L.t.length}/10)</h2>${L.t.length?`<div class="l103-tk">${L.t.map(x=>`<span>${x}</span>`).join("")}</div>`:'<p class="rpg-hint">Nenhum bilhete para o próximo sorteio.</p>'}</div>
+ <div class="card"><h2>📜 Últimos sorteios</h2>${(L.h||[]).length?L.h.map(x=>`<div class="l40-lg">${esc(String(x))}</div>`).join(""):'<p class="rpg-hint">Ainda não houve sorteio.</p>'}</div>`};
+
+/* =================== 4. LOJA: ARSENAL MAIOR E PROTEÇÃO =================== */
+try{[["esc","Escopeta",60000,55],["sub","Submetralhadora",110000,70],["fuz","Fuzil de assalto",250000,95],["snp","Rifle de precisão",600000,130],["mtr","Metralhadora pesada",1500000,180],["rpg","Lança-foguetes",4000000,250]].forEach(w=>{if(!WEP.some(x=>x[0]===w[0]))WEP.push(w)})}catch(e){}
+const L103_COL=[["c1","Colete de kevlar leve",25000,25,.05],["c2","Colete tático",80000,45,.10],["c3","Colete balístico nível III",250000,70,.15],["c4","Colete nível IV com placas",800000,110,.22],["c5","Traje antibomba",2500000,170,.30],["c6","Exoesqueleto blindado",10000000,260,.40]];
+try{L103_COL.forEach(c=>{if(!VEH.some(x=>x[0]===c[0]))VEH.push([c[0],c[1],c[2],c[3]])})}catch(e){}
+const L103_WIC={bat:"🏏",fac:"🔪",pis:"🔫",rif:"🎯",esc:"💥",sub:"⚡",fuz:"🪖",snp:"🔭",mtr:"🧨",rpg:"🚀"},L103_CIC={c1:"🦺",c2:"🦺",c3:"🛡️",c4:"🛡️",c5:"🧑‍🚒",c6:"🤖"};
+function l103Col(){return L103_COL.find(c=>c[0]===S.ev)||null}
+{const _gp=ggPower;ggPower=function(O){let p=_gp.apply(this,arguments);try{const c=l103Col();if(c&&O&&O===S.org)p=Math.round(p*(1+c[4]))}catch(e){}return p}}
+function l103ArmCard(){return `<div class="card l103-arm"><h2>🔫 Arsenal</h2><p class="rpg-hint">A arma equipada soma no seu poder e ajuda na caça.</p><div class="l103-sg">${WEP.map(w=>{const own=S.w.includes(w[0]),on=S.ew===w[0];return `<div class="l103-it${on?" on":""}"><span>${L103_WIC[w[0]]||"🔫"}</span><b>${w[1]}${on?" ✓":""}</b><small>Poder <em>+${w[3]}</em></small>${B(own?(on?"Equipada":"Equipar"):M(w[2]),"gear","w:"+w[0],own?"g":"y",on||(!own&&S.money<w[2]))}</div>`}).join("")}</div></div>`}
+function l103ColCard(){const c=l103Col();return `<div class="card l103-col"><h2>🛡️ Proteção</h2><p class="rpg-hint">Coletes aumentam o seu poder e o poder da sua gangue. Só um colete vale por vez.${c?` Usando: <b>${c[1]}</b>.`:""}</p><div class="l103-sg">${L103_COL.map(x=>{const own=S.v.includes(x[0]),on=S.ev===x[0];return `<div class="l103-it${on?" on":""}"><span>${L103_CIC[x[0]]||"🦺"}</span><b>${x[1]}${on?" ✓":""}</b><small>Poder <em>+${x[3]}</em> · gangue <em>+${Math.round(x[4]*100)}%</em></small>${B(own?(on?"Vestido":"Vestir"):M(x[2]),"gear","v:"+x[0],own?"g":"y",on||(!own&&S.money<x[2]))}</div>`}).join("")}</div></div>`}
+{const _v=VW.loja;VW.loja=function(){let h=_v.apply(this,arguments);try{const c=l97Cards(h);if(c.cards.length){h=c.pre+c.cards.map(x=>/🚘 Garagem/.test(x)?l103ColCard():/🔫 Arsenal/.test(x)?l103ArmCard():x).join("")}}catch(e){console.error("L103 loja",e)}return h}}
+try{const g=HOME_GROUPS.find(x=>x.id==="cri");const c=g&&g.cards.find(x=>x[0]==="loja");if(c)c[3]="Armas e proteção"}catch(e){}
+
+/* =================== 5. NÍVEL 20+ DE NEGÓCIOS E FÁBRICAS EM CCOIN =================== */
+const L103_LV=20;
+function l103UpCC(l){return Math.max(2,l-18)}/* nível 20→21 = ₵2, 30→31 = ₵12 */
+function l103MkCC(l){return 1+Math.floor((l-L103_LV)/5)}
+function l103BizName(k){const b=BIZ.find(x=>x[0]===k);return b?b[1].replace(/\s*\(.*\)$/,""):k}
+{const _b=A.biz;A.biz=function(k){const l=S.biz[k]||0;if(l<L103_LV)return _b.apply(this,arguments);return l103Cc(l103UpCC(l),`${l103BizName(k)}: nível ${l+1}`,()=>_b.call(A,k))}}
+{const _m=A.l33BizMk;A.l33BizMk=function(k){const l=S.biz[k]||0;if(l<L103_LV)return _m.apply(this,arguments);return l103Cc(l103MkCC(l),`${l103BizName(k)}: campanha de marketing`,()=>_m.call(A,k))}}
+{const _f=A.brbuild;A.brbuild=function(){const l=S.br.l||0;if(l<L103_LV)return _f.apply(this,arguments);return l103Cc(l103UpCC(l),`Cervejaria: nível ${l+1}`,()=>_f.call(A))}}
+{const _f=A.fbuild;A.fbuild=function(id){const q=FAB.find(x=>x[0]==id),l=(S.fb[id]||{}).l||0;if(!q||l<L103_LV)return _f.apply(this,arguments);return l103Cc(l103UpCC(l),`${q[2]||"Fábrica"}: nível ${l+1}`,()=>_f.call(A,id))}}
+{const _f=A.ffbuild;A.ffbuild=function(){const l=S.ff.l||0;if(l<L103_LV)return _f.apply(this,arguments);return l103Cc(l103UpCC(l),`Fábrica de alimentos: nível ${l+1}`,()=>_f.call(A))}}
+/* o gerente para no nível 20 (dali em diante é com CCoin, só pelo jogador) */
+l34BizAuto=function(){const Z=l34BzA();let n=0;
+ BIZ.forEach(b=>{const k=b[0];if(!Z.mgr[k]||!Z.auto[k]||!(S.biz[k]>0))return;let up=0;
+  for(let g=0;g<3;g++){if(S.biz[k]>=L103_LV)break;let c=bizCost(b);try{c=Math.round(c*polMul("biz"))}catch(e){}if(c>(S.bank||0)*.5)break;S.bank-=c;S.biz[k]++;Z.spent+=c;up++;n++}
+  if(up)l34BzLog(`👔 ${l103BizName(k)} subiu ${up} nível(is) → nível ${S.biz[k]}`);
+  if(S.biz[k]<L103_LV&&!((Z.mk[k]||0)>=S.day)){const c=bizMkCost(b);if(c<=(S.bank||0)*.25){S.bank-=c;Z.spent+=c;Z.mk[k]=S.day+2;n++;l34BzLog(`📣 Marketing em ${l103BizName(k)} (${l33S(c)})`)}}});
+ return n};
+function l103VipBtns(){
+ if(V==="neg"){document.querySelectorAll('#v [data-a="biz"]').forEach(b=>{const k=b.dataset.p,l=S.biz[k]||0;if(l>=L103_LV)l85Vip(b,"⬆ Nível "+(l+1),l103UpCC(l))});
+  document.querySelectorAll('#v [data-a="l33BizMk"]').forEach(b=>{const k=b.dataset.p,l=S.biz[k]||0;if(l>=L103_LV&&!/No ar/.test(b.textContent))l85Vip(b,"📣 Marketing",l103MkCC(l))})}
+ if(V==="brw"){const one=(sel,l)=>document.querySelectorAll(sel).forEach(b=>{if(l>=L103_LV)l85Vip(b,"⬆️ Melhorar",l103UpCC(l))});
+  one('#v [data-a="brbuild"]',S.br.l||0);one('#v [data-a="ffbuild"]',S.ff.l||0);
+  document.querySelectorAll('#v [data-a="fbuild"]').forEach(b=>{const l=(S.fb[b.dataset.p]||{}).l||0;if(l>=L103_LV)l85Vip(b,"⬆️ Melhorar",l103UpCC(l))})}}
+
+/* =================== 6. PROGRAMA ESPACIAL =================== */
+/* Habitação no nível máximo: 12 vagas e 12 astronautas trabalhando */
+const L103_CREW=12;
+function l103HabMax(){try{const I=l56S(),m=L56_MOD.find(x=>x[0]==="hab");return !!m&&I.lv.hab>=m[4]}catch(e){return false}}
+l56Cap=function(){return l103HabMax()?L103_CREW:3+l56S().lv.hab};
+function l103Crew(){try{if(!l103HabMax())return false;const I=l56S();if(I.l103)return false;let free=L103_CREW-l56CrewUsed(),i=0;const ks=L56_MOD.map(m=>m[0]);
+ while(free>0&&i<200){const k=ks.slice().sort((a,b)=>(I.cr[a]|0)-(I.cr[b]|0))[0];I.cr[k]=(I.cr[k]|0)+1;free--;i++}I.l103=1;
+ try{log("🛏️ Habitação no máximo: a estação recebeu 12 astronautas, distribuídos entre os módulos.")}catch(e){}try{l19Pop("👨‍🚀","12 astronautas na estação!","A Habitação chegou ao nível máximo: agora são 12 vagas, todas ocupadas. Cada astronauta dá +25% no módulo onde trabalha.","win")}catch(e){}return true}catch(e){return false}}
+{const _u=A.l56Up;A.l56Up=function(k){const r=_u.apply(this,arguments);const f=()=>{try{l103Crew()}catch(e){}};if(r&&typeof r.then==="function")r.then(f);else f();return r}}
+/* Agência compacta e organizada */
+{const _a=l74View;l74View=function(){let h=_a.apply(this,arguments);try{const c=l97Cards(h);const ro=c.cards.findIndex(x=>/👥 Tripulação da Agência/.test(x)),re=c.cards.findIndex(x=>/📝 Recrutar/.test(x));
+ if(ro>=0&&re>=0){const pair=`<div class="l103-agg pcfull">${c.cards[ro]}${c.cards[re]}</div>`;const rest=c.cards.filter((x,i)=>i!==ro&&i!==re);rest.splice(Math.min(ro,re),0,pair);h=c.pre+rest.join("")}
+ h=h.replace(/(<div class="l74-roles">)([\s\S]*?)(<\/div><\/div>)/,(m,a,b,z)=>a+b.replace(/<small>[^<]*<\/small>/g,"").replace(/<b>([^<:]+): (\d+)<\/b>/g,"<b>$2</b><i>$1</i>")+z);
+ return `<div class="l103-ag">${h}</div>`}catch(e){console.error("L103 ag",e);return h}}}
+
+/* =================== 7. ROUBOS: CARRO-FORTE R$ 50 MIL A R$ 250 MIL =================== */
+{const _r=l30RR;l30RR=function(){const R_=_r.apply(this,arguments);try{(R_.list||[]).forEach(x=>{if(/Carro-forte/.test(x.n)){x.lo=50000;x.hi=250000}})}catch(e){}return R_}}
+
+/* =================== 8. VENDA DE VEÍCULO: 65% DO VALOR =================== */
+const L103_SELL=.65;
+function l103PP(){const g=S.raceGarage;if(!g.l103pp||typeof g.l103pp!=="object")g.l103pp={};return g.l103pp}
+["garageBuy","garageBuyUsed"].forEach(n=>{const _b=A[n];if(typeof _b!=="function")return;A[n]=function(name){const g=S.raceGarage,had=g.owned.includes(name),m0=S.money;const r=_b.apply(this,arguments);
+ const f=()=>{try{const sp=m0-S.money;if(!had&&g.owned.includes(name)&&sp>0)l103PP()[name]=Math.round(sp)}catch(e){}};if(r&&typeof r.then==="function")return r.then(v=>{f();return v});f();return r}});
+function l103CarVal(name){const c=CARS.find(x=>x[0]===name);if(!c)return 0;const g=S.raceGarage,u=g.upgrades[name]||{};const base=l103PP()[name]||carPrice(c);let up=0;try{up=carUpgSpent(c,u)}catch(e){}return Math.round((base+up)*L103_SELL)}
+{const _s=A.garageSell;A.garageSell=async function(name){if(name==="Ferrari")return _s.apply(this,arguments);const g=S.raceGarage;
+ if(S.raceChamp&&!S.raceChamp.finished&&name===S.raceChamp.car)return toast("Não é possível vender o veículo inscrito no campeonato.");if(g.owned.length<=1)return toast("Você precisa manter pelo menos um carro.");if(!g.owned.includes(name))return;
+ const v=l103CarVal(name);if(!await uiConfirm(`Vender ${name} por ${M(v)}?\n\nNa venda você recebe 65% do valor do carro e das melhorias.`))return;
+ g.owned=g.owned.filter(x=>x!==name);delete g.upgrades[name];delete l103PP()[name];S.money+=v;if(g.active===name)g.active=g.owned[0];log("🚘 Vendeu "+name+" por "+M(v)+" (65% do valor).");try{if(S.race&&!S.race.res)newRace()}catch(e){}}}
+function l103CarBtns(){if(V!=="gar")return;document.querySelectorAll('#v [data-a="garageSell"]').forEach(b=>{const n=b.dataset.p;if(n==="Ferrari")return;const t="Vender · "+M(l103CarVal(n));if(b.textContent!==t)b.textContent=t})}
+
+/* =================== 9. UMA ABA ELEIÇÕES SÓ (dentro de Política) =================== */
+try{HOME_GROUPS.forEach(g=>{const i=g.cards.findIndex(c=>c[0]==="ele");if(i>=0)g.cards.splice(i,1)});HOME_PARENT.ele="polit"}catch(e){}
+
+/* =================== 10. SISTEMA ORGANIZADO =================== */
+function l103Cut(h,start){const i=h.indexOf(start);if(i<0)return null;const e=l24DivEnd(h,i);if(e<0)return null;return {s:h.slice(i,e),i,e}}
+{const _ts=A.l35SysTab;A.l35SysTab=function(k){if(k==="cloud"){L35().sys="cloud";return}return _ts.apply(this,arguments)}}
+{const _v=VW.sys;VW.sys=function(){const L=L35(),cloud=L.sys==="cloud";if(cloud)L.sys="save";let h;try{h=_v.apply(this,arguments)}finally{if(cloud)L.sys="cloud"}
+ try{const acc=l103Cut(h,'<div class="card l43'),hd=l103Cut(h,'<div class="card l35-sh'),tb=l103Cut(h,'<div class="l35-st'),sb=l103Cut(h,'<div class="l35-sb'),rec=l103Cut(h,'<div class="card l37');
+  if(!hd||!tb||!sb)return h;
+  const on=cloud?"cloud":((tb.s.match(/class="on" data-a="l35SysTab" data-p="(\w+)"/)||[])[1]||"save");
+  let st="⚪ Sem conta";try{const s=l43Sess();st=s?"🟢 Conectado"+(s.nick?" · "+esc(s.nick):""):"⚪ Sem conta"}catch(e){}
+  const head=hd.s.replace(/(<\/em><\/div>)/,`$1<div class="l103-sc"><span>${st}</span></div>`);
+  const btns=[`<button class="${on==="cloud"?"on":""}" data-a="l35SysTab" data-p="cloud"><span>☁️</span>Conta</button>`].concat((tb.s.match(/<button[\s\S]*?<\/button>/g)||[]).map(b=>b.replace(/class="on"/,'class=""').replace(new RegExp(`class="" (data-a="l35SysTab" data-p="${on}")`),'class="on" $1')));
+  const tabs=`<div class="l35-st l103-st">${btns.join("")}</div>`;
+  let body=cloud?(acc?acc.s:""):sb.s.replace(/^<div class="l35-sb">|<\/div>$/g,"");
+  if(on==="back"&&rec)body+=rec.s;
+  let rest=h;[rec,sb,tb,hd,acc].filter(Boolean).sort((a,b)=>b.i-a.i).forEach(x=>{rest=rest.slice(0,x.i)+rest.slice(x.e)});
+  return `<div class="l103-sys">${head}${tabs}<div class="l35-sb">${body}</div>${rest}</div>`}catch(e){console.error("L103 sys",e);return h}}}
+
+/* =================== 11. MEU AEROPORTO ORGANIZADO NO CENTRO =================== */
+{const _v=VW.aero;VW.aero=function(){let h=_v.apply(this,arguments);try{if(l26Air().tab==="own"&&l26Air().own){h=h.replace(/class="card l26-own/,'class="card l26-own l103-own pcfull');h=`<div class="l103-aero">${h}</div>`}}catch(e){}return h}}
+
+/* =================== botões VIP e acertos depois de desenhar =================== */
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{l103VipBtns();l103CarBtns();if(V==="esp")l103Crew()}catch(e){}return r}}
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{l103Crew()}catch(e){}return r}}
+
+/* =================== DEV LOG =================== */
+try{L81_LOG.unshift(["Lote 103","11/12/2026","Bolsa e Refinaria revisadas, Loteria em CCoin, Proteção na Loja, nível 20+ em CCoin",`CHAT
+- As mensagens agora ficam 50 minutos no Correio.
+
+BOLSA DE VALORES (revisada)
+- Quando o Presidente fecha a Bolsa, a Bolsa de Minérios também fecha.
+- Negócio que mexe mais de 3% no preço pede confirmação, mostrando quanto você paga ou recebe.
+- A CCoin é salva na nuvem logo depois de cada negócio.
+- Se a internet cair depois do servidor aceitar o negócio, o saldo é acertado sozinho.
+- No servidor: a Loja de barras arredonda os preços (antes os números cresciam sem limite).
+
+REFINARIA (revisada)
+- Fora do jogo, fornos e naves contam até 24 h (antes paravam em 4 h).
+- Esvaziar um forno não passa do limite do armazém.
+
+LOTERIA
+- Prêmio em CCoin, de ₵ 200 mil a ₵ 1 milhão. Sorteio a cada 10 dias do jogo.
+
+LOJA
+- Arsenal com 10 armas (até o Lança-foguetes).
+- Garagem virou Proteção: 6 coletes que aumentam o seu poder e o poder da gangue.
+
+NEGÓCIOS E FÁBRICAS
+- Do nível 20 em diante, subir de nível e fazer Marketing custam CCoin. O gerente para no nível 20.
+
+PROGRAMA ESPACIAL
+- Habitação no nível máximo: 12 vagas e 12 astronautas na estação.
+- Agência mais compacta e organizada.
+
+OUTROS
+- Assaltar carro-forte paga de R$ 50 mil a R$ 250 mil.
+- Vender um carro devolve 65% do valor.
+- Gestão do País tem uma aba Eleições só (dentro de Política).
+- Sistema e Meu Aeroporto com layout novo.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
