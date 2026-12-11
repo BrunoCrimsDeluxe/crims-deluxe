@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v104</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v105</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4664,6 +4664,10 @@ body.pc .l104-cpr .l75-shb{max-width:1500px;margin:0 auto;width:100%}
 .l104-kv{display:grid;grid-template-columns:26px 1fr;gap:0 6px;align-items:center;background:#111b29;border:1px solid #23344a;border-radius:10px;padding:7px 9px}
 .l104-kv>span{grid-row:1/3;font-size:18px}.l104-kv small{font-size:10.5px;color:#8fa3ba}.l104-kv b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l104-kv.gd b{color:#ffd76a}
 body.pc .l104-svg{min-height:600px}
+/* ===== Lote 105 ===== */
+.l105-tip{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,#14261a,#0e1620);border:1px solid #3fbf7f;font-size:13px;color:#dff7e6}
+.l105-tip b{color:#7dff5a;font-size:15px}.l105-tip small{color:#9fb6a8;margin-left:4px}
+.l105-cc{border-color:#3fbf7f!important}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14352,7 +14356,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v104"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v105"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -19439,6 +19443,76 @@ OUTROS
 - Câmbio: 500 mil de ciência = ₵1.
 - Loja de barras: ouro, platina e urânio mais baratos.
 - Admin: botão para adicionar ou remover CCoin.`])}catch(e){}
+
+/* ============================================================================
+   LOTE 105 · 2026-12-11
+   Corridas balanceadas (Autódromo e Racha clandestino).
+   Antes: os rivais melhoravam o carro a cada 10 dias até ficarem 30% acima do seu,
+   e com o tempo a chance de vitória caía para quase 0%, mesmo com tudo no máximo.
+   Agora a força dos rivais é calibrada em cada corrida pela chance de vitória:
+   sem melhorias ≈ 40%, e com Motor, Pneus e Freios no nível 5 ≈ 75%.
+   Admin: Resetar a Bolsa de valores (preços originais) e CCoin em Contas dos jogadores.
+   ============================================================================ */
+
+/* =================== 1. CORRIDAS =================== */
+const L105_MIN=.40,L105_MAX=.75;
+function l105Target(){let up=0;try{up=l22Upg()}catch(e){}return L105_MIN+(L105_MAX-L105_MIN)*up}
+function l105Rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+const L105_K=["s","accel","cornering","grip","handling"];
+/* Autódromo: escala os atributos dos rivais até o seu carro vencer ~T das corridas */
+function l105Calib(r){if(!r||!r.cars||r.res||r.cars.length<2)return;const pi=r.cars.findIndex(c=>c.player);if(pi<0)return;
+ const T=l105Target(),base=r.cars.map(c=>c.player?null:L105_K.map(k=>+c[k]||60));
+ const setK=k=>r.cars.forEach((c,i)=>{if(base[i])L105_K.forEach((key,j)=>c[key]=+(base[i][j]*k).toFixed(2))});
+ const rate=(k,N)=>{setK(k);const mr=Math.random;Math.random=l105Rng(1234567);let w=0;try{for(let n=0;n<N;n++){const o=runRace(r);if(o&&o.order&&o.order[0]===pi)w++}}finally{Math.random=mr}return w/N};
+ let lo=.4,hi=1.8;for(let it=0;it<14;it++){const mid=(lo+hi)/2;if(rate(mid,200)>T)lo=mid;else hi=mid}
+ setK((lo+hi)/2);r.l105={T,k:+((lo+hi)/2).toFixed(3)};try{l57RaceOdds(r)}catch(e){}}
+{const _nr=newRace;newRace=function(){const out=_nr.apply(this,arguments);try{l105Calib(S.race)}catch(e){console.error("L105 corrida",e)}return out}}
+/* Racha: vence quem tiver força + sorte (±18). Chance exata calculada sem sorteio. */
+function l105UgP(p0,riv){/* probabilidade de p0+U(-18,18) ser maior que todos os rivais */
+ let s=0;const M=180;for(let j=0;j<M;j++){const x=p0-18+36*(j+.5)/M;let pr=1;for(const b of riv){pr*=clamp((x-b+18)/36,0,1);if(!pr)break}s+=pr}return s/M}
+function l105UgFix(U){if(!U||!Array.isArray(U.entries))return U;const me=U.entries.find(e=>e.player);if(!me)return U;
+ const riv=U.entries.filter(e=>!e.player);if(!riv.length)return U;
+ let full=me.power;try{full=Math.round(l22Pow(l22Me())*(l22Upg()>=1?L22_MAX_EDGE:1))}catch(e){}
+ const T=l105Target(),b=riv.map(e=>+e.power||1);let lo=.3,hi=2.2;
+ for(let it=0;it<30;it++){const mid=(lo+hi)/2;if(l105UgP(full,b.map(x=>x*mid))>T)lo=mid;else hi=mid}
+ const k=(lo+hi)/2;riv.forEach((e,i)=>e.power=Math.round(b[i]*k*10)/10);
+ const ex=U.entries.map(e=>Math.exp(e.power/9)),s=ex.reduce((a,c)=>a+c,0)||1;
+ U.entries.forEach((e,i)=>{if(U.betOn&&U.betOn===e.name)return;e.odds=Number(clamp(.9/(ex[i]/s),1.15,8).toFixed(2))});U.l105={T,k:+k.toFixed(3)};return U}
+{const _e=ensureUndergroundSeason;ensureUndergroundSeason=function(){const U=_e.apply(this,arguments);try{l105UgFix(U)}catch(e){console.error("L105 racha",e)}return U}}
+/* aviso da chance na garagem */
+{const _v=VW.gar;if(typeof _v==="function")VW.gar=function(){let h=_v.apply(this,arguments);try{const T=Math.round(l105Target()*100),up=Math.round(l22Upg()*15);
+ const box=`<div class="l105-tip">🏁 Chance de vitória do seu carro: <b>${T}%</b> · melhorias ${up}/15 <small>(Motor, Pneus e Freios no 5 = 75%)</small></div>`;
+ if(h.indexOf("l105-tip")<0){const i=h.indexOf('<div class="card');h=i>=0?h.slice(0,i)+box+h.slice(i):box+h}}catch(e){}return h}}
+
+/* =================== 2. ADMIN: RESETAR BOLSA =================== */
+try{ADMIN_ACTIONS.add("l105BolsaReset");ADMIN_ACTIONS.add("l105CcAdm")}catch(e){}
+A.l105BolsaReset=async function(){
+ if(!(await uiConfirm("📈 Resetar a Bolsa de valores?\n\nTodos os minérios voltam ao preço original e o volume é zerado. As cotas dos jogadores continuam com eles.")))return;
+ const s=await l43Tok().catch(()=>null);if(!s)return toast("Entre na sua conta online para resetar a Bolsa.");
+ try{const n=await l43Fetch("/rest/v1/rpc/bolsa_reset",{m:"POST",tok:s.at,b:{}});try{log(`🛠️ Administração: Bolsa de valores resetada (${n|0} ativos no preço original).`)}catch(e){}
+  try{l95BLoad(true)}catch(e){}toast(`📈 Bolsa resetada: ${n|0} ativos no preço original.`)}catch(e){toast("⚠️ Não deu para resetar: "+(e&&e.message||e))}};
+{const _v=VW.sys;VW.sys=function(){let h=_v.apply(this,arguments);try{if(h.indexOf('data-a="l105BolsaReset"')<0)h=h.replace(/(<button[^>]*data-a="l104Cc"[^>]*>[^<]*<\/button>)/,`$1${B("📈 Resetar Bolsa de valores","l105BolsaReset","","r")}`)}catch(e){}return h}}
+
+/* =================== 3. ADMIN › CONTAS DOS JOGADORES: CCoin =================== */
+A.l105CcAdm=async function(u){const o=L49.save&&L49.save.o;if(!u||!o)return;const cur=o.l82&&typeof o.l82==="object"?(+o.l82.cc||0):0;
+ const v=await uiShow({title:"🪙 CCoin de "+l49Name(u),msg:`Quanto CCoin dar? (atual: ${l82C(cur)})\nUse número negativo para tirar.`,input:true,def:"100",ok:"Enviar"});if(v==null)return;
+ let n=l49Num(String(v).trim());if(n==null||!Number.isFinite(n)||n===0)return toast("Digite um número.");n=Math.round(n*100)/100;if(n<0)n=-Math.min(-n,cur);if(!n)return toast("Esse jogador não tem CCoin para tirar.");
+ const lb="CCoin "+(n>0?"+":"−")+Math.abs(n);
+ if(o.l82&&typeof o.l82==="object")await l49Send(u,"add","l82.cc",n,lb);
+ else await l49Send(u,"set","l82",{cc:Math.max(0,n)},lb);
+ try{await l49LoadOne(u)}catch(e){}try{R(1)}catch(e){}};
+{const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);try{const o=L49.save&&L49.save.o;if(o&&h.indexOf('data-a="l105CcAdm"')<0){const cc=o.l82&&typeof o.l82==="object"?(+o.l82.cc||0):0;
+ h=h.replace("<h2>💰 Conta</h2>",`<h2>💰 Conta</h2><div class="l49-r l105-cc"><span>🪙</span><b>CCoin</b><em>${l82C(cc)}</em>${B("➕ Dar / tirar CCoin","l105CcAdm",u,"y")}</div>`)}}catch(e){}return h}}
+
+/* =================== 4. DEV LOG =================== */
+try{L81_LOG.unshift(["Lote 105","11/12/2026","Corridas balanceadas e Resetar Bolsa",`CORRIDAS (Autódromo e Racha clandestino)
+- Antes os rivais melhoravam o carro a cada 10 dias até ficarem 30% acima do seu. Com o tempo a chance de vitória ia para quase 0%, mesmo com tudo no máximo.
+- Agora a força dos rivais é ajustada em cada corrida pela sua garagem: sem melhorias você vence cerca de 40% das corridas; com Motor, Pneus e Freios no nível 5, cerca de 75%.
+- A chance e as cotações mostradas batem com a chance real. No Racha, o desgaste do carro ainda tira força: faça a manutenção.
+- A Garagem mostra a sua chance de vitória atual.
+ADMIN
+- Botão Resetar Bolsa de valores: todos os minérios voltam ao preço original (as cotas dos jogadores continuam com eles).
+- Contas dos jogadores: botão para dar ou tirar CCoin de qualquer jogador.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
