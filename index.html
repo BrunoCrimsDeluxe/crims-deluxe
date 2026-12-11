@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v106</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v107</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4684,6 +4684,48 @@ body.pc .l104-svg{min-height:600px}
 .l106-eg>b{font-size:12px}.l106-eg>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-top:4px}
 .l106-em{margin:0!important;padding:0!important;height:44px;font-size:24px;border-radius:10px!important;background:#120d18!important;border:1px solid #3a2d52!important}
 .l106-blk{margin-top:12px;padding-top:6px;border-top:1px dashed #a0303a66}
+/* Lote 107 — mesa realista de card game, cartas viradas, loja em CCoin */
+.mc-table.l107-mesa{padding:14px!important;border-radius:22px!important;background:
+ radial-gradient(120% 70% at 50% 50%,#1f6b45 0,#165236 45%,#0d3524 80%,#08251a 100%)!important;
+ border:0!important;box-shadow:0 0 0 7px #4a2c16,0 0 0 9px #2a170a,0 0 0 10px #b98a4a55,0 14px 30px #000c,inset 0 0 40px #000a!important}
+.mc-table.l107-mesa::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:repeating-linear-gradient(45deg,#ffffff03 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,#00000008 0 2px,transparent 2px 4px)!important}
+.mc-table.l107-mesa::after{left:8%!important;right:8%!important;height:0!important;border:0!important;border-top:2px dashed #ffe6a033!important;border-radius:0!important}
+html.l79 .mc-table.l107-mesa{background:radial-gradient(120% 70% at 50% 50%,#1d5a3f 0,#123d2b 50%,#0a241a 100%)!important}
+.l107-zone{position:relative;z-index:2;text-align:center;margin:6px 0 -2px;height:12px}
+.l107-zone span{display:inline-block;font-size:9px;letter-spacing:2px;font-weight:800;color:#f5e3b0aa;padding:0 8px;background:#0d3524;border-radius:6px}
+.l107-mesa .mc-bd{padding:6px;border-radius:12px;border:2px solid #f5e3b022;background:#00000018;box-shadow:inset 0 0 18px #0006}
+.l107-mesa .mc-bd.ai{border-color:#ff9a8a2a}.l107-mesa .mc-bd.me{border-color:#9affc22a}
+.l107-mesa .mc-sl{border:1.5px dashed #f5e3b026!important;background:#0000001c!important;border-radius:8px}
+.l107-mesa .mc-gy{background:linear-gradient(160deg,#2a2030,#141018)!important;border:1px solid #f5e3b044!important;box-shadow:2px 2px 0 #0008}
+.l107-mesa .mc-piles>*:first-child{box-shadow:1px 1px 0 #3a2a4a,2px 2px 0 #241a30,3px 3px 0 #120c18,4px 4px 6px #000a}
+.l107-mesa .mc-hero{background:linear-gradient(90deg,#3a2414ee,#22140acc)!important;border-color:#b98a4a!important}
+.l107-mesa .mc-hero.turn{border-color:#ffe08a!important}
+/* carta virada (não pode atacar) */
+.l107-mesa .mc-bd{justify-items:center;align-items:center;min-height:104px}
+.l107-mesa .mc-bd>*{width:min(100%,84px);min-height:0!important;aspect-ratio:3/4.1;justify-self:center}
+.l107-mesa .mc-bd>.mc-sl{width:min(100%,84px)}
+.mc-u.l107-tap{transform:rotate(90deg) scale(.72);transition:transform .35s ease,filter .35s;filter:brightness(.8) saturate(.75);z-index:0}
+.mc-u.l107-tap.sel{transform:rotate(90deg) scale(.76)}
+.mc-u.l107-tap::before{content:"↻";position:absolute;top:-2px;left:2px;font-size:11px;color:#ffe6a0;transform:rotate(-90deg);z-index:3;text-shadow:0 1px 2px #000}
+.mc-u.l107-tap.lunge.me{animation:l107lu .55s}.mc-u.l107-tap.lunge.ai{animation:l107ld .55s}
+@keyframes l107lu{0%{transform:rotate(0) scale(1)}40%{transform:rotate(0) translateY(-26px) scale(1.08)}100%{transform:rotate(90deg) scale(.72)}}
+@keyframes l107ld{0%{transform:rotate(0) scale(1)}40%{transform:rotate(0) translateY(26px) scale(1.08)}100%{transform:rotate(90deg) scale(.72)}}
+.mc-u.l107-strike:not(.lunge){animation:l107tap .45s ease-out}
+@keyframes l107tap{from{transform:rotate(0) scale(1)}to{transform:rotate(90deg) scale(.72)}}
+.mc-u.l107-untap{animation:l107un .5s ease-out}
+@keyframes l107un{from{transform:rotate(90deg) scale(.72);filter:brightness(.8)}70%{transform:rotate(-6deg) scale(1.04)}to{transform:none}}
+.mc-sl:has(.l107-tap){overflow:visible}
+/* botão atacar com todas */
+.mc-act .l107-aa{background:linear-gradient(180deg,#c23a2a,#7a1a10)!important;color:#fff!important;border:1px solid #ff9a7a!important;font-weight:800}
+.mc-act .l107-aa:disabled{opacity:.45}
+/* loja em CCoin */
+.l107-cc{color:#3ddc84}
+.l107-tag b{color:#3ddc84!important}.l107-tag small{display:block;font-size:9px;opacity:.75}
+.l107-buy{background:linear-gradient(180deg,#1f9d5a,#11643a)!important;color:#fff!important}
+.l107-buy:disabled{opacity:.5}
+.l107-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.l107-chips button{padding:3px 8px!important;font-size:11px!important}
+body.pc .l107-mesa .mc-bd>*{width:min(100%,108px)}body.pc .l107-mesa .mc-bd{min-height:150px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13324,8 +13366,8 @@ function maFx(side,i,n,kind){const g=MAS().g;if(!g)return;if(!g.fx)g.fx=[];g.fx.
 /* começo do duelo: moeda + mulligan */
 function maNewGame(op,opts){const G=MAS(),me=maMyList();const g=Object.assign({op,me:maSide(me,20),ai:maSide(maAiList(op[2]),op[4]),turn:1,who:"me",sel:null,tgt:null,log:[],end:0,busy:0,fx:[],zoom:-1},opts||{});
  const first=Math.random()<.5?"me":"ai";g.first=first;if(op[5])g.ai.mm=1;
- maDraw(g.me,5);maDraw(g.ai,5);if(first==="me")g.ai.hand.push("coin");else g.me.hand.push("coin");
- g.mul=1;g.mulSel=[];g.log=[`🪙 Cara ou coroa: ${first==="me"?"você começa":"o oponente começa"}. ${first==="me"?"O oponente":"Você"} ganhou a Moeda Arcana.`];G.g=g;G.tab="jog";return g}
+ maDraw(g.me,5);maDraw(g.ai,5);if(first==="me")maDraw(g.ai,1);else maDraw(g.me,1);
+ g.mul=1;g.mulSel=[];g.log=[`🪙 Cara ou coroa: ${first==="me"?"você começa":"o oponente começa"}. ${first==="me"?"O oponente":"Você"} começa com 1 carta a mais.`];G.g=g;G.tab="jog";return g}
 A.maStart=async function(i){const O=MA_OPP[+i],G=MAS();if(!O)return;if(G.g&&!G.g.end)return toast("Termine o duelo atual.");if(G.deck==="cus"&&!maDeckOk())return toast(`Seu deck montado precisa ter de ${MA_DMIN} a ${MA_DMAX} cartas.`);
  if(!await uiConfirm(`Duelar contra ${O[0]} (nível ${O[2]})?\n\nAposta ${M(O[3])}. Vitória paga ${M(Math.round(O[3]*2.6))}.`))return;if(!pay(O[3]))return;
  maNewGame(O,{o:+i})};
@@ -13481,7 +13523,7 @@ function maGame(){const G=MAS(),g=G.g,O=maOpp(g),my=g.who==="me"&&!g.end&&!g.mul
  const cast=g.cast&&Date.now()-g.cast.t<1600?`<div class="mc-cast ${g.cast.w}">${maCard(g.cast.id,{})}</div>`:"";
  const endR=g.tor?(()=>{const C=G.tor.cur;return C&&C.done?`${C.out?"Eliminado.":"🏆 Campeão!"}${C.prize?" +"+M(C.prize):""}`:"Você avança no campeonato."})():(g.end===1?"+"+M(g.prize)+(g.drop?` · carta nova: ${MA_ID[g.drop][8]} ${MA_ID[g.drop][1]}`:""):"Aposta perdida: "+M(O[3]));
  const end=g.end?`<div class="mc-end ${g.end===1?"w":"l"}"><b>${g.end===1?"🏆 Vitória!":"💀 Derrota"}</b><span>${endR}</span>${B(g.tor?"Voltar ao campeonato":"Voltar","maQuit","","y")}</div>`:"";
- const mul=g.mul?`<div class="mc-mulb"><b>🔄 Mão inicial</b><span>Toque nas cartas que quer trocar e confirme. ${g.first==="me"?"Você começa.":"O oponente começa: você ganhou a 🪙 Moeda."}</span>${B(g.mulSel.length?`Trocar ${g.mulSel.length} e começar`:"Manter mão e começar","maMulOk","","y")}</div>`:"";
+ const mul=g.mul?`<div class="mc-mulb"><b>🔄 Mão inicial</b><span>Toque nas cartas que quer trocar e confirme. ${g.first==="me"?"Você começa.":"O oponente começa: você recebe 1 carta a mais."}</span>${B(g.mulSel.length?`Trocar ${g.mulSel.length} e começar`:"Manter mão e começar","maMulOk","","y")}</div>`:"";
  return `<div class="card mc-table${g.tor?" tor":""}">${g.tor?`<div class="mc-torb">🏆 ${esc(MA_TOR.find(x=>x[0]===G.tor.cur.k)[2])} · ${["Quartas de final","Semifinal","Final"][G.tor.cur.r]}</div>`:""}${aiHand}${hero(g.ai,"ai")}${slots(g.ai,"ai")}<div class="mc-mid"><div class="mc-msg"><span>${g.end?"Fim do duelo":g.mul?"Preparando…":g.who==="me"?"🎴 Sua vez · turno "+g.turn:"⏳ Vez do oponente…"}</span><small>${esc(g.log[0]||"")}</small></div><button class="mc-endt${my&&!g.busy?(g.me.hand.some(id=>MA_ID[id][4]<=g.me.mana)||g.me.bd.some(u=>!u.sick&&!u.used&&u.a>0)?"":" done"):" off"}" data-a="maEnd"${!my||g.busy?" disabled":""}>${my?"FIM DO<br>TURNO":"VEZ DO<br>OPONENTE"}</button></div>${slots(g.me,"me")}${hero(g.me,"me")}${g.tb&&Date.now()-g.tb.t<1300&&!g.end?`<div class="mc-banner ${g.tb.w}">${g.tb.w==="me"?"SUA VEZ":"VEZ DO OPONENTE"}</div>`:""}
  ${cast}${end}${mul}${g.sel?`<div class="mc-hint">${g.sel.t==="atk"?"⚔️ Toque no alvo do ataque (criatura inimiga ou o oponente).":"🎯 Toque no alvo do feitiço."} ${B("Cancelar","maCancel","","s2")}</div>`:""}${zm}
  <div class="mc-hand fan">${hand||'<small class="rpg-hint">Mão vazia.</small>'}</div><div class="mc-act">${B("⏭ Encerrar turno","maEnd","","g",!my||g.busy)}${B("🏳️ Desistir","maQuit","","s2",!!g.end)}</div>
@@ -13516,7 +13558,7 @@ function maDeckView(){const G=MAS(),ok=maDeckOk();
   <div class="mc-dl">${Object.keys(cnt).sort((a,b)=>MA_ID[a][4]-MA_ID[b][4]).map(id=>{const c=MA_ID[id];return `<button class="mc-dli r-${c[10]}" style="--rc:${MA_RAR[c[10]][1]}" data-a="maRem" data-p="${id}"><i>${c[4]}</i><span>${c[8]} ${esc(c[1])}</span><b>×${cnt[id]}</b><em>−</em></button>`}).join("")||'<p class="rpg-hint">Toque nas cartas da coleção abaixo para colocar no deck.</p>'}</div></div>`;
  const col=`<div class="card"><h2>📚 Coleção (${maColCount()})</h2><p class="rpg-hint">Toque para adicionar ao seu deck. Mais cartas na Loja.</p><div class="mc-col">${MA_POOL.filter(id=>(G.col[id]||0)>0).sort((a,b)=>MA_ID[a][4]-MA_ID[b][4]).map(id=>`<div class="mc-cc">${maCard(id,{a:"maAdd",p:id,cls:maInDeck(id)>=Math.min(G.col[id],maMaxCopies(id))?" full":""})}<em>${maInDeck(id)}/${G.col[id]}</em></div>`).join("")}</div></div>`;
  return my+col+pre}
-function maRules(){return `<div class="card mc-rules"><h2>📖 Como jogar</h2><ol><li>Cara ou coroa decide quem começa. Todos começam com 5 cartas; quem joga em segundo ganha também a 🪙 Moeda Arcana (+1 de mana uma vez).</li><li>Antes de começar você pode trocar cartas da mão inicial.</li><li>A mana sobe 1 por turno (até 10). Cada turno você compra 1 carta. Mão máxima de 8: a carta extra queima. Sem baralho, você leva dano de cansaço.</li><li>Toque numa carta para ver em tamanho grande e depois em <b>Jogar</b>. Criaturas vão para o campo (até 5).</li><li>Criatura nova só ataca no turno seguinte (menos as com Pressa). Toque na sua criatura e depois no alvo.</li><li>Zere a vida do oponente para vencer.</li></ol>
+function maRules(){return `<div class="card mc-rules"><h2>📖 Como jogar</h2><ol><li>Cara ou coroa decide quem começa. Todos começam com 5 cartas; quem joga em segundo começa com 1 carta a mais.</li><li>Antes de começar você pode trocar cartas da mão inicial.</li><li>A mana sobe 1 por turno (até 10). Cada turno você compra 1 carta. Mão máxima de 8: a carta extra queima. Sem baralho, você leva dano de cansaço.</li><li>Toque numa carta para ver em tamanho grande e depois em <b>Jogar</b>. Criaturas vão para o campo (até 5).</li><li>Criatura nova só ataca no turno seguinte (menos as com Pressa). Toque na sua criatura e depois no alvo.</li><li>Zere a vida do oponente para vencer.</li></ol>
  <h3 class="l17-h3">Palavras-chave</h3><ul class="l39-ul"><li>🛡️ <b>Guardião</b>: precisa ser atacado antes de tudo.</li><li>🧱 <b>Defesa</b>: enquanto o oponente tiver criatura na mesa, você precisa atacar a criatura. Só quem voa 🪽 passa por cima e bate direto no oponente (se não houver Guardião).</li><li>🪽 <b>Voa</b>: só criaturas que voam podem atacá-la.</li><li>✨ <b>Escudo</b>: ignora o primeiro dano.</li><li>🩸 <b>Drena</b>: o dano que causa vira vida para você.</li><li>⚡ <b>Pressa</b>: ataca no turno em que entra.</li><li>🧊 <b>Congelar/Raízes</b>: a criatura perde o próximo ataque.</li><li>🔥 <b>Renasce</b>: volta ao campo uma vez.</li></ul>
  <h3 class="l17-h3">Raridades</h3><ul class="l39-ul">${["c","u","r","l"].map(r=>`<li><b style="color:${MA_RAR[r][1]}">◆ ${MA_RAR[r][0]}</b>: preço base ${l39S(MA_RAR[r][2])}</li>`).join("")}</ul></div>`}
 VW.cards=function(){const G=MAS(),rk=maRank(G.rp);const head=`<div class="card mc-hd"><div><small>LAZER · DUELO DE MAGOS</small><b>🪄 Magia Arcana</b><em>${rk[1]} ${rk[2]} · ${maColCount()} cartas na coleção</em></div><div class="mc-hs"><div><small>Vitórias</small><b>${G.w}</b></div><div><small>Derrotas</small><b>${G.l}</b></div><div><small>Saldo</small><b class="${G.earn>=0?"gd":"bad"}">${l39S(G.earn)}</b></div></div></div>`;
@@ -14372,7 +14414,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v106"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v107"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -16190,7 +16232,7 @@ async function l71Init(m){const G=MAS(),g=G.g,O=g.on;
  const d1=(m.d1||[]).filter(id=>MA_ID[id]),d2=(m.d2||[]).filter(id=>MA_ID[id]);const s1=maSide(d1,20),s2=maSide(d2,20);
  const f=Math.random()<.5?1:2;const nk=O.nk;const fs=f===1?s1:s2,os=f===1?s2:s1;
  const T={on:O,me:O.me===1?s1:s2,ai:O.me===1?s2:s1,turn:1,first:f===O.me?"me":"ai",who:f===O.me?"me":"ai",log:[],fx:[],end:0,busy:0,sel:null,tgt:null,zoom:-1,mul:0};
- const prevG=G.g;G.g=T;try{maDraw(fs,5);maDraw(os,5);os.hand.push("coin");T.log=[`🪙 Cara ou coroa: ${nk[f-1]} começa. ${nk[2-f]} ganhou a Moeda Arcana.`];
+ const prevG=G.g;G.g=T;try{maDraw(fs,5);maDraw(os,6);T.log=[`🪙 Cara ou coroa: ${nk[f-1]} começa. ${nk[2-f]} começa com 1 carta a mais.`];
   const P=fs;T.who=f===O.me?"me":"ai";T.tb={w:T.who,t:Date.now()};P.mm=1;P.mana=1;
   const st=l71Canon(T);await l71Rpc("cg_jogar",{mid:O.mid,est:st,nver:1,prox:O.uids[f-1],fim:false,venc:null});
   O.ver=1;O.wait=0;O.sent=l71Sig(st);O.lw=T.who;O.tt=Date.now();Object.assign(prevG,T);G.g=prevG;G.g.op=prevG.op}
@@ -19572,6 +19614,122 @@ try{L81_LOG.unshift(["Lote 106","11/12/2026","Forja: escolher o desenho da carta
 - Novo botão 🖼️ Escolher desenho: abre um menu com todas as imagens disponíveis. São 45 ilustrações e todos os desenhos clássicos de cada elemento.
 - O desenho escolhido é grátis e fica trancado 🔒 nas próximas rolagens. A ilustração aparece na carta, na coleção e na mesa.
 - Ritual, Chances da próxima invocação e Altar de sacrifício agora ficam abaixo do menu de edição (rolar, desenho, renomear, recomeçar).`])}catch(e){}
+
+/* ============================================================================
+   LOTE 107 · 2026-12-11
+   Card Game:
+   - Cartas autorais (criadas na Forja) só se conseguem nas lojas dos jogadores:
+     saem dos pacotes, do Mercado de cartas e dos prêmios de duelo.
+   - Toda compra nas lojas dos jogadores é em CCoin, pelo preço que o dono define.
+   - Sem Moeda Arcana: quem joga em segundo começa com 1 carta a mais.
+   - Mesa de duelo nova (mesa de verdade: borda de madeira, feltro, zonas marcadas).
+   - Carta que não pode atacar fica virada (deitada); ao atacar ela vira; no começo do turno desvira.
+   - Botão "Atacar com todas".
+   ============================================================================ */
+const L107_AUT=/^u\d+$/;
+function l107C(x){x=Math.round((+x||0)*100)/100;return "₵ "+x.toLocaleString("pt-BR",{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})}
+/* ---------- 1. cartas autorais fora de pacotes, mercado e prêmios ---------- */
+function l107Base(fn,self,args){const keep=MA_POOL.slice(),base=keep.filter(id=>!L107_AUT.test(id));MA_POOL.length=0;base.forEach(x=>MA_POOL.push(x));
+ try{return fn.apply(self,args)}finally{const now=MA_POOL.slice();MA_POOL.length=0;keep.forEach(x=>MA_POOL.push(x));now.forEach(x=>{if(!MA_POOL.includes(x))MA_POOL.push(x)})}}
+{const _r=maRoll;maRoll=function(){return l107Base(_r,this,arguments)}}
+{const _f=maFinish;maFinish=function(){return l107Base(_f,this,arguments)}}
+{const _s=maShopView;maShopView=function(){let h=l107Base(_s,this,arguments);try{h=h.replace(/(<h2>🏪 Mercado de cartas<\/h2><p class="rpg-hint">)/,`$1Cartas autorais ✒️ só nas lojas dos jogadores (Rua dos Magos), em CCoin. `)}catch(e){}return h}}
+{const _b=A.maBuy;A.maBuy=function(id){if(L107_AUT.test(String(id)))return toast("✒️ Cartas autorais só se compram nas lojas dos jogadores, em CCoin.");return _b.apply(this,arguments)}}
+
+/* ---------- 2. lojas dos jogadores em CCoin ---------- */
+L90.l107mig=0;
+l90Load=async function(force){if(L90.busy)return;if(!force&&Date.now()-L90.t<20000)return;L90.busy=1;L90.err="";
+ try{const [lj,an]=await Promise.all([l43Fetch("/rest/v1/cg_loja?select=user_id,nick,nome,estilo,vendas,faturado,criada_at&order=vendas.desc,criada_at.asc&limit=200"),l43Fetch("/rest/v1/cg_anuncio?select=id,vendedor,nick,loja,carta,preco,moeda,criada_at&status=eq.ativo&moeda=eq.cc&order=criada_at.desc&limit=400")]);
+  L90.lojas=lj||[];L90.anu=(an||[]).filter(a=>a.moeda==="cc");const u=l90Uid();
+  if(u){try{L90.minhas=await l43Fetch("/rest/v1/cg_anuncio?select=id,carta,preco,moeda,status,comprador_nick,criada_at,vendido_at&vendedor=eq."+u+"&status=neq.cancelado&order=criada_at.desc&limit=60")||[]}catch(e){}
+   /* anúncios antigos em R$: voltam para a coleção (anuncie de novo em CCoin) */
+   const old=(L90.minhas||[]).filter(a=>a.status==="ativo"&&a.moeda!=="cc");if(old.length&&!L90.l107mig){L90.l107mig=1;let n=0;const G=MAS();
+    for(const a of old){try{const c=await l90Rpc("cg_cancelar",{p_id:+a.id});if(c){G.col[c]=(G.col[c]||0)+1;n++}}catch(e){}}
+    if(n){L90.minhas=L90.minhas.filter(a=>!(a.status==="ativo"&&a.moeda!=="cc"));log(`🏪 ${n} carta(s) anunciadas em R$ voltaram para a sua coleção. Agora a vitrine é em CCoin: anuncie de novo.`);toast(`🏪 ${n} carta(s) voltaram para a coleção (vitrine agora em CCoin).`);try{save()}catch(e){}}}}
+  if((L90.anu||[]).some(a=>!MA_ID[a.carta]))await l90Cards(true);L90.t=Date.now()}
+ catch(e){L90.err=l90Err(e)}finally{L90.busy=0}if(V==="cards")R(1)};
+l90Receber=async function(){if(!l90Uid()||Date.now()-L90.rt<30000)return;L90.rt=Date.now();
+ try{const r=await l90Rpc("cg_receber_cc",{});if(!Array.isArray(r)||!r.length)return;const z=l86Z();let cc=0,brl=0;
+  r.forEach(x=>{if(z&&Date.parse(x.criada_at)<=z)return;const v=+x.preco||0,c=MA_ID[x.carta],who=l90Clean(x.comprador_nick,16)||"um jogador";
+   if(x.moeda==="cc"){cc+=v;log(`🏪 Sua loja vendeu ${c?c[1]:"uma carta"} para ${who}: +${l107C(v)}.`)}else{brl+=v;log(`🏪 Sua loja vendeu ${c?c[1]:"uma carta"} para ${who}: +${M(v)}.`)}});
+  if(cc>0){const G=L82();G.cc=Math.round(((+G.cc||0)+cc)*100)/100}if(brl>0)S.money+=brl;
+  if(cc>0||brl>0){toast(`🏪 Vendas da sua loja: ${cc>0?"+"+l107C(cc):""}${cc>0&&brl>0?" e ":""}${brl>0?"+"+M(brl):""}`);try{save()}catch(e){}if(V==="cards")R(1)}}catch(e){}};
+A.l90Pick=function(id){const X=l90S();X.sel=X.sel===id?"":id;if(X.sel&&!(+X.prc>0))X.prc=1};
+A.l90Pr=function(k){const X=l90S();if(!X.sel)return;X.prc=Math.max(.01,+k||1)};
+A.l90Vender=async function(){const X=l90S(),G=MAS(),id=X.sel,c=MA_ID[id];if(!c)return toast("Escolha uma carta.");if(!(G.col[id]>0))return toast("Você não tem essa carta.");
+ const p=Math.round((+X.prc||0)*100)/100;if(!(p>=.01))return toast("Preço mínimo: ₵ 0,01.");if(p>1e9)return toast("Preço máximo: ₵ 1 bilhão.");
+ if(!await uiConfirm(`Colocar ${c[1]} na vitrine por ${l107C(p)}?\n\nA carta sai da sua coleção agora. Quando alguém comprar, o CCoin cai na sua conta. Você pode retirar a carta enquanto ninguém comprar.`))return;
+ try{await l90Rpc("cg_anunciar_cc",{p_carta:id,p_preco:p});G.col[id]--;while(maInDeck(id)>G.col[id])G.cus.splice(G.cus.indexOf(id),1);if(G.deck==="cus"&&!maDeckOk())G.deck="fen";X.sel="";toast(`🏷️ ${c[1]} está na vitrine por ${l107C(p)}.`);try{save()}catch(e){}}catch(e){return toast("⚠️ "+l90Err(e))}await l90Load(true)};
+A.l90Comprar=async function(aid){const a=L90.anu.find(x=>String(x.id)===String(aid));if(!a)return toast("Esse anúncio não existe mais.");const c=MA_ID[a.carta];if(!c)return toast("Carta desconhecida. Tente de novo em instantes.");
+ if(a.moeda!=="cc")return toast("Anúncio antigo: não está mais à venda.");
+ if(!l90Uid())return toast("Entre na sua conta da nuvem (Sistema) para comprar.");if(a.vendedor===l90Uid())return toast("Essa carta é da sua loja.");const p=+a.preco;const W=L82();if((+W.cc||0)<p)return toast(`Faltam ${l107C(p-(+W.cc||0))} (você tem ${l107C(W.cc)}).`);
+ if(!await uiConfirm(`Comprar ${c[1]} (${MA_RAR[c[10]][0]}) da loja "${l90Clean(a.loja,28)}" por ${l107C(p)}?`))return;
+ try{await l90Rpc("cg_comprar",{p_id:+aid});W.cc=Math.max(0,Math.round(((+W.cc||0)-p)*100)/100);const G=MAS();G.col[a.carta]=(G.col[a.carta]||0)+1;log(`🃏 Você comprou ${c[1]} na loja "${l90Clean(a.loja,28)}" por ${l107C(p)}.`);toast(`🃏 ${c[1]} entrou na sua coleção.`);try{save()}catch(e){}}catch(e){toast("⚠️ "+l90Err(e))}await l90Load(true)};
+l90VitView=function(){const X=l90S(),f=X.f,o=X.o,cc=+L82().cc||0;
+ const street=L90.lojas.length?`<div class="l90-street">${L90.lojas.map(lj=>{const cs=L90.anu.filter(a=>a.vendedor===lj.user_id).map(a=>a.carta);return `<div role="button" tabindex="0" class="l90-shop${X.lj===lj.user_id?" on":""}" data-a="l90Lj" data-p="${lj.user_id}">${l90Facade(lj,cs)}<small>${cs.length} à venda · ${lj.vendas|0} vendas</small></div>`}).join("")}</div>`:`<p class="rpg-hint">Nenhuma loja aberta ainda. Seja o primeiro: abra a sua em 🏪 Minha loja.</p>`;
+ const fl=[["all","Todas"],["c","Comuns"],["u","Incomuns"],["r","Raras"],["l","Lendárias"],["aut","✒️ Autorais"]];
+ let list=L90.anu.filter(a=>{const c=MA_ID[a.carta];if(!c)return false;if(X.lj&&a.vendedor!==X.lj)return false;if(f==="aut")return L107_AUT.test(a.carta);return f==="all"||c[10]===f});
+ if(o==="lo")list.sort((a,b)=>a.preco-b.preco);else if(o==="hi")list.sort((a,b)=>b.preco-a.preco);
+ const me=l90Uid(),lj=X.lj&&L90.lojas.find(x=>x.user_id===X.lj);
+ const rows=[];for(let i=0;i<list.length;i+=3)rows.push(list.slice(i,i+3));
+ const shelf=rows.map(r=>`<div class="l90-shelf">${r.map(a=>{const own=a.vendedor===me,aut=L107_AUT.test(a.carta);return `<div class="l90-slot"><div class="l90-cw">${maCard(a.carta,{})}</div><div class="l90-tag l107-tag"><b>${l107C(+a.preco)}</b><small>${aut?"✒️ autoral · só aqui":"preço do dono"}</small></div><small class="l90-from">${esc(l90Clean(a.loja,28))}</small>${own?`<button class="s2" disabled>Sua loja</button>`:B("Comprar · "+l107C(+a.preco),"l90Comprar",a.id,"g l107-buy",cc<+a.preco)}</div>`}).join("")}</div><i class="l90-plank"></i>`).join("");
+ return `<div class="card l90-card"><div class="l90-h"><h2>🛍️ Rua dos Magos</h2>${B("🔄","l90Sub","vit","s2",L90.busy)}</div><p class="rpg-hint">Lojas dos jogadores. Tudo aqui é pago em <b>CCoin</b>, pelo preço que o dono da loja escolheu. Cartas autorais ✒️ só se conseguem aqui. Seu saldo: <b class="l107-cc">${l107C(cc)}</b>.</p>${street}</div>
+ <div class="card l90-card l90-shop-in"><div class="l90-h"><h2>🃏 ${lj?esc(lj.nome):"Todas as vitrines"}</h2><small>${list.length} carta${list.length===1?"":"s"}</small></div>
+ <div class="mc-chips">${fl.map(x=>`<button class="${f===x[0]?"y":"s2"}" data-a="l90F" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>
+ <div class="mc-chips l90-ord">${[["new","🕒 Recentes"],["lo","⬇️ Menor preço"],["hi","⬆️ Maior preço"]].map(x=>`<button class="${o===x[0]?"y":"s2"}" data-a="l90O" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>
+ ${L90.err?`<p class="l90-err">⚠️ ${esc(L90.err)}</p>`:""}<div class="l90-cab">${shelf||`<p class="rpg-hint">${L90.busy?"Carregando as vitrines…":"Nenhuma carta à venda com esse filtro."}</p>`}</div></div>`};
+l90MinhaView=function(){const X=l90S(),G=MAS(),my=l90MyShop(),u=l90Uid();
+ if(!u)return `<div class="l93-shop"><div class="card l90-card">${l90Facade(null,[],1)}<h2>🏪 Minha loja</h2><p class="rpg-hint">Para ter uma loja e vender cartas para os outros jogadores, entre na sua conta da nuvem em Sistema.</p></div></div>`;
+ if(!my||X.edit){const est=X.est|0;return `<div class="l93-shop"><div class="card l90-card">${l90Facade({nome:l90Clean(X.nome,28)||"Sua loja",estilo:est,nick:""},[],1)}<h2>${my?"🎨 Reformar fachada":"🏪 Abrir minha loja"}</h2>
+  <p class="rpg-hint">${my?"Troque o nome e a cor da fachada (grátis).":`Custa ${M(L90_LOJA)}. Com a loja você vende cartas da sua coleção para os outros jogadores em CCoin, pelo preço que quiser, e libera a ⚒️ Forja de cartas.`}</p>
+  <label class="l90-lb">Nome da loja<input class="l90-in" maxlength="28" value="${esc(X.nome||(my&&my.nome)||"")}" oninput="S.l90.nome=this.value" placeholder="Ex.: Empório Arcano"></label>
+  <div class="l90-est">${L90_EST.map((e,i)=>`<button class="${est===i?"on":""}" style="--a:${e[0]};--b:${e[1]}" data-a="l90Est" data-p="${i}" title="${e[2]}"><i></i><small>${e[2]}</small></button>`).join("")}</div>
+  <div class="l90-row">${B(my?"✅ Salvar fachada":`🏪 Abrir loja · ${l39S(L90_LOJA)}`,"l90Abrir","","y",!my&&S.money<L90_LOJA)}${my?B("Cancelar","l90Edit","","s2"):""}</div></div></div>`}
+ const at=L90.minhas.filter(a=>a.status==="ativo"&&a.moeda==="cc"),sold=L90.minhas.filter(a=>a.status==="vendido");
+ const fat=sold.filter(a=>a.moeda==="cc").reduce((s,a)=>s+(+a.preco||0),0);
+ const fl=[["all","Todas"],["c","Comuns"],["u","Incomuns"],["r","Raras"],["l","Lendárias"],["aut","✒️ Autorais"]],mf=X.mf;
+ const ids=Object.keys(G.col).filter(id=>G.col[id]>0&&MA_ID[id]&&id!=="coin"&&(mf==="all"||(mf==="aut"?L107_AUT.test(id):MA_ID[id][10]===mf))).sort((a,b)=>"lrucx".indexOf(MA_ID[a][10])-"lrucx".indexOf(MA_ID[b][10])||MA_ID[a][1].localeCompare(MA_ID[b][1]));
+ const sel=X.sel&&MA_ID[X.sel]&&(G.col[X.sel]>0)?X.sel:"";if(!sel)X.sel="";
+ const pick=`<div class="l90-pick l93-binder">${ids.map(id=>`<div role="button" tabindex="0" class="l90-pc${sel===id?" on":""}" data-a="l90Pick" data-p="${id}"><div class="l90-cw sm">${maCard(id,{})}</div><b>×${G.col[id]}</b></div>`).join("")||'<p class="rpg-hint">Nenhuma carta com esse filtro.</p>'}</div>`;
+ const pform=sel?(()=>{const c=MA_ID[sel];return `<div class="l90-sell"><div class="l90-cw">${maCard(sel,{})}</div><div class="l90-sf"><b>${esc(c[1])}</b>${l90Rar(c)}<small>Você tem ${G.col[sel]}${L107_AUT.test(sel)?" · ✒️ autoral: só se consegue em lojas":""}</small>
+   <label class="l90-lb">Seu preço (CCoin)<input class="l90-in" type="number" inputmode="decimal" min="0.01" step="0.01" value="${+X.prc||1}" oninput="S.l90.prc=+this.value"></label>
+   <div class="mc-chips">${[1,5,10,25,50,100].map(x=>`<button class="s2" data-a="l90Pr" data-p="${x}">₵ ${x}</button>`).join("")}</div>${B("🏷️ Colocar na vitrine","l90Vender","","y")}</div></div>`})():"";
+ const mineC=Object.keys(MA_ID).filter(id=>id!=="u0"&&L107_AUT.test(id)&&MA_ID[id][14]===u);
+ const prensa=mineC.length?`<div class="card l90-card l90-prensa"><h2>🖨️ Prensa da loja</h2><p class="rpg-hint">Só você imprime cópias das cartas que criou e vende na sua vitrine. Preço: o valor base da raridade. ${X.prn.n}/${L90_PRN} cópias hoje.</p><div class="l90-pl">${mineC.map(id=>{const c=MA_ID[id];return `<div class="l90-pli"><div class="l90-cw sm">${maCard(id,{})}</div><div><b>${esc(c[1])}</b>${l90Rar(c)}<small>Você tem ${G.col[id]||0}</small>${B("Imprimir "+l39S(MA_RAR[c[10]][2]),"l90Prensa",id,"g",X.prn.n>=L90_PRN||S.money<MA_RAR[c[10]][2])}</div></div>`}).join("")}</div></div>`:"";
+ const board=`<div class="l93-counter"><div class="l93-reg"><i class="l93-regk"></i><div class="l93-regd l90-board"><div><small>Vendas</small><b>${my.vendas|0}</b></div><div><small>Faturado</small><b>${l107C(fat)}</b></div><div><small>Na vitrine</small><b>${at.length}/30</b></div></div></div><div class="l93-lamp l"></div><div class="l93-lamp r"></div></div>`;
+ return `<div class="l93-shop"><div class="card l90-card">${l90Facade(my,at.map(a=>a.carta),1)}${board}<div class="l90-row">${B("🎨 Reformar fachada","l90Edit","","s2")}${B("⚒️ Ir para a Forja","l90Sub","fg","s2")}</div></div>
+ <div class="card l90-card"><h2>🏷️ Colocar carta à venda</h2><p class="rpg-hint">Escolha a carta e o preço em CCoin. Ela sai da coleção e fica na vitrine para todos os jogadores. Quando venderem, o CCoin cai na sua conta.</p><div class="mc-chips">${fl.map(x=>`<button class="${mf===x[0]?"y":"s2"}" data-a="l90MF" data-p="${x[0]}">${x[1]}</button>`).join("")}</div>${pick}${pform}</div>
+ <div class="card l90-card"><h2>🪟 Na sua vitrine</h2><div class="l90-cab mine">${at.length?`<div class="l90-shelf">${at.map(a=>`<div class="l90-slot"><div class="l90-cw">${maCard(a.carta,{})}</div><div class="l90-tag l107-tag"><b>${l107C(+a.preco)}</b></div>${B("Retirar","l90Tirar",a.id,"s2")}</div>`).join("")}</div><i class="l90-plank"></i>`:'<p class="rpg-hint">Nada à venda ainda.</p>'}</div></div>
+ <div class="card l90-card"><h2>📒 Livro de vendas</h2><div class="l90-ledger">${sold.length?sold.map(a=>{const c=MA_ID[a.carta];return `<div><span>${c?c[8]+" "+esc(c[1]):esc(a.carta)}</span><small>${esc(l90Clean(a.comprador_nick,16)||"jogador")}</small><b>+${a.moeda==="cc"?l107C(+a.preco):l39S(+a.preco)}</b></div>`}).join(""):'<p>Nenhuma venda ainda.</p>'}</div></div>${prensa}</div>`};
+
+/* ---------- 3. duelo: cartas viradas, mesa nova, atacar com todas ---------- */
+{const _t=maTurnStart;maTurnStart=function(w){const g=MAS().g;let was=[];try{const P=maP(w);was=P.bd.map(u=>!!(u.sick||u.used))}catch(e){}const r=_t.apply(this,arguments);
+ try{const P=maP(w),now=Date.now();P.bd.forEach((u,i)=>{if(was[i]&&!(u.sick||u.used))u.ut=now})}catch(e){}return r}}
+{const _u=maUnitH;maUnitH=function(u,side,i,g){let h=_u.apply(this,arguments);try{const tap=!!(u.sick||u.used||u.frz),now=Date.now();
+ const cls=(tap?" l107-tap":"")+(!tap&&u.ut&&now-u.ut<900?" l107-untap":"")+(u.at&&now-u.at<900?" l107-strike":"");
+ h=h.replace('class="mc-u ','class="mc-u'+cls+' ');if(tap){const why=u.frz?"Congelada":u.sick?"Acabou de entrar: ataca no próximo turno":"Já atacou neste turno";h=h.replace('<button ',`<button title="${why}" `)}}catch(e){}return h}}
+{const _a=maAttack;maAttack=function(w,ai){try{const u=maP(w).bd[ai];if(u)u.at=Date.now()}catch(e){}return _a.apply(this,arguments)}}
+A.l107AtkAll=async function(){const G=MAS(),g=G.g;if(!g||g.end||g.who!=="me"||g.busy||g.mul||g.on)return;g.sel=null;g.tgt=null;let n=0;const skip=new Set();
+ for(let guard=0;guard<12;guard++){if(g.end||g.who!=="me")break;const i=g.me.bd.findIndex(u=>!u.sick&&!u.used&&!u.frz&&u.a>0&&!skip.has(u.u));if(i<0)break;const u=g.me.bd[i];
+  let t=null;if(maCanHit(u,g.ai,-1))t=-1;else{let best=-1,bs=-1e9;g.ai.bd.forEach((e,j)=>{if(!maCanHit(u,g.ai,j))return;const s=(e.h<=u.a?100:0)-e.a+(u.h>e.a?20:0);if(s>bs){bs=s;best=j}});if(best>=0)t=best}
+  if(t===null){skip.add(u.u);continue}try{maAttack("me",i,t)}catch(e){break}n++;try{R(1)}catch(e){}await new Promise(r=>setTimeout(r,480))}
+ if(!n)toast("Nenhuma criatura pronta para atacar.");try{R(1)}catch(e){}};
+{const _g=maGame;maGame=function(){let h=_g.apply(this,arguments);try{const g=MAS().g;if(!g)return h;
+ h=h.replace('<div class="card mc-table','<div class="card mc-table l107-mesa');
+ h=h.replace('<div class="mc-bd ai">','<div class="l107-zone ai"><span>CAMPO DO OPONENTE</span></div><div class="mc-bd ai">').replace('<div class="mc-bd me">','<div class="l107-zone me"><span>SEU CAMPO</span></div><div class="mc-bd me">');
+ const my=g.who==="me"&&!g.end&&!g.mul&&!g.busy,ready=my&&!g.on&&g.me.bd.some(u=>!u.sick&&!u.used&&!u.frz&&u.a>0);
+ if(!g.on)h=h.replace('<div class="mc-act">',`<div class="mc-act">${B("⚔️ Atacar com todas","l107AtkAll","","r l107-aa",!ready)}`)}catch(e){console.error("L107 mesa",e)}return h}}
+try{const _r=maRules;maRules=function(){const h=_r.apply(this,arguments);return h.replace(/<\/ol>/,`<li>Carta virada (deitada) não pode atacar agora: acabou de entrar, já atacou ou está congelada. No começo do seu turno ela desvira.</li></ol>`)}}catch(e){}
+
+try{L81_LOG.unshift(["Lote 107","11/12/2026","Card Game: lojas em CCoin, mesa nova e cartas viradas",`CARD GAME
+- Cartas autorais (criadas na Forja) só se conseguem nas lojas dos jogadores: saíram dos pacotes, do Mercado de cartas e dos prêmios de duelo.
+- Lojas dos jogadores (Rua dos Magos): toda compra é em CCoin, pelo preço que o dono da loja define. A venda cai em CCoin na conta do dono.
+- Cartas que estavam anunciadas em R$ voltam para a coleção do dono: é só anunciar de novo em CCoin.
+- A Moeda Arcana saiu do jogo. Quem joga em segundo começa com 1 carta a mais.
+DUELO
+- Mesa nova: borda de madeira, feltro, campo de cada jogador marcado.
+- Carta que não pode atacar fica virada (deitada): quando acabou de entrar, quando já atacou ou quando está congelada. Ao atacar, a carta vira. No começo do turno, desvira.
+- Novo botão ⚔️ Atacar com todas: suas criaturas prontas atacam sozinhas o melhor alvo (o oponente, ou o Guardião que for preciso derrubar).`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
