@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v100</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v101</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4466,6 +4466,53 @@ body.pc .l98-bkg{grid-template-columns:1fr 1fr;align-items:start}body.pc .l98-bk
 #l100-up{position:fixed;left:0;right:0;margin:0 auto;width:94vw;bottom:84px;z-index:99990;display:flex;align-items:center;gap:10px;max-width:560px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:#10231a;border:1px solid #3ddc84;color:#e8fff1;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 #l100-up span{flex:1;line-height:1.35}
 #l100-up button{flex:none;border:0;border-radius:10px;padding:8px 12px;background:#3ddc84;color:#06140c;font:800 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
+/* Lote 101: chat global e Correio */
+.l101-top .l101-th{display:flex;gap:10px;align-items:flex-start}
+.l101-top .l101-th>span{font-size:30px;line-height:1}
+.l101-top .l101-th>div{flex:1;min-width:0}
+.l101-top .l101-th b{display:block;font-size:17px}
+.l101-top .l101-th small{display:block;opacity:.8;line-height:1.35;margin-top:2px}
+.l101-close{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:16px;padding:0}
+.l101-tabs{display:flex;gap:6px;margin-top:10px}
+.l101-tabs button{flex:1;padding:10px 6px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff0d;color:#ddd;font-weight:700}
+.l101-tabs button.on{background:linear-gradient(180deg,#c9a24a,#8a6a22);color:#1a1205;border-color:#e8c46a}
+.l101-tabs em,.l101-bd{font-style:normal;background:#e23b3b;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;margin-left:4px}
+.l101-bd{position:absolute;top:2px;right:2px;margin:0}
+.l28-yr button{position:relative}
+.l101-lb{display:block;font-size:12px;opacity:.75;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.l101-to,.l101-pl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;margin-bottom:6px}
+.l101-to b,.l101-pl b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l101-to small,.l101-pl small{opacity:.7;flex:none}
+.l101-pl.on{border-color:#e8c46a;background:#e8c46a22}
+.l101-pl.all{border-style:dashed}
+.l101-tx{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border-radius:12px;border:1px solid #ffffff30;background:#0b0f18;color:#fff;padding:10px;font:inherit;font-size:16px}
+.l101-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.l101-row button{min-width:130px}
+.l101-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.l101-sr{margin-bottom:8px}
+.l101-m{border:1px solid #ffffff1f;background:#ffffff0a;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.l101-m.novo{border-color:#e8c46a;box-shadow:0 0 0 1px #e8c46a55}
+.l101-m.eu{background:#2a6b5a22;border-color:#3c9d8f55}
+.l101-mh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.l101-mh span{opacity:.8;font-size:13px}
+.l101-mh small{opacity:.6;font-size:11px;margin-left:auto}
+.l101-m p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.l101-rp{margin-top:6px;padding:6px 10px!important;font-size:13px}
+.l101-err{color:#ff9a8a;font-size:13px}
+.l101-foot{display:flex;justify-content:center;margin:4px 0 12px}
+.l101-ini .l101-inib{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid #e8c46a;background:#e8c46a1c;color:#fff;text-align:left}
+.l101-inib span{font-size:24px}.l101-inib b{flex:1}.l101-inib small{opacity:.75}
+#l101-pop{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:#000a;padding:18px;animation:l101in .2s ease-out}
+@keyframes l101in{from{opacity:0}to{opacity:1}}
+.l101-pbox{position:relative;width:100%;max-width:420px;background:linear-gradient(180deg,#1d2433,#121722);border:1px solid #e8c46a;border-radius:18px;padding:18px 16px 14px;color:#fff;box-shadow:0 18px 50px #000c;animation:l101up .25s ease-out}
+@keyframes l101up{from{transform:translateY(16px) scale(.97)}to{transform:none}}
+.l101-px{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff14;color:#fff;padding:0;font-size:15px}
+.l101-ph{font-size:17px;padding-right:40px}
+.l101-pfrom{opacity:.85;margin-top:4px;font-size:14px}
+.l101-ptx{margin:12px 0 8px;padding:12px;border-radius:12px;background:#0b0f18;border:1px solid #ffffff1f;font-size:17px;line-height:1.4;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto}
+.l101-pnote{display:block;opacity:.65;font-size:12px}
+.l101-pbt{display:flex;gap:8px;margin-top:12px}
+.l101-pbt button{flex:1}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14154,7 +14201,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v100"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v101"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18671,6 +18718,145 @@ try{L81_LOG.unshift(["Lote 100","11/12/2026","Todos os jogadores na mesma versã
 - O jogo confere sozinho, a cada 3 minutos e sempre que você volta para a aba, se saiu versão nova no site.
 - Se saiu, aparece um aviso e o jogo salva (no aparelho e na nuvem) e se atualiza: na hora em que você volta para a aba, depois de 20 segundos sem mexer, ou no botão "Atualizar agora".
 - A atualização pula o cache do navegador, então ninguém fica preso numa versão antiga com a aba aberta.`])}catch(e){}
+
+/* ============================================================================
+   LOTE 101 · 2026-12-11
+   Chat global: escolher um jogador (ou todos), digitar e enviar.
+   A mensagem aparece no centro da tela de quem recebe (com botão Fechar)
+   e fica guardada no Correio por 5 minutos reais.
+   Servidor: tabela chat_msg + função chat_enviar (supabase_lote101.sql).
+   ============================================================================ */
+const L101_TTL=5*60*1000,L101_SEEN="crims3_l101_seen";
+const L101={tab:"esc",para:null,paraNick:"Todos os jogadores",draft:"",msgs:[],pl:[],plT:0,q:"",pick:0,busy:0,err:"",t:0,fetching:0,pop:[],shown:{},first:1};
+function l101Me(){const s=l43Sess();return s&&s.uid||null}
+function l101Seen(){try{return +localStorage.getItem(L101_SEEN)||0}catch(e){return 0}}
+function l101SetSeen(id){try{if(id>l101Seen())localStorage.setItem(L101_SEEN,String(id))}catch(e){}}
+function l101Age(m){return Date.now()-Date.parse(m.at)}
+function l101Live(){return L101.msgs.filter(m=>l101Age(m)<L101_TTL)}
+function l101Inbox(){const me=l101Me();return l101Live().filter(m=>m.de!==me)}
+function l101Sent(){const me=l101Me();return l101Live().filter(m=>m.de===me)}
+function l101Unread(){const s=l101Seen();return l101Inbox().filter(m=>m.id>s).length}
+function l101Left(m){const s=Math.max(0,Math.ceil((L101_TTL-l101Age(m))/1000));return s>=60?Math.ceil(s/60)+" min":s+" s"}
+function l101Hora(iso){try{const d=new Date(iso);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}catch(e){return ""}}
+function l101Nick(uid){const p=L101.pl.find(x=>x.user_id===uid);return p?p.nick:"Jogador"}
+
+/* ---------- rede ---------- */
+async function l101Load(){
+ if(L101.fetching)return;const s0=l43Sess();if(!s0)return;L101.fetching=1;L101.t=Date.now();
+ try{const s=await l43Tok();if(!s)return;
+  const since=new Date(Date.now()-L101_TTL-60000).toISOString();
+  const r=await l43Fetch("/rest/v1/chat_msg?select=id,de,de_nick,para,texto,at&at=gt."+encodeURIComponent(since)+"&order=id.desc&limit=80",{tok:s.at})||[];
+  L101.msgs=r;L101.err="";L101.t=Date.now();
+  const me=s.uid,seen=l101Seen();
+  r.slice().reverse().forEach(m=>{if(m.de!==me&&m.id>seen&&!L101.shown[m.id]){L101.shown[m.id]=1;if(l101Age(m)<L101_TTL)L101.pop.push(m)}});
+  L101.first=0;l101Pop()}
+ catch(e){L101.err=e.message||"Erro no chat."}
+ finally{L101.fetching=0;try{if(V==="chat"||V==="ini")R()}catch(e){}}}
+async function l101Players(force){
+ if(!force&&L101.pl.length&&Date.now()-L101.plT<120000)return;
+ try{L101.pl=(await l43Fetch("/rest/v1/ranking?select=user_id,nick,lv&order=updated_at.desc&limit=300")||[]).filter(p=>p&&p.user_id&&p.nick);L101.plT=Date.now()}
+ catch(e){L101.err=e.message||"Erro ao buscar jogadores."}}
+
+/* ---------- mensagem no centro da tela ---------- */
+function l101Pop(){
+ let o=document.getElementById("l101-pop");const m=L101.pop[0];
+ if(!m){if(o)o.remove();return}
+ if(!o){o=document.createElement("div");o.id="l101-pop";document.body.appendChild(o)}
+ const todos=!m.para,mais=L101.pop.length-1;
+ o.innerHTML=`<div class="l101-pbox" role="dialog" aria-label="Mensagem recebida">
+  <button class="l101-px" data-a="l101PopClose" aria-label="Fechar">✖</button>
+  <div class="l101-ph">📬 <b>Mensagem ${todos?"para todos":"para você"}</b></div>
+  <div class="l101-pfrom">De <b>${esc(m.de_nick||"Jogador")}</b> · ${l101Hora(m.at)}</div>
+  <div class="l101-ptx">${esc(m.texto)}</div>
+  <small class="l101-pnote">Fica no Correio por mais ${l101Left(m)}.${mais>0?` · mais ${mais} na fila`:""}</small>
+  <div class="l101-pbt"><button class="s2" data-a="l101Reply" data-p="${m.id}">↩️ Responder</button><button class="y" data-a="l101PopClose">✖ Fechar</button></div></div>`}
+A.l101PopClose=function(){const m=L101.pop.shift();if(m)l101SetSeen(m.id);l101Pop()};
+A.l101Reply=function(id){const m=L101.msgs.find(x=>x.id==id);L101.pop=[];l101Pop();
+ if(m){l101SetSeen(m.id);L101.para=m.de;L101.paraNick=m.de_nick||"Jogador"}L101.tab="esc";L101.pick=0;A.go("chat");
+ setTimeout(()=>{try{const t=document.getElementById("l101-tx");if(t)t.focus()}catch(e){}},80)};
+
+/* ---------- ações ---------- */
+A.l101Tab=function(t){L101.tab=t==="cor"?"cor":"esc";L101.pick=0;
+ if(L101.tab==="cor"){const ib=l101Inbox();if(ib.length)l101SetSeen(Math.max(...ib.map(m=>m.id)))}
+ return l101Load()};
+A.l101Pick=async function(){L101.pick=1;L101.q="";await l101Players()};
+A.l101PickBack=function(){L101.pick=0};
+A.l101Find=async function(){const q=await uiPrompt("Procurar jogador pelo nome",L101.q||"");if(q===null)return;L101.q=String(q).trim().slice(0,24)};
+A.l101Set=function(uid){if(!uid||uid==="all"){L101.para=null;L101.paraNick="Todos os jogadores"}else{L101.para=uid;L101.paraNick=l101Nick(uid)}L101.pick=0};
+A.l101Send=async function(){
+ if(L101.busy)return;const t=String(L101.draft||"").trim();
+ if(!l101Me())return toast("Entre na conta para usar o chat.");
+ if(!t)return toast("✏️ Escreva uma mensagem primeiro.");
+ L101.busy=1;
+ try{const s=await l43Tok();if(!s)throw new Error("Entre na conta para usar o chat.");
+  await l43Fetch("/rest/v1/rpc/chat_enviar",{m:"POST",tok:s.at,b:{p_para:L101.para,p_texto:t.slice(0,300)}});
+  L101.draft="";toast("✉️ Mensagem enviada para "+L101.paraNick+".");await l101Load()}
+ catch(e){toast("⚠️ "+(String(e.message||"Erro").replace(/^Erro da nuvem: /,"")))}
+ finally{L101.busy=0}};
+A.l101Refresh=function(){return l101Load()};
+A.l101Login=function(){A.go("sys")};
+A.l101Back=function(){A.homeGo?A.homeGo("ini"):A.go("ini")};
+window.l101Typ=function(el){L101.draft=el.value.slice(0,300);const c=document.getElementById("l101-cnt");if(c)c.textContent=L101.draft.length+"/300"};
+
+/* ---------- tela ---------- */
+function l101Msg(m,me){const minha=m.de===me,para=m.para?(minha?l101Nick(m.para):"você"):"todos";
+ return `<div class="l101-m${minha?" eu":""}${!minha&&m.id>l101Seen()?" novo":""}"><div class="l101-mh"><b>${minha?"Você":esc(m.de_nick||"Jogador")}</b><span>→ ${esc(para)}</span><small>${l101Hora(m.at)} · some em ${l101Left(m)}</small></div><p>${esc(m.texto)}</p>${!minha?`<button class="s2 l101-rp" data-a="l101Reply" data-p="${m.id}">↩️ Responder</button>`:""}</div>`}
+VW.chat=function(){
+ const me=l101Me(),un=l101Unread();
+ if(me&&!L101.fetching&&Date.now()-L101.t>15000)setTimeout(l101Load,0);
+ if(me&&L101.pick&&!L101.pl.length&&Date.now()-L101.plT>15000){L101.plT=Date.now();setTimeout(()=>l101Players(1).then(()=>{try{R()}catch(e){}}),0)}
+ const head=`<div class="card l101-top"><div class="l101-th"><span>💬</span><div><b>Chat global</b><small>Mande uma mensagem para um jogador ou para todos. Ela aparece no centro da tela dele e fica no Correio por 5 minutos.</small></div><button class="l101-close" data-a="l101Back" aria-label="Fechar o chat">✖</button></div>
+  <div class="l101-tabs"><button class="${L101.tab==="esc"?"on":""}" data-a="l101Tab" data-p="esc">✏️ Escrever</button><button class="${L101.tab==="cor"?"on":""}" data-a="l101Tab" data-p="cor">📬 Correio${un?` <em>${un}</em>`:""}</button></div></div>`;
+ const foot=`<div class="l101-foot">${B("✖ Fechar chat","l101Back","","s2")}</div>`;
+ if(!me)return head+`<div class="card"><p>🔒 O chat é só para quem tem conta online.</p>${B("☁️ Criar conta ou entrar","l101Login","","y")}</div>`+foot;
+ if(L101.tab==="cor"){const ib=l101Inbox(),sn=l101Sent();
+  return head+`<div class="card l101-cor pcfull"><div class="l101-ch"><b>📥 Recebidas · ${ib.length}</b>${B(L101.fetching?"…":"🔄 Atualizar","l101Refresh","","s2")}</div>
+   ${ib.length?ib.map(m=>l101Msg(m,me)).join(""):'<p class="rpg-hint">Nenhuma mensagem agora. As mensagens somem 5 minutos depois de enviadas.</p>'}
+   ${sn.length?`<div class="l101-ch"><b>📤 Enviadas · ${sn.length}</b></div>${sn.map(m=>l101Msg(m,me)).join("")}`:""}
+   ${L101.err?`<p class="l101-err">⚠️ ${esc(L101.err)}</p>`:""}</div>`+foot}
+ if(L101.pick){const q=String(L101.q||"").toLowerCase();const ls=L101.pl.filter(p=>p.user_id!==me&&(!q||String(p.nick).toLowerCase().includes(q)));
+  return head+`<div class="card l101-pk pcfull"><div class="l101-ch"><b>👥 Para quem?</b>${B("⬅ Voltar","l101PickBack","","s2")}</div>
+   <div class="l101-sr">${B(L101.q?"🔎 “"+L101.q+"”":"🔎 Procurar jogador","l101Find","","s2")}</div>
+   <button class="l101-pl all${!L101.para?" on":""}" data-a="l101Set" data-p="all"><span>📢</span><b>Todos os jogadores</b><small>todo mundo recebe</small></button>
+   ${ls.map(p=>`<button class="l101-pl${L101.para===p.user_id?" on":""}" data-a="l101Set" data-p="${esc(p.user_id)}"><span>👤</span><b>${esc(p.nick)}</b><small>nível ${p.lv|0}</small></button>`).join("")||'<p class="rpg-hint">Nenhum jogador encontrado.</p>'}
+   ${L101.err?`<p class="l101-err">⚠️ ${esc(L101.err)}</p>`:""}</div>`+foot}
+ return head+`<div class="card l101-esc"><label class="l101-lb">Para</label>
+   <button class="l101-to" data-a="l101Pick"><span>${L101.para?"👤":"📢"}</span><b>${esc(L101.paraNick)}</b><small>trocar ›</small></button>
+   <label class="l101-lb" for="l101-tx">Mensagem</label>
+   <textarea id="l101-tx" class="l101-tx" maxlength="300" rows="4" placeholder="Digite sua mensagem…" oninput="l101Typ(this)">${esc(L101.draft)}</textarea>
+   <div class="l101-row"><small id="l101-cnt">${String(L101.draft).length}/300</small>${B(L101.busy?"Enviando…":"✉️ Enviar","l101Send","","y")}</div>
+   <p class="rpg-hint">A mensagem aparece na hora no centro da tela de quem recebe e fica no Correio por 5 minutos reais.</p>
+   ${L101.err?`<p class="l101-err">⚠️ ${esc(L101.err)}</p>`:""}</div>`+foot};
+
+/* ---------- Início: cartão Chat + aviso de Correio ---------- */
+try{const g=HOME_GROUPS.find(x=>x.id==="pers");if(g&&!g.cards.some(c=>c[0]==="chat")){const i=g.cards.findIndex(c=>c[0]==="rko");g.cards.splice(i>=0?i+1:g.cards.length,0,["chat","💬","Chat","Mensagens entre jogadores e Correio"])}HOME_PARENT.chat="pers";HOME_TITLES.chat=["💬","Chat"]}catch(e){console.error("L101",e)}
+{const _b=homeBadge;homeBadge=function(k){if(k==="chat"){const n=l101Unread();if(n)return String(n)}return _b.apply(this,arguments)}}
+{const _i=VW.ini;VW.ini=function(){let h=_i.apply(this,arguments);try{
+ const n=l101Unread();
+ if(n)h=h.replace(/(<button class="s2" data-a="homeGo" data-p="chat">)([\s\S]*?)(<\/button>)/,`$1$2<em class="l101-bd">${n>9?"9+":n}</em>$3`);
+ if(n){const card=`<div class="card l101-ini"><button class="l101-inib" data-a="l101OpenCor"><span>📬</span><b>Você tem ${n} mensage${n>1?"ns":"m"} no Correio</b><small>abrir ›</small></button></div>`;
+  const k=h.indexOf('<div class="card l8 l8-alert">');h=k>=0?h.slice(0,k)+card+h.slice(k):card+h}
+}catch(e){}return h}}
+A.l101OpenCor=function(){L101.tab="cor";L101.pick=0;const ib=l101Inbox();if(ib.length)l101SetSeen(Math.max(...ib.map(m=>m.id)));A.go("chat");return l101Load()};
+{const _g=A.go;A.go=function(v){const r=_g.apply(this,arguments);try{if(v==="chat"){l101Load();l101Players()}}catch(e){}return r}}
+
+/* confere mensagens novas: a cada 15 s com a aba aberta (só com conta) */
+setInterval(()=>{try{if(!document.hidden&&l43Sess())l101Load();const p=document.querySelector("#l101-pop .l101-pnote");if(p&&L101.pop[0])l101Pop()}catch(e){}},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&l43Sess())l101Load()});
+setTimeout(()=>{try{if(l43Sess()){l101Load();l101Players()}}catch(e){}},4000);
+
+try{L81_LOG.unshift(["Lote 101","11/12/2026","Chat global e Correio",`CHAT GLOBAL
+- Novo botão 💬 Chat no Início (ao lado do Ranking online).
+- Escolha para quem mandar: um jogador da lista (dá para procurar pelo nome) ou "Todos os jogadores".
+- Digite a mensagem (até 300 letras) e toque em Enviar.
+- Quem recebe vê a mensagem na hora, no centro da tela, com os botões Responder e Fechar.
+- O chat tem botão de fechar (✖ no canto e "Fechar chat" embaixo).
+
+CORREIO
+- A aba Correio guarda as mensagens recebidas e as que você enviou.
+- Cada mensagem fica salva por 5 minutos reais e depois some sozinha.
+- Mensagens novas aparecem com um número no botão Chat e um aviso no Início.
+- O chat é só para quem tem conta online.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
