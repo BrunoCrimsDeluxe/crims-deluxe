@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v103</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v104</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4573,6 +4573,97 @@ body.pc .l98-bkg{grid-template-columns:1fr 1fr;align-items:start}body.pc .l98-bk
 .l103-ag .l74-cws .rpg-hint{max-width:none}
 @media(min-width:900px){.l103-sys .l35-sk{grid-template-columns:repeat(4,1fr)!important}}
 .l103-ag .l74-cws>.rpg-hint{grid-column:1/-1}
+/* ===== Lote 104 ===== */
+/* Estação CPR */
+.l75-shop.cpr .l75-shw.l104-cpr{width:min(1180px,100%)}
+.l104-ck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.l104-ck>div{background:#0b1622cc;border:1px solid #2c4a5e;border-radius:10px;padding:7px 10px}
+.l104-ck small{display:block;font-size:10px;color:#8fb3c9;text-transform:uppercase;letter-spacing:.06em}.l104-ck b{color:#7dff5a;font-size:15px}
+.l104-cw{display:grid;grid-template-columns:1fr;gap:10px}
+.l104-img{order:-1;background:#030812;position:relative;border-radius:14px;overflow:hidden;border:1px solid #2c4a5e;box-shadow:0 0 30px #7dff5a22 inset}
+.l104-svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.l104-rot{animation:l104r 3s linear infinite}
+@keyframes l104r{to{stroke-dashoffset:-160}}
+.l104-bl{animation:l104b 1.2s ease-in-out infinite alternate}@keyframes l104b{from{opacity:.2}to{opacity:1}}
+.l104-buff{position:absolute;left:8px;right:8px;bottom:8px;background:#04121dd9;border:1px solid #7dff5a66;border-radius:10px;padding:6px 9px;font-size:11.5px;color:#d7ffe0;text-align:center}
+.l104-buff b{color:#7dff5a}
+.l104-side{display:flex;flex-direction:column;gap:8px;background:#08121cb3;border:1px solid #2c4a5e;border-radius:14px;padding:10px}
+.l104-side h4{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7dff5a}
+.l104-cr{display:grid;grid-template-columns:44px 1fr;gap:6px 10px;align-items:center;background:#0e1d2b;border:1px solid #23394c;border-radius:11px;padding:8px}
+.l104-cr>svg,.l104-cr>span:first-child,.l104-cr>div:first-child{width:44px;height:auto}
+.l104-ci b{display:block;font-size:13.5px}.l104-ci small{font-size:11px;color:#9fb6c8}.l104-ci em{font-style:normal;color:#7dff5a;font-weight:800}.l104-ci i{font-style:normal;color:#ffd76a;font-weight:800}
+.l104-cb{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:5px}.l104-cb button{margin:0;padding:7px 4px;font-size:11.5px}
+.l104-all{display:flex;flex-direction:column;gap:6px;margin-top:auto}.l104-all button{margin:0}.l104-all small{font-size:11px;color:#9fb6c8}
+@media(min-width:900px){.l104-cw{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}.l104-img{order:0}.l104-svg{height:100%;object-fit:cover;aspect-ratio:auto;min-height:340px}}
+body.pc .l104-cpr .l75-shb{max-width:1500px;margin:0 auto;width:100%}
+
+/* Banco: Depósito e Saque dentro do saldo */
+.bank-hero.l104-hero{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+.l104-sal{min-width:0}
+.l104-op{background:#0a1626b3;border:1px solid #2f4d6d;border-radius:11px;padding:8px 9px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.l104-op.dep{border-color:#2f7d66}.l104-op.saq{border-color:#3a5f9a}
+.l104-op>b{font-size:12.5px;color:#ffd76a;letter-spacing:.02em}
+.l104-ob{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.l104-ob button{margin:0!important;padding:6px 5px!important;font-size:11px!important;line-height:1.2;white-space:normal;min-height:30px;width:100%}
+@media(min-width:700px){.bank-hero.l104-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}.l104-sal{align-self:center}}
+
+/* Admin CCoin */
+.l104-ccb{border-color:#3fbf7f!important}
+
+/* Loja VIP */
+.l103-it.l104-vip{border-color:#b48cff;background:linear-gradient(180deg,#221a36,#14111f)}
+.l103-it.l104-vip button{width:100%}
+
+/* História */
+.l104-ht{display:flex;flex-direction:column;gap:10px;background:radial-gradient(120% 140% at 0 0,#3a2a10,#141018 60%);border:1px solid #c9a24a}
+.l104-htl small{color:#ffd76a;letter-spacing:.12em;font-size:10.5px}.l104-htl>b{display:block;font:700 20px Georgia,serif;color:#fff1cf;margin:2px 0 4px}.l104-htl p{margin:0;font-size:12.5px;color:#d9c9a4}
+.l104-hring{--p:0;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#16121c 78%,transparent 80%),conic-gradient(#ffd76a calc(var(--p)*1%),#3a3346 0)}
+.l104-hring b{font-size:18px;color:#ffd76a}.l104-hring small{font-size:10px;color:#bba}
+.l104-htrow{display:flex;gap:12px;align-items:center}.l104-htl{flex:1;min-width:0}.l104-hring{flex:0 0 86px}
+.l104-hk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.l104-hk>div{background:#00000040;border:1px solid #5a4a2a;border-radius:10px;padding:6px 10px}.l104-hk small{display:block;font-size:10.5px;color:#bba98a}.l104-hk b{font-size:15px}
+.l104-hdone{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:linear-gradient(90deg,#1d3a1d,#122012);border:1px solid #7dff5a;animation:l104pop .5s ease}
+.l104-hdone b{flex-basis:100%;color:#b8ffb0}.l104-hdone span{background:#0008;border-radius:20px;padding:3px 10px;font-size:12px;color:#eaffea}
+@keyframes l104pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.l104-hcur{display:grid;grid-template-columns:1fr;gap:12px;background:linear-gradient(160deg,#1b1626,#0f0c15);border:1px solid #6b5a9a}
+.l104-hart{font-size:54px;line-height:1;width:84px;height:84px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle,#3a2d5a,#17121f);border:1px solid #8a72c9;box-shadow:0 0 24px #8a5cff40}
+.l104-hcb small{color:#b9a3ff;letter-spacing:.1em;font-size:10.5px}.l104-hcb>b{display:block;font:700 22px Georgia,serif;color:#f4ecff;margin:2px 0 6px}.l104-hcb p{margin:0 0 10px;color:#cfc6e0;font-size:13px}
+.l104-hobj{display:flex;gap:10px;align-items:flex-start;background:#00000045;border:1px solid #4a3f66;border-radius:12px;padding:9px 11px}.l104-hobj>span{font-size:22px}
+.l104-hobj>div{flex:1;min-width:0}.l104-hobj small{display:block;font-size:10.5px;color:#a99cc9}.l104-hobj b{display:block;font-size:14px;margin-bottom:5px}
+.l104-hobj i{display:block;height:8px;border-radius:6px;background:#2a2340;overflow:hidden}.l104-hobj i em{display:block;height:100%;background:linear-gradient(90deg,#8a5cff,#ffd76a)}
+.l104-hobj.ok{border-color:#7dff5a}.l104-hobj.ok i em{background:#7dff5a}
+.l104-hpz{background:#0d0a14;border:1px solid #c9a24a66;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.l104-hpz>small{color:#ffd76a;letter-spacing:.12em;font-size:10.5px}
+.l104-pz{display:grid;grid-template-columns:1fr 1fr;gap:6px}.l104-pz span{display:flex;gap:6px;align-items:center;background:#1a1522;border:1px solid #3a3050;border-radius:10px;padding:7px 9px;font-size:16px}
+.l104-pz span b{font-size:13px;color:#fff1cf}.l104-pz span.it{grid-column:1/-1;border-color:#c9a24a;background:#2a2010}
+.l104-hgo{margin:0!important;width:100%;font-size:15px!important;padding:12px!important}
+.l104-hcur.fim{grid-template-columns:auto 1fr;align-items:center;border-color:#ffd76a}.l104-hcur.fim b{display:block;font:700 20px Georgia,serif;color:#ffd76a}
+@media(min-width:900px){.l104-hcur{grid-template-columns:auto minmax(0,1fr) minmax(260px,340px);align-items:start}}
+.l104-hg{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:700px){.l104-hg{grid-template-columns:repeat(2,1fr)}}@media(min-width:1300px){.l104-hg{grid-template-columns:repeat(4,1fr)}}
+.l104-hc{display:grid;grid-template-columns:30px 1fr;gap:0 8px;align-items:center;background:#12101a;border:1px solid #2b2638;border-radius:10px;padding:7px 9px}
+.l104-hc>span{grid-row:1/4;font-size:20px;text-align:center}.l104-hc b{font-size:12.5px}.l104-hc small{font-size:11px;color:#9a93ad}.l104-hc em{font-style:normal;font-size:11px;color:#ffd76a}
+.l104-hc.ok{border-color:#2f6b3a;opacity:.85}.l104-hc.ok>span{color:#7dff5a}.l104-hc.now{border-color:#ffd76a;box-shadow:0 0 12px #ffd76a30}.l104-hc.lock{opacity:.55}
+
+/* Jogadores online */
+.l104-jh{display:flex;gap:12px;align-items:center}.l104-jh>span{font-size:30px}.l104-jh>div{flex:1}.l104-jh b{display:block;font-size:17px}.l104-jh small{font-size:12px;color:#a9b4c4}
+.l104-live{font-style:normal;font-size:11px;font-weight:800;color:#7dff5a;animation:l104b 1s ease-in-out infinite alternate;white-space:nowrap}
+.l104-jc{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.l104-jc small{color:#8a96a8;font-size:11px}
+.l104-pg{display:grid;grid-template-columns:1fr;gap:6px}@media(min-width:900px){.l104-pg{grid-template-columns:repeat(3,1fr)}}
+.l104-pl{display:grid!important;grid-template-columns:40px 1fr auto;grid-template-rows:auto auto;gap:0 10px;align-items:center;text-align:left;margin:0!important;padding:8px 10px!important;background:#111b29!important;border:1px solid #2a3b52!important;border-radius:12px!important;color:#e8eef5!important;width:100%}
+.l104-pl .l104-av{grid-row:1/3}.l104-pl b{font-size:14px}.l104-pl b em{font-style:normal;color:#7dff5a;font-size:11px}.l104-pl small{grid-column:2;font-size:11px;color:#94a3b8}.l104-pm{grid-row:1/3;grid-column:3;font-size:12px;color:#ffd76a;font-weight:700}
+.l104-pl.eu{border-color:#3fbf7f!important}
+.l104-av{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;background:linear-gradient(135deg,#3a5f9a,#1b2b45);color:#fff}
+.l104-av i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#2fe06b;border:2px solid #0b111b}.l104-av i.off{background:#777}
+.l104-av.big{width:60px;height:60px;font-size:26px}.l104-av.big i{width:15px;height:15px}
+.l104-pfh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.l104-pfh>div{flex:1;min-width:0}.l104-pfh b{display:block;font:700 20px Georgia,serif}.l104-pfh small{font-size:12px;color:#9fb0c4}.l104-pfh button{margin:0}
+.l104-xp{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#0d1622;border:1px solid #2a3b52;border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.l104-xp small{display:block;font-size:10.5px;color:#8fa3ba}.l104-xp b{font-size:24px;color:#ffd76a}
+.l104-xb i{display:block;height:9px;border-radius:6px;background:#1d2a3c;overflow:hidden;margin-top:4px}.l104-xb i em{display:block;height:100%;background:linear-gradient(90deg,#3a8dff,#7dff5a)}
+.l104-kg{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(min-width:900px){.l104-kg{grid-template-columns:repeat(4,1fr)}}
+.l104-kv{display:grid;grid-template-columns:26px 1fr;gap:0 6px;align-items:center;background:#111b29;border:1px solid #23344a;border-radius:10px;padding:7px 9px}
+.l104-kv>span{grid-row:1/3;font-size:18px}.l104-kv small{font-size:10.5px;color:#8fa3ba}.l104-kv b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l104-kv.gd b{color:#ffd76a}
+body.pc .l104-svg{min-height:600px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14261,7 +14352,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v103"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v104"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -19152,6 +19243,202 @@ OUTROS
 - Vender um carro devolve 65% do valor.
 - Gestão do País tem uma aba Eleições só (dentro de Política).
 - Sistema e Meu Aeroporto com layout novo.`])}catch(e){}
+
+/* ============================================================================
+   LOTE 104 · 2026-12-11
+   Loja: armas e coletes mais caros só em CCoin (₵10 a ₵100).
+   Admin: adicionar ou remover CCoin.
+   Início › Jogadores: quem está online agora (atualiza a cada 2 s) e a ficha de cada um.
+   História: layout novo e prêmios muito maiores (dinheiro, XP, respeito, itens e renda permanente).
+   Banco: Depósito e Saque dentro do cartão do saldo.
+   Estação CPR: paga 🔬40 por barra de urânio, compra ouro e platina, não compra urânio bruto,
+   2 visitas por dia (depois 2 dias de espera), restaura o personagem e dá 10 XP; layout novo.
+   Câmbio: 500 mil de ciência = ₵1. Loja de barras: ouro, platina e urânio mais baratos.
+   ============================================================================ */
+
+/* =================== 1. CÂMBIO E LOJA DE BARRAS =================== */
+try{const r=L82_RT.find(x=>x[0]==="sci");if(r)r[3]=500000}catch(e){console.error("L104 cambio",e)}
+const L104_BAR={au:10,pt:16,u:20};/* novo valor de venda (a loja vende por 1,6×) */
+try{L75_O.forEach(o=>{if(L104_BAR[o[0]]!=null)o[4]=L104_BAR[o[0]]})}catch(e){console.error("L104 barras",e)}
+
+/* =================== 2. ESTAÇÃO CPR =================== */
+const L104_CPR=[["u","Urânio",40,"☢️"],["au","Ouro",20,"🥇"],["pt","Platina",30,"💎"]];/* ciência por barra */
+const L104_VIS=2,L104_WAIT=2;
+try{const m=L40_MS.find(x=>x[0]==="cpr");if(m)m[3]="Voe até a Estação CPR e atraque (chegue a menos de 300 km). A estação compra barras de urânio, ouro e platina por ciência."}catch(e){}
+function l104Cv(){const G=L75();const c=G.cv=G.cv&&typeof G.cv==="object"?G.cv:{};c.d=c.d|0;c.n=c.n|0;c.lock=c.lock|0;return c}
+function l104CprLocked(){return S.day<l104Cv().lock}
+function l104CprLeft(){const c=l104Cv();if(l104CprLocked())return 0;return c.d===S.day?Math.max(0,L104_VIS-c.n):L104_VIS}
+function l104Own(k){const G=L75();return Math.max(0,(G.bar[k]|0)-(G.bb[k]|0))}
+function l104Restore(){S.hu=100;S.th=100;S.en=100;S.hp=100;try{S.stamina=100+Math.max(0,Number(S.staminaLevel)||0)*5}catch(e){}
+ try{L7().stress=0}catch(e){}try{gymSt().fat=0}catch(e){}gain(10)}
+function l104Visit(){/* conta 1 visita; devolve false se a estação está fechada para o jogador */
+ const c=l104Cv();if(l104CprLocked())return false;if(c.d!==S.day){c.d=S.day;c.n=0}c.n++;if(c.n>=L104_VIS)c.lock=S.day+L104_WAIT;l104Restore();
+ try{l75Log(`🛸 Visita à Estação CPR (${c.n}/${L104_VIS} hoje): fome, sede, estresse, cansaço, energia e vida restaurados · +10 XP.`)}catch(e){}return true}
+{const _o=l75ShopOpen;l75ShopOpen=function(mode){if(mode==="cpr"){try{const G=typeof L40LN!=="undefined"?L40LN:null;
+  if(G&&!G.l104v){if(!l104Visit()){if(!G.l104x){G.l104x=1;try{l40Msg(`🚫 Estação CPR fechada para você até o dia ${l104Cv().lock}.`)}catch(e){}}toast(`🚫 A Estação CPR só recebe você de novo no dia ${l104Cv().lock} (2 visitas por dia, depois 2 dias de espera).`);return null}G.l104v=1;G.l104new=1}
+  else if(!G&&l104CprLocked()){toast(`🚫 Estação CPR fechada até o dia ${l104Cv().lock}.`);return null}}catch(e){console.error("L104 cpr",e)}}
+ return _o.apply(this,arguments)}}
+A.l75Cpr=function(p){const [k,q]=String(p).split("|"),o=L104_CPR.find(x=>x[0]===k);if(!o)return;const G=L75(),own=l104Own(k);const n=q==="all"?own:Math.min(+q||0,own);if(n<1)return;
+ G.bar[k]-=n;const v=n*o[2];l75SciAdd(v);G.st.cpr+=v;try{l75Log(`🛸 Estação CPR: vendeu ${n} barra(s) de ${o[1]} por 🔬 ${l75N(v)}.`)}catch(e){}toast(`🛸 ${n} barra${n>1?"s":""} de ${o[1]}: +🔬 ${l75N(v)}`)};
+A.l104CprAll=function(){const G=L75();let v=0,n=0;L104_CPR.forEach(o=>{const q=l104Own(o[0]);if(q){G.bar[o[0]]-=q;v+=q*o[2];n+=q}});if(!n)return;l75SciAdd(v);G.st.cpr+=v;toast(`🛸 ${n} barras vendidas na Estação: +🔬 ${l75N(v)}`)};
+function l104StationSvg(){/* ilustração da estação */
+ let st="";for(let i=0;i<60;i++){const x=(i*73)%400,y=(i*151)%300,r=(i%5===0)?1.6:.8;st+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`}
+ return `<svg class="l104-svg" viewBox="0 0 400 300" role="img" aria-label="Estação CPR em órbita"><defs>
+ <radialGradient id="l104pl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#5fa8ff"/><stop offset=".55" stop-color="#1d4f9a"/><stop offset="1" stop-color="#071a33"/></radialGradient>
+ <linearGradient id="l104m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8eef5"/><stop offset="1" stop-color="#7b8796"/></linearGradient>
+ <linearGradient id="l104s" x1="0" x2="1"><stop offset="0" stop-color="#1b3f8c"/><stop offset="1" stop-color="#3f7fe0"/></linearGradient>
+ <radialGradient id="l104g" r=".5"><stop offset="0" stop-color="#7dff5a" stop-opacity=".9"/><stop offset="1" stop-color="#7dff5a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="300" fill="#030812"/>${st}
+ <circle cx="330" cy="330" r="190" fill="url(#l104pl)"/><path d="M150 300 Q260 150 400 170" stroke="#9fd0ff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+ <g><ellipse cx="200" cy="140" rx="120" ry="34" fill="none" stroke="url(#l104m)" stroke-width="9"/><ellipse class="l104-rot" cx="200" cy="140" rx="120" ry="34" fill="none" stroke="#2a323c" stroke-width="2" stroke-dasharray="6 10"/></g>
+ <rect x="40" y="128" width="78" height="24" fill="url(#l104s)" stroke="#9fc3ff" stroke-width="1"/><rect x="282" y="128" width="78" height="24" fill="url(#l104s)" stroke="#9fc3ff" stroke-width="1"/>
+ <path d="M40 140h78M282 140h78M60 128v24M80 128v24M100 128v24M302 128v24M322 128v24M342 128v24" stroke="#9fc3ff" stroke-opacity=".5"/>
+ <rect x="118" y="136" width="164" height="8" fill="#8a96a5"/>
+ <rect x="170" y="100" width="60" height="80" rx="12" fill="url(#l104m)" stroke="#2a323c" stroke-width="2"/>
+ <rect x="182" y="112" width="36" height="10" rx="3" fill="#0b1a2c"/><circle cx="190" cy="117" r="2" fill="#7dff5a"/><circle cx="200" cy="117" r="2" fill="#ffd76a"/><circle cx="210" cy="117" r="2" fill="#ff7a7a"/>
+ <text x="200" y="152" text-anchor="middle" font-size="16" font-weight="900" fill="#1a2532" font-family="sans-serif">CPR</text>
+ <rect x="194" y="70" width="12" height="30" fill="#8a96a5"/><circle cx="200" cy="66" r="8" fill="#d9e2ec" stroke="#2a323c"/>
+ <circle cx="200" cy="200" r="22" fill="url(#l104g)"/><rect x="192" y="180" width="16" height="14" fill="#5b6675"/>
+ <circle class="l104-bl" cx="120" cy="140" r="3" fill="#ff5a5a"/><circle class="l104-bl" cx="280" cy="140" r="3" fill="#5aff7a"/></svg>`}
+function l104CprRow(o){const G=L75(),own=l104Own(o[0]),buy=G.bb[o[0]]|0;return `<div class="l104-cr">${l75Ingot(o[0])}<div class="l104-ci"><b>${o[3]} Barra de ${o[1]}</b><small>Pagamos <em>🔬 ${o[2]}</em> · você tem <i>${l75N(own)}</i>${buy?` (+${l75N(buy)} compradas, não aceitas)`:""}</small></div>
+ <div class="l104-cb">${B("Vender 1","l75Cpr",o[0]+"|1","y",own<1)}${B("Vender 10","l75Cpr",o[0]+"|10","y",own<10)}${B("Todas · 🔬 "+l75N(own*o[2]),"l75Cpr",o[0]+"|all","g",own<1)}</div></div>`}
+function l104CprHtml(){const G=L75(),c=l104Cv(),sci=l75Sci(),tot=L104_CPR.reduce((a,o)=>a+l104Own(o[0])*o[2],0);
+ const vis=c.d===S.day?c.n:0,lk=c.lock>S.day?`Próxima visita liberada no dia ${c.lock}`:`${l104CprLeft()} visita(s) restante(s) hoje`;
+ const body=`<div class="l104-ck"><div><small>Sua ciência</small><b>🔬 ${l75N(sci)}</b></div><div><small>Visitas hoje</small><b>${vis}/${L104_VIS}</b></div><div><small>Total recebido aqui</small><b>🔬 ${l75N(G.st.cpr)}</b></div></div>
+ <div class="l104-cw"><div class="l104-side l104-l"><h4>☢️ A Estação compra</h4>${l104CprRow(L104_CPR[0])}${l104CprRow(L104_CPR[1])}</div>
+  <div class="l104-img">${l104StationSvg()}<div class="l104-buff">🩺 Fome, sede, estresse, cansaço, energia e vida restaurados · <b>+10 XP</b></div></div>
+  <div class="l104-side l104-r"><h4>💎 Metais preciosos</h4>${l104CprRow(L104_CPR[2])}<div class="l104-all">${B("💰 Vender tudo · 🔬 "+l75N(tot),"l104CprAll","","y",tot<1)}<small>${lk}. Depois de 2 visitas no mesmo dia, a estação só recebe você 2 dias depois.</small></div></div></div>
+ <p class="rpg-hint">Urânio bruto não é mais comprado aqui: refine antes. Barras compradas na loja da refinaria não são aceitas.</p>`;
+ return `<div class="l75-shw l104-cpr"><div class="l75-shtop"><button class="r l75-back l75-leave" data-a="l75Leave">🚪 Sair da Estação</button><b>🛸 Estação CPR</b></div><div class="l75-shb">${body}</div></div>`}
+{const _s=l75ShopSync;l75ShopSync=function(){if(L75_SHOP&&L75_SHOP.mode==="cpr"){try{const el=L75_SHOP.el,keep=el.querySelector(".l75-shb"),sc=keep?keep.scrollTop:0;el.classList.add("l104-cprw");
+  const html=l104CprHtml();if(L75_SHOP.h===html)return;L75_SHOP.h=html;el.innerHTML=html;const nb=el.querySelector(".l75-shb");if(nb)nb.scrollTop=sc;return}catch(e){console.error("L104 cpr view",e)}}return _s.apply(this,arguments)}}
+
+/* =================== 3. BANCO: Depósito e Saque dentro do saldo =================== */
+function l104DivEnd(h,i){let d=0;const re=/<div\b|<\/div>/g;re.lastIndex=i;let m;while((m=re.exec(h))){if(m[0]==="</div>"){d--;if(d===0)return re.lastIndex}else d++}return -1}
+{const _v=VW.bco;VW.bco=function(){let h=_v.apply(this,arguments);try{
+ const iH=h.indexOf("<h3>Conta corrente</h3>");if(iH<0)return h;const iG=h.indexOf('<div class="bank-grid">',iH);if(iG<0)return h;const eG=l104DivEnd(h,iG);if(eG<0)return h;
+ const grid=h.slice(iG,eG);const prods=[];let k=grid.indexOf('<div class="bank-product">');while(k>=0){const e=l104DivEnd(grid,k);if(e<0)break;prods.push(grid.slice(k,e));k=grid.indexOf('<div class="bank-product">',e)}
+ const dep=prods.find(x=>x.indexOf("<b>Depósito</b>")>=0),saq=prods.find(x=>x.indexOf("<b>Saque</b>")>=0);if(!dep||!saq)return h;
+ const iHero=h.indexOf('<div class="bank-hero">');if(iHero<0||iHero>iH)return h;const eHero=l104DivEnd(h,iHero);
+ const conv=(x,c,ic,t)=>x.replace('<div class="bank-product">',`<div class="l104-op ${c}">`).replace(/<b>(Depósito|Saque)<\/b><small>[^<]*<\/small>/,`<b>${ic} ${t}</b><div class="l104-ob">`).replace(/<\/div>$/,"</div></div>");
+ const hero=h.slice(iHero,eHero).replace('<div class="bank-hero">','<div class="bank-hero l104-hero"><div class="l104-sal">').replace(/<\/div>$/,"</div>"+conv(dep,"dep","⬇️","Depósito")+conv(saq,"saq","⬆️","Saque")+"</div>");
+ h=h.slice(0,iHero)+hero+h.slice(eHero,iH)+h.slice(eG)}catch(e){console.error("L104 banco",e)}return h}}
+
+/* =================== 4. ADMIN: adicionar ou remover CCoin =================== */
+try{ADMIN_ACTIONS.add("l104Cc")}catch(e){}
+function l104CcNow(){try{return +L82().cc||0}catch(e){return 0}}
+A.l104Cc=async function(){
+ const raw=await uiPrompt(`Quanto CCoin adicionar? (atual: ${l82C(l104CcNow())})\nUse número negativo para remover.`,"100");if(raw==null)return;
+ let n=NaN;try{n=typeof l93Num==="function"?l93Num(raw):Number(String(raw).replace(/\./g,"").replace(",","."))}catch(e){n=Number(raw)}
+ if(!Number.isFinite(n)||n===0)return toast("Valor inválido.");if(Math.abs(n)>1e12)return toast("Valor grande demais (máximo 1 trilhão).");
+ n=Math.round(n*100)/100;if(n<0)n=-Math.min(-n,l104CcNow());if(!n)return toast("Você não tem CCoin para remover.");
+ const before=l104CcNow(),s=l43Sess();let srv=false;
+ if(s&&s.uid&&typeof l49Send==="function"){
+  try{const r0=+S.l53a||0;await l49Send(s.uid,"add","l82.cc",n,"CCoin "+(n>0?"+":"−")+Math.abs(n));
+   for(let i=0;i<20&&(+S.l53a||0)===r0;i++){await new Promise(r=>setTimeout(r,250));if(!L53_BUSY){L53_T=0;await l49Cmds()}}
+   srv=(+S.l53a||0)>r0}catch(e){srv=false}
+  if(srv&&Math.abs(l104CcNow()-(before+n))>.001&&Math.abs(l104CcNow()-before)<.001){const G=L82();G.cc=Math.max(0,before+n)}}
+ if(!srv){const G=L82();G.cc=Math.max(0,(+G.cc||0)+n)}
+ {const G=L82();if(!(G.cc>=0))G.cc=0}
+ try{log(`🛠️ Administração: CCoin ${n>0?"+":"−"}${l82C(Math.abs(n))} (agora ${l82C(l104CcNow())})${srv?" · gravado no servidor":""}.`)}catch(e){}
+ try{save()}catch(e){}
+ if(s){try{L43.paused=0;await l43Up(true)}catch(e){}}
+ toast(`🪙 CCoin: ${l82C(before)} → ${l82C(l104CcNow())}${srv?" (salvo na nuvem)":""}`);try{R(1)}catch(e){}};
+{const _v=VW.sys;VW.sys=function(){let h=_v.apply(this,arguments);try{if(h.indexOf('data-a="l104Cc"')<0)h=h.replace(/(<button[^>]*data-a="l97Sci"[^>]*>[^<]*<\/button>)/,`$1${B(`🪙 Adicionar/remover CCoin (atual: ${l82C(l104CcNow())})`,"l104Cc","","s2 l104-ccb")}`)}catch(e){}return h}}
+
+/* =================== 5. LOJA: armas e coletes VIP (só CCoin) =================== */
+const L104_VIP={snp:10,mtr:35,rpg:100,c4:10,c5:35,c6:100};
+function l104VipBtn(id,cc,on,own,t,kind){if(own)return B(on?(kind==="w"?"Equipada":"Vestido"):(kind==="w"?"Equipar":"Vestir"),"gear",kind+":"+id,"g",on);
+ return `<button class="l85-vip" data-a="l104Gear" data-p="${kind}:${id}"${l85Has(cc)?"":" disabled"}>Comprar · <b>₵ ${cc}</b> <i>VIP</i></button>`}
+l103ArmCard=function(){return `<div class="card l103-arm"><h2>🔫 Arsenal</h2><p class="rpg-hint">A arma equipada soma no seu poder e ajuda na caça. As 3 armas mais fortes são VIP: só com CCoin.</p><div class="l103-sg">${WEP.map(w=>{const own=S.w.includes(w[0]),on=S.ew===w[0],cc=L104_VIP[w[0]];return `<div class="l103-it${on?" on":""}${cc?" l104-vip":""}"><span>${L103_WIC[w[0]]||"🔫"}</span><b>${w[1]}${on?" ✓":""}</b><small>Poder <em>+${w[3]}</em></small>${cc?l104VipBtn(w[0],cc,on,own,w[1],"w"):B(own?(on?"Equipada":"Equipar"):M(w[2]),"gear","w:"+w[0],own?"g":"y",on||(!own&&S.money<w[2]))}</div>`}).join("")}</div></div>`};
+l103ColCard=function(){const c=l103Col();return `<div class="card l103-col"><h2>🛡️ Proteção</h2><p class="rpg-hint">Coletes aumentam o seu poder e o poder da sua gangue. Só um colete vale por vez. Os 3 mais fortes são VIP: só com CCoin.${c?` Usando: <b>${c[1]}</b>.`:""}</p><div class="l103-sg">${L103_COL.map(x=>{const own=S.v.includes(x[0]),on=S.ev===x[0],cc=L104_VIP[x[0]];return `<div class="l103-it${on?" on":""}${cc?" l104-vip":""}"><span>${L103_CIC[x[0]]||"🦺"}</span><b>${x[1]}${on?" ✓":""}</b><small>Poder <em>+${x[3]}</em> · gangue <em>+${Math.round(x[4]*100)}%</em></small>${cc?l104VipBtn(x[0],cc,on,own,x[1],"v"):B(own?(on?"Vestido":"Vestir"):M(x[2]),"gear","v:"+x[0],own?"g":"y",on||(!own&&S.money<x[2]))}</div>`}).join("")}</div></div>`};
+A.l104Gear=async function(p){const [t,id]=String(p).split(":"),cc=L104_VIP[id];if(!cc)return A.gear(p);const L=t==="w"?WEP:VEH,o=L.find(x=>x[0]===id),own=t==="w"?S.w:S.v;if(!o)return;
+ if(!own.includes(id)){if(!l85Has(cc))return toast(`Precisa de ${l82C(cc)} (você tem ${l82C(l104CcNow())}).`);if(!(await uiConfirm(`Comprar ${o[1]} por ${l82C(cc)}? Itens VIP não são devolvidos em CCoin.`)))return;
+  const G=L82();if(G.cc<cc)return;G.cc=Math.round((G.cc-cc)*100)/100;own.push(id);log(`💎 Comprou ${o[1]} (VIP) por ${l82C(cc)}.`);toast(`💎 ${o[1]} é seu!`)}
+ if(t==="w")S.ew=id;else S.ev=id;try{save()}catch(e){}try{R(1)}catch(e){}};
+{const _g=A.gear;A.gear=function(p){try{const [t,id]=String(p).split(":"),own=t==="w"?S.w:S.v;if(L104_VIP[id]&&!own.includes(id))return A.l104Gear(p)}catch(e){}return _g.apply(this,arguments)}}
+
+/* =================== 6. HISTÓRIA: layout e prêmios =================== */
+const L104_HM=[25e3,50e3,100e3,250e3,500e3,1e6,2e6,4e6,6e6,8e6,10e6,12e6,15e6,20e6,25e6,30e6,40e6,50e6,75e6,150e6];
+const L104_HI={4:[["v","c2"],"Colete tático"],9:[["w","fuz"],"Fuzil de assalto"],14:[["v","c5"],"Traje antibomba (VIP)"],19:[["w","rpg"],"Lança-foguetes (VIP) + Exoesqueleto (VIP)"]};
+const L104_ART=["🚌","🔫","🍺","🏪","👥","⚓","🗺️","👑","🏴","💰","💼","🤝","🎩","🏅","🏛️","🏭","🌆","📜","💎","☠️"];
+function l104HPrize(i){const base=L104_HM[i]||L104_HM[L104_HM.length-1];let m=base;try{m=Math.max(base,Math.round(nw()*(.005+.001*i)/1000)*1000)}catch(e){}
+ return {m,xp:Math.round((S.lv||1)*100*(.5+.1*i)),res:25+10*i,it:L104_HI[i]||null,inc:2}}
+function l104HBonus(){return Math.min(40,2*Math.min(S.ch|0,STORY.length))}
+{const _i=inc;inc=function(){const a=_i.apply(this,arguments);try{const b=l104HBonus();if(b&&a>0)return a*(1+b/100)}catch(e){}return a}}
+A.story=function(){const i=S.ch|0,t=STORY[i];if(!t||!t[3]())return;const P=l104HPrize(i);S.money+=P.m;gain(P.xp);S.res+=P.res;S.hp=100;S.en=100;
+ const got=[];if(P.it){const its=i===19?[["w","rpg"],["v","c6"]]:[P.it[0]];its.forEach(([k,id])=>{const own=k==="w"?S.w:S.v;if(!own.includes(id)){own.push(id);got.push(id)}})}
+ S.ch=i+1;log(`📖 ${t[0]} concluído: +${M(P.m)}, +${P.xp} XP, +${P.res} respeito${P.it?", "+P.it[1]:""} e renda +2% para sempre.`);
+ try{L104H.fx={i,P,t:Date.now()}}catch(e){}if(STORY[S.ch])log("📖 Novo capítulo: "+STORY[S.ch][0]);toast(`📖 Capítulo concluído! +${M(P.m)}`);try{save()}catch(e){}};
+const L104H={fx:null};
+function l104HProg(c){try{if(L22_PROG[c]){const [a,b]=L22_PROG[c]();return [Math.min(a,b),b]}}catch(e){}return null}
+VW.his=function(){const c=S.ch|0,n=STORY.length,pc=Math.round(Math.min(c,n)/n*100),fx=L104H.fx&&Date.now()-L104H.fx.t<8000?L104H.fx:null;
+ const top=`<div class="card l104-ht pcfull"><div class="l104-htrow"><div class="l104-htl"><small>MODO HISTÓRIA</small><b>O caminho até o topo do crime</b><p>Cada capítulo concluído dá dinheiro, XP, respeito e <b>+2% de renda para sempre</b> (até +40%). Os capítulos 5, 10, 15 e 20 ainda dão equipamentos raros.</p></div>
+  <div class="l104-hring" style="--p:${pc}"><b>${Math.min(c,n)}/${n}</b><small>capítulos</small></div></div><div class="l104-hk"><div><small>Renda extra da História</small><b class="gd">+${l104HBonus()}%</b></div><div><small>Próximo prêmio</small><b>${c<n?M(l104HPrize(c).m):"—"}</b></div></div></div>`;
+ const done=fx?`<div class="card l104-hdone pcfull"><b>🏆 ${esc(STORY[fx.i][0])} concluído!</b><span>+${M(fx.P.m)}</span><span>+${fx.P.xp} XP</span><span>+${fx.P.res} respeito</span><span>+2% renda</span>${fx.P.it?`<span>🎁 ${fx.P.it[1]}</span>`:""}</div>`:"";
+ let cur="";if(c>=n)cur=`<div class="card l104-hcur fim pcfull"><div class="l104-hart">👑</div><div><small>FIM DA HISTÓRIA</small><b>Você é o rei do crime da cidade</b><p>Todos os capítulos concluídos. Sua renda ganhou +40% para sempre. Faça prestígio para recomeçar mais forte (a História continua concluída).</p></div></div>`;
+ else{const t=STORY[c],ok=!!t[3](),P=l104HPrize(c),pr=l104HProg(c),pp=pr?clamp(Math.round(pr[0]/pr[1]*100),0,100):(ok?100:0);
+  cur=`<div class="card l104-hcur pcfull"><div class="l104-hart">${L104_ART[c]||"📖"}</div><div class="l104-hcb"><small>CAPÍTULO ${c+1} DE ${n}</small><b>${esc(t[0].replace(/^Capítulo[^·]*·\s*/,""))}</b><p>${t[1]}</p>
+   <div class="l104-hobj ${ok?"ok":""}"><span>${ok?"✅":"🎯"}</span><div><small>OBJETIVO</small><b>${t[2]}</b><i><em style="width:${pp}%"></em></i>${pr?`<small>${pr[1]>=1e5?M(pr[0])+" / "+M(pr[1]):pr[0]+" / "+pr[1]}</small>`:""}</div></div></div>
+   <div class="l104-hpz"><small>RECOMPENSA</small><div class="l104-pz"><span>💵<b>${M(P.m)}</b></span><span>⭐<b>${P.xp.toLocaleString("pt-BR")} XP</b></span><span>🎖️<b>+${P.res} respeito</b></span><span>📈<b>+2% renda</b></span>${P.it?`<span class="it">🎁<b>${P.it[1]}</b></span>`:""}</div>
+   ${B(ok?"🏆 Concluir capítulo e receber":"⏳ Objetivo pendente","story","",ok?"y l104-hgo":"s2 l104-hgo",!ok)}</div></div>`}
+ const list=`<div class="card l104-hl pcfull"><h2>📚 Capítulos</h2><div class="l104-hg">${STORY.map((t,i)=>{const st=i<c?"ok":i===c?"now":"lock",P=l104HPrize(i);return `<div class="l104-hc ${st}"><span>${i<c?"✔":i===c?(L104_ART[i]||"📖"):"🔒"}</span><b>${i+1}. ${esc(t[0].replace(/^Capítulo[^·]*·\s*/,""))}</b><small>${i<=c?esc(t[2]):"???"}</small><em>${M(L104_HM[i])}${L104_HI[i]?" + 🎁":""}</em></div>`}).join("")}</div></div>`;
+ return top+done+cur+list};
+
+/* =================== 7. INÍCIO › JOGADORES ONLINE =================== */
+const L104J={on:[],t:0,busy:0,sel:null,last:{},err:"",ping:0,first:1};
+function l104Me(){try{const s=l43Sess();return s&&s.uid?s:null}catch(e){return null}}
+function l104Data(){let w=0,p=0,tr=0,bz=0;try{w=Math.round(nw())}catch(e){}try{p=Math.round(pw())}catch(e){}try{tr=Object.keys(S.ter||{}).length}catch(e){}try{bz=Object.values(S.biz||{}).reduce((a,b)=>a+(+b||0),0)}catch(e){}
+ let where="";try{const t=HOME_TITLES[V];where=t?t[1]:(V==="ini"?"Início":"")}catch(e){}
+ return {n:Math.round(S.money||0),b:Math.round(S.bank||0),w,x:Math.round(S.xp||0),xm:(S.lv||1)*100,l:S.lv|0,r:Math.round(S.res||0),p,d:S.day|0,pr:S.pres|0,hp:Math.round(S.hp||0),en:Math.round(S.en||0),ht:Math.round(S.heat||0),
+  g:S.org?String(S.org.n||"").slice(0,30):"",gm:S.org?S.org.m|0:0,t:tr,bz,ch:S.ch|0,cr:(S.st&&S.st.cr)|0,wh:String(where).slice(0,30),cv:"v104"}}
+async function l104Ping(){const s=l104Me();if(!s||document.hidden)return;if(Date.now()-L104J.ping<4500)return;L104J.ping=Date.now();try{await l43Fetch("/rest/v1/rpc/presenca_ping",{m:"POST",tok:s.at,b:{p:l104Data()}})}catch(e){}}
+async function l104Load(){const s=l104Me();if(!s||L104J.busy)return;L104J.busy=1;try{const r=await l43Fetch("/rest/v1/jogador_on?select=user_id,nick,at,d&order=at.desc&limit=200",{tok:s.at});
+  if(Array.isArray(r)){L104J.on=r.filter(x=>x&&x.user_id);L104J.on.forEach(x=>{L104J.last[x.user_id]=x});L104J.err=""}L104J.t=Date.now()}catch(e){L104J.err="Sem conexão com o servidor."}finally{L104J.busy=0;L104J.first=0}}
+setInterval(()=>{try{l104Ping()}catch(e){}},5000);
+setInterval(async()=>{try{if(typeof V!=="undefined"&&V==="jog"&&!document.hidden&&l104Me()){await l104Load();if(V==="jog")R()}}catch(e){}},2000);
+A.l104Sel=function(p){L104J.sel=p||null;try{window.scrollTo(0,0)}catch(e){}R(1)};
+A.l104Back=function(){if(L104J.sel){L104J.sel=null;return R(1)}A.homeGo("ini")};
+function l104Ago(at){const s=Math.max(0,Math.round((Date.now()-Date.parse(at))/1000));return s<5?"agora":s+" s"}
+function l104Row(x,me){const d=x.d||{},eu=x.user_id===me;return `<button class="l104-pl${eu?" eu":""}" data-a="l104Sel" data-p="${esc(x.user_id)}"><span class="l104-av">${esc(String(x.nick||"?").slice(0,1).toUpperCase())}<i></i></span><b>${esc(x.nick||"Jogador")}${eu?" <em>(você)</em>":""}</b><small>Nível ${d.l|0}${d.g?" · "+esc(d.g):""}${d.wh?" · em "+esc(d.wh):""}</small><span class="l104-pm">${M(+d.n||0)}</span></button>`}
+function l104Info(x){const d=x.d||{},on=L104J.on.some(y=>y.user_id===x.user_id),xp=clamp(Math.round((+d.x||0)/(+d.xm||100)*100),0,100);
+ const kv=(ic,k,v,c)=>`<div class="l104-kv${c?" "+c:""}"><span>${ic}</span><small>${k}</small><b>${v}</b></div>`;
+ return `<div class="card l104-pf pcfull"><div class="l104-pfh"><span class="l104-av big">${esc(String(x.nick||"?").slice(0,1).toUpperCase())}<i class="${on?"":"off"}"></i></span><div><b>${esc(x.nick||"Jogador")}</b><small>${on?"🟢 Online agora"+(d.wh?" · em "+esc(d.wh):""):"⚪ Saiu do jogo"} · versão ${esc(d.cv||"?")}</small></div>${B("👥 Lista","l104Back","","s2")}</div>
+  <div class="l104-xp"><div><small>Nível</small><b>${d.l|0}</b></div><div class="l104-xb"><small>XP ${(+d.x||0).toLocaleString("pt-BR")} / ${(+d.xm||0).toLocaleString("pt-BR")}</small><i><em style="width:${xp}%"></em></i></div></div>
+  <div class="l104-kg">${kv("💵","Dinheiro",M(+d.n||0),"gd")}${kv("🏦","Banco",M(+d.b||0))}${kv("🏛️","Patrimônio",M(+d.w||0))}${kv("🎖️","Respeito",(+d.r||0).toLocaleString("pt-BR"))}
+  ${kv("💪","Poder",(+d.p||0).toLocaleString("pt-BR"))}${kv("⭐","Prestígio",d.pr|0)}${kv("📅","Dia do jogo",d.d|0)}${kv("📖","História",`${d.ch|0}/${STORY.length}`)}
+  ${kv("❤️","Vida",(d.hp|0)+"%")}${kv("⚡","Energia",(d.en|0)+"%")}${kv("🚨","Procurado",(d.ht|0)+"%")}${kv("🦹","Crimes",(d.cr|0).toLocaleString("pt-BR"))}
+  ${kv("👥","Gangue",d.g?esc(d.g)+" · "+(d.gm|0)+" membros":"sem gangue")}${kv("🗺️","Territórios",d.t|0)}${kv("🏢","Níveis de negócios",d.bz|0)}</div>
+  <p class="rpg-hint">Atualiza sozinho a cada 2 segundos enquanto o jogador está online.</p></div>`}
+VW.jog=function(){const s=l104Me(),me=s&&s.uid;
+ const head=`<div class="card l104-jh pcfull"><span>👥</span><div><b>Jogadores online</b><small>Quem está jogando agora. A lista atualiza a cada 2 segundos. Toque num jogador para ver a ficha dele.</small></div><em class="l104-live">● AO VIVO</em></div>`;
+ if(!s)return head+`<div class="card"><p>🔒 A lista de jogadores é só para quem tem conta online.</p>${B("☁️ Criar conta ou entrar","l43Go","","y")}</div>`;
+ if(L104J.first&&!L104J.busy){setTimeout(()=>{l104Ping();l104Load().then(()=>{try{if(V==="jog")R()}catch(e){}})},0)}
+ if(L104J.sel){const x=L104J.on.find(y=>y.user_id===L104J.sel)||L104J.last[L104J.sel];if(x)return l104Info(x)}
+ const ls=L104J.on;return head+`<div class="card l104-jl pcfull"><div class="l104-jc"><b>🟢 ${ls.length} online</b><small>${L104J.t?"atualizado "+new Date(L104J.t).toLocaleTimeString("pt-BR"):"carregando…"}</small></div>
+  <div class="l104-pg">${ls.length?ls.map(x=>l104Row(x,me)).join(""):`<p class="rpg-hint">${L104J.first?"Carregando…":"Ninguém online agora."}</p>`}</div>${L104J.err?`<p class="l101-err">⚠️ ${esc(L104J.err)}</p>`:""}</div>`};
+try{const g=HOME_GROUPS.find(x=>x.id==="pers");if(g&&!g.cards.some(c=>c[0]==="jog")){const i=g.cards.findIndex(c=>c[0]==="chat");g.cards.splice(i>=0?i+1:g.cards.length,0,["jog","👥","Jogadores","Quem está online agora"])}HOME_PARENT.jog="pers";HOME_TITLES.jog=["👥","Jogadores"]}catch(e){console.error("L104 jog",e)}
+
+/* =================== 8. DEV LOG =================== */
+try{L81_LOG.unshift(["Lote 104","11/12/2026","Jogadores online, História nova, Estação CPR e VIP",`JOGADORES ONLINE (Início)
+- Botão Jogadores: lista de quem está online agora, atualizada a cada 2 segundos.
+- Toque no jogador para ver a ficha: dinheiro, banco, patrimônio, XP, nível, respeito, poder, prestígio, vida, energia, gangue, territórios e mais. CCoin e renda passiva não aparecem.
+HISTÓRIA
+- Layout novo com o capítulo atual em destaque, barra de progresso e todos os capítulos.
+- Prêmios muito maiores: dinheiro (de R$ 25 mil a R$ 150 mi, ou mais para quem já é rico), XP, respeito e +2% de renda para sempre por capítulo (até +40%).
+- Capítulos 5, 10, 15 e 20 dão equipamentos (colete tático, fuzil, traje antibomba, lança-foguetes e exoesqueleto).
+LOJA
+- Rifle de precisão (₵10), Morteiro (₵35), Lança-foguetes (₵100), Colete nível IV (₵10), Traje antibomba (₵35) e Exoesqueleto (₵100) agora só com CCoin.
+ESTAÇÃO CPR
+- Paga 🔬40 por barra de urânio, 🔬20 por ouro e 🔬30 por platina. Não compra mais urânio bruto.
+- 2 visitas por dia do jogo; depois, só 2 dias depois. Entrar restaura fome, sede, estresse, cansaço, energia e vida e dá 10 XP.
+- Layout novo com a estação no centro e o menu nas laterais.
+BANCO
+- Depósito e Saque agora ficam dentro do cartão do saldo.
+OUTROS
+- Câmbio: 500 mil de ciência = ₵1.
+- Loja de barras: ouro, platina e urânio mais baratos.
+- Admin: botão para adicionar ou remover CCoin.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
