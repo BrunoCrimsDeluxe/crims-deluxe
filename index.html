@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v107</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v108</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4726,6 +4726,8 @@ html.l79 .mc-table.l107-mesa{background:radial-gradient(120% 70% at 50% 50%,#1d5
 .l107-buy:disabled{opacity:.5}
 .l107-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.l107-chips button{padding:3px 8px!important;font-size:11px!important}
 body.pc .l107-mesa .mc-bd>*{width:min(100%,108px)}body.pc .l107-mesa .mc-bd{min-height:150px}
+/* Lote 108: sem o número roxo do baralho na mesa */
+.mc-pile b{display:none!important}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -13515,7 +13517,7 @@ function maUnitH(u,side,i,g){const c=MA_ID[u.id],el=MA_EL[c[2]],sel=g.sel&&g.sel
 function maMana(P){return `<div class="mc-mana">${Array.from({length:10},(_,k)=>`<i class="${k<P.mana?"on":k<P.mm?"sp":""}"></i>`).join("")}<b>${P.mana}/${P.mm}</b></div>`}
 function maGame(){const G=MAS(),g=G.g,O=maOpp(g),my=g.who==="me"&&!g.end&&!g.mul;
  const hero=(P,w)=>{const tgt=g.sel&&w==="ai"&&((g.sel.t==="atk"&&maCanHit(g.me.bd[g.sel.i],g.ai,-1))||(g.sel.t==="spell"&&g.sel.need==="any"));const tgm=g.sel&&w==="me"&&g.sel.t==="spell"&&g.sel.need==="any";
-  return `<div class="mc-side ${w}"><button class="mc-hero ${w}${tgt||tgm?" tg":""}${g.who===w&&!g.end?" turn":""}" data-a="maFace" data-p="${w}"><div class="mc-port"><span>${w==="ai"?O[1]:"🧙‍♂️"}</span><em class="mc-lifeg${P.hp<=5?" lo":""}">${Math.max(0,P.hp)}</em>${maFxH(g,w,-1)}</div><div class="mc-hi"><b>${w==="ai"?esc(O[0]):"Você"}</b>${maMana(P)}</div></button><div class="mc-piles"><div class="mc-pile" title="Baralho"><i></i><b>${P.deck.length}</b></div><div class="mc-gy" title="Cemitério"><i>🪦</i><b>${P.gy||0}</b></div></div></div>`};
+  return `<div class="mc-side ${w}"><button class="mc-hero ${w}${tgt||tgm?" tg":""}${g.who===w&&!g.end?" turn":""}" data-a="maFace" data-p="${w}"><div class="mc-port"><span>${w==="ai"?O[1]:"🧙‍♂️"}</span><em class="mc-lifeg${P.hp<=5?" lo":""}">${Math.max(0,P.hp)}</em>${maFxH(g,w,-1)}</div><div class="mc-hi"><b>${w==="ai"?esc(O[0]):"Você"}</b>${maMana(P)}</div></button><div class="mc-piles"><div class="mc-pile" title="Baralho: ${P.deck.length} carta${P.deck.length===1?"":"s"}"><i></i><b>${P.deck.length}</b></div><div class="mc-gy" title="Cemitério"><i>🪦</i><b>${P.gy||0}</b></div></div></div>`};
  const slots=(P,w)=>`<div class="mc-bd ${w}">${P.bd.map((u,i)=>maUnitH(u,w,i,g)).join("")}${Array.from({length:MA_BOARD-P.bd.length},()=>`<i class="mc-sl"></i>`).join("")}</div>`;
  const na=g.ai.hand.length,aiHand=`<div class="mc-ah">${g.ai.hand.map((_,k)=>`<i style="--o:${(k-(na-1)/2).toFixed(1)}"></i>`).join("")}</div>`;
  const nh=g.me.hand.length,drw=g.me.dr&&Date.now()-g.me.dr<700;const hand=g.me.hand.map((id,i)=>maCard(id,{a:g.mul?"maMul":"maHand",p:i,st:`--o:${(i-(nh-1)/2).toFixed(1)};--ov:${nh>6?-30:nh>4?-22:-12}px`,cls:(drw&&i===nh-1?" draw":"")+(g.zoom===i?" zm":"")+(g.mul&&g.mulSel.includes(i)?" mul":"")+(g.sel&&g.sel.t==="spell"&&g.sel.i===i?" sel":"")+(MA_ID[id][4]<=g.me.mana&&my?" ok":""),dis:!my&&!g.mul})).join("");
@@ -14414,7 +14416,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v107"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v108"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -19730,6 +19732,10 @@ DUELO
 - Mesa nova: borda de madeira, feltro, campo de cada jogador marcado.
 - Carta que não pode atacar fica virada (deitada): quando acabou de entrar, quando já atacou ou quando está congelada. Ao atacar, a carta vira. No começo do turno, desvira.
 - Novo botão ⚔️ Atacar com todas: suas criaturas prontas atacam sozinhas o melhor alvo (o oponente, ou o Guardião que for preciso derrubar).`])}catch(e){}
+
+/* ===== LOTE 108 (2026-12-11): Card Game — tira o número roxo (contador do baralho) que ficava ao lado/acima da mana ===== */
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 108"))L81_LOG.unshift(["Lote 108","11/12/2026","Card Game: mesa sem o número roxo",`CARD GAME › DUELO
+• O número roxo do baralho, que aparecia junto da mana, saiu da mesa. O monte de cartas continua lá; tocar/passar o mouse nele mostra quantas cartas restam.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
