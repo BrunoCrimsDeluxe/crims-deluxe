@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v101</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v102</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -14201,7 +14201,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v101"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v102"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18857,6 +18857,50 @@ CORREIO
 - Cada mensagem fica salva por 5 minutos reais e depois some sozinha.
 - Mensagens novas aparecem com um número no botão Chat e um aviso no Início.
 - O chat é só para quem tem conta online.`])}catch(e){}
+
+/* ============================================================================
+   LOTE 102 · 2026-12-11
+   Admin › Adicionar Ciência corrigido.
+   Antes: a ciência entrava só no aparelho. Com conta online, o save da nuvem
+   (de outro aparelho ou mais avançado) podia voltar por cima e a ciência sumia.
+   Também guardava a referência antes da caixa de digitar (se o save fosse
+   recarregado nesse meio-tempo, a ciência ia para um save que não existia mais)
+   e as tecnologias de Ciência extra davam bônus em cima do valor do admin.
+   Agora, com conta: vira uma ordem do servidor (adm_cmd, como o dinheiro do Admin),
+   aplicada na hora no save da nuvem e no aparelho, uma vez só.
+   ============================================================================ */
+function l102Sci(){try{return Math.floor(+L40().sp.sci||0)}catch(e){return 0}}
+function l102NoBonus(){try{L95_LS=+L40().sp.sci||0;L95_SP=L40().sp;L95_ACC=0}catch(e){}}
+A.l97Sci=async function(){
+ const raw=await uiPrompt(`Quanta Ciência adicionar? (atual: ${l102Sci().toLocaleString("pt-BR")})\nUse número negativo para tirar.`,"1000");if(raw==null)return;
+ let n=NaN;try{n=typeof l93Num==="function"?l93Num(raw):Number(String(raw).replace(/\./g,"").replace(",","."))}catch(e){n=Number(raw)}
+ if(!Number.isFinite(n)||Math.round(n)===0)return toast("Valor inválido.");if(Math.abs(n)>1e12)return toast("Valor grande demais (máximo 1 trilhão).");
+ n=Math.round(n);if(n<0)n=-Math.min(-n,l102Sci());if(!n)return toast("Você não tem Ciência para tirar.");
+ const before=l102Sci(),s=l43Sess();let srv=false;
+ if(s&&s.uid&&typeof l49Send==="function"){
+  try{const r0=+S.l53a||0;await l49Send(s.uid,"add","l40.sp.sci",n,"Ciência "+(n>0?"+":"−")+Math.abs(n).toLocaleString("pt-BR"));
+   for(let i=0;i<20&&(+S.l53a||0)===r0;i++){await new Promise(r=>setTimeout(r,250));if(!L53_BUSY){L53_T=0;await l49Cmds()}}
+   srv=(+S.l53a||0)>r0}catch(e){srv=false}}
+ if(!srv){/* sem conta (ou servidor fora): só no aparelho, lendo o save de agora */
+  const P=L40().sp;P.sci=Math.max(0,Math.floor((+P.sci||0)+n))}
+ else{const P=L40().sp;if(!(+P.sci>=0))P.sci=0}
+ l102NoBonus();
+ try{log(`🛠️ Administração: Ciência ${n>0?"+":"−"}${Math.abs(n).toLocaleString("pt-BR")} (agora ${l102Sci().toLocaleString("pt-BR")})${srv?" · gravado no servidor":""}.`)}catch(e){}
+ try{save()}catch(e){}
+ if(s){try{L43.paused=0;await l43Up(true)}catch(e){}}
+ toast(`🔬 Ciência: ${before.toLocaleString("pt-BR")} → ${l102Sci().toLocaleString("pt-BR")}${srv?" (salvo na nuvem)":""}`)};
+/* o botão mostra a ciência atual */
+{const _v=VW.sys;VW.sys=function(){let h=_v.apply(this,arguments);try{h=h.replace(/(data-a="l97Sci"[^>]*>)🔬 Adicionar Ciência/,`$1🔬 Adicionar Ciência (atual: ${l102Sci().toLocaleString("pt-BR")})`)}catch(e){}return h}}
+/* ordens do admin em Ciência (de qualquer aparelho) também não ganham bônus de tecnologia */
+{const _c=l49Cmds;l49Cmds=async function(){const a=+S.l53a||0;const r=await _c.apply(this,arguments);try{if((+S.l53a||0)!==a)l102NoBonus()}catch(e){}return r}}
+
+try{L81_LOG.unshift(["Lote 102","11/12/2026","Adicionar Ciência corrigido",`ADMIN: ADICIONAR CIÊNCIA (corrigido)
+- Antes a Ciência entrava só no aparelho. Com conta online, o save da nuvem (de outro aparelho, ou com dia mais avançado) voltava por cima e a Ciência sumia.
+- Agora, com conta, a Ciência é gravada direto no servidor (como o dinheiro do Admin) e vale na hora no save da nuvem e no aparelho, uma vez só.
+- O valor é somado à Ciência de agora, mesmo que o jogo tenha mudado enquanto você digitava.
+- As tecnologias de "Ciência extra" não dão mais bônus em cima do valor do Admin.
+- O botão mostra a Ciência atual, e o aviso mostra antes → depois.
+- Para tirar Ciência, use número negativo (não fica abaixo de zero).`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
