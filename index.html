@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v99</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v100</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4463,6 +4463,9 @@ body.pc .l98-bkg{grid-template-columns:1fr 1fr;align-items:start}body.pc .l98-bk
 .l99-prem{border-color:#3ddc84;background:linear-gradient(160deg,#0f2a1c,#101a26)}
 .l99-best{position:absolute;top:-8px;right:8px;background:#3ddc84;color:#0b1a12;font:900 9px system-ui;padding:2px 6px;border-radius:6px;letter-spacing:.5px}
 .l99-ccn{color:#3ddc84!important}
+#l100-up{position:fixed;left:0;right:0;margin:0 auto;width:94vw;bottom:84px;z-index:99990;display:flex;align-items:center;gap:10px;max-width:560px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:#10231a;border:1px solid #3ddc84;color:#e8fff1;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+#l100-up span{flex:1;line-height:1.35}
+#l100-up button{flex:none;border:0;border-radius:10px;padding:8px 12px;background:#3ddc84;color:#06140c;font:800 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14151,7 +14154,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v99"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v100"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -18618,6 +18621,56 @@ HOSPITAL
 - Plano de saúde só com CCoin, por 30 dias: Básico ₵ 15, Premium ₵ 40. Sem mensalidade em R$.
 - Básico: risco de morte 5%, conta −75%, internação −50%, vida +15%.
 - Premium: sem risco de morte, conta grátis, internação −80%, vida +60%, energia +80%.`])}catch(e){}
+
+/* ============================================================================
+   LOTE 100 · 2026-12-11
+   Todos na mesma versão: o jogo confere sozinho se saiu versão nova no site
+   e se atualiza (salvando antes), sem o jogador precisar fechar a aba.
+   ============================================================================ */
+const L100={me:+((document.title.match(/v(\d+)/)||[])[1]||0),novo:0,last:0,busy:0,act:Date.now(),t:0};
+function l100On(){try{return /^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname)&&L100.me>0}catch(e){return false}}
+function l100Base(){return location.origin+location.pathname}
+/* Lê só o começo da página do site (o título tem a versão) sem baixar os 5 MB. */
+async function l100Remote(){
+ const r=await fetch(l100Base()+"?vchk="+Date.now(),{cache:"no-store",headers:{"Range":"bytes=0-8191"}});
+ if(!r.ok&&r.status!==206)return 0;let txt="";
+ if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();
+  while(txt.length<200000){const c=await rd.read();if(c.done)break;txt+=dec.decode(c.value,{stream:true});if(/<\/title>/i.test(txt))break}
+  try{rd.cancel()}catch(e){}}
+ else txt=(await r.text()).slice(0,200000);
+ const m=txt.match(/<title>[^<]*?v(\d+)\s*<\/title>/i);return m?+m[1]:0}
+async function l100Check(){
+ if(!l100On()||L100.busy||L100.novo||(typeof navigator!=="undefined"&&navigator.onLine===false))return;
+ L100.busy=1;L100.last=Date.now();
+ try{const v=await l100Remote();if(v>L100.me){L100.novo=v;l100Show()}}catch(e){}
+ L100.busy=0}
+async function l100Go(){
+ if(L100.going)return;L100.going=1;
+ try{save()}catch(e){}
+ try{if(typeof l43Up==="function")await Promise.race([l43Up(),new Promise(r=>setTimeout(r,5000))])}catch(e){}
+ try{save()}catch(e){}
+ location.replace(l100Base()+"?v="+L100.novo+location.hash)}
+function l100Show(){
+ let b=document.getElementById("l100-up");if(!b){b=document.createElement("div");b.id="l100-up";document.body.appendChild(b)}
+ b.innerHTML=`<span>🔄 Saiu a versão nova <b>v${L100.novo}</b> (você está na v${L100.me}). O jogo vai salvar e atualizar sozinho.</span><button data-a="l100Now">Atualizar agora</button>`;
+ L100.t=Date.now()}
+A.l100Now=function(){l100Go()};
+/* Atualiza sozinho: na hora em que o jogador volta para a aba, ou depois de 20 s sem mexer. */
+["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{L100.act=Date.now()},{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;
+ if(L100.novo)return l100Go();if(Date.now()-L100.last>30000)l100Check()});
+window.addEventListener("focus",()=>{if(!L100.novo&&Date.now()-L100.last>30000)l100Check()});
+setInterval(()=>{if(L100.novo){const free=!(typeof uiModalOpen==="function"&&uiModalOpen());
+  if(Date.now()-L100.act>20000&&Date.now()-L100.t>20000&&free)l100Go();return}
+ if(!document.hidden&&Date.now()-L100.last>180000)l100Check()},5000);
+setTimeout(()=>{try{l100Check()}catch(e){}},15000);
+/* Tira o ?v= do endereço depois de abrir (fica limpo para copiar o link). */
+try{if(/[?&]v=\d+/.test(location.search)&&history.replaceState)history.replaceState(null,"",l100Base()+location.hash)}catch(e){}
+
+try{L81_LOG.unshift(["Lote 100","11/12/2026","Todos os jogadores na mesma versão",`ATUALIZAÇÃO AUTOMÁTICA
+- O jogo confere sozinho, a cada 3 minutos e sempre que você volta para a aba, se saiu versão nova no site.
+- Se saiu, aparece um aviso e o jogo salva (no aparelho e na nuvem) e se atualiza: na hora em que você volta para a aba, depois de 20 segundos sem mexer, ou no botão "Atualizar agora".
+- A atualização pula o cache do navegador, então ninguém fica preso numa versão antiga com a aba aberta.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
