@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v118</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v119</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5202,6 +5202,35 @@ body.l118-on{overflow:hidden}
 .l118-lst{display:flex;gap:6px;font-size:12px}.l118-lst span{background:#0004;border-radius:7px;padding:3px 8px}
 .mg-hot{background:var(--g);color:#fff;text-shadow:0 1px 2px #000;border-radius:999px;padding:0 7px}
 @media (min-width:900px){.bu{gap:10px}.bu-pile,.bu-pile .l118-cd{--cw:78px}.bu-mo .l118-cd{--cw:52px}.bu-m .l118-cd{--cw:46px}.bu-m .l118-cd+.l118-cd{margin-left:-24px}.bu-ms{min-height:70px}.bu-ev{font-size:13px}.bu-msg{font-size:14px}.bu-back i{width:18px;height:26px}}
+/* ===== Lote 119 · Truco ===== */
+.tr{--cw:min(22vw,92px,calc((100vh - 120px)/7.6));display:flex;flex-direction:column;gap:8px;padding:4px 10px 14px;max-width:760px;margin:0 auto;min-height:100%;box-sizing:border-box}
+.tr-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#0000005c;border:1px solid #ffffff1c;border-radius:12px;padding:6px 10px}
+.tr-sc{display:flex;flex-direction:column;align-items:center;line-height:1}.tr-sc small{font-size:11px;opacity:.8}.tr-sc b{font:900 30px Georgia,serif;margin-top:2px}
+.tr-sc.me b{color:#ff9b9b}.tr-sc.op b{color:#9cc6ff}
+.tr-mid{display:flex;flex-direction:column;align-items:center;gap:3px}.tr-mid small{font-size:10px;opacity:.7}
+.tr-val{background:linear-gradient(180deg,#ffd23c,#c9950d);color:#1b1300;font-weight:900;border-radius:999px;padding:2px 12px;font-size:13px}
+.tr-dots{display:flex;gap:5px}.tr-dots i{width:12px;height:12px;border-radius:50%;background:#ffffff22;border:1px solid #ffffff44}.tr-dots i.w{background:#2ecc71}.tr-dots i.l{background:#e74c3c}.tr-dots i.e{background:#f1c40f}
+.tr-op{display:flex;justify-content:center;gap:6px;--cw:min(13vw,58px)}.tr-op .l118-cd{--cw:min(13vw,58px)}
+.tr-mesa{position:relative;flex:1;min-height:calc(var(--cw)*2.6);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:radial-gradient(ellipse at 50% 50%,#1f7a4a,#0d3b24 75%);border:5px solid #4a2c12;border-radius:22px;padding:10px;box-shadow:inset 0 0 30px #000a,0 8px 20px #0009}
+.tr-vira{display:flex;flex-direction:column;align-items:center;gap:3px;--cw:min(15vw,66px)}.tr-vira .l118-cd{--cw:min(15vw,66px);transform:rotate(-8deg)}
+.tr-vira small{font-size:10px;letter-spacing:.1em;opacity:.8}.tr-vira em{font-style:normal;font-size:11px;background:#0007;border-radius:7px;padding:1px 6px}.tr-vira em b{color:#ffd23c}
+.tr-play{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tr-slot{min-height:calc(var(--cw)*1.4*.8);display:flex;align-items:center;justify-content:center}
+.tr-slot .l118-cd{--cw:calc(var(--cw)*.8)}
+.tr-slot .l118-cd.in{animation:trin .25s ease-out}.tr-slot.op .l118-cd.in{animation-name:trin2}
+.tr-slot .l118-cd.win{box-shadow:0 0 0 3px #ffd23c,0 0 18px #ffd23c}
+@keyframes trin{from{transform:translateY(60px) scale(.8);opacity:.3}}@keyframes trin2{from{transform:translateY(-60px) scale(.8);opacity:.3}}
+.tr-log{grid-column:1/-1;font-size:11px;line-height:1.35;opacity:.9}.tr-log div:first-child{color:#ffe9a8}.tr-log div+div{opacity:.7}
+.tr-shout{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:900 clamp(24px,8vw,46px) Georgia,serif;white-space:nowrap;padding:6px 18px;border-radius:14px;animation:trsh 2.4s ease-out forwards;pointer-events:none;text-shadow:0 3px 0 #000}
+.tr-shout.op{background:#0c3f86e6;border:2px solid #9cc6ff}.tr-shout.me{background:#8e1b1be6;border:2px solid #ff9b9b}
+@keyframes trsh{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}12%{transform:translate(-50%,-50%) scale(1.15);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+.tr-msg{text-align:center;font-size:13px;min-height:18px}.tr-msg b{color:#ffe9a8}
+.tr-hand{display:flex;justify-content:center;gap:8px;padding-top:6px}
+.tr-hand .l118-cd.pl{cursor:pointer;transition:transform .12s}.tr-hand .l118-cd.pl:hover,.tr-hand .l118-cd.pl:active{transform:translateY(-10px)}
+.tr-hand .l118-cd:not(.pl){filter:brightness(.8)}
+.tr-act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:42px}.tr-act button{font-weight:800}
+.tr-big{font-size:18px;padding:10px 26px;letter-spacing:.05em}
+.tr-wait{margin:0;font-size:13px;opacity:.85}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -21088,7 +21117,7 @@ const L118={el:null,g:"",tm:[],ask:null};
 const L118_SUBS={pac:"carta",bur:"carta",mag:"tab",peb:"bar"};
 const L118_G={};
 const l118M=v=>M(v);
-function l118S(){if(!S.l118||typeof S.l118!=="object")S.l118={};const Q=S.l118;Q.st=Q.st||{};["pac","bur","mag","peb"].forEach(g=>{Q.st[g]=Q.st[g]||{j:0,w:0,b:0,lu:0}});return Q}
+function l118S(){if(!S.l118||typeof S.l118!=="object")S.l118={};const Q=S.l118;Q.st=Q.st||{};["pac","bur","mag","peb","tru"].forEach(g=>{Q.st[g]=Q.st[g]||{j:0,w:0,b:0,lu:0}});return Q}
 const L118_SU=["♠","♥","♦","♣"],L118_RK=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 function l118Card(c,cls,attrs){const s=Math.floor(c%52/13),r=c%13,red=s===1||s===2;return `<div class="l118-cd${red?" r":""}${r>=10?" fc":""} ${cls||""}" ${attrs||""}><i>${L118_RK[r]}<u>${L118_SU[s]}</u></i><b>${r>=10?L118_RK[r]:L118_SU[s]}</b><s>${L118_SU[s]}</s></div>`}
 function l118Back(cls,attrs){return `<div class="l118-cd bk ${cls||""}" ${attrs||""}></div>`}
@@ -21439,13 +21468,13 @@ function mgResume(){const M=mgG();if(!M||M.done)return;M.busy=0;M.rolling=0;if(M
 window.addEventListener("resize",()=>{try{if(L118.g==="mag")mgPaint()}catch(e){}});
 
 /* =================== PEBOLIM =================== */
-const PB={W:600,H:900,BR:11,FR:17,GW:200,X0:22,X1:578,Y0:14,Y1:886,WIN:5};
+const PB={TS:.8,W:600,H:900,BR:11,FR:17,GW:200,X0:22,X1:578,Y0:14,Y1:886,WIN:5};
 /* [y, time, bonecos, espaçamento] · time 0 = você (vermelho, defende embaixo) */
 const PB_RODS=[[846,0,1,0],[760,0,2,210],[668,1,3,175],[552,0,5,112],[348,1,5,112],[232,0,3,175],[140,1,2,210],[54,1,1,0]];
 let PBG=null;
 function pbRange(r){const [y,t,n,sp]=PB_RODS[r];if(n===1)return [300-PB.GW/2+6,300+PB.GW/2-6];return [PB.X0+PB.FR+2,PB.X1-PB.FR-2-(n-1)*sp]}
 function pbNewSt(){return {sc:[0,0],b:{x:300,y:450,vx:0,vy:0},rods:PB_RODS.map((r,i)=>{const[a,c]=pbRange(i);return {o:(a+c)/2,v:0}}),kick:[9,9],hit:[0,0],cool:[0,0],end:0,pause:1.1,still:0,msg:"",cpuT:0,cpuE:0,cpuK:0}}
-function pbServe(st,dir){st.b={x:300+rnd(-30,30),y:450,vx:rnd(-220,220),vy:(dir||(Math.random()<.5?1:-1))*rnd(60,140)};st.still=0}
+function pbServe(st,dir){st.b={x:300+rnd(-30,30),y:450,vx:rnd(-160,160),vy:(dir||(Math.random()<.5?1:-1))*rnd(50,110)};st.still=0}
 function pbFig(st,r,k){const [y,t,n,sp]=PB_RODS[r],R=st.rods[r],kt=st.kick[t],ph=kt<.26?Math.sin(kt/.26*Math.PI):0;return {x:R.o+k*sp,y:y+(t===0?-1:1)*ph*20,t,kp:kt<.26?kt:9}}
 function pbCross(b,y){const tt=(y-b.y)/b.vy;let px=b.x+b.vx*Math.min(Math.max(tt,0),1.2);const L=PB.X0+PB.BR,Wd=PB.X1-PB.BR-L;px=(px-L)%(2*Wd);if(px<0)px+=2*Wd;if(px>Wd)px=2*Wd-px;return L+px}
 function pbStep(st,dt){const b=st.b;if(st.end)return;
@@ -21463,7 +21492,7 @@ function pbStep(st,dt){const b=st.b;if(st.end)return;
  /* chute do computador */
  if(st.cool[1]<=0){for(let r=0;r<8;r++){if(PB_RODS[r][1]!==1)continue;for(let k=0;k<PB_RODS[r][2];k++){const F=pbFig(st,r,k);const dx=b.x-F.x,dy=b.y-F.y;if(Math.abs(dx)<PB.FR+PB.BR+4&&dy>-6&&dy<PB.FR+PB.BR+22){st.cpuK+=dt;if(st.cpuK>.08+(1-sk)*.22){st.kick[1]=0;st.hit[1]=0;st.cool[1]=.42;st.cpuK=0}r=9;break}}}}
  /* bola */
- const n=4,h=dt/n;for(let s=0;s<n;s++){b.x+=b.vx*h;b.y+=b.vy*h;const sp=Math.hypot(b.vx,b.vy);if(sp>0){const nv=Math.max(0,sp-(sp*.32+18)*h);b.vx*=nv/sp;b.vy*=nv/sp}
+ const n=4,h=dt/n;for(let s=0;s<n;s++){b.x+=b.vx*h;b.y+=b.vy*h;const sp=Math.hypot(b.vx,b.vy);if(sp>0){const nv=Math.max(0,sp-(sp*.42+22)*h);b.vx*=nv/sp;b.vy*=nv/sp}
   if(b.x<PB.X0+PB.BR){b.x=PB.X0+PB.BR;b.vx=Math.abs(b.vx)*.82}if(b.x>PB.X1-PB.BR){b.x=PB.X1-PB.BR;b.vx=-Math.abs(b.vx)*.82}
   const mouth=Math.abs(b.x-300)<PB.GW/2-PB.BR*.4;
   if(b.y<PB.Y0+PB.BR){if(mouth){if(b.y<PB.Y0-2)return pbGoal(st,0)}else{b.y=PB.Y0+PB.BR;b.vy=Math.abs(b.vy)*.82}}
@@ -21473,7 +21502,7 @@ function pbStep(st,dt){const b=st.b;if(st.end)return;
   for(let r=0;r<8;r++){const [ry,t,cnt]=PB_RODS[r];if(Math.abs(b.y-ry)>60)continue;for(let k=0;k<cnt;k++){const F=pbFig(st,r,k),dx=b.x-F.x,dy=b.y-F.y,d=Math.hypot(dx,dy),mn=PB.FR+PB.BR;
    const striking=F.kp<.2&&!st.hit[t],reach=striking?mn+12:mn;if(d>=reach||d===0)continue;const fw=t===0?-1:1;
    if(striking&&dy*fw>-PB.FR){const off=clamp(dx/mn,-1,1),gx=300-b.x,gy=(t===0?PB.Y0:PB.Y1)-b.y,ga=Math.atan2(gy,gx),base=t===0?-Math.PI/2:Math.PI/2;
-    let ang=base+off*.75;ang+= (ga-base)*(t===0?.35:.25*sk);if(t===1)ang+=rnd(-1,1)*(1-sk)*.45;const spd=(t===0?1250:840+sk*320)+rnd(0,140);b.vx=Math.cos(ang)*spd+R0(st,r)*.25;b.vy=Math.sin(ang)*spd;st.hit[t]=1;
+    let ang=base+off*.75;ang+= (ga-base)*(t===0?.35:.25*sk);if(t===1)ang+=rnd(-1,1)*(1-sk)*.45;const spd=(t===0?880:600+sk*230)+rnd(0,90);b.vx=Math.cos(ang)*spd+R0(st,r)*.25;b.vy=Math.sin(ang)*spd;st.hit[t]=1;
     b.x=F.x+dx/d*(mn+1);b.y=F.y+dy/d*(mn+1);pbSnd(t===0?1:2);continue}
    if(d>=mn)continue;const nx=dx/d,ny=dy/d;b.x=F.x+nx*mn;b.y=F.y+ny*mn;const fvx=st.rods[r].v,rvx=b.vx-fvx,vn=rvx*nx+b.vy*ny;if(vn<0){b.vx-=1.55*vn*nx;b.vy-=1.55*vn*ny}}}}
  /* bola parada longe de todos: empurrãozinho */
@@ -21515,7 +21544,7 @@ function pbDraw(){const G=PBG,cv=G.cv,x=cv.getContext("2d"),st=G.st,s=G.sc*G.dpr
  if(G.tx!=null&&!st.end){x.strokeStyle="#ffd23c70";x.lineWidth=2;x.setLineDash([6,8]);x.beginPath();x.moveTo(G.tx,PB.Y0);x.lineTo(G.tx,PB.Y1);x.stroke();x.setLineDash([])}}
 function pbFrame(ts){const G=PBG;if(!G)return;const dt=Math.min(.04,(ts-(G.lt||ts))/1000||0);G.lt=ts;
  if(G.keys){if(G.keys.l)G.tx=Math.max(PB.X0,G.tx-900*dt);if(G.keys.r)G.tx=Math.min(PB.X1,G.tx+900*dt)}
- if(!G.paused){const n=2;for(let i=0;i<n;i++)pbStep(G.st,dt/n)}pbDraw();G.raf=requestAnimationFrame(pbFrame)}
+ if(!G.paused){const n=2;for(let i=0;i<n;i++)pbStep(G.st,dt*PB.TS/n)}pbDraw();G.raf=requestAnimationFrame(pbFrame)}
 function pbOpenGame(){const b=l118Body();if(!b)return;const P=l118S().peb;b.innerHTML=`<div class="pb"><div class="pb-sc"></div><div class="pb-cw"><canvas></canvas><div class="pb-ban"></div></div><div class="pb-hint">👆 Arraste para mover seus bonecos 🔴 e <b>toque para chutar</b>. No PC: mouse move, clique chuta (ou ← → e Espaço). Quem fizer ${PB.WIN} gols vence.</div></div><div class="pb-endw"></div>`;
  const cv=b.querySelector("canvas");PBG={el:b,cv,st:P.st||pbNewSt(),tx:300,sc:1,dpr:1,op:P.op,sk:P.sk,keys:{l:0,r:0},down:null};P.st=PBG.st;
  cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const [px]=pbPt(e);PBG.tx=px;pbKick()});
@@ -21552,7 +21581,7 @@ function l118Launch(g){const Q=l118S();if(Q[g]&&Q[g].done)Q[g]=null;l118Open(g);
 {const _c=A.casSub;A.casSub=function(k){const r=_c.apply(this,arguments);if(L118_SUBS[L85C.open]){const g=L85C.open;L85C.open="";l118Launch(g)}return r}}
 {const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{const s=l85CasSub();if(L118_SUBS[s]){const Q=l118S(),st=Q.st[s],gm=Q[s],on=gm&&!gm.done&&(s!=="peb");
   h=h.replace("🪑 Sentar à mesa",on?"▶ Continuar partida":"🪑 Sentar à mesa");
-  h+=`<div class="card l118-lob"><div><b>${L118_G[s].ic} ${L118_G[s].nm}</b><small>${{pac:"Suba as cartas do Ás ao Rei e ganhe 10% da aposta por carta.",bur:"Baixe sequências, feche canastras e bata antes do computador.",mag:"Compre bairros, construa e use Esquemas contra 2 rivais.",peb:"Arraste para mover as varas e toque para chutar."}[s]}</small></div><div class="l118-lst"><span>🎮 ${st.j}</span><span>🏆 ${st.w}</span><span class="${st.lu>=0?"gd":"bd"}">${st.lu>=0?"+":"−"}${M(Math.abs(st.lu))}</span></div></div>`}}catch(e){console.error("L118 cas",e)}return h}}
+  h+=`<div class="card l118-lob"><div><b>${L118_G[s].ic} ${L118_G[s].nm}</b><small>${{pac:"Suba as cartas do Ás ao Rei e ganhe 10% da aposta por carta.",bur:"Baixe sequências, feche canastras e bata antes do computador.",mag:"Compre bairros, construa e use Esquemas contra 2 rivais.",peb:"Arraste para mover as varas e toque para chutar.",tru:"Truco paulista contra o computador: peça TRUCO e blefe!"}[s]}</small></div><div class="l118-lst"><span>🎮 ${st.j}</span><span>🏆 ${st.w}</span><span class="${st.lu>=0?"gd":"bd"}">${st.lu>=0?"+":"−"}${M(Math.abs(st.lu))}</span></div></div>`}}catch(e){console.error("L118 cas",e)}return h}}
 /* pebolim abandonado (recarregou a página no meio): a aposta é perdida */
 try{const P=S.l118&&S.l118.peb;if(P&&!P.done){P.done=1;P.res="lose";P.got=0;const st=l118S().st.peb;st.j++;st.lu-=P.bet}}catch(e){}
 
@@ -21580,6 +21609,132 @@ Todos abrem em tela cheia, no celular e no PC.`])}catch(e){}
  try{if(clubCur()&&!isNight())toast("☀️ Visita do dono: a boate está fechada ao público, mas é toda sua.")}catch(e){}return r}}
 {const _nv=VW.nit;VW.nit=function(){let h=_nv.apply(this,arguments);try{if(!isNight()&&clubCur())h=h.split('<div class="warn">☀️ De dia as boates estão fechadas. Volte quando anoitecer.</div>').join("");if(!isNight())h=h.split("☀️ De dia as boates estão fechadas. Volte quando anoitecer.").join("☀️ De dia as boates da cidade estão fechadas, mas você pode visitar as suas a qualquer hora (Minhas boates › Entrar).")}catch(e){}return h}}
 {const _cs=clubScene;clubScene=function(name,dj,dancers,own){let h=_cs.apply(this,arguments);try{if(!isNight()&&S.oc.some(c=>c.n===name))h=h.replace("<em class=off>FECHADA · abre à noite</em>","<em class=\"off l118-dono\">☀️ VISITA DO DONO · abre ao público à noite</em>")}catch(e){}return h}}
+
+/* ===== LOTE 119 (2026-12-12): Cassino › Cartas: Truco · Pebolim mais lento · Futebol de Botão com goleiro automático ===== */
+
+/* =================== FUTEBOL DE BOTÃO: goleiro patrulha o gol sozinho =================== */
+const FB9={A:66,W:1.75,LO:FB7.GX0+FB7.R-8,HI:FB7.GX1-FB7.R+8,RV:100,RM:25};
+let FB9_T=0,FB9_L=0;
+function fb9Line(k){return k?FB7.H-FB7.FORM[0][1]:FB7.FORM[0][1]}
+function fb9Patrol(k,t){return 300+FB9.A*Math.sin(t*FB9.W+(k?2.1:0))}
+{const _b=fb7Bodies;fb7Bodies=function(st){const B=_b.apply(this,arguments);[0,5].forEach(i=>{B[i].kp=1;B[i].m=6});return B}}
+fb7Moving=function(B){return B.some(b=>!b.kp&&Math.hypot(b.vx,b.vy)>4)};
+{const _s=fb7Step;fb7Step=function(B,dt,S7){if(!S7||S7.kt==null)return _s.apply(this,arguments);S7.kt+=dt;S7.ko=S7.ko||[0,0];const bl=B[10],xs=[];
+ [0,5].forEach((i,k)=>{const b=B[i],ly=fb9Line(k),pat=fb9Patrol(k,S7.kt);let want=0;
+  /* reação: bola vindo para o gol dele, já perto */
+  const toward=k?bl.vy<-40:bl.vy>40,near=Math.abs(bl.y-ly)<380;if(toward&&near&&!S7.goal){const tt=(ly-bl.y)/bl.vy;const px=bl.x+bl.vx*Math.max(0,tt);want=clamp(px-pat,-FB9.RM,FB9.RM)}
+  const d=want-S7.ko[k],st=FB9.RV*dt;S7.ko[k]+=Math.max(-st,Math.min(st,d));const x=clamp(pat+S7.ko[k],FB9.LO,FB9.HI),vx=(x-b.x)/dt;b.vx=vx;b.vy=0;b.x=x-vx*dt;b.y=ly;xs.push([b,x,ly,vx])});
+ const r=_s.apply(this,arguments);xs.forEach(([b,x,ly,vx])=>{b.x=x;b.y=ly;b.vx=vx;b.vy=0});return r}}
+/* o goleiro não é chutado pelo jogador */
+l117Down=function(e){const G=FB7G;if(!l117MyTurn())return;const [x,y]=l117ToW(e.clientX,e.clientY);let bi=-1,bd=FB7.R+16;for(let k=1;k<5;k++){const i=(G.me-1)*5+k,q=G.st.p[i],d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}}if(bi<0)return;G.drag={i:bi,x,y};try{G.cv.setPointerCapture(e.pointerId)}catch(_){}};
+/* computador mira no canto longe do goleiro */
+fb7Ai=function(st,team){const B=st.b,gy=team===1?-20:FB7.H+20,kq=st.p[team===1?5:0],ax=kq[0]<300?352+rnd(-14,10):248+rnd(-10,14),G=[ax,gy];const gx=G[0]-B[0],gyy=G[1]-B[1],gl=Math.hypot(gx,gyy),g=[gx/gl,gyy/gl];let best=null;
+ for(let k=1;k<5;k++){const i=(team-1)*5+k,q=st.p[i],C=[B[0]-g[0]*(FB7.R+FB7.RB-2),B[1]-g[1]*(FB7.R+FB7.RB-2)],dx=C[0]-q[0],dy=C[1]-q[1],d=Math.hypot(dx,dy);if(d<1)continue;
+  const al=(dx*g[0]+dy*g[1])/d;let blk=0;st.p.forEach((o,j)=>{if(j===i)return;const t=((o[0]-q[0])*dx+(o[1]-q[1])*dy)/(d*d);if(t>0&&t<1){const px=q[0]+dx*t,py=q[1]+dy*t;if(Math.hypot(o[0]-px,o[1]-py)<FB7.R*2-4)blk=1}});
+  const sc=al*2.2-d/700-(blk?1.6:0);if(!best||sc>best.sc)best={i,dx,dy,d,sc,al}}
+ if(!best){const i=(team-1)*5+1;return {i,vx:0,vy:team===1?-600:600}}
+ let a=Math.atan2(best.dy,best.dx)+(Math.random()-.5)*.09;const sp=clamp(520+best.d*1.25+(best.al>.6?250:0),550,FB7.MAXV)*(.94+Math.random()*.12);return {i:best.i,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp}};
+{const _sh=l117Shoot;l117Shoot=function(){const r=_sh.apply(this,arguments);try{const G=FB7G;if(G&&G.anim){G.anim.S7.kt=FB9_T;G.anim.S7.ko=[0,0]}}catch(e){}return r}}
+{const _d=l117Done;l117Done=function(){try{const A_=FB7G&&FB7G.anim;if(A_&&A_.S7.kt!=null)FB9_T=A_.S7.kt}catch(e){}return _d.apply(this,arguments)}}
+{const _f=l117Frame;l117Frame=function(now){const G=FB7G;try{if(G){const dt=FB9_L?Math.min(.05,(now-FB9_L)/1000):0;FB9_L=now;if(G.st&&!G.anim&&!G.st.end){FB9_T+=dt;[0,5].forEach((i,k)=>{G.st.p[i]=[Math.round(fb9Patrol(k,FB9_T)*10)/10,fb9Line(k)]})}}}catch(e){}return _f.apply(this,arguments)}}
+{const _o=l117Open;l117Open=function(){const r=_o.apply(this,arguments);try{FB9_L=0;const h=FB7G&&FB7G.el.querySelector(".l117-hint");if(h)h.textContent="👆 Toque num botão de linha, puxe para trás e solte para chutar. 🧤 O goleiro se mexe sozinho de um lado para o outro: mire no canto livre! Tocou na bola: joga de novo (até 3). Quem fizer 3 gols vence."}catch(e){}return r}}
+/* luvas no goleiro */
+{const _dr=l117Draw;l117Draw=function(){_dr.apply(this,arguments);try{const G=FB7G;if(!G||!G.st)return;const x=G.cv.getContext("2d"),s=G.vw.s,pos=G.anim?G.anim.B.map(b=>[b.x,b.y]):G.st.p;
+ [0,5].forEach(i=>{const [a,b]=l117ToS(pos[i][0],pos[i][1]);x.strokeStyle="#ffd23c";x.lineWidth=Math.max(2,3*s);x.beginPath();x.arc(a,b,(FB7.R+5)*s,0,7);x.stroke();x.font=`${Math.round(16*s+6)}px system-ui`;x.textAlign="center";x.textBaseline="middle";x.fillText("🧤",a+(FB7.R+8)*s,b-(FB7.R)*s)})}catch(e){}}}
+
+/* =================== PEBOLIM: bola mais lenta =================== */
+/* (o jogo inteiro roda a 80% e os chutes ficaram ~30% mais fracos; ajustes em lote118b.js) */
+
+/* =================== TRUCO (paulista, você contra o computador) =================== */
+const TR_ORD=[3,4,5,6,11,10,12,0,1,2];/* 4 5 6 7 Q J K A 2 3 */
+const TR_NIP=[2,0,1,3];/* manilhas: ♦ < ♠ < ♥ < ♣ (zap) */
+const TR_VAL=[1,3,6,9,12],TR_NOME={3:"TRUCO",6:"SEIS",9:"NOVE",12:"DOZE"},TR_WIN=12;
+function trG(){return l118S().tru||null}
+function trMan(H){return TR_ORD[(TR_ORD.indexOf(H.vira%13)+1)%10]}
+function trStr(H,c){const r=c%13;if(r===trMan(H))return 100+TR_NIP.indexOf(Math.floor(c/13));return TR_ORD.indexOf(r)}
+function trCname(c){return L118_RK[c%13]+L118_SU[Math.floor(c/13)]}
+function trNew(bet){return {bet,sc:[0,0],mao:Math.random()<.5?0:1,H:null,done:0,ev:["Começou! Quem fizer 12 pontos vence."],shout:null}}
+function trDeal(T){const d=[];for(let s=0;s<4;s++)TR_ORD.forEach(r=>d.push(s*13+r));l118Shuf(d);T.mao=1-T.mao;
+ const H={vira:d.pop(),h:[d.splice(0,3),d.splice(0,3)],tb:[null,null],rd:[],lead:T.mao,turn:T.mao,val:1,pend:null,last:-1,end:null,m11:T.sc[0]===11||T.sc[1]===11};
+ if(H.m11)H.val=3;T.H=H;T.ev.unshift(`Nova mão. Vira ${trCname(H.vira)} · manilha ${L118_RK[trMan(H)]}.${H.m11?" Mão de 11: vale 3, sem truco.":""}`);T.ev=T.ev.slice(0,6)}
+function trNext(v){const i=TR_VAL.indexOf(v);return TR_VAL[i+1]||null}
+function trCanRaise(T,p){const H=T.H;return H&&!H.end&&!H.pend&&!H.m11&&H.turn===p&&H.last!==p&&trNext(H.val)&&!T.done}
+function trWin(H){const r=H.rd,w0=r.filter(x=>x===0).length,w1=r.filter(x=>x===1).length;if(w0>=2)return 0;if(w1>=2)return 1;
+ if(r.length>=2){if(r[0]===-1&&r[1]!==-1)return r[1];if(r[0]!==-1&&r[1]===-1)return r[0]}
+ if(r.length===3){if(r[2]===-1)return r[0]!==-1?r[0]:(r[1]!==-1?r[1]:H.lead0);if(r[0]===-1&&r[1]===-1)return r[2];return w0>w1?0:1}return null}
+function trEndHand(T,w,pts,why){const H=T.H;H.end={w,pts,why};T.sc[w]+=pts;T.ev.unshift(`${w?"🤖 Computador":"🧑 Você"} ganhou a mão (+${pts})${why?" · "+why:""}.`);T.ev=T.ev.slice(0,6);
+ if(T.sc[w]>=TR_WIN){T.done=1;const win=w===0,g=win?Math.round(T.bet*1.9):0;if(g)S.money+=g;T.res=win?"win":"lose";T.got=g;l118Fin("tru",T.res,0,g,T.bet);trRender();return}
+ trRender();l118Later(()=>{const t=trG();if(t&&!t.done){trDeal(t);trRender();trCpuMaybe()}},1900)}
+function trPlay(T,p,c){const H=T.H;if(!H||H.end||H.pend||H.turn!==p)return;const i=H.h[p].indexOf(c);if(i<0)return;H.h[p].splice(i,1);H.tb[p]=c;
+ if(H.tb[1-p]==null){H.turn=1-p;trRender();trCpuMaybe();return}
+ /* os dois jogaram: resolve a rodada */
+ const a=trStr(H,H.tb[0]),b=trStr(H,H.tb[1]),r=a>b?0:b>a?1:-1;if(H.rd.length===0)H.lead0=H.lead;H.rd.push(r);H.flash=1;trRender();
+ l118Later(()=>{const t=trG();if(!t||t.H!==H)return;H.tb=[null,null];H.flash=0;const w=trWin(H);if(w!==null)return trEndHand(t,w,H.val,"");if(H.rd.length>=3)return trEndHand(t,H.lead0,H.val,"");
+  if(r!==-1)H.lead=r;H.turn=H.lead;trRender();trCpuMaybe()},1100)}
+/* pedir truco / aumentar */
+function trRaise(T,p){const H=T.H;const to=trNext(H.pend?H.pend.to:H.val);if(!to)return;
+ if(H.pend){/* aumentando em resposta: aceita o pedido e pede mais */H.val=H.pend.to;}
+ H.pend={by:p,to,base:H.val};H.last=p;T.shout={p,t:TR_NOME[to]+"!",k:Date.now()};T.ev.unshift(`${p?"🤖 Computador":"🧑 Você"} pediu ${TR_NOME[to]}!`);T.ev=T.ev.slice(0,6);trRender();if(p===0)l118Later(()=>trCpuAnswer(),1200)}
+function trAnswer(T,p,a){const H=T.H,P=H.pend;if(!P||P.by===p)return;
+ if(a==="run"){H.pend=null;T.shout={p,t:"CORRO!",k:Date.now()};return trEndHand(T,P.by,P.base,(p?"o computador":"você")+" correu")}
+ if(a==="acc"){H.val=P.to;H.pend=null;T.shout={p,t:"DESCE!",k:Date.now()};T.ev.unshift(`${p?"🤖 Computador":"🧑 Você"} aceitou: a mão vale ${H.val}.`);trRender();trCpuMaybe();return}
+ if(a==="up"&&trNext(P.to)){trRaise(T,p)}}
+/* ---- computador ---- */
+function trCpuPower(T){const H=T.H,h=H.h[1];let s=0;h.forEach(c=>{const v=trStr(H,c);s+=v>=100?3+(v-100)*.6:v>=7?1.6:v>=5?.8:.2});const won=H.rd.filter(x=>x===1).length,lost=H.rd.filter(x=>x===0).length;s+=won*2.2-lost*2.2;
+ if(H.tb[0]!=null){const best=Math.max(...h.map(c=>trStr(H,c)),-1);s+=best>trStr(H,H.tb[0])?1.5:-1.5}return s}
+function trCpuAnswer(){const T=trG();if(!T||T.done)return;const H=T.H;if(!H||!H.pend||H.pend.by!==0)return;const pw=trCpuPower(T)+rnd(-.8,.8),to=H.pend.to;
+ if(pw>5.2+to*.12&&trNext(to)&&Math.random()<.45)trAnswer(T,1,"up");else if(pw>2.4+to*.1||(to===3&&Math.random()<.3))trAnswer(T,1,"acc");else trAnswer(T,1,"run")}
+function trCpuCard(T){const H=T.H,h=H.h[1].slice().sort((a,b)=>trStr(H,a)-trStr(H,b));const op=H.tb[0];
+ if(op!=null){const ov=trStr(H,op),win=h.find(c=>trStr(H,c)>ov),tie=h.find(c=>trStr(H,c)===ov);const wonFirst=H.rd[0]===1;
+  if(win)return win;if(tie&&(wonFirst||H.rd.length===0))return tie;return h[0]}
+ if(H.rd.length===0)return h.length>=2?h[1]:h[0];if(H.rd[H.rd.length-1]===1)return h[0];return h[h.length-1]}
+function trCpuMaybe(){const T=trG();if(!T||T.done||!T.H||T.H.end)return;const H=T.H;if(H.turn!==1||H.pend)return;
+ l118Later(()=>{const t=trG();if(!t||t.H!==H||H.end||H.pend||H.turn!==1)return;
+  if(trCanRaise(t,1)){const pw=trCpuPower(t);if(pw>5.6+H.val*.15&&Math.random()<.7||Math.random()<.07){trRaise(t,1);return}}
+  trPlay(t,1,trCpuCard(t))},900)}
+/* ---- desenho ---- */
+function trRender(){const b=l118Body(),T=trG();if(!b)return;if(!T||!T.H)return l118Intro("tru",TR_RULES);const H=T.H,my=H.turn===0&&!H.end&&!H.pend&&!T.done;
+ const dots=[0,1,2].map(i=>{const r=H.rd[i];return `<i class="${r===0?"w":r===1?"l":r===-1?"e":""}"></i>`}).join("");
+ const sh=T.shout&&Date.now()-T.shout.k<2500?`<div class="tr-shout ${T.shout.p?"op":"me"}" style="animation-delay:-${Date.now()-T.shout.k}ms">${T.shout.p?"🤖":"🧑"} ${T.shout.t}</div>`:"";
+ let act="";if(H.pend&&H.pend.by===1&&!H.end)act=`<button class="g" data-k="acc">✅ Aceitar (vale ${H.pend.to})</button><button class="s2" data-k="run">🏃 Correr</button>${trNext(H.pend.to)?`<button class="y" data-k="up">⬆️ ${TR_NOME[trNext(H.pend.to)]}!</button>`:""}`;
+ else if(H.pend&&H.pend.by===0)act=`<p class="tr-wait">⏳ O computador está pensando…</p>`;
+ else if(my)act=trCanRaise(T,0)?`<button class="y tr-big" data-k="raise">🗣️ ${TR_NOME[trNext(H.val)]}!</button>`:"";
+ const mine=H.h[0].map(c=>l118Card(c,my?"pl":"",my?`data-k="play" data-p="${c}"`:"")).join("");
+ const man=trMan(H);
+ b.innerHTML=`<div class="tr"><div class="tr-hd"><div class="tr-sc me"><small>Você</small><b>${T.sc[0]}</b></div><div class="tr-mid"><span class="tr-val">Vale ${H.val}</span><div class="tr-dots">${dots}</div><small>até ${TR_WIN} pontos</small></div><div class="tr-sc op"><small>Computador</small><b>${T.sc[1]}</b></div></div>
+ <div class="tr-op">${H.h[1].map(()=>l118Back()).join("")}</div>
+ <div class="tr-mesa"><div class="tr-vira"><small>Vira</small>${l118Card(H.vira)}<em>Manilha: <b>${L118_RK[man]}</b></em></div>
+  <div class="tr-play"><div class="tr-slot op">${H.tb[1]!=null?l118Card(H.tb[1],"in"+(H.flash&&H.rd[H.rd.length-1]===1?" win":"")):""}</div><div class="tr-slot me">${H.tb[0]!=null?l118Card(H.tb[0],"in"+(H.flash&&H.rd[H.rd.length-1]===0?" win":"")):""}</div></div>
+  <div class="tr-log">${T.ev.slice(0,4).map(t=>`<div>${esc(t)}</div>`).join("")}</div>${sh}</div>
+ <div class="tr-msg">${H.end?`<b>${H.end.w?"🤖 Computador":"🧑 Você"} ganhou a mão (+${H.end.pts})</b>`:H.pend&&H.pend.by===1?`<b>O computador pediu ${TR_NOME[H.pend.to]}!</b>`:my?"Sua vez: toque numa carta para jogar.":"Vez do computador…"}</div>
+ <div class="tr-hand">${mine}</div><div class="tr-act">${act}</div></div>
+ ${T.done?l118EndBox(T.res==="win"?"🏆":"😞",T.res==="win"?"Você ganhou no Truco!":"O computador ganhou",`Placar final: Você ${T.sc[0]} × ${T.sc[1]} Computador.<br>${T.got?`Você recebeu <b>${M(T.got)}</b>.`:`Você perdeu ${M(T.bet)}.`}`,T.res):""}`}
+const TR_RULES=`<p><b>Truco paulista</b>, você contra o computador. Quem fizer <b>${TR_WIN} pontos</b> primeiro leva <b>1,9×</b> a aposta.</p>
+<ul><li>Baralho sem 8, 9 e 10. Cada mão tem 3 cartas e vale quem ganhar 2 das 3 rodadas.</li><li>Força: 4 · 5 · 6 · 7 · Q · J · K · A · 2 · 3. A carta virada (<b>vira</b>) define a <b>manilha</b>: a carta seguinte a ela, a mais forte de todas (♦ &lt; ♠ &lt; ♥ &lt; ♣ zap).</li>
+<li>Na sua vez, peça <b>TRUCO</b> (vale 3). O outro aceita, corre (você leva o valor anterior) ou aumenta para SEIS, NOVE e DOZE.</li><li>Empate na rodada (cangou): vale quem ganhou a primeira; se a primeira empatou, vale a próxima.</li><li>Mão de 11: vale 3 e não tem truco.</li></ul><p class="l118-camp">🏆 No campeonato: vitória 3 pontos.</p>`;
+L118_G.tru={ic:"🂮",nm:"Truco",sub:"CASSINO · CARTAS",render:trRender,
+ click(k,p){const T=trG();
+  if(k==="go"){if(T&&!T.done)return trRender();const bet=l15Bet();if(!pay(bet))return;const t=trNew(bet);l118S().tru=t;trDeal(t);try{R(1)}catch(_){}trRender();trCpuMaybe();return}
+  if(k==="again"){l118S().tru=null;return trRender()}
+  if(!T||T.done||!T.H||T.H.end)return;
+  if(k==="play"){trPlay(T,0,+p);save();return}
+  if(k==="raise"&&trCanRaise(T,0)){trRaise(T,0);return}
+  if(k==="acc"||k==="run"||k==="up"){trAnswer(T,0,k);save();return}},
+ leave(){return true}};
+function trResume(){const T=trG();if(!T||T.done||!T.H)return;const H=T.H;if(H.end){l118Later(()=>{const t=trG();if(t&&!t.done){trDeal(t);trRender();trCpuMaybe()}},800);return}if(H.pend&&H.pend.by===0)l118Later(trCpuAnswer,900);else trCpuMaybe()}
+/* ligação com o Cassino */
+try{L118_SUBS.tru="carta";CAS_SUBS.carta.push(["tru","🂮","Truco"]);CAS_CATS.forEach(c=>{if(c[0]==="carta")c[3]="21 · Poker · Paciência · Buraco · Truco"});L85_TB.tru=["🂮","Truco","Paulista · contra o computador · 12 pontos"];L118_VIEWS.tru=()=>`<div class="card l15-game l118-gv"><h2>🂮 Truco</h2></div>`;L22_GAMES.splice(4,0,["tru","🂮","Truco","carta"])}catch(e){console.error("L119 truco",e)}
+{const _l=l118Launch;l118Launch=function(g){const r=_l.apply(this,arguments);if(g==="tru")trResume();return r}}
+try{L81_LOG.unshift(["Lote 119","12/12/2026","Truco, Pebolim mais lento e goleiro no Futebol de Botão",`CASSINO › CARTAS › TRUCO (novo)
+- Truco paulista contra o computador: vira e manilha, 3 rodadas por mão, pedir TRUCO, SEIS, NOVE e DOZE; o computador aceita, corre ou aumenta.
+- Quem fizer 12 pontos vence e leva 1,9× a aposta. Truco também entrou nos Campeonatos do Cassino.
+
+CASSINO › BAR › PEBOLIM
+- A bola ficou mais lenta e fácil de controlar: o jogo roda mais devagar e os chutes ficaram mais fracos.
+
+FUTEBOL › FUTEBOL DE BOTÃO
+- O goleiro agora se mexe sozinho de um lado para o outro protegendo o gol (com luvas 🧤) e ainda reage à bola quando ela chega perto.
+- Para fazer gol é preciso mirar no canto livre. O goleiro não é mais chutado pelo jogador e o computador também mira longe dele.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
