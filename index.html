@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v116</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v117</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4978,6 +4978,68 @@ body.pc .l110-fs .mc-u .mc-at,body.pc .l110-fs .mc-u .mc-hp{width:clamp(24px,4vh
 /* celular: mesa mais larga, cartas maiores */
 @media(max-width:600px){body:not(.pc) .mc-table{margin-left:-12px!important;margin-right:-12px!important;padding-left:5px!important;padding-right:5px!important}
  body:not(.pc) .mc-bd{padding:4px!important;gap:3px!important}}
+/* ===== Lote 117 · Futebol de Botão ===== */
+.l117-fs{position:fixed;inset:0;z-index:45;background:radial-gradient(ellipse at 50% 30%,#163322,#060d09 75%);display:flex;flex-direction:column;color:#fff;user-select:none;-webkit-user-select:none}
+body.l117-on #l21-fab{display:none!important}
+body.l117-on #toast{z-index:80}
+.l117-top{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(180deg,#000c,#0000)}
+.l117-top>button{flex:none;font-size:12px;padding:7px 10px}
+.l117-sb{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 10px;text-align:center}
+.l117-sb>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l117-sb>em{font-style:normal;font-weight:900;font-size:clamp(20px,3.4vh,32px);background:#000a;border:1px solid #ffffff30;border-radius:10px;padding:2px 14px;letter-spacing:.06em}
+.l117-tm{display:flex;align-items:center;gap:6px;min-width:0}
+.l117-tm.me{justify-content:flex-end}.l117-tm.op{justify-content:flex-start}
+.l117-tm b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l117-tm i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:#d63031}
+.l117-tm.op i{background:#0984e3}
+.l117-sb small{grid-column:1/-1;font-size:11.5px;color:#cfe;opacity:.85}
+.l117-sb small.my{color:#ffd23c;opacity:1;font-weight:800}
+.l117-cw{position:relative;flex:1;min-height:0}
+.l117-cw canvas{position:absolute;inset:0;touch-action:none;cursor:crosshair;display:block}
+.l117-ban{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;background:#000c;border:2px solid #ffd23c;border-radius:14px;padding:8px 20px;font-weight:800;font-size:clamp(14px,2.2vh,20px);text-align:center;max-width:86%;box-shadow:0 10px 30px #000a}
+.l117-ban.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.l117-ban.gol{font-size:clamp(28px,6vh,56px);background:linear-gradient(160deg,#f6b93b,#e55039);border-color:#fff;letter-spacing:.08em;animation:l117gol .5s ease-in-out 3 alternate}
+@keyframes l117gol{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.12)}}
+.l117-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;padding:16px}
+.l117-wait[hidden]{display:none}
+.l117-end{background:linear-gradient(160deg,#1d3b2a,#0b1a10);border:2px solid #ffffff40;border-radius:18px;padding:18px 22px;text-align:center;max-width:380px;width:100%;box-shadow:0 16px 50px #000c}
+.l117-end span{font-size:46px;display:block}
+.l117-end b{display:block;font-size:22px;margin:4px 0}
+.l117-end em{display:block;font-style:normal;font-weight:900;font-size:30px;letter-spacing:.08em}
+.l117-end p{font-size:13px;opacity:.9;margin:8px 0 12px}
+.l117-end button{margin:4px;min-width:140px}
+.l117-hint{font-size:11.5px;text-align:center;opacity:.7;padding:4px 10px max(6px,env(safe-area-inset-bottom))}
+/* cartão na aba Competições */
+.l117-card{border:1px solid #2ecc7155;background:linear-gradient(160deg,#10301e,#0d1a14)}
+.l117-hd{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.l117-hd>span{font-size:34px}
+.l117-hd b{display:block;font-size:16px}.l117-hd small{display:block;font-size:12px;opacity:.8}
+.l117-cpu button{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px}
+.l117-cpu button small{font-size:11px;opacity:.85;font-weight:600}
+.l117-h{margin:12px 0 6px;font-size:14px}
+.l117-nx{background:#0006;border:1px solid #ffffff1f;border-radius:12px;padding:10px}
+.l117-nx>div:first-child small{display:block;font-size:10.5px;letter-spacing:.14em;opacity:.7}
+.l117-nx>div:first-child b{display:block;font-size:15px}
+.l117-nx>div:first-child em{display:block;font-style:normal;font-size:12px;opacity:.85}
+.l117-ins{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.l117-ins>span{background:#ffffff12;border:1px solid #ffffff22;border-radius:999px;padding:3px 10px;font-size:12px}
+.l117-ins>span.me{border-color:#ffd23c;background:#ffd23c22}
+.l117-ins>span small{opacity:.6;margin-left:5px;font-size:10.5px}
+.l117-act{display:flex;flex-wrap:wrap;gap:6px}
+.l117-br{margin-top:10px}
+.l117-br h3{font-size:14px;margin:0 0 6px}
+.l117-rd{margin-bottom:8px}
+.l117-rd>small{display:block;font-size:11px;letter-spacing:.1em;opacity:.7;margin-bottom:3px}
+.l117-m{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:#ffffff0d;border-radius:10px;padding:6px 9px;margin-bottom:4px;font-size:13px}
+.l117-m>span:first-child{text-align:right}
+.l117-m>i{font-style:normal;opacity:.6;font-size:11px}
+.l117-m span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l117-m span.w{color:#5fe08a;font-weight:800}
+.l117-m.me{border:1px solid #ffd23c88}
+.l117-m>button{grid-column:1/-1}
+.l117-pz{margin-top:8px;background:#ffd23c1f;border:1px solid #ffd23c77;border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+@media (min-width:900px){.l117-sb>b,.l117-tm b{font-size:16px}.l117-top>button{font-size:14px;padding:9px 14px}.l117-hint{font-size:13px}}
+@media (max-width:600px){.l117-top>button span{display:none}.l117-top>button{padding:7px 9px;font-size:14px}.l117-sb{gap:4px 6px}.l117-tm b{font-size:12px}.l117-sb>em{padding:2px 10px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14666,7 +14728,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v116"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v117"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -20684,6 +20746,177 @@ try{L81_LOG.unshift(["Lote 116","12/12/2026","Card Game: oponente mais lento e c
   - Celular: a mesa usa mais a largura da tela, e as cartas ficaram maiores.`])}catch(e){}
 /* mão de cartas maior (acompanha a altura da tela) */
 l113Hz=function(){try{const hz=Math.max(.8,Math.min(2.3,innerHeight*.215/133));document.body.style.setProperty("--l113hz",hz.toFixed(3))}catch(e){}};l113Hz();window.addEventListener("resize",l113Hz);
+
+/* ===== LOTE 117 (2026-12-12): Futebol de Botão (minigame) + Copa de Futebol de Botão online entre jogadores reais (Futebol › Competições) ===== */
+const FB7={W:600,H:960,R:26,RB:13,GX0:210,GX1:390,MAXV:1500,FORM:[[300,905],[170,760],[430,760],[210,600],[390,600]]};
+const L117={tor:null,next:null,ins:[],ms:[],hist:[],t:0,busy:0,err:"",tick:0};
+const L117_FEE=5000000,L117_BON=50000000,L117_CPU=1000000;
+function l117G(){if(!S.l117||typeof S.l117!=="object")S.l117={};const G=S.l117;G.paid=G.paid||{};G.got=G.got||{};if(!G.cpu||G.cpu.d!==S.day)G.cpu={d:S.day,n:0,w:G.cpu?G.cpu.w||0:0};G.w=G.w||0;G.l=G.l||0;return G}
+function l117Club(){try{return (S.clubTeam&&S.clubTeam.name)||"Meu time"}catch(e){return "Meu time"}}
+/* ---------- estado e física ---------- */
+function fb7New(kick){const p=[];FB7.FORM.forEach(q=>p.push([q[0],q[1]]));FB7.FORM.forEach(q=>p.push([FB7.W-q[0],FB7.H-q[1]]));return {p,b:[300,480],sc:[0,0],t:kick||1,fl:0,n:0,gg:0,end:0,ev:"Começou! "+(kick===2?"O adversário sai jogando.":"Você sai jogando."),last:null}}
+function fb7Reset(st,kick){const s=fb7New(kick);st.p=s.p;st.b=s.b;st.t=kick;st.fl=0}
+function fb7Bodies(st){const B=st.p.map((q,i)=>({x:q[0],y:q[1],vx:0,vy:0,r:FB7.R,m:1,i}));B.push({x:st.b[0],y:st.b[1],vx:0,vy:0,r:FB7.RB,m:.45,ball:1,i:10});return B}
+const FB7_POST=[[210,0],[390,0],[210,960],[390,960]];
+function fb7Step(B,dt,S7){const W=FB7.W,H=FB7.H;
+ B.forEach(b=>{if(S7.goal)return;b.x+=b.vx*dt;b.y+=b.vy*dt;const v=Math.hypot(b.vx,b.vy);if(v>0){const nv=Math.max(0,v-(b.ball?(150+.75*v):(230+1.0*v))*dt);b.vx*=nv/v;b.vy*=nv/v}
+  if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.72}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.72}
+  const inMouth=b.ball&&b.x>FB7.GX0+2&&b.x<FB7.GX1-2;
+  if(b.ball&&(b.y<0||b.y>H)){/* dentro do gol: paredes laterais e fundo */if(b.x<FB7.GX0+b.r){b.x=FB7.GX0+b.r;b.vx=Math.abs(b.vx)*.5}if(b.x>FB7.GX1-b.r){b.x=FB7.GX1-b.r;b.vx=-Math.abs(b.vx)*.5}if(b.y<-40+b.r){b.y=-40+b.r;b.vy=Math.abs(b.vy)*.3}if(b.y>H+40-b.r){b.y=H+40-b.r;b.vy=-Math.abs(b.vy)*.3}
+   if(b.y<-b.r&&!S7.goal)S7.goal=1;if(b.y>H+b.r&&!S7.goal)S7.goal=2}
+  else{if(b.y<b.r&&!inMouth){b.y=b.r;b.vy=Math.abs(b.vy)*.72}if(b.y>H-b.r&&!inMouth){b.y=H-b.r;b.vy=-Math.abs(b.vy)*.72}}});
+ /* traves */
+ const bl=B[10];FB7_POST.forEach(q=>{const dx=bl.x-q[0],dy=bl.y-q[1],d=Math.hypot(dx,dy),mn=bl.r+5;if(d<mn&&d>0){const nx=dx/d,ny=dy/d;bl.x=q[0]+nx*mn;bl.y=q[1]+ny*mn;const vn=bl.vx*nx+bl.vy*ny;if(vn<0){bl.vx-=1.7*vn*nx;bl.vy-=1.7*vn*ny}}});
+ /* colisões */
+ for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),mn=a.r+c.r;if(d>=mn||d===0)continue;
+  const nx=dx/d,ny=dy/d,ov=mn-d,tm=a.m+c.m;a.x-=nx*ov*c.m/tm;a.y-=ny*ov*c.m/tm;c.x+=nx*ov*a.m/tm;c.y+=ny*ov*a.m/tm;
+  const rv=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;if(rv<0){const jj=-(1+.86)*rv/(1/a.m+1/c.m);a.vx-=jj*nx/a.m;a.vy-=jj*ny/a.m;c.vx+=jj*nx/c.m;c.vy+=jj*ny/c.m;
+   if(c.ball||a.ball){const o=c.ball?a:c;if(S7.first<0)S7.first=o.i;if(o.i===S7.shot)S7.own=1}else if((a.i===S7.shot||c.i===S7.shot)&&S7.first<0&&!S7.foul){const o=a.i===S7.shot?c:a;if(Math.floor(o.i/5)!==Math.floor(S7.shot/5))S7.foul=1}}}}
+function fb7Moving(B){return B.some(b=>Math.hypot(b.vx,b.vy)>4)}
+function fb7Resolve(st,B,S7){const T=S7.shot<5?1:2,o=Object.assign({},st);o.p=B.slice(0,10).map(b=>[Math.round(b.x*10)/10,Math.round(b.y*10)/10]);o.b=[Math.round(B[10].x*10)/10,Math.round(B[10].y*10)/10];o.sc=st.sc.slice();o.n=st.n+1;
+ if(S7.goal){const G=S7.goal;o.sc[G-1]++;o.ev=(G===T?"⚽ GOL!":"⚽ GOL CONTRA!")+" "+o.sc[0]+" x "+o.sc[1];if(o.gg||o.sc[G-1]>=3){o.end=G}else fb7Reset(o,3-G);o.goal=G;return o}
+ o.goal=0;if(S7.own&&st.fl<2){o.t=T;o.fl=st.fl+1;o.ev="Tocou na bola: joga de novo ("+(o.fl+1)+"/3)"}else{o.t=3-T;o.fl=0;o.ev=S7.foul?"Falta: o botão bateu no adversário antes da bola":S7.own?"Fim dos 3 toques":"Não tocou na bola: passa a vez"}
+ if(!o.end&&o.n>=40){if(o.sc[0]!==o.sc[1])o.end=o.sc[0]>o.sc[1]?1:2;else if(!o.gg){o.gg=1;o.ev="Empate! Gol de ouro: quem marcar primeiro vence"}else if(o.n>=70){o.end=o.b[1]<FB7.H/2?1:2;o.ev="Fim do gol de ouro: vence quem estava com a bola no ataque"}}
+ return o}
+/* ---------- computador ---------- */
+function fb7Ai(st,team){const B=st.b,gy=team===1?-20:FB7.H+20,G=[300,gy];const gx=G[0]-B[0],gyy=G[1]-B[1],gl=Math.hypot(gx,gyy),g=[gx/gl,gyy/gl];let best=null;
+ for(let k=0;k<5;k++){const i=(team-1)*5+k,q=st.p[i],C=[B[0]-g[0]*(FB7.R+FB7.RB-2),B[1]-g[1]*(FB7.R+FB7.RB-2)],dx=C[0]-q[0],dy=C[1]-q[1],d=Math.hypot(dx,dy);if(d<1)continue;
+  const al=(dx*g[0]+dy*g[1])/d;let blk=0;st.p.forEach((o,j)=>{if(j===i)return;const t=((o[0]-q[0])*dx+(o[1]-q[1])*dy)/(d*d);if(t>0&&t<1){const px=q[0]+dx*t,py=q[1]+dy*t;if(Math.hypot(o[0]-px,o[1]-py)<FB7.R*2-4)blk=1}});
+  const sc=al*2.2-d/700-(blk?1.6:0)+(k===0?-.6:0);if(!best||sc>best.sc)best={i,dx,dy,d,sc,al}}
+ if(!best){const i=(team-1)*5+1;return {i,vx:0,vy:team===1?-600:600}}
+ let a=Math.atan2(best.dy,best.dx)+(Math.random()-.5)*.09;const sp=clamp(520+best.d*1.25+(best.al>.6?250:0),550,FB7.MAXV)*(.94+Math.random()*.12);return {i:best.i,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp}}
+/* ---------- tela da partida ---------- */
+let FB7G=null;
+function l117Open(o){if(FB7G)l117CloseNow();const el=document.createElement("div");el.className="l117-fs";el.innerHTML=`<div class="l117-top"><button class="s2 l117-x">⬅<span> Sair</span></button><div class="l117-sb"></div><button class="s2 l117-dz">🏳️<span> Desistir</span></button></div><div class="l117-cw"><canvas></canvas><div class="l117-ban"></div><div class="l117-wait" hidden></div></div><div class="l117-hint">👆 Toque no seu botão, puxe para trás e solte para chutar. Tocou na bola: joga de novo (até 3 vezes). Quem fizer 3 gols vence.</div>`;
+ document.body.appendChild(el);document.body.classList.add("l117-on");const G=Object.assign({el,cv:el.querySelector("canvas"),drag:null,anim:null,me:1,last:performance.now(),ban:{t:0,s:""}},o);FB7G=G;
+ el.querySelector(".l117-x").onclick=()=>l117Exit();el.querySelector(".l117-dz").onclick=()=>l117Quit();
+ const cv=G.cv;cv.addEventListener("pointerdown",l117Down);cv.addEventListener("pointermove",l117MoveP);cv.addEventListener("pointerup",l117Up);cv.addEventListener("pointercancel",()=>{G.drag=null});
+ l117Fit();window.addEventListener("resize",l117Fit);try{G.ro=new ResizeObserver(()=>l117Fit());G.ro.observe(cv.parentElement)}catch(_){}if(G.st)l117Ban(G.st.ev);G.raf=requestAnimationFrame(l117Frame);l117Hud()}
+function l117CloseNow(){const G=FB7G;if(!G)return;cancelAnimationFrame(G.raf);clearInterval(G.poll);try{G.ro&&G.ro.disconnect()}catch(_){}window.removeEventListener("resize",l117Fit);G.el.remove();FB7G=null;document.body.classList.remove("l117-on")}
+async function l117Exit(){const G=FB7G;if(!G)return;if(G.mode==="cpu"&&G.st&&!G.st.end&&!await uiConfirm("Sair do treino? A partida termina sem prêmio."))return;l117CloseNow();try{R(1)}catch(e){}}
+async function l117Quit(){const G=FB7G;if(!G||!G.st||G.st.end)return l117Exit();if(!await uiConfirm("Desistir da partida? O adversário vence."))return;
+ if(G.mode==="on"){try{await l71Rpc("fb_desistir",{mid:G.on.mid});toast("Você desistiu.")}catch(e){toast("⚠️ "+l71Err(e))}l117CloseNow();l117Load(true);return}
+ G.st.end=2;l117Finish()}
+function l117Fit(){const G=FB7G;if(!G)return;const w=G.cv.parentElement.clientWidth,h=G.cv.parentElement.clientHeight,d=Math.min(2,devicePixelRatio||1);G.cv.width=Math.round(w*d);G.cv.height=Math.round(h*d);G.cv.style.width=w+"px";G.cv.style.height=h+"px";
+ const s=Math.min(w/(FB7.W+30),h/(FB7.H+110));G.vw={s,d,ox:(w-FB7.W*s)/2,oy:(h-FB7.H*s)/2}}
+function l117ToS(x,y){const G=FB7G,v=G.vw;if(G.me===2){x=FB7.W-x;y=FB7.H-y}return [v.ox+x*v.s,v.oy+y*v.s]}
+function l117ToW(cx,cy){const G=FB7G,v=G.vw,r=G.cv.getBoundingClientRect();let x=(cx-r.left-v.ox)/v.s,y=(cy-r.top-v.oy)/v.s;if(G.me===2){x=FB7.W-x;y=FB7.H-y}return [x,y]}
+function l117MyTurn(){const G=FB7G;return G&&G.st&&!G.st.end&&!G.anim&&G.st.t===G.me&&!G.lock}
+function l117Down(e){const G=FB7G;if(!l117MyTurn())return;const [x,y]=l117ToW(e.clientX,e.clientY);let bi=-1,bd=FB7.R+16;for(let k=0;k<5;k++){const i=(G.me-1)*5+k,q=G.st.p[i],d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}}if(bi<0)return;G.drag={i:bi,x,y};try{G.cv.setPointerCapture(e.pointerId)}catch(_){}}
+function l117MoveP(e){const G=FB7G;if(!G||!G.drag)return;const [x,y]=l117ToW(e.clientX,e.clientY);G.drag.x=x;G.drag.y=y}
+function l117Up(e){const G=FB7G;if(!G||!G.drag)return;const D=G.drag;G.drag=null;const q=G.st.p[D.i],dx=q[0]-D.x,dy=q[1]-D.y,l=Math.hypot(dx,dy);if(l<14)return;const pw=Math.min(1,l/190);l117Shoot({i:D.i,vx:dx/l*pw*FB7.MAXV,vy:dy/l*pw*FB7.MAXV},true)}
+function l117Shoot(sh,mine){const G=FB7G;const B=fb7Bodies(G.st);B[sh.i].vx=sh.vx;B[sh.i].vy=sh.vy;G.anim={B,S7:{shot:sh.i,first:-1,own:0,foul:0,goal:0},acc:0,t:0,sh,mine,pre:JSON.parse(JSON.stringify(G.st))}}
+function l117Frame(now){const G=FB7G;if(!G)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;
+ try{const A_=G.anim;if(A_){A_.acc+=dt;A_.t+=dt;while(A_.acc>=1/240){fb7Step(A_.B,1/240,A_.S7);A_.acc-=1/240}
+   if(A_.S7.goal&&!A_.gt)A_.gt=A_.t;if((A_.gt&&A_.t-A_.gt>.7)||(!A_.S7.goal&&!fb7Moving(A_.B))||A_.t>14)l117Done()}
+  else if(G.mode==="cpu"&&G.st&&!G.st.end&&G.st.t===2&&!G.lock){G.ai=(G.ai||0)+dt;if(G.ai>1.1){G.ai=0;l117Shoot(fb7Ai(G.st,2),false)}}
+  l117Draw()}catch(e){console.error("L117",e)}G.raf=requestAnimationFrame(l117Frame)}
+function l117Done(){const G=FB7G,A_=G.anim;G.anim=null;if(A_.replay){G.st=A_.replay;l117Ban(G.st.ev,G.st.goal);l117Hud();if(G.st.end)l117Finish();return}
+ const st=fb7Resolve(G.st,A_.B,A_.S7);st.last={i:A_.sh.i,vx:Math.round(A_.sh.vx),vy:Math.round(A_.sh.vy),pre:{p:A_.pre.p,b:A_.pre.b,sc:A_.pre.sc,t:A_.pre.t,fl:A_.pre.fl,n:A_.pre.n,gg:A_.pre.gg}};G.st=st;l117Ban(st.ev,st.goal);l117Hud();
+ if(G.mode==="on"&&A_.mine)l117Push();if(st.end)l117Finish()}
+function l117Ban(t,goal){const G=FB7G;if(!G||!t)return;const b=G.el.querySelector(".l117-ban");b.textContent=t;b.className="l117-ban on"+(goal?" gol":"");clearTimeout(G.bt);G.bt=setTimeout(()=>{b.className="l117-ban"},goal?2200:1600)}
+function l117Names(){const G=FB7G;if(G.mode==="cpu")return [l117Club(),"Computador"];const O=G.on;return [O.cl[0]||O.nk[0],O.cl[1]||O.nk[1]]}
+function l117Hud(){const G=FB7G;if(!G)return;const el=G.el.querySelector(".l117-sb"),st=G.st,nm=l117Names(),me=G.me,op=3-me;
+ if(!st){el.innerHTML=`<b>${esc(nm[me-1])}</b><em>0 x 0</em><b>${esc(nm[op-1])}</b>`;return}
+ const my=st.t===me,turn=st.end?(st.end===me?"🏆 Você venceu!":"Fim de jogo"):my?`👉 Sua vez${st.fl?" · toque "+(st.fl+1)+"/3":""}`:`⏳ Vez de ${esc(nm[op-1])}`;
+ el.innerHTML=`<div class="l117-tm me"><i></i><b>${esc(nm[me-1])}</b></div><em>${st.sc[me-1]} x ${st.sc[op-1]}</em><div class="l117-tm op"><b>${esc(nm[op-1])}</b><i></i></div><small class="${my&&!st.end?"my":""}">${turn} · lance ${Math.min(40,st.n)}/40${st.gg?" · ⭐ gol de ouro":""}<span class="l117-clk"></span></small>`}
+function l117Draw(){const G=FB7G,cv=G.cv,x=cv.getContext("2d"),v=G.vw;x.setTransform(1,0,0,1,0,0);x.fillStyle="#0b1a10";x.fillRect(0,0,cv.width,cv.height);x.setTransform(v.d,0,0,v.d,0,0);
+ const P=(a,b)=>l117ToS(a,b),s=v.s;const [fx0,fy0]=P(0,0),[fx1,fy1]=P(FB7.W,FB7.H),X0=Math.min(fx0,fx1),Y0=Math.min(fy0,fy1),W=Math.abs(fx1-fx0),H=Math.abs(fy1-fy0);
+ /* gramado */
+ for(let i=0;i<12;i++){x.fillStyle=i%2?"#2f8a3e":"#349845";x.fillRect(X0,Y0+i*H/12,W,H/12+1)}
+ x.strokeStyle="#ffffffd9";x.lineWidth=Math.max(1.5,3*s);x.strokeRect(X0,Y0,W,H);x.beginPath();x.moveTo(X0,Y0+H/2);x.lineTo(X0+W,Y0+H/2);x.stroke();x.beginPath();x.arc(X0+W/2,Y0+H/2,90*s,0,7);x.stroke();
+ [[0],[1]].forEach(([e])=>{const yy=e?Y0+H:Y0,dir=e?-1:1;x.strokeRect(X0+W/2-170*s,e?yy-150*s:yy,340*s,150*s);x.strokeRect(X0+W/2-90*s,e?yy-60*s:yy,180*s,60*s);x.beginPath();x.arc(X0+W/2,yy+dir*110*s,3*s,0,7);x.fillStyle="#fff";x.fill()});
+ /* gols com rede */
+ [[0,-1],[FB7.H,1]].forEach(([gy])=>{const [a1,b1]=P(FB7.GX0,gy),[a2]=P(FB7.GX1,gy),[,b2]=P(FB7.GX0,gy+(gy?40:-40));const gx=Math.min(a1,a2),gw=Math.abs(a2-a1),gyy=Math.min(b1,b2),gh=Math.abs(b2-b1);x.fillStyle="#ffffff22";x.fillRect(gx,gyy,gw,gh);x.strokeStyle="#ffffff55";x.lineWidth=1;for(let k=0;k<=gw;k+=8*s){x.beginPath();x.moveTo(gx+k,gyy);x.lineTo(gx+k,gyy+gh);x.stroke()}for(let k=0;k<=gh;k+=8*s){x.beginPath();x.moveTo(gx,gyy+k);x.lineTo(gx+gw,gyy+k);x.stroke()}x.strokeStyle="#fff";x.lineWidth=4*s;x.strokeRect(gx,gyy,gw,gh)});
+ FB7_POST.forEach(q=>{const [a,b]=P(q[0],q[1]);x.fillStyle="#fff";x.beginPath();x.arc(a,b,5*s,0,7);x.fill()});
+ if(!G.st)return;
+ const pos=G.anim?G.anim.B.map(b=>[b.x,b.y]):G.st.p.concat([G.st.b]);
+ /* mira */
+ if(G.drag){const q=G.st.p[G.drag.i],dx=q[0]-G.drag.x,dy=q[1]-G.drag.y,l=Math.hypot(dx,dy),pw=Math.min(1,l/190);if(l>8){const [a,b]=P(q[0],q[1]),[c,d]=P(q[0]+dx/l*(60+pw*260),q[1]+dy/l*(60+pw*260)),[e2,f2]=P(G.drag.x,G.drag.y);
+  x.strokeStyle="#ffffff88";x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();x.moveTo(a,b);x.lineTo(e2,f2);x.stroke();x.setLineDash([10,8]);x.strokeStyle=pw>.8?"#ff5b5b":pw>.45?"#ffd23c":"#5fe08a";x.lineWidth=5*s+1;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([]);
+  const ang=Math.atan2(d-b,c-a);x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(c+Math.cos(ang)*14,d+Math.sin(ang)*14);x.lineTo(c+Math.cos(ang+2.5)*14,d+Math.sin(ang+2.5)*14);x.lineTo(c+Math.cos(ang-2.5)*14,d+Math.sin(ang-2.5)*14);x.fill();
+  x.fillStyle="#000a";x.fillRect(a-30,b+FB7.R*s+8,60,8);x.fillStyle=x.strokeStyle;x.fillRect(a-30,b+FB7.R*s+8,60*pw,8)}}
+ /* botões */
+ const my=l117MyTurn();pos.forEach((q,i)=>{if(i===10)return;const [a,b]=P(q[0],q[1]),r=FB7.R*s,tm=i<5?1:2,col=tm===1?["#d63031","#ff7675"]:["#0984e3","#74b9ff"];
+  x.fillStyle="#0005";x.beginPath();x.ellipse(a+3*s,b+5*s,r,r*.9,0,0,7);x.fill();
+  const g=x.createRadialGradient(a-r*.3,b-r*.3,r*.2,a,b,r);g.addColorStop(0,col[1]);g.addColorStop(1,col[0]);x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill();
+  x.strokeStyle="#fff";x.lineWidth=Math.max(1.5,3*s);x.beginPath();x.arc(a,b,r*.72,0,7);x.stroke();x.fillStyle="#fff";x.font=`bold ${Math.round(r*.8)}px Arial`;x.textAlign="center";x.textBaseline="middle";x.fillText(i%5===0?"G":String(i%5+(i%5>2?6:1)),a,b+1);
+  if(my&&tm===G.me&&!G.drag){x.strokeStyle=`rgba(255,210,60,${.5+.4*Math.sin(performance.now()/250)})`;x.lineWidth=3;x.beginPath();x.arc(a,b,r+5,0,7);x.stroke()}
+  if(G.drag&&G.drag.i===i){x.strokeStyle="#ffd23c";x.lineWidth=4;x.beginPath();x.arc(a,b,r+6,0,7);x.stroke()}});
+ const bq=pos[10],[ba,bb]=P(bq[0],bq[1]),br=FB7.RB*s;x.fillStyle="#0006";x.beginPath();x.arc(ba+2*s,bb+3*s,br,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(ba,bb,br,0,7);x.fill();x.fillStyle="#222";x.beginPath();x.arc(ba,bb,br*.38,0,7);x.fill();for(let k=0;k<5;k++){const an=k*1.2566;x.beginPath();x.arc(ba+Math.cos(an)*br*.78,bb+Math.sin(an)*br*.78,br*.2,0,7);x.fill()}
+ /* relógio da vez (online) */
+ if(G.mode==="on"){const c=G.el.querySelector(".l117-clk");if(c){const lim=G.st.t===G.me?40:45,el=Math.floor((Date.now()-(G.on.tt||Date.now()))/1000),left=lim-el;c.textContent=G.st.end?"":` · ⏱ ${Math.max(0,left)} s`;if(G.st.t!==G.me&&left<=0&&!G.on.tk){G.on.tk=1;l117Take()}}}}
+function l117Finish(){const G=FB7G,st=G.st,win=st.end===G.me;setTimeout(()=>{if(FB7G!==G)return;const w=G.el.querySelector(".l117-wait");let pr="";
+ if(G.mode==="cpu"){const P=l117G();if(win){P.w++;if(P.cpu.n<3){P.cpu.n++;S.money+=L117_CPU;pr=`Prêmio do treino: <b>${M(L117_CPU)}</b> (${P.cpu.n}/3 hoje)`}else pr="Prêmio do treino: só 3 por dia."}else P.l++;log(`🎯 Futebol de botão (treino): ${win?"vitória":"derrota"} ${st.sc[0]} x ${st.sc[1]}.`);save()}
+ else pr=win?"Você avança na Copa! Volte à aba Competições para ver a chave.":"Você foi eliminado da Copa.";
+ w.innerHTML=`<div class="l117-end"><span>${win?"🏆":"😞"}</span><b>${win?"Vitória!":"Derrota"}</b><em>${st.sc[G.me-1]} x ${st.sc[2-G.me]}</em><p>${pr}</p>${G.mode==="cpu"?`<button class="y" data-k="again">🔁 Jogar de novo</button>`:""}<button class="s2" data-k="out">⬅ Voltar</button></div>`;w.hidden=false;
+ w.onclick=e=>{const k=e.target.closest("[data-k]");if(!k)return;if(k.dataset.k==="again"){l117CloseNow();A.l117Cpu()}else{l117CloseNow();try{R(1)}catch(_){}l117Load(true)}}},1200)}
+A.l117Cpu=function(){if(!S.clubTeam)return toast("Crie seu time de futebol primeiro.");l117Open({mode:"cpu",me:1,st:fb7New(Math.random()<.5?1:2)})};
+/* ---------- partida online ---------- */
+A.l117Mesa=function(id){const u=l71Uid(),m=L117.ms.find(x=>String(x.id)===String(id));if(!m||!u)return;const me=m.p1===u?1:m.p2===u?2:0;if(!me)return;
+ l117Open({mode:"on",me,st:null,on:{mid:m.id,uids:[m.p1,m.p2],nk:[m.n1||"Jogador",m.n2||"Jogador"],cl:[m.c1||"",m.c2||""],ver:0,pr:0,tt:Date.now()}});const G=FB7G;l117Wait("Esperando o adversário entrar em campo…");G.poll=setInterval(l117Sync,1200);l117Sync()};
+function l117Wait(t){const G=FB7G;if(!G)return;const w=G.el.querySelector(".l117-wait");if(!t){w.hidden=true;return}w.innerHTML=`<div class="l117-end"><span>⏳</span><b>${esc(t)}</b><p>A partida começa sozinha quando os dois estiverem aqui. Prazo da rodada: 24 h.</p></div>`;w.hidden=false}
+async function l117Sync(){const G=FB7G;if(!G||G.mode!=="on"||G.syncing)return;G.syncing=1;const O=G.on;
+ try{if(Date.now()-O.pr>10000){O.pr=Date.now();try{await l71Rpc("fb_pronto",{mid:O.mid})}catch(e){}}
+  const r=(await l71Get("fb_match?select=st,ver,turno,turno_at,status,vencedor,v1,v2,motivo&id=eq."+O.mid)||[])[0];if(!r||FB7G!==G)return;
+  if(r.status==="fim"&&(!G.st||!G.st.end)){const win=r.vencedor===O.uids[G.me-1];if(!G.st)G.st=fb7New(1);G.st.end=win?G.me:3-G.me;G.st.ev=r.motivo==="desistiu"?"O adversário desistiu":r.motivo==="ausente"?"Vitória por ausência":"Fim de jogo";l117Wait("");l117Hud();l117Finish();return}
+  if(r.ver===0){if(G.me===1){const op=r.v2&&Date.now()-new Date(r.v2).getTime()<55000;if(op&&!O.starting){O.starting=1;const st=fb7New(Math.random()<.5?1:2);try{await l71Rpc("fb_jogar",{mid:O.mid,est:st,nver:1,prox:O.uids[st.t-1],fim:false,venc:null});O.ver=1;G.st=st;O.tt=Date.now();l117Wait("");l117Ban(st.ev);l117Hud()}catch(e){O.starting=0}}}return}
+  if(r.ver>O.ver&&!G.anim&&!O.pushing){const st=r.st;if(G.st&&r.ver===O.ver+1&&st&&st.last&&st.last.pre&&!O.mine){/* animar o lance do adversário */G.st=Object.assign({},G.st,st.last.pre);l117Wait("");l117Shoot({i:st.last.i,vx:st.last.vx,vy:st.last.vy},false);G.anim.replay=st}
+   else{G.st=st;l117Wait("");l117Hud();if(st.end)l117Finish()}O.ver=r.ver;O.tt=new Date(r.turno_at).getTime()||Date.now();O.tk=0;O.mine=0}}
+ catch(e){}finally{G.syncing=0}}
+async function l117Push(){const G=FB7G,O=G.on,st=G.st;O.pushing=1;G.lock=1;
+ try{const fim=!!st.end,venc=fim?O.uids[st.end-1]:null;await l71Rpc("fb_jogar",{mid:O.mid,est:st,nver:O.ver+1,prox:O.uids[st.t-1],fim,venc});O.ver++;O.tt=Date.now();O.tk=0}
+ catch(e){toast("⚠️ "+l71Err(e));O.ver=-1}finally{O.pushing=0;G.lock=0}}
+async function l117Take(){const G=FB7G,O=G.on;if(!G.st||G.st.end)return;try{const st=Object.assign({},G.st,{t:G.me,fl:0,n:G.st.n+1,ev:"O adversário demorou: a vez passou para você",last:null});await l71Rpc("fb_jogar",{mid:O.mid,est:st,nver:O.ver+1,prox:O.uids[G.me-1],fim:false,venc:null});O.ver++;G.st=st;O.tt=Date.now();l117Ban(st.ev);l117Hud()}catch(e){O.tk=0;O.tt=Date.now()-30000}}
+/* ---------- copa: servidor ---------- */
+async function l117Load(force){if(L117.busy)return;if(!force&&Date.now()-L117.t<8000)return;L117.busy=1;L117.err="";L117.t=Date.now();
+ try{const s=await l43Tok();if(!s){L117.tor=null;return}
+  if(Date.now()-L117.tick>60000){L117.tick=Date.now();try{await l71Rpc("fb_tick")}catch(e){}}
+  const ts=await l71Get("fb_tor?select=*&order=id.desc&limit=8")||[];L117.tor=ts.find(t=>t.status==="jogo")||null;L117.next=ts.find(t=>t.status==="insc")||null;L117.hist=ts.filter(t=>t.status==="fim");
+  if(!L117.next){try{await l71Rpc("fb_open");const n=await l71Get("fb_tor?select=*&status=eq.insc&order=id.desc&limit=1")||[];L117.next=n[0]||null}catch(e){}}
+  L117.ins=L117.next?(await l71Get("fb_insc?select=user_id,nick,clube,at&ativo=eq.true&tor_id=eq."+L117.next.id+"&order=at")||[]):[];
+  const tm=L117.tor||L117.hist[0];L117.cur=tm||null;L117.ms=tm?(await l71Get("fb_match?select=id,rodada,slot,p1,p2,n1,n2,c1,c2,status,vencedor,motivo,wo,ver,prazo&tor_id=eq."+tm.id+"&order=rodada,slot")||[]):[];L117.t=Date.now()}
+ catch(e){L117.err=l71Err(e)}finally{L117.busy=0;try{if(document.querySelector("#v .l117-card"))R(1)}catch(e){}}}
+A.l117Ins=async function(){const G=l117G(),t=L117.next;if(!l71Uid())return toast("Entre na sua conta da nuvem (Sistema) para jogar online.");if(!S.clubTeam)return toast("Crie seu time de futebol primeiro.");if(!t)return toast("Carregando a copa…");
+ const fee=G.paid[t.id]?0:(t.fee||L117_FEE);if(!await uiConfirm(`Inscrever o ${l117Club()} na ${t.nome||"Copa de Futebol de Botão"}?\n\nInscrição: ${M(fee)}. Começa ${l71Hora(t.starts_at)} (Brasília). Campeão leva 70% das inscrições + ${M(t.bonus||L117_BON)}.`))return;
+ if(fee&&!pay(fee))return;try{await l71Rpc("fb_inscrever",{p_clube:l117Club()});if(fee)G.paid[t.id]=fee;toast("✅ Inscrição feita na Copa de Futebol de Botão!");log("🎯 Copa de Futebol de Botão online: inscrição feita.")}catch(e){if(fee)S.money+=fee;toast("⚠️ "+l71Err(e))}await l117Load(true)};
+A.l117Sair=async function(){const G=l117G(),t=L117.next;if(!t)return;if(!await uiConfirm("Sair da copa? A inscrição volta para você."))return;try{await l71Rpc("fb_sair");const f=G.paid[t.id]||0;if(f){S.money+=f;delete G.paid[t.id]}toast("Você saiu da copa.")}catch(e){toast("⚠️ "+l71Err(e))}await l117Load(true)};
+A.l117Go=async function(){if(!await uiConfirm("Começar a copa agora com os inscritos atuais?"))return;try{await l71Rpc("fb_comecar");toast("🏁 A copa começou!")}catch(e){toast("⚠️ "+l71Err(e))}await l117Load(true)};
+A.l117Ref=function(){l117Load(true)};
+A.l117Prem=function(id){const G=l117G(),t=L117.hist.find(x=>String(x.id)===String(id)),u=l71Uid();if(!t||!u||G.got[t.id])return;const w=t.campeao===u?1:t.vice===u?2:0;if(!w)return;
+ const pool=(t.fee||L117_FEE)*(t.n||0),p=w===1?Math.round(pool*.7+(t.bonus||L117_BON)):Math.round(pool*.3+(t.bonus||L117_BON)*.25);S.money+=p;G.got[t.id]=p;toast(`${w===1?"🏆":"🥈"} Prêmio da copa: ${M(p)}`);log(`${w===1?"🏆 Campeão":"🥈 Vice"} da Copa de Futebol de Botão: ${M(p)}.`)};
+function l117Card(){const u=l71Uid(),G=l117G(),n=L117.next,cur=L117.cur;let on="";
+ if(!u)on=`<p class="rpg-hint">Entre na sua conta da nuvem (Sistema › Conta na nuvem) para jogar a copa online contra jogadores reais.</p>`;
+ else if(L117.busy&&!L117.t)on=`<p class="rpg-hint">Carregando a copa…</p>`;
+ else{const ins=n&&L117.ins.some(x=>x.user_id===u);
+  if(n)on+=`<div class="l117-nx"><div><small>PRÓXIMA COPA</small><b>Começa ${l71Hora(n.starts_at)}</b><em>${L117.ins.length} inscrito(s) · inscrição ${l20Short(n.fee||L117_FEE)} · campeão leva 70% + ${l20Short(n.bonus||L117_BON)}</em></div>
+   <div class="l117-ins">${L117.ins.map(x=>`<span class="${x.user_id===u?"me":""}">⚽ ${esc(x.clube||x.nick||"Time")}<small>${esc(x.nick||"")}</small></span>`).join("")||'<small class="rpg-hint">Ninguém inscrito ainda.</small>'}</div>
+   <div class="l117-act">${ins?B("Sair da copa","l117Sair","","s2"):B(`✍️ Inscrever ${esc(l117Club())} · ${l20Short(G.paid[n.id]?0:(n.fee||L117_FEE))}`,"l117Ins","","y",!S.clubTeam||(!G.paid[n.id]&&S.money<(n.fee||L117_FEE)))}${typeof adminOn==="function"&&adminOn()?B("🛡️ Começar agora (admin)","l117Go","","s2"):""}${B("🔄","l117Ref","","s2")}</div></div>`;
+  if(cur){const rds={};L117.ms.forEach(m=>{(rds[m.rodada]=rds[m.rodada]||[]).push(m)});
+   on+=`<div class="l117-br"><h3>${cur.status==="fim"?"🏁 Última copa":"🏟️ Copa em andamento"}${cur.status==="fim"&&cur.campeao_nick?` · campeão: ${esc(cur.campeao_nick)}`:""}</h3>${Object.keys(rds).map(r=>`<div class="l117-rd"><small>${l71RdName(+r,cur.tam)}</small>${rds[r].map(m=>{const mine=m.p1===u||m.p2===u,live=m.status!=="fim"&&m.p2;const w1=m.vencedor&&m.vencedor===m.p1,w2=m.vencedor&&m.vencedor===m.p2;
+    return `<div class="l117-m ${mine?"me":""}"><span class="${w1?"w":""}">${esc(m.c1||m.n1||"?")}</span><i>${m.status==="fim"?(m.motivo==="folga"?"folga":m.wo?"W.O.":"✓"):"x"}</i><span class="${w2?"w":""}">${m.p2?esc(m.c2||m.n2||"?"):"—"}</span>${mine&&live?B("⚽ Entrar em campo","l117Mesa",m.id,"y"):""}</div>`}).join("")}</div>`).join("")}</div>`}
+  L117.hist.forEach(t=>{const w=t.campeao===u?1:t.vice===u?2:0;if(w&&!G.got[t.id])on+=`<div class="l117-pz">${w===1?"🏆 Você foi campeão!":"🥈 Você foi vice!"} ${B("💰 Receber prêmio","l117Prem",t.id,"y")}</div>`});
+  if(L117.err)on+=`<p class="rpg-hint bd">⚠️ ${esc(L117.err)}</p>`}
+ return `<div class="card l117-card"><div class="l117-hd"><span>🎯</span><div><b>Futebol de Botão</b><small>Toque no seu botão, puxe para trás e solte para chutar. Tocou na bola, joga de novo (até 3 vezes). Quem fizer 3 gols vence.</small></div></div>
+ <div class="l117-cpu">${B(`🤖 Treino contra o computador<small>vitória vale ${l20Short(L117_CPU)} · ${l117G().cpu.n}/3 hoje · ${l117G().w}V ${l117G().l}D</small>`,"l117Cpu","","g",!S.clubTeam)}</div>
+ <h3 class="l117-h">🌐 Copa online · jogadores reais</h3>${on}</div>`}
+{const _cm=VW.clubManager;VW.clubManager=function(){let h=_cm.apply(this,arguments);try{if(S.clubTeam&&S.football&&S.football.tab==="cups"){l117Load();const c=l117Card(),k='<div class="card';const i=h.indexOf(k,h.indexOf("club-tabs")>=0?h.indexOf("club-tabs"):0);h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){console.error("L117 card",e)}return h}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 117","12/12/2026","Futebol de Botão e Copa online",`FUTEBOL › COMPETIÇÕES › FUTEBOL DE BOTÃO (novo)
+- Minigame de futebol de botão em tela cheia: 5 botões de cada lado (goleiro e 4 jogadores) e uma bola.
+- Como jogar: toque no seu botão, puxe para trás (como um estilingue) e solte. Quanto mais puxar, mais forte. A seta mostra a direção e a força.
+- Regras: se o botão que você chutou tocar na bola, você joga de novo (até 3 toques seguidos). Se não tocar, passa a vez. Bater no adversário antes da bola é falta e passa a vez.
+- Quem fizer 3 gols vence. Depois de 40 lances, ganha quem estiver na frente; empate vira gol de ouro.
+- Física de verdade: os botões batem entre si, a bola bate na trave e nas laterais, e tudo vai perdendo velocidade.
+
+TREINO CONTRA O COMPUTADOR
+- Vitória vale R$ 1 milhão (até 3 por dia).
+
+COPA ONLINE ENTRE JOGADORES REAIS
+- Inscreva seu time (R$ 5 milhões). A copa começa todo dia às 20h (Brasília) em chave mata-mata; com menos de 2 inscritos, passa para o dia seguinte.
+- Cada partida é ao vivo, lance por lance: os dois tocam em "Entrar em campo" e a partida começa sozinha. Você vê o chute do adversário acontecer na sua tela.
+- Você tem 40 s por vez. Se o adversário sumir por 45 s, a vez passa para você; 3 vezes seguidas, ele perde. Prazo de 24 h por rodada.
+- Prêmios: campeão leva 70% das inscrições + R$ 50 milhões; vice leva 30% + R$ 12,5 milhões.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
