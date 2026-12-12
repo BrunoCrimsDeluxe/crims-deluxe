@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v112</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v113</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4827,6 +4827,31 @@ body.l110-on #l21-fab{display:none!important}
 .l112-wg{display:flex;flex-direction:column;gap:4px;min-width:0}
 .l112-wg>button{margin:0!important;width:100%}
 .l112-stop{background:#5a1d1d!important;border-color:#ff7a6a!important;color:#ffd9d4!important}
+/* Lote 113: duelo do PC preenche a tela inteira (sem redução, sem rolagem), tudo centralizado */
+body.pc .mc-table.l110-fs>*:not(.mc-hand){zoom:1!important}
+body.pc .mc-table.l110-fs>.mc-hand{zoom:var(--l113hz,1)!important}
+body.pc .mc-table.l110-fs{display:flex!important;flex-direction:column;height:100vh!important;box-sizing:border-box;padding:58px 3vw 10px!important;gap:.5vh;overflow:hidden!important}
+body.pc .l110-fs>*{flex:none;width:100%;max-width:none!important;margin-left:0!important;margin-right:0!important}
+body.pc .l110-fs>.l110-top{width:auto}
+body.pc .l110-fs .mc-ah{height:3.2vh;min-height:22px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+body.pc .l110-fs .mc-side{min-height:0}
+body.pc .l110-fs .mc-hero{padding:.4vh 10px .4vh 4px!important}
+body.pc .l110-fs .mc-port{width:5.4vh!important;height:5.4vh!important;min-width:40px;min-height:40px}
+body.pc .l110-fs .l107-zone{margin:0!important}
+body.pc .l110-fs .mc-bd{flex:1 1 0!important;min-height:0!important;margin:0!important;display:flex!important;justify-content:center;align-items:center;gap:2.2vw!important;padding:1vh 1vw!important}
+body.pc .l110-fs .mc-bd>*{height:100%!important;width:auto!important;max-width:none!important;aspect-ratio:3/4.1;flex:none;min-height:0!important;box-sizing:border-box}
+body.pc .l110-fs .mc-u{display:flex!important;flex-direction:column;padding:4px 4px 24px!important}
+body.pc .l110-fs .mc-u .mc-uf{flex:1 1 auto;width:100%!important;height:auto!important;min-height:0;border-radius:6px;background-size:cover!important;background-position:center!important}
+body.pc .l110-fs .mc-u .mc-un{font-size:clamp(10px,1.3vh,15px)!important;margin-top:3px}
+body.pc .l110-fs .mc-u .mc-at,body.pc .l110-fs .mc-u .mc-hp{width:clamp(22px,3.2vh,34px)!important;height:clamp(22px,3.2vh,34px)!important;font-size:clamp(12px,1.7vh,18px)!important}
+body.pc .l110-fs .mc-mid{flex:none;margin:0!important}
+body.pc .l110-fs .mc-hand{flex:none;height:calc(21vh / var(--l113hz,1));min-height:0;display:flex;justify-content:center;align-items:flex-end;margin:0!important;overflow:visible}
+body.pc .l110-fs .mc-hand .mc-card{transform-origin:bottom center}
+body.pc .l110-fs .mc-act{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;gap:10px;margin:0!important}
+body.pc .l110-fs .mc-act>*{margin:0!important;padding:9px!important;font-size:14px!important}
+body.pc .l110-fs .mc-lg{position:absolute;left:3vw;bottom:58px;z-index:4;max-width:420px;max-height:40vh;overflow:auto;background:#0b1a12ee;border-radius:10px;padding:4px 8px;margin:0!important;width:auto}
+body.pc .l110-fs .mc-lg:not([open]){background:transparent}
+body.pc .l110-fs .mc-hand{padding-bottom:14px!important;box-sizing:border-box}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14515,7 +14540,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v112"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v113"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -19966,6 +19991,14 @@ REVISÃO GERAL
 • Banco: saldos muito grandes e os botões de Depósito/Saque não saem mais do cartão (PC e celular).
 • Futebol › Meu clube: a posição, os pontos e o próximo jogo vêm da Liga Nacional online (antes mostrava a liga antiga, parada).
 • Varredura de todas as telas no celular e no PC: sem erros. Simulação de 25 dias de futebol (50 partidas, todas as abas) e partida 2D ao vivo: sem falhas.`])}catch(e){}
+
+/* ===== LOTE 113 (2026-12-12): duelo do PC preenche a tela inteira (sem a redução do Lote 112), mão de cartas no tamanho da tela ===== */
+function l113Hz(){try{const hz=Math.max(.8,Math.min(1.9,innerHeight*.18/133));document.body.style.setProperty("--l113hz",hz.toFixed(3))}catch(e){}}
+l113Hz();window.addEventListener("resize",l113Hz);
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 113"))L81_LOG.unshift(["Lote 113","12/12/2026","Duelo em tela cheia de verdade no PC",`CARD GAME (PC)
+• Todo duelo (normal, campeonato e online) preenche a tela inteira, sem barra de rolagem e sem encolher: as cartas da mesa crescem conforme a altura da tela, a mão também, e tudo fica centralizado.
+• O histórico "Últimos lances" abre por cima, no canto, sem empurrar a mesa.
+• Conferido: carta virada NÃO defende. Ela pode ser atacada normalmente, por você e pelo oponente.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
