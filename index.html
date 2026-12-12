@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v119</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v120</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5231,6 +5231,42 @@ body.l118-on{overflow:hidden}
 .tr-act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:42px}.tr-act button{font-weight:800}
 .tr-big{font-size:18px;padding:10px 26px;letter-spacing:.05em}
 .tr-wait{margin:0;font-size:13px;opacity:.85}
+/* ===== LOTE 120: Paciência realista + Copa online do Cassino ===== */
+.pac .l118-cd{--cw:inherit}
+.pac [data-k="t"],.pac [data-k="w"],.pac [data-k="f"]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pac-ghost{position:fixed;z-index:9200;pointer-events:none;filter:drop-shadow(0 10px 14px #000c);transform:rotate(2deg) scale(1.04);transform-origin:30% 10%}
+.pac-ghost .l118-cd{position:absolute}
+.pac .pac-lift{opacity:.25}
+.pac-hot{outline:3px solid #ffd23c;outline-offset:2px;border-radius:calc(var(--cw)*.12);box-shadow:0 0 18px #ffd23c66}
+.pac-nw{animation:pacnw .28s ease-out}
+@keyframes pacnw{from{transform:translateY(-14px) scale(1.08);box-shadow:0 10px 16px #000b}to{transform:none}}
+.pac-re{display:flex;flex-direction:column;align-items:center;line-height:1;color:#ffd23c;opacity:.95}
+.pac-re small{font-size:calc(var(--cw)*.17);font-weight:800;margin-top:3px;color:#ffe9b8;white-space:nowrap}
+.pac-re.x{color:#fff;opacity:.35}
+.pac-w.m3 .w2{left:0}.pac-w.m3 .w1{left:calc(var(--cw)*.22)}.pac-w.m3 .w0{left:calc(var(--cw)*.44)}
+.pac-hd .bd{color:#ff9d9d}.pac-hd .gd{color:#7dffa8}
+.pac-mds{display:flex;gap:8px;margin:8px 0}.pac-mds button{flex:1;font-weight:800;padding:8px 6px;line-height:1.2}.pac-mds small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.pac{--cw:min(calc((100vw - 34px)/7),104px,calc((100vh - 190px)/6.6))}
+/* Copa online do Cassino */
+.l120-tab{position:relative}
+.l120 h2 small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
+.l120-hero{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:linear-gradient(135deg,#1d3b2a,#0d1f16);border:1px solid #3fd18a55;border-radius:14px;padding:12px;margin:8px 0}
+.l120-hero>span{grid-row:span 2;font-size:38px}
+.l120-hero b{font-size:16px;color:#7dffa8}.l120-hero small{font-size:12px;opacity:.85;line-height:1.35}
+.l120-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin:8px 0}
+.l120-kp div{background:#0006;border-radius:10px;padding:7px 8px;text-align:center}.l120-kp small{display:block;font-size:10.5px;opacity:.7}.l120-kp b{font-size:15px;color:#ffd23c}
+.l120-act{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.l120-act button{font-weight:800}
+.l120-rk{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.l120-r{display:grid;grid-template-columns:34px 1fr auto auto;gap:8px;align-items:center;background:#0005;border-radius:9px;padding:6px 9px;font-size:13px}
+.l120-r.me{background:#ffd23c22;border:1px solid #ffd23c77}.l120-r b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l120-r small{font-size:11px;opacity:.7}.l120-r em{font-style:normal;font-weight:900;color:#7dffa8;min-width:44px;text-align:right}
+.l120-pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:5px;margin-top:6px}
+.l120-pj div{display:flex;gap:6px;align-items:center;background:#0005;border-radius:9px;padding:5px 8px;font-size:12px}.l120-pj span{font-size:17px}.l120-pj small{margin-left:auto;opacity:.8;white-space:nowrap}.l120-pj .cap{opacity:.45}
+.l120-pz{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#4a3500,#2a1d00);border:1px solid #ffd23c88;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
+.l120-hist div{font-size:12px;opacity:.85;padding:3px 0;border-bottom:1px solid #ffffff12}
+.l120-ban{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:linear-gradient(90deg,#123524,#0b1d14);border:1px solid #3fd18a66;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13px}
+.l120-ban b{color:#7dffa8}.l120-ban button{margin-left:auto}
+.l120-tst{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9300;background:#0b1d14ee;border:1px solid #3fd18a;color:#d9ffe9;border-radius:12px;padding:8px 14px;font-weight:800;font-size:13px;box-shadow:0 6px 18px #000a;pointer-events:none;animation:l120t 2.8s ease forwards;white-space:nowrap}
+@keyframes l120t{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -21151,54 +21187,77 @@ function l118Intro(g,rules){const G=L118_G[g],b=l118Body(),Q=l118S(),st=Q.st[g],
 /* fim de partida: contabiliza, campeonato e tela final */
 function l118Fin(g,res,score,ganho,bet){const Q=l118S(),st=Q.st[g];st.j++;if(res==="win")st.w++;st.lu+=Math.round(ganho-bet);if(g==="pac")st.b=Math.max(st.b,score||0);
  const nm=L118_G[g].nm;log(`${L118_G[g].ic} ${nm}: ${res==="win"?"vitória":res==="tie"?"empate":"derrota"}${ganho>0?" (+"+M(ganho)+")":" (−"+M(bet)+")"}.`);
- try{if(l118Camp(g))l22CampRes(g,res,score||0)}catch(e){console.error(e)}try{R(1);save()}catch(e){}l118Sal()}
+ try{l22CampRes(g,res,score||0)}catch(e){console.error(e)}try{R(1);save()}catch(e){}l118Sal()}
 function l118EndBox(ic,title,txt,cls){return `<div class="l118-end ${cls||""}"><div class="l118-endb"><span>${ic}</span><b>${title}</b><p>${txt}</p><div><button class="s2" data-k="out">⬅ Voltar ao cassino</button><button class="y" data-k="again">🔁 Jogar de novo</button></div></div></div>`}
 
-/* =================== PACIÊNCIA (Klondike, estilo Vegas) =================== */
-const PAC_PASS=3;
+/* =================== PACIÊNCIA (Klondike, estilo Vegas · Lote 120: arrastar, voltas pagas, virar 1 ou 3) =================== */
+const PAC_MODE={1:{n:"Virar 1",pc:.15,tx:"15%"},3:{n:"Virar 3",pc:.2,tx:"20%"}};
 const pacR=c=>c%13,pacSu=c=>Math.floor(c/13),pacRed=c=>{const s=pacSu(c);return s===1||s===2};
-function pacNew(bet){const d=l118Shuf([...Array(52).keys()]);const tab=[];let k=0;for(let c=0;c<7;c++){tab.push([]);for(let r=0;r<=c;r++)tab[c].push({c:d[k++],u:r===c?1:0})}
- return {bet,stock:d.slice(k),waste:[],fnd:[[],[],[],[]],tab,pass:1,mv:0,done:0,msg:"Toque numa carta para movê-la. Toque no monte para virar uma carta."}}
-function pacG(){return l118S().pac||null}
+function pacNew(bet,md){const d=l118Shuf([...Array(52).keys()]);const tab=[];let k=0;for(let c=0;c<7;c++){tab.push([]);for(let r=0;r<=c;r++)tab[c].push({c:d[k++],u:r===c?1:0})}
+ return {bet,md:md===3?3:1,stock:d.slice(k),waste:[],fnd:[[],[],[],[]],tab,pass:1,paid:0,mv:0,done:0,nw:null,msg:"Arraste as cartas ou toque nelas para moverem sozinhas. Toque no monte para virar."}}
+function pacG(){const P=l118S().pac||null;if(P){if(!P.md)P.md=1;if(P.paid==null)P.paid=0}return P}
+function pacMd(){const Q=l118S();return Q.pacMd===3?3:1}
 const pacFndOK=(P,c)=>P.fnd[pacSu(c)].length===pacR(c);
 function pacTabOK(col,c){if(!col.length)return pacR(c)===12;const t=col[col.length-1];return !!t.u&&pacR(t.c)===pacR(c)+1&&pacRed(t.c)!==pacRed(c)}
 const pacCount=P=>P.fnd.reduce((a,f)=>a+f.length,0);
-const pacPrize=P=>Math.round(P.bet*.1*pacCount(P));
-function pacFlip(col){const t=col[col.length-1];if(t&&!t.u)t.u=1}
+const pacPc=P=>(PAC_MODE[P.md]||PAC_MODE[1]).pc;
+const pacPrize=P=>Math.round(P.bet*pacPc(P)*pacCount(P));
+/* cada volta do monte custa 10% da aposta a mais que a anterior: 1ª volta paga 10%, 2ª 20%, 3ª 30%… */
+const pacRcCost=P=>Math.max(1,Math.round(P.bet*.1*P.pass));
+const pacCost=P=>P.bet+(P.paid||0);
+function pacFlip(col){const t=col[col.length-1];if(t&&!t.u){t.u=1;return 1}return 0}
 function pacBest(P,c,from,kb){let best=-1,sc=-1;P.tab.forEach((col,i)=>{if(i===from||!pacTabOK(col,c))return;if(kb&&!col.length)return;const s=col.length?2:1;if(s>sc){sc=s;best=i}});return best}
-function pacMoved(P,txt){P.mv++;P.msg=txt||"";if(pacCount(P)===52){pacEnd(true);return}P.auto=!P.stock.length&&!P.waste.length&&P.tab.every(c=>c.every(x=>x.u))}
-function pacNo(P){P.msg="Essa carta não tem para onde ir agora.";const b=l118Body();if(b){b.classList.remove("l118-shake");void b.offsetWidth;b.classList.add("l118-shake")}}
-function pacTap(src,a,r){const P=pacG();if(!P||P.done)return;
- if(src==="w"){if(!P.waste.length)return;const c=P.waste[P.waste.length-1];if(pacFndOK(P,c)){P.waste.pop();P.fnd[pacSu(c)].push(c);return pacMoved(P)}
-  const d=pacBest(P,c,-1);if(d>=0){P.waste.pop();P.tab[d].push({c,u:1});return pacMoved(P)}return pacNo(P)}
- if(src==="f"){const fd=P.fnd[a];if(!fd.length)return;const c=fd[fd.length-1];const d=pacBest(P,c,-1);if(d>=0){fd.pop();P.tab[d].push({c,u:1});return pacMoved(P,"Carta voltou da fundação.")}return pacNo(P)}
- const col=P.tab[a];if(!col)return;const it=col[r];if(!it||!it.u)return;
- if(r===col.length-1&&pacFndOK(P,it.c)){col.pop();P.fnd[pacSu(it.c)].push(it.c);pacFlip(col);return pacMoved(P)}
- const d=pacBest(P,it.c,a,r===0&&pacR(it.c)===12);if(d>=0){const mv=col.splice(r);P.tab[d].push(...mv);pacFlip(col);return pacMoved(P)}
+function pacMoved(P,txt,nw){P.mv++;P.msg=txt||"";P.nw=nw||null;if(pacCount(P)===52){pacEnd(true);return}P.auto=!P.stock.length&&!P.waste.length&&P.tab.every(c=>c.every(x=>x.u))}
+function pacNo(P,t){P.msg=t||"Essa carta não tem para onde ir agora.";const b=l118Body();if(b){b.classList.remove("l118-shake");void b.offsetWidth;b.classList.add("l118-shake")}}
+/* pega a(s) carta(s) da origem: w = descarte, f = fundação a, t = coluna a a partir da linha r */
+function pacPick(P,src,a,r){if(src==="w")return P.waste.length?[P.waste[P.waste.length-1]]:null;if(src==="f"){const fd=P.fnd[a];return fd&&fd.length?[fd[fd.length-1]]:null}
+ const col=P.tab[a];if(!col||!col[r]||!col[r].u)return null;return col.slice(r).map(x=>x.c)}
+function pacTake(P,src,a,r){if(src==="w")P.waste.pop();else if(src==="f")P.fnd[a].pop();else{P.tab[a].splice(r);if(pacFlip(P.tab[a]))return 1}return 0}
+/* mover para um destino escolhido (arrastar e soltar) */
+function pacDrop(src,a,r,dk,di){const P=pacG();if(!P||P.done)return false;const cs=pacPick(P,src,a,r);if(!cs)return false;const c=cs[0];
+ if(dk==="f"){if(cs.length!==1)return pacNo(P,"Para a fundação vai uma carta de cada vez."),false;if(src==="f")return false;if(pacSu(c)!==di||!pacFndOK(P,c))return pacNo(P,P.fnd[di].length?"Na fundação a carta precisa ser a seguinte do mesmo naipe.":"A fundação começa pelo Ás."),false;
+  const fl=pacTake(P,src,a,r);P.fnd[di].push(c);pacMoved(P,fl?"Carta virada na coluna.":"",{f:di});return true}
+ if(dk==="t"){if(src==="t"&&a===di)return false;const col=P.tab[di];if(!col)return false;if(!pacTabOK(col,c))return pacNo(P,col.length?"Na coluna a carta desce um número e troca de cor.":"Coluna vazia só recebe Rei."),false;
+  const fl=pacTake(P,src,a,r);col.push(...cs.map(x=>({c:x,u:1})));pacMoved(P,src==="f"?"Carta voltou da fundação.":fl?"Carta virada na coluna.":"",{t:di,n:cs.length});return true}
+ return false}
+function pacTap(src,a,r){const P=pacG();if(!P||P.done)return;const cs=pacPick(P,src,a,r);if(!cs)return;const c=cs[0];
+ if(src!=="f"&&cs.length===1&&pacFndOK(P,c)){pacDrop(src,a,r,"f",pacSu(c));return}
+ const d=pacBest(P,c,src==="t"?a:-1,src==="t"&&r===0&&pacR(c)===12);if(d>=0){pacDrop(src,a,r,"t",d);return}
  pacNo(P)}
-function pacStock(){const P=pacG();if(!P||P.done)return;if(P.stock.length){P.waste.push(P.stock.pop());P.mv++;P.msg="";return}
- if(!P.waste.length)return;if(P.pass>=PAC_PASS){P.msg="Acabaram as voltas do monte. Encerre quando quiser.";return}P.stock=P.waste.reverse();P.waste=[];P.pass++;P.msg="Monte recolocado · volta "+P.pass+" de "+PAC_PASS+"."}
+function pacStock(){const P=pacG();if(!P||P.done)return;
+ if(P.stock.length){const n=Math.min(P.md,P.stock.length);for(let i=0;i<n;i++)P.waste.push(P.stock.pop());P.mv++;P.msg="";P.nw={w:n};return}
+ if(!P.waste.length)return;const cost=pacRcCost(P);
+ if(S.money<cost){P.msg=`Rodar o monte custa ${M(cost)} e você não tem saldo. Encerre quando quiser.`;return pacNo(P,P.msg)}
+ S.money-=cost;P.paid=(P.paid||0)+cost;P.stock=P.waste.reverse();P.waste=[];P.pass++;P.nw=null;P.msg=`Monte recolocado por ${M(cost)} · volta ${P.pass}. A próxima custa ${M(pacRcCost(P))}.`;l118Sal()}
 function pacAuto(){const P=pacG();if(!P||P.done)return;let best=null;P.tab.forEach((col,i)=>{const t=col[col.length-1];if(t&&pacFndOK(P,t.c)&&(!best||pacR(t.c)<pacR(best[1])))best=[i,t.c]});
- if(!best){P.auto=0;pacRender();return}P.tab[best[0]].pop();P.fnd[pacSu(best[1])].push(best[1]);P.mv++;if(pacCount(P)===52){pacEnd(true);return}pacRender();l118Later(pacAuto,70)}
-function pacEnd(full){const P=pacG();if(!P||P.done)return;P.done=1;const n=pacCount(P),g=pacPrize(P);if(g>0)S.money+=g;
- const res=g>P.bet?"win":g===P.bet?"tie":"lose";P.res=res;P.got=g;l118Fin("pac",res,n,g,P.bet);pacRender()}
-function pacRender(){const b=l118Body(),P=pacG();if(!b)return;if(!P||P.done&&!P.res){return l118Intro("pac",PAC_RULES)}
- const n=pacCount(P),pr=pacPrize(P);
- const top=`<div class="pac-top"><div class="pac-slot pac-stk" data-k="stk">${P.stock.length?l118Back()+`<em>${P.stock.length}</em>`:`<span class="pac-re">${P.pass<PAC_PASS?"↻":"✕"}</span>`}</div>
- <div class="pac-slot pac-w">${P.waste.slice(-3).map((c,i,a)=>l118Card(c,"w"+(a.length-1-i),i===a.length-1?'data-k="w"':"")).join("")}</div><div class="pac-gap"></div>
- ${P.fnd.map((fd,i)=>`<div class="pac-slot pac-f"${fd.length?` data-k="f" data-p="${i}"`:""}>${fd.length?l118Card(fd[fd.length-1]):`<span class="pac-fs${i===1||i===2?" r":""}">${L118_SU[i]}</span>`}</div>`).join("")}</div>`;
- const cols=P.tab.map((col,ci)=>{let need=0;col.forEach((it,i)=>{if(i<col.length-1)need+=it.u?.34:.15});const k=need>4.4?4.4/need:1;let y=0;
-  const h=col.map((it,ri)=>{const s=`style="top:calc(var(--cw)*${y.toFixed(3)})"`;y+=(it.u?.34:.15)*k;return it.u?l118Card(it.c,"",`data-k="t" data-p="${ci}|${ri}" ${s}`):l118Back("",s)}).join("");
-  return `<div class="pac-col">${col.length?"":'<span class="pac-e">K</span>'}${h}</div>`}).join("");
+ if(!best){P.auto=0;pacRender();return}P.tab[best[0]].pop();P.fnd[pacSu(best[1])].push(best[1]);P.mv++;P.nw={f:pacSu(best[1])};if(pacCount(P)===52){pacEnd(true);return}pacRender();l118Later(pacAuto,70)}
+function pacEnd(full){const P=pacG();if(!P||P.done)return;P.done=1;const n=pacCount(P),g=pacPrize(P),cost=pacCost(P);if(g>0)S.money+=g;
+ const res=g>cost?"win":g===cost?"tie":"lose";P.res=res;P.got=g;l118Fin("pac",res,n,g,cost);pacRender()}
+function pacRender(){const b=l118Body(),P=pacG();if(!b)return;if(!P||P.done&&!P.res){return l118Intro("pac",pacRules())}
+ const n=pacCount(P),pr=pacPrize(P),cost=pacCost(P),nw=P.nw||{},liq=pr-cost;
+ const wv=P.waste.slice(-3),wn=nw.w?Math.min(nw.w,wv.length):0;
+ const stk=P.stock.length?l118Back()+`<em>${P.stock.length}</em>`:P.waste.length?`<span class="pac-re">↻<small>${l20Short(pacRcCost(P))}</small></span>`:`<span class="pac-re x">✕</span>`;
+ const top=`<div class="pac-top"><div class="pac-slot pac-stk" data-k="stk">${stk}</div>
+ <div class="pac-slot pac-w m${P.md}">${wv.map((c,i,a)=>l118Card(c,"w"+(a.length-1-i)+(i>=a.length-wn?" pac-nw":""),i===a.length-1?'data-k="w"':"")).join("")}</div><div class="pac-gap"></div>
+ ${P.fnd.map((fd,i)=>`<div class="pac-slot pac-f" data-df="${i}"${fd.length?` data-k="f" data-p="${i}"`:""}>${fd.length?l118Card(fd[fd.length-1],nw.f===i?"pac-nw":""):`<span class="pac-fs${i===1||i===2?" r":""}">${L118_SU[i]}</span>`}</div>`).join("")}</div>`;
+ const cols=P.tab.map((col,ci)=>{let need=0;col.forEach((it,i)=>{if(i<col.length-1)need+=it.u?.34:.15});const k=need>4.4?4.4/need:1;let y=0;const nn=nw.t===ci?nw.n||1:0;
+  const h=col.map((it,ri)=>{const s=`style="top:calc(var(--cw)*${y.toFixed(3)})"`;y+=(it.u?.34:.15)*k;return it.u?l118Card(it.c,ri>=col.length-nn?"pac-nw":"",`data-k="t" data-p="${ci}|${ri}" ${s}`):l118Back("",s)}).join("");
+  return `<div class="pac-col" data-dc="${ci}">${col.length?"":'<span class="pac-e">K</span>'}${h}</div>`}).join("");
  const btn=P.done?"":`${P.auto?'<button class="g" data-k="auto">⚡ Completar sozinho</button>':""}<button class="y" data-k="end">💰 Encerrar e receber ${M(pr)}</button>`;
- b.innerHTML=`<div class="pac"><div class="pac-hd"><span>🂡 <b>${n}</b>/52</span><span>Prêmio <b class="${pr>=P.bet?"gd":""}">${M(pr)}</b></span><span>Aposta ${M(P.bet)}</span><span>Monte ${P.pass}/${PAC_PASS}</span></div>
+ b.innerHTML=`<div class="pac"><div class="pac-hd"><span>🂡 <b>${n}</b>/52</span><span>Prêmio <b class="${liq>=0?"gd":""}">${M(pr)}</b></span><span>Custo ${M(cost)}</span><span>${PAC_MODE[P.md].n} · volta ${P.pass}</span><span class="${liq>=0?"gd":"bd"}">${liq>=0?"Lucro +":"Falta "}${M(Math.abs(liq))}</span></div>
  ${top}<div class="pac-tab">${cols}</div><div class="pac-msg">${esc(P.msg||"")}</div><div class="pac-act">${btn}</div></div>
- ${P.done?l118EndBox(P.res==="win"?"🏆":P.res==="tie"?"🤝":"🂠",P.res==="win"?"Você lucrou!":P.res==="tie"?"Empatou":"Não deu desta vez",`Você subiu <b>${n}</b> carta${n===1?"":"s"} para as fundações e recebeu <b>${M(P.got)}</b> (aposta ${M(P.bet)}).`,P.res):""}`}
-const PAC_RULES=`<p><b>Paciência (Klondike)</b> no estilo de Las Vegas: você paga a aposta e recebe <b>10% da aposta por carta</b> que subir para as 4 fundações (do Ás ao Rei, por naipe).</p>
-<ul><li>Toque numa carta: ela vai sozinha para o melhor lugar (fundação ou coluna).</li><li>Colunas descem alternando cor (vermelho/preto). Espaço vazio só recebe Rei.</li><li>O monte vira 1 carta por vez e pode ser recolocado ${PAC_PASS - 1} vezes.</li><li>11 cartas ou mais = lucro. As 52 = <b>5,2×</b> a aposta.</li></ul><p class="l118-camp">🏆 No campeonato, cada carta nas fundações vale 1 ponto.</p>`;
+ ${P.done?l118EndBox(P.res==="win"?"🏆":P.res==="tie"?"🤝":"🂠",P.res==="win"?"Você lucrou!":P.res==="tie"?"Empatou":"Não deu desta vez",`Você subiu <b>${n}</b> carta${n===1?"":"s"} para as fundações e recebeu <b>${M(P.got)}</b> (aposta ${M(P.bet)}${P.paid?" + "+M(P.paid)+" nas voltas do monte":""}).`,P.res):""}`;P.nw=null}
+function pacRules(){const md=pacMd(),m=PAC_MODE[md];
+ return `<p><b>Paciência (Klondike)</b> como no cassino de Las Vegas: você paga a aposta e recebe <b>${m.tx} da aposta por carta</b> que subir para as 4 fundações (do Ás ao Rei, por naipe).</p>
+<div class="pac-mds">${[1,3].map(k=>`<button class="${k===md?"y":"s2"}" data-k="md" data-p="${k}">${PAC_MODE[k].n}<small>${PAC_MODE[k].tx} por carta · ${k===1?"mais fácil":"mais difícil, paga mais"}</small></button>`).join("")}</div>
+<ul><li><b>Arraste</b> a carta (ou a pilha) até a coluna ou a fundação. Se preferir, <b>toque</b> e ela vai sozinha para o melhor lugar.</li><li>Colunas descem alternando cor (vermelho/preto). Espaço vazio só recebe Rei. Dá para mover pilhas inteiras e devolver carta da fundação.</li>
+<li>O monte vira ${md===3?"3 cartas por vez (só a de cima pode ser jogada)":"1 carta por vez"}. A primeira passada é grátis; <b>rodar o monte de novo é pago</b>: a 1ª volta custa 10% da aposta, a 2ª 20%, a 3ª 30%… sem limite de voltas.</li>
+<li>${Math.ceil(1/m.pc-1e-9)} cartas já pagam a aposta. As 52 = <b>${(m.pc*52).toFixed(1).replace(".",",")}×</b> a aposta.</li></ul><p class="l118-camp">🏆 No campeonato, cada carta nas fundações vale 1 ponto. Na Copa online, 10 cartas = 1 ponto (até 5).</p>`}
+const PAC_RULES="";
 L118_G.pac={ic:"🂡",nm:"Paciência",sub:"CASSINO · CARTAS",render:pacRender,
  click(k,p){const P=pacG();
-  if(k==="go"){if(P&&!P.done)return pacRender();const bet=l15Bet();if(!pay(bet))return;l118S().pac=pacNew(bet);try{R(1)}catch(_){}return pacRender()}
+  if(k==="md"){l118S().pacMd=+p===3?3:1;if(!P||P.done)return pacRender();return}
+  if(k==="go"){if(P&&!P.done)return pacRender();const bet=l15Bet();if(!pay(bet))return;l118S().pac=pacNew(bet,pacMd());try{R(1)}catch(_){}return pacRender()}
   if(k==="again"){l118S().pac=null;return pacRender()}
   if(!P||P.done)return;
   if(k==="stk")pacStock();else if(k==="w")pacTap("w");else if(k==="f")pacTap("f",+p);else if(k==="t"){const [a,r]=String(p).split("|").map(Number);pacTap("t",a,r)}
@@ -21206,6 +21265,30 @@ L118_G.pac={ic:"🂡",nm:"Paciência",sub:"CASSINO · CARTAS",render:pacRender,
   else if(k==="end"){const n=pacCount(P);return l118Ask(`Encerrar a Paciência agora? Você tem ${n} carta${n===1?"":"s"} nas fundações e recebe ${M(pacPrize(P))}.`,"💰 Encerrar",()=>pacEnd(false))}
   if(!P.done)pacRender();save()},
  leave(){return true}};
+/* arrastar e soltar (mouse e dedo) */
+const PACD={s:null,on:0,gh:null,els:[],dx:0,dy:0,sup:0};
+function pacDragEls(src,a,r){const b=l118Body();if(!b)return[];if(src==="w")return [...b.querySelectorAll('.pac-w [data-k="w"]')];if(src==="f")return [...b.querySelectorAll(`.pac-f[data-df="${a}"] .l118-cd`)];
+ return [...b.querySelectorAll(`.pac-col[data-dc="${a}"] [data-k="t"]`)].filter(e=>+String(e.dataset.p).split("|")[1]>=r)}
+function pacDragEnd(){if(PACD.gh)PACD.gh.remove();PACD.els.forEach(e=>e.classList.remove("pac-lift"));const b=l118Body();if(b)b.querySelectorAll(".pac-hot").forEach(e=>e.classList.remove("pac-hot"));PACD.s=null;PACD.on=0;PACD.gh=null;PACD.els=[]}
+function pacTarget(x,y){const b=l118Body();if(!b)return null;if(PACD.gh)PACD.gh.style.display="none";const el=document.elementFromPoint(x,y);if(PACD.gh)PACD.gh.style.display="";
+ const t=el&&el.closest&&el.closest("[data-dc],[data-df]");if(t&&b.contains(t))return t.dataset.df!=null?["f",+t.dataset.df,t]:["t",+t.dataset.dc,t];
+ const tb=b.querySelector(".pac-tab");if(tb){const R_=tb.getBoundingClientRect();if(y>=R_.top-10){let best=null,bd=1e9;tb.querySelectorAll(".pac-col").forEach(c=>{const q=c.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-x);if(d<bd&&d<q.width){bd=d;best=c}});if(best)return ["t",+best.dataset.dc,best]}}return null}
+document.addEventListener("pointerdown",e=>{if(L118.g!=="pac"||!L118.el||e.button>0)return;const el=e.target.closest&&e.target.closest('.pac [data-k="t"],.pac [data-k="w"],.pac [data-k="f"]');if(!el)return;const P=pacG();if(!P||P.done)return;
+ const k=el.dataset.k;let a=-1,r=0;if(k==="t"){[a,r]=String(el.dataset.p).split("|").map(Number)}else if(k==="f")a=+el.dataset.p;
+ PACD.s={k,a,r,x:e.clientX,y:e.clientY,el,id:e.pointerId}},true);
+document.addEventListener("pointermove",e=>{const s=PACD.s;if(!s||e.pointerId!==s.id)return;
+ if(!PACD.on){if(Math.hypot(e.clientX-s.x,e.clientY-s.y)<8)return;const els=pacDragEls(s.k,s.a,s.r);if(!els.length){PACD.s=null;return}PACD.on=1;PACD.els=els;
+  const r0=els[0].getBoundingClientRect(),gh=document.createElement("div");gh.className="pac-ghost";gh.style.cssText=`left:${r0.left}px;top:${r0.top}px;width:${r0.width}px`;
+  const cw=getComputedStyle(l118Body().querySelector(".pac")).getPropertyValue("--cw");gh.style.setProperty("--cw",cw);
+  els.forEach((x,i)=>{const c=x.cloneNode(true);c.removeAttribute("data-k");c.style.top=(x.getBoundingClientRect().top-r0.top)+"px";c.style.left="0";gh.appendChild(c);x.classList.add("pac-lift")});
+  PACD.dx=s.x-r0.left;PACD.dy=s.y-r0.top;L118.el.appendChild(gh);PACD.gh=gh}
+ e.preventDefault();PACD.gh.style.left=(e.clientX-PACD.dx)+"px";PACD.gh.style.top=(e.clientY-PACD.dy)+"px";
+ const b=l118Body();b.querySelectorAll(".pac-hot").forEach(x=>x.classList.remove("pac-hot"));const t=pacTarget(e.clientX,e.clientY);if(t)t[2].classList.add("pac-hot")},{passive:false});
+function pacUp(e){const s=PACD.s;if(!s||e.pointerId!==s.id)return;if(!PACD.on){PACD.s=null;return}
+ const t=e.type==="pointercancel"?null:pacTarget(e.clientX,e.clientY);pacDragEnd();PACD.sup=Date.now();setTimeout(()=>{PACD.sup=0},120);
+ if(t){const ok=pacDrop(s.k,s.a,s.r,t[0],t[1]);const P=pacG();if(P&&!P.done)pacRender();try{save()}catch(_){}if(!ok&&P&&!P.done&&!P.msg)P.msg=""}}
+document.addEventListener("pointerup",pacUp,true);document.addEventListener("pointercancel",pacUp,true);
+document.addEventListener("click",e=>{if(Date.now()-PACD.sup<350&&e.target.closest&&e.target.closest(".pac")){e.stopPropagation();e.preventDefault()}},true);
 
 /* =================== BURACO (você contra o computador) =================== */
 const buR=c=>c%13,buS=c=>Math.floor(c%52/13),buW=c=>c%13===1;
@@ -21572,16 +21655,16 @@ const L118_VIEWS={};
 ["pac","bur","mag","peb"].forEach(g=>{L118_VIEWS[g]=()=>`<div class="card l15-game l118-gv"><h2>${L118_G[g].ic} ${L118_G[g].nm}</h2></div>`});
 try{CAS_SUBS.carta.push(["pac","🂡","Paciência"],["bur","🃏","Buraco"]);CAS_SUBS.tab.push(["mag","🏙️","Magnata"]);CAS_SUBS.bar.push(["peb","⚽","Pebolim"]);
  CAS_CATS.forEach(c=>{if(c[0]==="carta")c[3]="21 · Poker · Paciência · Buraco";if(c[0]==="tab")c[3]="Dama · Xadrez · Magnata";if(c[0]==="bar")c[3]="Sinuca · Dardos · Pebolim"})}catch(e){console.error("L118 cats",e)}
-try{Object.assign(L85_TB,{pac:["🂡","Paciência","Klondike · 10% da aposta por carta"],bur:["🃏","Buraco","Canastras contra o computador · paga 1,9×"],mag:["🏙️","Magnata da Cidade","Tabuleiro de negócios · 3 jogadores"],peb:["⚽","Pebolim","Mesa de totó do bar · 5 gols"]})}catch(e){}
+try{Object.assign(L85_TB,{pac:["🂡","Paciência","Klondike · arraste as cartas · até 10,4×"],bur:["🃏","Buraco","Canastras contra o computador · paga 1,9×"],mag:["🏙️","Magnata da Cidade","Tabuleiro de negócios · 3 jogadores"],peb:["⚽","Pebolim","Mesa de totó do bar · 5 gols"]})}catch(e){}
 try{L22_GAMES.splice(2,0,["pac","🂡","Paciência","carta"],["bur","🃏","Buraco","carta"])}catch(e){}
 {const _p=l22Pts;l22Pts=function(g,res,score){if(g==="pac")return Math.max(0,Math.round(score||0));return _p.apply(this,arguments)}}
-{const _n=l22NpcPts;l22NpcPts=function(g,sk,md){if(g==="pac"){if(Math.random()<sk*.12)return 52;return Math.round(clamp(rnd(6,26)*(.75+sk),0,51))}return _n.apply(this,arguments)}}
+{const _n=l22NpcPts;l22NpcPts=function(g,sk,md){if(g==="pac"){if(Math.random()<sk*.12)return 52;return Math.round(clamp(rnd(10,34)*(.75+sk),0,51))}return _n.apply(this,arguments)}}
 function l118Launch(g){const Q=l118S();if(Q[g]&&Q[g].done)Q[g]=null;l118Open(g);if(g==="bur")buResume();if(g==="mag")mgResume()}
 {const _o=A.l85CasOpen;A.l85CasOpen=function(){const s=l85CasSub();if(L118_SUBS[s]){L85C.open="";l118Launch(s);return}return _o.apply(this,arguments)}}
 {const _c=A.casSub;A.casSub=function(k){const r=_c.apply(this,arguments);if(L118_SUBS[L85C.open]){const g=L85C.open;L85C.open="";l118Launch(g)}return r}}
 {const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{const s=l85CasSub();if(L118_SUBS[s]){const Q=l118S(),st=Q.st[s],gm=Q[s],on=gm&&!gm.done&&(s!=="peb");
   h=h.replace("🪑 Sentar à mesa",on?"▶ Continuar partida":"🪑 Sentar à mesa");
-  h+=`<div class="card l118-lob"><div><b>${L118_G[s].ic} ${L118_G[s].nm}</b><small>${{pac:"Suba as cartas do Ás ao Rei e ganhe 10% da aposta por carta.",bur:"Baixe sequências, feche canastras e bata antes do computador.",mag:"Compre bairros, construa e use Esquemas contra 2 rivais.",peb:"Arraste para mover as varas e toque para chutar.",tru:"Truco paulista contra o computador: peça TRUCO e blefe!"}[s]}</small></div><div class="l118-lst"><span>🎮 ${st.j}</span><span>🏆 ${st.w}</span><span class="${st.lu>=0?"gd":"bd"}">${st.lu>=0?"+":"−"}${M(Math.abs(st.lu))}</span></div></div>`}}catch(e){console.error("L118 cas",e)}return h}}
+  h+=`<div class="card l118-lob"><div><b>${L118_G[s].ic} ${L118_G[s].nm}</b><small>${{pac:"Arraste as cartas do Ás ao Rei: 15% a 20% da aposta por carta. Rodar o monte é pago.",bur:"Baixe sequências, feche canastras e bata antes do computador.",mag:"Compre bairros, construa e use Esquemas contra 2 rivais.",peb:"Arraste para mover as varas e toque para chutar.",tru:"Truco paulista contra o computador: peça TRUCO e blefe!"}[s]}</small></div><div class="l118-lst"><span>🎮 ${st.j}</span><span>🏆 ${st.w}</span><span class="${st.lu>=0?"gd":"bd"}">${st.lu>=0?"+":"−"}${M(Math.abs(st.lu))}</span></div></div>`}}catch(e){console.error("L118 cas",e)}return h}}
 /* pebolim abandonado (recarregou a página no meio): a aposta é perdida */
 try{const P=S.l118&&S.l118.peb;if(P&&!P.done){P.done=1;P.res="lose";P.got=0;const st=l118S().st.peb;st.j++;st.lu-=P.bet}}catch(e){}
 
@@ -21735,6 +21818,80 @@ CASSINO › BAR › PEBOLIM
 FUTEBOL › FUTEBOL DE BOTÃO
 - O goleiro agora se mexe sozinho de um lado para o outro protegendo o gol (com luvas 🧤) e ainda reage à bola quando ela chega perto.
 - Para fazer gol é preciso mirar no canto livre. O goleiro não é mais chutado pelo jogador e o computador também mira longe dele.`])}catch(e){}
+
+/* ===== LOTE 120 (2026-12-12): Copa Online do Cassino (jogadores reais, todos os jogos, por pontos) · Paciência realista ===== */
+const L120_FEE=3e6,L120_BON=3e7,L120_GAP=3300;
+const L120={c:null,rk:[],hist:[],t:0,busy:0,err:"",q:[],last:0,run:0};
+const L120_NM={bj:["🃏","Blackjack"],pk:["♠️","Poker"],pac:["🂡","Paciência"],bur:["🃏","Buraco"],tru:["🂮","Truco"],dama:["⚪","Dama"],xad:["♞","Xadrez"],mag:["🏙️","Magnata"],sin:["🎱","Sinuca"],dar:["🎯","Dardos"],peb:["⚽","Pebolim"],rol:["🎡","Roleta"]};
+function l120G(){if(!S.l120||typeof S.l120!=="object")S.l120={};const G=S.l120;G.paid=G.paid||{};G.got=G.got||{};return G}
+function l120Me(){const u=l71Uid();return u&&L120.c?L120.rk.find(x=>x.user_id===u)||null:null}
+function l120Left(iso){const ms=new Date(iso).getTime()-Date.now();if(!(ms>0))return "fechando…";const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h?`${h}h ${String(m).padStart(2,"0")}min`:`${m} min`}
+function l120Hr(iso){try{return new Date(iso).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}catch(e){return "22:00"}}
+function l120Tst(t){try{const d=document.createElement("div");d.className="l120-tst";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2900)}catch(e){}}
+async function l120Load(force){if(L120.busy){if(!force)return;for(let i=0;i<60&&L120.busy;i++)await new Promise(r=>setTimeout(r,100));if(L120.busy)return}if(!force&&Date.now()-L120.t<15000)return;L120.busy=1;L120.err="";L120.t=Date.now();
+ try{const s=await l43Tok();if(!s){L120.c=null;L120.rk=[];return}
+  let cs=await l71Get("cs_copa?select=*&order=id.desc&limit=8")||[];let c=cs.find(x=>x.status==="aberta"&&new Date(x.fecha_at)>new Date());
+  if(!c){try{await l71Rpc("cs_open");cs=await l71Get("cs_copa?select=*&order=id.desc&limit=8")||[];c=cs.find(x=>x.status==="aberta"&&new Date(x.fecha_at)>new Date())}catch(e){}}
+  L120.c=c||null;L120.hist=cs.filter(x=>x.status==="fim");
+  L120.rk=c?(await l71Get("cs_insc?select=user_id,nick,pts,jogos,vit,por_jogo,last_at&copa_id=eq."+c.id+"&order=pts.desc,vit.desc,last_at.asc&limit=60")||[]):[];
+  const G=l120G(),u=l71Uid();if(c&&u&&L120.rk.some(x=>x.user_id===u)){G.ins=c.id;G.fecha=c.fecha_at}L120.t=Date.now()}
+ catch(e){L120.err=l71Err(e)}finally{L120.busy=0;try{if(document.querySelector("#v .l120, #v .l120-ban"))R(1)}catch(e){}}}
+/* envia os resultados das partidas para a copa (uma de cada vez, com intervalo) */
+function l120Signed(){const G=l120G();return !!(l71Uid()&&G.ins&&G.fecha&&new Date(G.fecha)>new Date())}
+async function l120Pump(){if(L120.run||!L120.q.length||Date.now()-L120.last<L120_GAP)return;L120.run=1;const it=L120.q[0];
+ try{const r=await l71Rpc("cs_pontos",{p_jogo:it.g,p_res:it.res,p_score:Math.round(it.score||0)});L120.last=Date.now();
+  if(r===-1){it.tr=(it.tr||0)+1;if(it.tr>5)L120.q.shift();return}L120.q.shift();const nm=(L120_NM[it.g]||["🎲",it.g])[1];
+  if(r===-2)l120Tst(`🌐 Copa online: ${nm} já contou 10 partidas hoje`);else if(typeof r==="number"){l120Tst(`🌐 Copa online · ${nm}: +${r} ponto${r===1?"":"s"}`);L120.t=0}else{const G=l120G();delete G.ins}}
+ catch(e){L120.last=Date.now();it.tr=(it.tr||0)+1;if(it.tr>3||!e.net)L120.q.shift()}finally{L120.run=0}}
+setInterval(()=>{try{l120Pump()}catch(e){}},700);
+{const _r=l22CampRes;l22CampRes=function(g,res,score){try{if(L120_NM[g]&&l120Signed()&&L120.q.length<30)L120.q.push({g,res:String(res||"lose"),score:+score||0})}catch(e){}return _r.apply(this,arguments)}}
+A.l120Ins=async function(){const c=L120.c,G=l120G();if(!l71Uid())return toast("Entre na sua conta da nuvem (Sistema) para jogar online.");if(!c)return toast("Carregando a copa…");
+ const fee=G.paid[c.id]?0:(c.fee||L120_FEE);if(!await uiConfirm(`Entrar na Copa Online do Cassino de hoje?\n\nInscrição: ${M(fee)}. Fecha às ${l120Hr(c.fecha_at)} (Brasília).\nToda partida que você terminar em qualquer jogo do Cassino vale pontos contra os outros jogadores reais.\nPrêmios: 1º 50% das inscrições + ${l20Short(c.bonus||L120_BON)} · 2º 30% + ${l20Short((c.bonus||L120_BON)/4)} · 3º 20% + ${l20Short((c.bonus||L120_BON)/10)}.`))return;
+ if(fee&&!pay(fee))return;try{await l71Rpc("cs_inscrever");if(fee)G.paid[c.id]=fee;G.ins=c.id;G.fecha=c.fecha_at;toast("✅ Você está na Copa Online do Cassino! Jogue qualquer jogo para somar pontos.");log("🌐 Copa Online do Cassino: inscrição feita.");save()}
+ catch(e){if(fee)S.money+=fee;toast("⚠️ "+l71Err(e))}await l120Load(true)};
+A.l120Ref=function(){l120Load(true)};
+A.l120Fechar=async function(){if(!adminOn())return toast("🔒 Só o administrador.");if(!await uiConfirm("Encerrar a copa de hoje agora e abrir uma nova? Os 3 primeiros ficam com o prêmio."))return;try{await l71Rpc("cs_fechar");toast("🏁 Copa encerrada.")}catch(e){toast("⚠️ "+l71Err(e))}await l120Load(true)};
+try{ADMIN_ACTIONS.add("l120Fechar")}catch(e){}
+function l120Prize(c,w){const pool=(c.fee||L120_FEE)*(c.n||0),b=c.bonus||L120_BON;return Math.round(w===1?pool*.5+b:w===2?pool*.3+b/4:pool*.2+b/10)}
+A.l120Prem=function(id){const G=l120G(),c=L120.hist.find(x=>String(x.id)===String(id)),u=l71Uid();if(!c||!u||G.got[c.id])return;const w=c.p1===u?1:c.p2===u?2:c.p3===u?3:0;if(!w)return;
+ const p=l120Prize(c,w);S.money+=p;G.got[c.id]=p;toast(`${["🏆","🥈","🥉"][w-1]} Prêmio da Copa Online do Cassino: ${M(p)}`);log(`${["🏆","🥈","🥉"][w-1]} Copa Online do Cassino: ${w}º lugar, prêmio ${M(p)}.`);save()};
+A.l120Go=function(g){const G=L22_GAMES.find(x=>x[0]===g);const cat=G?G[3]:(L118_SUBS[g]||null);if(!cat)return;const K=L15().cas;K.cat=cat;if(cat!=="rol"){K.sub=K.sub||{};K.sub[cat]=g}try{window.scrollTo(0,0)}catch(e){}};
+function l120View(){const u=l71Uid(),c=L120.c,G=l120G();l120Load();let on="";
+ const head=`<h2>🌐 Copa Online do Cassino<small>Jogadores reais · todos os jogos do Cassino · uma copa por dia</small></h2>`;
+ if(!u)on=`<p class="rpg-hint">Entre na sua conta da nuvem (Sistema › Conta na nuvem) para disputar a copa online contra jogadores reais.</p>`;
+ else if(!c){on=L120.err?`<p class="rpg-hint bd">⚠️ ${esc(L120.err)}</p>`:`<p class="rpg-hint">Carregando a copa…</p>`}
+ else{const me=l120Me(),pos=me?L120.rk.indexOf(me)+1:0,b=c.bonus||L120_BON,fee=c.fee||L120_FEE,pool=fee*(c.n||L120.rk.length);
+  on+=`<div class="l120-hero"><span>🎰</span><b>Copa de hoje · fecha às ${l120Hr(c.fecha_at)} (em ${l120Left(c.fecha_at)})</b><small>Toda partida que você terminar em qualquer jogo do Cassino soma pontos: vitória 3 · empate 1 · derrota 0. Paciência: 10 cartas = 1 ponto (até 5). Dardos: 40 pontos = 1 (até 4). Contam até 10 partidas de cada jogo.</small></div>
+  <div class="l120-kp"><div><small>Inscritos</small><b>${L120.rk.length}</b></div><div><small>Prêmio do 1º</small><b>${l20Short(Math.round(pool*.5+b))}</b></div><div><small>2º lugar</small><b>${l20Short(Math.round(pool*.3+b/4))}</b></div><div><small>3º lugar</small><b>${l20Short(Math.round(pool*.2+b/10))}</b></div>${me?`<div><small>Você</small><b>${pos}º · ${me.pts} pts</b></div>`:""}</div>
+  <div class="l120-act">${me?`<span class="rpg-hint">✅ Inscrito. Jogue qualquer jogo do Cassino: cada partida conta.</span>`:B(`✍️ Entrar na copa · ${l20Short(G.paid[c.id]?0:fee)}`,"l120Ins","","y",!G.paid[c.id]&&S.money<fee)}${B("🔄 Atualizar","l120Ref","","s2")}${typeof adminOn==="function"&&adminOn()?B("🛡️ Encerrar agora (admin)","l120Fechar","","s2"):""}</div>`;
+  if(me){const pj=me.por_jogo||{};on+=`<h3 class="l17-h3">🎮 Seus pontos por jogo</h3><div class="l120-pj">${Object.keys(L120_NM).map(g=>{const q=pj[g]||{n:0,p:0};return `<div class="${q.n>=10?"cap":""}" data-a="l120Go" data-p="${g}"><span>${L120_NM[g][0]}</span>${L120_NM[g][1]}<small>${q.p} pts · ${q.n}/10</small></div>`}).join("")}</div>`}
+  on+=`<h3 class="l17-h3">🏅 Classificação ao vivo</h3><div class="l120-rk">${L120.rk.map((x,i)=>`<div class="l120-r${x.user_id===u?" me":""}"><span>${["🥇","🥈","🥉"][i]||(i+1)+"º"}</span><b>${esc(x.nick||"Jogador")}</b><small>${x.jogos} jogo${x.jogos===1?"":"s"} · ${x.vit} vit.</small><em>${x.pts} pts</em></div>`).join("")||'<p class="rpg-hint">Ninguém entrou ainda. Seja o primeiro!</p>'}</div>`;
+  L120.hist.forEach(h=>{const w=h.p1===u?1:h.p2===u?2:h.p3===u?3:0;if(w&&!G.got[h.id])on+=`<div class="l120-pz"><span>${["🏆 Você foi campeão","🥈 Você foi vice","🥉 Você ficou em 3º"][w-1]} da copa de ${new Date(h.fecha_at).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})}!</span>${B("💰 Receber "+l20Short(l120Prize(h,w)),"l120Prem",h.id,"y")}</div>`});
+  const hs=L120.hist.filter(h=>h.n1).slice(0,5);if(hs.length)on+=`<h3 class="l17-h3">📜 Copas anteriores</h3><div class="l120-hist">${hs.map(h=>`<div>${new Date(h.fecha_at).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})} · 🥇 ${esc(h.n1)} (${h.s1})${h.n2?` · 🥈 ${esc(h.n2)} (${h.s2})`:""}${h.n3?` · 🥉 ${esc(h.n3)} (${h.s3})`:""}</div>`).join("")}</div>`;
+  if(L120.err)on+=`<p class="rpg-hint bd">⚠️ ${esc(L120.err)}</p>`}
+ return `<div class="card l22-camp l120">${head}${l120Tabs("on")}${on}<p class="rpg-hint">Duelos ao vivo entre jogadores (começando pelo Truco) chegam nos próximos lotes.</p></div>`}
+function l120Tabs(v){return `<div class="l22-ctabs">${B("🏆 Campeonatos","l22CampTab","camp",v==="camp"?"y":"s2")}${B("🏅 Ranking geral","l22CampTab","rank",v==="rank"?"y":"s2")}${B("🌐 Copa online","l22CampTab","on",v==="on"?"y":"s2")}</div>`}
+{const _t=A.l22CampTab;A.l22CampTab=function(t){if(t==="on"){L22().cas.view="on";L120.t=0;return}return _t.apply(this,arguments)}}
+{const _v=l22CampView;l22CampView=function(){const C=L22().cas;if(C.view==="on")return l120View();let h=_v.apply(this,arguments);try{h=h.replace(/<div class="l22-ctabs">[\s\S]*?<\/div>/,l120Tabs(C.view==="rank"?"rank":"camp"))}catch(e){}return h}}
+/* faixa no Cassino: copa de hoje */
+{const _vc=VW.cas;VW.cas=function(){let h=_vc.apply(this,arguments);try{const K=L15().cas;if(K.cat!=="camp"&&l71Uid()){l120Load();const c=L120.c;if(c){const me=l120Me(),pos=me?L120.rk.indexOf(me)+1:0;
+  const ban=`<div class="l120-ban">🌐 <span>Copa Online do Cassino · fecha às ${l120Hr(c.fecha_at)} · ${me?`você em <b>${pos}º</b> com <b>${me.pts} pts</b> · esta partida conta`:`${L120.rk.length} jogador${L120.rk.length===1?"":"es"} reais disputando`}</span>${B(me?"Ver copa":"Entrar","l120Abrir","","s2")}</div>`;
+  const i=h.indexOf('<div class="card l15-game');h=i>0?h.slice(0,i)+ban+h.slice(i):h+ban}}}catch(e){console.error("L120 ban",e)}return h}}
+A.l120Abrir=function(){const K=L15().cas;K.cat="camp";L22().cas.view="on";L120.t=0;try{window.scrollTo(0,0)}catch(e){}};
+try{L22()}catch(e){}
+/* Dev Log */
+try{L81_LOG.unshift(["Lote 120","12/12/2026","Copa Online do Cassino e Paciência realista",`CASSINO › CAMPEONATOS › 🌐 COPA ONLINE (novo)
+- Copa diária entre jogadores reais com todos os jogos do Cassino: Blackjack, Poker, Paciência, Buraco, Truco, Dama, Xadrez, Magnata, Sinuca, Dardos, Pebolim e Roleta.
+- Inscrição R$ 3 mi. Fecha às 22h (Brasília) e abre outra na hora.
+- Cada partida terminada soma pontos no servidor: vitória 3, empate 1, derrota 0. Paciência: 10 cartas = 1 ponto (até 5). Dardos: 40 = 1 (até 4). Contam até 10 partidas de cada jogo por copa.
+- Classificação ao vivo, seus pontos por jogo e faixa no Cassino mostrando sua posição.
+- Prêmios: 1º 50% das inscrições + R$ 30 mi, 2º 30% + R$ 7,5 mi, 3º 20% + R$ 3 mi (botão Receber prêmio).
+- Admin: Encerrar agora.
+CASSINO › CARTAS › PACIÊNCIA (revisada)
+- Arrastar e soltar cartas e pilhas (dedo ou mouse), com destaque do destino. Tocar continua movendo sozinho.
+- Modo Virar 1 (15% da aposta por carta, 52 cartas = 7,8×) ou Virar 3 (20% por carta, 52 = 10,4×).
+- Voltas do monte sem limite, mas pagas: 1ª volta 10% da aposta, 2ª 20%, 3ª 30%…
+- Cartas maiores no PC.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
