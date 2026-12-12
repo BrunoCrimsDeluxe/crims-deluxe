@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v113</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v114</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -4852,6 +4852,67 @@ body.pc .l110-fs .mc-act>*{margin:0!important;padding:9px!important;font-size:14
 body.pc .l110-fs .mc-lg{position:absolute;left:3vw;bottom:58px;z-index:4;max-width:420px;max-height:40vh;overflow:auto;background:#0b1a12ee;border-radius:10px;padding:4px 8px;margin:0!important;width:auto}
 body.pc .l110-fs .mc-lg:not([open]){background:transparent}
 body.pc .l110-fs .mc-hand{padding-bottom:14px!important;box-sizing:border-box}
+/* ===== LOTE 114: Meu Aeroporto ===== */
+.l114-sc{padding:8px!important;background:linear-gradient(170deg,#0d1a2a,#0a0f16)!important;border-color:#2f5a88!important}
+.l114-img{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#2a313b}
+.l114-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.l114-ppl{position:absolute;inset:0;pointer-events:none;z-index:2}
+.l114-p{position:absolute;font-size:clamp(14px,2.6vw,30px);transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px #0008);line-height:1}
+.l114-p.out{opacity:.92}.l114-p.pl{font-size:clamp(18px,3.4vw,40px);transform:translate(-50%,-50%) rotate(-12deg)}.l114-p.cop{font-size:clamp(16px,3vw,34px)}
+.l114-top{position:absolute;left:6px;right:6px;top:6px;z-index:3;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;pointer-events:none}
+.l114-top>div{background:#0b1220dd;border:1px solid #ffffff22;border-radius:10px;padding:4px 9px;backdrop-filter:blur(3px);min-width:0}
+.l114-top small{display:block;font-size:9px;letter-spacing:.06em;color:#9fc3ea;text-transform:uppercase}
+.l114-top b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.l114-sat{min-width:96px;text-align:right}.l114-sat.gd b{color:#5fe08a}.l114-sat.md b{color:#ffd23c}.l114-sat.bd b{color:#ff6b5b}
+.l114-bar{height:6px;border-radius:4px;background:#ffffff1c;overflow:hidden;margin-top:3px}.l114-bar>i{display:block;height:100%;background:linear-gradient(90deg,#ff6b5b,#ffd23c,#5fe08a);transition:width .6s}
+.l114-bar.van>i{background:linear-gradient(90deg,#2f80ff,#7fd0ff)}
+.l114-closed{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:3;background:#6b1010ee;color:#fff;font-weight:800;padding:8px 14px;border-radius:10px;font-size:13px;text-align:center}
+.l114-hs{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex!important;align-items:center;gap:4px;padding:4px 9px!important;min-height:0!important;width:auto!important;margin:0!important;border-radius:999px!important;font-size:11px!important;font-weight:800;background:#0b1220e6!important;border:2px solid #ffd23c!important;color:#fff!important;box-shadow:0 3px 10px #0009;white-space:nowrap;animation:l114pulse 2.4s ease-in-out infinite}
+.l114-hs span{font-size:14px}.l114-hs.on{background:#ffd23c!important;color:#1b1b1b!important}.l114-hs.warn{border-color:#ff5b5b!important}
+@keyframes l114pulse{50%{box-shadow:0 0 0 5px #ffd23c33,0 3px 10px #0009}}
+.l114-pan{position:relative;margin-top:8px;background:#0b1220f2;border:1px solid #ffd23c66;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px #000a}
+.l114-ph{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:#13233a;border-bottom:1px solid #ffffff1a}.l114-ph b{font-size:14px}
+.l114-ph button{width:auto!important;min-height:0!important;padding:3px 10px!important;margin:0!important}
+.l114-pb{padding:8px;overflow:auto;font-size:12px;text-align:left}.l114-pb p{margin:0 0 6px}.l114-pb button{width:100%;margin:4px 0!important}
+.l114-pb button small,.l114-ob button small,.l114-u button small{display:block;font-size:10px;opacity:.85;font-weight:600}
+.l114-cel{display:grid;gap:5px;margin:6px 0}.l114-cel>div{display:grid;grid-template-columns:28px 1fr;column-gap:6px;align-items:center;background:#ffffff0d;border:1px solid #ffffff14;border-radius:8px;padding:4px 7px;text-align:left}
+.l114-cel span{grid-row:span 2;font-size:20px}.l114-cel b{font-size:12px}.l114-cel small{font-size:10px;color:var(--m)}
+.l114-van small{display:block;font-size:11px}.l114-van em{font-size:11px;font-style:normal;color:#7fd0ff}
+.l114-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.l114-kpi>div{background:#0a1018;border:1px solid #26364a;border-radius:9px;padding:5px 7px;text-align:center;min-width:0}
+.l114-kpi small{display:block;font-size:10px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l114-kpi b{font-size:15px}
+.l114-hint{margin:6px 2px 0!important;text-align:center}
+.l114-occ h2{display:flex;align-items:center;gap:8px}.l114-n{background:#e74c3c;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.l114-oc{border:1px solid #2f4a6a;border-radius:11px;padding:8px;margin:7px 0;background:#0c1522}.l114-oc.sus{border-color:#a8323a;background:linear-gradient(160deg,#2a0f14,#0c1522)}
+.l114-oh{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;text-align:left}.l114-oh>span{font-size:26px}.l114-oh b{display:block;font-size:13px}.l114-oh small{font-size:11px;color:var(--m)}
+.l114-oh em{font-style:normal;font-weight:800;font-size:12px;color:#ffd23c;background:#0007;border-radius:8px;padding:2px 7px}
+.l114-ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}.l114-ob button{margin:0!important;width:100%;font-size:12px;padding:6px 4px!important}
+.l114-ev{margin-top:8px;border-top:1px dashed #ffffff22;padding-top:6px;text-align:left}.l114-ev div{font-size:11px;color:var(--m);padding:2px 0}
+.l114-ger{display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#1b1a2e,#0b0f15)!important}.l114-ger.on{border-color:#3fb36b!important;background:linear-gradient(160deg,#10281b,#0b0f15)!important}
+.l114-gh{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;text-align:left}.l114-gh>span{font-size:34px}.l114-gh b{display:block;font-size:15px}.l114-gh small{font-size:11px;color:var(--m)}
+.l114-ug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.l114-u{background:#0a1018;border:1px solid #26364a;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:2px;text-align:center;min-width:0}
+.l114-u>span{font-size:22px}.l114-u>b{font-size:12px}.l114-u>small{font-size:10px;color:var(--m);flex:1}.l114-u>i{font-style:normal;color:#ffd23c;font-size:10px;letter-spacing:1px}.l114-u button{margin:4px 0 0!important;width:100%;padding:5px!important;font-size:12px}
+.l114-mgc{background:linear-gradient(160deg,#10202e,#0a0e16)!important}
+.l114-delc .l114-vin{color:#7fd0ff;font-size:12px;margin:6px 0}
+/* minigame */
+.l114-mg{position:fixed;inset:0;z-index:9500;background:#000d;display:grid;place-items:center;padding:10px;touch-action:manipulation}
+.l114-mgbox{width:min(640px,100%);background:linear-gradient(170deg,#1a2332,#0b0f15);border:1px solid #3b5576;border-radius:18px;padding:12px;box-shadow:0 20px 60px #000c}
+.l114-gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.l114-g{display:flex!important;flex-direction:column;align-items:center;gap:1px;padding:6px 3px!important;margin:0!important;width:100%;background:#0c1522!important;border:1px solid #2f4a6a!important;border-radius:11px!important;color:#fff!important;min-height:0!important}
+.l114-g i{font-style:normal;font-weight:900;font-size:12px;color:#111;border-radius:6px;padding:1px 8px}.l114-g b{font-size:20px;letter-spacing:.04em}.l114-g small{font-size:9px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.l114-g em{font-style:normal;font-size:10px;color:#ffd23c}
+.l114-g u{display:block;width:90%;height:5px;border-radius:3px;background:#ffffff18;overflow:hidden;margin-top:3px}.l114-g u s{display:block;height:100%;text-decoration:none}
+.l114-pax{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:#f3efe4;color:#1b1b1b;border-radius:14px;padding:10px;position:relative;text-align:left;min-height:96px}
+.l114-pax .av{font-size:44px;text-align:center}.l114-pax>div>b{font-size:15px}
+.l114-tk{display:flex;align-items:baseline;gap:8px;margin-top:4px;background:#fff;border:2px dashed #2f6fb3;border-radius:9px;padding:4px 8px}.l114-tk b{font-size:24px;color:#1c4a7f;letter-spacing:.05em}.l114-tk small{font-size:11px;color:#444}
+.l114-dog{margin-top:5px;font-size:12px;font-weight:800;color:#a8231c}
+.l114-pax .pt{position:absolute;left:10px;right:10px;bottom:5px;height:4px;border-radius:3px;background:#0002;overflow:hidden;text-decoration:none}.l114-pax .pt s{display:block;height:100%;background:#2f6fb3}
+.l114-pax.shk{animation:l114shk .35s}@keyframes l114shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.l114-act{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.l114-act button{margin:0!important;width:100%}
+.l114-msg{min-height:20px}
+@media(min-width:700px){.l114-sc{position:relative}.l114-pan{position:absolute;z-index:5;right:16px;top:60px;margin:0;width:380px;max-height:calc(100% - 200px)}.l114-kpi{grid-template-columns:repeat(6,minmax(0,1fr))}.l114-ug{grid-template-columns:repeat(4,minmax(0,1fr))}.l114-top b{font-size:16px;max-width:none}.l114-hs{font-size:13px!important;padding:6px 12px!important}.l114-hs span{font-size:18px}}
+@media(max-width:420px){.l114-hs{font-size:10px!important;padding:3px 6px!important}.l114-hs span{font-size:12px}.l114-ob{grid-template-columns:1fr}}
+body.pc .l114-sc .l114-img{aspect-ratio:16/9;width:min(100%,calc((100vh - 190px)*16/9));margin:0 auto}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -14540,7 +14601,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v113"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v114"}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -19999,6 +20060,293 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 113"))L81_LOG
 • Todo duelo (normal, campeonato e online) preenche a tela inteira, sem barra de rolagem e sem encolher: as cartas da mesa crescem conforme a altura da tela, a mão também, e tudo fica centralizado.
 • O histórico "Últimos lances" abre por cima, no canto, sem empurrar a mesa.
 • Conferido: carta virada NÃO defende. Ela pode ser atacada normalmente, por você e pelo oponente.`])}catch(e){}
+
+/* ===== Lote 114: imagem do interior do aeroporto (provisória). Para trocar por uma foto: L114_IMG="data:image/jpeg;base64,..." ===== */
+const L114_IMG=(function(){
+ const W=1200,H=675,vx=600,vy=300;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3f74"/><stop offset=".55" stop-color="#4f86c2"/><stop offset=".85" stop-color="#f2b27a"/><stop offset="1" stop-color="#f7d19c"/></linearGradient>
+ <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20262f"/><stop offset="1" stop-color="#3a434f"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b3a7"/><stop offset=".5" stop-color="#d9d3c6"/><stop offset="1" stop-color="#ece7dc"/></linearGradient>
+ <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb3"/><stop offset="1" stop-color="#1c4a7f"/></linearGradient>
+ <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6672"/><stop offset="1" stop-color="#7c8592"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+ </defs>`;
+ /* céu e pista pela janela */
+ s+=`<rect width="${W}" height="${H}" fill="#2a313b"/><rect x="0" y="95" width="${W}" height="235" fill="url(#sky)"/>`;
+ s+=`<rect x="0" y="285" width="${W}" height="45" fill="#6f7b78"/><rect x="0" y="300" width="${W}" height="6" fill="#e9e2c8" opacity=".55"/>`;
+ for(let i=0;i<14;i++)s+=`<rect x="${i*92}" y="318" width="44" height="3" fill="#fff" opacity=".6"/>`;
+ /* torre e prédios ao longe */
+ s+=`<rect x="980" y="205" width="16" height="85" fill="#3b4552"/><rect x="966" y="190" width="44" height="22" rx="4" fill="#2c3540"/><rect x="970" y="194" width="36" height="9" fill="#8fd0ff" opacity=".7"/>`;
+ s+=`<g fill="#455061" opacity=".7"><rect x="60" y="245" width="40" height="45"/><rect x="104" y="230" width="28" height="60"/><rect x="1080" y="240" width="50" height="50"/><rect x="1134" y="255" width="30" height="35"/></g>`;
+ /* avião estacionado + ponte de embarque */
+ s+=`<g transform="translate(560 225)"><path d="M0 40 Q10 22 60 20 L330 20 Q372 22 384 40 Q372 58 330 60 L60 60 Q10 58 0 40Z" fill="#f4f6f8"/><path d="M300 20 L345 -38 L372 -38 L352 22Z" fill="#c0392b"/><path d="M150 52 L250 52 L300 92 L262 92Z" fill="#dfe4ea"/><rect x="30" y="31" width="290" height="5" fill="#2c5d9a"/>`;
+ for(let i=0;i<22;i++)s+=`<rect x="${52+i*12}" y="29" width="6" height="7" rx="2" fill="#2d3946"/>`;
+ s+=`<path d="M8 32 Q14 26 26 26 L26 36 L8 36Z" fill="#2d3946"/><circle cx="130" cy="64" r="6" fill="#222"/><circle cx="270" cy="64" r="6" fill="#222"/><rect x="128" y="58" width="4" height="8" fill="#555"/></g>`;
+ s+=`<path d="M420 262 L560 250 L560 280 L420 292Z" fill="#9aa3ad"/><rect x="400" y="258" width="24" height="40" fill="#7d8691"/>`;
+ /* vidraça (montantes) */
+ for(let i=0;i<=12;i++)s+=`<rect x="${i*100-3}" y="95" width="6" height="235" fill="#2a313b"/>`;
+ s+=`<rect x="0" y="180" width="${W}" height="4" fill="#2a313b"/><rect x="0" y="95" width="${W}" height="235" fill="url(#refl)" opacity=".35"/>`;
+ /* teto com luzes em perspectiva */
+ s+=`<path d="M0 0 H${W} V95 H0Z" fill="url(#ceil)"/>`;
+ for(let i=0;i<9;i++){const y=8+i*10,sc=1-i*.09;s+=`<rect x="${vx-500*sc}" y="${y}" width="${1000*sc}" height="3" fill="#fff4d0" opacity="${.75-i*.06}"/>`}
+ for(let i=0;i<7;i++){const x=120+i*160;s+=`<circle cx="${x}" cy="70" r="40" fill="url(#glow)" opacity=".5"/>`}
+ /* placa de partidas */
+ s+=`<g transform="translate(470 104)"><rect width="260" height="72" rx="6" fill="#0b0f14" stroke="#555" stroke-width="3"/><text x="12" y="20" font-family="Arial" font-size="14" font-weight="700" fill="#ffd23c">✈ PARTIDAS · DEPARTURES</text>`;
+ [["08:15","LISBOA","A3","EMBARQUE"],["08:40","MIAMI","B7","CONFIRMADO"],["09:05","SALVADOR","A1","ATRASADO"]].forEach((r,i)=>{s+=`<text x="12" y="${38+i*14}" font-family="monospace" font-size="11" fill="#ffd23c">${r[0]}  ${r[1].padEnd(9," ")} ${r[2]}  <tspan fill="${r[3]==="ATRASADO"?"#ff6b5b":r[3]==="EMBARQUE"?"#5bd1ff":"#7dff9a"}">${r[3]}</tspan></text>`});
+ s+=`<rect x="128" y="-30" width="4" height="30" fill="#555"/></g>`;
+ /* piso com perspectiva */
+ s+=`<path d="M0 330 H${W} V${H} H0Z" fill="url(#floor)"/>`;
+ for(let i=-14;i<=14;i++){const x2=vx+i*95;s+=`<line x1="${vx+i*14}" y1="330" x2="${x2}" y2="${H}" stroke="#9e978a" stroke-width="1" opacity=".45"/>`}
+ [345,365,392,428,475,535,605].forEach(y=>s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#9e978a" stroke-width="1" opacity=".4"/>`);
+ s+=`<rect x="0" y="330" width="${W}" height="60" fill="url(#refl)" opacity=".5"/>`;
+ /* parede esquerda: check-in */
+ s+=`<path d="M0 95 L250 120 L250 345 L0 400Z" fill="url(#wall)"/><text x="40" y="160" font-family="Arial" font-size="26" font-weight="800" fill="#fff" transform="skewY(5)">CHECK-IN</text>`;
+ for(let i=0;i<4;i++){const x=18+i*66,y=356-i*5,h=56-i*4;s+=`<g><rect x="${x}" y="${y}" width="58" height="${h}" rx="3" fill="url(#desk)"/><rect x="${x+4}" y="${y-22}" width="34" height="18" rx="2" fill="#0d1a2a" stroke="#6fb4ff"/><text x="${x+21}" y="${y-9}" font-family="Arial" font-size="10" font-weight="700" fill="#6fd0ff" text-anchor="middle">${i+1}</text><rect x="${x}" y="${y+h-8}" width="58" height="8" fill="#13304f"/></g>`}
+ /* fila com faixas */
+ for(let i=0;i<5;i++){s+=`<line x1="${30+i*48}" y1="${455+i*6}" x2="${70+i*48}" y2="${455+i*6}" stroke="#2c5d9a" stroke-width="4"/><rect x="${28+i*48}" y="${447+i*6}" width="4" height="22" fill="#777"/>`}
+ /* segurança: raio-x e pórticos */
+ s+=`<g transform="translate(470 360)"><rect x="0" y="30" width="150" height="26" rx="4" fill="#3a434d"/><rect x="40" y="0" width="70" height="50" rx="6" fill="#7b8794"/><rect x="48" y="12" width="54" height="22" rx="3" fill="#222b35"/><rect x="0" y="56" width="150" height="6" fill="#20252b"/>`;
+ s+=`<rect x="190" y="-20" width="10" height="90" fill="#9aa5b1"/><rect x="250" y="-20" width="10" height="90" fill="#9aa5b1"/><rect x="186" y="-28" width="78" height="12" rx="3" fill="#9aa5b1"/><circle cx="225" cy="-22" r="4" fill="#3ddc84"/>`;
+ s+=`<rect x="290" y="-20" width="10" height="90" fill="#9aa5b1"/><rect x="350" y="-20" width="10" height="90" fill="#9aa5b1"/><rect x="286" y="-28" width="78" height="12" rx="3" fill="#9aa5b1"/><circle cx="325" cy="-22" r="4" fill="#3ddc84"/></g>`;
+ s+=`<g transform="translate(560 345)"><rect x="-70" y="-10" width="200" height="22" rx="4" fill="#ffd23c"/><text x="30" y="6" font-family="Arial" font-size="13" font-weight="800" fill="#1b1b1b" text-anchor="middle">🛂 SEGURANÇA · RAIO-X</text></g>`;
+ /* portões: placa e cadeiras */
+ s+=`<g transform="translate(860 345)"><rect x="0" y="-10" width="220" height="22" rx="4" fill="#ffd23c"/><text x="110" y="6" font-family="Arial" font-size="13" font-weight="800" fill="#1b1b1b" text-anchor="middle">PORTÕES A1–A8 ➜</text></g>`;
+ for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=840+c*44+r*8,y=400+r*34;s+=`<g><rect x="${x}" y="${y}" width="36" height="12" rx="3" fill="#24527f"/><rect x="${x}" y="${y-16}" width="36" height="16" rx="4" fill="#2f6fb3"/><rect x="${x+16}" y="${y+12}" width="4" height="10" fill="#555"/></g>`}
+ /* lojas e café (embaixo à esquerda) */
+ s+=`<g transform="translate(20 520)"><rect width="230" height="130" rx="6" fill="#3b2f2a"/><rect x="8" y="8" width="214" height="28" rx="4" fill="#d9822b"/><text x="115" y="28" font-family="Arial" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">☕ CAFÉ · FREE SHOP</text><rect x="10" y="44" width="100" height="70" fill="#f5e6c8" opacity=".9"/><rect x="120" y="44" width="100" height="70" fill="#cfe8ff" opacity=".9"/>`;
+ for(let i=0;i<4;i++)s+=`<rect x="${18+i*22}" y="${60+(i%2)*20}" width="14" height="18" rx="2" fill="${["#c0392b","#8e44ad","#27ae60","#e67e22"][i]}"/>`;
+ s+=`<rect x="132" y="64" width="76" height="8" fill="#888"/><rect x="132" y="90" width="76" height="8" fill="#888"/></g>`;
+ /* cela da Polícia Federal (embaixo à direita) */
+ s+=`<g transform="translate(940 520)"><rect width="240" height="140" rx="6" fill="#2b2f36"/><rect x="8" y="8" width="224" height="26" rx="4" fill="#123a6b"/><text x="120" y="27" font-family="Arial" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">🚔 POLÍCIA FEDERAL · CELA</text><rect x="14" y="42" width="212" height="88" fill="#1a1d22"/>`;
+ for(let i=0;i<12;i++)s+=`<rect x="${20+i*17.5}" y="42" width="5" height="88" fill="#9aa5b1"/>`;
+ s+=`<rect x="14" y="42" width="212" height="6" fill="#9aa5b1"/><rect x="14" y="80" width="212" height="4" fill="#9aa5b1"/></g>`;
+ /* saída */
+ s+=`<g transform="translate(330 600)"><rect width="150" height="34" rx="5" fill="#1d8f4e"/><text x="75" y="23" font-family="Arial" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">⬅ SAÍDA · EXIT</text></g>`;
+ s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="6"/></svg>`;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)})();
+
+/* ===== LOTE 114 (2026-12-12): Meu Aeroporto com imagem do interior, fluxo de passageiros ao vivo, problemas aleatórios, Gerente,
+   melhorias, minigame "Portões de embarque", passageiros com carga ilegal, cela da PF e viatura para a Delegacia ===== */
+const L114_UP=[["chk","🧾","Balcões de check-in","Atendem mais passageiros por segundo",8,.010],["seg","🛃","Raio-X e segurança","Mais rápido e pega mais carga ilegal",6,.014],["gate","🚪","Salas de embarque","Mais lugares esperando o voo",6,.012],["loja","🛍️","Lojas e praça de alimentação","+12% na taxa por passageiro e mais satisfação",5,.015],["vip","🥂","Lounge VIP","+20% na taxa e muito mais satisfação",3,.03],["cel","🔒","Cela da Polícia Federal","+2 vagas para presos",5,.008],["van","🚓","Viatura própria","Leva mais presos e chega mais rápido",3,.02]];
+const L114_PB=[
+ ["🧳","Mala extraviada","Uma passageira está no balcão: a mala dela não chegou de Lisboa.",[{t:"Indenizar",c:6,s:5},{t:"Procurar a mala",ch:.55,s:[6,-7]},{t:"Ignorar",s:-9}]],
+ ["😡","Voo atrasado, passageiros revoltados","Um voo atrasou 2 horas e o portão virou uma confusão.",[{t:"Dar vale-refeição",c:10,s:6},{t:"Aviso no alto-falante",s:-2},{t:"Chamar a segurança",s:-7}]],
+ ["🤒","Passageiro passando mal","Um senhor desmaiou na sala de embarque.",[{t:"Chamar ambulância",c:5,s:7},{t:"Levar à enfermaria",ch:.7,s:[3,-8]},{t:"Ignorar",s:-12}]],
+ ["👶","Criança perdida","Um menino de 6 anos se perdeu dos pais perto do free shop.",[{t:"Ver as câmeras",c:3,s:6},{t:"Anunciar no som",ch:.75,s:[4,-6]},{t:"Deixar para depois",s:-10}]],
+ ["🍺","Passageiro bêbado","Um passageiro bêbado está gritando na fila do embarque.",[{t:"Barrar o embarque",c:2,s:4},{t:"Deixar embarcar",ch:.6,s:[0,-10]},{t:"Ignorar",s:-6}]],
+ ["🛂","Overbooking","A companhia vendeu 12 passagens a mais e alguém vai ficar.",[{t:"Hotel + voucher",c:12,s:5},{t:"Pedir voluntários",ch:.6,s:[3,-6]},{t:"Sortear quem fica",s:-8}]],
+ ["🔌","Pane na esteira de bagagem","A esteira parou e as malas estão se acumulando.",[{t:"Conserto agora",c:8,s:3},{t:"Esperar o técnico",s:-2,slow:40},{t:"Ignorar",s:-6,slow:70}]],
+ ["📵","Sistema do check-in caiu","Os computadores dos balcões travaram.",[{t:"Técnico de plantão",c:7,s:3},{t:"Check-in manual",s:-1,slow:45},{t:"Esperar voltar",s:-5,slow:80}]],
+ ["🐦","Pássaro no saguão","Um pombo entrou no terminal e está assustando os passageiros.",[{t:"Chamar o controle de fauna",c:2,s:3},{t:"Tentar espantar",ch:.5,s:[2,-3]},{t:"Ignorar",s:-4}]],
+ ["🧻","Banheiros entupidos","Os banheiros do portão A estão interditados.",[{t:"Equipe de limpeza extra",c:4,s:4},{t:"Placa de interditado",s:-3},{t:"Ignorar",s:-8}]]];
+const L114_CR=[["🧪","cocaína escondida na mala",3],["💊","pílulas sintéticas",2],["🔫","armas desmontadas",3],["💵","dólares sem declarar",1],["🦜","aves silvestres",1],["💎","diamantes contrabandeados",2],["📦","eletrônicos sem nota",1],["🐍","cobras na bagagem",2],["🧨","fogos e explosivos",3]];
+const L114_NM=["Carlos Mendes","Ana Paula Souza","Jorge Ribeiro","Marta Lima","Renato Alves","Paula Fontes","Diego Ramos","Luana Teixeira","Sérgio Prado","Beatriz Nunes","Mário Campos","Fernanda Rocha","Rafael Dias","Joana Pires","Hugo Barros","Tatiane Melo","Vítor Cardoso","Camila Torres","Otávio Lins","Sabrina Gomes","Igor Batista","Rita Moura","Eduardo Sales","Lívia Castro"];
+const L114_AV=["🧑","👩","👨","🧔","👱‍♀️","👴","👵","🧑‍💼","👩‍💼","👨‍🦱","👩‍🦰","🧕"];
+function L114(){if(!S.l114||typeof S.l114!=="object")S.l114={};const L=S.l114;
+ if(!L.up)L.up={};if(!Array.isArray(L.prob))L.prob=[];if(!Array.isArray(L.sus))L.sus=[];if(!Array.isArray(L.cela))L.cela=[];if(!Array.isArray(L.del))L.del=[];if(!Array.isArray(L.ev))L.ev=[];
+ if(!L.ger)L.ger={on:false,res:0,pr:0};if(!L.mg)L.mg={d:0,n:0,best:0};if(!L.td||L.td.d!==S.day)L.td={d:S.day,in:0,emb:0,des:0,gu:0,tax:0,sl:0,pr:0,fl:0};
+ ["q","sala","nx","na","pid","slow","delN","delR"].forEach(k=>{if(!Number.isFinite(L[k]))L[k]=0});if(!Number.isFinite(L.sat))L.sat=65;
+ const o=l26Air().own,key=o?o.n+"|"+o.d:"";if(L.key!==key){L.key=key;L.q=0;L.sala=0;L.prob=[];L.sus=[];L.sel="";L.sat=65;const b=o?["reg","nac","int"].indexOf(o.t):0;L.up={chk:1+Math.max(0,b),seg:1+Math.max(0,b),gate:1,loja:0,vip:0,cel:1,van:0}}
+ L114_UP.forEach(u=>{if(!Number.isFinite(L.up[u[0]]))L.up[u[0]]=(u[0]==="loja"||u[0]==="vip"||u[0]==="van")?0:1});return L}
+function l114Ti(){const o=l26Air().own;return o?Math.max(0,["reg","nac","int"].indexOf(o.t)):0}
+function l114K(){const o=l26Air().own;return o?Math.max(1000,Math.round(o.p*5e-5/100)*100):1000}
+function l114Lam(){const o=l26Air().own;if(!o||polAirClosed())return 0;return [.8,1.8,3.2][l114Ti()]*(1+.15*(o.term||0))}
+function l114Proc(){const L=L114(),u=L.up;let r=Math.min(u.chk*.75,u.seg*1);if(L.ger.on)r*=1.15;if(L.slow>Date.now())r*=.5;return r}
+function l114SalaCap(){return 120*L114().up.gate*[1,1.5,2][l114Ti()]}
+function l114Seats(){const t=l26AT(l26Air().own.t);return Math.round((t[5][0]+t[5][1])/2)}
+function l114Gap(){const s=l26OwnSim(true);return Math.max(6,DAY/Math.max(1,s?s.fl:10))}
+function l114Tax(){const o=l26Air().own,u=L114().up;return Math.max(20,Math.round(o.p*1.5e-6))*(1+.12*u.loja+.2*u.vip)}
+function l114Det(){return Math.min(.98,.45+.09*L114().up.seg)}
+function l114CelCap(){return 2*L114().up.cel}
+function l114VanCap(){return 4+2*L114().up.van}
+function l114VanDur(){return (45-10*L114().up.van)*1000}
+function l114VanCost(){return l114K()*4}
+function l114Sal(){const o=l26Air().own;return o?Math.max(20000,Math.round(o.p*.0005/1000)*1000):20000}
+function l114UpCost(k){const u=L114_UP.find(x=>x[0]===k),o=l26Air().own;return Math.round(o.p*u[5]*Math.pow(1.6,L114().up[k])/1000)*1000}
+function l114Ev(t){const L=L114();L.ev.unshift(t);L.ev=L.ev.slice(0,6)}
+function l114Vis(){return typeof V!=="undefined"&&V==="aero"&&l26Air().tab==="own"&&!document.hidden}
+function l114Nm(){return L114_NM[ri(0,L114_NM.length-1)]}
+/* ---------- simulação a cada segundo ---------- */
+let L114_LT=Date.now(),L114_FX={dep:0,arr:0,arrest:0,tk:0};
+function l114Tick(){const now=Date.now(),dt=Math.min(5,Math.max(0,(now-L114_LT)/1000));L114_LT=now;if(typeof S==="undefined"||!S)return;const A_=l26Air();if(!A_.own)return;if(typeof uiModalOpen==="function"&&uiModalOpen())return;
+ const L=L114(),lam=l114Lam(),proc=l114Proc(),cap=l114SalaCap(),vis=l114Vis();
+ /* entrada */
+ L.na+=lam*dt;const n=Math.floor(L.na);L.na-=n;if(n>0){L.q+=n;L.td.in+=n;L114_FX.tk+=n}
+ if(L.q>300){const g=L.q-300;L.q=300;L.td.gu+=g;L.sat-=g*.05}
+ /* check-in + segurança -> sala de embarque */
+ if(L.sala<cap){const m=Math.min(L.q,proc*dt+(L.pf||0),cap-L.sala),mi=Math.floor(m);L.pf=m-mi;L.q-=mi;L.sala+=mi}
+ /* voos: partida leva a sala, chegada traz passageiros que saem */
+ if(lam>0){L.nx-=dt;if(L.nx<=0){L.nx=l114Gap();const b=Math.min(L.sala,l114Seats());L.sala-=b;L.td.emb+=b;L.td.fl++;const v=Math.round(b*l114Tax());S.money+=v;L.td.tax+=v;L114_FX.dep++;
+  const d=Math.round(l114Seats()*rnd(.65,.95));L.td.des+=d;L114_FX.arr+=Math.min(6,Math.ceil(d/40))}}
+ /* satisfação */
+ const wait=L.q/Math.max(.1,proc),u=L.up;let tgt=88-clamp((wait-15)*.8,0,45)-(L.sala>=cap?15:0)-L.prob.length*6+u.vip*4+u.loja*1.5;tgt=clamp(tgt,5,100);L.sat=clamp(L.sat+(tgt-L.sat)*.02*dt,0,100);
+ /* problemas e suspeitos (só com a tela aberta ou com o Gerente) */
+ if(lam>0&&(vis||L.ger.on)){if(L.prob.length<3&&Math.random()<dt/70)l114NewProb();if(L.sus.length<3&&Math.random()<dt*.012*(1+l114Ti()*.3))l114NewSus()}
+ /* prazos */
+ L.prob.slice().forEach(p=>{if(now-p.t0>90000)l114Solve(p.id,p.o.length-1,true)});
+ L.sus.slice().forEach(p=>{if(now-p.t0>45000){L.sus=L.sus.filter(x=>x!==p);l114Ev(`🏃 ${p.nm} embarcou com ${p.cr} (ninguém agiu).`);L.sat-=2}});
+ /* gerente */
+ if(L.ger.on)l114Ger(now);
+ /* viatura */
+ if(L.van&&now-L.van.t0>=L.van.dur)l114VanArrive();
+ if(vis)l114Paint()}
+setInterval(()=>{try{l114Tick()}catch(e){console.error("L114 tick",e)}},1000);
+function l114NewProb(){const L=L114(),i=ri(0,L114_PB.length-1);if(L.prob.some(p=>p.k===i))return;const P=L114_PB[i];L.prob.push({id:++L.pid,k:i,t0:Date.now(),o:P[3]});if(l114Vis())R(1)}
+function l114NewSus(){const L=L114(),c=L114_CR[ri(0,L114_CR.length-1)];if(Math.random()>l114Det()){L.td.sl++;l114Ev(`🕵️ Carga ilegal passou pelo Raio-X sem ser vista (${c[1]}).`);return}
+ L.sus.push({id:++L.pid,nm:l114Nm(),av:L114_AV[ri(0,L114_AV.length-1)],ic:c[0],cr:c[1],sev:c[2],t0:Date.now()});if(l114Vis()){R(1);toast("🚨 Raio-X: passageiro suspeito!")}}
+function l114Fx(o){const L=L114(),k=l114K();let s=o.s,ok=true;if(o.ch!==undefined){ok=Math.random()<o.ch;s=o.s[ok?0:1]}if(o.slow)L.slow=Math.max(L.slow,Date.now())+o.slow*1000;L.sat=clamp(L.sat+s,0,100);return {s,ok,cost:o.c?k*o.c:0}}
+function l114Solve(id,oi,auto){const L=L114(),p=L.prob.find(x=>x.id===+id);if(!p)return;const o=p.o[+oi]||p.o[p.o.length-1],P=L114_PB[p.k];
+ if(o.c&&!auto){if(!pay(l114K()*o.c))return}
+ const r=l114Fx(o);L.prob=L.prob.filter(x=>x!==p);const msg=`${P[0]} ${P[1]}: ${o.t}${o.ch!==undefined?(r.ok?" deu certo":" não deu certo"):""} · satisfação ${r.s>=0?"+":""}${r.s}${r.cost?" · "+M(r.cost):""}${auto?" (tempo esgotado)":""}`;l114Ev(msg);if(!auto)toast(msg)}
+A.l114Pb=function(p){const [id,oi]=String(p).split("|");l114Solve(id,oi,false)};
+/* ---------- suspeitos, cela e viatura ---------- */
+function l114Arrest(p,quiet){const L=L114();if(L.cela.length>=l114CelCap()){if(!quiet)toast("🔒 A cela está cheia. Chame a viatura para levar os presos à Delegacia.");return false}
+ L.sus=L.sus.filter(x=>x!==p);L.cela.push({nm:p.nm,av:p.av,ic:p.ic,cr:p.cr,sev:p.sev,d:S.day});L.td.pr++;L114_FX.arrest++;L.sat=clamp(L.sat+2,0,100);l114Ev(`🚔 ${p.nm} preso com ${p.ic} ${p.cr}. Levado para a cela.`);if(!quiet)toast(`🚔 ${p.nm} foi para a cela.`);return true}
+A.l114Prender=function(id){const p=L114().sus.find(x=>x.id===+id);if(p)l114Arrest(p)};
+A.l114Propina=function(id){const L=L114(),p=L.sus.find(x=>x.id===+id);if(!p)return;L.sus=L.sus.filter(x=>x!==p);const k=l114K(),v=k*8*p.sev;
+ if(Math.random()<.3){const f=k*30*p.sev;S.money-=f;L.sat=clamp(L.sat-15,0,100);S.heat=(S.heat||0)+10;l114Ev(`📰 Escândalo! A propina de ${p.nm} vazou: multa de ${M(f)}.`);l19Pop("📰","Escândalo no aeroporto",`A Polícia Federal descobriu a propina. Multa de ${M(f)} e a satisfação caiu.`,"lose")}
+ else{S.money+=v;l114Ev(`💰 Você aceitou ${M(v)} de propina e deixou ${p.nm} passar.`);toast(`💰 Propina: +${M(v)}`)}};
+A.l114Soltar=function(id){const L=L114(),p=L.sus.find(x=>x.id===+id);if(!p)return;L.sus=L.sus.filter(x=>x!==p);l114Ev(`👋 ${p.nm} foi liberado.`)};
+function l114VanGo(quiet){const L=L114();if(L.van){if(!quiet)toast("🚓 A viatura já está a caminho da Delegacia.");return false}if(!L.cela.length){if(!quiet)toast("A cela está vazia.");return false}
+ const c=l114VanCost();if(quiet){if(S.money<c)return false;S.money-=c}else if(!pay(c))return false;const p=L.cela.splice(0,l114VanCap());L.van={t0:Date.now(),dur:l114VanDur(),p};l114Ev(`🚓 Viatura saiu com ${p.length} preso(s) para a Delegacia.`);if(!quiet)toast(`🚓 Viatura a caminho da Delegacia com ${p.length} preso(s).`);return true}
+A.l114Van=function(){l114VanGo(false)};
+function l114Rew(p){let m=1;try{if(L23().cop.on)m=1.3}catch(e){}return Math.round(l114K()*25*p.sev*m)}
+function l114VanArrive(){const L=L114(),v=L.van;L.van=null;if(!v)return;let tot=0;v.p.forEach(p=>{const r=l114Rew(p);tot+=r;L.del.unshift({nm:p.nm,av:p.av,ic:p.ic,cr:p.cr,d:S.day,r})});L.del=L.del.slice(0,20);L.delN+=v.p.length;L.delR+=tot;S.money+=tot;
+ l114Ev(`🏛️ ${v.p.length} preso(s) entregues na Delegacia · recompensa da PF ${M(tot)}.`);log(`🚓 Aeroporto: ${v.p.length} preso(s) entregues na Delegacia · +${M(tot)}.`);toast(`🏛️ Presos entregues na Delegacia: +${M(tot)}`);try{if(V==="aero"||V==="del")R(1)}catch(e){}}
+/* ---------- gerente ---------- */
+function l114Ger(now){const L=L114(),G=L.ger;
+ L.prob.slice().forEach(p=>{if(now-p.t0>4000){const o=p.o[0],c=o.c?l114K()*o.c:0;if(c&&S.money<c)return;S.money-=c;const r=l114Fx(o);L.prob=L.prob.filter(x=>x!==p);G.res++;l114Ev(`🧑‍💼 Gerente resolveu: ${L114_PB[p.k][1]} (${o.t}${c?", "+M(c):""}).`)}});
+ L.sus.slice().forEach(p=>{if(now-p.t0>3000){if(L.cela.length>=l114CelCap())l114VanGo(true);if(l114Arrest(p,true))G.pr++;else{L.sus=L.sus.filter(x=>x!==p);l114Ev(`🧑‍💼 Gerente: cela cheia, ${p.nm} foi liberado.`)}}});
+ if(!L.van&&L.cela.length>=Math.max(2,Math.ceil(l114CelCap()/2)))l114VanGo(true)}
+A.l114Ger=async function(){const L=L114(),G=L.ger;if(G.on){if(!await uiConfirm("Dispensar o Gerente? Você volta a cuidar de tudo sozinho."))return;G.on=false;l114Ev("🧑‍💼 Gerente dispensado.");return}
+ const s=l114Sal();if(!await uiConfirm(`Chamar o Gerente? Ele cuida dos passageiros e do aeroporto sozinho: resolve os problemas (pagando a melhor opção), prende quem tem carga ilegal, chama a viatura e abre balcões extras (+15% de atendimento).\n\nSalário: ${M(s)} por dia (o 1º dia é pago agora).`))return;if(!pay(s))return;G.on=true;G.d=S.day;l114Ev("🧑‍💼 O Gerente assumiu o aeroporto.");toast("🧑‍💼 Gerente no comando!")};
+/* ---------- melhorias e locais da imagem ---------- */
+A.l114Up=function(k){const u=L114_UP.find(x=>x[0]===k);if(!u||!l26Air().own)return;const L=L114();if(L.up[k]>=u[4])return toast("Já está no máximo.");if(!pay(l114UpCost(k)))return;L.up[k]++;toast(`${u[1]} ${u[2]}: nível ${L.up[k]}`);l114Ev(`🏗️ ${u[2]} → nível ${L.up[k]}.`)};
+A.l114Sel=function(k){const L=L114();L.sel=L.sel===k?"":k};
+/* ---------- dia novo ---------- */
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{if(l26Air().own){const L=L114();
+ if(L.ger.on){const s=l114Sal();if(S.money>=s){S.money-=s;log(`🧑‍💼 Salário do Gerente do aeroporto: ${M(s)}.`)}else{L.ger.on=false;log("🧑‍💼 Sem dinheiro para o Gerente: ele foi embora.")}}
+ const old=L.cela.filter(p=>S.day-p.d>2);if(old.length){L.cela=L.cela.filter(p=>S.day-p.d<=2);l114Ev(`⚖️ ${old.length} preso(s) soltos pela Justiça: ficaram mais de 2 dias na cela sem ir para a Delegacia.`);log(`⚖️ Aeroporto: ${old.length} preso(s) soltos (passaram 2 dias na cela).`)}}}catch(e){console.error("L114 dia",e)}return r}}
+/* satisfação mexe na renda do dia (±20%) */
+{const _s=l26OwnSim;l26OwnSim=function(){const r=_s.apply(this,arguments);try{if(r&&S.l114){const m=.8+.4*Math.round(clamp(L114().sat,0,100)/5)*5/100;r.share=Math.round(r.share*m);r.extra=Math.round(r.extra*m)}}catch(e){}return r}}
+/* ---------- tela ---------- */
+function l114Bar(v,c){return `<div class="l114-bar ${c||""}"><i style="width:${clamp(v,0,100).toFixed(0)}%"></i></div>`}
+function l114Panel(){const L=L114(),u=L.up,k=L.sel;if(!k)return "";const up=key=>{const x=L114_UP.find(y=>y[0]===key),mx=u[key]>=x[4];return B(`${x[1]} ${x[2]} ${mx?"(máx.)":"→ "+(u[key]+1)}<small>${mx?"nível "+u[key]:l20Short(l114UpCost(key))}</small>`,"l114Up",key,"y",mx||S.money<l114UpCost(key))};
+ let t="",b="";
+ if(k==="chk"){t="🧾 Check-in";b=`<p>Fila agora: <b data-l114="q">…</b> passageiros · chegam ~${(l114Lam()*60).toFixed(0)}/min · atendimento ${(Math.min(u.chk*.75,u.seg)*60*(L.ger.on?1.15:1)).toFixed(0)}/min</p><p class="rpg-hint">${u.chk} balcão(ões). Fila grande derruba a satisfação; com mais de 300 na fila, passageiros desistem.</p>${up("chk")}`}
+ if(k==="seg"){t="🛃 Segurança e Raio-X";b=`<p>${u.seg} esteira(s) · pega <b>${Math.round(l114Det()*100)}%</b> da carga ilegal</p><p class="rpg-hint">O que o Raio-X não pega passa sem ninguém ver. Suspeitos aparecem em Ocorrências: prenda, solte ou aceite propina (arriscado).</p>${up("seg")}`}
+ if(k==="gate"){t="🚪 Portões e embarque";b=`<p>Sala de embarque: <b data-l114="sala">…</b> · próximo voo em <b data-l114="nx">…</b></p><p class="rpg-hint">Cada voo leva até ${l114Seats()} passageiros e paga ${M(Math.round(l114Tax()))} de taxa por passageiro. Sala cheia trava a fila.</p>${up("gate")}`}
+ if(k==="loja"){t="🛍️ Lojas, café e Lounge VIP";b=`<p>Taxa por passageiro: <b>${M(Math.round(l114Tax()))}</b></p>${up("loja")}${up("vip")}`}
+ if(k==="cela"){t="🚔 Cela da Polícia Federal";b=l114CelaBody()}
+ return `<div class="l114-pan"><div class="l114-ph"><b>${t}</b>${B("✕","l114Sel",k,"s2")}</div><div class="l114-pb">${b}</div></div>`}
+function l114CelaBody(){const L=L114(),cap=l114CelCap();return `<p>Presos: <b>${L.cela.length}/${cap}</b> · viatura leva ${l114VanCap()} por vez (${M(l114VanCost())})</p>
+ <div class="l114-cel">${L.cela.length?L.cela.map(p=>`<div><span>${p.av}</span><b>${esc(p.nm)}</b><small>${p.ic} ${esc(p.cr)} · preso no dia ${p.d}</small></div>`).join(""):'<p class="rpg-hint">Cela vazia.</p>'}</div>
+ ${L.van?`<div class="l114-van"><small>🚓 Viatura a caminho da Delegacia com ${L.van.p.length} preso(s)</small>${l114Bar(0,"van")}<em data-l114="van">…</em></div>`:B(`🚓 Chamar viatura · levar à Delegacia<small>${M(l114VanCost())} · recompensa da PF por preso</small>`,"l114Van","","g",!L.cela.length)}
+ <p class="rpg-hint">Presos que ficam mais de 2 dias na cela são soltos pela Justiça. Na Delegacia cada preso rende recompensa da Polícia Federal${(()=>{try{return L23().cop.on?" (+30% porque você é policial)":""}catch(e){return ""}})()}.</p>
+ ${B(`🔒 Cela → ${L.up.cel+1} (${2*(L.up.cel+1)} vagas)<small>${L.up.cel>=5?"máx.":l20Short(l114UpCost("cel"))}</small>`,"l114Up","cel","y",L.up.cel>=5||S.money<l114UpCost("cel"))}${B(`🚓 Viatura → ${L.up.van+1}<small>${L.up.van>=3?"máx.":l20Short(l114UpCost("van"))}</small>`,"l114Up","van","y",L.up.van>=3||S.money<l114UpCost("van"))}`}
+function l114Scene(){const L=L114(),o=l26Air().own,c=polAirClosed();const hs=[["chk","🧾","Check-in",15,58],["seg","🛃","Segurança",50,60],["gate","🚪","Portões",85,62],["loja","🛍️","Lojas",20,92],["cela","🚔","Cela "+L.cela.length+"/"+l114CelCap(),88,92]];
+ return `<div class="card l114-sc pcfull"><div class="l114-img"><img src="${L114_IMG}" alt="Interior do aeroporto"><div class="l114-ppl" aria-hidden="true"></div>
+ <div class="l114-top"><div><small>${l26AT(o.t)[1]} ${esc(L26_CITY[o.c][1])}</small><b>${esc(o.n)}</b></div><div class="l114-sat"><small>Satisfação</small><b data-l114="sat">…</b>${l114Bar(L.sat,"sat")}</div></div>
+ ${c?`<div class="l114-closed">⛔ Aeroportos fechados pelo Presidente: ninguém entra nem sai.</div>`:""}
+ ${hs.map(h=>`<button class="l114-hs${L.sel===h[0]?" on":""}${h[0]==="cela"&&L.cela.length?" warn":""}" style="left:${h[3]}%;top:${h[4]}%" data-a="l114Sel" data-p="${h[0]}"><span>${h[1]}</span>${h[2]}</button>`).join("")}
+</div>${l114Panel()}
+ <div class="l114-kpi"><div><small>🚶 Entraram hoje</small><b data-l114="in">…</b></div><div><small>🛫 Embarcaram</small><b data-l114="emb">…</b></div><div><small>🛬 Desembarcaram</small><b data-l114="des">…</b></div><div><small>⏳ Na fila</small><b data-l114="q">…</b></div><div><small>💺 Sala de embarque</small><b data-l114="sala">…</b></div><div><small>💰 Taxas hoje</small><b data-l114="tax">…</b></div></div>
+ <p class="rpg-hint l114-hint">Toque nos locais da imagem para gerenciar. A satisfação dos passageiros muda a sua parte das passagens em até ±20%.</p></div>`}
+function l114Occ(){const L=L114(),pb=L.prob.map(p=>{const P=L114_PB[p.k],k=l114K();return `<div class="l114-oc pb"><div class="l114-oh"><span>${P[0]}</span><div><b>${P[1]}</b><small>${P[2]}</small></div><em data-l114t="${p.t0}|90">…</em></div><div class="l114-ob">${p.o.map((o,i)=>B(`${o.t}<small>${o.c?M(k*o.c):o.ch!==undefined?Math.round(o.ch*100)+"% de dar certo":o.slow?"fila mais lenta":"grátis"}</small>`,"l114Pb",p.id+"|"+i,i===0?"y":"s2",o.c&&S.money<k*o.c)).join("")}</div></div>`}).join("");
+ const su=L.sus.map(p=>`<div class="l114-oc sus"><div class="l114-oh"><span>${p.av}</span><div><b>🚨 ${esc(p.nm)}</b><small>Raio-X: ${p.ic} ${esc(p.cr)}</small></div><em data-l114t="${p.t0}|45">…</em></div><div class="l114-ob">${B("🚔 Prender<small>vai para a cela</small>","l114Prender",p.id,"r",L.cela.length>=l114CelCap())}${B(`💰 Propina<small>${M(l114K()*8*p.sev)} · 30% de escândalo</small>`,"l114Propina",p.id,"s2")}${B("👋 Liberar<small>deixa passar</small>","l114Soltar",p.id,"s2")}</div></div>`).join("");
+ return `<div class="card l114-occ"><h2>📢 Ocorrências ${L.prob.length+L.sus.length?`<span class="l114-n">${L.prob.length+L.sus.length}</span>`:""}</h2>${pb||su?pb+su:'<p class="rpg-hint">Tudo tranquilo. Problemas com passageiros e cargas ilegais aparecem aqui de vez em quando.</p>'}
+ ${L.ev.length?`<div class="l114-ev">${L.ev.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:""}</div>`}
+function l114GerCard(){const L=L114(),G=L.ger,s=l114Sal();return `<div class="card l114-ger ${G.on?"on":""}"><div class="l114-gh"><span>🧑‍💼</span><div><b>${G.on?"Gerente no comando":"Gerente do aeroporto"}</b><small>${G.on?`Resolvendo tudo sozinho · ${G.res} problema(s) resolvido(s) · ${G.pr} preso(s) · salário ${M(s)}/dia`:`Faz a gestão automática: resolve os problemas, prende a carga ilegal, chama a viatura e abre balcões extras (+15%). Salário ${M(s)}/dia.`}</small></div></div>
+ ${B(G.on?"👋 Dispensar Gerente":"📞 Chamar Gerente",`l114Ger`,"",G.on?"s2":"y",!G.on&&S.money<s)}</div>`}
+function l114UpCard(){const L=L114();return `<div class="card l114-ups"><h2>🏗️ Melhorias do aeroporto</h2><div class="l114-ug">${L114_UP.map(u=>{const lv=L.up[u[0]],mx=lv>=u[4],c=mx?0:l114UpCost(u[0]);return `<div class="l114-u"><span>${u[1]}</span><b>${u[2]}</b><small>${u[3]}</small><i>${"■".repeat(lv)}${"□".repeat(Math.max(0,u[4]-lv))}</i>${B(mx?"Máximo":"⬆ "+l20Short(c),"l114Up",u[0],"y",mx||S.money<c)}</div>`}).join("")}</div></div>`}
+function l114MgCard(){const G=L114().mg,left=l114MgLeft();return `<div class="card l114-mgc"><div class="l36-mgh"><span>🛫</span><div><b>Portões de embarque</b><small>Os passageiros chegam com o cartão de embarque: mande cada um para o portão certo antes do voo partir. Recuse quem perdeu o voo e prenda quem o cão farejador denunciar (vai para a cela de verdade).</small></div></div>
+ <div class="l36-mgk"><div><small>Partidas hoje</small><b>${left}/3</b></div><div><small>Por ponto</small><b>${l20Short(l114MgRate())}</b></div><div><small>Recorde</small><b>${G.best||0}</b></div></div>${B(left>0?"▶️ Começar turno nos portões":"Volte amanhã","l114MgGo","","y",left<=0)}</div>`}
+{const _o=l26OwnView;l26OwnView=function(){let h=_o.apply(this,arguments);try{if(l26Air().own){L114();h=l114Scene()+l114Occ()+l114GerCard()+l114UpCard()+l114MgCard()+h}}catch(e){console.error("L114 view",e)}return h}}
+/* ---------- pintura ao vivo ---------- */
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{if(l114Vis())l114Paint()}catch(e){}return r}}
+function l114Paint(){const v=document.getElementById("v");if(!v||!v.querySelector(".l114-sc"))return;const L=L114(),f=n=>Math.round(n).toLocaleString("pt-BR"),cap=l114SalaCap(),now=Date.now();
+ const val={in:f(L.td.in),emb:f(L.td.emb),des:f(L.td.des),q:f(L.q),sala:f(L.sala)+"/"+f(cap),tax:l20Short(L.td.tax),sat:Math.round(L.sat)+"%",nx:Math.max(0,Math.ceil(L.nx))+" s"};
+ if(L.van)val.van=Math.max(0,Math.ceil((L.van.dur-(now-L.van.t0))/1000))+" s";
+ v.querySelectorAll("[data-l114]").forEach(e=>{const k=e.dataset.l114;if(val[k]!==undefined&&e.textContent!==val[k])e.textContent=val[k]});
+ v.querySelectorAll(".l114-bar.sat>i").forEach(i=>i.style.width=L.sat.toFixed(0)+"%");v.querySelectorAll(".l114-sat").forEach(e=>e.className="l114-sat "+(L.sat>=70?"gd":L.sat>=40?"md":"bd"));
+ if(L.van)v.querySelectorAll(".l114-bar.van>i").forEach(i=>i.style.width=clamp((now-L.van.t0)/L.van.dur*100,0,100).toFixed(0)+"%");
+ v.querySelectorAll("[data-l114t]").forEach(e=>{const [t0,ttl]=e.dataset.l114t.split("|").map(Number);e.textContent=Math.max(0,Math.ceil(ttl-(now-t0)/1000))+" s"});
+ l114Walk()}
+const L114_WK=["🚶","🚶‍♀️","🧑‍💼","🚶‍♂️","👩‍👧","🧳"];
+function l114Fig(path,ic,dur,cls){const lay=document.querySelector("#v .l114-ppl");if(!lay||lay.childElementCount>18)return;const e=document.createElement("span");e.className="l114-p "+(cls||"");e.textContent=ic;lay.appendChild(e);
+ const fr=path.map(p=>({left:p[0]+"%",top:p[1]+"%"}));try{const an=e.animate(fr,{duration:dur,easing:"linear"});an.onfinish=()=>e.remove()}catch(x){setTimeout(()=>e.remove(),dur)}}
+function l114Walk(){const lay=document.querySelector("#v .l114-ppl");if(!lay)return;const r=()=>rnd(-2,2);
+ let n=Math.min(3,L114_FX.tk);L114_FX.tk=0;for(let i=0;i<n;i++)setTimeout(()=>l114Fig([[2,92+r()],[12+r(),72],[20+r(),66],[45+r(),64],[56+r(),62],[78+r(),62],[88+r(),58]],L114_WK[ri(0,L114_WK.length-1)],rnd(9000,12000)),i*300);
+ for(let i=0;i<Math.min(4,L114_FX.arr);i++)setTimeout(()=>l114Fig([[90+r(),55],[70+r(),70],[45+r(),82],[34+r(),90]],L114_WK[ri(0,L114_WK.length-1)],rnd(7000,9000),"out"),i*400);L114_FX.arr=0;
+ if(L114_FX.dep){L114_FX.dep=0;l114Fig([[48,26],[78,22],[105,12]],"✈️",4500,"pl")}
+ if(L114_FX.arrest){L114_FX.arrest=0;l114Fig([[50,62],[70,72],[88,82]],"👮",4000,"cop")}}
+/* ---------- minigame: Portões de embarque ---------- */
+function l114MgLeft(){const G=L114().mg;if(G.d!==S.day){G.d=S.day;G.n=0}return 3-G.n}
+function l114MgRate(){return l114K()*6}
+let L114MG=null;
+A.l114MgGo=function(){if(L114MG||!l26Air().own)return;if(l114MgLeft()<=0)return toast("Você já fez 3 turnos hoje. Volte amanhã.");L114().mg.n++;setTimeout(l114MgStart,30)};
+const L114_GC=["#e74c3c","#3498db","#2ecc71","#f1c40f"];
+function l114MgGate(i,G){const used=new Set(G.gates.filter(Boolean).map(g=>g.c));let c;do{c=ri(0,19)}while(used.has(c)||c===l26Air().own.c);const codes=["AZL","CRM","GOV","LTM","TAP","SKY"];return {g:"A"+(i+1),c,f:codes[ri(0,5)]+" "+ri(1000,9999),t:rnd(14,26),T:0,col:L114_GC[i]}}
+function l114MgPax(G){const r=Math.random(),nm=l114Nm(),av=L114_AV[ri(0,L114_AV.length-1)];
+ if(r<.13)return {k:"sus",nm,av,gi:ri(0,3),cr:L114_CR[ri(0,L114_CR.length-1)],t:7};
+ if(r<.26){let c;const on=new Set(G.gates.map(g=>g.c));do{c=ri(0,19)}while(on.has(c));return {k:"bad",nm,av,c,f:"AZL "+ri(1000,9999),t:7}}
+ const gi=ri(0,3);return {k:"ok",nm,av,gi,c:G.gates[gi].c,f:G.gates[gi].f,t:7}}
+function l114MgStart(){const el=document.createElement("div");el.className="l114-mg";el.setAttribute("role","dialog");el.setAttribute("aria-label","Portões de embarque");
+ const G={el,gates:[],pts:0,combo:1,lives:3,time:60,done:false,last:performance.now(),arr:0};G.gates=[0,1,2,3].map(i=>null);for(let i=0;i<4;i++){G.gates[i]=l114MgGate(i,G);G.gates[i].t+=i*3}G.p=l114MgPax(G);
+ el.innerHTML=`<div class="l114-mgbox"><div class="l36-mgtop"><div><small>TEMPO</small><b data-k="t">60</b></div><div><small>PONTOS</small><b data-k="s">0</b></div><div><small>COMBO</small><b data-k="c">×1</b></div><div><small>VIDAS</small><b data-k="v">❤️❤️❤️</b></div></div>
+ <div class="l114-gates">${[0,1,2,3].map(i=>`<button class="l114-g" data-g="${i}"></button>`).join("")}</div>
+ <div class="l114-pax"></div><div class="l114-act"><button class="r" data-g="sus">🚔 Prender</button><button class="s2" data-g="bad">❌ Recusar embarque</button></div>
+ <div class="l36-msg l114-msg">Toque no portão do cartão de embarque</div><div class="l36-mgft"><button class="s2 l114-mgq">Encerrar turno</button></div></div>`;
+ document.body.appendChild(el);L114MG=G;el.querySelector(".l114-mgq").onclick=()=>l114MgEnd();el.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)l114MgAns(b.dataset.g)});l114MgDraw(true);G.raf=requestAnimationFrame(l114MgFrame)}
+function l114MgMsg(t,c){const m=L114MG&&L114MG.el.querySelector(".l114-msg");if(m){m.textContent=t;m.className="l36-msg l114-msg "+(c||"")}}
+function l114MgDraw(full){const G=L114MG;if(!G)return;const q=s=>G.el.querySelector(s);
+ G.el.querySelectorAll(".l114-g").forEach((b,i)=>{const g=G.gates[i],city=L26_CITY[g.c],pc=clamp(g.t/26*100,0,100);const h=`<i style="background:${g.col}">${g.g}</i><b>${city[0]}</b><small>${esc(city[1])}</small><em>${g.f}</em><u><s style="width:${pc.toFixed(0)}%;background:${g.t<5?"#e74c3c":g.col}"></s></u>`;if(full||b.dataset.h!==g.f+Math.ceil(g.t)){b.innerHTML=h;b.dataset.h=g.f+Math.ceil(g.t)}});
+ if(full){const p=G.p;let tk;if(p.k==="sus"){const g=G.gates[p.gi];tk=`<div class="l114-tk"><b>${L26_CITY[g.c][0]}</b><small>${esc(L26_CITY[g.c][1])} · ${g.f}</small></div><div class="l114-dog">🐕 O cão farejador latiu para a mala!</div>`}
+  else tk=`<div class="l114-tk"><b>${L26_CITY[p.c][0]}</b><small>${esc(L26_CITY[p.c][1])} · ${p.f}</small></div>`;
+  q(".l114-pax").innerHTML=`<span class="av">${p.av}</span><div><b>${esc(p.nm)}</b>${tk}</div><u class="pt"><s></s></u>`}
+ const ps=q(".l114-pax .pt s");if(ps)ps.style.width=clamp(G.p.t/7*100,0,100).toFixed(0)+"%";
+ q("[data-k=t]").textContent=Math.max(0,Math.ceil(G.time));q("[data-k=s]").textContent=G.pts;q("[data-k=c]").textContent="×"+G.combo;q("[data-k=v]").textContent="❤️".repeat(Math.max(0,G.lives))+"🖤".repeat(Math.max(0,3-G.lives))}
+function l114MgFrame(now){const G=L114MG;if(!G||G.done)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;G.time-=dt;
+ G.gates.forEach((g,i)=>{g.t-=dt;if(g.t<=0){const p=G.p;G.gates[i]=l114MgGate(i,G);if(p.k==="ok"&&p.gi===i){G.p={k:"bad",nm:p.nm,av:p.av,c:p.c,f:p.f,t:7};l114MgMsg("✈️ O voo de "+p.nm.split(" ")[0]+" partiu! Agora é recusar o embarque.","bad");l114MgDraw(true)}}});
+ G.p.t-=dt;if(G.p.t<=0){l114MgErr("⌛ O passageiro esperou demais e reclamou");}
+ if(G.time<=0||G.lives<=0)return l114MgEnd();l114MgDraw(false);G.raf=requestAnimationFrame(l114MgFrame)}
+function l114MgNext(){const G=L114MG;G.p=l114MgPax(G);l114MgDraw(true)}
+function l114MgErr(t){const G=L114MG;G.lives--;G.combo=1;l114MgMsg("❌ "+t,"bad");G.el.querySelector(".l114-pax").classList.remove("shk");void G.el.offsetWidth;G.el.querySelector(".l114-pax").classList.add("shk");if(G.lives>0)l114MgNext()}
+function l114MgAns(a){const G=L114MG;if(!G||G.done)return;const p=G.p;
+ if(a==="sus"){if(p.k==="sus"){G.pts+=3*G.combo;G.combo=Math.min(5,G.combo+1);const L=L114();let into="";if(L.cela.length<l114CelCap()){L.cela.push({nm:p.nm,av:p.av,ic:p.cr[0],cr:p.cr[1],sev:p.cr[2],d:S.day});L.td.pr++;into=" · levado à cela"}else into=" · cela cheia, ficou com a PF";l114Ev(`🚔 Portões: ${p.nm} preso com ${p.cr[0]} ${p.cr[1]}.`);l114MgMsg("🚔 Preso: "+p.cr[0]+" "+p.cr[1]+into,"ok");return l114MgNext()}
+  L114().sat=clamp(L114().sat-3,0,100);return l114MgErr("Você prendeu um inocente!")}
+ if(a==="bad"){if(p.k==="bad"){G.pts+=G.combo;G.combo=Math.min(5,G.combo+1);l114MgMsg("✅ Embarque recusado: esse voo não sai daqui","ok");return l114MgNext()}return l114MgErr(p.k==="sus"?"Era carga ilegal: tinha que prender":"O cartão estava certo")}
+ const gi=+a;if(p.k==="ok"&&p.gi===gi){G.pts+=G.combo;G.combo=Math.min(5,G.combo+1);l114MgMsg(`✅ ${p.nm.split(" ")[0]} embarcou no ${G.gates[gi].g}`,"ok");return l114MgNext()}
+ if(p.k==="sus")return l114MgErr("O cão latiu: era para prender");if(p.k==="bad")return l114MgErr("Esse destino não está nos portões");return l114MgErr("Portão errado")}
+function l114MgEnd(){const G=L114MG;if(!G||G.done)return;G.done=true;cancelAnimationFrame(G.raf);const L=L114(),M_=L.mg,v=G.pts*l114MgRate();if(v>0)S.money+=v;if(G.pts>(M_.best||0))M_.best=G.pts;const sb=Math.min(10,Math.floor(G.pts/3));L.sat=clamp(L.sat+sb,0,100);
+ log(`🛫 Portões de embarque: ${G.pts} ponto(s) · +${M(v)}.`);save();const box=G.el.querySelector(".l114-mgbox");box.innerHTML=`<div class="l36-mgend"><span>${G.pts>=25?"🏆":G.pts>=10?"🛫":"🧳"}</span><b>Fim do turno</b><p>${G.pts} ponto(s) · recompensa <strong>${M(v)}</strong> · satisfação +${sb}</p><small>Recorde: ${M_.best} · partidas hoje: ${l114MgLeft()}/3</small><button class="y l114-mgok">Fechar</button></div>`;
+ box.querySelector(".l114-mgok").onclick=()=>{G.el.remove();L114MG=null;R(1)}}
+/* ---------- Delegacia: presos vindos do aeroporto ---------- */
+{const _d=VW.del;VW.del=function(){let h=_d.apply(this,arguments);try{const L=S.l114;let t="cela";try{const L2=L23();t=L2.cop.on?"pol":(L2.dtab||"cela")}catch(e){}
+ if(L&&t==="cela"&&(L.delN||(L.van&&L.van.p)||(L.cela&&L.cela.length))){const vv=L.van;h+=`<div class="card l114-delc"><h2>✈️ Presos vindos do aeroporto</h2><div class="l114-kpi"><div><small>Entregues</small><b>${L.delN||0}</b></div><div><small>Recompensas da PF</small><b>${l20Short(L.delR||0)}</b></div><div><small>Na cela do aeroporto</small><b>${(L.cela||[]).length}</b></div></div>
+ ${vv?`<p class="l114-vin">🚓 Viatura chegando com ${vv.p.length} preso(s) em ${Math.max(0,Math.ceil((vv.dur-(Date.now()-vv.t0))/1000))} s</p>`:""}
+ <div class="l114-cel">${(L.del||[]).slice(0,10).map(p=>`<div><span>${p.av}</span><b>${esc(p.nm)}</b><small>${p.ic} ${esc(p.cr)} · dia ${p.d} · ${M(p.r)}</small></div>`).join("")}</div></div>`}}catch(e){console.error("L114 del",e)}return h}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 114","12/12/2026","Meu Aeroporto: passageiros, Gerente, prisão e Delegacia",`MEU AEROPORTO (novo)
+- Imagem do interior do aeroporto (provisória) com locais para tocar: Check-in, Segurança, Portões, Lojas e Cela.
+- Passageiros ao vivo: entram, passam pelo check-in e pelo Raio-X, esperam na sala de embarque e saem nos voos. Quem chega desembarca e vai para a saída.
+- Contadores do dia: entraram, embarcaram, desembarcaram, fila, sala de embarque e taxas.
+- Satisfação dos passageiros: fila grande, sala cheia e problemas derrubam; lojas e Lounge VIP sobem. Ela muda a sua parte das passagens em até ±20%.
+- Problemas aleatórios: mala extraviada, voo atrasado, passageiro passando mal, criança perdida, bêbado, overbooking, pane na esteira, check-in fora do ar e outros. Cada um tem opções; sem resposta em 90 s, acontece o pior.
+- Botão Chamar Gerente: ele cuida de tudo sozinho (problemas, presos, viatura) e abre balcões extras. Salário por dia.
+- 7 melhorias: Balcões de check-in, Raio-X e segurança, Salas de embarque, Lojas e praça de alimentação, Lounge VIP, Cela da PF e Viatura própria.
+
+PRISÃO NO AEROPORTO
+- O Raio-X às vezes pega passageiros com carga ilegal (cocaína, armas, dólares, animais silvestres, diamantes…).
+- Você pode prender (vai para a cela do aeroporto), liberar ou aceitar propina (30% de chance de escândalo e multa).
+- Chame a viatura para levar os presos à Delegacia: cada preso entregue rende recompensa da Polícia Federal (+30% se você for policial).
+- Presos que ficam mais de 2 dias na cela são soltos pela Justiça.
+- A Delegacia mostra os presos que vieram do aeroporto.
+
+MINIGAME: PORTÕES DE EMBARQUE
+- Mande cada passageiro para o portão certo antes do voo partir, recuse quem perdeu o voo e prenda quem o cão farejador denunciar (vai para a cela de verdade). 3 turnos por dia.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
