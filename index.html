@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v120</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v121</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5267,6 +5267,37 @@ body.l118-on{overflow:hidden}
 .l120-ban b{color:#7dffa8}.l120-ban button{margin-left:auto}
 .l120-tst{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9300;background:#0b1d14ee;border:1px solid #3fd18a;color:#d9ffe9;border-radius:12px;padding:8px 14px;font-weight:800;font-size:13px;box-shadow:0 6px 18px #000a;pointer-events:none;animation:l120t 2.8s ease forwards;white-space:nowrap}
 @keyframes l120t{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+/* ===== LOTE 121: Sueca ===== */
+.su{--cw:min(calc((100vw - 24px)/6.2),84px,calc((100vh - 120px)/8.2));display:flex;flex-direction:column;gap:6px;max-width:760px;margin:0 auto;padding:4px 8px 14px;min-height:100%}
+.su .l118-cd{--cw:inherit}
+.su-hd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:#0007;border-radius:12px;padding:6px 10px}
+.su-sc{text-align:center;line-height:1.05}.su-sc small{display:block;font-size:11px;opacity:.75;letter-spacing:.1em;text-transform:uppercase}.su-sc b{font:900 26px Georgia,serif;color:#ffd23c}.su-sc.op b{color:#ff9d9d}.su-sc em{display:block;font-style:normal;font-size:11.5px;opacity:.85}
+.su-mid{display:flex;flex-direction:column;align-items:center;gap:2px}.su-mid small,.su-mid span{font-size:10px;opacity:.75}
+.su .su-mid .l118-cd{--cw:40px}
+.su-mesa{position:relative;flex:1;min-height:calc(var(--cw)*5);border-radius:50% / 38%;background:radial-gradient(ellipse at 50% 45%,#1f7a4a,#0f4a2c 70%,#0a3520);border:6px solid #5a3414;box-shadow:inset 0 0 30px #000a,0 6px 18px #000a}
+.su-seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2}
+.su-seat.s2{top:6px;left:50%;transform:translateX(-50%)}.su-seat.s3{left:6px;top:50%;transform:translateY(-50%)}.su-seat.s1{right:6px;top:50%;transform:translateY(-50%)}
+.su-who{display:flex;align-items:center;gap:4px;background:#000a;border-radius:12px;padding:2px 8px;font-size:11.5px;white-space:nowrap;border:1px solid #ffffff22}
+.su-who span{font-size:15px}.su-who i{font-style:normal;font-size:9.5px;background:#ffd23c;color:#222;border-radius:6px;padding:0 4px;font-weight:800}
+.su-seat.pa .su-who{border-color:#7dffa8aa}.su-seat.on .su-who{background:#ffd23c;color:#222;box-shadow:0 0 12px #ffd23c}
+.su-backs{display:flex}.su-backs u{display:block;width:14px;height:20px;border-radius:2px;background:repeating-linear-gradient(45deg,#8b1424 0 3px,#650d1a 3px 6px);border:1px solid #f4efe1;margin-left:-7px}.su-backs u:first-child{margin-left:0}
+.su-seat.s1 .su-backs,.su-seat.s3 .su-backs{max-width:70px;flex-wrap:wrap;row-gap:2px}
+.su-trick{position:absolute;left:50%;top:50%;width:calc(var(--cw)*3.5);height:calc(var(--cw)*3.25);transform:translate(-50%,-50%)}
+.su-t{position:absolute}.su-t .l118-cd{box-shadow:0 4px 10px #000b}
+.su-t.t0{bottom:0;left:50%;transform:translateX(-50%)}.su-t.t2{top:0;left:50%;transform:translateX(-50%)}.su-t.t1{right:-4px;top:50%;transform:translateY(-50%) rotate(6deg)}.su-t.t3{left:-4px;top:50%;transform:translateY(-50%) rotate(-6deg)}
+.su-t .in{animation:suin .25s ease-out}.su-t .win{outline:3px solid #ffd23c;box-shadow:0 0 18px #ffd23c}
+@keyframes suin{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+.su-endh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:#000d;border:2px solid #ffd23c;border-radius:14px;padding:12px 20px;text-align:center;display:flex;flex-direction:column;gap:3px;animation:suin .3s}
+.su-endh b{font-size:18px;color:#ffd23c}.su-endh span{font-size:15px;font-weight:800}.su-endh small{opacity:.85}
+.su-log{position:absolute;left:10px;bottom:8px;max-width:44%;font-size:10.5px;line-height:1.3;opacity:.85;pointer-events:none}.su-log div+div{opacity:.6}
+.su-msg{text-align:center;font-size:13px;min-height:18px;color:#ffe9a8}.su-msg.my{font-weight:800}
+.su-hand{display:flex;justify-content:center;padding:6px 4px 4px}
+.su-hand .l118-cd{margin-left:calc(var(--cw)*-.42);transition:transform .12s}.su-hand .l118-cd:first-child{margin-left:0}
+.su-hand .pl{cursor:pointer}.su-hand .pl:hover,.su-hand .pl:active{transform:translateY(-10px)}.su-hand .no{filter:brightness(.55)}
+.su-hand .pl{box-shadow:0 0 0 2px #ffd23c99,0 2px 6px #000a}
+.su .tf::after{content:"★";position:absolute;right:4%;top:3%;font-size:calc(var(--cw)*.2);color:#d4a017}
+@media (min-width:900px){.su{--cw:min(84px,calc((100vh - 130px)/7.6))}.su-hand .l118-cd{margin-left:calc(var(--cw)*-.25)}.su-log{font-size:12px}}
+.su{overflow-x:hidden;box-sizing:border-box;width:100%}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -21153,7 +21184,7 @@ const L118={el:null,g:"",tm:[],ask:null};
 const L118_SUBS={pac:"carta",bur:"carta",mag:"tab",peb:"bar"};
 const L118_G={};
 const l118M=v=>M(v);
-function l118S(){if(!S.l118||typeof S.l118!=="object")S.l118={};const Q=S.l118;Q.st=Q.st||{};["pac","bur","mag","peb","tru"].forEach(g=>{Q.st[g]=Q.st[g]||{j:0,w:0,b:0,lu:0}});return Q}
+function l118S(){if(!S.l118||typeof S.l118!=="object")S.l118={};const Q=S.l118;Q.st=Q.st||{};["pac","bur","mag","peb","tru","sue"].forEach(g=>{Q.st[g]=Q.st[g]||{j:0,w:0,b:0,lu:0}});return Q}
 const L118_SU=["♠","♥","♦","♣"],L118_RK=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 function l118Card(c,cls,attrs){const s=Math.floor(c%52/13),r=c%13,red=s===1||s===2;return `<div class="l118-cd${red?" r":""}${r>=10?" fc":""} ${cls||""}" ${attrs||""}><i>${L118_RK[r]}<u>${L118_SU[s]}</u></i><b>${r>=10?L118_RK[r]:L118_SU[s]}</b><s>${L118_SU[s]}</s></div>`}
 function l118Back(cls,attrs){return `<div class="l118-cd bk ${cls||""}" ${attrs||""}></div>`}
@@ -21664,7 +21695,7 @@ function l118Launch(g){const Q=l118S();if(Q[g]&&Q[g].done)Q[g]=null;l118Open(g);
 {const _c=A.casSub;A.casSub=function(k){const r=_c.apply(this,arguments);if(L118_SUBS[L85C.open]){const g=L85C.open;L85C.open="";l118Launch(g)}return r}}
 {const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{const s=l85CasSub();if(L118_SUBS[s]){const Q=l118S(),st=Q.st[s],gm=Q[s],on=gm&&!gm.done&&(s!=="peb");
   h=h.replace("🪑 Sentar à mesa",on?"▶ Continuar partida":"🪑 Sentar à mesa");
-  h+=`<div class="card l118-lob"><div><b>${L118_G[s].ic} ${L118_G[s].nm}</b><small>${{pac:"Arraste as cartas do Ás ao Rei: 15% a 20% da aposta por carta. Rodar o monte é pago.",bur:"Baixe sequências, feche canastras e bata antes do computador.",mag:"Compre bairros, construa e use Esquemas contra 2 rivais.",peb:"Arraste para mover as varas e toque para chutar.",tru:"Truco paulista contra o computador: peça TRUCO e blefe!"}[s]}</small></div><div class="l118-lst"><span>🎮 ${st.j}</span><span>🏆 ${st.w}</span><span class="${st.lu>=0?"gd":"bd"}">${st.lu>=0?"+":"−"}${M(Math.abs(st.lu))}</span></div></div>`}}catch(e){console.error("L118 cas",e)}return h}}
+  h+=`<div class="card l118-lob"><div><b>${L118_G[s].ic} ${L118_G[s].nm}</b><small>${{pac:"Arraste as cartas do Ás ao Rei: 15% a 20% da aposta por carta. Rodar o monte é pago.",bur:"Baixe sequências, feche canastras e bata antes do computador.",mag:"Compre bairros, construa e use Esquemas contra 2 rivais.",peb:"Arraste para mover as varas e toque para chutar.",tru:"Truco paulista contra o computador: peça TRUCO e blefe!",sue:"Sueca em dupla: você e seu parceiro contra 2 rivais. Faça mais de 60 pontos!"}[s]}</small></div><div class="l118-lst"><span>🎮 ${st.j}</span><span>🏆 ${st.w}</span><span class="${st.lu>=0?"gd":"bd"}">${st.lu>=0?"+":"−"}${M(Math.abs(st.lu))}</span></div></div>`}}catch(e){console.error("L118 cas",e)}return h}}
 /* pebolim abandonado (recarregou a página no meio): a aposta é perdida */
 try{const P=S.l118&&S.l118.peb;if(P&&!P.done){P.done=1;P.res="lose";P.got=0;const st=l118S().st.peb;st.j++;st.lu-=P.bet}}catch(e){}
 
@@ -21892,6 +21923,92 @@ CASSINO › CARTAS › PACIÊNCIA (revisada)
 - Modo Virar 1 (15% da aposta por carta, 52 cartas = 7,8×) ou Virar 3 (20% por carta, 52 = 10,4×).
 - Voltas do monte sem limite, mas pagas: 1ª volta 10% da aposta, 2ª 20%, 3ª 30%…
 - Cartas maiores no PC.`])}catch(e){}
+
+/* ===== LOTE 121 (2026-12-12): Cassino › Cartas › Sueca (você e um parceiro contra 2 rivais) ===== */
+const SU_POW={0:9,6:8,12:7,10:6,11:5,5:4,4:3,3:2,2:1,1:0},SU_PT={0:11,6:10,12:4,10:3,11:2},SU_RANKS=[0,1,2,3,4,5,6,10,11,12],SU_WIN=4;
+const SU_NM=["Você","Tonho","Lúcia","Rita"],SU_IC=["🧑","🤠","🤝","💃"];
+const suS=c=>Math.floor(c/13),suR=c=>c%13,suPow=c=>SU_POW[suR(c)],suPt=c=>SU_PT[suR(c)]||0;
+function suG(){return l118S().sue||null}
+function suNew(bet){return {bet,jg:[0,0],dealer:ri(0,3),H:null,done:0,ev:["Começou! A primeira dupla a fazer 4 jogos vence."]}}
+function suSort(h,tsu){const so=s=>s===tsu?9:[0,1,3,2][s];return h.sort((a,b)=>so(suS(a))-so(suS(b))||suPow(b)-suPow(a))}
+function suDeal(T){T.dealer=(T.dealer+1)%4;const d=[];for(let s=0;s<4;s++)SU_RANKS.forEach(r=>d.push(s*13+r));l118Shuf(d);
+ const h=[0,1,2,3].map(i=>d.slice(i*10,i*10+10));const tr=h[T.dealer][9],tsu=suS(tr);h.forEach(x=>suSort(x,tsu));
+ const lead=(T.dealer+1)%4;T.H={h,trunfo:tr,tsu,tb:[],lead,turn:lead,pts:[0,0],vaz:[0,0],played:[],last:null,end:null,flash:null};
+ T.ev.unshift(`${SU_NM[T.dealer]} deu as cartas. Trunfo: ${L118_SU[tsu]} (${L118_RK[suR(tr)]}${L118_SU[tsu]}).`);T.ev=T.ev.slice(0,5)}
+function suBeats(H,c,b){return (suS(c)===suS(b)&&suPow(c)>suPow(b))||(suS(c)===H.tsu&&suS(b)!==H.tsu)}
+function suBest(H){let b=H.tb[0];H.tb.forEach(x=>{if(suBeats(H,x.c,b.c))b=x});return b}
+function suLegal(H,p){const h=H.h[p];if(!H.tb.length)return h.slice();const ls=suS(H.tb[0].c),f=h.filter(c=>suS(c)===ls);return f.length?f:h.slice()}
+function suPlay(T,p,c){const H=T.H;if(!H||H.end||H.turn!==p||H.tb.length>=4)return;if(!suLegal(H,p).includes(c))return;H.h[p].splice(H.h[p].indexOf(c),1);H.tb.push({p,c});H.played.push(c);
+ if(H.tb.length<4){H.turn=(p+1)%4;suRender();suCpuMaybe();return}
+ H.flash=suBest(H).p;H.turn=-1;suRender();l118Later(()=>suCollect(suG()),1250)}
+function suCollect(T){if(!T||T.done)return;const H=T.H;if(!H||H.tb.length<4||H.end)return;const w=suBest(H).p,pt=H.tb.reduce((a,x)=>a+suPt(x.c),0);
+ H.pts[w%2]+=pt;H.vaz[w%2]++;H.last={w,pt,tb:H.tb.slice()};H.tb=[];H.flash=null;
+ if(pt>=10)T.ev.unshift(`${SU_IC[w]} ${SU_NM[w]} levou uma vaza de ${pt} pontos.`),T.ev=T.ev.slice(0,5);
+ if(!H.h.some(x=>x.length))return suEndHand(T);H.lead=H.turn=w;suRender();suCpuMaybe()}
+function suEndHand(T){const H=T.H,[a,b]=H.pts;let w=-1,gp=0;if(a>60){w=0;gp=a===120?4:a>=91?2:1}else if(b>60){w=1;gp=b===120?4:b>=91?2:1}
+ H.end={w,gp};if(w>=0)T.jg[w]+=gp;
+ T.ev.unshift(w<0?"60 a 60: empate, ninguém marca.":`${w?"Os rivais":"Vocês"} fizeram ${H.pts[w]} pontos${gp===4?" (bandeira!)":gp===2?" (mais de 90)":""}: +${gp} jogo${gp>1?"s":""}.`);T.ev=T.ev.slice(0,5);
+ if(w>=0&&T.jg[w]>=SU_WIN){T.done=1;const win=w===0,g=win?Math.round(T.bet*1.9):0;if(g)S.money+=g;T.res=win?"win":"lose";T.got=g;l118Fin("sue",T.res,0,g,T.bet);suRender();return}
+ suRender();l118Later(()=>{const t=suG();if(t&&!t.done&&t.H===H){suDeal(t);suRender();suCpuMaybe()}},2600)}
+/* ---- computador ---- */
+function suCpuCard(T,p){const H=T.H,L=suLegal(H,p),team=p%2,ts=H.tsu,isT=c=>suS(c)===ts;
+ const low=arr=>arr.slice().sort((x,y)=>(isT(x)-isT(y))||(suPt(x)-suPt(y))||(suPow(x)-suPow(y)))[0];
+ const gone=c=>H.played.includes(c);
+ if(!H.tb.length){
+  const ace=L.find(c=>suR(c)===0&&!isT(c));if(ace)return ace;
+  const sete=L.find(c=>suR(c)===6&&!isT(c)&&gone(suS(c)*13));if(sete)return sete;
+  const tr=L.filter(isT);if(tr.length>=4&&H.played.length<20){const top=tr.slice().sort((x,y)=>suPow(y)-suPow(x))[0];if(suPow(top)>=8)return top}
+  const zero=L.filter(c=>!isT(c)&&!suPt(c));if(zero.length)return low(zero);return low(L)}
+ const best=suBest(H),pw=best.p%2===team,last=H.tb.length===3,pts=H.tb.reduce((a,x)=>a+suPt(x.c),0);
+ const win=L.filter(c=>suBeats(H,c,best.c));
+ if(pw){const safe=last||(suPow(best.c)>=8&&!isT(best.c)&&H.tb.length===2)||(isT(best.c)&&suPow(best.c)>=7);
+  if(safe){const give=L.filter(c=>!isT(c)||suS(H.tb[0].c)===ts).sort((x,y)=>suPt(y)-suPt(x));const g=give.find(c=>suR(c)!==0||last)||give[0];if(g&&suPt(g))return g}
+  return low(L)}
+ if(win.length&&(pts>=2||last||Math.random()<.55)){const ch=win.slice().sort((x,y)=>(isT(x)-isT(y))||(suPow(x)-suPow(y)));
+  if(last)return ch[0];const nonT=ch.filter(c=>!isT(c));return nonT.length?nonT[nonT.length-1]:ch[0]}
+ return low(L)}
+function suCpuMaybe(){const T=suG();if(!T||T.done||!T.H||T.H.end)return;const H=T.H;if(H.turn<=0||H.tb.length>=4)return;
+ l118Later(()=>{const t=suG();if(!t||t.H!==H||H.end||H.turn<=0)return;suPlay(t,H.turn,suCpuCard(t,H.turn))},780)}
+/* ---- desenho ---- */
+function suSeat(H,T,p){const n=H.h[p].length,on=H.turn===p&&!H.end;return `<div class="su-seat s${p}${on?" on":""}${p===2?" pa":""}"><div class="su-who"><span>${SU_IC[p]}</span><b>${SU_NM[p]}${p===2?" · parceira":""}</b>${T.dealer===p?'<i>dá</i>':""}</div><div class="su-backs">${Array.from({length:n},()=>'<u></u>').join("")}</div></div>`}
+function suRender(){const b=l118Body(),T=suG();if(!b)return;if(!T||!T.H)return l118Intro("sue",SU_RULES);const H=T.H,my=H.turn===0&&!H.end&&!T.done;
+ const L=my?suLegal(H,0):[];
+ const trick=[0,1,2,3].map(p=>{const x=H.tb.find(y=>y.p===p);return `<div class="su-t t${p}">${x?l118Card(x.c,"in"+(H.flash===p?" win":"")):""}</div>`}).join("");
+ const hand=H.h[0].map(c=>{const ok=L.includes(c);return l118Card(c,(my?ok?"pl":"no":"")+(suS(c)===H.tsu?" tf":""),my&&ok?`data-k="play" data-p="${c}"`:"")}).join("");
+ const msg=H.end?(H.end.w<0?"<b>Empate 60 a 60</b>":`<b>${H.end.w?"Os rivais":"Vocês"} ganharam a mão · +${H.end.gp}</b>`):H.flash!=null?`${SU_IC[H.flash]} ${SU_NM[H.flash]} leva a vaza`:my?(H.tb.length&&L.length<H.h[0].length?`Sua vez: jogue ${L118_SU[suS(H.tb[0].c)]} (precisa seguir o naipe).`:H.tb.length?`Sua vez: você não tem ${L118_SU[suS(H.tb[0].c)]}, pode cortar com trunfo ou descartar.`:"Sua vez: você começa a vaza."):`Vez de ${SU_NM[H.turn]||"…"}…`;
+ b.innerHTML=`<div class="su"><div class="su-hd"><div class="su-sc me"><small>Nós</small><b>${T.jg[0]}</b><em>${H.pts[0]} pts</em></div><div class="su-mid"><small>Trunfo</small>${l118Card(H.trunfo,"tf")}<span>até ${SU_WIN} jogos</span></div><div class="su-sc op"><small>Eles</small><b>${T.jg[1]}</b><em>${H.pts[1]} pts</em></div></div>
+ <div class="su-mesa">${suSeat(H,T,2)}${suSeat(H,T,3)}${suSeat(H,T,1)}<div class="su-trick">${trick}</div>
+ ${H.end?`<div class="su-endh"><b>${H.end.w<0?"🤝 Empate":H.end.w?"😬 Mão dos rivais":"🎉 Mão de vocês"}</b><span>Nós ${H.pts[0]} × ${H.pts[1]} Eles</span><small>${H.end.w<0?"Ninguém marca.":`+${H.end.gp} jogo${H.end.gp>1?"s":""}`}</small></div>`:""}
+ <div class="su-log">${T.ev.slice(0,3).map(t=>`<div>${esc(t)}</div>`).join("")}</div></div>
+ <div class="su-msg${my?" my":""}">${msg}</div><div class="su-hand">${hand}</div></div>
+ ${T.done?l118EndBox(T.res==="win"?"🏆":"😞",T.res==="win"?"Vocês ganharam a Sueca!":"Os rivais ganharam",`Jogos: Nós ${T.jg[0]} × ${T.jg[1]} Eles.<br>${T.got?`Você recebeu <b>${M(T.got)}</b>.`:`Você perdeu ${M(T.bet)}.`}`,T.res):""}`}
+const SU_RULES=`<p><b>Sueca</b>: você e sua parceira <b>Lúcia</b> (à sua frente) contra Tonho e Rita. A primeira dupla a fazer <b>${SU_WIN} jogos</b> leva <b>1,9×</b> a aposta.</p>
+<ul><li>Baralho de 40 cartas (sem 8, 9 e 10), 10 cartas para cada um. A última carta de quem dá define o <b>trunfo</b>.</li>
+<li>Força em cada naipe: <b>Ás · 7 · Rei · Valete · Dama</b> · 6 · 5 · 4 · 3 · 2. Pontos: Ás 11, 7 (bisca) 10, Rei 4, Valete 3, Dama 2. Total da mão: 120.</li>
+<li>É obrigatório seguir o naipe da primeira carta. Sem o naipe, você pode <b>cortar com trunfo</b> ou descartar. Leva a vaza a carta mais alta do naipe pedido ou o trunfo mais alto.</li>
+<li>Mais de 60 pontos ganha a mão: 61–90 = 1 jogo, 91–119 = 2 jogos, 120 = 4 jogos (bandeira). 60 a 60 é empate.</li>
+<li>Dica: quando a parceira está ganhando a vaza, jogue cartas de pontos (carregar).</li></ul><p class="l118-camp">🏆 No campeonato: vitória 3 pontos.</p>`;
+L118_G.sue={ic:"🂫",nm:"Sueca",sub:"CASSINO · CARTAS",render:suRender,
+ click(k,p){const T=suG();
+  if(k==="go"){if(T&&!T.done)return suRender();const bet=l15Bet();if(!pay(bet))return;const t=suNew(bet);l118S().sue=t;suDeal(t);try{R(1)}catch(_){}suRender();suCpuMaybe();return}
+  if(k==="again"){l118S().sue=null;return suRender()}
+  if(!T||T.done||!T.H||T.H.end)return;
+  if(k==="play"){suPlay(T,0,+p);save();return}},
+ leave(){return true}};
+function suResume(){const T=suG();if(!T||T.done||!T.H)return;const H=T.H;
+ if(H.end){l118Later(()=>{const t=suG();if(t&&!t.done&&t.H===H){suDeal(t);suRender();suCpuMaybe()}},900);return}
+ if(H.tb.length>=4){l118Later(()=>suCollect(suG()),700);return}suCpuMaybe()}
+/* ligação com o Cassino, Campeonato e Copa online */
+try{L118_SUBS.sue="carta";CAS_SUBS.carta.push(["sue","🂫","Sueca"]);CAS_CATS.forEach(c=>{if(c[0]==="carta")c[3]="21 · Poker · Paciência · Buraco · Truco · Sueca"});L85_TB.sue=["🂫","Sueca","Em dupla · 4 jogadores · trunfo"];L118_VIEWS.sue=()=>`<div class="card l15-game l118-gv"><h2>🂫 Sueca</h2></div>`;
+ const i=L22_GAMES.findIndex(x=>x[0]==="tru");L22_GAMES.splice(i>=0?i+1:4,0,["sue","🂫","Sueca","carta"])}catch(e){console.error("L121 sueca",e)}
+try{L120_NM.sue=["🂫","Sueca"]}catch(e){}
+{const _l=l118Launch;l118Launch=function(g){const r=_l.apply(this,arguments);if(g==="sue")suResume();return r}}
+try{L81_LOG.unshift(["Lote 121","12/12/2026","Sueca no Cassino",`CASSINO › CARTAS › SUECA (novo)
+- Sueca em dupla: você e a parceira Lúcia contra Tonho e Rita (computador), em tela cheia com mesa de 4 lugares.
+- Baralho de 40 cartas, 10 para cada um, trunfo pela última carta de quem dá. Obrigatório seguir o naipe; sem ele, pode cortar com trunfo.
+- Força: Ás, 7, Rei, Valete, Dama, 6 a 2. Pontos: Ás 11, 7 10, Rei 4, Valete 3, Dama 2 (120 por mão).
+- Mais de 60 pontos ganha a mão (1 jogo), 91 ou mais vale 2, os 120 (bandeira) valem 4. A primeira dupla a fazer 4 jogos leva 1,9× a aposta.
+- A Sueca também conta nos Campeonatos do Cassino e na Copa Online.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
