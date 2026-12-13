@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v122</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v123</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -22154,6 +22154,25 @@ try{L81_LOG.unshift(["Lote 122","13/12/2026","Copa ao vivo do Cassino",`CASSINO 
 - Cada jogada tem 40 s. Se o adversário sumir, a jogada dele é feita sozinha; na 3ª vez você vence por ausência. Dá para desistir.
 - Faixa no Cassino avisa quando sua partida está esperando. Admin: Começar agora.
 - A copa por pontos do Lote 120 foi trocada pela copa ao vivo. Próximos lotes trazem mais jogos ao vivo.`])}catch(e){}
+
+/* ===== LOTE 123 (2026-12-13): jogadas do adversário mais calmas no celular · Blackjack: banca joga carta por carta ===== */
+const L123_K=()=>window.innerWidth<900?1.5:1.2;
+/* Blackjack: a banca vira a carta escondida e compra uma carta de cada vez, sem travar a tela por 3 s */
+const L123_BJ={flip:900,step:1000,end:700};
+A.stand=function(){const g=S.bj;if(!g||g.done)return;if(L38_CAS.bj)return;g.m="🃏 A banca vira a carta escondida…";
+ const go=(fn,ms)=>{L38_CAS.bj=setTimeout(()=>{try{fn()}catch(e){console.error(e);L38_CAS.bj=0}},ms)};
+ const fin=()=>{L38_CAS.bj=0;const p=tot(g.p),d=tot(g.d);end(d>21||p>d?(p==21&&g.p.length==2?2.5:2):p==d?1:0);try{R(1);save()}catch(e){}};
+ const step=()=>{if(S.bj!==g||g.done){L38_CAS.bj=0;return}
+  if(tot(g.d)<17){g.d.push(ri(1,13));const t=tot(g.d);g.m=t>21?`🃏 A banca comprou e estourou (${t})!`:`🃏 A banca comprou: ${t}.`;try{R(1)}catch(e){}go(step,tot(g.d)<17?L123_BJ.step:L123_BJ.end);return}
+  fin()};
+ L38_CAS.bj=1;try{R(1)}catch(e){}
+ go(()=>{g.m=`🃏 A banca tem ${tot(g.d)}.`;try{R(1)}catch(e){}go(step,L123_BJ.step)},L123_BJ.flip)};
+/* jogos de carta em tela cheia (Buraco, Truco, Sueca, Magnata): o computador espera mais antes de jogar no celular */
+{const _l=l118Later;l118Later=function(fn,ms){return _l(fn,ms>=300?Math.round(ms*L123_K()):ms)}}
+/* Poker: a banca decide em 3 s, igual antes; mensagens de espera iguais */
+try{L81_LOG.unshift(["Lote 123","13/12/2026","Adversário mais calmo nos jogos de carta",`CASSINO › CARTAS
+- Blackjack: a banca não trava mais a mesa por 3 segundos e vira tudo de uma vez. Agora ela vira a carta escondida e compra uma carta de cada vez, com a soma aparecendo a cada carta.
+- Buraco, Truco e Sueca: no celular o computador espera mais antes de cada jogada (cerca de 1,5×), para dar tempo de ver o que ele jogou. No PC, cerca de 1,2×.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
