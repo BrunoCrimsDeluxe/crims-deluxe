@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v123</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v124</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5314,6 +5314,8 @@ body.l118-on{overflow:hidden}
 .l122-nxh{display:flex;gap:10px;align-items:center}.l122-nxh>span{font-size:30px}.l122-nxh small{display:block;font-size:10.5px;letter-spacing:.1em;color:#e6c27a}.l122-nxh b{display:block;font-size:15px}.l122-nxh em{font-style:normal;font-size:12px;opacity:.85}
 .l122-ins{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.l122-ins span{background:#ffffff12;border-radius:9px;padding:3px 8px;font-size:12px}.l122-ins span.me{background:#ffd23c33;border:1px solid #ffd23c88}
 .l122-ban.hot{border-color:#ff6a6a;background:linear-gradient(90deg,#4a0d0d,#2a0808)}
+.l124-now{display:flex;flex-direction:column;gap:3px;font-size:13px;background:#0005;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.l124-bt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.l124-bt button{font-weight:700}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -22173,6 +22175,59 @@ A.stand=function(){const g=S.bj;if(!g||g.done)return;if(L38_CAS.bj)return;g.m="�
 try{L81_LOG.unshift(["Lote 123","13/12/2026","Adversário mais calmo nos jogos de carta",`CASSINO › CARTAS
 - Blackjack: a banca não trava mais a mesa por 3 segundos e vira tudo de uma vez. Agora ela vira a carta escondida e compra uma carta de cada vez, com a soma aparecendo a cada carta.
 - Buraco, Truco e Sueca: no celular o computador espera mais antes de cada jogada (cerca de 1,5×), para dar tempo de ver o que ele jogou. No PC, cerca de 1,2×.`])}catch(e){}
+
+/* ===== LOTE 124 (2026-12-13): guerras contam para General (Major/Coronel, guerra própria e guerra mundial online) · Admin: cargo público ou militar no jogador ===== */
+/* ---------- 1. Guerras para virar General ----------
+   Antes: o Lote 26 zerava a participação de quem não é o Presidente, então nenhuma guerra contava para Major/Coronel,
+   e a guerra mundial online não contava nada. Agora: Major ou Coronel que participa (envia tropas, discursa, plano, logística…)
+   ou que começou a guerra conta 1 guerra; na guerra mundial online, quem foi convocado conta 1 guerra quando ela termina. */
+function l124Rk(){try{return L23().mil.rank||0}catch(e){return 0}}
+function l124Count(txt){const J=L23().mil;J.wars=(J.wars||0)+1;log(`🎖️ ${txt}: ${J.wars} guerra(s) na carreira militar.`);try{l23Xp("mil",0)}catch(e){}return J.wars}
+{const _wa=l24WarAfter;l24WarAfter=function(win,me){const W=L23().war,rk=l124Rk(),gw=!!W.gw,mine=!!W.mine,part=!!(W.part||(W.eff||0)>0);
+ if(gw){/* espelho local da guerra mundial: a contagem é feita quando a guerra online termina */const p=W.part,ef=W.eff;W.part=0;W.eff=0;const r=_wa.call(this,false,false);W.part=p;W.eff=ef;try{if(W.final)W.final.txt=W.final.txt.replace(/ (Você não participou desta guerra\.|Só o Presidente conta guerras para virar General\.|Conta para General \(\d\/2\)\.)/," A guerra mundial conta para General quando termina online.")}catch(e){}return r}
+ if(me)return _wa.apply(this,arguments);
+ const r=_wa.call(this,false,false);
+ try{if(rk>=6&&(part||mine)){const n=rk<8?l124Count("Guerra contabilizada"):(L23().mil.wars||0);if(W.final)W.final.txt=W.final.txt.replace(/ (Você não participou desta guerra\.|Só o Presidente conta guerras para virar General\.)/,rk<8?` Conta para General (${Math.min(2,n)}/2).`:" ")}
+  else if(W.final&&rk<6)W.final.txt=W.final.txt.replace(" Só o Presidente conta guerras para virar General."," Guerras contam para General a partir de Major.")}catch(e){console.error("L124 guerra",e)}
+ return r}}
+/* quem começa a guerra (Presidente, Major, Coronel, General) fica marcado como participante */
+["l23WarBuy","l38WarGo"].forEach(k=>{const _f=A[k];if(typeof _f!=="function")return;A[k]=async function(){const was=l23War();const r=await _f.apply(this,arguments);try{if(!was&&l23War()){const W=L23().war;if(!W.gw){W.mine=1;W.part=1}}}catch(e){}return r}});
+/* guerra mundial online: conta quando termina (vitória ou derrota), para quem foi convocado */
+{const _s=l85GwSync;l85GwSync=async function(){const Z=L85().gw,id0=Z.id,p0=!!Z.paid;const r=await _s.apply(this,arguments);
+ try{if(Z.id&&Z.id===id0&&!p0&&Z.paid&&Z.conv&&!Z.cnt){Z.cnt=1;const rk=l124Rk();if(rk>=6&&rk<8){const n=l124Count("Guerra mundial online contabilizada");l23Queue("🎖️","GUERRA CONTA PARA GENERAL",`Você participou da guerra mundial online como ${L23_MIL[rk][0]}. Guerras na carreira: ${Math.min(2,n)}/2${n>=2?" — já pode virar General com o XP necessário!":""}.`,"win")}save()}}catch(e){console.error("L124 gw",e)}return r}}
+/* ---------- 2. Admin › Contas dos jogadores: dar cargo público ou militar ---------- */
+const L124_POL={pres:["👑","Presidente"],dep:["🏛️","Deputado"],sen:["🏛️","Senador"]};
+const L124={u:null,pol:null,t:0};
+async function l124PolLoad(u){const s=await l43Tok().catch(()=>null);if(!s)return;try{let c=null;try{c=await l43Fetch("/rest/v1/rpc/el_ciclo",{m:"POST",tok:s.at,b:{}})}catch(e){}
+ const r=await l43Fetch("/rest/v1/el_mand?select=cargo,ciclo&user_id=eq."+u+"&order=ciclo.desc&limit=4",{tok:s.at})||[];const cur=r.filter(x=>c==null||+x.ciclo===+c);L124.u=u;L124.pol=cur.map(x=>x.cargo);L124.t=Date.now();if(L49.sel===u)R(1)}catch(e){L124.u=u;L124.pol=[];L124.t=Date.now()}}
+A.l124Cargo=async function(p){if(!l49Adm())return toast("🔒 Área administrativa bloqueada.");const [u,k]=String(p).split("|"),o=L49.save&&L49.save.o;if(!u||!k)return;
+ const nome={pres:"Presidente",dep:"Deputado",sen:"Senador",nada:"sem cargo político",maj:"Major",cor:"Coronel",gen:"General",del:"Delegado",mil0:"sem patente militar",cop0:"sem patente policial"}[k];
+ if(!await uiConfirm(`Colocar ${l49Name(u)} como ${nome}? Vale na hora.`))return;const s=await l43Tok().catch(()=>null);if(!s)return;
+ try{if(L124_POL[k]||k==="nada"){await l43Fetch("/rest/v1/rpc/admin_cargo",{m:"POST",tok:s.at,b:{p_uid:u,p_cargo:k}});try{await l47GovLoad()}catch(e){}try{await l47Load(true)}catch(e){}toast("✅ Feito na hora: "+nome+".");log(`🛡️ Admin: ${l49Name(u)} agora é ${nome}.`);await l124PolLoad(u);return}
+  const job=k==="del"||k==="cop0"?"cop":"mil",T=job==="cop"?L23_COP:L23_MIL,i={maj:6,cor:7,gen:8,del:7,mil0:0,cop0:0}[k],cur=o&&o.l23&&o.l23[job]&&typeof o.l23[job]==="object"?o.l23[job]:null;
+  const val={rank:i,xp:T[i][2]};if(job==="mil")val.wars=k==="gen"?Math.max(2,cur&&cur.wars||0):(cur&&cur.wars||0);
+  const send=(path,v)=>l43Fetch("/rest/v1/adm_cmd",{m:"POST",tok:s.at,h:{"Prefer":"return=minimal"},b:{alvo:u,op:"set",path,v}});
+  if(cur){for(const [kk,vv] of Object.entries(val))await send(`l23.${job}.${kk}`,vv)}else if(o&&o.l23&&typeof o.l23==="object")await send(`l23.${job}`,Object.assign({},val));else await send("l23",{[job]:Object.assign({},val)});
+  toast("✅ Feito na hora: "+nome+".");log(`🛡️ Admin: ${l49Name(u)} agora é ${nome}.`);if(s.uid===u){L53_T=0;try{await l49Cmds()}catch(e){}}await l49LoadOne(u)}
+ catch(e){toast("⚠️ "+(/row-level|42501|permission|administrador/i.test(String(e.message))?"O servidor não reconhece esta conta como administrador.":String(e.message||"Erro")))}};
+function l124Card(u){const o=L49.save&&L49.save.o;if(!o)return "";if(L124.u!==u||Date.now()-L124.t>20000){L124.u=u;L124.t=Date.now();setTimeout(()=>l124PolLoad(u),0)}
+ const mil=o.l23&&o.l23.mil||{},cop=o.l23&&o.l23.cop||{},mr=L23_MIL[mil.rank||0]||L23_MIL[0],cr=L23_COP[cop.rank||0]||L23_COP[0],pol=L124.u===u&&L124.pol?L124.pol:null;
+ const polTxt=pol==null?"carregando…":pol.length?pol.map(c=>(L124_POL[c]||["🏛️",c]).join(" ")).join(", "):"nenhum";
+ const b=(k,t,cls)=>B(t,"l124Cargo",u+"|"+k,cls||"s2");
+ return `<div class="card l124"><h2>🎖️ Cargo público ou militar</h2><div class="l124-now"><span>🏛️ Política: <b>${esc(polTxt)}</b></span><span>${mr[1]} Militar: <b>${esc(mr[0])}</b> · ${f(mil.wars||0)} guerra(s)</span><span>${cr[1]} Polícia: <b>${(cop.xp||0)>0||(cop.rank||0)>0?esc(cr[0]):"—"}</b></span></div>
+ <small class="rpg-hint">Política (jogadores reais, mandato atual):</small><div class="l124-bt">${b("pres","👑 Presidente","y")}${b("dep","🏛️ Deputado")}${b("sen","🏛️ Senador")}${b("nada","✖ Tirar cargo político")}</div>
+ <small class="rpg-hint">Militar (Pentágono):</small><div class="l124-bt">${b("maj","🌟 Major")}${b("cor","🌟🌟 Coronel")}${b("gen","🏅 General","y")}${b("mil0","✖ Recruta")}</div>
+ <small class="rpg-hint">Polícia:</small><div class="l124-bt">${b("del","🏅 Delegado","y")}${b("cop0","✖ Cabo")}</div>
+ <p class="rpg-hint">Vale na hora, direto no servidor. O cargo político entra no mandato atual (o ocupante anterior da cadeira de Presidente sai). Patente: o XP vai para o mínimo da patente; General já conta as 2 guerras.</p></div>`}
+{const _d=l49Det;l49Det=function(u){let h=_d.apply(this,arguments);try{if(L49.save){const c=l124Card(u),k=C("🛡️ Ordens para esta conta","").slice(0,18),i=h.lastIndexOf('<div class="card');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){console.error("L124 adm",e)}return h}}
+try{L81_LOG.unshift(["Lote 124","13/12/2026","Guerras contam para General · Admin dá cargos",`PENTÁGONO › CARREIRA MILITAR
+- Corrigido: guerras de quem não era o Presidente não contavam para virar General (a participação era zerada no fim da guerra).
+- Agora, sendo Major ou Coronel, a guerra conta se você participou (tropas, discurso, plano, logística, conselho) ou se foi você quem começou a guerra.
+- Guerra mundial online: quem foi convocado (militar é convocado sozinho) e é Major ou Coronel ganha 1 guerra na carreira quando ela termina, com aviso na tela.
+- Para virar General continuam valendo 2 guerras + o XP da patente.
+
+SISTEMA › ADMIN › CONTAS DOS JOGADORES
+- Novo quadro "Cargo público ou militar": coloca o jogador como Presidente, Deputado ou Senador (mandato atual), Major, Coronel ou General, ou Delegado. Também dá para tirar o cargo. Vale na hora, direto no servidor.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
