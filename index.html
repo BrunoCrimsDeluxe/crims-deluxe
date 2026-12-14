@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v129</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v130</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5726,6 +5726,15 @@ body:has(.l128-fg){overflow:hidden}
 .cw-t.r path{fill:#e2574a}
 .cw-b[class*=" n"] circle{fill:#4a4f5a}
 .cw-top span.n{border-color:#9aa6b8}
+/* Lote 130: carta parada na Forja; só o pentagrama gira */
+.l128-sc.l130-still .l93-mid,.l128-sc.l130-still .l93-mid *{animation:none!important;transition:none!important}
+.l128-sc.l130-still .mc-card,.l128-sc.l130-still .mc-card:hover,.l128-sc.l130-still .mc-card:active{transform:none!important}
+.l128-sc.l130-still .l93-sk{animation:none!important}
+.l128-sc.l130-still .l93-mist{animation:none!important}
+.l128-sc.l130-still .l90-glow{animation:none!important;opacity:.45}
+@media (max-width:899px){.l128-stage{flex:0 0 auto}.l128-sc{flex:0 0 auto}}
+@media (max-width:899px){.l128-pane.k-rit{gap:4px;padding:5px}.l128-pane.k-rit .l93-rits{gap:4px}.l128-pane.k-rit .l93-rits button{padding:5px 5px}}
+@media (max-width:899px){.l128-pane.k-rit .l93-rits button i{font-size:19px;line-height:1.1}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -23480,7 +23489,7 @@ const CW_MRULES=`<p><b>Conquista</b> no mapa-múndi: ${CW_N} territórios com os
 <li><b>Vez dos países</b>: no fim de cada rodada os países se reforçam, e os mais fortes da sua fronteira contra-atacam (cada vez mais, com o passar das rodadas).</li>
 <li>Você perde se ficar sem territórios ou passar de ${CW_MMAXR} rodadas. No celular, use 🌎 🌍 🌏 para aproximar o mapa.</li></ul><p class="l118-camp">🏆 No campeonato: vitória 3 pontos. Contra jogadores reais: Cassino › Campeonatos › Conquista online (2 a 4 jogadores).</p>`;
 {const _r=cwSoloRender;cwSoloRender=function(){const b=l118Body(),G=cwG();if(b&&(!G||!G.C))return l118Intro("con",CW_MRULES);if(!b||!G||G.C.mode!=="mundo")return _r.apply(this,arguments);const C=G.C;
- if(C.ph==="paises"&&!G.done&&CW_PTG!==G){CW_PTG=G;l118Later(()=>{CW_PTG=null;if(cwG()!==G||G.done||C.ph!=="paises")return;cwMundoFim(C);if(C.win!=null)cwSoloEnd(G);cwSoloRender();try{save()}catch(e){}},900)}
+ if(C.ph==="paises"&&!G.done&&!(CW_PTG&&CW_PTG.G===G&&L118.tm.includes(CW_PTG.id))){CW_PTG={G,id:l118Later(()=>{CW_PTG=null;const G=cwG(),C=G&&G.C;if(!C||G.done||C.ph!=="paises"||C.mode!=="mundo"){if(L118.g==="con")cwSoloRender();return}try{cwMundoFim(C)}catch(e){console.error("cw",e);if(C.ph==="paises"&&C.win==null){C.r++;cwStart(C)}}if(C.win!=null)cwSoloEnd(G);cwSoloRender();try{save()}catch(e){}},900)}}
  cwScreen(b,C,0,{end:G.done?l118EndBox(G.res==="win"?"🏆":"😞",G.res==="win"?"Você conquistou o mundo!":"Os países venceram",G.res==="win"?`Você recebeu <b>${M(G.got)}</b>.`:`Você perdeu ${M(G.bet)}. Seus territórios: ${cwCount(C,0)}/${CW_N} na rodada ${Math.min(C.r,C.maxr)}.`,G.res):""})}}
 {const _e=cwSoloEnd;cwSoloEnd=function(G){if(!G||!G.C||G.C.mode!=="mundo")return _e.apply(this,arguments);if(G.done||G.C.win==null)return;G.done=1;const win=G.C.win===0,g=win?Math.round(G.bet*CW_MPAY):0;if(g)S.money+=g;G.res=win?"win":"lose";G.got=g;l118Fin("con",G.res,cwCount(G.C,0),g,G.bet);try{save()}catch(e){}}}
 {const _t=cwTop;cwTop=function(C,me){if(C.mode!=="mundo")return _t.apply(this,arguments);const inim=new Set(C.o.filter(o=>o!==0)).size;
@@ -23492,6 +23501,22 @@ const CW_MRULES=`<p><b>Conquista</b> no mapa-múndi: ${CW_N} territórios com os
 {const _z=cwZoom;cwZoom=function(C,me){if(!CW.z&&innerWidth<900&&C.mode==="mundo"&&cwCount(C,0)<8)return "am";return _z.apply(this,arguments)}}
 try{L85_TB.con=["🗺️","Conquista","Mapa-múndi · cada país é um inimigo"]}catch(e){}
 {const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{if(l85CasSub()==="con")h=h.replace(/Mapa-múndi com \d+ países: reforce, ataque com dados e domine \d+ territórios contra 3 rivais\. Paga 3,5×!/,`Mapa-múndi: você começa no Brasil e cada país é um inimigo. Conquiste o mundo inteiro e ganhe ${CW_MPAY}×!`)}catch(e){}return h}}
+
+/* Lote 130: Forja com a carta parada (sem pulo a cada atualização); Conquista não trava na vez dos países */
+const L130F={k:null,rk:null,w:0,h:0};
+{const _f=l128Fg;l128Fg=function(h){const out=_f.apply(this,arguments);if(typeof out!=="string"||out.indexOf('<div class="l128-sc">')<0)return out;
+ const st=L130F.k!=null&&L130F.w===innerWidth?`--k:${L130F.k};--rk:${L130F.rk}`:"visibility:hidden";
+ return out.replace('<div class="l128-sc">',`<div class="l128-sc l130-still" style="${st}">`)}}
+l128FgFit=function(){const sc=document.querySelector(".l128-fg .l128-sc");if(!sc)return;const hh=sc.clientHeight,ww=sc.clientWidth;if(!hh||!ww)return;
+ /* celular: a barra do navegador muda a altura um pouco; só recalcula se a largura mudar ou a altura mudar bastante */
+ const same=L130F.k!=null&&L130F.w===innerWidth&&Math.abs(L130F.h-innerHeight)<140;
+ if(!same){L130F.k=Math.max(.6,Math.min(1.9,(hh-24)/214,(ww-40)/150)).toFixed(3);L130F.rk=Math.max(.6,Math.min(2.2,(hh-10)/250)).toFixed(3);L130F.w=innerWidth;L130F.h=innerHeight}
+ sc.style.setProperty("--k",L130F.k);sc.style.setProperty("--rk",L130F.rk);sc.style.visibility=""};
+try{L81_LOG.unshift(["Lote 130","14/12/2026","Conquista sem travar e Forja com a carta parada",`CORREÇÕES
+- Conquista: o jogo podia travar em "Vez dos países" se a tela fosse fechada (ou o save sincronizado) durante a jogada dos países. Agora a vez dos países sempre continua ao abrir de novo.
+- Forja Arcana: a carta fica parada durante a criação (não pula mais quando a tela atualiza nem treme). Só o pentagrama atrás dela gira.`])}catch(e){}
+/* L118_G.con.render guardava a função antiga: ao reabrir, a vez dos países não continuava */
+try{L118_G.con.render=function(){return cwSoloRender.apply(this,arguments)}}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
