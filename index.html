@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v135</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v136</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -23636,6 +23636,15 @@ try{L81_LOG.unshift(["Lote 135","14/12/2026","Futebol de Botão: 5 minutos, camp
 - Campo maior, com 8 botões de cada lado (goleiro, 2 zagueiros, 3 meias e 2 atacantes).
 - No PC o campo fica deitado e ocupa a tela toda. No celular ele fica em pé, com menos borda.
 - Vale para o treino contra o computador e para a Copa online.`])}catch(e){}
+
+/* Lote 136 (2026-12-14): Futebol › Elenco com a tela solta.
+   As barras de abas (Meu clube/Elenco/... e Escalação/Treino) ficavam grudadas no topo
+   (position:sticky, uma por cima da outra) e prendiam a visão do elenco ao descer a página. */
+try{const st=document.createElement("style");st.id="l136-style";
+ st.textContent='.race-tabs.fb-sub{position:static!important;top:auto!important}#v:has(.fb-sub) .club-tabs{position:static!important;top:auto!important}';
+ document.head.appendChild(st)}catch(e){console.error("L136:",e)}
+try{L81_LOG.unshift(["Lote 136","14/12/2026","Futebol: tela solta no Elenco",`FUTEBOL › ELENCO
+- Ao descer a página no Elenco, a tela não fica mais presa: as abas do clube e as abas Escalação/Treino rolam junto com a página em vez de ficarem grudadas no topo.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
