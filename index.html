@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v131</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v132</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -23525,6 +23525,28 @@ try{L81_LOG.unshift(["Lote 131","14/12/2026","Imóveis: aba Aluguéis",`IMÓVEIS
 - A aba Imóveis (onde se compram imóveis para alugar) agora se chama Aluguéis.
 - A aba Casa veio para a primeira posição, e Aluguéis ficou em segundo. O título do quadro também virou Aluguéis.`])}catch(e){}
 {const _v=VW.imv;if(_v)VW.imv=function(){let h=_v.apply(this,arguments);try{h=h.replace("<h2>🏘️ Imóveis</h2>","<h2>🏘️ Aluguéis</h2>")}catch(e){}return h}}
+
+/* Lote 132: Imóveis abre na Casa; Forja: Invocar runas custa ₵5 e sem o botão Novo desenho */
+const L132_INV=5;
+/* o cartão Imóveis do menu (e do menu lateral do PC) abre a aba Casa */
+try{HOME_GROUPS.forEach(G=>G.cards.forEach(c=>{if(c[0]==="imv")c[0]="casa"}))}catch(e){console.error("L132 menu",e)}
+/* Forja: a primeira invocação (Invocar runas) custa ₵5; Rolar de novo continua em R$ */
+A.l90FRoll=function(){const F=l90F();if(!F.n){if(!l82Pay(L132_INV,"Forja: invocar runas"))return;l90Roll(F);try{save()}catch(e){}return}const c=l90RollCost(F);if(!pay(c))return;l90Roll(F)};
+{const _v=l90FgView;l90FgView=function(){let h=_v.apply(this,arguments);try{
+ h=h.replace(/(data-a="l90FRoll"[^>]*>)([^<]*Invocar runas) · [^<]*/,(m,a,b)=>a+b+" · "+l82C(L132_INV));
+ h=h.replace(/(<button[^>]*data-a="l90FRoll"[^>]*)\sdisabled([^>]*>[^<]*Invocar runas)/,"$1$2");
+ h=h.replace(/<button[^>]*data-a="l90FArt"[^>]*>[\s\S]*?<\/button>/,"")}catch(e){console.error("L132 forja",e)}return h}}
+try{L81_LOG.unshift(["Lote 132","14/12/2026","Imóveis abre na Casa; Forja: invocar por ₵5",`IMÓVEIS
+- Ao tocar em Imóveis no menu, a primeira tela é a Casa. A aba Aluguéis fica ao lado.
+
+FORJA ARCANA
+- Invocar runas agora custa ₵5 (CCoin), em vez de reais.
+- Saiu o botão "Novo desenho". Para trocar o desenho da carta, use "Escolher desenho".`])}catch(e){}
+/* Casa é a primeira tela: o Voltar da Casa leva ao grupo do menu, como o de Aluguéis */
+
+function l132Grp(){try{const G=HOME_GROUPS.find(G=>G.cards.some(c=>c[0]==="casa"));return G?"grp:"+G.id:"home"}catch(e){return "home"}}
+
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{if(V==="casa")document.querySelectorAll('.backbar [data-a="homeGo"]').forEach(b=>{if(b.dataset.p==="imv")b.dataset.p=l132Grp()})}catch(e){}return r}}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
