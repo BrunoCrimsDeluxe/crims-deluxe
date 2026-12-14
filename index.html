@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v133</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v134</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -17095,7 +17095,7 @@ function l68Zorv(m){const mo=m==="h"?"M48 93 Q60 104 72 93":m==="a"?"M49 99 Q60 
   <path d="M60 14 C100 14 108 52 100 76 C92 100 76 114 60 114 C44 114 28 100 20 76 C12 52 20 14 60 14Z" fill="url(#l68sk)"/>
   <g class="l68-eye"><ellipse cx="41" cy="66" rx="15" ry="9" transform="rotate(28 41 66)" fill="#0a0a16"/><ellipse cx="79" cy="66" rx="15" ry="9" transform="rotate(-28 79 66)" fill="#0a0a16"/><circle cx="36" cy="62" r="3" fill="#fff"/><circle cx="74" cy="62" r="3" fill="#fff"/></g>${br}
   <path d="${mo}" stroke="#123a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`}
-function l68Ami(E){const A_=l68A();Object.assign(E,{price:1.2e6,sci:Math.round(1200*(1+.1*Math.min(10,A_.rep))),pat:100,gift:0,log:[],cry:A_.rep>=5&&Math.random()<.3});
+function l68Ami(E){const A_=l68A();Object.assign(E,{price:8.5e8,sci:5e6,pat:100,gift:0,log:[],cry:A_.rep>=5&&Math.random()<.3});
  E.el.innerHTML=`<div class="l68-box l68-full">${l68Head(E,"👽 Alienígenas amigáveis!","Uma nave pacífica emparelhou com o seu foguete e quer negociar.")}
   <div class="l68-arena cv l68-scene" data-k="ar"><canvas></canvas><div class="l68-zw" data-k="zv"></div></div><div data-k="ui"></div></div>`;
  const c=l68Cv(E);l68AmiR(E);
@@ -17113,7 +17113,7 @@ function l68AmiR(E,end){const A_=l68A(),m=E.pat>66?"h":E.pat>33?"n":"a",zv=E.el.
   ${E.log.length?`<div class="l68-log">${E.log.slice(0,3).map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:""}
   ${end?`<button class="y l68-ok" data-y="back">⬅ Voltar ${E.G?"ao voo":"ao Programa Espacial"}</button>`:`<div class="l68-act g2">
    <button class="g" data-y="ok"${S.money<E.price?" disabled":""}>✅ Aceitar · ${l39S(E.price)}</button>
-   <button class="y" data-y="dsc"${E.price<=5e5?" disabled":""}>💸 Pedir desconto</button>
+   <button class="y" data-y="dsc"${E.price<=5.1e8?" disabled":""}>💸 Pedir desconto</button>
    <button class="y" data-y="mais">🔬 Pedir mais ciência</button>
    <button class="s2" data-y="gift"${E.gift||S.money<3e5?" disabled":""}>🎁 Presente · R$ 300 mil</button>
    <button class="s2 l68-wide" data-y="no">❌ Recusar</button></div>`}`}
@@ -17123,9 +17123,9 @@ function l68AmiAct(E,y){const A_=l68A(),P=l40Sp();if(E.fin&&y!=="back")return;
   l68Px(E,E.W*.3,E.H*.6,40,["#7dffb0","#ffe46a","#fff"],200,3);try{save()}catch(e){}return l68AmiR(E,`Negócio fechado! Você recebeu ${E.sci.toLocaleString("pt-BR")} de ciência.${ex} Zorv agora confia mais em você.`)}
  if(y==="dsc"||y==="mais"){const cost=ri(22,40),ok=Math.random()<clamp(E.pat/100,.15,.92);E.pat-=ok?cost:cost+15;
   if(E.pat<=0){E.fin=1;E.gone=1;A_.rep=Math.max(0,A_.rep-1);E.msg="👽 O alienígena perdeu a paciência e foi embora.";return l68AmiR(E,"Zorv perdeu a paciência e foi embora. A amizade caiu um nível.")}
-  if(ok){if(y==="dsc"){E.price=Math.max(5e5,Math.round(E.price*.8));E.log.unshift(`Zorv: “Tá bom, faço por ${l39S(E.price)}.”`)}else{E.sci+=250;E.log.unshift("Zorv: “Pelo mesmo preço, coloco mais 250 de ciência.”")}}
+  if(ok){if(y==="dsc"){E.price=Math.max(5.1e8,Math.round(E.price*.8));E.log.unshift(`Zorv: “Tá bom, faço por ${l39S(E.price)}.”`)}else{E.sci+=250000;E.log.unshift("Zorv: “Pelo mesmo preço, coloco mais 250 mil de ciência.”")}}
   else E.log.unshift(y==="dsc"?"Zorv: “Não! O preço é justo.” (ficou mais impaciente)":"Zorv: “Já estou dando muito!” (ficou mais impaciente)");return l68AmiR(E)}
- if(y==="gift"){if(!pay(3e5))return;E.gift=1;E.pat=Math.min(100,E.pat+35);A_.rep=Math.min(10,A_.rep+1);E.sci+=150;E.log.unshift("Zorv adorou o presente: +1 de amizade, +35 de paciência e mais 150 de ciência no acordo.");l68Px(E,E.W*.3,E.H*.5,24,["#ff9ad0","#ffe46a"],160,2.6);return l68AmiR(E)}
+ if(y==="gift"){if(!pay(3e5))return;E.gift=1;E.pat=Math.min(100,E.pat+35);A_.rep=Math.min(10,A_.rep+1);E.sci+=150000;E.log.unshift("Zorv adorou o presente: +1 de amizade, +35 de paciência e mais 150 mil de ciência no acordo.");l68Px(E,E.W*.3,E.H*.5,24,["#ff9ad0","#ffe46a"],160,2.6);return l68AmiR(E)}
  if(y==="no"){E.fin=1;E.gone=1;E.msg="👽 Você recusou o acordo.";return l68AmiR(E,"“Que pena. Até a próxima, terráqueo!” A nave foi embora.")}}
 /* ---------- só passaram perto: tire a foto na hora certa ---------- */
 function l68Pass(E){const A_=l68A();A_.pass++;E.msg="🛸 Uma nave alienígena passou perto.";
@@ -17154,7 +17154,7 @@ function l68Pass(E){const A_=l68A();A_.pass++;E.msg="🛸 Uma nave alienígena p
 {const _v=VW.esp;if(_v)VW.esp=function(){let h=_v.apply(this,arguments);h=l68Badge(h);return h}}
 {const _s=l42SciView;l42SciView=function(){let h=_s.apply(this,arguments);try{const A_=l68A(),me=l68Force();
  h+=`<div class="card l68-cc"><h2>👽 Contatos alienígenas</h2><div class="l68-st"><div><small>Encontros</small><b>${A_.n}</b></div><div><small>Vitórias</small><b>${A_.win}</b></div><div><small>Acordos</small><b>${A_.deal}</b></div><div><small>Amizade</small><b>${A_.rep}/10</b></div></div>
-  <p class="rpg-hint">Em alguns voos no espaço aparecem alienígenas: 38% hostis, 48% amigáveis (vendem 1.200 de ciência por R$ 1,2 mi) e 14% só passam perto. Sua força contra os hostis é a Defesa da Estação Espacial: <b>⚡ ${me}</b> agora. Ciência ganha com alienígenas: ${A_.sci.toLocaleString("pt-BR")}.</p></div>`}catch(e){console.error("L68 sci",e)}return h}}
+  <p class="rpg-hint">Em alguns voos no espaço aparecem alienígenas: 38% hostis, 48% amigáveis (vendem 5 milhões de ciência por R$ 850 mi) e 14% só passam perto. Sua força contra os hostis é a Defesa da Estação Espacial: <b>⚡ ${me}</b> agora. Ciência ganha com alienígenas: ${A_.sci.toLocaleString("pt-BR")}.</p></div>`}catch(e){console.error("L68 sci",e)}return h}}
 /* teste manual (sem voo): A.l68Test("hos"|"ami"|"pass") */
 A.l68Test=function(t){l68Open(null,t)};
 
@@ -20352,17 +20352,19 @@ const L104_CPR=[["u","Urânio",40,"☢️"],["au","Ouro",20,"🥇"],["pt","Plati
 const L104_VIS=2,L104_WAIT=2;
 try{const m=L40_MS.find(x=>x[0]==="cpr");if(m)m[3]="Voe até a Estação CPR e atraque (chegue a menos de 300 km). A estação compra barras de urânio, ouro e platina por ciência."}catch(e){}
 function l104Cv(){const G=L75();const c=G.cv=G.cv&&typeof G.cv==="object"?G.cv:{};c.d=c.d|0;c.n=c.n|0;c.lock=c.lock|0;return c}
-function l104CprLocked(){return S.day<l104Cv().lock}
-function l104CprLeft(){const c=l104Cv();if(l104CprLocked())return 0;return c.d===S.day?Math.max(0,L104_VIS-c.n):L104_VIS}
+/* Lote 134: 2 visitas por dia REAL (horário de Brasília), sem espera extra */
+function l104Hoje(){try{return new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})}catch(e){return new Date().toISOString().slice(0,10)}}
+function l104CprLocked(){const c=l104Cv();return c.rd===l104Hoje()&&c.n>=L104_VIS}
+function l104CprLeft(){const c=l104Cv();return c.rd===l104Hoje()?Math.max(0,L104_VIS-c.n):L104_VIS}
 function l104Own(k){const G=L75();return Math.max(0,(G.bar[k]|0)-(G.bb[k]|0))}
 function l104Restore(){S.hu=100;S.th=100;S.en=100;S.hp=100;try{S.stamina=100+Math.max(0,Number(S.staminaLevel)||0)*5}catch(e){}
  try{L7().stress=0}catch(e){}try{gymSt().fat=0}catch(e){}gain(10)}
 function l104Visit(){/* conta 1 visita; devolve false se a estação está fechada para o jogador */
- const c=l104Cv();if(l104CprLocked())return false;if(c.d!==S.day){c.d=S.day;c.n=0}c.n++;if(c.n>=L104_VIS)c.lock=S.day+L104_WAIT;l104Restore();
+ const c=l104Cv();if(c.rd!==l104Hoje()){c.rd=l104Hoje();c.n=0}if(c.n>=L104_VIS)return false;c.n++;c.lock=0;l104Restore();
  try{l75Log(`🛸 Visita à Estação CPR (${c.n}/${L104_VIS} hoje): fome, sede, estresse, cansaço, energia e vida restaurados · +10 XP.`)}catch(e){}return true}
 {const _o=l75ShopOpen;l75ShopOpen=function(mode){if(mode==="cpr"){try{const G=typeof L40LN!=="undefined"?L40LN:null;
-  if(G&&!G.l104v){if(!l104Visit()){if(!G.l104x){G.l104x=1;try{l40Msg(`🚫 Estação CPR fechada para você até o dia ${l104Cv().lock}.`)}catch(e){}}toast(`🚫 A Estação CPR só recebe você de novo no dia ${l104Cv().lock} (2 visitas por dia, depois 2 dias de espera).`);return null}G.l104v=1;G.l104new=1}
-  else if(!G&&l104CprLocked()){toast(`🚫 Estação CPR fechada até o dia ${l104Cv().lock}.`);return null}}catch(e){console.error("L104 cpr",e)}}
+  if(G&&!G.l104v){if(!l104Visit()){if(!G.l104x){G.l104x=1;try{l40Msg(`🚫 Estação CPR fechada para você até amanhã (dia real).`)}catch(e){}}toast(`🚫 A Estação CPR só recebe você de novo amanhã (${L104_VIS} visitas por dia real).`);return null}G.l104v=1;G.l104new=1}
+  else if(!G&&l104CprLocked()){toast(`🚫 Estação CPR fechada até amanhã (dia real).`);return null}}catch(e){console.error("L104 cpr",e)}}
  return _o.apply(this,arguments)}}
 A.l75Cpr=function(p){const [k,q]=String(p).split("|"),o=L104_CPR.find(x=>x[0]===k);if(!o)return;const G=L75(),own=l104Own(k);const n=q==="all"?own:Math.min(+q||0,own);if(n<1)return;
  G.bar[k]-=n;const v=n*o[2];l75SciAdd(v);G.st.cpr+=v;try{l75Log(`🛸 Estação CPR: vendeu ${n} barra(s) de ${o[1]} por 🔬 ${l75N(v)}.`)}catch(e){}toast(`🛸 ${n} barra${n>1?"s":""} de ${o[1]}: +🔬 ${l75N(v)}`)};
@@ -20389,11 +20391,11 @@ function l104StationSvg(){/* ilustração da estação */
 function l104CprRow(o){const G=L75(),own=l104Own(o[0]),buy=G.bb[o[0]]|0;return `<div class="l104-cr">${l75Ingot(o[0])}<div class="l104-ci"><b>${o[3]} Barra de ${o[1]}</b><small>Pagamos <em>🔬 ${o[2]}</em> · você tem <i>${l75N(own)}</i>${buy?` (+${l75N(buy)} compradas, não aceitas)`:""}</small></div>
  <div class="l104-cb">${B("Vender 1","l75Cpr",o[0]+"|1","y",own<1)}${B("Vender 10","l75Cpr",o[0]+"|10","y",own<10)}${B("Todas · 🔬 "+l75N(own*o[2]),"l75Cpr",o[0]+"|all","g",own<1)}</div></div>`}
 function l104CprHtml(){const G=L75(),c=l104Cv(),sci=l75Sci(),tot=L104_CPR.reduce((a,o)=>a+l104Own(o[0])*o[2],0);
- const vis=c.d===S.day?c.n:0,lk=c.lock>S.day?`Próxima visita liberada no dia ${c.lock}`:`${l104CprLeft()} visita(s) restante(s) hoje`;
+ const vis=c.rd===l104Hoje()?c.n:0,lk=l104CprLeft()<1?`Próxima visita liberada amanhã`:`${l104CprLeft()} visita(s) restante(s) hoje`;
  const body=`<div class="l104-ck"><div><small>Sua ciência</small><b>🔬 ${l75N(sci)}</b></div><div><small>Visitas hoje</small><b>${vis}/${L104_VIS}</b></div><div><small>Total recebido aqui</small><b>🔬 ${l75N(G.st.cpr)}</b></div></div>
  <div class="l104-cw"><div class="l104-side l104-l"><h4>☢️ A Estação compra</h4>${l104CprRow(L104_CPR[0])}${l104CprRow(L104_CPR[1])}</div>
   <div class="l104-img">${l104StationSvg()}<div class="l104-buff">🩺 Fome, sede, estresse, cansaço, energia e vida restaurados · <b>+10 XP</b></div></div>
-  <div class="l104-side l104-r"><h4>💎 Metais preciosos</h4>${l104CprRow(L104_CPR[2])}<div class="l104-all">${B("💰 Vender tudo · 🔬 "+l75N(tot),"l104CprAll","","y",tot<1)}<small>${lk}. Depois de 2 visitas no mesmo dia, a estação só recebe você 2 dias depois.</small></div></div></div>
+  <div class="l104-side l104-r"><h4>💎 Metais preciosos</h4>${l104CprRow(L104_CPR[2])}<div class="l104-all">${B("💰 Vender tudo · 🔬 "+l75N(tot),"l104CprAll","","y",tot<1)}<small>${lk}. São 2 visitas por dia real (vira à meia-noite, horário de Brasília).</small></div></div></div>
  <p class="rpg-hint">Urânio bruto não é mais comprado aqui: refine antes. Barras compradas na loja da refinaria não são aceitas.</p>`;
  return `<div class="l75-shw l104-cpr"><div class="l75-shtop"><button class="r l75-back l75-leave" data-a="l75Leave">🚪 Sair da Estação</button><b>🛸 Estação CPR</b></div><div class="l75-shb">${body}</div></div>`}
 {const _s=l75ShopSync;l75ShopSync=function(){if(L75_SHOP&&L75_SHOP.mode==="cpr"){try{const el=L75_SHOP.el,keep=el.querySelector(".l75-shb"),sc=keep?keep.scrollTop:0;el.classList.add("l104-cprw");
@@ -23364,7 +23366,7 @@ function cwMap(C,me,my,box){const z=cwZoom(C,me),vb=CW_VB[z],ppu=Math.max(.2,Mat
  h+=`<g class="cw-ant"><path d="M40 ${CQW_H+10} q120 -14 260 -4 q160 -12 330 -2 q170 -10 330 2 v40 h-920z"/><text x="500" y="${CQW_H+28}" style="font-size:${Math.max(5,u(9))}px">A N T Á R T I D A</text></g>`;
  return `<svg class="cw-map z-${z}" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">${h}</svg>`}
 function cwZoomBar(){const z=CW.z||(innerWidth>=900?"all":null);return `<div class="cw-zb">${Object.keys(CW_VB).map(k=>`<button class="${(CW.z||"")===k||(!CW.z&&k===z)?"on":""}" data-k="cwz" data-p="${k}">${CW_ZN[k]}</button>`).join("")}</div>`}
-function cwTop(C,me){return `<div class="cw-top">${C.pl.map((p,k)=>`<span class="${CW_COL[k]}${C.turn===k&&C.win==null?" on":""}${cwAlive(C,k)?"":" out"}${k===me?" me":""}">${p.ic||"🧑"} ${esc(p.nm)} · <b>${cwCount(C,k)}</b>/${C.goal}</span>`).join("")}<em>Rodada ${Math.min(C.r,C.maxr)}/${C.maxr}</em></div>`}
+function cwTop(C,me){return `<div class="cw-top">${C.pl.map((p,k)=>`<span class="${CW_COL[k]}${C.turn===k&&C.win==null?" on":""}${cwAlive(C,k)?"":" out"}${k===me?" me":""}">${p.ic||"🧑"} ${esc(p.nm)} · <b>${cwCount(C,k)}</b>/${C.goal}</span>`).join("")}<em>Rodada ${Math.min(C.r,C.maxr)}${C.maxr>=999?"":"/"+C.maxr}</em></div>`}
 function cwMsg(C,me,my,extra){if(C.win!=null)return "";if(!my)return `Vez de ${esc(cwNm(C,C.turn))}…${extra||""}`;
  if(C.ph==="ref")return `Reforço: toque nos seus territórios para colocar <b>${C.ref}</b> tropa${C.ref===1?"":"s"}.`;
  return C.sel>=0?`Atacando de <b>${esc(CQW_T[C.sel][1])}</b>: toque num vizinho inimigo (piscando).`:"Ataque: toque num território seu com 2+ tropas."}
@@ -23413,7 +23415,7 @@ try{L85_TB.con=["🗺️","Conquista","Mapa-múndi · 53 países · 4 jogadores"
 /* =================== 4. CONQUISTA ONLINE: mesas de 2 a 4 jogadores reais =================== */
 /* servidor: cq_mesa e cq_lugar (supabase_lote129.sql). Com 3 jogadores, entra 1 jogador do computador.
    Só quem está na vez grava; jogador do computador e quem sumiu (75 s) são jogados por quem está na mesa. */
-const CQO_FEE=1,CQO_BONUS=5e7,CQO_LATE=75,CQO_GOAL=28,CQO_MAXR=25,CQO_G={2:36,4:28};
+const CQO_FEE=1,CQO_BONUS=5e7,CQO_LATE=75,CQO_GOAL=CW_N,CQO_MAXR=999,CQO_G={};/* Lote 134: só vence quem domina 100% do mapa */
 const CQO={list:[],t:0,busy:0,mid:null,m:null,lug:[],me:-1,C:null,ver:0,poll:null,err:"",sending:0,auto:0};
 function L129(){S.l129=S.l129||{got:{},paid:{}};return S.l129}
 async function cqoList(){try{const a=await l71Get("cq_mesa?select=*&status=in.(insc,live)&order=id.desc&limit=30");const ids=(a||[]).map(m=>m.id);let lg=[];if(ids.length)lg=await l71Get(`cq_lugar?select=*&mesa_id=in.(${ids.join(",")})&order=seat.asc`)||[];
@@ -23423,7 +23425,7 @@ function l129Card(){const u=(()=>{try{return l71Uid()}catch(e){return null}})();
  const mine=u?cqoMine():null,open=CQO.list.filter(m=>m.status==="insc"&&m!==mine),live=CQO.list.filter(m=>m.status==="live"&&m!==mine);
  const mrow=m=>`<div class="cqo-m"><div><b>🗺️ Mesa ${m.id}</b><small>${m.lug.map(x=>esc(x.nick||"Jogador")).join(" · ")||"vazia"}</small></div><em>${m.lug.length}/4</em>${m.status==="insc"?B("Entrar · ₵1","l129Entrar",m.id,"y",!u||!!mine||m.lug.length>=4):`<span class="cqo-live">● ao vivo</span>`}</div>`;
  return `<div class="card cqo-card"><div class="cqo-h"><span>🗺️</span><div><small>CAMPEONATO ONLINE · AO VIVO</small><b>Conquista online</b></div></div>
-  <p class="rpg-hint">Mesas de <b>2 a 4 jogadores reais</b> no mapa-múndi. Com 3 jogadores, entra 1 jogador do computador. Entrada <b>₵1</b> por jogador. O vencedor leva <b>todo o CCoin da mesa + ${M(CQO_BONUS)}</b>. Meta: <b>${CQO_G[2]} territórios com 2 jogadores, ${CQO_GOAL} com 4</b> (ou eliminar todos; depois de ${CQO_MAXR} rodadas vence quem tem mais). Cada vez tem ${CQO_LATE} s: quem sumir joga no automático.</p>
+  <p class="rpg-hint">Mesas de <b>2 a 4 jogadores reais</b> no mapa-múndi. Com 3 jogadores, entra 1 jogador do computador. Entrada <b>₵1</b> por jogador. O vencedor leva <b>todo o CCoin da mesa + ${M(CQO_BONUS)}</b>. Para vencer, é preciso <b>dominar 100% do mapa</b> (os ${CW_N} territórios), derrotando todos os adversários. Cada vez tem ${CQO_LATE} s: quem sumir joga no automático.</p>
   ${!u?`<p class="rpg-hint">Entre na conta (Sistema › Conta) para jogar online.</p>`:mine?`<div class="cqo-my">${mrow(mine)}${B(mine.status==="live"?"▶️ Voltar para a mesa":"🪑 Abrir minha mesa","l129Abrir",mine.id,"g")}</div>`:B("➕ Criar mesa · ₵1","l129Criar","","y",L82().cc<CQO_FEE)}
   ${open.length?`<h3 class="l17-h3">Mesas esperando jogadores</h3>${open.map(mrow).join("")}`:`<p class="rpg-hint">${CQO.err?"⚠️ "+esc(CQO.err):"Nenhuma mesa esperando agora. Crie a sua!"}</p>`}
   ${live.length?`<h3 class="l17-h3">Em jogo</h3>${live.slice(0,5).map(mrow).join("")}`:""}</div>`}
@@ -23585,6 +23587,30 @@ try{L81_LOG.unshift(["Lote 133","14/12/2026","Guerra Biológica: mapa livre para
 - Os detalhes da província e o botão Evoluir ficam numa faixa acima do mapa.
 - O aviso "Toque numa província para soltar a cepa" saiu do meio do mapa e aparece nessa faixa de cima.
 - A última mensagem e a legenda de cores ficam numa faixa abaixo do mapa.`])}catch(e){}
+
+/* Lote 134: Forja 10 cartas por dia real (servidor); Auto reforma também moderniza; CPR 2 visitas por dia real; aliens 5 mi de ciência por R$ 850 mi; Conquista online só com 100% do mapa */
+/* ---- Auto reforma da Imobiliária também moderniza ---- */
+function l134AutoMod(manual){const I=imvState(),G=imvAg();let n=0,tot=0;
+ const list=I.owned.filter(p=>(p.lv||0)<3).sort((a,b)=>imvLvCost(a)-imvLvCost(b));
+ for(const p of list){const c=imvLvCost(p),fee=imvRefFee(c);if(c+fee>(S.bank||0)*.5)continue;if(!imvAgCharge(c+fee,"modernizar "+imvT(p.t)[1]))break;p.lv=(p.lv||0)+1;p.cond=100;n++;tot+=c+fee}
+ if(n){imvAgLog(`🏗️ Modernizou ${n} imóvel(is) por ${M(tot)}.`);G.xp+=n;log(`🏗️ Imobiliária: ${n} modernização(ões) concluída(s) · ${M(tot)} da conta corrente.`)}
+ return n}
+{const _f=imvAutoFix;imvAutoFix=function(lim,manual){const n=_f.apply(this,arguments);let m=0;try{if(imvAg().ref.on||manual)m=l134AutoMod(manual)}catch(e){console.error("L134 mod",e)}return n+m}}
+{const _v=VW.imv;if(_v)VW.imv=function(){let h=_v.apply(this,arguments);try{h=h.replace("LIGADA · reforma sozinha todo dia","LIGADA · reforma e moderniza sozinha todo dia").replace("Reforma todos os imóveis automaticamente","Reforma e moderniza os imóveis automaticamente")}catch(e){}return h}}
+{const _c=uiConfirm;uiConfirm=function(t){try{if(typeof t==="string"&&/^Ligar a Auto reforma\?/.test(t))t=t.replace("Todo dia a empreiteira reforma os imóveis com conservação abaixo de","Todo dia a empreiteira moderniza um nível de cada imóvel (até Luxo, se a obra custar até metade do saldo do banco) e reforma os que têm conservação abaixo de")}catch(e){}return _c.apply(this,arguments)}}
+try{L81_LOG.unshift(["Lote 134","14/12/2026","Forja 10 por dia, Auto reforma moderniza, CPR por dia real, aliens maiores, Conquista 100%",`CARD GAME › FORJA ARCANA
+- Agora dá para criar até 10 cartas por dia real (antes 3). O dia vira à meia-noite, horário de Brasília.
+
+ALUGUÉIS › IMOBILIÁRIA
+- A Auto reforma também moderniza sozinha: todo dia sobe um nível de cada imóvel (Básico, Reformado, Alto padrão, Luxo), do mais barato ao mais caro.
+- Cada obra só é feita se custar até metade do saldo do banco.
+
+PROGRAMA ESPACIAL
+- Estação CPR: 2 visitas por dia real (vira à meia-noite, horário de Brasília). Não existe mais a espera de 2 dias de jogo.
+- Alienígenas amigáveis: Zorv agora vende 5 milhões de ciência por R$ 850 milhões. O desconto vai até R$ 510 milhões, e pedir mais ciência dá +250 mil.
+
+CASSINO › CONQUISTA ONLINE
+- Para vencer o campeonato é preciso dominar 100% do mapa (os 53 territórios), derrotando todos os adversários. Não há mais limite de rodadas.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
