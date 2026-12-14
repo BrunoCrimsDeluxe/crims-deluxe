@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v126</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v127</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5442,6 +5442,148 @@ body.l118-on{overflow:hidden}
 .l126-ct .l126-cb{width:100%;margin-top:auto;padding:7px 4px;font-size:12px}
 .l126-ct.lk{opacity:.6}.l126-ct.off{opacity:.8}
 .l126-cfoot{font-size:11px;opacity:.7;text-align:center;margin:8px 0 0}
+/* ===== Lote 127 (2026-12-14) ===== */
+/* --- Guerra Biológica em tela cheia --- */
+#l30-bio.l127-bf{overflow:hidden}
+#l30-bio.l127-bf .l30-biob:not(.end){max-width:none;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom));margin:0}
+#l30-bio.l127-bf .l30-bhd{flex:0 0 auto;padding-bottom:6px}
+#l30-bio.l127-bf .l30-bhd b{font-size:15px}
+#l30-bio.l127-bf .l38-bst{flex:0 0 auto;margin:6px 0;grid-template-columns:1.4fr 1.4fr .7fr .7fr!important;gap:5px}
+#l30-bio.l127-bf .l38-bst>div{padding:4px 7px}
+#l30-bio.l127-bf .l38-bst b{font-size:15px}
+#l30-bio.l127-bf .l38-bst small{font-size:9.5px}
+#l30-bio.l127-bf .l38-bst .l38-bg{font-size:9px}
+#l30-bio.l127-bf .l38-map{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;border-radius:14px}
+#l30-bio.l127-bf .l38-map>svg{width:100%;height:100%;max-height:none!important}
+#l30-bio.l127-bf .l38-bact{flex:0 0 auto;margin-top:6px}
+#l30-bio.l127-bf .l38-bact button{padding:9px 8px;font-size:13px}
+/* botão no canto do mapa */
+.l127-bmb{position:absolute;top:8px;right:8px;z-index:5;margin:0;padding:9px 12px;border-radius:12px;font-weight:800;font-size:13px;color:#10230f;background:linear-gradient(135deg,#b6f56a,#5fd14a);border:1px solid #d9ff9a;box-shadow:0 4px 14px #000a,0 0 14px #9df07a66;animation:l127bp 2.4s ease-in-out infinite}
+.l127-bmb span{font-size:12px}
+@keyframes l127bp{50%{box-shadow:0 4px 14px #000a,0 0 22px #9df07acc}}
+@media (max-width:520px){.l127-bmb span{display:none}.l127-bmb{font-size:20px;padding:6px 10px}.l127-bmb::after{content:" Evoluir";font-size:12px}}
+/* janela de evolução no centro do mapa */
+.l127-bmod{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:10px;background:#020604b8;backdrop-filter:blur(2px)}
+.l127-bmod.on{display:flex}
+.l127-bmw{width:100%;max-width:560px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(160deg,#0d1d14,#070c0a);border:1px solid #3c8a4c;border-radius:16px;padding:10px;box-shadow:0 10px 40px #000;text-align:center}
+.l127-bmh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.l127-bmh b{font-size:16px;color:#c8ff9a}
+.l127-bmh button{margin:0;padding:6px 10px;font-size:12px}
+.l127-bmw .l30-ups{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));text-align:left}
+.l127-bmw .l38-obj{display:block;margin-top:8px;font-size:11.5px;color:#93b39c;text-align:left}
+/* informação e notícias por cima do mapa */
+#l30-bio.l127-bf .l38-map .l38-pinfo{position:absolute;left:8px;top:8px;z-index:4;max-width:min(55%,300px);margin:0;padding:6px 9px;background:#050d09e0;font-size:11px}
+#l30-bio.l127-bf .l38-map .l38-pinfo b{font-size:12.5px}
+#l30-bio.l127-bf .l38-map .l30-news{position:absolute;left:8px;right:8px;bottom:34px;z-index:3;margin:0;min-height:0;max-height:3.4em;overflow:hidden;padding:4px 8px;background:#000a;border-radius:8px;font-size:11px;pointer-events:none}
+#l30-bio.l127-bf .l38-map .l30-news div:nth-child(n+3){display:none}
+#l30-bio.l127-bf .l38-map .l30-mhint{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+@media (min-width:900px){#l30-bio.l127-bf .l30-biob:not(.end){padding:12px 22px}#l30-bio.l127-bf .l38-bst b{font-size:19px}#l30-bio.l127-bf .l38-map .l38-pinfo{font-size:12.5px}#l30-bio.l127-bf .l38-map .l30-news{font-size:13px;left:50%;right:auto;transform:translateX(-50%);width:min(70%,760px);text-align:center}}
+
+/* --- Base: cartão do treino --- */
+.l127-btc{background:linear-gradient(135deg,#0f2418,#0a110d 60%,#26122a)!important;border:1px solid #3c8a4c!important;text-align:center}
+.l127-bth{display:flex;align-items:center;justify-content:center;gap:10px}
+.l127-bth>span{font-size:36px;filter:drop-shadow(0 0 8px #9df07a88)}
+.l127-bth small{display:block;font-size:10px;letter-spacing:.14em;color:#9df07a}
+.l127-bth b{font-size:18px}
+.l127-btc p{font-size:13px;color:#c9e7d0;margin:8px auto;max-width:520px}
+.l127-btc button{min-width:200px}
+
+/* --- Cassino organizado --- */
+.l127-cas{max-width:860px;margin-left:auto!important;margin-right:auto!important}
+.l127-cas .l15-cas-hd{text-align:left}
+.l127-cas .l15-cats{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))!important}
+.l127-cas .l15-cats button.l15-cat{justify-content:start}
+.l15-subs.l127-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;padding:6px;background:#0a1018;border-radius:12px}
+.l15-subs.l127-subs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 4px 7px;min-height:74px;border-radius:10px;background:#152030;border:1px solid #2c3d53;color:var(--t);white-space:normal;text-align:center;overflow:hidden}
+.l15-subs.l127-subs button .ic{font-size:24px;line-height:1.1}
+.l15-subs.l127-subs button b{font-size:12.5px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l15-subs.l127-subs button small{font-size:9.5px;line-height:1.15;color:var(--m);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l15-subs.l127-subs button.l15-on{background:linear-gradient(160deg,#e5ad42,#a8761e);border-color:#ffd98a;color:#1a1206;box-shadow:0 0 0 1px #e5ad4277,0 4px 12px #e5ad4233}
+.l15-subs.l127-subs button.l15-on small{color:#3a2708}
+@media (min-width:900px){.l15-subs.l127-subs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.l15-subs.l127-subs button{min-height:86px}.l15-subs.l127-subs button .ic{font-size:28px}}
+
+/* --- Ludo --- */
+.ld{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 8px 10px;min-height:100%;box-sizing:border-box}
+.ld-top{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.ld-top span{font-size:11.5px;padding:3px 8px;border-radius:12px;background:#0008;border:1px solid #fff2;white-space:nowrap}
+.ld-top span.on{box-shadow:0 0 0 2px #fff8;font-weight:800}
+.ld-top .g{border-color:#3fb85a}.ld-top .y{border-color:#e8c33a}.ld-top .b{border-color:#3a8ae8}
+.ld-board{--sz:min(94vw,calc(100dvh - 250px),640px);width:var(--sz);height:var(--sz);display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);gap:1px;padding:4px;box-sizing:border-box;background:#e9e3d2;border-radius:12px;box-shadow:0 10px 30px #000a,inset 0 0 0 3px #6b4a1f;position:relative}
+.ld-base{border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;padding:6%;box-sizing:border-box;position:relative}
+.ld-base em{font-style:normal;font-size:clamp(9px,2.6vmin,13px);font-weight:800;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+.ld-base.r{background:#d63a3a}.ld-base.g{background:#2f9e4a}.ld-base.y{background:#e2b51f}.ld-base.b{background:#2f74d0}
+.ld-base.on{box-shadow:0 0 0 3px #fff,0 0 18px #fff}
+.ld-slots{width:78%;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:10%;padding:10%;box-sizing:border-box;background:#fffe;border-radius:12px}
+.ld-slots i{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0001;box-shadow:inset 0 1px 3px #0003}
+.ld-c{background:#fff;border-radius:2px;box-shadow:inset 0 0 0 1px #0002}
+.ld-c.sf::after{content:"⭐";display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:clamp(7px,2vmin,12px);opacity:.75}
+.ld-c.st.r,.ld-c.hm.r{background:#ef7a7a}.ld-c.st.g,.ld-c.hm.g{background:#6dcd84}.ld-c.st.y,.ld-c.hm.y{background:#f2d465}.ld-c.st.b,.ld-c.hm.b{background:#76a8ea}
+.ld-c.st{box-shadow:inset 0 0 0 2px #0004}
+.ld-mid{position:relative;overflow:hidden;border-radius:4px;background:#333}
+.ld-mid i{position:absolute;inset:0}
+.ld-mid i.r{background:#d63a3a;clip-path:polygon(0 0,50% 50%,0 100%)}.ld-mid i.g{background:#2f9e4a;clip-path:polygon(0 0,100% 0,50% 50%)}
+.ld-mid i.y{background:#e2b51f;clip-path:polygon(100% 0,100% 100%,50% 50%)}.ld-mid i.b{background:#2f74d0;clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.ld-mid b{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;font-size:clamp(9px,2.4vmin,14px);color:#fff;text-shadow:0 1px 2px #000}
+.ld-mid b span:nth-child(1){grid-area:2/1}.ld-mid b span:nth-child(2){grid-area:1/1}.ld-mid b span:nth-child(3){grid-area:1/2}.ld-mid b span:nth-child(4){grid-area:2/2}
+.ld-stk{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.ld-stk.n2 .ld-tk,.ld-stk.n3 .ld-tk,.ld-stk.n4 .ld-tk{width:48%;height:48%}
+.ld-tk{display:block;width:78%;height:78%;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 3px #0008,inset 0 -3px 0 #0003;box-sizing:border-box;text-decoration:none;pointer-events:auto}
+.ld-slots .ld-tk{width:80%;height:80%}
+.ld-tk.r{background:radial-gradient(circle at 35% 30%,#ff9a9a,#c42525)}.ld-tk.g{background:radial-gradient(circle at 35% 30%,#8ff0a5,#1f8a3a)}
+.ld-tk.y{background:radial-gradient(circle at 35% 30%,#fff09a,#d0a010)}.ld-tk.b{background:radial-gradient(circle at 35% 30%,#9cc6ff,#1f5fc0)}
+.ld-tk.can{cursor:pointer;border-color:#fff;animation:ldp .8s ease-in-out infinite;position:relative;z-index:3}
+.ld-tk.mv{box-shadow:0 0 0 2px #000,0 0 10px #fff}
+@keyframes ldp{50%{transform:scale(1.18);box-shadow:0 0 0 3px #111,0 0 14px #fff}}
+.ld-bar{width:min(94vw,640px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#0009;border:1px solid #fff2;box-sizing:border-box}
+.ld-dw{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ld-dw small{font-size:10px;color:#cfd8e3;white-space:nowrap}
+.ld-die{width:44px;height:44px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;box-sizing:border-box;border-radius:10px;background:#fff;box-shadow:0 3px 0 #bbb,0 4px 10px #0008}
+.ld-die i{border-radius:50%;margin:2px}.ld-die i.on{background:#111}
+.ld-die.z{opacity:.45}
+.ld-dw.r .ld-die{box-shadow:0 3px 0 #c42525,0 4px 10px #0008}.ld-dw.g .ld-die{box-shadow:0 3px 0 #1f8a3a,0 4px 10px #0008}.ld-dw.y .ld-die{box-shadow:0 3px 0 #d0a010,0 4px 10px #0008}.ld-dw.b .ld-die{box-shadow:0 3px 0 #1f5fc0,0 4px 10px #0008}
+.ld-msg{font-size:13px;font-weight:700;color:#fff;min-width:0}
+.ld-msg.my{color:#ffd98a}
+.ld-log{font-size:11px;font-weight:400;color:#b9c6d4;margin-top:2px}.ld-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-roll{margin:0;padding:12px 16px;font-size:15px;animation:ldp2 1.2s ease-in-out infinite}
+@keyframes ldp2{50%{box-shadow:0 0 0 3px #ffd98a88}}
+
+/* --- Conquista --- */
+.cq{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 8px 10px;min-height:100%;box-sizing:border-box}
+.cq-top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px}
+.cq-top span{font-size:11.5px;padding:3px 9px;border-radius:12px;background:#0008;border:1px solid #fff3;white-space:nowrap}
+.cq-top span.r{border-color:#e05050}.cq-top span.b{border-color:#4a8ae8}.cq-top span.g{border-color:#3fb85a}
+.cq-top span.on{box-shadow:0 0 0 2px #fff8;font-weight:800}.cq-top span.out{opacity:.4;text-decoration:line-through}
+.cq-top em{font-style:normal;font-size:11px;color:#cfd8e3}
+.cq-wrap{position:relative;width:min(96vw,calc((100dvh - 260px) * 1.025),760px)}
+.cq-map{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px #000a}
+.cq-sea{fill:#0d3550}
+.cq-rg{stroke-width:2;stroke-dasharray:6 4}
+.cq-rg.k0{fill:#3a5e3a55;stroke:#8fd48f}.cq-rg.k1{fill:#6a5a2a55;stroke:#e8c86a}.cq-rg.k2{fill:#5a3a5e55;stroke:#c88fe0}.cq-rg.k3{fill:#6a3a2a55;stroke:#ef9a6a}
+.cq-rn{font-size:10px;font-weight:800;fill:#fffc;letter-spacing:.05em}
+.cq-ln line{stroke:#ffffff55;stroke-width:2;stroke-dasharray:4 3}
+.cq-t path{stroke:#0008;stroke-width:1.5;transition:fill .3s}
+.cq-t.r path{fill:#c94040}.cq-t.b path{fill:#3a72c8}.cq-t.g path{fill:#2f9a4c}
+.cq-t .nm{font-size:9px;font-weight:800;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000a;stroke-width:2.5px}
+.cq-t circle{fill:#111;stroke:#fff;stroke-width:1.5}
+.cq-t .tr{font-size:11px;font-weight:900;fill:#fff;text-anchor:middle}
+.cq-t[data-k]{cursor:pointer}
+.cq-t[data-k] path{stroke:#fff;stroke-width:2}
+.cq-t.sel path{stroke:#ffd98a;stroke-width:4;filter:drop-shadow(0 0 6px #ffd98a)}
+.cq-t.tg path{stroke:#fff;stroke-width:3;stroke-dasharray:5 3;animation:cqd 1s linear infinite}
+@keyframes cqd{to{stroke-dashoffset:-16}}
+.cq-t.hit circle{fill:#ffd98a;stroke:#000}.cq-t.hit .tr{fill:#000}
+.cq-dice{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:12px;background:#000c;border:1px solid #fff3}
+.cq-dice span{display:flex;gap:4px}
+.cq-dice i{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-style:normal;font-weight:900;font-size:14px}
+.cq-dice .a i{background:#e05050;color:#fff}.cq-dice .d i{background:#f2f2f2;color:#111}
+.cq-dice small{color:#fff9}
+.cq-msg{font-size:13px;font-weight:700;text-align:center;color:#fff;max-width:640px}
+.cq-msg.my{color:#ffd98a}
+.cq-log{font-size:11px;color:#b9c6d4;text-align:center;max-width:640px}
+.cq-act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cq-act button{margin:0;padding:10px 16px}
+.cq-rn{text-anchor:middle;font-size:10px;paint-order:stroke;stroke:#0d3550;stroke-width:3px}
+.cq-rn.own{font-size:11px}.cq-rn.own.r{fill:#ff9a9a}.cq-rn.own.b{fill:#9cc6ff}.cq-rn.own.g{fill:#8ff0a5}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -22383,8 +22525,7 @@ try{l114Gap=function(){const s=l26OwnSim(true);return Math.max(6,L126_INC/Math.m
 
 /* =================== 2. BOATE: foto certa e briga de bar leve no celular =================== */
 /* as boates populares usavam uma foto de rua (praça com mesas) e outra de lanchonete: agora todas são casas noturnas */
-try{const R0=L26_IMG.r.slice(),pick=a=>a.map(i=>R0[i]).filter(Boolean);
- if(R0.length>=21){L26_IMG.p=pick([7,14,16,19,20,11,9,18]);L26_IMG.r=pick([0,1,2,3,4,6,8,10,12,13,15,17])}}catch(e){console.error("L126 boate img",e)}
+/* (Lote 127: as fotos das boates populares voltaram a ser as de antes) */
 /* a briga de bar redesenhava a tela 20 vezes por segundo (pesado no celular, botões "piscando"): agora só quando algo muda */
 {const _st=l52BfStep;l52BfStep=function(){const G=L52BF;if(!G||G.st!=="fight")return _st.apply(this,arguments);const D=l52BfDraw;let drew=0;l52BfDraw=function(){drew=1};
  try{_st.apply(this,arguments)}finally{l52BfDraw=D}
@@ -22499,7 +22640,7 @@ function ucRender(){const b=l118Body(),T=ucG();if(!b)return;if(!T||!T.st)return 
  b.innerHTML=ucTable(st,0,{pick:UC.pick,ult:UC.ult,busy:T.done})+(T.done?l118EndBox(T.res==="win"?"🏆":"😞",T.res==="win"?"Você ficou sem cartas!":`${esc(ucNm(st,st.win))} venceu`,T.res==="win"?`Você recebeu <b>${M(T.got)}</b>.`:`Você perdeu ${M(T.bet)}. Restaram ${st.h[0].length} carta(s) na sua mão.`,T.res):"")}
 function ucEnd(T){if(T.done||T.st.win==null)return;T.done=1;const win=T.st.win===0,g=win?Math.round(T.bet*UC_PAY):0;if(g)S.money+=g;T.res=win?"win":"lose";T.got=g;l118Fin("uno",T.res,0,g,T.bet);try{save()}catch(e){}}
 function ucCpu(){const T=ucG();if(!T||T.done||!T.st)return;const st=T.st;if(st.win!=null){ucEnd(T);return ucRender()}if(st.turn===0)return;
- const n0=st.n;l118Later(()=>{const t=ucG();if(!t||t!==T||t.done||st.n!==n0||st.turn===0)return;const p=st.turn;ucAct(st,p,ucAuto(st,p));if(st.win!=null)ucEnd(T);ucRender();ucCpu()},st.drew?650:950)}
+ const n0=st.n;l118Later(()=>{const t=ucG();if(!t||t!==T||t.done||st.n!==n0||st.turn===0)return;const p=st.turn;ucAct(st,p,ucAuto(st,p));if(st.win!=null)ucEnd(T);ucRender();ucCpu()},st.drew?1100:1700)}
 function ucMy(a){const T=ucG();if(!T||T.done||!T.st)return;const st=T.st;if(st.turn!==0)return;a.ult=!!UC.ult;if(!ucAct(st,0,a))return;UC.pick=null;if(a.k==="play")UC.ult=0;if(st.win!=null)ucEnd(T);ucRender();ucCpu();try{save()}catch(e){}}
 L118_G.uno={ic:"🎴",nm:"Última Carta",sub:"CASSINO · CARTAS",render:ucRender,
  click(k,p){const T=ucG();
@@ -22667,6 +22808,203 @@ ROUBOS
 
 TELEFONE
 - O carro "sem documento" dos eventos nunca é a Ferrari (Ferrari só com CCoin).`])}catch(e){}
+
+/* ===== LOTE 127 (2026-12-14): boate aleatória não leva mais à sua boate · confirmação na frente das fichas · Última Carta mais calma ·
+   treino de Guerra Biológica na Base · Guerra Biológica em tela cheia · Ludo e Conquista no Tabuleiro · Cassino organizado ===== */
+
+/* =================== 1. BOATES =================== */
+/* causa: com boate própria, a tela de Boates abria sempre na aba "Minhas boates" (e de dia o Lote 118 deixa lá);
+   à noite, o primeiro "Entrar" era o da sua boate. Agora à noite a tela abre em "Casas abertas" e as boates da cidade
+   nunca têm o mesmo nome de uma boate sua (o nome igual misturava as duas). */
+{const _h=A.homeGo;A.homeGo=function(k){try{if(k==="nit"&&!clubCur())L24().ctab=isNight()?"city":(S.oc&&S.oc.length?"mine":"city")}catch(e){}return _h.apply(this,arguments)}}
+function l127NcFix(){try{const own=new Set((S.oc||[]).map(c=>c.n));(S.nc||[]).forEach(c=>{let k=0;while(own.has(c.n)&&k<30){c.n=NP[ri(0,NP.length-1)]+" "+(c.p>=L26_LUX?L26_LUXN[ri(0,L26_LUXN.length-1)]:NS[ri(0,NS.length-1)]);k++}})}catch(e){}}
+{const _g=ncgen;ncgen=function(){const r=_g.apply(this,arguments);l127NcFix();return r}}
+{const _v=VW.nit;VW.nit=function(){l127NcFix();let h=_v.apply(this,arguments);try{if(!clubCur())h=h.replace(/(<button class="[^"]*" data-a="ocenter" data-p="\d+"[^>]*>)🚪 Entrar grátis/g,"$1🏠 Entrar na SUA boate")}catch(e){}return h}}
+
+/* =================== 2. CONFIRMAÇÕES SEMPRE NA FRENTE =================== */
+/* a janela de confirmação ficava atrás da ficha da gangue rival (e de outras telas cheias) */
+try{const st=document.createElement("style");st.textContent="#uim{z-index:9800!important}#toast{z-index:9900!important}";document.head.appendChild(st)}catch(e){}
+
+/* =================== 3. GUERRA BIOLÓGICA: treino na Base e tela cheia =================== */
+const L127_BIO_EN=["Ilha de Treino","🏝️"];
+function l127BioTrain(){if(B38)return;B38={en:L127_BIO_EN,train:1,ph:"start",t:0,inf:B38_PROV.map(()=>0),hos:B38_PROV.map(()=>0),vac:0,det:0,pts:3,up:{},tab:"tr",sp:1,bub:[],nb:0,news:["🧪 TREINO: laboratório de simulação pronto. Toque numa província para soltar a cepa. Sem prêmio e sem efeito na guerra."],cl:0,pc:0,pt5:0,ht:0,sab:0,sel:-1,menu:0};
+ const el=document.createElement("div");el.id="l30-bio";el.className="l38-bio";document.body.appendChild(el);el.addEventListener("click",b38Click);b38Draw();B38.iv=setInterval(b38Tick,250)}
+A.l127BioTrain=function(){l127BioTrain()};
+{const _f=b38Finish;b38Finish=function(win,why){const G=B38;if(!G||!G.train)return _f.apply(this,arguments);if(G.ph==="end")return;G.ph="end";G.res={win,why,fx:0,tot:b38Tot()};b38Draw()}}
+{const _c=b38Click;b38Click=function(e){const G=B38,b=e.target.closest("[data-b]");if(G&&G.train&&b&&b.dataset.b==="quit"&&(G.ph==="start"||G.ph==="end")){e.stopPropagation();return b38Close()}return _c.apply(this,arguments)}}
+{const _d=b38Draw;b38Draw=function(){const r=_d.apply(this,arguments);try{l127BioLayout()}catch(e){console.error("L127 bio",e)}return r}}
+function l127BioLayout(){const G=B38,el=document.getElementById("l30-bio");if(!G||!el)return;el.classList.add("l127-bf");
+ if(!el.dataset.l127){el.dataset.l127=1;el.addEventListener("click",e=>{const b=e.target.closest("[data-l127]");if(!b||!B38)return;e.stopPropagation();B38.menu=b.dataset.l127==="menu"?(B38.menu?0:1):0;const m=el.querySelector(".l127-bmod");if(m)m.classList.toggle("on",!!B38.menu)})}
+ if(G.ph==="end"){if(G.train){const box=el.querySelector(".l30-biob");if(box){box.innerHTML=box.innerHTML.replace(/<small>Efeito na guerra<\/small><b[^>]*>[^<]*<\/b>/,"<small>Treino</small><b>sem prêmio</b>").replace("Voltar para a guerra","Voltar para a Base").replace(/<small class="l38-bnx">[^<]*<\/small>/,'<small class="l38-bnx">Treino livre: jogue quantas vezes quiser.</small>').replace(/GUERRA BIOLÓGICA · /,"TREINO DE GUERRA BIOLÓGICA · ").replace("Você Venceu a Guerra","Você venceu o treino").replace("Você foi derrotado!","A cepa perdeu no treino")}}return}
+ const box=el.querySelector(".l30-biob"),map=el.querySelector(".l38-map"),panel=el.querySelector("#b30-panel");if(!box||!map||!panel)return;
+ if(G.train){const hd=box.querySelector(".l30-bhd small");if(hd)hd.textContent="🧪 TREINO · GUERRA BIOLÓGICA (sem prêmio)"}
+ const btn=document.createElement("button");btn.className="l127-bmb";btn.dataset.l127="menu";btn.innerHTML="🧬<span> Sintomas · Transmissão · Resistência</span>";map.appendChild(btn);
+ const mod=document.createElement("div");mod.className="l127-bmod"+(G.menu?" on":"");mod.innerHTML=`<div class="l127-bmw"><div class="l127-bmh"><b>🧬 Evoluir a cepa</b><button class="s2" data-l127="x">✕ Voltar ao mapa</button></div></div>`;
+ const w=mod.firstChild;w.appendChild(panel);const obj=box.querySelector(".l38-obj");if(obj)w.appendChild(obj);map.appendChild(mod);
+ const info=box.querySelector("#b38-info"),news=box.querySelector("#b30-news");if(info)map.appendChild(info);if(news)map.appendChild(news)}
+/* Base do Programa Espacial: cartão do treino */
+{const _b=l42BaseView;l42BaseView=function(){let h=_b.apply(this,arguments);try{h=`<div class="card l127-btc"><div class="l127-bth"><span>☣️</span><div><small>LABORATÓRIO DA BASE</small><b>Treino de Guerra Biológica</b></div></div><p>Treine a cepa numa ilha de simulação: mesmas regras da Guerra Biológica de verdade, em tela cheia, quantas vezes quiser. <b>Sem prêmio</b> e sem efeito em guerras.</p>${B("🧪 Treinar agora","l127BioTrain","","y")}</div>`+h}catch(e){}return h}}
+
+/* =================== 4. CASSINO: visual organizado =================== */
+const L127_DESC={bj:"21 contra a banca",pk:"Texas Hold'em",pac:"Paciência",bur:"Canastra",tru:"Truco paulista",sue:"Em dupla",uno:"Cores e números",dama:"Capture as peças",xad:"Xeque-mate",mag:"Bairros e esquemas",lud:"Dado e corrida",con:"Conquiste o mapa",sin:"Bola 8",dar:"Alvo",peb:"Totó"};
+{const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{h=l127Cas(h)}catch(e){console.error("L127 cas",e)}return h}}
+function l127Cas(h){const t=document.createElement("template");t.innerHTML=h;const c=t.content.querySelector(".l15-cas");if(!c)return h;c.classList.add("l127-cas");
+ c.querySelectorAll(".l15-subs button[data-a=casSub]").forEach(b=>{const k=b.dataset.p,tx=b.textContent.trim(),m=tx.match(/^(\S+)\s+(.*)$/),ic=m?m[1]:"🎲",nm=m?m[2]:tx;b.innerHTML=`<span class="ic">${ic}</span><b>${esc(nm)}</b><small>${esc(L127_DESC[k]||"")}</small>`});
+ const subs=c.querySelector(".l15-subs");if(subs)subs.classList.add("l127-subs");return t.innerHTML}
+
+/* ===== LOTE 127b: Cassino › Tabuleiro › Ludo e Conquista ===== */
+{const _s=l118S;l118S=function(){const Q=_s.apply(this,arguments);["lud","con"].forEach(g=>{Q.st[g]=Q.st[g]||{j:0,w:0,b:0,lu:0}});return Q}}
+const L127_NM=["Você","Tonho","Lúcia","Rita"],L127_IC=["🧑","🧔","👩","👱‍♀️"];
+function l127Wait(ms){return ms}
+/* =================== LUDO =================== */
+/* trilha de 52 casas num tabuleiro 15×15; cada cor sai da sua casa inicial (0, 13, 26, 39), dá a volta e entra na reta final de 5 casas */
+const LD_PATH=(()=>{const P=[],seg=(r0,c0,r1,c1)=>{const dr=Math.sign(r1-r0),dc=Math.sign(c1-c0);let r=r0,c=c0;for(;;){P.push([r,c]);if(r===r1&&c===c1)break;r+=dr;c+=dc}};
+ seg(6,1,6,5);seg(5,6,0,6);seg(0,7,0,7);seg(0,8,5,8);seg(6,9,6,14);seg(7,14,7,14);seg(8,14,8,9);seg(9,8,14,8);seg(14,7,14,7);seg(14,6,9,6);seg(8,5,8,0);seg(7,0,7,0);seg(6,0,6,0);return P})();
+const LD_HOME=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
+const LD_START=[0,13,26,39],LD_SAFE=[0,8,13,21,26,34,39,47],LD_COL=["r","g","y","b"],LD_CN=["vermelho","verde","amarelo","azul"],LD_PAY=3.5,LD_FIN=56;
+const LD_BASE=[[1,1],[1,10],[10,10],[10,1]];
+function ldNew(){return {pl:[0,1,2,3].map(p=>({t:[-1,-1,-1,-1]})),turn:0,die:0,rolled:0,six:0,win:null,ev:["Começou! Tire 6 para sair da base."],n:0,mv:null}}
+function ldAbs(p,r){return r>=0&&r<=50?(LD_START[p]+r)%52:-1}
+function ldCanMove(L,p,i,d){const r=L.pl[p].t[i];if(r===LD_FIN)return false;if(r<0)return d===6;return r+d<=LD_FIN}
+function ldMoves(L,p,d){return [0,1,2,3].filter(i=>ldCanMove(L,p,i,d))}
+function ldEv(L,t){L.ev.unshift(t);L.ev=L.ev.slice(0,5)}
+function ldRoll(L){if(L.win!=null||L.rolled)return 0;L.die=ri(1,6);L.rolled=1;L.n++;const p=L.turn;if(L.die===6)L.six++;else L.six=0;
+ if(L.six>=3){ldEv(L,`${L127_NM[p]} tirou três 6 seguidos e perdeu a vez.`);L.six=0;ldNext(L);return L.die}
+ if(!ldMoves(L,p,L.die).length){ldEv(L,`${L127_NM[p]} tirou ${L.die} e não pode mexer.`);ldNext(L,true)}return L.die}
+function ldNext(L,keep){L.rolled=0;if(!(keep&&L.die===6&&L.six>0))L.turn=(L.turn+1)%4;if(L.die!==6)L.six=0}
+function ldMove(L,i){const p=L.turn,d=L.die;if(!L.rolled||L.win!=null||!ldCanMove(L,p,i,d))return false;const T=L.pl[p].t;let extra=d===6,cap="";
+ if(T[i]<0){T[i]=0}else T[i]+=d;L.mv={p,i,n:L.n};const a=ldAbs(p,T[i]);
+ if(a>=0&&!LD_SAFE.includes(a)){L.pl.forEach((o,q)=>{if(q===p)return;o.t.forEach((r,j)=>{if(ldAbs(q,r)===a){o.t[j]=-1;cap=L127_NM[q];extra=true}})})}
+ if(T[i]===LD_FIN){ldEv(L,`🏁 ${L127_NM[p]} levou um peão para casa!`);extra=true}else ldEv(L,`${L127_NM[p]} andou ${d}${cap?` e capturou um peão de ${cap}! 💥`:""}.`);
+ if(T.every(r=>r===LD_FIN)){L.win=p;ldEv(L,`🏆 ${L127_NM[p]} venceu o Ludo!`);return true}
+ L.rolled=0;if(!extra){L.turn=(L.turn+1)%4;L.six=0}return true}
+function ldAi(L){const p=L.turn,d=L.die,ms=ldMoves(L,p,d);if(!ms.length)return -1;const T=L.pl[p].t;
+ const sc=i=>{const r=T[i],nr=r<0?0:r+d,a=ldAbs(p,nr);let s=0;if(nr===LD_FIN)s+=60;if(r<0)s+=40;
+  if(a>=0&&!LD_SAFE.includes(a))L.pl.forEach((o,q)=>{if(q!==p&&o.t.some(x=>ldAbs(q,x)===a))s+=80});if(a>=0&&LD_SAFE.includes(a))s+=12;if(nr>50)s+=15;s+=(r<0?0:r)*.3;return s+Math.random()*4};
+ return ms.slice().sort((a,b)=>sc(b)-sc(a))[0]}
+const LD={busy:0};
+function ldG(){return l118S().lud||null}
+function ldCell(r,c){return `grid-row:${r+1};grid-column:${c+1}`}
+function ldBoard(L,my,ms){let h="";
+ [0,1,2,3].forEach(p=>{const [r,c]=[[0,0],[0,9],[9,9],[9,0]][p];h+=`<div class="ld-base ${LD_COL[p]}${L.turn===p&&L.win==null?" on":""}" style="grid-row:${r+1}/span 6;grid-column:${c+1}/span 6"><em>${L127_IC[p]} ${L127_NM[p]}</em><div class="ld-slots">${[0,1,2,3].map(i=>{const at=L.pl[p].t[i]<0;const can=my&&p===0&&ms.includes(i)&&at;return `<i>${at?`<u class="ld-tk ${LD_COL[p]}${can?" can":""}"${can?` data-k="ldmv" data-p="${i}"`:""}></u>`:""}</i>`}).join("")}</div></div>`});
+ LD_PATH.forEach(([r,c],a)=>{const st=LD_START.indexOf(a);h+=`<div class="ld-c${st>=0?" st "+LD_COL[st]:""}${LD_SAFE.includes(a)&&st<0?" sf":""}" style="${ldCell(r,c)}"></div>`});
+ LD_HOME.forEach((col,p)=>col.forEach(([r,c])=>{h+=`<div class="ld-c hm ${LD_COL[p]}" style="${ldCell(r,c)}"></div>`}));
+ h+=`<div class="ld-mid" style="grid-row:7/span 3;grid-column:7/span 3"><i class="r"></i><i class="g"></i><i class="y"></i><i class="b"></i><b>${[0,1,2,3].map(p=>L.pl[p].t.filter(x=>x===LD_FIN).length).map((n,p)=>`<span class="${LD_COL[p]}">${n}</span>`).join("")}</b></div>`;
+ /* peões na trilha */
+ const at={};L.pl.forEach((o,p)=>o.t.forEach((r,i)=>{if(r<0||r===LD_FIN)return;const pos=r<=50?LD_PATH[ldAbs(p,r)]:LD_HOME[p][r-51];const k=pos.join(",");(at[k]=at[k]||[]).push([p,i])}));
+ Object.entries(at).forEach(([k,arr])=>{const [r,c]=k.split(",").map(Number);h+=`<div class="ld-stk n${Math.min(4,arr.length)}" style="${ldCell(r,c)}">${arr.map(([p,i])=>{const can=my&&p===0&&ms.includes(i);const mv=L.mv&&L.mv.p===p&&L.mv.i===i&&L.mv.n===L.n;return `<u class="ld-tk ${LD_COL[p]}${can?" can":""}${mv?" mv":""}"${can?` data-k="ldmv" data-p="${i}"`:""}></u>`}).join("")}</div>`});
+ return `<div class="ld-board">${h}</div>`}
+function ldDie(v,cls){const P={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]}[v]||[];return `<div class="ld-die ${cls||""}">${[1,2,3,4,5,6,7,8,9].map(k=>`<i${P.includes(k)?' class="on"':""}></i>`).join("")}</div>`}
+const LD_RULES=`<p><b>Ludo</b>: você (${LD_CN[0]}) contra Tonho, Lúcia e Rita. Quem levar os <b>4 peões para casa</b> primeiro vence e leva <b>3,5×</b> a aposta.</p>
+<ul><li>Role o dado. Tire <b>6</b> para tirar um peão da base. Tirou 6, joga de novo (três 6 seguidos perdem a vez).</li>
+<li>Os peões dão a volta no tabuleiro e entram na reta da sua cor. Para chegar ao centro é preciso o número exato.</li>
+<li>Parar em cima de um peão rival manda ele de volta para a base (e você joga de novo). As casas com ⭐ e as casas de saída são seguras.</li></ul><p class="l118-camp">🏆 No campeonato: vitória 3 pontos.</p>`;
+function ldRender(){const b=l118Body(),G=ldG();if(!b)return;if(!G||!G.L)return l118Intro("lud",LD_RULES);const L=G.L,my=!G.done&&L.win==null&&L.turn===0,ms=my&&L.rolled?ldMoves(L,0,L.die):[];
+ const msg=G.done?"":my?(L.rolled?(ms.length?`Você tirou ${L.die}: toque num peão que brilha.`:"Sem jogada."):"Sua vez: role o dado!"):`Vez de ${L127_NM[L.turn]}…`;
+ b.innerHTML=`<div class="ld"><div class="ld-top">${[1,2,3].map(p=>`<span class="${LD_COL[p]}${L.turn===p?" on":""}">${L127_IC[p]} ${L127_NM[p]} · ${L.pl[p].t.filter(x=>x===LD_FIN).length}/4</span>`).join("")}</div>${ldBoard(L,my,ms)}
+ <div class="ld-bar"><div class="ld-dw ${LD_COL[L.turn]}">${ldDie(L.die||1,L.die?"":"z")}<small>${L.die?L127_NM[L.mv&&L.mv.n===L.n?L.mv.p:L.turn]+" · "+L.die:"dado"}</small></div><div class="ld-msg${my?" my":""}">${msg}<div class="ld-log">${L.ev.slice(0,2).map(t=>`<div>${esc(t)}</div>`).join("")}</div></div>${my&&!L.rolled?'<button class="y ld-roll" data-k="ldroll">🎲 Rolar</button>':""}</div></div>
+ ${G.done?l118EndBox(G.res==="win"?"🏆":"😞",G.res==="win"?"Você venceu o Ludo!":`${L127_NM[L.win]} venceu`,G.res==="win"?`Você recebeu <b>${M(G.got)}</b>.`:`Você perdeu ${M(G.bet)}. Seus peões em casa: ${L.pl[0].t.filter(x=>x===LD_FIN).length}/4.`,G.res):""}`}
+function ldEnd(G){if(G.done||G.L.win==null)return;G.done=1;const win=G.L.win===0,g=win?Math.round(G.bet*LD_PAY):0;if(g)S.money+=g;G.res=win?"win":"lose";G.got=g;l118Fin("lud",G.res,0,g,G.bet);try{save()}catch(e){}}
+function ldCpu(){const G=ldG();if(!G||G.done||!G.L)return;const L=G.L;if(L.win!=null){ldEnd(G);return ldRender()}if(L.turn===0)return;const n0=L.n,t0=L.turn,r0=L.rolled;
+ l118Later(()=>{const g=ldG();if(g!==G||G.done||L.n!==n0||L.turn!==t0||L.rolled!==r0)return;if(!L.rolled){ldRoll(L);ldRender();return ldCpu()}const i=ldAi(L);if(i>=0)ldMove(L,i);else ldNext(L);if(L.win!=null)ldEnd(G);ldRender();ldCpu()},L.rolled?900:1000)}
+function ldAfterMine(){const G=ldG(),L=G.L;if(L.win!=null)ldEnd(G);ldRender();if(!G.done&&L.turn===0&&L.rolled){const ms=ldMoves(L,0,L.die);if(ms.length===1){l118Later(()=>{if(ldG()===G&&L.turn===0&&L.rolled){ldMove(L,ms[0]);ldAfterMine()}},700)}}ldCpu();try{save()}catch(e){}}
+L118_G.lud={ic:"🎲",nm:"Ludo",sub:"CASSINO · TABULEIRO",render:ldRender,
+ click(k,p){const G=ldG();
+  if(k==="go"){if(G&&!G.done)return ldRender();const bet=l15Bet();if(!pay(bet))return;l118S().lud={bet,L:ldNew(),done:0};try{R(1)}catch(_){}ldRender();return}
+  if(k==="again"){l118S().lud=null;return ldRender()}
+  if(!G||G.done||!G.L)return;const L=G.L;if(L.turn!==0)return;
+  if(k==="ldroll"){if(L.rolled)return;ldRoll(L);return ldAfterMine()}
+  if(k==="ldmv"){if(ldMove(L,+p))ldAfterMine()}},
+ leave(){return true}};
+
+/* =================== CONQUISTA (guerra de territórios no mapa) =================== */
+/* 16 territórios em 4 regiões; reforce, ataque com dados (ataque até 3, defesa até 2) e domine 12 territórios */
+const CQ_T=[["Porto Alto",60,58,0],["Serra Fria",150,40,0],["Vale Verde",70,150,0],["Pedra Azul",165,135,0],
+ ["Ilha Norte",265,48,1],["Farol",350,70,1],["Cabo Leste",255,140,1],["Salinas",345,165,1],
+ ["Deserto",55,250,2],["Oásis",150,235,2],["Cânion",60,345,2],["Duna Rubra",160,335,2],
+ ["Capital",260,240,3],["Mangue",350,255,3],["Usina",250,340,3],["Baía Sul",345,350,3]];
+const CQ_ADJ=[[1,2,3],[0,3,4],[0,3,8],[0,1,2,6,9],[1,5,6],[4,7],[3,4,7,12],[5,6,13],[2,9,10],[3,8,11,12],[8,11],[9,10,14],[6,9,13,14],[7,12,15],[11,12,15],[13,14]];
+const CQ_REG=[["Norte",2],["Leste",2],["Oeste",2],["Sul",3]],CQ_COL=["r","b","g"],CQ_NM=["Você","Tonho","Rita"],CQ_GOAL=12,CQ_PAY=2.8,CQ_MAXR=40;
+function cqNew(){const own=l118Shuf([0,0,0,0,0,0,1,1,1,1,1,2,2,2,2,2]);return {o:own,tr:own.map(()=>2),turn:0,ph:"ref",ref:0,sel:-1,r:1,win:null,ev:["Começou! Reforce seus territórios e ataque os vizinhos. Meta: 12 territórios."],dice:null,n:0}}
+function cqCount(C,p){return C.o.filter(x=>x===p).length}
+function cqBonus(C,p){let b=Math.max(3,Math.floor(cqCount(C,p)/3));CQ_REG.forEach((g,ri_)=>{const ts=CQ_T.map((t,i)=>t[3]===ri_?i:-1).filter(i=>i>=0);if(ts.every(i=>C.o[i]===p))b+=g[1]});return b}
+function cqEv(C,t){C.ev.unshift(t);C.ev=C.ev.slice(0,5)}
+function cqStart(C){C.ref=cqBonus(C,C.turn);C.ph="ref";C.sel=-1}
+function cqBattle(C,a,d){const na=Math.min(3,C.tr[a]-1),nd=Math.min(2,C.tr[d]);if(na<1)return null;const A_=Array.from({length:na},()=>ri(1,6)).sort((x,y)=>y-x),D=Array.from({length:nd},()=>ri(1,6)).sort((x,y)=>y-x);let la=0,ld=0;
+ for(let k=0;k<Math.min(na,nd);k++){if(A_[k]>D[k])ld++;else la++}C.tr[a]-=la;C.tr[d]-=ld;C.n++;C.dice={a:A_,d:D,at:a,df:d,n:C.n};const pa=C.o[a],pd=C.o[d];
+ let txt=`${CQ_NM[pa]} atacou ${CQ_T[d][0]}: perdeu ${la}, ${CQ_NM[pd]} perdeu ${ld}.`;
+ if(C.tr[d]<=0){C.o[d]=pa;const mv=Math.min(na,C.tr[a]-1);C.tr[d]=Math.max(1,mv);C.tr[a]-=Math.max(1,mv);txt=`💥 ${CQ_NM[pa]} conquistou ${CQ_T[d][0]} de ${CQ_NM[pd]}!`;C.dice.won=1;if(!C.o.includes(pd))txt+=` ${CQ_NM[pd]} foi eliminado!`}
+ cqEv(C,txt);cqCheck(C);return C.dice}
+function cqCheck(C){if(C.win!=null)return;for(let p=0;p<3;p++){if(cqCount(C,p)>=CQ_GOAL||cqCount(C,p)===16){C.win=p;cqEv(C,`🏆 ${CQ_NM[p]} dominou ${cqCount(C,p)} territórios!`);return}}if(!C.o.includes(0)){const b=[1,2].sort((x,y)=>cqCount(C,y)-cqCount(C,x))[0];C.win=b;cqEv(C,"☠️ Você perdeu todos os territórios.")}}
+function cqEndTurn(C){if(C.win!=null)return;let p=C.turn;for(let k=0;k<3;k++){p=(p+1)%3;if(C.o.includes(p))break}if(p<=C.turn)C.r++;C.turn=p;
+ if(C.r>CQ_MAXR){const b=[0,1,2].sort((x,y)=>cqCount(C,y)-cqCount(C,x))[0];C.win=b;cqEv(C,`⏱ Fim das ${CQ_MAXR} rodadas: ${CQ_NM[b]} tem mais territórios.`);return}cqStart(C)}
+function cqFront(C,p,i){return CQ_ADJ[i].filter(j=>C.o[j]!==p).reduce((a,j)=>a+C.tr[j],0)}
+function cqAiRef(C){const p=C.turn,mine=C.o.map((o,i)=>o===p?i:-1).filter(i=>i>=0);const fr=mine.filter(i=>cqFront(C,p,i)>0);const pool=fr.length?fr:mine;
+ return pool.sort((a,b)=>(cqFront(C,p,b)-C.tr[b])-(cqFront(C,p,a)-C.tr[a]))[0]}
+function cqAiAtk(C){const p=C.turn;let best=null;C.o.forEach((o,i)=>{if(o!==p||C.tr[i]<3)return;CQ_ADJ[i].forEach(j=>{if(C.o[j]===p)return;const s=C.tr[i]-C.tr[j]+(C.o[j]===0?.5:0);if(s>=2&&(!best||s>best.s))best={a:i,d:j,s}})});return best}
+const CQ={};
+function cqG(){return l118S().con||null}
+const CQ_RULES=`<p><b>Conquista</b>: você contra Tonho e Rita num mapa de 16 territórios. Quem dominar <b>${CQ_GOAL} territórios</b> primeiro vence e leva <b>${String(CQ_PAY).replace(".",",")}×</b> a aposta.</p>
+<ul><li><b>Reforço</b>: no começo da vez você ganha tropas (1 para cada 3 territórios, mínimo 3, + bônus por região inteira). Toque nos seus territórios para colocar.</li>
+<li><b>Ataque</b>: toque num território seu com 2+ tropas e depois num vizinho inimigo. Ataque rola até 3 dados, defesa até 2; o maior de cada lado é comparado (empate é da defesa).</li>
+<li>Ao conquistar, suas tropas avançam. Termine a vez quando quiser. Máximo de ${CQ_MAXR} rodadas: depois disso vence quem tem mais territórios.</li></ul><p class="l118-camp">🏆 No campeonato: vitória 3 pontos.</p>`;
+function cqMap(C,my){const lines=[];CQ_ADJ.forEach((ns,i)=>ns.forEach(j=>{if(j>i)lines.push(`<line x1="${CQ_T[i][1]}" y1="${CQ_T[i][2]}" x2="${CQ_T[j][1]}" y2="${CQ_T[j][2]}"/>`)}));
+ const regs=CQ_REG.map((g,k)=>{const ts=CQ_T.filter(t=>t[3]===k),xs=ts.map(t=>t[1]),ys=ts.map(t=>t[2]);return `<rect class="cq-rg k${k}" x="${Math.min(...xs)-48}" y="${Math.min(...ys)-40}" width="${Math.max(...xs)-Math.min(...xs)+96}" height="${Math.max(...ys)-Math.min(...ys)+82}" rx="28"/>`}).join(""),rlab=CQ_REG.map((g,k)=>{const ts=CQ_T.filter(t=>t[3]===k),xs=ts.map(t=>t[1]),ys=ts.map(t=>t[2]);const own=ts.every(t=>C.o[CQ_T.indexOf(t)]===C.o[CQ_T.indexOf(ts[0])])?C.o[CQ_T.indexOf(ts[0])]:-1;return `<text class="cq-rn${own>=0?" own "+CQ_COL[own]:""}" x="${(Math.min(...xs)+Math.max(...xs))/2}" y="${Math.max(...ys)+38}">${g[0]} +${g[1]}${own>=0?" · "+CQ_NM[own]:""}</text>`}).join("");
+ const da=C.dice&&C.dice.n===C.n?C.dice:null;
+ const ts=CQ_T.map((t,i)=>{const o=C.o[i],sel=C.sel===i,tg=my&&C.ph==="atk"&&C.sel>=0&&CQ_ADJ[C.sel].includes(i)&&o!==0,can=my&&((C.ph==="ref"&&o===0)||(C.ph==="atk"&&((o===0&&C.tr[i]>=2)||tg)));
+  return `<g class="cq-t ${CQ_COL[o]}${sel?" sel":""}${tg?" tg":""}${da&&(da.at===i||da.df===i)?" hit":""}"${can?` data-k="cqt" data-p="${i}"`:""}><path d="M${t[1]-36} ${t[2]-22} q8 -12 36 -10 q30 -4 36 12 q6 18 -4 28 q-14 14 -34 10 q-26 2 -36 -12 q-8 -14 2 -28z"/><text class="nm" x="${t[1]}" y="${t[2]-4}">${esc(t[0])}</text><circle cx="${t[1]}" cy="${t[2]+12}" r="11"/><text class="tr" x="${t[1]}" y="${t[2]+16}">${C.tr[i]}</text></g>`}).join("");
+ return `<svg class="cq-map" viewBox="0 0 410 400" preserveAspectRatio="xMidYMid meet"><rect width="410" height="400" class="cq-sea"/>${regs}<g class="cq-ln">${lines.join("")}</g>${ts}${rlab}</svg>`}
+function cqRender(){const b=l118Body(),G=cqG();if(!b)return;if(!G||!G.C)return l118Intro("con",CQ_RULES);const C=G.C,my=!G.done&&C.win==null&&C.turn===0;
+ const da=C.dice&&C.dice.n===C.n?C.dice:null,dice=da?`<div class="cq-dice"><span class="a">${da.a.map(v=>`<i>${v}</i>`).join("")}</span><small>×</small><span class="d">${da.d.map(v=>`<i>${v}</i>`).join("")}</span></div>`:"";
+ const msg=G.done?"":my?(C.ph==="ref"?`Reforço: toque nos seus territórios para colocar <b>${C.ref}</b> tropa${C.ref===1?"":"s"}.`:C.sel>=0?`Atacando de <b>${esc(CQ_T[C.sel][0])}</b>: toque num vizinho inimigo (brilhando).`:"Ataque: toque num território seu com 2+ tropas."):`Vez de ${CQ_NM[C.turn]}…`;
+ const act=my?(C.ph==="ref"?`<button class="s2" data-k="cqauto">⚡ Distribuir ${C.ref}</button>`:`${C.sel>=0?'<button class="s2" data-k="cqdes">✖ Trocar origem</button>':""}<button class="y" data-k="cqend">⏭ Terminar a vez</button>`):"";
+ b.innerHTML=`<div class="cq"><div class="cq-top">${[0,1,2].map(p=>`<span class="${CQ_COL[p]}${C.turn===p&&C.win==null?" on":""}${C.o.includes(p)?"":" out"}">${["🧑","🧔","👱‍♀️"][p]} ${CQ_NM[p]} · <b>${cqCount(C,p)}</b>/${CQ_GOAL}</span>`).join("")}<em>Rodada ${Math.min(C.r,CQ_MAXR)}/${CQ_MAXR}</em></div>
+ <div class="cq-wrap">${cqMap(C,my)}${dice}</div><div class="cq-msg${my?" my":""}">${msg}</div><div class="cq-log">${C.ev.slice(0,2).map(t=>`<div>${esc(t)}</div>`).join("")}</div><div class="cq-act">${act}</div></div>
+ ${G.done?l118EndBox(G.res==="win"?"🏆":"😞",G.res==="win"?"Você conquistou o mapa!":`${CQ_NM[C.win]} venceu`,G.res==="win"?`Você recebeu <b>${M(G.got)}</b>.`:`Você perdeu ${M(G.bet)}. Seus territórios: ${cqCount(C,0)}.`,G.res):""}`}
+function cqEnd(G){if(G.done||G.C.win==null)return;G.done=1;const win=G.C.win===0,g=win?Math.round(G.bet*CQ_PAY):0;if(g)S.money+=g;G.res=win?"win":"lose";G.got=g;l118Fin("con",G.res,cqCount(G.C,0),g,G.bet);try{save()}catch(e){}}
+function cqCpu(){const G=cqG();if(!G||G.done||!G.C)return;const C=G.C;if(C.win!=null){cqEnd(G);return cqRender()}if(C.turn===0)return;const n0=C.n,t0=C.turn,r0=C.ref,ph0=C.ph;
+ l118Later(()=>{if(cqG()!==G||G.done||C.turn!==t0||C.n!==n0||C.ref!==r0||C.ph!==ph0)return;
+  if(C.ph==="ref"){const k=Math.min(C.ref,Math.max(1,Math.ceil(C.ref/2)));const i=cqAiRef(C);if(i!=null){C.tr[i]+=k;C.ref-=k;cqEv(C,`${CQ_NM[C.turn]} reforçou ${CQ_T[i][0]} (+${k}).`)}else C.ref=0;C.n++;if(C.ref<=0)C.ph="atk"}
+  else{const a=cqAiAtk(C);if(a&&(C.atk=(C.atk||0)+1)<=8)cqBattle(C,a.a,a.d);else{C.atk=0;cqEv(C,`${CQ_NM[C.turn]} terminou a vez.`);cqEndTurn(C);C.n++}}
+  if(C.win!=null)cqEnd(G);cqRender();cqCpu()},C.ph==="ref"?800:1100)}
+L118_G.con={ic:"🗺️",nm:"Conquista",sub:"CASSINO · TABULEIRO",render:cqRender,
+ click(k,p){const G=cqG();
+  if(k==="go"){if(G&&!G.done)return cqRender();const bet=l15Bet();if(!pay(bet))return;const C=cqNew();cqStart(C);l118S().con={bet,C,done:0};try{R(1)}catch(_){}cqRender();return}
+  if(k==="again"){l118S().con=null;return cqRender()}
+  if(!G||G.done||!G.C)return;const C=G.C;if(C.turn!==0||C.win!=null)return;
+  if(k==="cqt"){const i=+p;if(C.ph==="ref"){if(C.o[i]!==0||C.ref<=0)return;C.tr[i]++;C.ref--;C.n++;if(C.ref<=0){C.ph="atk";cqEv(C,"Reforço pronto. Agora ataque!")}return cqRender()}
+   if(C.o[i]===0){C.sel=C.tr[i]>=2?i:-1;return cqRender()}
+   if(C.sel>=0&&CQ_ADJ[C.sel].includes(i)){cqBattle(C,C.sel,i);if(C.o[i]===0)C.sel=C.tr[i]>=2?i:(C.tr[C.sel]>=2?C.sel:-1);else if(C.tr[C.sel]<2)C.sel=-1;if(C.win!=null)cqEnd(G);cqRender();try{save()}catch(e){}return}return}
+  if(k==="cqauto"&&C.ph==="ref"){while(C.ref>0){const i=(()=>{C.turn=0;return cqAiRef(C)})();C.tr[i]++;C.ref--}C.ph="atk";C.n++;cqEv(C,"Reforço distribuído nas fronteiras.");return cqRender()}
+  if(k==="cqdes"){C.sel=-1;return cqRender()}
+  if(k==="cqend"&&C.ph==="atk"){C.sel=-1;cqEndTurn(C);C.n++;cqRender();cqCpu();try{save()}catch(e){}}},
+ leave(){return true}};
+{const _l=l118Launch;l118Launch=function(g){const r=_l.apply(this,arguments);if(g==="lud"){const G=ldG();if(G&&!G.done&&G.L){if(G.L.win!=null){ldEnd(G);ldRender()}else ldCpu()}}if(g==="con"){const G=cqG();if(G&&!G.done&&G.C){if(G.C.win!=null){cqEnd(G);cqRender()}else cqCpu()}}return r}}
+/* ligação com o Cassino, Campeonato e Copa por pontos */
+try{["lud","con"].forEach(g=>{L118_SUBS[g]="tab";L118_VIEWS[g]=()=>`<div class="card l15-game l118-gv"><h2>${L118_G[g].ic} ${L118_G[g].nm}</h2></div>`});
+ CAS_SUBS.tab.push(["lud","🎲","Ludo"],["con","🗺️","Conquista"]);CAS_CATS.forEach(c=>{if(c[0]==="tab")c[3]="Dama · Xadrez · Magnata · Ludo · Conquista"});
+ L85_TB.lud=["🎲","Ludo","4 jogadores · dado · capturas"];L85_TB.con=["🗺️","Conquista","Mapa de territórios · dados · 3 jogadores"];
+ const i=L22_GAMES.findIndex(x=>x[0]==="mag");L22_GAMES.splice(i>=0?i+1:L22_GAMES.length,0,["lud","🎲","Ludo","tab"],["con","🗺️","Conquista","tab"]);L120_NM.lud=["🎲","Ludo"];L120_NM.con=["🗺️","Conquista"]}catch(e){console.error("L127 tab",e)}
+{const _v=VW.cas;VW.cas=function(){let h=_v.apply(this,arguments);try{const s=l85CasSub();if(s==="lud")h=h.replace("<small>undefined</small>","<small>Tire 6, corra o tabuleiro e capture os peões rivais: leve os 4 para casa e ganhe 3,5×!</small>");if(s==="con")h=h.replace("<small>undefined</small>","<small>Reforce, ataque com dados e domine 12 dos 16 territórios: paga 2,8×!</small>")}catch(e){}return h}}
+
+try{L81_LOG.unshift(["Lote 127","14/12/2026","Ludo e Conquista no Cassino · Guerra Biológica em tela cheia com treino na Base · boate aleatória corrigida",`BOATES
+- Corrigido o erro da Nyna: quem tem boate própria abria a tela de Boates na aba "Minhas boates", e o primeiro "Entrar" era o da sua boate. Agora à noite a tela abre em "Casas abertas", o botão da sua boate diz "Entrar na SUA boate" e nenhuma boate da cidade tem o mesmo nome de uma boate sua.
+- As fotos das boates populares voltaram a ser as de antes.
+
+TERRITÓRIO › RIVAIS
+- A confirmação do ataque aparece na frente da ficha da gangue (antes ficava atrás).
+
+CASSINO
+- Última Carta: os adversários jogam mais devagar.
+- Tabuleiro › Ludo (novo): você contra Tonho, Lúcia e Rita. Tire 6 para sair da base, capture peões rivais e leve os 4 para casa (paga 3,5×).
+- Tabuleiro › Conquista (novo, no estilo do clássico jogo de guerra de territórios): 16 territórios em 4 regiões, reforço, ataque com dados (até 3 contra 2). Domine 12 territórios para vencer (paga 2,8×).
+- Visual do Cassino organizado: jogos em cartões centralizados com ícone, nome e descrição.
+
+PROGRAMA ESPACIAL › BASE
+- Treino de Guerra Biológica: jogue numa ilha de simulação, quantas vezes quiser, sem prêmio e sem efeito em guerras.
+
+GUERRA BIOLÓGICA
+- Agora em tela cheia (também no treino): o mapa ocupa a tela, e um botão no canto do mapa abre Sintomas, Transmissão e Resistência numa janela no centro do mapa.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
