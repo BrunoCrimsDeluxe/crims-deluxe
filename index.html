@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v127</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v128</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5584,6 +5584,80 @@ body.l118-on{overflow:hidden}
 .cq-act button{margin:0;padding:10px 16px}
 .cq-rn{text-anchor:middle;font-size:10px;paint-order:stroke;stroke:#0d3550;stroke-width:3px}
 .cq-rn.own{font-size:11px}.cq-rn.own.r{fill:#ff9a9a}.cq-rn.own.b{fill:#9cc6ff}.cq-rn.own.g{fill:#8ff0a5}
+/* Lote 128 */
+/* --- Guerra Biológica: mapa em pé no celular --- */
+#l30-bio.l127-bf.l128-port .l38-map>svg{height:100%;width:auto;max-width:100%}
+#l30-bio .l30-pn{font-size:8.5px}
+
+/* --- Forja em tela cheia --- */
+body:has(.l128-fg){overflow:hidden}
+.l128-fg{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,#2a0b12,#0b0508 60%,#050305);color:#efe6ee;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.l128-top{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #4a1a24;background:#0009}
+.l128-top>button{margin:0;padding:8px 12px}
+.l128-tt{text-align:center;min-width:0}.l128-tt small{display:block;font-size:9.5px;letter-spacing:.14em;color:#c98a96}.l128-tt b{font-family:Georgia,serif;font-size:18px;letter-spacing:.04em;color:#ffd9a0}
+.l128-po{text-align:right;font-size:12px;color:#e6d2ff;white-space:nowrap}.l128-po small{display:block;color:#7fe0a0;font-weight:700}
+.l128-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px 10px 8px;max-width:1500px;width:100%;margin:0 auto;box-sizing:border-box}
+.l128-stage{display:flex;flex-direction:column;gap:6px;min-height:0}
+.l128-sc{position:relative;height:34vh;min-height:190px}
+.l128-sc .l93-crypt{height:100%!important;margin:0!important;border-radius:14px;border:1px solid #4a1a24}
+.l128-sc .l90-big{transform:scale(var(--k,1));transform-origin:center}
+.l128-sc .l93-ring{transform:scale(var(--rk,1))}
+.l128-sc .l93-sk{font-size:calc(54px * var(--rk,1))}
+.l128-info{display:flex;flex-direction:column;gap:5px}
+.l128-info .l90-locks{margin:0;gap:5px}.l128-info .l90-locks button{padding:6px 8px;font-size:12px}
+.l128-info .l90-st{margin:0;justify-content:center}.l128-info .l93-bds{margin:0;justify-content:center}
+.l128-act{display:grid;gap:6px}
+.l128-act .l90-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin:0}
+.l128-act .l90-row button{margin:0;padding:8px 6px;font-size:12px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l128-act .l93-go,.l128-act .l90-go{margin:0;width:100%;padding:12px;font-size:15px}
+.l128-side{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.l128-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:#0008;border:1px solid #3a1820}
+.l128-tabs button{margin:0;padding:6px 2px;border-radius:9px;background:transparent;border:0;color:#c9b6c2;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:none;min-width:0}
+.l128-tabs button i{font-style:normal;font-size:17px;line-height:1.1}.l128-tabs button span{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.l128-tabs button.on{background:linear-gradient(160deg,#7a1e2c,#3d0e16);color:#ffe2b0;box-shadow:0 0 0 1px #c9505f}
+.l128-pane{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:8px;border-radius:12px;background:#0b0609cc;border:1px solid #3a1820;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.l128-pane::-webkit-scrollbar{display:none}
+.l128-pane>*{margin-top:0!important;margin-bottom:0!important}
+.l128-pane .l93-rits,.l128-pane .l93-arqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.l128-pane .l93-rits button,.l128-pane .l93-arqs button{margin:0;padding:8px 6px}
+.l128-pane .l90-runes{display:grid;gap:6px}
+.l128-pane .l93-alt{border:0;background:none;padding:0}
+.l128-pane.k-info .l90-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.l128-pane .l93-wide{width:100%;margin:0}
+.l128-pk{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:#000c}
+.l128-pk .l106-pk{width:100%;max-width:760px;max-height:100%;overflow-y:auto;margin:0;box-sizing:border-box}
+@media (max-height:760px) and (max-width:899px){.l128-sc{height:28vh;min-height:160px}.l128-tabs button i{font-size:15px}}
+@media (min-width:900px){
+ .l128-main{flex-direction:row;gap:14px;padding:14px 22px}
+ .l128-stage{flex:1 1 0;min-width:0}
+ .l128-sc{flex:1 1 auto;height:auto;min-height:0}
+ .l128-side{flex:0 0 min(560px,44vw)}
+ .l128-tabs button{padding:9px 4px}.l128-tabs button i{font-size:20px}.l128-tabs button span{font-size:12px}
+ .l128-act .l90-row button{font-size:13.5px;padding:10px}
+ .l128-pane{padding:14px}
+}
+.l128-tt b{white-space:nowrap}
+@media (max-width:520px){.l128-tt small{display:none}.l128-tt b{font-size:15px}.l128-top{gap:6px;padding:7px 8px}.l128-top>button{padding:7px 9px;font-size:13px}.l128-po{font-size:11px}}
+/* --- Sistema centralizado --- */
+.l128-sys{max-width:1000px;margin:0 auto}
+.l128-sys .l35-sh{text-align:center}
+.l128-sys .l35-shh{justify-content:center;flex-wrap:wrap;text-align:left}
+.l128-sys .l103-sc{display:flex;justify-content:center}
+.l128-sys .l35-sk{max-width:760px;margin-left:auto;margin-right:auto}
+.l128-sys .l35-st{max-width:620px;margin-left:auto;margin-right:auto}
+.l128-sb>.card,.l128-sb .l128-asg>.card{margin-left:0;margin-right:0}
+.l128-as{margin:4px 0 12px}
+.l128-ash{display:flex;align-items:center;gap:8px;margin:6px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#ffd98a;text-transform:uppercase}
+.l128-ash:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffd98a66,transparent)}
+.l128-asg{display:grid;gap:10px}
+.l128-asg>.card{margin:0!important}
+@media (min-width:900px){
+ .l128-asg{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .l128-sb.t-back,.l128-sb.t-opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .l128-sb.t-back>.card,.l128-sb.t-opt>.card{margin:0!important}
+}
+@media (min-width:900px){.l128-asg{display:block;columns:2;column-gap:12px}.l128-asg>.card{break-inside:avoid;display:inline-block;width:100%;margin:0 0 12px!important;box-sizing:border-box}}
+@media (max-width:899px){.l128-pane{padding:6px;gap:6px}.l128-pane .l93-rits button,.l128-pane .l93-arqs button{padding:6px 5px}.l128-pane .l93-rits button small,.l128-pane .l93-arqs button small{font-size:10.5px;line-height:1.2}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -23005,6 +23079,129 @@ PROGRAMA ESPACIAL › BASE
 
 GUERRA BIOLÓGICA
 - Agora em tela cheia (também no treino): o mapa ocupa a tela, e um botão no canto do mapa abre Sintomas, Transmissão e Resistência numa janela no centro do mapa.`])}catch(e){}
+
+/* ===== LOTE 128 (2026-12-14): Guerra Biológica com 18 províncias e mais lenta · Forja centralizada · Sistema e Administrador revisados ===== */
+
+/* =================== 1. GUERRA BIOLÓGICA: 18 províncias, ritmo mais lento =================== */
+const L128_T=360,L128_INF=.6,L128_SPR=.65,L128_VAC=.6,L128_HOS=20;
+const L128_PD=[["Geleira Norte","frio","rural",4],["Serras Geladas","frio","rural",6],["Capital","temp","urb",20],["Costa Norte","umid","urb",12,1],["Ilhas do Leste","umid","urb",9,1],["Ilha do Farol","umid","urb",7,1],
+ ["Vale Oeste","temp","rural",8],["Vale do Vinho","temp","rural",7],["Planície Central","temp","rural",13],["Metrópole Industrial","temp","urb",16],["Cidade Universitária","temp","urb",11],["Porto Sul","umid","urb",15,1],
+ ["Montanhas do Sul","frio","rural",7],["Cerrado Alto","seco","rural",6],["Deserto Vermelho","seco","rural",5],["Oásis do Sol","seco","urb",6],["Pântano Verde","umid","rural",7],["Baía Azul","umid","urb",10,1]];
+let L128_VB=[480,242];
+/* monta o mapa: deitado (3 linhas × 6) no PC, em pé (6 linhas × 3) no celular */
+function l128Geo(port){const R=port?6:3,C=port?3:6,W=port?320:480,H=port?470:242,sx=(W-12)/C,sy=(H-12)/R;L128_VB=[W,H];
+ const V=(r,c)=>{const inner=r>0&&r<R&&c>0&&c<C;const jx=inner?((r*7+c*13)%17-8):0,jy=inner?((r*11+c*5)%15-7):0;return [Math.round(6+c*sx+jx),Math.round(6+r*sy+jy)]};
+ const P=L128_PD.map((d,i)=>{const r=Math.floor(i/C),c=i%C,pt=[V(r,c),V(r,c+1),V(r+1,c+1),V(r+1,c)];const nb=[];if(c>0)nb.push(i-1);if(c<C-1)nb.push(i+1);if(r>0)nb.push(i-C);if(r<R-1)nb.push(i+C);
+  return {n:d[0],cl:d[1],k:d[2],pop:d[3],port:d[4]||0,pt,nb,c:[pt.reduce((a,x)=>a+x[0],0)/4,pt.reduce((a,x)=>a+x[1],0)/4]}});
+ B38_PROV.splice(0,B38_PROV.length,...P)}
+function l128Port(){return innerWidth<innerHeight}
+l128Geo(l128Port());
+b38Tot=function(){const pop=B38_PROV.reduce((a,p)=>a+p.pop,0);return B38.inf.reduce((a,v,i)=>a+v*B38_PROV[i].pop,0)/pop};
+{const _o=b38Open;b38Open=function(){if(!B38)l128Geo(l128Port());return _o.apply(this,arguments)}}
+{const _t=l127BioTrain;l127BioTrain=function(){if(!B38)l128Geo(l128Port());return _t.apply(this,arguments)}}
+{const _d=b38Draw;b38Draw=function(){const r=_d.apply(this,arguments);try{const el=document.getElementById("l30-bio"),G=B38;if(el&&G&&G.ph!=="end"){const sv=el.querySelector("#b30-svg");if(sv){sv.setAttribute("viewBox",`0 0 ${L128_VB[0]} ${L128_VB[1]}`);const rc=sv.querySelector(":scope>rect");if(rc){rc.setAttribute("width",L128_VB[0]);rc.setAttribute("height",L128_VB[1])}}
+  const ob=el.querySelector(".l38-obj");if(ob)ob.innerHTML=ob.innerHTML.replace(`(${B38_T}s)`,`(${L128_T}s)`);el.classList.toggle("l128-port",L128_VB[1]>L128_VB[0])}}catch(e){console.error("L128 bio",e)}return r}}
+{const _u=b38Upd;b38Upd=function(){const r=_u.apply(this,arguments);const G=B38,t=document.getElementById("b30-t");if(G&&t&&G.ph!=="end")t.textContent=Math.max(0,Math.ceil(L128_T-G.t))+"s";return r}}
+{const _c=l30BioCard;l30BioCard=function(){return _c.apply(this,arguments).replace("12 províncias","18 províncias")}}
+/* mesmo motor do Lote 38, com contágio, espalhamento e vacina mais lentos e tempo de 6 minutos */
+b38Tick=function(){const G=B38;if(!G||G.ph!=="run")return;const dt=.25*G.sp;G.t+=dt;
+ B38_PROV.forEach((p,i)=>{const I=G.inf[i];if(I<=0)return;let g=b38Beta(p,i)*L128_INF*I*(1-I)*dt;if(!b38Lv("ant"))g-=.0035*I*dt;if(G.hos[i])g-=(b38Lv("end")?.006:.014)*I*dt;if(G.vac>=100)g=-I*.22*dt;G.inf[i]=clamp(I+g,0,.999)});
+ const closed=G.vac>=35,ports=G.vac>=60;
+ B38_PROV.forEach((p,i)=>{if(G.inf[i]<.1)return;p.nb.forEach(j=>{if(G.inf[j]>0)return;const q=B38_PROV[j];let r=.022+b38Lv("ar")*.02+b38Lv("con")*.012+(q.k==="rural"?b38Lv("ani")*.02+b38Lv("solo")*.012:0)+(q.cl==="umid"?b38Lv("agua")*.015+b38Lv("ins")*.02:0);if(closed)r*=.35;r*=L128_SPR;if(Math.random()<r*dt*G.inf[i]*2){G.inf[j]=.003;G.pts+=2;G.news.unshift(`📍 A cepa chegou em ${q.n}! +2 🧬`)}})});
+ if(!ports&&b38Lv("agua")>=1&&Math.random()<.01*L128_SPR*dt){const src=B38_PROV.findIndex((p,i)=>p.port&&G.inf[i]>.2),z=B38_PROV.map((p,j)=>p.port&&G.inf[j]===0?j:-1).filter(j=>j>=0);if(src>=0&&z.length){const j=l30Rnd(z);G.inf[j]=.003;G.pts+=2;G.news.unshift(`⚓ Um navio levou a cepa para ${B38_PROV[j].n}. +2 🧬`)}}
+ if(b38Lv("ar")>=2&&!closed&&Math.random()<.009*L128_SPR*dt){const z=B38_PROV.map((_,j)=>j).filter(j=>G.inf[j]===0);if(z.length&&G.inf.some(v=>v>.25)){const j=l30Rnd(z);G.inf[j]=.003;G.pts+=2;G.news.unshift(`✈️ Um passageiro levou a cepa para ${B38_PROV[j].n}. +2 🧬`)}}
+ const tot=b38Tot(),sev=b38Sev(),par=b38Lv("par");
+ if(!G.det&&(tot>(par?.07:.03)||sev>=(par?3:2))){G.det=1;G.news.unshift(`📰 ${G.en[0]} anuncia um surto misterioso. Cientistas começam a vacina.`)}
+ if(G.det){const sl=Math.max(.35,1-b38Lv("rem")*.18-b38Lv("gen")*.14);G.vac=Math.min(100,G.vac+(B38_V[0]+sev*B38_V[1]+tot*B38_V[2]+b38Lv("san")*.15)*sl*L128_VAC*dt);
+  if(!G.cl&&closed){G.cl=1;G.news.unshift("🚧 Fronteiras internas fechadas: a cepa viaja bem mais devagar.")}if(!G.pc&&ports){G.pc=1;G.news.unshift("⚓ Portos fechados: navios não levam mais a cepa.")}
+  G.ht+=dt;if(G.ht>=L128_HOS){G.ht=0;let best=-1,bv=.15;G.inf.forEach((v,i)=>{if(!G.hos[i]&&v>bv){bv=v;best=i}});if(best>=0){G.hos[best]=1;G.news.unshift(`🏥 ${G.en[0]} montou hospitais de campanha em ${B38_PROV[best].n}.`)}}}
+ G.pt5+=dt;if(G.pt5>=6){G.pt5=0;G.pts+=1}
+ G.nb+=dt;if(G.nb>=4.5&&G.bub.length<3){G.nb=0;const live=B38_PROV.map((_,j)=>j).filter(j=>G.inf[j]>.01);if(live.length){const j=l30Rnd(live),p=B38_PROV[j];G.bub.push({id:Date.now()+ri(1,999),x:p.c[0]+rnd(-16,16),y:p.c[1]+rnd(-14,14),t:G.t})}}
+ G.bub=G.bub.filter(b=>G.t-b.t<6);
+ if(tot>=B38_WIN)return b38Finish(true,`${Math.round(tot*100)}% das tropas e da população de ${G.en[0]} ficaram doentes.`);
+ if(G.vac>=100&&tot<.02)return b38Finish(false,`${G.en[0]} terminou a vacina e conteve a cepa.`);
+ if(G.t>=L128_T)return b38Finish(false,`O tempo acabou com ${Math.round(tot*100)}% infectados (precisava de ${B38_WIN*100}%).`);
+ b38Upd()};
+
+/* =================== 2. FORJA: oficina em tela cheia, tudo centralizado e sem rolagem =================== */
+const L128F={t0:"rit",t1:"run"};
+const L128_FT0=[["rit","📜","Ritual"],["arq","🧬","Arquétipo"],["cfg","🐲","Tipo"],["alt","🩸","Altar"],["odd","🎲","Chances"],["info","📖","Regras"]];
+const L128_FT1=[["run","ᚱ","Runas"],["rit","📜","Ritual"],["alt","🩸","Altar"],["odd","🎲","Chances"]];
+function l128FgSec(el,cur){if(el.tagName==="H3"){const t=el.textContent;if(/Ritual/.test(t))return "rit";if(/Arqu/.test(t))return "arq";if(/Chances/.test(t))return "odd";if(/Runas/.test(t))return "run";if(/Altar/.test(t))return "alt"}
+ const c=el.classList;if(c.contains("l90-cfg"))return "cfg";if(c.contains("l93-alt"))return "alt";if(c.contains("l90-rules")||(el.tagName==="P"&&c.contains("rpg-hint")))return "info";return cur}
+function l128Fg(h){if(h.indexOf("l93-fh")<0)return h;const t=document.createElement("template");t.innerHTML=h;const box=t.content.querySelector(".l93-forge");if(!box)return h;
+ const F=l93F(),rolled=!!F.n,tabs=rolled?L128_FT1:L128_FT0,key=rolled?"t1":"t0";if(!tabs.some(x=>x[0]===L128F[key]))L128F[key]=tabs[0][0];const tab=L128F[key];
+ const sec={},put=(k,n)=>{(sec[k]=sec[k]||[]).push(n)};let scene=null,head=null,info=[],act=[],pk=null,cur=rolled?"run":"rit";
+ const walk=list=>{[...list].forEach(n=>{if(n.nodeType!==1)return;const c=n.classList;
+  if(c.contains("l93-crypt")){scene=n;return}if(c.contains("l93-fh")){head=n;return}if(c.contains("l106-blk")){walk(n.children);return}if(c.contains("l106-pk")){pk=n;return}
+  if(c.contains("l90-locks")||c.contains("l93-bds")||c.contains("l90-st")){info.push(n);return}
+  if(c.contains("l90-row")||c.contains("l93-go")||c.contains("l90-go")){act.push(n);return}
+  if(c.contains("l93-wide")||c.contains("l93-grav")){put("run",n);return}
+  cur=l128FgSec(n,cur);if(n.tagName==="H3")return;put(cur,n)})};
+ walk(box.children);
+ const sub=t.content.querySelector(".l90-sub");const em=head?head.querySelector("em"):null;
+ const tb=`<div class="l128-tabs">${tabs.map(x=>`<button class="${x[0]===tab?"on":""}" data-a="l128FgTab" data-p="${x[0]}"><i>${x[1]}</i><span>${x[2]}</span></button>`).join("")}</div>`;
+ const pane=document.createElement("div");pane.className="l128-pane k-"+tab;(sec[tab]||[]).forEach(n=>pane.appendChild(n));
+ if(!pane.children.length)pane.innerHTML='<p class="rpg-hint">Nada aqui por enquanto.</p>';
+ const go=act.filter(n=>n.classList.contains("l93-go")||n.classList.contains("l90-go")),rows=act.filter(n=>!go.includes(n));
+ const out=`<div class="l128-fg${rolled?" rolled":""}">
+  <div class="l128-top"><button class="s2" data-a="l128FgX">⬅ Voltar</button><div class="l128-tt"><small>CARD GAME · MINHA LOJA</small><b>⚒️ Forja Arcana</b></div><div class="l128-po">${em?em.innerHTML:""}<small>${M(S.money)}</small></div></div>
+  <div class="l128-main"><div class="l128-stage"><div class="l128-sc">${scene?scene.outerHTML:""}</div>${info.length?`<div class="l128-info">${info.map(n=>n.outerHTML).join("")}</div>`:""}
+   <div class="l128-act">${rows.map(n=>n.outerHTML).join("")}${go.map(n=>n.outerHTML).join("")}</div></div>
+   <div class="l128-side">${tb}${pane.outerHTML}</div></div>
+  ${pk?`<div class="l128-pk">${pk.outerHTML}</div>`:""}</div>`;
+ setTimeout(l128FgFit,0);return (sub?sub.outerHTML:"")+out}
+function l128FgFit(){const sc=document.querySelector(".l128-fg .l128-sc");if(!sc)return;const hh=sc.clientHeight,ww=sc.clientWidth;const k=Math.max(.6,Math.min(1.9,(hh-24)/214,(ww-40)/150));sc.style.setProperty("--k",k.toFixed(3));sc.style.setProperty("--rk",Math.max(.6,Math.min(2.2,(hh-10)/250)).toFixed(3))}
+addEventListener("resize",()=>{try{l128FgFit()}catch(e){}});
+{const _v=l90FgView;l90FgView=function(){const h=_v.apply(this,arguments);try{return l128Fg(h)}catch(e){console.error("L128 forja",e);return h}}}
+A.l128FgTab=function(k){const F=l93F();L128F[F.n?"t1":"t0"]=k};
+A.l128FgX=function(){l90S().sub="minha"};
+/* escolher desenho abre por cima da oficina (sem rolar a página) */
+{const _p=A.l106Pick;A.l106Pick=function(){const F=l93F();F.l106pk=!F.l106pk;R(1)}}
+/* oferendas do altar e gravação de runa abrem a aba certa */
+{const _s=A.l93SacOpen;A.l93SacOpen=function(){const r=_s.apply(this,arguments);L128F[l93F().n?"t1":"t0"]="alt";return r}}
+{const _g=A.l93Grav;A.l93Grav=function(){const r=_g.apply(this,arguments);L128F.t1="run";return r}}
+{const _s=A.l93Slot;A.l93Slot=function(){const r=_s.apply(this,arguments);L128F.t1="run";return r}}
+
+/* =================== 3. SISTEMA: centralizado, admin só na aba Admin, sem cartões repetidos =================== */
+/* falhas encontradas: os cartões do servidor (Finalizar votação, Resetar Mundo, Contas, Presidente dos jogadores reais) apareciam
+   embaixo de TODAS as abas; "Recuperação" aparecia 2 vezes em Backup; em Cargos instantâneos, Presidente e Ditador mexiam na
+   política antiga do save (que não vale mais: só existe a política online), então o botão nunca ligava. */
+const L128_ADM=[["srv","🌐 Servidor · vale para todos os jogadores",["Contas dos jogadores","Presidente dos jogadores reais","Finalizar votação","Resetar Mundo"]],
+ ["me","👤 Este save · sua conta",["Central de administração","Gestão avançada","Cargos instantâneos"]],["acc","🔐 Acesso",["Acesso administrativo","Acesso restrito"]]];
+function l128AdmK(t){for(const [k,,ns] of L128_ADM)if(ns.some(n=>t.includes(n)))return k;return null}
+function l128Sys(h){const t=document.createElement("template");t.innerHTML=h;const root=t.content.querySelector(".l103-sys");if(!root)return h;root.classList.add("l128-sys");
+ const sb=root.querySelector(":scope>.l35-sb");if(!sb)return h;const tab=(root.querySelector(".l35-st .on")||{}).dataset;const on=tab?tab.p:"save";
+ /* cartões repetidos */
+ const seen=new Set();[...sb.querySelectorAll(":scope>.card")].forEach(c=>{const h2=c.querySelector("h2");const k=h2?h2.textContent.trim():null;if(!k)return;if(seen.has(k))c.remove();else seen.add(k)});
+ /* cargos instantâneos: só os que valem no jogo de hoje */
+ root.querySelectorAll(".l30-adm [data-a=l30Adm][data-p=pres],.l30-adm [data-a=l30Adm][data-p=dit]").forEach(b=>{const r=b.closest(".l30-sw");if(r)r.remove()});
+ [...root.querySelectorAll(".card")].filter(c=>/Cargos instantâneos/.test((c.querySelector("h2")||{}).textContent||"")).map(c=>c.querySelector(".rpg-hint")).filter(Boolean).forEach(p=>{p.textContent="Delegado e General na hora, para testar. Desligar devolve a patente que você tinha antes. Presidente e Deputado/Senador: use Contas dos jogadores (vale online)."});
+ /* cartões de admin fora da aba Admin saem; na aba Admin ficam em seções */
+ const cards=[...root.querySelectorAll(":scope>.card,:scope>.l35-sb>.card,:scope>div:not(.l35-sb):not(.l35-st)>.card")].filter(c=>!c.classList.contains("l35-sh"));
+ const adm={srv:[],me:[],acc:[],x:[]};cards.forEach(c=>{const h2=c.querySelector("h2");const k=h2?l128AdmK(h2.textContent):null;const inSb=c.parentElement===sb;if(k){adm[k].push(c);c.remove()}else if(!inSb&&on==="adm"){adm.x.push(c);c.remove()}});
+ if(on==="adm"){const ord=(k,c)=>{const t=(c.querySelector("h2")||{}).textContent||"";return L128_ADM.find(x=>x[0]===k)[2].findIndex(n=>t.includes(n))};["srv","me","acc"].forEach(k=>adm[k].sort((a,b)=>ord(k,a)-ord(k,b)));const secs=L128_ADM.map(([k,nm])=>adm[k].length?`<div class="l128-as"><div class="l128-ash">${nm}</div><div class="l128-asg">${adm[k].map(c=>c.outerHTML).join("")}</div></div>`:"").join("")+(adm.x.length?`<div class="l128-as"><div class="l128-ash">🧩 Outros</div><div class="l128-asg">${adm.x.map(c=>c.outerHTML).join("")}</div></div>`:"");
+  const rest=[...sb.children].map(c=>c.outerHTML).join("");sb.innerHTML=secs+rest}
+ const qs=[...sb.querySelectorAll("[data-a=l21Quick]")];qs.slice(1).forEach(b=>b.remove());
+ sb.classList.add("l128-sb","t-"+on);return t.innerHTML}
+{const _v=VW.sys;VW.sys=function(){const h=_v.apply(this,arguments);try{return l128Sys(h)}catch(e){console.error("L128 sys",e);return h}}}
+
+try{L81_LOG.unshift(["Lote 128","14/12/2026","Guerra Biológica com 18 províncias e mais lenta · Forja em tela cheia · Sistema e Administrador revisados",`GUERRA BIOLÓGICA
+- 6 províncias novas (18 no total): Geleira Norte, Ilha do Farol, Vale do Vinho, Cidade Universitária, Cerrado Alto e Baía Azul.
+- No celular o mapa fica em pé (6 linhas de 3) e no PC fica deitado (3 linhas de 6).
+- A infecção, o espalhamento e a vacina ficaram mais lentos, os hospitais chegam com menos frequência e o tempo subiu de 4 para 6 minutos. Uma partida boa agora leva uns 3 minutos (antes, perto de 1 e meio).
+
+CARD GAME › FORJA
+- A Forja abre em tela cheia: a carta fica no centro do círculo, com os botões logo abaixo, e os menus ficam em abas (Ritual, Arquétipo, Tipo, Altar, Chances, Regras; depois de invocar: Runas, Ritual, Altar, Chances). Sem barra de rolagem.
+- "Escolher desenho" abre por cima da Forja.
+
+SISTEMA E ADMINISTRADOR
+- Visual centralizado; no PC, os cartões de Backup, Opções e Admin ficam em duas colunas.
+- Corrigido: os cartões do servidor (Contas dos jogadores, Presidente dos jogadores reais, Finalizar votação, Resetar Mundo) apareciam embaixo de todas as abas. Agora ficam só em Admin.
+- Admin organizado em seções: Servidor (vale para todos), Este save (sua conta) e Acesso.
+- Corrigido: "Recuperação" aparecia duas vezes em Backup.
+- Removido o botão "Salvar agora" repetido dentro do Save rápido (o botão grande faz o mesmo).
+- Cargos instantâneos: saíram Presidente e Ditador, que mexiam na política antiga do save (não vale mais, só existe a política online) e nunca ligavam. Para dar cargo público, use Contas dos jogadores.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
