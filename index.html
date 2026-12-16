@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v136</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v137</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -23645,6 +23645,90 @@ try{const st=document.createElement("style");st.id="l136-style";
  document.head.appendChild(st)}catch(e){console.error("L136:",e)}
 try{L81_LOG.unshift(["Lote 136","14/12/2026","Futebol: tela solta no Elenco",`FUTEBOL › ELENCO
 - Ao descer a página no Elenco, a tela não fica mais presa: as abas do clube e as abas Escalação/Treino rolam junto com a página em vez de ficarem grudadas no topo.`])}catch(e){}
+
+/* Lote 137 (2026-12-16): Futebol › todas as simulações de partida em tela cheia, com botão Voltar.
+   Toda partida do futebol (ao vivo do seu clube, Liga Nacional, copas, amistosos e as partidas
+   para assistir no Histórico) passa pelo visor fbViewer (#fbv). Aqui ele vira uma tela cheia
+   por cima do jogo, com "⬅ Voltar" no topo. No PC o campo fica grande à esquerda e os números
+   e lances numa coluna à direita. O campo é desenhado em alta resolução (nítido na tela grande). */
+try{const st=document.createElement("style");st.id="l137-style";st.textContent=`
+.fbv.l137-fs{position:fixed;inset:0;z-index:9000;margin:0!important;border:0;border-radius:0;max-width:none;width:auto;
+ display:flex;flex-direction:column;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));
+ background:radial-gradient(ellipse at 50% 0%,#1b2a3b,#0b111a 70%)}
+html:has(.fbv.l137-fs),body:has(.fbv.l137-fs){overflow:hidden!important}
+.fbv.l137-fs .fbv-top{flex:0 0 auto;gap:10px}
+.fbv.l137-fs .fbv-top small{flex:1 1 auto;text-align:right}
+.fbv.l137-fs .fbv-top button.l137-back{width:auto;margin:0;padding:8px 14px;font-size:14px;font-weight:800;flex:0 0 auto;order:-1}
+.l137-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+.l137-main,.l137-side{min-width:0}
+.l137-body>*,.l137-main>*{flex-shrink:0}
+.fbv.l137-fs .fbv-pitch{margin:0 auto;width:100%}
+.fbv.l137-fs .fbv-pitch canvas{height:auto!important;aspect-ratio:16/10!important;width:100%!important}
+.fbv.l137-fs .fbv-feed{max-height:none}
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+ .fbv.l137-fs{padding:14px 20px}
+ .l137-body{flex-direction:row;gap:18px;overflow:hidden;margin-top:8px}
+ .l137-main{flex:1 1 auto;overflow-y:auto;display:flex;flex-direction:column}
+ .l137-body>.l137-main{flex:1 1 auto;min-height:0}
+ .l137-body>.l137-side{flex:0 0 400px;overflow-y:auto;display:flex;flex-direction:column;min-height:0}
+ .l137-side .fbv-stats{flex:0 0 auto;margin-top:0}
+ .l137-side .fbv-feed{flex:1 1 auto;min-height:160px;overflow-y:auto}
+ .l137-side .fbl-ht{flex:0 0 auto;margin:0 0 10px}
+ .fbv.l137-fs .fbv-board{margin-top:0}
+ .fbv.l137-fs .fbv-sc b{font-size:34px}
+ .fbv.l137-fs .fbv-team b{font-size:18px}
+ .fbv.l137-fs .fbv-pitch{width:min(100%,calc((100vh - 245px) * 1.6))}
+ .fbv.l137-fs .fbv-ctrl{width:min(100%,calc((100vh - 245px) * 1.6));margin:10px auto 6px}
+ .fbv.l137-fs .fbv-ctrl button{padding:9px 4px;font-size:14px}
+ .fbv.l137-fs .fbv-st{font-size:14px}
+ .fbv.l137-fs .fbv-feed div{font-size:14px}
+}
+@media (max-width:899px),(max-aspect-ratio:4/3){
+ .l137-side .fbv-feed{min-height:120px}
+}`;document.head.appendChild(st)}catch(e){console.error("L137 css:",e)}
+
+{const _fv=fbViewer;fbViewer=function(){let h=_fv.apply(this,arguments);if(!h||h.indexOf('id="fbv"')<0)return h;
+ try{
+  h=h.replace('class="card fbv"','class="card fbv l137-fs"');
+  /* troca o ✖ pequeno pelo botão Voltar */
+  h=h.replace(/<button[^>]*data-a="fbClose"[^>]*>[\s\S]*?<\/button>/,`<button class="s2 l137-back" data-a="l137Back" data-p="">⬅ Voltar</button>`);
+  /* painel do intervalo vai para a coluna dos números (no PC fica à direita do campo, sem rolar) */
+  let ht="";const a0=h.indexOf('<div class="fbl-ht">'),endTag='▶ Continuar o jogo</button></div>',a1=a0>=0?h.indexOf(endTag,a0):-1;
+  if(a0>=0&&a1>a0){ht=h.slice(a0,a1+endTag.length);h=h.slice(0,a0)+h.slice(a1+endTag.length)}
+  const i=h.indexOf('</div>',h.indexOf('class="fbv-top"'))+6,j=h.indexOf('<div class="fbv-stats"'),k=h.lastIndexOf('</div>');
+  if(i>6&&j>i&&k>j)h=h.slice(0,i)+'<div class="l137-body"><div class="l137-main">'+h.slice(i,j)+'</div><div class="l137-side">'+ht+h.slice(j,k)+'</div></div>'+h.slice(k);
+ }catch(e){console.error("L137 viewer:",e)}
+ return h}}
+
+A.l137Back=async function(){
+ const L=typeof fbLive==="function"?fbLive():null;
+ if(L&&S.football&&S.football.watch===L.id&&!L.settled&&typeof fbV!=="undefined"&&!fbV.done){
+  if(!await uiConfirm("Voltar agora? A partida termina na hora e o resultado já conta."))return}
+ try{A.fbClose()}catch(e){console.error("L137 voltar:",e)}
+ try{save()}catch(e){}try{R(1)}catch(e){}
+};
+
+/* campo em alta resolução: o desenho continua em 600×375, mas a tela recebe mais pixels */
+{const PW=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,"width"),PH=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,"height");
+ function l137Hi(cv){if(!cv)return;const box=cv.clientWidth||600,dpr=window.devicePixelRatio||1;
+  const k=Math.max(1,Math.min(4,Math.ceil(box*dpr/600*2)/2));
+  if(cv.__l137k===k&&PW.get.call(cv)===Math.round(600*k)&&PH.get.call(cv)===Math.round(375*k))return;
+  if(!cv.__l137k){const gc=cv.getContext.bind(cv);
+   Object.defineProperty(cv,"width",{configurable:true,get(){return 600},set(){}});
+   Object.defineProperty(cv,"height",{configurable:true,get(){return 375},set(){}});
+   cv.getContext=function(t,o){const c=gc(t,o);if(c&&c.setTransform)c.setTransform(cv.__l137k,0,0,cv.__l137k,0,0);return c}}
+  cv.__l137k=k;PW.set.call(cv,Math.round(600*k));PH.set.call(cv,Math.round(375*k))}
+ const _d=fbDraw;fbDraw=function(){try{l137Hi(document.getElementById("fbv-cv"))}catch(e){}return _d.apply(this,arguments)}}
+
+/* Futebol de Botão: o botão de sair também se chama Voltar */
+{const _o=l117Open;l117Open=function(){const r=_o.apply(this,arguments);try{document.querySelectorAll(".l117-fs .l117-x span").forEach(s=>{s.textContent=" Voltar"})}catch(e){}return r}}
+
+try{L81_LOG.unshift(["Lote 137","16/12/2026","Futebol: partidas em tela cheia",`FUTEBOL › PARTIDAS EM TELA CHEIA
+- Todas as simulações de partida do futebol agora abrem em tela cheia: partidas ao vivo do seu clube (Liga Nacional, copas, amistosos e partida aleatória) e as partidas para assistir no Histórico.
+- Botão "⬅ Voltar" no topo. Numa partida ao vivo, ele pergunta antes, porque a partida termina na hora e o resultado já conta.
+- No PC, o campo fica grande à esquerda e as estatísticas e os lances ficam numa coluna à direita. No celular, tudo fica numa tela só, com rolagem.
+- O campo é desenhado em alta resolução, nítido na tela grande.
+- Futebol de Botão: o botão de sair agora também se chama Voltar.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
