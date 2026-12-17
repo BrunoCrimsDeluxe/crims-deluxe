@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v149</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v150</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -26231,9 +26231,9 @@ function l146BusStep(dt){const P=L141.pl;if(!L146.bus){l146BusSpawn();if(!L146.b
  const mv=sp*dt;if(mv>=d){b.x=nx.x;b.y=nx.y;b.i++;if(nx.stop!==undefined)b.dwell=b.i>=b.pts.length-1?5:7}else{b.x+=dx/d*mv;b.y+=dy/d*mv}}
 function l146StopAt(){const b=L146.bus;if(!b||b.dwell<=0)return null;const p=b.pts[b.i];return p&&p.stop!==undefined?l146Stops()[p.stop]:null}
 function l146CanBoard(){const b=L146.bus,st=l144St();return !!(b&&b.dwell>0&&!L146.ride&&!(st.car&&st.drv)&&l146StopAt()&&Math.hypot(L141.pl.x-b.x,L141.pl.y-b.y)<160)}
-const L146_FARE=100000;
-function l146Board(){if(!l146CanBoard())return;if((S.money||0)<L146_FARE){l141Msg(`💸 A passagem custa ${M(L146_FARE)} em dinheiro.`,2500);return}
- S.money-=L146_FARE;L146.ride=1;l141Msg(`🚌 Você entrou no ônibus (${M(L146_FARE)}). No ponto que quiser, aperte F ou toque em Descer.`,3200);try{save()}catch(e){}}
+const L146_FARE=0;
+function l146Board(){if(!l146CanBoard())return;if(L146_FARE>0&&(S.money||0)<L146_FARE){l141Msg(`💸 A passagem custa ${M(L146_FARE)} em dinheiro.`,2500);return}
+ S.money-=L146_FARE;L146.ride=1;l141Msg(`🚌 Você entrou no ônibus (passagem grátis). No ponto que quiser, aperte F ou toque em Descer.`,3200);try{save()}catch(e){}}
 function l146BusExit(force){const b=L146.bus,s=l146StopAt();if(!L146.ride)return;if(!force&&!s){l141Msg("🚌 Espere o ônibus parar no próximo ponto.",1600);return}
  L146.ride=0;const P=L141.pl,q=s?s.q:Math.round(b.y/L141_ST),x=b?b.x+50:P.x;let y=q*L141_ST+14;if(l141Hit(x,y,13))y=q*L141_ST-22;P.x=x;P.y=y;P.dir="d";L141.hideP=false;l141Msg("🚏 Você desceu do ônibus.",1600)}
 function l146DrawBus(c,b,t){c.save();c.translate(b.x,b.y);c.fillStyle="#00000055";c.beginPath();c.ellipse(4,10,76,26,b.a,0,7);c.fill();c.rotate(b.a);
@@ -26241,7 +26241,7 @@ function l146DrawBus(c,b,t){c.save();c.translate(b.x,b.y);c.fillStyle="#00000055
  c.fillStyle="#f2b400";l141RR(c,-70,-23,140,46,10);c.fill();c.fillStyle="#1d6f42";c.fillRect(-70,-4,140,8);
  c.fillStyle="#cfe8ff";for(let k=0;k<6;k++){c.fillRect(-58+k*18,-19,13,10);c.fillRect(-58+k*18,9,13,10)}c.fillStyle="#1b2a3a";c.fillRect(54,-18,10,36);
  c.fillStyle="#ffe9a0";c.fillRect(67,-19,4,9);c.fillRect(67,10,4,9);c.fillStyle="#d32f2f";c.fillRect(-71,-19,3,9);c.fillRect(-71,10,3,9);c.restore();
- c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const tx=L146.ride?"🚌 Você está no ônibus":b.dwell>0?"🚌 Ônibus parado · R$ 100 mil":"🚌 Ônibus";c.strokeText(tx,b.x,b.y-40);c.fillText(tx,b.x,b.y-40)}
+ c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const tx=L146.ride?"🚌 Você está no ônibus":b.dwell>0?"🚌 Ônibus parado · grátis":"🚌 Ônibus";c.strokeText(tx,b.x,b.y-40);c.fillText(tx,b.x,b.y-40)}
 /* ---------- namorada (região da Boate) ---------- */
 function l146GfSt(){return l144St()}
 function l146GfMake(saved){const P=L141.pl,nm=saved?saved.nm:L146_GN[Math.floor(Math.random()*L146_GN.length)],lk=saved?saved.lk:Math.floor(Math.random()*4);
@@ -26312,7 +26312,7 @@ L141.onE=function(){const P=L141.pl,g=L146.g;if(L146.ride)return true;
 function l146Ui(){const el=L141.el;if(!el)return;const bar=el.querySelector(".l146-act");if(!bar)return;const P=L141.pl,st=l144St(),g=L146.g,b=L146.bus,K=L141.touch?"":" <kbd>F</kbd>";let h="";
  const act=el.querySelector(".l141-act");if(act){const v=L146.ride?"hidden":"";if(act.style.visibility!==v)act.style.visibility=v}
  if(L146.ride){h+=l146StopAt()?`<button class="l141-b l141-y" data-m="busout">🚪 Descer aqui${K}</button>`:`<span class="l146-chip">🚌 No ônibus · desça no próximo ponto</span>`}
- else if(l146CanBoard())h+=`<button class="l141-b l146-bus" data-m="busin">🚌 Entrar no ônibus · R$ 100 mil${K}</button>`;
+ else if(l146CanBoard())h+=`<button class="l141-b l146-bus" data-m="busin">🚌 Entrar no ônibus · grátis${K}</button>`;
  else{const s=l146Stops().find(q=>Math.hypot(q.x-P.x,q.y-P.y)<170);if(s)h+=`<span class="l146-chip">🚏 Ponto de ônibus · ${b?"ônibus "+(b.dwell>0?"parado em um ponto":"a caminho"):"ônibus a caminho"}</span>`}
  if(g&&g.st!=="follow"&&g.st!=="leave"&&Math.hypot(g.x-P.x,g.y-P.y)<110)h+=`<button class="l141-b l146-gfb2" data-m="gftalk">💬 Falar com ${g.nm}${L141.touch?"":" <kbd>E</kbd>"}</button>`;
  if(st.gf)h+=`<span class="l146-chip l146-gfc">💘 ${st.gf.nm} · ❤️ ${Math.ceil(st.gf.hp)}/${st.gf.mx}</span>`;
@@ -26337,7 +26337,7 @@ function l146Ui(){const el=L141.el;if(!el)return;const bar=el.querySelector(".l1
  c.fillStyle="#5a4632";c.fillRect(A.x0-20,A.y0-10,A.x1-A.x0+40,A.y1-A.y0+30);c.strokeStyle="#7a1d1d";c.lineWidth=6;c.setLineDash([18,12]);c.strokeRect(A.x0-20,A.y0-10,A.x1-A.x0+40,A.y1-A.y0+30);c.setLineDash([])}}
 {const _mm=l141Mini;l141Mini=function(cv,big){_mm(cv,big);if(!cv)return;const c=cv.getContext("2d"),s=cv.width/L141_WS,A=L146_ALE;c.fillStyle="#c0392bcc";c.fillRect(A.x0*s,A.y0*s,(A.x1-A.x0)*s,(A.y1-A.y0)*s);
  if(L146.bus){c.fillStyle="#f2b400";c.fillRect(L146.bus.x*s-3,L146.bus.y*s-3,6,6)}if(L146.g&&!L146.g.hid){c.fillStyle="#ff8ad8";c.fillRect(L146.g.x*s-2,L146.g.y*s-2,4,4)}}}
-{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan"),tip=pn.querySelector(".l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">☠️ Morro dos Alemão (canto da Mata): 5 bandidos hostis; voltam 2 min depois de todos caírem. 🚌 Ônibus circula direto pelos pontos (R$ 100 mil).</small>`)}catch(e){}}}
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan"),tip=pn.querySelector(".l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">☠️ Morro dos Alemão (canto da Mata): 5 bandidos hostis; voltam 2 min depois de todos caírem. 🚌 Ônibus circula direto pelos pontos (grátis).</small>`)}catch(e){}}}
 /* ---------- Dev Log ---------- */
 try{L81_LOG.unshift(["Lote 146","17/12/2026","Mapa 2D: Morro dos Alemão, trânsito, namorada e ônibus",`RUAS
 - Ruas bem mais largas para dirigir com calma.
@@ -26642,7 +26642,7 @@ function l148Ui(){const el=L141.el,P=L141.pl;if(!el)return;const bar=el.querySel
 {const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<div class="l148-x" hidden></div><div class="l148-on"></div>`);L148.pingT=0;L148.loadT=.3;L148.casaT=0;L148.on=[]}}
 {const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h(c,O,vis,t);const night=l143Night(),hs=l148LotData();
  L148_LOTS.forEach((L,i)=>{if(i>0&&vis(L.x-40,L.y-40,L.w+80,L.d+110))O.push({y:L.y+L.d,f:()=>l148DrawLot(c,L,hs[i],t,night)})});
- for(const o of L148.on)if(vis(o.rx-80,o.ry-90,160,120))O.push({y:o.ry+(Array.isArray(o.d.car)?10:0),f:()=>l148DrawOther(c,o,t,night)})}}
+ for(const o of L148.on)if(vis(o.rx-80,o.ry-90,160,120))O.push({y:o.ry+(Array.isArray(o.d.car)?10:Array.isArray(o.d.sit)?6:0),f:()=>l148DrawOther(c,o,t,night)})}}
 {const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);const fs=Math.max(12,10/z),hs=l148LotData(),onl={};for(const o of L148.on)onl[o.user_id]=1;const me=l148Me();
  const lab=(x,y,s,col)=>{c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=col;c.strokeText(s,x,y);c.fillText(s,x,y)};
  L148_LOTS.forEach((L,i)=>{const h=hs[i];if(!h||!i||!vis(L.x,L.y-40,L.w,L.d+60))return;const mine=!!h.mine;lab(L.dx,L.y+16,`${onl[h.user_id]?"🟢 ":""}🏠 ${mine?"Você":h.nick} · ${L148_HN[h.tipo]||""}`,mine?"#ffd34d":"#fff")});
@@ -26693,7 +26693,7 @@ const L149_PZ=(()=>{const ox=l141O(0),oy=l141O(3);
  /* árvores em volta da praça */
  for(let k=0;k<6;k++){const x=ox+120+k*190;L141.trees.push({x,y:oy+80,s:.85,v:.3+k*.1});L141.solids.push({t:"c",x,y:oy+76,r:10})}
  for(const y of [oy+420,oy+780])for(const x of [ox+80,ox+L141_B-80]){L141.trees.push({x,y,s:.9,v:.6});L141.solids.push({t:"c",x,y:y-4,r:11})}}}
-try{L143_PROPS.push({k:"sign",x:l141O(0)+60,y:l141O(3)+14,t:"Praça de Lazer",dg:false})}catch(e){}
+try{for(const q of L143_PROPS)if(q.k==="sign"&&/Residencial/.test(q.t))q.t="Praça de Lazer"}catch(e){}
 function l149PzFlat(c){const Z=L149_PZ,ox=Z.ox,oy=Z.oy;c.fillStyle="#c9b48f";c.fillRect(ox+60,oy+150,L141_B-120,L141_B-230);
  c.strokeStyle="#b39d77";c.lineWidth=2;for(let x=ox+60;x<=ox+L141_B-60;x+=60){c.beginPath();c.moveTo(x,oy+150);c.lineTo(x,oy+L141_B-80);c.stroke()}
  for(let y=oy+150;y<=oy+L141_B-80;y+=60){c.beginPath();c.moveTo(ox+60,y);c.lineTo(ox+L141_B-60,y);c.stroke()}
@@ -26725,9 +26725,9 @@ function l149KioskNear(){const K=L149_PZ.kiosk,P=L141.pl;return !l147Drv()&&Math
 function l149SitDown(s){const P=L141.pl;if(!s||l147Drv())return;L149.sit={x:s.x,y:s.y,dir:s.dir,tb:s.tb,bn:s.bn,ox:P.x,oy:P.y};P.x=s.x;P.y=s.y;P.dir=s.dir;
  if(s.tb!==undefined){l141Msg("🃏 Você sentou na mesa de cartas. Escolha um jogo.",2000);l149CardPanel()}else l141Msg("🪑 Você sentou no banco. Que tal fumar um cigarro? 🚬",2200);L148.pingT=0}
 function l149StandUp(){const s=L149.sit,P=L141.pl;if(!s)return;L149.sit=null;L149.smk=0;L141.hideP=false;let x=s.x,y=s.y+(s.dir==="u"?-34:34);if(s.bn!==undefined)y=s.y+40;if(l141Hit(x,y,13)){x=s.ox;y=s.oy}if(l141Hit(x,y,13)){x=s.x;y=s.y+60}P.x=x;P.y=y;L148.pingT=0}
-function l149Smoke(){if(!L149.sit)return;if(L149.smk>0){l141Msg("🚬 Você já está fumando.",1200);return}if((S.money||0)<15){l141Msg("💸 Um cigarro custa R$ 15.",1500);return}
- S.money-=15;L149.smk=30;S.hp=Math.max(1,(S.hp||0)-1);let extra="";if(Date.now()-L149.smkRes>120000){L149.smkRes=Date.now();S.res=(S.res||0)+1;extra=" · +1 respeito"}
- l141Msg(`🚬 Acendeu um cigarro (R$ 15${extra}). Relaxa e curte a praça.`,2200);L148.pingT=0;try{save()}catch(e){}}
+function l149Smoke(){if(!L149.sit)return;if(L149.smk>0){L149.smk=0;l141Msg("🚭 Você apagou o cigarro.",1500);L148.pingT=0;return}if((S.money||0)<15){l141Msg("💸 Um cigarro custa R$ 15.",1500);return}
+ S.money-=15;L149.smk=1;L149.smkT=0;S.hp=Math.max(1,(S.hp||0)-1);let extra="";if(Date.now()-L149.smkRes>120000){L149.smkRes=Date.now();S.res=(S.res||0)+1;extra=" · +1 respeito"}
+ l141Msg(`🚬 Acendeu um cigarro (R$ 15${extra}). Fume o quanto quiser e toque em Apagar cigarro para parar.`,2600);L148.pingT=0;try{save()}catch(e){}}
 const L149_CG=[["tvo","🃏","Truco ao vivo","contra jogadores reais"],["uvo","🎴","Última Carta ao vivo","contra jogadores reais"],["tru","🃏","Truco","contra o computador"],["sue","♠️","Sueca","em dupla"],["bur","🂡","Buraco","contra o computador"],["pac","🂮","Paciência","sozinho"],["uno","🎴","Última Carta","contra o computador"]];
 function l149CardPanel(){const pn=L141.el.querySelector(".l141-pan"),s=L149.sit;if(!pn||!s||s.tb===undefined)return;
  const who=L148.on.filter(o=>{const q=(o.d||{}).sit;return Array.isArray(q)&&+q[4]===s.tb}).map(o=>o.nick);
@@ -26838,7 +26838,7 @@ function l149RideOut(msg){if(!L149.pas)return;const o=L148.on.find(q=>q.user_id=
  const act=el.querySelector(".l141-act");if(act&&act.style.visibility!=="hidden")act.style.visibility="hidden"}}
 /* ================= BOTÕES, E, PASSO ================= */
 function l149Btns(){const P=L141.pl,K=L141.touch?"":" <kbd>E</kbd>",F=L141.touch?"":" <kbd>F</kbd>";let h="";if(!L141.el)return h;
- if(L149.sit){h+=L149.sit.tb!==undefined?`<button class="l141-b l141-y" data-m="l149cards">🃏 Jogar cartas</button>`:`<button class="l141-b l141-y" data-m="l149fumar">🚬 ${L149.smk>0?"Fumando… "+Math.ceil(L149.smk)+" s":"Fumar um cigarro · R$ 15"}</button>`;
+ if(L149.sit){h+=L149.sit.tb!==undefined?`<button class="l141-b l141-y" data-m="l149cards">🃏 Jogar cartas</button>`:`<button class="l141-b l141-y" data-m="l149fumar">${L149.smk>0?"🚭":"🚬"} ${L149.smk>0?"Apagar cigarro":"Fumar · R$ 15"}</button>`;
   h+=`<button class="l141-b" data-m="l149up">🚶 Levantar${K}</button>`;return h}
  if(L149.pas)return h;
  const o=l149CanRide();if(o)h+=`<button class="l141-b l141-y" data-m="l149ride">🚗 Pegar carona com ${o.nick}${F}</button>`;
@@ -26852,7 +26852,7 @@ function l149Busy(){return document.body.classList.contains("l118-on")}
  if(L149.sit&&P&&!l149Busy()){const K=L141.keys,j=L141.joy;const mv=["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].some(k=>K[k])||(j&&Math.hypot(j.x||0,j.y||0)>.35);if(mv)l149StandUp()}
  if(L149.sit||L149.pas){const kk=L141.keys,j=L141.joy;L141.keys={};L141.joy=null;try{_s(dt)}finally{L141.keys=kk;L141.joy=j}}else _s(dt);
  if(!L141.on||!L141.el)return;try{
-  if(L149.sit){P.x=L149.sit.x;P.y=L149.sit.y;P.dir=L149.sit.dir;P.mv=false;L141.hideP=true;L149.smk=Math.max(0,L149.smk-dt)}
+  if(L149.sit){P.x=L149.sit.x;P.y=L149.sit.y;P.dir=L149.sit.dir;P.mv=false;L141.hideP=true;if(L149.smk>0){L149.smkT=(L149.smkT||0)+dt;if(L149.smkT>=120){L149.smkT=0;S.res=(S.res||0)+1;L149.smkRes=Date.now();l141Msg("🚬 +1 respeito pela pose de chefão.",1500)}}}
   if(L149.pas){const o=L148.on.find(q=>q.user_id===L149.pas);if(!o||!l149Fresh(o)||!Array.isArray((o.d||{}).car)||!l149MyGang(o))l149RideOut(o&&l149Fresh(o)?`🚪 ${o.nick} saiu do carro. Você desceu.`:"🚪 A carona acabou.");else{L146.ride=2;P.x=o.rx;P.y=o.ry;P.mv=false;L141.hideP=true}}
   l149WorldStep(dt);L149.ownT-=dt;if(L149.ownT<=0){L149.ownT=.5;l149Owners()}
   L149.gangT-=dt;if(L149.gangT<=0){L149.gangT=10;if(L149.lastConv===undefined)L149.lastConv=null;l149GangLoad()}
@@ -26874,7 +26874,7 @@ function l149Busy(){return document.body.classList.contains("l118-on")}
  const K=Z.kiosk;if(vis(K.x-K.w/2-20,K.y-K.d-60,K.w+40,K.d+80))O.push({y:K.y,f:()=>l149Kiosk(c,t,night)});
  for(const tb of Z.tables)if(vis(tb.x-90,tb.y-90,180,180))O.push({y:tb.y+2,f:()=>l149Table(c,tb,t)});
  for(const b of Z.benches)if(vis(b.x-b.w,b.y-40,b.w*2,80))O.push({y:b.y+12,f:()=>l149Bench(c,b)});
- if(L149.sit&&P){const s=L149.sit,dy=s.dir==="d"?-1:s.dir==="u"?4:1;O.push({y:s.y+dy,f:()=>{l149DrawSeat(c,s.x,s.y,s.dir,l141Look(),L149.smk>0,t);c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const nm=l141Name();c.strokeText(nm,s.x,s.y-62);c.fillText(nm,s.x,s.y-62)}})}
+ if(L149.sit&&P){const s=L149.sit,dy=6;O.push({y:s.y+dy,f:()=>{l149DrawSeat(c,s.x,s.y,s.dir,l141Look(),L149.smk>0,t);c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const nm=l141Name();c.strokeText(nm,s.x,s.y-62);c.fillText(nm,s.x,s.y-62)}})}
  for(const o of L148.on){if(!o.pol)continue;const pv=o.pv,k=Math.min(1,(o.pt||0)/1.5);
   o.pol.c.forEach((p,i)=>{const q=pv&&pv.c&&pv.c[i],x=q?q[0]+(p[0]-q[0])*k:p[0],y=q?q[1]+(p[1]-q[1])*k:p[1];if(vis(x-100,y-100,200,200))O.push({y:y+10,f:()=>l144DrawPol(c,{x,y,a:+p[2]||0,dir:[0,0],near:0,t},t)})});
   o.pol.f.forEach((p,i)=>{const q=pv&&pv.f&&pv.f[i],x=q?q[0]+(p[0]-q[0])*k:p[0],y=q?q[1]+(p[1]-q[1])*k:p[1];if(vis(x-30,y-70,60,80))O.push({y,f:()=>l141Person(c,x,y,p[2]||"d",t*7,{sk:"#e0ac69",sh:"#1d3a8a",hr:"#111"},k<1)})})}
@@ -26899,6 +26899,64 @@ CONDOMÍNIO
 - A sua casa agora fica só no Condomínio dos Jogadores (primeiro lote). Aperte Entrar na porta para entrar na sua casa.
 PRAÇA DE LAZER (antigo Bairro Residencial)
 - Quiosque de lanches e bebidas, 4 mesas de cartas (Truco e Última Carta ao vivo com jogadores reais, Truco, Sueca, Buraco, Paciência) e bancos para sentar e fumar um cigarro.`])}catch(e){}
+
+/* ===== Lote 150 · Praça de Lazer com campeonatos do Cassino, cigarro sem tempo, Demitir, Terminar namoro,
+   táxi de Locais por ₵1, ônibus grátis ===== */
+const L150={};
+/* ---------- mesa de cartas: jogos e campeonatos do Cassino ---------- */
+function l150Subs(cat){try{return(CAS_SUBS[cat]||[]).slice()}catch(e){return[]}}
+l149CardPanel=function(){const pn=L141.el&&L141.el.querySelector(".l141-pan"),s=L149.sit;if(!pn||!s||s.tb===undefined)return;
+ const who=L148.on.filter(o=>{const q=(o.d||{}).sit;return Array.isArray(q)&&+q[4]===s.tb}).map(o=>o.nick);
+ const btn=(m,k,ic,n,sm)=>`<button class="l147-fi" data-m="${m}" data-k="${k}"><span>${ic}</span><b>${n}</b>${sm?`<small>${sm}</small>`:""}</button>`;
+ const cartas=l150Subs("carta"),tab=l150Subs("tab").filter(g=>g[0]==="dama"||g[0]==="xad");
+ const vivo=[["tvo","🃏","Truco ao vivo"],["uvo","🎴","Última Carta ao vivo"]].filter(g=>typeof L118_G!=="undefined"&&L118_G[g[0]]);
+ pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>🃏 Mesa de cartas ${s.tb+1}</b><button class="l141-b" data-m="fechar">✕</button></div>
+ <p class="l146-gfs">À mesa: você${who.length?", "+who.join(", "):""}. Os jogos abrem o Cassino daqui da mesa: campeonatos valem normalmente. Ao voltar ao mapa, você continua sentado.</p>
+ <h4 class="l149-h">🏆 Campeonatos</h4><div class="l149-cg">${btn("l150cas","camp|","🏆","Campeonatos do Cassino","inscrição, tabela e prêmios")}${vivo.map(g=>btn("l149cg",g[0],g[1],g[2],"com jogadores reais")).join("")}</div>
+ <h4 class="l149-h">🃏 Jogos de cartas</h4><div class="l149-cg">${cartas.map(g=>btn("l150cas","carta|"+g[0],g[1],g[2],"")).join("")}</div>
+ <h4 class="l149-h">♟️ Tabuleiro</h4><div class="l149-cg">${tab.map(g=>btn("l150cas","tab|"+g[0],g[1],g[2],"")).join("")}</div>
+ <button class="l141-b" data-m="l149up" style="margin-top:10px">🚶 Levantar da mesa</button></div>`;pn.hidden=false};
+function l150Cas(cat,sub){const s=L149.sit,p=L141_P.find(q=>q.k==="cas");if(!p)return;const set=()=>{try{const K=L15().cas;K.cat=cat;if(sub){K.sub=K.sub||{};K.sub[cat]=sub}if(cat==="camp")L22().cas.view="camp"}catch(e){}};
+ set();L150.resit=s?Object.assign({},s):null;l141Panel(false);l141Enter(p);const st=l141St();if(s){st.x=Math.round(s.x);st.y=Math.round(s.y)}set();try{R(1)}catch(e){}try{window.scrollTo(0,0)}catch(e){}try{save()}catch(e){}}
+/* ao voltar ao mapa, senta de novo na mesma cadeira */
+{const _s=l141Step;l141Step=function(dt){_s(dt);const r=L150.resit,P=L141.pl;if(!r||!L141.on||!P)return;L150.resit=null;if(L149.sit||Math.hypot(P.x-r.x,P.y-r.y)>40)return;
+ L149.sit={x:r.x,y:r.y,dir:r.dir,tb:r.tb,bn:r.bn,ox:r.ox,oy:r.oy};P.x=r.x;P.y=r.y;L148.pingT=0;l141Msg("🃏 De volta à mesa de cartas.",1600)}}
+/* ---------- Demitir quem te segue (bandido do Morro e soldados) ---------- */
+function l150Followers(){const out=[];try{const f=l148Fol();if(f)out.push({k:"b",o:f})}catch(e){}for(const s of (L147.sold||[]))if(s.st==="follow")out.push({k:"s",o:s});return out}
+function l150Demitir(){const fs=l150Followers();if(!fs.length)return;let b=0,sd=0;
+ for(const q of fs){if(q.k==="b"){b++;l148FolSet(null)}else{const s=q.o;s.st="idle";s.hid=0;s.x=s.hx;s.y=s.hy;s.wx=s.hx;s.wy=s.hy;sd++}}
+ l141Msg(`🫡 Demitido${b+sd>1?"s":""}: ${[b?"o bandido do Morro":"",sd?sd+" soldado"+(sd>1?"s":""):""].filter(Boolean).join(" e ")}. ${b?"O bandido voltou para o Morro":"Os soldados voltaram para a Casa"}.`,2800);try{save()}catch(e){}}
+/* ---------- Terminar o namoro ---------- */
+if(!L147_ACT.some(a=>a[0]==="terminar"))L147_ACT.push(["terminar","💔","Terminar"]);
+{const _d=l147Do;l147Do=function(k){if(k!=="terminar")return _d.apply(this,arguments);const g=L146.g,st=l144St();if(!g||!st.gf){l147RadClose();return}
+ if(!L150.ask||Date.now()-L150.ask>5000){L150.ask=Date.now();l141Msg(`💔 Tem certeza? Toque em Terminar de novo para terminar com ${g.nm}.`,3500);return}
+ L150.ask=0;l147RadClose();const nm=g.nm;g.say=l147Pick(["Tudo bem... adeus 💔","Você vai se arrepender!","Então é isso? Tchau."]);g.sayT=3;
+ st.gf=null;st.gfT=Date.now()+2*86400000;setTimeout(()=>{if(L146.g===g){l142Fx({k:"poof",x:g.x,y:g.y-20,life:.7});L146.g=null}},1800);
+ l141Msg(`💔 Você terminou com ${nm}. Uma nova pretendente pode aparecer na Boate em 2 dias.`,4000);try{log(`💔 Terminou o namoro com ${nm}.`)}catch(e){}try{save()}catch(e){}}}
+/* ---------- táxi de Locais custa ₵1 ---------- */
+const L150_TAXI=1;
+function l150TaxiPay(k){let cc=0;try{cc=L82().cc}catch(e){}if(cc+1e-9<L150_TAXI){l141Msg(`💱 O táxi custa ₵${L150_TAXI} (CCoin). Você tem ₵${(+cc||0).toFixed(2)}.`,2600);return false}
+ if(!l82Pay(L150_TAXI,"Táxi no mapa"))return false;try{save()}catch(e){}return true}
+/* ---------- botões ---------- */
+{const _b=l149Btns;l149Btns=function(){let h=_b();if(!L149.sit&&!L149.pas&&l150Followers().length)h+=`<button class="l141-b" data-m="l150dem">🫡 Demitir</button>`;return h}}
+{const _c=l141Click;l141Click=function(e){const b=e.target.closest("[data-m]");if(b){const m=b.dataset.m,k=b.dataset.k||"";
+  if(m==="l150cas"){e.stopPropagation();const [cat,sub]=k.split("|");l150Cas(cat,sub||"");return}
+  if(m==="l150dem"){e.stopPropagation();l150Demitir();return}
+  if(m==="taxi"){if(!l150TaxiPay(k)){e.stopPropagation();return}const r=_c.apply(this,arguments);l141Msg(`🚕 Táxi pago: ₵${L150_TAXI}.`,1800);return r}}
+ return _c.apply(this,arguments)}}
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan");pn.querySelectorAll(".l141-tip").forEach(t=>{if(/táxi/.test(t.textContent))t.innerHTML=t.innerHTML.replace(/\(grátis\)|grátis/g,"(₵1 CCoin)")});
+  pn.querySelectorAll('[data-m="taxi"]').forEach(x=>{if(!x.title)x.title="Táxi · ₵1"})}catch(e){}}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 150","17/12/2026","Praça de Lazer com campeonatos, Demitir, Terminar, táxi ₵1, ônibus grátis",`PRAÇA DE LAZER
+- Sentado no banco, o personagem aparece na frente do banco.
+- Mesa de cartas: Campeonatos do Cassino, todos os jogos de cartas, Xadrez e Dama abrem o Cassino direto da mesa (os campeonatos valem). Ao voltar ao mapa você continua sentado.
+- Cigarro sem tempo: toque em Fumar e, quando quiser parar, em Apagar cigarro. +1 respeito a cada 2 minutos fumando.
+- A placa da rua agora diz Praça de Lazer.
+MAPA
+- 🫡 Demitir: dispensa o bandido do Morro e os soldados que estão te seguindo.
+- 💔 Terminar: novo botão no menu da namorada (toque duas vezes para confirmar).
+- Táxi pelos Locais da cidade custa ₵1 (CCoin).
+- O ônibus agora é grátis.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
