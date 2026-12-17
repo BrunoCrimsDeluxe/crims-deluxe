@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v145</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v146</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5999,6 +5999,17 @@ body.pc #l141fab{left:auto;right:22px;bottom:190px}
 .l145-farol{position:absolute;right:96px;bottom:calc(222px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:#1d2a3a;color:#fff;font-size:24px;padding:0;margin:0;box-shadow:0 4px 12px #000a;cursor:pointer}
 .l145-farol.on{background:radial-gradient(circle,#fff6c0,#e0b020);color:#1b1300}
 .l145-farol[hidden]{display:none}
+/* ===== Lote 146 · ônibus, namorada ===== */
+.l146-act{position:absolute;left:0;right:0;bottom:calc(128px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none;padding:0 90px}
+.l146-act[hidden]{display:none}
+.l146-act .l141-b{pointer-events:auto}
+.l146-chip{background:#0b1220e0;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;box-shadow:0 3px 10px #0008}
+.l146-gfc{border-color:#ff8ad8;color:#ffd0ee}
+.l146-bus{background:linear-gradient(180deg,#ffd34d,#e0a000);color:#1b1300;border-color:#fff3c0}
+.l146-gfb2{background:linear-gradient(180deg,#ff8ad8,#d63d8f);border-color:#ffd0ee}
+.l146-gfp{font-size:15px;color:#ffe0f2;line-height:1.4;margin:6px 0}.l146-gfs{font-size:12px;color:#c9d6e8;margin:0 0 10px}
+.l146-gfb{display:flex;gap:8px}.l146-gfb .l141-b{flex:1;padding:10px}
+@media (min-width:1000px){.l146-act{bottom:96px}.l146-chip{font-size:15px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -25281,7 +25292,7 @@ ECONOMIA
 /* ===== Lote 141 · Mapa 2D aberto da cidade (etapa 1) =====
    O jogador anda por uma cidade vista de cima. Cada conteúdo do jogo é um prédio:
    chegar na porta e tocar em Entrar abre a tela que já existe. O menu continua como atalho. */
-const L141_B=1200,L141_K=L141_B/700,L141_RW=140,L141_ST=L141_RW+L141_B,L141_N=4,L141_WS=L141_RW+L141_N*L141_ST; /* mundo 5500 x 5500 (Lote 144: quarteirões de 1200) */
+const L141_B=1200,L141_K=L141_B/700,L141_RW=240,L141_ST=L141_RW+L141_B,L141_N=4,L141_WS=L141_RW+L141_N*L141_ST; /* mundo 6000 x 6000 (Lote 144: quarteirões de 1200; Lote 146: ruas de 240) */
 const l141O=i=>L141_RW+i*L141_ST; /* origem do quarteirão i */
 const l141Q=(i,v)=>l141O(i)+v*L141_K; /* posição local (0–700) esticada para o quarteirão grande */
 /* quarteirões: [col,linha,nome,chão] */
@@ -25373,7 +25384,7 @@ function l141Build(){if(L141.built)return;L141.built=1;const r=l141Rng(141),S_=L
  for(let k=0;k<=L141_N;k++)for(let n=0;n<3;n++){L141.cars.push({hz:true,l:k,dir:n%2?-1:1,p:r()*L141_WS,v:90+r()*80,c:cc[(k*3+n)%cc.length]});L141.cars.push({hz:false,l:k,dir:n%2?-1:1,p:r()*L141_WS,v:90+r()*80,c:cc[(k*5+n+2)%cc.length]})}
  /* pedestres andando nas calçadas */
  const sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#e74c3c","#3498db","#2ecc71","#f39c12","#9b59b6","#ecf0f1","#34495e","#e84393"];
- for(let k=0;k<26;k++){const hz=r()<.5,l=Math.floor(r()*(L141_N+1)),side=r()<.5?14:126;L141.npcs.push({hz,l,side,p:r()*L141_WS,dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[k%8],hr:["#222","#5a3a1a","#c9a15a","#111"][k%4]})}}
+ for(let k=0;k<26;k++){const hz=r()<.5,l=Math.floor(r()*(L141_N+1)),side=r()<.5?14:L141_RW-14;L141.npcs.push({hz,l,side,p:r()*L141_WS,dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[k%8],hr:["#222","#5a3a1a","#c9a15a","#111"][k%4]})}}
 function l141Hit(x,y,rad){for(const s of L141.solids){if(s.t==="r"){if(x>s.x-rad&&x<s.x+s.w+rad&&y>s.y-rad&&y<s.y+s.h+rad)return true}
  else if(s.t==="c"){const dx=x-s.x,dy=y-s.y;if(dx*dx+dy*dy<(s.r+rad)*(s.r+rad))return true}
  else{const dx=(x-s.x)/(s.rx+rad),dy=(y-s.y)/(s.ry+rad);if(dx*dx+dy*dy<1)return true}}return x<rad||y<rad||x>L141_WS-rad||y>L141_WS-rad}
@@ -25424,6 +25435,7 @@ window.addEventListener("keydown",e=>{if(!L141.on)return;const tg=e.target;if(tg
  const k=e.key.toLowerCase();const pan=L141.el&&!L141.el.querySelector(".l141-pan").hidden;
  if(k==="escape"){e.preventDefault();e.stopImmediatePropagation();if(pan)l141Panel(false);else{l141Close();try{R(1)}catch(_){}}return}
  if(k==="m"){l141Panel(!pan);e.preventDefault();return}
+ if((k==="e"||k==="enter")&&!pan&&L141.onE&&L141.onE()){e.preventDefault();return}
  if((k==="e"||k==="enter")&&L141.near&&!pan){e.preventDefault();l141Enter(L141.near);return}
  L141.keys[k]=true;if(/^arrow/.test(k)||k===" ")e.preventDefault()},true);
 window.addEventListener("keyup",e=>{if(L141.on)L141.keys[e.key.toLowerCase()]=false},true);
@@ -25437,7 +25449,7 @@ function l141Step(dt){const P=L141.pl,K=L141.keys;L141.t+=dt;
  P.mv=m>.12;if(P.mv){const vx=ix*sp*dt,vy=iy*sp*dt;if(!l141Hit(P.x+vx,P.y,13))P.x+=vx;if(!l141Hit(P.x,P.y+vy,13))P.y+=vy;P.walk+=dt*(sp/220)*9;
   P.dir=Math.abs(ix)>Math.abs(iy)?(ix>0?"r":"l"):(iy>0?"d":"u")}
  /* carros e pedestres */
- for(const c of L141.cars){c.p+=c.dir*c.v*dt;if(c.p>L141_WS+80)c.p=-80;if(c.p<-80)c.p=L141_WS+80;const lane=c.l*L141_ST+(c.dir>0?100:40);c.x=c.hz?c.p:lane;c.y=c.hz?lane:c.p;
+ if(L141.carStep)L141.carStep(dt);else for(const c of L141.cars){c.p+=c.dir*c.v*dt;if(c.p>L141_WS+80)c.p=-80;if(c.p<-80)c.p=L141_WS+80;const lane=c.l*L141_ST+(c.dir>0?100:40);c.x=c.hz?c.p:lane;c.y=c.hz?lane:c.p;
   if(Math.abs(c.x-P.x)<(c.hz?40:22)&&Math.abs(c.y-P.y)<(c.hz?22:40)){c.p-=c.dir*c.v*dt;c.wait=.3}}
  for(const n of L141.npcs){n.t+=dt;n.p+=n.dir*n.v*dt;if(n.p>L141_WS-20||n.p<20){n.dir*=-1}if(Math.random()<dt*.03)n.dir*=-1;const lane=n.l*L141_ST+n.side;n.x=n.hz?n.p:lane;n.y=n.hz?lane:n.p}
  /* câmera */
@@ -25465,8 +25477,8 @@ function l141Draw(){const cv=L141.el.querySelector(".l141-cv"),dpr=Math.min(2,wi
   for(let s=Math.max(0,Math.floor(vx0/60)*60);s<Math.min(L141_WS,vx1);s+=60){if(s%L141_ST<L141_RW+10)continue;c.fillRect(s,p,30,4)}
   for(let s=Math.max(0,Math.floor(vy0/60)*60);s<Math.min(L141_WS,vy1);s+=60){if(s%L141_ST<L141_RW+10)continue;c.fillRect(p,s,4,30)}}
  /* faixas de pedestre */
- c.fillStyle="#e9e9e9";for(let k=0;k<=L141_N;k++)for(let q=0;q<=L141_N;q++){const x=k*L141_ST,y=q*L141_ST;if(!vis(x-40,y-40,220,220))continue;
-  for(let s=0;s<7;s++){c.fillRect(x+10+s*18,y-26,10,22);c.fillRect(x+10+s*18,y+L141_RW+4,10,22);c.fillRect(x-26,y+10+s*18,22,10);c.fillRect(x+L141_RW+4,y+10+s*18,22,10)}}
+ c.fillStyle="#e9e9e9";for(let k=0;k<=L141_N;k++)for(let q=0;q<=L141_N;q++){const x=k*L141_ST,y=q*L141_ST;if(!vis(x-40,y-40,L141_RW+80,L141_RW+80))continue;
+  for(let s=0;s<Math.floor((L141_RW-12)/18);s++){c.fillRect(x+10+s*18,y-26,10,22);c.fillRect(x+10+s*18,y+L141_RW+4,10,22);c.fillRect(x-26,y+10+s*18,22,10);c.fillRect(x+L141_RW+4,y+10+s*18,22,10)}}
  /* chão especial */
  for(const f of L141.flat)l141Flat(c,f,t,vis);
  if(L141.hookFlat)L141.hookFlat(c,vis,t,night);
@@ -25859,7 +25871,7 @@ function l144Money(f){let b=2000;try{b=Math.max(2000,inc()*f)}catch(e){}return M
  const cc=["#d64541","#2e86de","#f5f6fa","#222","#f1c40f","#27ae60","#8e44ad","#e67e22"];
  for(let k=0;k<=L141_N;k++)for(let n=0;n<2;n++){L141.cars.push({hz:true,l:k,dir:n%2?1:-1,p:r()*L141_WS,v:90+r()*80,c:cc[(k+n*3)%8]});L141.cars.push({hz:false,l:k,dir:n%2?1:-1,p:r()*L141_WS,v:90+r()*80,c:cc[(k*2+n)%8]})}
  const sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#e74c3c","#3498db","#2ecc71","#f39c12","#9b59b6","#ecf0f1","#34495e","#e84393"];
- for(let k=0;k<24;k++){const hz=r()<.5,l=Math.floor(r()*(L141_N+1)),side=r()<.5?14:126;L141.npcs.push({hz,l,side,p:r()*L141_WS,dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[(k+3)%8],hr:["#222","#5a3a1a","#c9a15a","#111"][k%4]})}}}
+ for(let k=0;k<24;k++){const hz=r()<.5,l=Math.floor(r()*(L141_N+1)),side=r()<.5?14:L141_RW-14;L141.npcs.push({hz,l,side,p:r()*L141_WS,dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[(k+3)%8],hr:["#222","#5a3a1a","#c9a15a","#111"][k%4]})}}}
 /* ================= CARRO ================= */
 function l144CarSpec(){let nm="Fusca Turbo",sp=50;try{nm=S.raceGarage.active||nm;const c=CARS.find(q=>q[0]===nm);if(c)sp=c[1]}catch(e){}return{nm,sp,vmax:430+sp*3.2}}
 function l144Car(){const st=l144St();return st.car||null}
@@ -25929,7 +25941,7 @@ function l144Gen(){const out=[],tys=["entrega","corrida","caca","fuga","passeio"
  for(const ty of tys){const T=L144_MT[ty],o={ty,id:Math.random().toString(36).slice(2,8)};
   if(ty==="entrega"){let a,b;for(let k=0;k<20;k++){a=l144Pick();b=l144Pick([a]);if(Math.hypot(a.dx-b.dx,a.dy-b.dy)>2200)break}o.a=a.k;o.b=b.k;const dist=Math.hypot(a.dx-b.dx,a.dy-b.dy);o.lim=Math.round(dist/230+45);o.txt=`Pegue a encomenda em ${a.ic} ${a.n} e leve até ${b.ic} ${b.n}. Tempo depois de pegar: ${Math.floor(o.lim/60)}:${String(o.lim%60).padStart(2,"0")}.`}
   else if(ty==="corrida"){o.cp=[];let x=l144Road(1000+Math.random()*3500),y=l144Road(1000+Math.random()*3500);const rr=()=>l144Road(L141_RW/2+Math.floor(Math.random()*(L141_N+1))*L141_ST);for(let k=0;k<5;k++){let nx=x,ny=y;for(let t=0;t<30;t++){if(k%2)nx=rr();else ny=rr();if(nx!==x||ny!==y)break}x=nx;y=ny;o.cp.push([x,y])}o.lim=110;o.txt="Passe pelos 5 pontos 🏁 nas ruas em até 1:50. De carro fica bem mais fácil."}
-  else if(ty==="caca"){const ds=["Morro","Zona Industrial","Mata"];o.dist=ds[Math.floor(Math.random()*3)];o.n=3;o.txt=`Derrote 3 inimigos no bairro ${o.dist}.`}
+  else if(ty==="caca"){o.dist="rua";o.n=3;o.txt="Derrote 3 assaltantes na rua. Eles aparecem pela cidade quando você aceita (a seta amarela mostra o mais perto)."}
   else if(ty==="fuga"){o.lim=60;o.txt="Seu procurado sobe para 70% e a polícia vem atrás. Fique 1 minuto sem ser preso."}
   else{o.pl=[];let ex=[];for(let k=0;k<3;k++){const p=l144Pick(ex);ex.push(p);o.pl.push(p.k)}o.txt=`Visite as portas de: ${o.pl.map(k=>{const p=L141_P.find(q=>q.k===k);return p.ic+" "+p.n}).join(", ")}.`}
   o.rw=Math.round(Math.max(2000,l144Money(.02))*T[2]);o.xp=Math.round(30*T[2]);out.push(o)}
@@ -25940,7 +25952,7 @@ function l144Accept(id){const st=l144St();if(st.ms){l141Msg("Termine ou desista 
  st.ms=m;st.offers=st.offers.filter(q=>q.id!==id);l141Panel(false);l144MPanel(false);l141Msg(`${L144_MT[m.ty][0]} Missão aceita: ${L144_MT[m.ty][1]}`,2500);try{save()}catch(e){}}
 function l144Target(){const m=l144St().ms;if(!m)return null;const P=k=>{const p=L141_P.find(q=>q.k===k);return p?{x:p.dx,y:p.dy+20,lb:p.ic+" "+p.n}:null};
  if(m.ty==="entrega")return m.step?P(m.b):P(m.a);if(m.ty==="corrida"){const c=m.cp[m.step];return c?{x:c[0],y:c[1],lb:"🏁 Ponto "+(m.step+1)+"/5"}:null}
- if(m.ty==="passeio")return P(m.pl[m.step]);if(m.ty==="caca"){const f=typeof L142!=="undefined"&&L142.foes.filter(o=>!o.dead&&!o.night&&l141DistAt(o.hx,o.hy)===m.dist).sort((a,b)=>Math.hypot(a.x-L141.pl.x,a.y-L141.pl.y)-Math.hypot(b.x-L141.pl.x,b.y-L141.pl.y))[0];return f?{x:f.x,y:f.y,lb:"👊 "+f.T[0]}:null}return null}
+ if(m.ty==="passeio")return P(m.pl[m.step]);if(m.ty==="caca"){const f=typeof L142!=="undefined"&&L142.foes.filter(o=>o.ty==="assalt"&&l142Active(o)).sort((a,b)=>Math.hypot(a.x-L141.pl.x,a.y-L141.pl.y)-Math.hypot(b.x-L141.pl.x,b.y-L141.pl.y))[0];return f?{x:f.x,y:f.y,lb:"👊 "+f.T[0]}:null}return null}
 function l144MStep(){const st=l144St(),m=st.ms;if(!m)return;const P=L141.pl,now=Date.now(),tg=l144Target();
  if(m.end&&now>m.end){if(m.ty==="fuga"){l144MWin();return}l144MFail("O tempo acabou.");return}
  if(tg&&(m.ty==="entrega"||m.ty==="corrida"||m.ty==="passeio")&&Math.hypot(P.x-tg.x,P.y-tg.y)<(m.ty==="corrida"?90:80)){
@@ -25950,7 +25962,7 @@ function l144MStep(){const st=l144St(),m=st.ms;if(!m)return;const P=L141.pl,now=
 function l144MWin(){const st=l144St(),m=st.ms;if(!m)return;st.ms=null;st.mc=(st.mc||0)+1;S.money+=m.rw;try{gain(m.xp)}catch(e){}if(m.ty==="fuga")S.heat=Math.max(0,l144Heat()-20);
  l141Msg(`✅ Missão cumprida: ${L144_MT[m.ty][1]}! +${M(m.rw)} · +${m.xp} XP`,4000);try{log(`✅ Missão no mapa (${L144_MT[m.ty][1]}): +${M(m.rw)}.`)}catch(e){}try{save()}catch(e){}}
 function l144MFail(why){const st=l144St(),m=st.ms;if(!m)return;st.ms=null;l141Msg(`❌ Missão falhou: ${why}`,3500);try{save()}catch(e){}}
-{const _w=l142Win;l142Win=function(f){_w(f);try{if(!f.T[2])S.heat=Math.min(100,l144Heat()+3);const m=l144St().ms;if(m&&m.ty==="caca"&&l141DistAt(f.hx,f.hy)===m.dist){m.got=(m.got||0)+1;if(m.got>=m.n)l144MWin();else l141Msg(`👊 ${m.got}/${m.n} no ${m.dist}`,1500)}}catch(e){}}}
+{const _w=l142Win;l142Win=function(f){_w(f);try{if(!f.T[2])S.heat=Math.min(100,l144Heat()+3);const m=l144St().ms;if(m&&m.ty==="caca"&&f.ty==="assalt"){m.got=(m.got||0)+1;if(m.got>=m.n)l144MWin();else l141Msg(`👊 ${m.got}/${m.n} assaltantes`,1500)}}catch(e){}}}
 function l144MPanel(on){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;if(!on){pn.hidden=true;pn.innerHTML="";return}const st=l144St(),m=st.ms,of=l144Offers();
  pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>📋 Missões pela cidade</b><button class="l141-b" data-m="fechar">✕</button></div>
  ${m?`<div class="l144-mc on"><h4>${L144_MT[m.ty][0]} Em andamento: ${L144_MT[m.ty][1]}</h4><p>${m.txt}</p><p class="l144-rw">💵 ${M(m.rw)} · ⭐ ${m.xp} XP</p><button class="l141-b" data-m="desistir">Desistir</button></div>`:""}
@@ -25979,7 +25991,7 @@ window.addEventListener("keydown",e=>{if(!L141.on)return;const tg=e.target;if(tg
  /* objetivo da missão */
  const ob=el.querySelector(".l144-obj"),ar=el.querySelector(".l144-arrow"),m=st.ms;let ot="";
  if(m){const tg=l144Target(),left=m.end?Math.max(0,Math.ceil((m.end-Date.now())/1000)):0,tm=m.end?` · ⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`:"";
-  ot=`${L144_MT[m.ty][0]} ${m.ty==="entrega"?(m.step?"Leve até "+(tg?tg.lb:""):"Pegue em "+(tg?tg.lb:"")):m.ty==="caca"?`${m.got||0}/${m.n} no ${m.dist}`:m.ty==="fuga"?"Não seja preso":tg?tg.lb:""}${tm}`;
+  ot=`${L144_MT[m.ty][0]} ${m.ty==="entrega"?(m.step?"Leve até "+(tg?tg.lb:""):"Pegue em "+(tg?tg.lb:"")):m.ty==="caca"?`${m.got||0}/${m.n} assaltantes na rua`:m.ty==="fuga"?"Não seja preso":tg?tg.lb:""}${tm}`;
   if(tg){const cv=el.querySelector(".l141-cv"),W=cv.clientWidth,H=cv.clientHeight,dx=tg.x-L141.cam.x,dy=tg.y-L141.cam.y,z=Math.max(.5,Math.min(1,Math.min(W,H)/820));const sx=dx*z,sy=dy*z;
    if(Math.abs(sx)>W/2-30||Math.abs(sy)>H/2-30){const a=Math.atan2(sy,sx),r=Math.min((W/2-40)/Math.abs(Math.cos(a)||1e-6),(H/2-90)/Math.abs(Math.sin(a)||1e-6));ar.hidden=false;ar.style.transform=`translate(${W/2+Math.cos(a)*r-18}px,${H/2+Math.sin(a)*r-18}px) rotate(${a}rad)`}else ar.hidden=true}else ar.hidden=true}
  else ar.hidden=true;if(ob.__l!==ot){ob.__l=ot;ob.textContent=ot;ob.hidden=!ot}}}
@@ -26004,7 +26016,7 @@ POLÍCIA
 - Fique longe das viaturas por 10 segundos para despistar (procurado cai 12%).
 - Vencer bandidos no mapa aumenta o procurado em 3%.
 MISSÕES (botão 📋 Missões)
-- Entrega (pegar e levar com tempo), Corrida de rua (5 pontos em 1:50), Limpar o bairro (3 inimigos), Fuga da polícia (1 minuto sem ser preso) e Ronda pela cidade (3 portas).
+- Entrega (pegar e levar com tempo), Corrida de rua (5 pontos em 1:50), Limpar o bairro (3 inimigos; no Lote 146 virou 3 assaltantes na rua), Fuga da polícia (1 minuto sem ser preso) e Ronda pela cidade (3 portas).
 - Seta na borda da tela aponta o objetivo; círculo amarelo no mapa e no minimapa.
 - Prêmio em dinheiro (cresce com a sua renda) e XP. Missões novas a cada hora.`])}catch(e){}
 
@@ -26069,7 +26081,7 @@ function l145CopDown(f,byAlly){const i=L142.foes.indexOf(f);if(i>=0)L142.foes.sp
  if(!L144.pol.length){for(let i=L142.foes.length-1;i>=0;i--)if(L142.foes[i].cop)L142.foes.splice(i,1)}}}
 {const _b=l144Busted;l144Busted=function(){for(let i=L142.foes.length-1;i>=0;i--)if(L142.foes[i].cop)L142.foes.splice(i,1);return _b.apply(this,arguments)}}
 /* aliados: marca os bandidos do Morro quando você é o dono */
-{const _s=l141Step;l141Step=function(dt){const dono=l145Dono();if(typeof L142!=="undefined"&&L142.built)for(const f of L142.foes){if(f.cop||f.T[2])continue;const a=dono&&l141DistAt(f.hx,f.hy)==="Morro";if(a&&!f.ally){f.st="idle";f.wind=0}f.ally=a}
+{const _s=l141Step;l141Step=function(dt){const dono=l145Dono();if(typeof L142!=="undefined"&&L142.built)for(const f of L142.foes){if(f.cop||f.T[2]||f.ale||f.ms||f.ty==="assalt")continue;const a=dono&&l141DistAt(f.hx,f.hy)==="Morro";if(a&&!f.ally){f.st="idle";f.wind=0}f.ally=a}
  _s(dt);const el=L141.el;if(!el)return;const st=l144St(),b=el.querySelector(".l145-farol"),show=!!(st.car&&st.drv&&L141.touch);if(b&&b.hidden===show)b.hidden=!show;if(b)b.classList.toggle("on",!!st.farol)}}
 {const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<button class="l145-farol" data-m="farol" hidden>💡</button>`);
  const h=el.querySelector(".l141-help");if(h&&!L141.touch)h.textContent="A pé: WASD anda, Espaço ataca · Carro: W acelera, S freia, A/D vira, Espaço farol, F sai · E entra · M locais · N missões";
@@ -26088,6 +26100,224 @@ POLÍCIA
 - Fugindo para longe, os policiais voltam para a viatura e ela continua a perseguição.
 MORRO
 - Quando você é o Dono do Morro, os traficantes, o ladrão e o Chefão de lá viram seus aliados: não atacam, aparecem com 🤝 e bandana verde, e atiram nos policiais que chegam perto do Morro.`])}catch(e){}
+
+/* ===== Lote 146 · Mapa 2D: Morro dos Alemão, trânsito com física, namorada e ônibus ===== */
+const L146={bus:null,busT:25,ride:0,aleT:0,msT:0,g:null,inClub:false,stops:null,ui:""};
+const L146_ALE={x0:l141Q(3,400),x1:l141Q(3,690),y0:l141Q(0,15),y1:l141Q(0,330)};
+const L146_MB={x0:l141O(0)+40,x1:l141O(0)+L141_B-40,y0:l141O(2)+40,y1:l141O(2)+L141_B-40};
+const L146_GN=["Larissa","Bianca","Jéssica","Camila","Bruna","Thaís","Vitória","Rafaela","Letícia","Duda"];
+const L146_PED=["Bom dia!","Cuidado com os assaltantes à noite.","O ônibus passa de 5 em 5 minutos.","Dizem que o Morro dos Alemão é perigoso.","Que calor hoje!","Tô atrasado pro trabalho!","Já foi no Cassino?","A Boate lota à noite."];
+L142_T.ale=["Bandido do Alemão",2,0,"#3b1d1d","#111",["Aqui é o Alemão!","Perdeu, mané!","Sai do nosso morro!"]];
+L142_T.aleg=["Gerente do Alemão",3,0,"#1d1d3b","#111",["Ninguém invade o Alemão!"]];
+/* bichos da Mata saem do espaço do novo morro */
+L142_SP.forEach(s=>{if(s[1]===3&&s[2]===0){if(s[3]===550&&s[4]===200){s[3]=120;s[4]=380}if(s[3]===360&&s[4]===140){s[3]=200;s[4]=250}}});
+function l146InAle(x,y,m){m=m||0;const A=L146_ALE;return x>A.x0-m&&x<A.x1+m&&y>A.y0-m&&y<A.y1+m}
+function l146InMorro(x,y,m){m=m||0;const A=L146_MB;return x>A.x0-m&&x<A.x1+m&&y>A.y0-m&&y<A.y1+m}
+function l146Dir(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u")}
+function l146Msg(t,ms){if(L141.on)l141Msg(t,ms);else try{toast(t)}catch(e){}}
+/* ---------- Morro dos Alemão: casinhas no canto da Mata ---------- */
+{const _b=l141Build;l141Build=function(){const was=L141.built;_b();if(was)return;const A=L146_ALE,inA=(x,y)=>l146InAle(x,y,95);
+ L141.trees=L141.trees.filter(t=>!inA(t.x,t.y));L141.solids=L141.solids.filter(s=>!(s.t==="c"&&inA(s.x,s.y)));
+ const fc=["#8e3b2f","#b07a3a","#6d6d6d","#a05a5a","#7a6a4a","#5a4a6a"];let n=0;
+ for(let b=0;b<3;b++)for(let a=0;a<3;a++){if(a===1&&b===1)continue;const x=A.x0+20+a*165+(b%2)*24,y=A.y0+50+b*170;const o={x,y,w:100,d:84,st:"shack",h:36+((a*7+b*3)%5)*5,c:fc[n++%fc.length]};L141.deco.push(o);L141.solids.push({t:"r",x,y,w:100,h:84})}}}
+{const _d=l141DistAt;l141DistAt=function(x,y){return l146InAle(x,y,0)?"Morro dos Alemão":_d(x,y)}}
+function l146AleAlive(){return L142.foes.filter(f=>f.ale&&!f.dead).length}
+function l146NewFoe(ty,x,y,ex){const f=Object.assign({id:ty[0]+Math.random().toString(36).slice(2,7),ty,T:L142_T[ty],hx:x,hy:y,x,y,dir:"d",t:Math.random()*9,st:"idle",hp:1,mx:1,cd:0,dead:0,wx:x,wy:y,say:"",sayT:0,fl:0},ex||{});l142Spawn(f);L142.foes.push(f);return f}
+function l146AleSpawn(){const A=L146_ALE;for(let k=0;k<5;k++){let x=A.x0+60,y=A.y0+60;for(let t=0;t<40;t++){x=A.x0+40+Math.random()*(A.x1-A.x0-80);y=A.y0+40+Math.random()*(A.y1-A.y0-80);if(!l141Hit(x,y,18))break}
+ l146NewFoe(k===0?"aleg":"ale",x,y,{ale:1})}}
+function l146AleStep(dt){L146.aleT-=dt;if(L146.aleT<=0){L146.aleT=120;if(!l146AleAlive())l146AleSpawn()}}
+/* inimigos que não voltam (Alemão e assaltantes da missão) somem ao morrer */
+{const _w=l142Win;l142Win=function(f){const r=_w.apply(this,arguments);if(f.ale||f.ms){const i=L142.foes.indexOf(f);if(i>=0)L142.foes.splice(i,1)}
+ if(f.ale&&!l146AleAlive())setTimeout(()=>l146Msg("☠️ Você limpou o Morro dos Alemão! Novos bandidos só voltam depois.",2800),2700);return r}}
+/* ---------- missão Limpar o bairro: assaltantes na rua ---------- */
+function l146MsStep(){const m=l144St().ms;if(!m||m.ty!=="caca"){for(let i=L142.foes.length-1;i>=0;i--)if(L142.foes[i].ms)L142.foes.splice(i,1);return}
+ const need=(m.n||3)-(m.got||0);let have=L142.foes.filter(f=>f.ms&&!f.dead).length;const P=L141.pl;
+ for(let t=0;t<40&&have<need;t++){const a=Math.random()*Math.PI*2,d=700+Math.random()*900,hz=Math.random()<.5;let x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;if(hz)y=l144Road(y)+(Math.random()<.5?-1:1)*(L141_RW/2-16);else x=l144Road(x)+(Math.random()<.5?-1:1)*(L141_RW/2-16);
+  if(x<200||y<200||x>L141_WS-200||y>L141_WS-200||l141Hit(x,y,16)||l146InMorro(x,y,100))continue;l146NewFoe("assalt",x,y,{ms:1});have++}}
+/* ---------- aliados do Morro: andam livres pelo Morro e enfrentam policiais, Alemão e assaltantes ---------- */
+function l146Hostile(o){return !!o&&!o.dead&&!o.ally&&l142Active(o)&&(o.cop||o.ale||o.ty==="assalt")}
+function l146FoeDown(tg,who){if(tg.cop){l145CopDown(tg,true);if(who)l141Msg(who,1800);return}const i=L142.foes.indexOf(tg);if(tg.ale||tg.ms){if(i>=0)L142.foes.splice(i,1)}else tg.dead=Date.now()+180000;l142Fx({k:"poof",x:tg.x,y:tg.y-20,life:.6});l141Msg(`🤝 Seus aliados derrubaram: ${tg.T[0]}!`,1800)}
+function l146Ally(f,dt){const B=L146_MB;let tg=null,td=1e9;for(const o of L142.foes){if(!l146Hostile(o)||!l146InMorro(o.x,o.y,320))continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<td){td=d;tg=o}}
+ f.mv=false;const mvTo=(tx,ty,sp)=>{tx=Math.max(B.x0,Math.min(B.x1,tx));ty=Math.max(B.y0,Math.min(B.y1,ty));const ex=tx-f.x,ey=ty-f.y,el=Math.hypot(ex,ey);if(el<4)return true;const vx=ex/el*Math.min(el,sp*dt),vy=ey/el*Math.min(el,sp*dt);let ok=false;if(!l141Hit(f.x+vx,f.y,12)){f.x+=vx;ok=true}if(!l141Hit(f.x,f.y+vy,12)){f.y+=vy;ok=true}f.mv=ok;f.dir=l146Dir(ex,ey);return ok};
+ if(tg&&td<1000){if(td>230)mvTo(tg.x,tg.y,175);else f.dir=l146Dir(tg.x-f.x,tg.y-f.y);
+  if(td<340&&f.cd<=0){f.cd=1.05+Math.random()*.5;if(Math.random()<.65){const dmg=Math.round(10+f.T[1]*5+(S.lv||1)*.4);tg.hp-=dmg;tg.fl=.15;l145Shot(f.x,f.y,tg.x,tg.y,["-"+dmg,"#7dff9b"]);if(tg.hp<=0)l146FoeDown(tg,"🤝 Seus aliados do Morro derrubaram um policial!")}else l145Shot(f.x,f.y,tg.x+(Math.random()-.5)*80,tg.y,null)}
+  if(f.sayT<=0&&Math.random()<dt*.15)l142Say(f,["Deixa com a gente, patrão!","Aqui ninguém entra!","Protege o patrão!","Sai do nosso morro!"][Math.floor(Math.random()*4)]);return}
+ /* passeia livre por todo o Morro */
+ if((!f.ww&&!(f.wait>0))||Math.random()<dt*.02){for(let t=0;t<12;t++){const x=B.x0+Math.random()*(B.x1-B.x0),y=B.y0+Math.random()*(B.y1-B.y0);if(!l141Hit(x,y,16)){f.wx=x;f.wy=y;f.ww=1;break}}}
+ if(f.wait>0){f.wait-=dt;return}if(!f.ww)return;if(Math.hypot(f.wx-f.x,f.wy-f.y)<8){f.ww=0;f.wait=1+Math.random()*3;return}mvTo(f.wx,f.wy,65);if(!f.mv){f.ww=0;f.wait=.5}}
+{const _e=L142.ext;L142.ext=function(f,dt){if(f.cop&&L146.ride){f.mv=false;return}if(f.ally)return l146Ally(f,dt);return _e(f,dt)}}
+/* ---------- polícia tenta invadir o Morro a cada 5 dias ---------- */
+function l146Raid(){const F=S.l30&&S.l30.fav;if(!F||!F.dono)return;const last=F.raidD||F.donoD||S.day;if(S.day-last<5)return;F.raidD=S.day;F.log=F.log||[];
+ if(Math.random()<.45){F.dono=0;F.log.unshift(`Dia ${S.day}: a polícia invadiu o Morro e tirou você do comando.`);try{log("🚔 A polícia invadiu o Morro: você deixou de ser o Dono.")}catch(e){}
+  l146Msg("🚔 A polícia invadiu o Morro! Você perdeu o posto de Dono e os bandidos de lá não são mais seus aliados.",5000)}
+ else{F.log.unshift(`Dia ${S.day}: a polícia tentou invadir o Morro, mas seus aliados seguraram.`);try{log("🛡️ A polícia tentou invadir o Morro, mas seus aliados seguraram.")}catch(e){}l146Msg("🛡️ A polícia tentou invadir o Morro, mas seus aliados seguraram! Próxima tentativa em 5 dias.",4500)}
+ try{save()}catch(e){}}
+try{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{l146Raid()}catch(e){console.error("[L146 raid]",e)}return r}}catch(e){}
+/* ---------- trânsito com física: fila, semáforo, atropelar e bater ---------- */
+function l146Green(hz,k,q){const g=((Math.floor(L141.t/4)+k+q)%2)===0;return hz?g:!g}
+L141.carStep=function(dt){const P=L141.pl,st=l144St(),my=st.car,drv=!!(my&&st.drv),night=l141Night(),RW=L141_RW,ST=L141_ST;
+ const obs=[];if(my)obs.push({x:my.x,y:my.y,r:36,car:1});if(L146.bus)obs.push({x:L146.bus.x,y:L146.bus.y,r:60,car:1});if(!drv&&!L146.ride)obs.push({x:P.x,y:P.y,r:14,me:1});
+ const lanes={};L141.cars.forEach((c,i)=>{if(c.i===undefined){c.i=i;c.cv=c.v;c.hit=0;c.gh=0;c.wt=0}c.off=night&&c.i%10===9;if(c.off){c.x=-9999;c.y=-9999;return}const k=(c.hz?"h":"v")+c.l+(c.dir>0?"+":"-");(lanes[k]=lanes[k]||[]).push(c)});
+ for(const k in lanes){const L=lanes[k];L.sort((a,b)=>(a.p-b.p)*a.dir);
+  for(let n=0;n<L.length;n++){const c=L[n],ah=L[n+1];let want=c.v;const front=c.p+c.dir*34;c.hit=Math.max(0,c.hit-dt);c.gh=Math.max(0,c.gh-dt);
+   if(ah){const gap=(ah.p-c.p)*c.dir-68;if(gap<120)want=Math.min(want,Math.max(0,(gap-14)*1.6))}
+   /* semáforo do próximo cruzamento */
+   let kk,gap;if(c.dir>0){kk=Math.ceil((front-4)/ST);gap=kk*ST-front}else{kk=Math.floor((front+4-RW)/ST);gap=front-(kk*ST+RW)}
+   if(kk>=0&&kk<=L141_N&&gap>-2&&gap<70+c.cv*.35&&!l146Green(c.hz,kk,c.l))want=Math.min(want,Math.max(0,(gap-6)*2.2));
+   /* algo parado na faixa: seu carro, o ônibus, você a pé (2 de cada 3 motoristas freiam) */
+   const lane=c.l*ST+(c.hz?(c.dir>0?RW*.7:RW*.3):(c.dir>0?RW*.3:RW*.7));
+   if(!c.gh)for(const o of obs){if(o.me&&c.i%3===0)continue;const per=Math.abs((c.hz?o.y:o.x)-lane),al=((c.hz?o.x:o.y)-c.p)*c.dir;if(per<o.r+16&&al>0&&al<70+c.cv*.6+o.r)want=Math.min(want,Math.max(0,(al-o.r-40)*1.8))}
+   c.cv=want<c.cv?Math.max(want,c.cv-700*dt):Math.min(want,c.cv+170*dt);
+   if(c.cv<4){c.wt+=dt;if(c.wt>5){c.gh=2.5;c.wt=0}}else c.wt=0;
+   c.p+=c.dir*c.cv*dt;if(c.p>L141_WS+80)c.p=-80;if(c.p<-80)c.p=L141_WS+80;c.x=c.hz?c.p:lane;c.y=c.hz?lane:c.p;
+   if(c.gh||c.hit>0)continue;
+   /* atropela você a pé */
+   if(!drv&&!L146.ride&&c.cv>45&&Math.abs(c.x-P.x)<(c.hz?40:22)&&Math.abs(c.y-P.y)<(c.hz?22:40)){c.hit=1.5;const dmg=Math.round(8+c.cv/9);S.hp=Math.max(0,(S.hp||0)-dmg);L142.hitT=.4;c.cv*=.3;
+    const nx=c.hz?0:(P.x>c.x?1:-1),ny=c.hz?(P.y>c.y?1:-1):0;for(let s=0;s<12;s++){if(!l141Hit(P.x+nx*5,P.y+ny*5,13)){P.x+=nx*5;P.y+=ny*5}}
+    l142Fx({k:"num",x:P.x,y:P.y-70,s:"-"+dmg,c:"#ff5a5a"});l141Msg(`🚗💥 Você foi atropelado! -${dmg} de vida. Olhe para os dois lados!`,2200);if(S.hp<=0)l142Faint({T:["Um carro"]});continue}
+   /* bate no seu carro */
+   if(my&&Math.hypot(c.x-my.x,c.y-my.y)<50){const imp=Math.abs(c.cv)+Math.abs(my.v||0);c.hit=1.2;c.cv=0;
+    const ax=my.x-c.x,ay=my.y-c.y,al=Math.hypot(ax,ay)||1;for(let s=0;s<6;s++){if(!l141Hit(my.x+ax/al*4,my.y+ay/al*4,22)){my.x+=ax/al*4;my.y+=ay/al*4}}my.v=(my.v||0)*-.35;
+    if(imp>120){l141Msg(drv?"💥 Batida com outro carro!":"💥 Bateram no seu carro estacionado!",1400);if(drv&&imp>320){const dmg=Math.round(imp/60);S.hp=Math.max(1,(S.hp||0)-dmg);l142Fx({k:"num",x:my.x,y:my.y-60,s:"-"+dmg,c:"#ff5a5a"})}}
+    if(drv){P.x=my.x;P.y=my.y}}}}};
+/* ---------- ônibus ---------- */
+function l146Stops(){if(L146.stops)return L146.stops;let A=[];try{A=L143_PROPS.filter(p=>p.k==="bus").map(p=>{const q=Math.round((p.y-5)/L141_ST);return{x:p.x,y:p.y,q,by:q*L141_ST+L141_RW*.3}})}catch(e){}
+ const cx=L141_WS/2;A.sort((a,b)=>Math.atan2(a.y-cx,a.x-cx)-Math.atan2(b.y-cx,b.x-cx));return L146.stops=A}
+function l146Route(s0){const T=l146Stops(),n=T.length,pts=[{x:T[s0].x,y:T[s0].by,stop:s0}];
+ for(let k=1;k<=n;k++){const A=T[(s0+k-1)%n],B=T[(s0+k)%n];if(A.q!==B.q){const kk=Math.max(0,Math.min(L141_N,Math.round((B.x-L141_RW/2)/L141_ST))),vx=kk*L141_ST+L141_RW*.5;pts.push({x:vx,y:A.by});pts.push({x:vx,y:B.by})}pts.push({x:B.x,y:B.by,stop:(s0+k)%n})}return pts}
+function l146BusSpawn(){const T=l146Stops();if(!T.length)return;L146.s0=((L146.s0===undefined?Math.floor(Math.random()*T.length):L146.s0)+1)%T.length;const pts=l146Route(L146.s0);
+ L146.bus={pts,i:0,x:pts[0].x,y:pts[0].y,a:Math.PI,dwell:7};}
+function l146BusStep(dt){const P=L141.pl;if(!L146.bus){L146.busT-=dt;if(L146.busT<=0){L146.busT=300;l146BusSpawn()}return}
+ const b=L146.bus;if(b.dwell>0){b.dwell-=dt;if(b.dwell<=0&&b.i>=b.pts.length-1){if(L146.ride){l146BusExit(true)}L146.bus=null}return}
+ const nx=b.pts[b.i+1];if(!nx){L146.bus=null;return}const dx=nx.x-b.x,dy=nx.y-b.y,d=Math.hypot(dx,dy);b.a=Math.atan2(dy,dx);
+ let sp=340;const st=l144St();if(!L146.ride&&!(st.car&&st.drv)){const ax=P.x-b.x,ay=P.y-b.y,al=ax*Math.cos(b.a)+ay*Math.sin(b.a),pr=Math.abs(-ax*Math.sin(b.a)+ay*Math.cos(b.a));if(al>0&&al<120&&pr<30)sp=0}
+ const mv=sp*dt;if(mv>=d){b.x=nx.x;b.y=nx.y;b.i++;if(nx.stop!==undefined)b.dwell=b.i>=b.pts.length-1?5:7}else{b.x+=dx/d*mv;b.y+=dy/d*mv}}
+function l146StopAt(){const b=L146.bus;if(!b||b.dwell<=0)return null;const p=b.pts[b.i];return p&&p.stop!==undefined?l146Stops()[p.stop]:null}
+function l146CanBoard(){const b=L146.bus,st=l144St();return !!(b&&b.dwell>0&&!L146.ride&&!(st.car&&st.drv)&&l146StopAt()&&Math.hypot(L141.pl.x-b.x,L141.pl.y-b.y)<160)}
+function l146Board(){if(!l146CanBoard())return;let G=null;try{G=L82()}catch(e){}if(!G||(+G.cc||0)+1e-12<1){l141Msg("💱 Precisa de ₵1 (CCoin) para pegar o ônibus.",2500);return}
+ if(!l82Pay(1,"Ônibus da cidade"))return;L146.ride=1;l141Msg("🚌 Você entrou no ônibus (₵1). No ponto que quiser, aperte F ou toque em Descer.",3200);try{save()}catch(e){}}
+function l146BusExit(force){const b=L146.bus,s=l146StopAt();if(!L146.ride)return;if(!force&&!s){l141Msg("🚌 Espere o ônibus parar no próximo ponto.",1600);return}
+ L146.ride=0;const P=L141.pl,q=s?s.q:Math.round(b.y/L141_ST),x=b?b.x+50:P.x;let y=q*L141_ST+14;if(l141Hit(x,y,13))y=q*L141_ST-22;P.x=x;P.y=y;P.dir="d";L141.hideP=false;l141Msg("🚏 Você desceu do ônibus.",1600)}
+function l146DrawBus(c,b,t){c.save();c.translate(b.x,b.y);c.fillStyle="#00000055";c.beginPath();c.ellipse(4,10,76,26,b.a,0,7);c.fill();c.rotate(b.a);
+ c.fillStyle="#111";for(const wx of [-46,30])for(const wy of [-27,19])c.fillRect(wx,wy,18,8);
+ c.fillStyle="#f2b400";l141RR(c,-70,-23,140,46,10);c.fill();c.fillStyle="#1d6f42";c.fillRect(-70,-4,140,8);
+ c.fillStyle="#cfe8ff";for(let k=0;k<6;k++){c.fillRect(-58+k*18,-19,13,10);c.fillRect(-58+k*18,9,13,10)}c.fillStyle="#1b2a3a";c.fillRect(54,-18,10,36);
+ c.fillStyle="#ffe9a0";c.fillRect(67,-19,4,9);c.fillRect(67,10,4,9);c.fillStyle="#d32f2f";c.fillRect(-71,-19,3,9);c.fillRect(-71,10,3,9);c.restore();
+ c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const tx=L146.ride?"🚌 Você está no ônibus":b.dwell>0?"🚌 Ônibus parado · ₵1":"🚌 Ônibus";c.strokeText(tx,b.x,b.y-40);c.fillText(tx,b.x,b.y-40)}
+/* ---------- namorada (região da Boate) ---------- */
+function l146GfSt(){return l144St()}
+function l146GfMake(saved){const P=L141.pl,nm=saved?saved.nm:L146_GN[Math.floor(Math.random()*L146_GN.length)],lk=saved?saved.lk:Math.floor(Math.random()*4);
+ const sk=["#f1c27d","#e0ac69","#c68642","#8d5524"][lk],sh=["#e84393","#c0392b","#8e44ad","#16a085"][lk],hr=["#3a2210","#111","#c9a15a","#5a2a10"][lk];
+ return{nm,lk,sk,sh,hr,x:P.x,y:P.y,dir:"d",t:0,mv:false,st:saved?"follow":"come",tm:20,cd:0,say:"",sayT:0,fl:0}}
+function l146ClubRoll(force){const st=l146GfSt();if(st.gf||L146.g)return false;if(!force){if(Date.now()<(st.gfT||0))return false;if(Math.random()>=.25)return false}
+ const P=L141.pl,g=l146GfMake(null);for(let t=0;t<30;t++){const a=Math.random()*Math.PI*2,d=300+Math.random()*120;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;if(!l141Hit(x,y,14)){g.x=x;g.y=y;break}}
+ g.say="Ei, você! 💕";g.sayT=2.5;L146.g=g;st.gfT=Date.now()+2*86400000;l141Msg(`💕 Uma moça na Boate está de olho em você: ${g.nm}. Aperte E perto dela${L141.touch?" (ou toque em Falar)":""}.`,3500);try{save()}catch(e){}return true}
+function l146GfTalk(){const g=L146.g;if(!g)return;const st=l146GfSt();if(g.st==="follow"){g.say=["Tô contigo! 💕","Ninguém mexe com você!","Vamos pra Boate hoje?"][Math.floor(Math.random()*3)];g.sayT=2.2;return}
+ g.tm=Math.max(g.tm,12);const pn=L141.el.querySelector(".l141-pan");pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>💕 ${g.nm}</b><button class="l141-b" data-m="fechar">✕</button></div>
+ <p class="l146-gfp">"Oi! Te vi passando aqui na Boate... Quer namorar comigo? Eu fico do seu lado e te protejo em qualquer briga."</p>
+ <p class="l146-gfs">Namorada = aliada: ela luta com você contra bandidos, bichos e polícia. Fica com você até cair em combate.</p>
+ <div class="l146-gfb"><button class="l141-b l141-y" data-m="gfsim">💘 Aceitar namoro</button><button class="l141-b" data-m="gfnao">Agora não</button></div></div>`;pn.hidden=false}
+function l146GfYes(){const g=L146.g;if(!g)return;const st=l146GfSt(),mx=Math.round(120+(S.lv||1)*4);st.gf={nm:g.nm,lk:g.lk,mx,hp:mx};g.st="follow";g.say="Agora você é meu! 💘";g.sayT=2.5;l141Panel(false);
+ l141Msg(`💘 Você está namorando com ${g.nm}! Ela te acompanha e te protege nas brigas.`,3500);try{log(`💘 Começou a namorar ${g.nm} no mapa.`)}catch(e){}try{save()}catch(e){}}
+function l146GfNo(){const g=L146.g;if(!g)return;g.st="leave";g.tm=6;g.say="Que pena... 💔";g.sayT=2;l141Panel(false);l146GfSt().gfT=Date.now()+2*86400000;l141Msg(`💔 ${g.nm} foi embora. Ela pode voltar em 2 dias.`,2600);try{save()}catch(e){}}
+function l146GfHurt(dmg){const st=l146GfSt(),g=L146.g;if(!st.gf||!g)return;st.gf.hp=Math.max(0,st.gf.hp-dmg);g.fl=.15;l142Fx({k:"num",x:g.x,y:g.y-70,s:"-"+dmg,c:"#ff8ad8"});
+ if(st.gf.hp<=0){l142Fx({k:"poof",x:g.x,y:g.y-20,life:.8});l141Msg(`💔 ${g.nm} caiu em combate protegendo você. Uma nova pretendente pode aparecer na Boate em 2 dias.`,5000);try{log(`💔 ${g.nm} morreu numa briga no mapa.`)}catch(e){}st.gf=null;st.gfT=Date.now()+2*86400000;L146.g=null;try{save()}catch(e){}}}
+function l146GfStep(dt){const st=l146GfSt(),P=L141.pl,inV=!!(st.car&&st.drv)||L146.ride;
+ /* entrou na região da Boate */
+ const nit=L141_P.find(p=>p.k==="nit"),inC=Math.hypot(P.x-nit.dx,P.y-nit.dy)<600;if(inC&&!L146.inClub&&!inV)l146ClubRoll(false);L146.inClub=inC;
+ const g=L146.g;if(!g)return;g.t+=dt;g.sayT=Math.max(0,g.sayT-dt);g.fl=Math.max(0,g.fl-dt);g.cd=Math.max(0,g.cd-dt);g.mv=false;
+ const go=(tx,ty,sp)=>{const ex=tx-g.x,ey=ty-g.y,el=Math.hypot(ex,ey);if(el<3)return;const vx=ex/el*Math.min(el,sp*dt),vy=ey/el*Math.min(el,sp*dt);if(!l141Hit(g.x+vx,g.y,12))g.x+=vx;if(!l141Hit(g.x,g.y+vy,12))g.y+=vy;g.mv=true;g.dir=l146Dir(ex,ey)};
+ const d=Math.hypot(P.x-g.x,P.y-g.y);
+ if(g.st==="come"||g.st==="wait"){g.tm-=dt;if(d>60)go(P.x,P.y,120);else{g.st="wait";g.dir=l146Dir(P.x-g.x,P.y-g.y)}if(g.st==="wait"&&g.sayT<=0&&Math.random()<dt*.3){g.say="Quer namorar comigo? 💕";g.sayT=2.4}
+  if(g.tm<=0){g.st="leave";g.tm=6;g.say="Hmpf! 💔";g.sayT=2;l141Msg(`💔 ${g.nm} cansou de esperar e foi embora. Ela pode voltar em 2 dias.`,2800)}return}
+ if(g.st==="leave"){g.tm-=dt;go(g.x+(g.x-P.x),g.y+(g.y-P.y)+1,110);if(g.tm<=0)L146.g=null;return}
+ /* namorada: segue você, entra no carro/ônibus junto e luta */
+ if(!st.gf){L146.g=null;return}
+ if(inV){g.x=P.x;g.y=P.y;g.hid=1;return}if(g.hid){g.hid=0;g.x=P.x+30;g.y=P.y+20;if(l141Hit(g.x,g.y,12)){g.x=P.x;g.y=P.y}}
+ if(d>800){g.x=P.x+30;g.y=P.y+20;if(l141Hit(g.x,g.y,12)){g.x=P.x;g.y=P.y}}
+ let tg=null,td=1e9,danger=false;for(const o of L142.foes){if(!l142Active(o)||o.ally)continue;const dp=Math.hypot(o.x-P.x,o.y-P.y);if(dp<420)danger=true;if(!(o.st==="chase"||o.cop||dp<220))continue;const dd=Math.hypot(o.x-g.x,o.y-g.y);if(dp<360&&dd<td){td=dd;tg=o}}
+ if(tg){if(td>230)go(tg.x,tg.y,230);else g.dir=l146Dir(tg.x-g.x,tg.y-g.y);
+  if(td<330&&g.cd<=0){g.cd=.9;if(Math.random()<.75){const dmg=Math.round(12+(S.lv||1)*.7);tg.hp-=dmg;tg.fl=.15;if(!tg.cop&&!tg.T[2]&&tg.st!=="chase")tg.st="chase";l145Shot(g.x,g.y,tg.x,tg.y,["-"+dmg,"#ff8ad8"]);if(tg.hp<=0)l142Win(tg)}else l145Shot(g.x,g.y,tg.x+(Math.random()-.5)*70,tg.y,null);l142Snd(0)}
+  if(g.sayT<=0&&Math.random()<dt*.2){g.say=["Sai de perto dele!","Mexeu com ele, mexeu comigo!","Deixa comigo, amor!"][Math.floor(Math.random()*3)];g.sayT=2}}
+ else if(d>70)go(P.x-30,P.y+25,d>250?320:210);
+ /* inimigos e policiais também batem nela */
+ const me=l142PPow();for(const o of L142.foes){if(!l142Active(o)||o.ally)continue;o.gcd=Math.max(0,(o.gcd||0)-dt);if(o.gcd>0)continue;const dd=Math.hypot(o.x-g.x,o.y-g.y);
+  if(o.cop){if(dd<380){o.gcd=2.4;if(Math.random()<.4){l145Shot(o.x,o.y,g.x,g.y,null);l146GfHurt(Math.round(6+l144Stars()))}}}
+  else if(o.st==="chase"&&dd<46){o.gcd=1.2;l146GfHurt(Math.round((3+o.T[1]*2.5)*Math.max(.45,Math.min(2.2,o.pow/me))))}if(!L146.g)return}
+ if(!danger&&st.gf&&st.gf.hp<st.gf.mx)st.gf.hp=Math.min(st.gf.mx,st.gf.hp+3*dt)}
+function l146DrawGf(c,g){if(g.hid)return;const x=g.x,y=g.y;c.fillStyle=g.hr;l141RR(c,x-12,y-56,24,30,9);c.fill();
+ l141Person(c,x,y,g.dir,g.t*7,{sk:g.sk,sh:g.fl>0?"#fff":g.sh,hr:g.hr},g.mv);
+ c.fillStyle=g.fl>0?"#fff":g.sh;c.beginPath();c.moveTo(x-11,y-18);c.lineTo(x+11,y-18);c.lineTo(x+15,y-7);c.lineTo(x-15,y-7);c.closePath();c.fill();
+ c.fillStyle="#ff4d8d";c.beginPath();c.arc(x+7,y-57,3.5,0,7);c.fill()}
+/* ---------- E: falar com a namorada e com as pessoas ---------- */
+L141.onE=function(){const P=L141.pl,g=L146.g;if(L146.ride)return true;
+ if(g&&!g.hid&&g.st!=="leave"&&Math.hypot(g.x-P.x,g.y-P.y)<110){l146GfTalk();return true}
+ if(L141.near)return false;
+ let best=null,bd=75;for(const n of L141.npcs){const d=Math.hypot(n.x-P.x,n.y-P.y);if(d<bd){bd=d;best=n}}
+ if(best){best.say=L146_PED[Math.floor(Math.random()*L146_PED.length)];best.sayT=2.6;best.stop=2.6;return true}
+ for(const f of L142.foes){if(f.ally&&!f.dead&&Math.hypot(f.x-P.x,f.y-P.y)<80){l142Say(f,["Salve, patrão!","Tá tudo tranquilo no Morro.","Qualquer coisa é só chamar!"][Math.floor(Math.random()*3)]);return true}}
+ return false};
+/* ---------- passo, botões e desenho ---------- */
+{const _en=l144Enter;l144Enter=function(){if(L146.ride){l146BusExit(false);return}if(l146CanBoard()){l146Board();return}return _en.apply(this,arguments)}}
+{const _pp=l144PolStep;l144PolStep=function(dt){if(L146.ride)return;return _pp(dt)}}
+{const _hu=l142Hurt;l142Hurt=function(f){if(L146.ride)return;const g=L146.g,st=l144St();if(g&&st.gf&&!g.hid&&Math.hypot(f.x-g.x,f.y-g.y)<Math.hypot(f.x-L141.pl.x,f.y-L141.pl.y)){l146GfHurt(Math.round(4+f.T[1]*2.5));return}return _hu(f)}}
+{const _s=l141Step;l141Step=function(dt){const P=L141.pl;
+ if(L146.ride){const kk=L141.keys,j=L141.joy;L141.keys={};L141.joy=null;_s(dt);L141.keys=kk;L141.joy=j}else _s(dt);
+ if(!L141.on||!L141.el)return;
+ for(const n of L141.npcs){if(n.sayT>0)n.sayT-=dt;if(n.stop>0){n.stop-=dt;n.p-=n.dir*n.v*dt}}
+ try{l146BusStep(dt)}catch(e){console.error("[L146 bus]",e)}
+ if(L146.ride){if(L146.bus){P.x=L146.bus.x;P.y=L146.bus.y}else L146.ride=0;P.mv=false;L141.hideP=!!L146.ride}
+ try{l146AleStep(dt)}catch(e){console.error("[L146 ale]",e)}
+ L146.msT-=dt;if(L146.msT<=0){L146.msT=1;try{l146MsStep()}catch(e){console.error("[L146 ms]",e)}}
+ try{l146GfStep(dt)}catch(e){console.error("[L146 gf]",e)}
+ l146Ui()}}
+function l146Ui(){const el=L141.el;if(!el)return;const bar=el.querySelector(".l146-act");if(!bar)return;const P=L141.pl,st=l144St(),g=L146.g,b=L146.bus,K=L141.touch?"":" <kbd>F</kbd>";let h="";
+ const act=el.querySelector(".l141-act");if(act){const v=L146.ride?"hidden":"";if(act.style.visibility!==v)act.style.visibility=v}
+ if(L146.ride){h+=l146StopAt()?`<button class="l141-b l141-y" data-m="busout">🚪 Descer aqui${K}</button>`:`<span class="l146-chip">🚌 No ônibus · desça no próximo ponto</span>`}
+ else if(l146CanBoard())h+=`<button class="l141-b l146-bus" data-m="busin">🚌 Entrar no ônibus · ₵1${K}</button>`;
+ else{const s=l146Stops().find(q=>Math.hypot(q.x-P.x,q.y-P.y)<170);if(s)h+=`<span class="l146-chip">🚏 Ponto de ônibus · ${b?"ônibus a caminho":"próximo em "+Math.floor(L146.busT/60)+":"+String(Math.floor(L146.busT%60)).padStart(2,"0")}</span>`}
+ if(g&&g.st!=="follow"&&g.st!=="leave"&&Math.hypot(g.x-P.x,g.y-P.y)<110)h+=`<button class="l141-b l146-gfb2" data-m="gftalk">💬 Falar com ${g.nm}${L141.touch?"":" <kbd>E</kbd>"}</button>`;
+ if(st.gf)h+=`<span class="l146-chip l146-gfc">💘 ${st.gf.nm} · ❤️ ${Math.ceil(st.gf.hp)}/${st.gf.mx}</span>`;
+ if(L146.ui!==h){L146.ui=h;bar.innerHTML=h;bar.hidden=!h}}
+{const _c=l141Click;l141Click=function(e){const b=e.target.closest("[data-m]");if(b){const m=b.dataset.m;
+  if(m==="busin"){e.stopPropagation();l146Board();return}if(m==="busout"){e.stopPropagation();l146BusExit(false);return}
+  if(m==="gftalk"){e.stopPropagation();l146GfTalk();return}if(m==="gfsim"){e.stopPropagation();l146GfYes();return}if(m==="gfnao"){e.stopPropagation();l146GfNo();return}}
+ return _c.apply(this,arguments)}}
+{const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<div class="l146-act" hidden></div>`);L146.ui="";L146.ride=0;L146.inClub=true;
+ const st=l144St();L146.g=st.gf?l146GfMake(st.gf):null;if(L146.g){L146.g.x=L141.pl.x+30;L146.g.y=L141.pl.y+20;if(l141Hit(L146.g.x,L146.g.y,12)){L146.g.x=L141.pl.x;L146.g.y=L141.pl.y}}
+ const h=el.querySelector(".l141-help");if(h&&!L141.touch)h.textContent="A pé: WASD anda, Espaço ataca, E fala/entra · Carro: W acelera, S freia, A/D vira, Espaço farol · F carro/ônibus · M locais · N missões"}}
+{const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h(c,O,vis,t);const b=L146.bus,g=L146.g;
+ if(b&&vis(b.x-90,b.y-90,180,180))O.push({y:b.y+20,f:()=>l146DrawBus(c,b,t)});if(g&&!g.hid&&vis(g.x-30,g.y-90,60,100))O.push({y:g.y,f:()=>l146DrawGf(c,g)})}}
+{const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);const fs=Math.max(12,10/z),st=l144St();
+ const bub=(x,y,s)=>{c.font=`700 ${fs}px system-ui,sans-serif`;c.textAlign="center";const tw=c.measureText(s).width+16;c.fillStyle="#fffffff0";l141RR(c,x-tw/2,y-fs*1.6,tw,fs*1.5,8);c.fill();c.fillStyle="#111";c.fillText(s,x,y-fs*.45)};
+ for(const n of L141.npcs)if(n.sayT>0&&vis(n.x-80,n.y-110,160,120))bub(n.x,n.y-66,n.say);
+ const g=L146.g;if(g&&!g.hid&&vis(g.x-80,g.y-120,160,130)){c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ff8ad8";const lb=g.st==="follow"?`💘 ${g.nm} · namorada`:`💕 ${g.nm}`,ly=g.y-(Math.hypot(g.x-L141.pl.x,g.y-L141.pl.y)<90?104:82);c.strokeText(lb,g.x,ly);c.fillText(lb,g.x,ly);
+  if(st.gf&&g.st==="follow"){const w=56;c.fillStyle="#000a";c.fillRect(g.x-w/2,ly+4,w,7);c.fillStyle="#ff4d8d";c.fillRect(g.x-w/2+1,ly+5,(w-2)*Math.max(0,st.gf.hp/st.gf.mx),5)}
+  if(g.sayT>0)bub(g.x,ly-14,g.say)}
+ const A=L146_ALE;if(vis(A.x0,A.y1-40,A.x1-A.x0,120)){const f2=Math.max(18,16/z);c.font=`900 ${f2}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=5;c.strokeStyle="#000";c.fillStyle="#ff6b5a";const tx="☠️ MORRO DOS ALEMÃO · área perigosa";c.strokeText(tx,(A.x0+A.x1)/2,A.y1+48);c.fillText(tx,(A.x0+A.x1)/2,A.y1+48)}}}
+{const _f=L141.hookFlat;L141.hookFlat=function(c,vis,t,night){if(_f)_f(c,vis,t,night);const A=L146_ALE;if(!vis(A.x0-40,A.y0-40,A.x1-A.x0+80,A.y1-A.y0+80))return;
+ c.fillStyle="#5a4632";c.fillRect(A.x0-20,A.y0-10,A.x1-A.x0+40,A.y1-A.y0+30);c.strokeStyle="#7a1d1d";c.lineWidth=6;c.setLineDash([18,12]);c.strokeRect(A.x0-20,A.y0-10,A.x1-A.x0+40,A.y1-A.y0+30);c.setLineDash([])}}
+{const _mm=l141Mini;l141Mini=function(cv,big){_mm(cv,big);if(!cv)return;const c=cv.getContext("2d"),s=cv.width/L141_WS,A=L146_ALE;c.fillStyle="#c0392bcc";c.fillRect(A.x0*s,A.y0*s,(A.x1-A.x0)*s,(A.y1-A.y0)*s);
+ if(L146.bus){c.fillStyle="#f2b400";c.fillRect(L146.bus.x*s-3,L146.bus.y*s-3,6,6)}if(L146.g&&!L146.g.hid){c.fillStyle="#ff8ad8";c.fillRect(L146.g.x*s-2,L146.g.y*s-2,4,4)}}}
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan"),tip=pn.querySelector(".l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">☠️ Morro dos Alemão (canto da Mata): 5 bandidos hostis; voltam 2 min depois de todos caírem. 🚌 Ônibus passa nos pontos de 5 em 5 min (₵1).</small>`)}catch(e){}}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 146","17/12/2026","Mapa 2D: Morro dos Alemão, trânsito, namorada e ônibus",`RUAS
+- Ruas bem mais largas para dirigir com calma.
+- Os carros têm física: fazem fila, param no sinal vermelho e andam no verde. Podem te atropelar se você estiver a pé e podem bater no seu carro. À noite circulam 10% menos carros.
+MORRO DOS ALEMÃO
+- Favela nova no canto da Mata, só do mapa (não dá para comprar nem fazer nada lá). Tem 5 bandidos hostis. Quando todos caem, a cada 2 minutos aparecem 5 novos.
+MORRO (dono)
+- Seus aliados andam livres por todo o Morro e enfrentam policiais, bandidos do Alemão e assaltantes que entrarem.
+- A cada 5 dias do jogo a polícia tenta invadir o Morro: 45% de chance de te tirar do posto de Dono.
+MISSÕES
+- Limpar o bairro agora é: derrotar 3 assaltantes na rua (eles aparecem pela cidade quando você aceita).
+NAMORADA
+- Na região da Boate, 25% de chance de aparecer uma moça querendo namorar. Ela vem até você e espera. Aperte E perto dela (no celular, botão Falar).
+- Se não falar com ela em 20 segundos, ela vai embora; aparece de novo depois de 2 dias reais.
+- Namorando, ela te segue, entra no carro e no ônibus com você e luta contra bandidos, bichos e polícia, até cair em combate.
+- E também fala com as pessoas na rua e com seus aliados.
+ÔNIBUS
+- Um ônibus passa por todos os pontos de ônibus a cada 5 minutos. Com ele parado no ponto, toque em Entrar no ônibus ou aperte F (₵1). No ponto que quiser, aperte F de novo para descer.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
