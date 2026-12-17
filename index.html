@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v144</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v145</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5995,6 +5995,10 @@ body.pc #l141fab{left:auto;right:22px;bottom:190px}
 .l144-mc h4{margin:0 0 4px;color:#ffd34d;font-size:15px}.l144-mc p{margin:0 0 6px;font-size:13px;color:#dbe6f5;line-height:1.35}.l144-mc .l144-rw{color:#7dff9b;font-weight:800}
 .l144-mc .l141-b[disabled]{opacity:.45}
 @media (min-width:1000px){.l144-car{right:24px;bottom:120px}.l144-obj{top:130px;font-size:15px}.l144-wanted{top:180px;font-size:15px}}
+/* ===== Lote 145 · farol ===== */
+.l145-farol{position:absolute;right:96px;bottom:calc(222px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:#1d2a3a;color:#fff;font-size:24px;padding:0;margin:0;box-shadow:0 4px 12px #000a;cursor:pointer}
+.l145-farol.on{background:radial-gradient(circle,#fff6c0,#e0b020);color:#1b1300}
+.l145-farol[hidden]{display:none}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -25656,6 +25660,7 @@ function l142Step(dt){if(!L141.on)return;l142Build();const P=L141.pl,K=L141.keys
   if(f.dead){if(now>=f.dead)l142Spawn(f);continue}
   if(!l142Active(f))continue;
   f.t+=dt;f.cd=Math.max(0,f.cd-dt);f.fl=Math.max(0,f.fl-dt);f.sayT=Math.max(0,f.sayT-dt);
+  if(f.cop||f.ally){if(L142.ext)L142.ext(f,dt);const dd=Math.hypot(P.x-f.x,P.y-f.y);if(!f.ally&&dd<nd){nd=dd;nearest=f}continue}
   const dx=P.x-f.x,dy=P.y-f.y,d=Math.hypot(dx,dy),home=Math.hypot(f.x-f.hx,f.y-f.hy),aggro=f.T[2]?270:230;
   if(d<nd){nd=d;nearest=f}
   if(f.st!=="chase"&&d<aggro&&home<420){f.st="chase";if(f.T[5].length)l142Say(f,f.T[5][Math.floor(Math.random()*f.T[5].length)])}
@@ -25688,7 +25693,7 @@ function l142Faint(f){const hos=L141_P.find(p=>p.k==="hos"),lost=Math.round(Math
 function l142Attack(){const P=L141.pl,w=l142Wep(),wd=w[3]||0,gun=wd>=22,range=gun?240:62;L142.cd=gun?.55:.42;
  const fx={x:1,y:0};if(P.dir==="l")fx.x=-1;if(P.dir==="u"){fx.x=0;fx.y=-1}if(P.dir==="d"){fx.x=0;fx.y=1}
  /* alvo: o mais perto no alcance; vira o corpo para ele */
- let tg=null,td=1e9;for(const f of L142.foes){if(!l142Active(f))continue;const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<range&&d<td){td=d;tg=f}}
+ let tg=null,td=1e9;for(const f of L142.foes){if(!l142Active(f)||f.ally)continue;const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<range&&d<td){td=d;tg=f}}
  if(tg){const dx=tg.x-P.x,dy=tg.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u")}
  L141.pl.atk=.18;
  if(gun){const ex=tg?tg.x:P.x+fx.x*range,ey=tg?tg.y-30:P.y-30+fx.y*range;l142Fx({k:"shot",x:P.x,y:P.y-32,x2:ex,y2:ey,life:.15})}
@@ -25723,11 +25728,11 @@ function l142Animal(c,f,t){const x=f.x,y=f.y,s=f.ty==="onca"?1.1:f.ty==="javali"
  c.strokeStyle=f.T[3];c.lineWidth=3*s;c.beginPath();c.moveTo(x-dirX*20*s,y-22*s);c.lineTo(x-dirX*30*s,y-28*s+sw*3);c.stroke()}
 L141.hookO=function(c,O,vis,t){if(!L142.built)return;for(const f of L142.foes){if(!l142Active(f))continue;if(!vis(f.x-30,f.y-90,60,100))continue;
  O.push({y:f.y,f:()=>{if(f.T[2])l142Animal(c,f,t);else{const L={sk:"#c68642",sh:f.fl>0?"#ffffff":f.T[3],hr:f.T[4]};l141Person(c,f.x,f.y,f.dir,f.t*7,L,f.mv);
-   c.fillStyle="#c0392b";c.fillRect(f.x-10,f.y-55,20,4);if(f.ty==="chefe"){c.fillStyle="#d4af37";c.fillRect(f.x-9,f.y-62,18,5)}
+   if(f.cop){c.fillStyle="#0d1a33";c.fillRect(f.x-11,f.y-58,22,6);c.fillRect(f.x-4,f.y-53,14,3);c.fillStyle="#d4af37";c.fillRect(f.x-2,f.y-57,4,3)}else{c.fillStyle=f.ally?"#27ae60":"#c0392b";c.fillRect(f.x-10,f.y-55,20,4)}if(f.ty==="chefe"){c.fillStyle="#d4af37";c.fillRect(f.x-9,f.y-62,18,5)}
    if(f.wind>0){c.strokeStyle="#ff3b3b";c.lineWidth=3;c.beginPath();c.arc(f.x,f.y-30,26,0,7);c.stroke()}}}})}};
 L141.hookTop=function(c,vis,t,z){if(!L142.built)return;const fs=Math.max(12,10/z);
  for(const f of L142.foes){if(!l142Active(f)||!vis(f.x-60,f.y-110,120,120))continue;const top=f.T[2]?f.y-52:f.y-74;
-  c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=f.st==="chase"?"#ff7a7a":"#ffd9a0";const lb=`${f.T[0]} · nv ${f.lv}`;c.strokeText(lb,f.x,top-8);c.fillText(lb,f.x,top-8);
+  c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=f.ally?"#7dff9b":f.cop?"#9fc4ff":f.st==="chase"?"#ff7a7a":"#ffd9a0";const lb=f.ally?`🤝 ${f.T[0]} · aliado`:`${f.T[0]} · nv ${f.lv}`;c.strokeText(lb,f.x,top-8);c.fillText(lb,f.x,top-8);
   const w=56;c.fillStyle="#000a";c.fillRect(f.x-w/2,top-4,w,7);c.fillStyle=f.hp/f.mx>.5?"#4cd964":f.hp/f.mx>.25?"#ffcc00":"#ff3b30";c.fillRect(f.x-w/2+1,top-3,(w-2)*Math.max(0,f.hp/f.mx),5);
   if(f.sayT>0){c.font=`700 ${fs}px system-ui,sans-serif`;const tw=c.measureText(f.say).width+16;c.fillStyle="#fffffff0";l141RR(c,f.x-tw/2,top-24-fs*1.6,tw,fs*1.5,8);c.fill();c.fillStyle="#111";c.fillText(f.say,f.x,top-24-fs*.45)}}
  for(const e of L142.fx){const a=1-e.t/e.life;
@@ -25869,7 +25874,7 @@ function l144Drive(dt){const st=l144St(),c=st.car,P=L141.pl;const sp=l144CarSpec
  const nx=c.x+Math.cos(c.a)*c.v*dt,ny=c.y+Math.sin(c.a)*c.v*dt;
  if(!l141Hit(nx,ny,22)){c.x=nx;c.y=ny}else if(!l141Hit(nx,c.y,22)){c.x=nx;c.v*=.85}else if(!l141Hit(c.x,ny,22)){c.y=ny;c.v*=.85}else{if(Math.abs(c.v)>260)l141Msg("💥 Batida!",900);c.v=-c.v*.3}
  /* atropela inimigos (só bandidos e bichos) */
- if(Math.abs(c.v)>200&&typeof L142!=="undefined"){for(const f of L142.foes){if(!l142Active(f))continue;if(Math.hypot(f.x-c.x,f.y-c.y)<40&&!(L144.ram[f.id]>Date.now())){L144.ram[f.id]=Date.now()+700;const dmg=Math.round(f.mx*.35);f.hp-=dmg;f.fl=.2;f.st="chase";f.x+=Math.cos(c.a)*50;f.y+=Math.sin(c.a)*50;l142Fx({k:"num",x:f.x,y:f.y-70,s:"-"+dmg,c:"#ffd34d"});c.v*=.6;if(f.hp<=0)l142Win(f)}}}
+ if(Math.abs(c.v)>200&&typeof L142!=="undefined"){for(const f of L142.foes){if(!l142Active(f)||f.ally)continue;if(Math.hypot(f.x-c.x,f.y-c.y)<40&&!(L144.ram[f.id]>Date.now())){L144.ram[f.id]=Date.now()+700;const dmg=Math.round(f.mx*.35);f.hp-=dmg;f.fl=.2;f.st="chase";f.x+=Math.cos(c.a)*50;f.y+=Math.sin(c.a)*50;l142Fx({k:"num",x:f.x,y:f.y-70,s:"-"+dmg,c:"#ffd34d"});c.v*=.6;if(f.hp<=0)l142Win(f)}}}
  P.x=c.x;P.y=c.y;P.mv=false;P.dir=Math.abs(Math.cos(c.a))>Math.abs(Math.sin(c.a))?(Math.cos(c.a)>0?"r":"l"):(Math.sin(c.a)>0?"d":"u")}
 function hcLerp0(a,b,k){return a+(b-a)*Math.min(1,k)}
 function l144DrawCar(c,car,driving,night){c.save();c.translate(car.x,car.y);c.fillStyle="#00000055";c.beginPath();c.ellipse(4,8,44,22,car.a,0,7);c.fill();c.rotate(car.a);
@@ -26002,6 +26007,87 @@ MISSÕES (botão 📋 Missões)
 - Entrega (pegar e levar com tempo), Corrida de rua (5 pontos em 1:50), Limpar o bairro (3 inimigos), Fuga da polícia (1 minuto sem ser preso) e Ronda pela cidade (3 portas).
 - Seta na borda da tela aponta o objetivo; círculo amarelo no mapa e no minimapa.
 - Prêmio em dinheiro (cresce com a sua renda) e XP. Missões novas a cada hora.`])}catch(e){}
+
+/* ===== Lote 145 · carro no PC (W/A/S/D + farol), policiais que atiram, Morro aliado ===== */
+const L145={cd:{}};
+function l145Dono(){try{return !!(S.l30&&S.l30.fav&&S.l30.fav.dono)}catch(e){return false}}
+const L145_COP=["Policial",2,0,"#1d335a","#111",["Parado! Polícia!","Mãos na cabeça!","Larga a arma!"]];
+/* ---------- carro: direção estilo PC ---------- */
+{const _d=l144Drive;l144Drive=function(dt){const K=L141.keys,kb=!L141.joy&&(K.w||K.a||K.s||K.d||K.arrowup||K.arrowdown||K.arrowleft||K.arrowright||!L141.touch);
+ if(!kb)return _d(dt);
+ const st=l144St(),c=st.car,P=L141.pl,sp=l144CarSpec();const turbo=K.shift?1.3:1;
+ const gas=K.w||K.arrowup,brk=K.s||K.arrowdown,steer=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0);
+ if(gas)c.v=hcLerp0(c.v,sp.vmax*turbo,dt*(c.v<0?3:1.1));
+ else if(brk){if(c.v>15)c.v=Math.max(0,c.v-900*dt);else c.v=hcLerp0(c.v,-170,dt*1.5)}
+ else c.v=hcLerp0(c.v,0,dt*.9);
+ /* vira mais devagar parado, mais firme em movimento; em ré o volante inverte */
+ const grip=Math.min(1,Math.abs(c.v)/140),turn=steer*(2.9-Math.min(1.1,Math.abs(c.v)/600))*grip*Math.sign(c.v||1);c.a+=turn*dt;
+ const nx=c.x+Math.cos(c.a)*c.v*dt,ny=c.y+Math.sin(c.a)*c.v*dt;
+ if(!l141Hit(nx,ny,22)){c.x=nx;c.y=ny}else if(!l141Hit(nx,c.y,22)){c.x=nx;c.v*=.85}else if(!l141Hit(c.x,ny,22)){c.y=ny;c.v*=.85}else{if(Math.abs(c.v)>260)l141Msg("💥 Batida!",900);c.v=-c.v*.3}
+ if(Math.abs(c.v)>200&&typeof L142!=="undefined"){for(const f of L142.foes){if(!l142Active(f)||f.ally)continue;if(Math.hypot(f.x-c.x,f.y-c.y)<40&&!(L144.ram[f.id]>Date.now())){L144.ram[f.id]=Date.now()+700;const dmg=Math.round(f.mx*.35);f.hp-=dmg;f.fl=.2;if(!f.cop)f.st="chase";f.x+=Math.cos(c.a)*50;f.y+=Math.sin(c.a)*50;l142Fx({k:"num",x:f.x,y:f.y-70,s:"-"+dmg,c:"#ffd34d"});c.v*=.6;if(f.hp<=0)l142Win(f)}}}
+ P.x=c.x;P.y=c.y;P.mv=false}}
+/* farol: Espaço dentro do carro (no celular, botão 💡) */
+function l145Farol(){const st=l144St();if(!st.car||!st.drv)return;st.farol=!st.farol;l141Msg(st.farol?"💡 Farol ligado":"🌑 Farol desligado",900)}
+window.addEventListener("keydown",e=>{if(!L141.on||e.key!==" ")return;const st=l144St();if(st.car&&st.drv){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)l145Farol()}},true);
+{const _dc=l144DrawCar;l144DrawCar=function(c,car,driving,night){const st=l144St(),on=!!st.farol&&driving;
+ if(on){c.save();c.translate(car.x,car.y);c.rotate(car.a);c.globalCompositeOperation="lighter";const g=c.createLinearGradient(40,0,260,0);g.addColorStop(0,night?"#fff6c0aa":"#fff6c055");g.addColorStop(1,"#fff6c000");c.fillStyle=g;c.beginPath();c.moveTo(40,-14);c.lineTo(260,-80);c.lineTo(260,80);c.lineTo(40,14);c.fill();c.globalCompositeOperation="source-over";c.restore()}
+ _dc(c,car,driving,night&&false);if(on){c.save();c.translate(car.x,car.y);c.rotate(car.a);c.fillStyle="#fffbe0";c.beginPath();c.arc(40,-11,5,0,7);c.arc(40,11,5,0,7);c.fill();c.restore()}}}
+/* ---------- policiais a pé ---------- */
+function l145Cop(x,y,car){const me=l142PPow(),h=l144Heat();const f={id:"c"+Math.random().toString(36).slice(2,7),ty:"cop",T:L145_COP,cop:1,car,x,y,hx:x,hy:y,wx:x,wy:y,dir:"d",t:Math.random()*9,st:"chase",lv:Math.max(1,Math.round((S.lv||1)*(.8+h/200))),pow:me*(.7+h/250),hp:1,mx:1,cd:1+Math.random(),dead:0,say:"",sayT:0,fl:0};f.mx=Math.round(45+(S.lv||1)*1.5+h*.3);f.hp=f.mx;L142.foes.push(f);l142Say(f,L145_COP[5][Math.floor(Math.random()*3)]);return f}
+function l145Shot(x,y,x2,y2,col){l142Fx({k:"shot",x,y:y-32,x2,y2:y2-32,life:.15});if(col)l142Fx({k:"num",x:x2,y:y2-70,s:col[0],c:col[1]})}
+/* comportamento extra (policiais e aliados), chamado de dentro do passo dos inimigos */
+L142.ext=function(f,dt){const P=L141.pl,st=l144St(),drv=!!(st.car&&st.drv);
+ if(f.cop){const dx=P.x-f.x,dy=P.y-f.y,d=Math.hypot(dx,dy);f.mv=false;
+  /* aproxima até a distância de tiro e mantém */
+  const want=d>260?1:d<150?-1:0;if(want){const sp=want>0?190:120,vx=dx/d*sp*dt*want,vy=dy/d*sp*dt*want;if(!l141Hit(f.x+vx,f.y,12))f.x+=vx;if(!l141Hit(f.x,f.y+vy,12))f.y+=vy;f.mv=true}
+  f.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u");
+  if(d<380&&f.cd<=0){f.cd=1.3+Math.random()*.6;const moving=drv?Math.abs(st.car.v)>200:Math.hypot(P.vx||0,P.vy||0)>0||P.mv;let ch=drv?(moving?.25:.5):(moving?.45:.7);ch*=d>300?.75:1;
+   if(Math.random()<ch){let dmg=Math.round((5+l144Stars()*1.5)*(drv?.5:1));S.hp=Math.max(0,(S.hp||0)-dmg);L142.hitT=.3;l145Shot(f.x,f.y,P.x,P.y,["-"+dmg,"#ff5a5a"]);if(S.hp<=0){l145Down();return}}
+   else l145Shot(f.x,f.y,P.x+(Math.random()-.5)*90,P.y+(Math.random()-.5)*90,null);l142Snd(0)}
+  /* encostou a pé: algema */
+  if(!drv&&d<40){f.grab=(f.grab||0)+dt;if(f.grab>.8){l144Busted();return}}else f.grab=0;return}
+ if(f.ally){/* aliado do Morro: ataca policiais por perto */let tg=null,td=1e9;for(const o of L142.foes){if(!o.cop||o.dead)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<td){td=d;tg=o}}
+  const home=Math.hypot(f.x-f.hx,f.y-f.hy);f.mv=false;
+  if(tg&&td<700&&home<800){const dx=tg.x-f.x,dy=tg.y-f.y;if(td>220){const vx=dx/td*170*dt,vy=dy/td*170*dt;if(!l141Hit(f.x+vx,f.y,12))f.x+=vx;if(!l141Hit(f.x,f.y+vy,12))f.y+=vy;f.mv=true}f.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u");
+   if(td<320&&f.cd<=0){f.cd=1.1+Math.random()*.5;if(Math.random()<.65){const dmg=Math.round(10+f.T[1]*5);tg.hp-=dmg;tg.fl=.15;l145Shot(f.x,f.y,tg.x,tg.y,["-"+dmg,"#7dff9b"]);if(tg.hp<=0)l145CopDown(tg,true)}else l145Shot(f.x,f.y,tg.x+(Math.random()-.5)*80,tg.y,null)}
+   if(f.sayT<=0&&Math.random()<dt*.15)l142Say(f,["Deixa com a gente, patrão!","Aqui a polícia não entra!","Protege o patrão!"][Math.floor(Math.random()*3)])}
+  else{/* volta para casa e passeia devagar */const tx=home>40?f.hx:f.wx,ty=home>40?f.hy:f.wy;const ex=tx-f.x,ey=ty-f.y,el=Math.hypot(ex,ey);if(el>4){const s=home>40?150:50;f.x+=ex/el*Math.min(el,s*dt);f.y+=ey/el*Math.min(el,s*dt);f.mv=true;f.dir=Math.abs(ex)>Math.abs(ey)?(ex>0?"r":"l"):(ey>0?"d":"u")}else if(Math.random()<dt*.2){f.wx=f.hx+(Math.random()-.5)*200;f.wy=f.hy+(Math.random()-.5)*200}}}};
+function l145Down(){const del=L141_P.find(p=>p.k==="del");S.hp=30;l144Busted()}
+function l145CopDown(f,byAlly){const i=L142.foes.indexOf(f);if(i>=0)L142.foes.splice(i,1);l142Fx({k:"poof",x:f.x,y:f.y-20,life:.6});
+ if(byAlly){l141Msg("🤝 Seus aliados do Morro derrubaram um policial!",1800);return}
+ const xp=15+l144Stars()*5,cash=Math.round(Math.max(500,(()=>{try{return inc()*.003}catch(e){return 500}})()));S.money+=cash;try{gain(xp)}catch(e){}S.heat=Math.min(100,l144Heat()+5);S.res=(S.res||0)+2;
+ l142Fx({k:"num",x:f.x,y:f.y-90,s:`+${M(cash)}`,c:"#7dff9b",life:1.4});l141Msg(`👮 Policial derrubado! +${M(cash)} · +${xp} XP · procurado +5%`,2500)}
+{const _w=l142Win;l142Win=function(f){if(f.cop){l145CopDown(f,false);return}return _w(f)}}
+/* viatura encontra você: para e solta 2 policiais */
+{const _p=l144PolStep;l144PolStep=function(dt){const P=L141.pl;
+ for(const c of L144.pol){if(c.out)continue;if(Math.hypot(P.x-c.x,P.y-c.y)<330){c.out=1;c.stop=1;for(const s of [-1,1]){let x=c.x+Math.cos(c.a+Math.PI/2*s)*46,y=c.y+Math.sin(c.a+Math.PI/2*s)*46;if(l141Hit(x,y,12)){x=c.x;y=c.y+50*s}l145Cop(x,y,c)}l144Siren()}}
+ /* viatura parada não anda; se você fugir para longe, os policiais voltam e ela segue */
+ const saved=[];for(const c of L144.pol){if(c.stop){const cops=L142.foes.filter(f=>f.cop&&f.car===c);const far=Math.hypot(P.x-c.x,P.y-c.y)>700;
+   if(!cops.length||far){for(const f of cops){const i=L142.foes.indexOf(f);if(i>=0)L142.foes.splice(i,1)}c.stop=0;c.out=cops.length?0:2}else{saved.push([c,c.x,c.y,c.a])}}}
+ _p(dt);for(const [c,x,y,a] of saved){c.x=x;c.y=y;c.a=a;c.near=0}
+ /* sem viaturas (despistou ou preso): policiais a pé somem */
+ if(!L144.pol.length){for(let i=L142.foes.length-1;i>=0;i--)if(L142.foes[i].cop)L142.foes.splice(i,1)}}}
+{const _b=l144Busted;l144Busted=function(){for(let i=L142.foes.length-1;i>=0;i--)if(L142.foes[i].cop)L142.foes.splice(i,1);return _b.apply(this,arguments)}}
+/* aliados: marca os bandidos do Morro quando você é o dono */
+{const _s=l141Step;l141Step=function(dt){const dono=l145Dono();if(typeof L142!=="undefined"&&L142.built)for(const f of L142.foes){if(f.cop||f.T[2])continue;const a=dono&&l141DistAt(f.hx,f.hy)==="Morro";if(a&&!f.ally){f.st="idle";f.wind=0}f.ally=a}
+ _s(dt);const el=L141.el;if(!el)return;const st=l144St(),b=el.querySelector(".l145-farol"),show=!!(st.car&&st.drv&&L141.touch);if(b&&b.hidden===show)b.hidden=!show;if(b)b.classList.toggle("on",!!st.farol)}}
+{const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<button class="l145-farol" data-m="farol" hidden>💡</button>`);
+ const h=el.querySelector(".l141-help");if(h&&!L141.touch)h.textContent="A pé: WASD anda, Espaço ataca · Carro: W acelera, S freia, A/D vira, Espaço farol, F sai · E entra · M locais · N missões";
+ if(l145Dono()&&!l144St().donoMsg){l144St().donoMsg=1;l141Msg("👑 Você é o dono do Morro: os bandidos de lá agora são seus aliados e enfrentam a polícia.",4500)}}}
+{const _c=l141Click;l141Click=function(e){const b=e.target.closest("[data-m]");if(b&&b.dataset.m==="farol"){e.stopPropagation();l145Farol();return}return _c.apply(this,arguments)}}
+/* aviso de perigo no Morro some quando você é o dono */
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(on&&l145Dono())L141.el.querySelectorAll(".l142-dg").forEach(x=>{if(/traficantes/.test(x.textContent))x.textContent="🤝 aliados (você é o dono)"})}catch(e){}}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 145","17/12/2026","Mapa 2D: carro no PC, policiais atirando, Morro aliado",`CARRO NO PC
+- W acelera, S freia (parado, dá ré), A e D viram o volante. Shift é turbo. Espaço liga e desliga o farol. F entra e sai do carro.
+- No celular continua arrastando o dedo; o botão 💡 liga o farol.
+POLÍCIA
+- Quando a viatura te encontra, ela para e dois policiais descem e atiram de longe. Parado você leva mais tiros; correndo ou de carro em velocidade é mais difícil te acertar. Dentro do carro o tiro machuca metade.
+- Se a vida zerar com a polícia, você é preso (fiança de 10%). Se um policial encostar em você a pé, ele te algema.
+- Dá para enfrentar: derrubar um policial dá dinheiro, XP e respeito, mas o procurado sobe 5%.
+- Fugindo para longe, os policiais voltam para a viatura e ela continua a perseguição.
+MORRO
+- Quando você é o Dono do Morro, os traficantes, o ladrão e o Chefão de lá viram seus aliados: não atacam, aparecem com 🤝 e bandana verde, e atiram nos policiais que chegam perto do Morro.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
