@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v141</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v142</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5962,6 +5962,17 @@ body.l141-on #toast{z-index:9700}
 #l141fab[hidden]{display:none}
 body.pc #l141fab{left:auto;right:22px;bottom:190px}
 @media (min-width:1000px){.l141-mm{width:180px!important;height:180px!important}.l141-tt{margin-right:200px}.l141-tt b{font-size:20px}}
+/* ===== Lote 142 · inimigos no mapa ===== */
+.l141-hud{position:absolute;left:10px;top:calc(62px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:3px;pointer-events:none;text-shadow:0 1px 3px #000}
+.l142-hp{display:flex;align-items:center;gap:6px;background:#07101ccc;border-radius:10px;padding:4px 8px;border:1px solid #ffffff22}
+.l142-hp i{display:block;width:96px;height:9px;background:#3a0d0d;border-radius:5px;overflow:hidden}.l142-hp i b{display:block;height:100%;background:linear-gradient(90deg,#ff3b30,#ff7a5a);border-radius:5px;transition:width .2s}
+.l142-hp em{font-style:normal;font-weight:900;font-size:13px;min-width:24px}.l142-hp.hit{border-color:#ff3b30;background:#5a0d0dcc}
+.l141-hud small{font-size:11px;color:#dbe6f5;font-weight:700;padding-left:4px}
+.l141-atk{position:absolute;right:16px;bottom:calc(120px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ff6b5a,#b3261e);color:#fff;font-size:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;margin:0;box-shadow:0 6px 18px #000a;touch-action:none;cursor:pointer;line-height:1}
+.l141-atk small{font-size:11px;font-weight:900;margin-top:2px}.l141-atk:active{transform:scale(.92)}
+.l141-atk[hidden]{display:none}
+.l142-dg{color:#ff8a7a;font-size:11px;text-transform:none;letter-spacing:0;font-weight:700}
+@media (min-width:1000px){.l141-atk{display:none!important}.l141-hud{top:70px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -25349,12 +25360,14 @@ function l141Open(){if(L141.on)return;l141Build();const st=l141St();L141.on=true
  el.innerHTML=`<canvas class="l141-cv"></canvas>
  <div class="l141-top"><button class="l141-b" data-m="sair" aria-label="Sair do mapa">⬅ Menu</button><div class="l141-tt"><b>🗺️ <span class="l141-dist">Cidade</span></b><small class="l141-cash"></small></div></div>
  <div class="l141-side"><canvas class="l141-mm" width="132" height="132" data-m="locais" aria-label="Minimapa"></canvas><button class="l141-b" data-m="locais">🧭 Locais</button></div>
+ <div class="l141-hud"></div><button class="l141-atk" type="button" hidden aria-label="Atacar">👊<small>Atacar</small></button>
  <div class="l141-act"></div><div class="l141-msg"></div>
  <div class="l141-help">${L141.touch?"Arraste o dedo na tela para andar · chegue na porta e toque em Entrar":"WASD ou setas para andar · Shift corre · E entra · M locais · Esc menu"}</div>
  <div class="l141-pan" hidden></div>`;
  document.body.appendChild(el);document.body.classList.add("l141-on");
  L141.pl={x:st.x,y:st.y,dir:"d",walk:0,mv:false};L141.cam.x=st.x;L141.cam.y=st.y;L141.near=null;L141.keys={};L141.joy=null;
  el.addEventListener("click",l141Click);
+ if(L141.hookOpen)L141.hookOpen(el);
  const cv=el.querySelector(".l141-cv");
  cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}L141.joy={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:0,y:0}});
  cv.addEventListener("pointermove",e=>{const J=L141.joy;if(!J||J.id!==e.pointerId)return;let dx=e.clientX-J.ox,dy=e.clientY-J.oy;const m=Math.hypot(dx,dy),R_=60;if(m>R_){/* o centro acompanha o dedo */J.ox+=dx*(1-R_/m);J.oy+=dy*(1-R_/m);dx=e.clientX-J.ox;dy=e.clientY-J.oy}J.x=dx/R_;J.y=dy/R_});
@@ -25437,12 +25450,14 @@ function l141Draw(){const cv=L141.el.querySelector(".l141-cv"),dpr=Math.min(2,wi
  for(const d of L141.deco)if(vis(d.x-10,d.y-20,d.w+20,d.d+30))O.push({y:d.y+d.d,f:()=>l141Bld(c,d,t,night,false)});
  for(const tr of L141.trees)if(vis(tr.x-40,tr.y-90,80,100))O.push({y:tr.y,f:()=>l141Tree(c,tr)});
  for(const n of L141.npcs)if(vis(n.x-20,n.y-60,40,70))O.push({y:n.y,f:()=>l141Person(c,n.x,n.y,n.hz?(n.dir>0?"r":"l"):(n.dir>0?"d":"u"),n.t*7,n,true)});
+ if(L141.hookO)L141.hookO(c,O,vis,t);
  const P=L141.pl;O.push({y:P.y,f:()=>{l141Person(c,P.x,P.y,P.dir,P.mv?P.walk:0,l141Look(),P.mv);c.font=`800 ${Math.max(13,11/z)}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const nm=l141Name();c.strokeText(nm,P.x,P.y-66);c.fillText(nm,P.x,P.y-66)}});
  O.sort((a,b)=>a.y-b.y);for(const o of O)o.f();
  /* nomes dos prédios (sempre por cima) */
  for(const p of L141_P){if(!vis(p.x-60,p.y-60,p.w+120,p.d+90))continue;const lx=p.dx,ly=(p.st==="stadium"?p.y+40:p.st==="pentagon"?p.y+p.d/2:p.y+22);
   const fs=Math.max(17,12.5/z);c.font=`900 ${fs}px system-ui,sans-serif`;c.textAlign="center";const tx=`${p.ic} ${p.n}`,w=c.measureText(tx).width+fs;
   c.fillStyle=L141.near===p?"#ffd34dee":"#0b1220d9";l141RR(c,lx-w/2,ly-fs*.9,w,fs*1.65,fs*.6);c.fill();c.fillStyle=L141.near===p?"#1b1300":"#fff";c.fillText(tx,lx,ly+fs*.32)}
+ if(L141.hookTop)L141.hookTop(c,vis,t,z);
  /* setas nas portas */
  for(const p of L141_P){if(!vis(p.dx-30,p.dy-30,60,80))continue;const b=Math.sin(t*4)*4;c.fillStyle=L141.near===p?"#ffd34d":"#ffffffaa";c.beginPath();c.moveTo(p.dx-9,p.dy+26+b);c.lineTo(p.dx+9,p.dy+26+b);c.lineTo(p.dx,p.dy+14+b);c.closePath();c.fill()}
  /* noite */
@@ -25581,6 +25596,138 @@ try{L81_LOG.unshift(["Lote 141","17/12/2026","Mapa 2D aberto da cidade (etapa 1)
 - 🧭 Locais (ou toque no minimapa): lista de todos os prédios com táxi grátis até a porta ou Entrar direto.
 - O menu continua igual, como atalho. A posição no mapa fica salva.
 - Próximas etapas: inimigos nas ruas e mais detalhes dentro dos bairros.`])}catch(e){}
+
+/* ===== Lote 142 · Mapa 2D, etapa 2: inimigos nas ruas e luta no mapa ===== */
+/* tipos: [nome, tier, animal?, roupa, cabelo, falas] */
+const L142_T={
+ trafic:["Traficante",2,0,"#2b2b2b","#111",["Perdeu, playboy!","Aqui é o nosso morro!"]],
+ ladrao:["Ladrão",1,0,"#4a3b5c","#222",["Passa a carteira!","Ninguém passa pelo beco!"]],
+ capanga:["Capanga",2,0,"#5a4a3a","#3a2a1a",["O chefe mandou te pegar.","Território da firma!"]],
+ lobo:["Lobo",1,1,"#6b6b6b","#444",[]],javali:["Javali",2,1,"#5a3d2a","#3a2618",[]],onca:["Onça",3,1,"#d9a13a","#3a2618",[]],
+ assalt:["Assaltante",2,0,"#1d1d2b","#111",["Mãos ao alto!","Isso é um assalto!"]],
+ chefe:["Chefão do Morro",4,0,"#7a1d1d","#111",["Você não sai daqui vivo!"]]};
+/* pontos de surgimento: [tipo, quarteirão i, j, x, y] (dentro do quarteirão) */
+const L142_SP=[
+ ["trafic",0,2,120,330],["trafic",0,2,380,300],["trafic",0,2,560,420],["chefe",0,2,630,650],
+ ["ladrao",0,2,560,360],["ladrao",0,1,560,360],
+ ["capanga",0,1,440,620],["capanga",0,1,600,330],["capanga",0,1,250,350],
+ ["lobo",3,0,150,150],["lobo",3,0,550,200],["javali",3,0,140,560],["javali",3,0,600,600],["onca",3,0,360,140],
+ ["lobo",3,3,120,120],["javali",3,3,620,640]];
+const L142={foes:[],fx:[],cd:0,hitT:0,built:0,atkHeld:false};
+function l142St(){const o=l141St();if(!o.k)o.k=0;return o}
+function l142PPow(){let p=10;try{p=Math.max(10,pw())}catch(e){}return p}
+function l142Wep(){try{return g3(WEP,S.ew)||[]}catch(e){return[]}}
+function l142Build(){if(L142.built)return;L142.built=1;
+ L142_SP.forEach((s,i)=>{const T=L142_T[s[0]],x=l141O(s[1])+s[3],y=l141O(s[2])+s[4];L142.foes.push({id:i,ty:s[0],T,hx:x,hy:y,x,y,dir:"d",t:Math.random()*9,st:"idle",hp:1,mx:1,cd:0,dead:0,wx:x,wy:y,say:"",sayT:0,fl:0})});
+ for(let k=0;k<5;k++){const l=1+k%3,hz=k%2===0;const p=400+k*620;L142.foes.push({id:100+k,ty:"assalt",T:L142_T.assalt,night:1,hx:hz?p:l*L141_ST+L141_RW/2,hy:hz?l*L141_ST+L141_RW/2:p,x:0,y:0,dir:"d",t:k,st:"idle",hp:1,mx:1,cd:0,dead:0,say:"",sayT:0,fl:0})}
+ L142.foes.forEach(l142Spawn)}
+function l142Spawn(f){const T=f.T,me=l142PPow();f.lv=Math.max(1,Math.round((S.lv||1)*(.6+T[1]*.25)));f.pow=me*(.45+T[1]*.28);f.mx=Math.round(40+T[1]*22+(S.lv||1));f.hp=f.mx;f.x=f.hx;f.y=f.hy;f.wx=f.hx;f.wy=f.hy;f.st="idle";f.dead=0;f.cd=1}
+function l142Active(f){if(f.dead)return false;if(f.night){try{return isNight()}catch(e){return false}}return true}
+function l142Say(f,txt){f.say=txt;f.sayT=2.2}
+function l142Fx(o){L142.fx.push(Object.assign({t:0,life:.8},o))}
+/* ---------- passo dos inimigos ---------- */
+function l142Step(dt){if(!L141.on)return;l142Build();const P=L141.pl,K=L141.keys,now=Date.now();L142.cd=Math.max(0,L142.cd-dt);L142.hitT=Math.max(0,L142.hitT-dt);
+ let nearest=null,nd=1e9;
+ for(const f of L142.foes){
+  if(f.dead){if(now>=f.dead)l142Spawn(f);continue}
+  if(!l142Active(f))continue;
+  f.t+=dt;f.cd=Math.max(0,f.cd-dt);f.fl=Math.max(0,f.fl-dt);f.sayT=Math.max(0,f.sayT-dt);
+  const dx=P.x-f.x,dy=P.y-f.y,d=Math.hypot(dx,dy),home=Math.hypot(f.x-f.hx,f.y-f.hy),aggro=f.T[2]?270:230;
+  if(d<nd){nd=d;nearest=f}
+  if(f.st!=="chase"&&d<aggro&&home<420){f.st="chase";if(f.T[5].length)l142Say(f,f.T[5][Math.floor(Math.random()*f.T[5].length)])}
+  if(f.st==="chase"&&(home>520||d>aggro*1.9)){f.st="back"}
+  let tx=f.wx,ty=f.wy,sp=55;
+  if(f.st==="chase"){tx=P.x;ty=P.y;sp=f.T[2]?185:165}
+  else if(f.st==="back"){tx=f.hx;ty=f.hy;sp=150;if(home<20){f.st="idle";f.hp=Math.min(f.mx,f.hp+f.mx*.5)}}
+  else{if(Math.hypot(f.wx-f.x,f.wy-f.y)<10||Math.random()<dt*.15){f.wx=f.hx+(Math.random()-.5)*220;f.wy=f.hy+(Math.random()-.5)*220}}
+  const ex=tx-f.x,ey=ty-f.y,el=Math.hypot(ex,ey);f.mv=false;
+  if(el>(f.st==="chase"?30:4)){const vx=ex/el*sp*dt,vy=ey/el*sp*dt;if(!l141Hit(f.x+vx,f.y,12))f.x+=vx;if(!l141Hit(f.x,f.y+vy,12))f.y+=vy;f.mv=true;f.dir=Math.abs(ex)>Math.abs(ey)?(ex>0?"r":"l"):(ey>0?"d":"u")}
+  /* ataque do inimigo */
+  if(f.st==="chase"&&d<40&&f.cd<=0){f.cd=1.15;f.wind=.25}
+  if(f.wind>0){f.wind-=dt;if(f.wind<=0&&Math.hypot(P.x-f.x,P.y-f.y)<48)l142Hurt(f)}}
+ /* ataque do jogador: Espaço ou J (segurar repete) */
+ if((K[" "]||K.j||L142.atkHeld)&&L142.cd<=0)l142Attack();
+ /* botão de ataque aparece com inimigo por perto */
+ const btn=L141.el&&L141.el.querySelector(".l141-atk");if(btn){const show=!!(nearest&&nd<300);if(btn.hidden===show)btn.hidden=!show}
+ L142.near=nearest&&nd<300?nearest:null;
+ for(const e of L142.fx)e.t+=dt;L142.fx=L142.fx.filter(e=>e.t<e.life);
+ l142Hud()}
+function l142Hurt(f){const me=l142PPow(),ratio=Math.max(.45,Math.min(2.2,f.pow/me));let dmg=Math.round((3+f.T[1]*2.5)*ratio);
+
+ S.hp=Math.max(0,(S.hp||0)-dmg);L142.hitT=.35;l142Fx({k:"num",x:L141.pl.x,y:L141.pl.y-70,s:"-"+dmg,c:"#ff5a5a"});
+ const P=L141.pl,dx=P.x-f.x,dy=P.y-f.y,l=Math.hypot(dx,dy)||1;for(let k=0;k<6;k++){const nx=P.x+dx/l*4,ny=P.y+dy/l*4;if(!l141Hit(nx,ny,13)){P.x=nx;P.y=ny}}
+ if(S.hp<=0)l142Faint(f)}
+function l142Faint(f){const hos=L141_P.find(p=>p.k==="hos"),lost=Math.round(Math.max(0,S.money)*.1);S.money=Math.max(0,S.money-lost);S.hp=30;
+ L141.pl.x=hos.dx;L141.pl.y=hos.dy+34;L141.pl.dir="u";L141.cam.x=L141.pl.x;L141.cam.y=L141.pl.y;
+ L142.foes.forEach(o=>{if(o.st==="chase")o.st="back"});
+ l141Msg(`😵 ${f.T[0]} te derrubou. Você acordou na porta do Hospital${lost?` e perdeu ${M(lost)}`:""}.`,4500);try{log(`😵 Desmaiou numa briga no mapa${lost?" e perdeu "+M(lost):""}.`)}catch(e){}try{save()}catch(e){}}
+function l142Attack(){const P=L141.pl,w=l142Wep(),wd=w[3]||0,gun=wd>=22,range=gun?240:62;L142.cd=gun?.55:.42;
+ const fx={x:1,y:0};if(P.dir==="l")fx.x=-1;if(P.dir==="u"){fx.x=0;fx.y=-1}if(P.dir==="d"){fx.x=0;fx.y=1}
+ /* alvo: o mais perto no alcance; vira o corpo para ele */
+ let tg=null,td=1e9;for(const f of L142.foes){if(!l142Active(f))continue;const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<range&&d<td){td=d;tg=f}}
+ if(tg){const dx=tg.x-P.x,dy=tg.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u")}
+ L141.pl.atk=.18;
+ if(gun){const ex=tg?tg.x:P.x+fx.x*range,ey=tg?tg.y-30:P.y-30+fx.y*range;l142Fx({k:"shot",x:P.x,y:P.y-32,x2:ex,y2:ey,life:.15})}
+ else l142Fx({k:"swing",x:P.x,y:P.y-30,d:P.dir,life:.2});
+ if(!tg){l142Snd(0);return}
+ const me=l142PPow(),ratio=Math.max(.5,Math.min(2.5,me/tg.pow));let dmg=Math.round((16+wd*.9)*ratio*(.85+Math.random()*.3));const crit=Math.random()<.12;if(crit)dmg=Math.round(dmg*1.8);
+ tg.hp-=dmg;tg.fl=.15;if(tg.st!=="chase")tg.st="chase";
+ const dx=tg.x-P.x,dy=tg.y-P.y,l=Math.hypot(dx,dy)||1;for(let k=0;k<4;k++){const nx=tg.x+dx/l*4,ny=tg.y+dy/l*4;if(!l141Hit(nx,ny,12)){tg.x=nx;tg.y=ny}}
+ l142Fx({k:"num",x:tg.x,y:tg.y-70,s:(crit?"CRÍTICO ":"")+"-"+dmg,c:crit?"#ffd34d":"#fff"});l142Snd(1);
+ if(tg.hp<=0)l142Win(tg)}
+function l142Win(f){const st=l142St(),tier=f.T[1];let base=300;try{base=Math.max(300,inc()*.004)}catch(e){}
+ const cash=Math.round(base*(1+tier*.8)*(.8+Math.random()*.4)),xp=10+tier*8;
+ S.money+=cash;try{gain(xp)}catch(e){}S.res=(S.res||0)+tier;st.k=(st.k||0)+1;
+ f.dead=Date.now()+(f.ty==="chefe"?8:3)*60000;
+ l142Fx({k:"num",x:f.x,y:f.y-90,s:`+${M(cash)}`,c:"#7dff9b",life:1.4});l142Fx({k:"poof",x:f.x,y:f.y-20,life:.6});
+ l141Msg(`${f.T[2]?"🏹":"👊"} ${f.T[0]} derrotado! +${M(cash)} · +${xp} XP${f.T[2]?" (couro vendido)":""}`,2600);
+ try{log(`👊 Venceu ${f.T[0]} no mapa: +${M(cash)}.`)}catch(e){}try{save()}catch(e){}}
+let L142_AC=null;function l142Snd(hit){try{L142_AC=L142_AC||new (window.AudioContext||window.webkitAudioContext)();const a=L142_AC,o=a.createOscillator(),g=a.createGain();o.type=hit?"square":"triangle";o.frequency.value=hit?140:260;g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.12);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.13)}catch(e){}}
+function l142Hud(){const h=L141.el&&L141.el.querySelector(".l141-hud");if(!h)return;const hp=Math.round(S.hp||0),w=l142Wep(),k=l142St().k||0;
+ const key=hp+"|"+(w[1]||"")+"|"+k+"|"+(L142.hitT>0);if(h.__k===key)return;h.__k=key;
+ h.innerHTML=`<div class="l142-hp${L142.hitT>0?" hit":""}"><span>❤️</span><i><b style="width:${Math.max(0,Math.min(100,hp))}%"></b></i><em>${hp}</em></div><small>${w[1]?"🔫 "+w[1]:"👊 Mãos"} · 🏆 ${k}</small>`}
+/* ---------- desenho ---------- */
+function l142Animal(c,f,t){const x=f.x,y=f.y,s=f.ty==="onca"?1.1:f.ty==="javali"?1:.9,dirX=f.dir==="l"?-1:1,sw=f.mv?Math.sin(t*14):0;
+ c.fillStyle="#00000044";c.beginPath();c.ellipse(x,y,22*s,6*s,0,0,7);c.fill();
+ c.fillStyle=l141Shade(f.T[3],-.3);for(const lx of [-12,-4,6,13])c.fillRect(x+lx*s,y-14*s+(lx%2?sw:-sw)*2,4*s,14*s);
+ c.fillStyle=f.fl>0?"#fff":f.T[3];c.beginPath();c.ellipse(x,y-20*s,22*s,11*s,0,0,7);c.fill();
+ if(f.ty==="onca"){c.fillStyle="#3a2618";for(let k=0;k<6;k++){c.beginPath();c.arc(x-14*s+k*6*s,y-22*s+(k%2)*5*s,2.2*s,0,7);c.fill()}}
+ c.fillStyle=f.fl>0?"#fff":f.T[3];c.beginPath();c.ellipse(x+dirX*22*s,y-26*s,9*s,8*s,0,0,7);c.fill();
+ c.fillStyle="#111";c.fillRect(x+dirX*26*s-1,y-29*s,2.5*s,2.5*s);
+ if(f.ty==="javali"){c.fillStyle="#f3ead8";c.fillRect(x+dirX*29*s-1,y-24*s,4*s*dirX,2*s)}
+ if(f.ty==="lobo"){c.fillStyle=f.T[3];c.beginPath();c.moveTo(x+dirX*18*s,y-32*s);c.lineTo(x+dirX*20*s,y-40*s);c.lineTo(x+dirX*24*s,y-33*s);c.fill()}
+ c.strokeStyle=f.T[3];c.lineWidth=3*s;c.beginPath();c.moveTo(x-dirX*20*s,y-22*s);c.lineTo(x-dirX*30*s,y-28*s+sw*3);c.stroke()}
+L141.hookO=function(c,O,vis,t){if(!L142.built)return;for(const f of L142.foes){if(!l142Active(f))continue;if(!vis(f.x-30,f.y-90,60,100))continue;
+ O.push({y:f.y,f:()=>{if(f.T[2])l142Animal(c,f,t);else{const L={sk:"#c68642",sh:f.fl>0?"#ffffff":f.T[3],hr:f.T[4]};l141Person(c,f.x,f.y,f.dir,f.t*7,L,f.mv);
+   c.fillStyle="#c0392b";c.fillRect(f.x-10,f.y-55,20,4);if(f.ty==="chefe"){c.fillStyle="#d4af37";c.fillRect(f.x-9,f.y-62,18,5)}
+   if(f.wind>0){c.strokeStyle="#ff3b3b";c.lineWidth=3;c.beginPath();c.arc(f.x,f.y-30,26,0,7);c.stroke()}}}})}};
+L141.hookTop=function(c,vis,t,z){if(!L142.built)return;const fs=Math.max(12,10/z);
+ for(const f of L142.foes){if(!l142Active(f)||!vis(f.x-60,f.y-110,120,120))continue;const top=f.T[2]?f.y-52:f.y-74;
+  c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=f.st==="chase"?"#ff7a7a":"#ffd9a0";const lb=`${f.T[0]} · nv ${f.lv}`;c.strokeText(lb,f.x,top-8);c.fillText(lb,f.x,top-8);
+  const w=56;c.fillStyle="#000a";c.fillRect(f.x-w/2,top-4,w,7);c.fillStyle=f.hp/f.mx>.5?"#4cd964":f.hp/f.mx>.25?"#ffcc00":"#ff3b30";c.fillRect(f.x-w/2+1,top-3,(w-2)*Math.max(0,f.hp/f.mx),5);
+  if(f.sayT>0){c.font=`700 ${fs}px system-ui,sans-serif`;const tw=c.measureText(f.say).width+16;c.fillStyle="#fffffff0";l141RR(c,f.x-tw/2,top-24-fs*1.6,tw,fs*1.5,8);c.fill();c.fillStyle="#111";c.fillText(f.say,f.x,top-24-fs*.45)}}
+ for(const e of L142.fx){const a=1-e.t/e.life;
+  if(e.k==="num"){c.globalAlpha=Math.max(0,a);c.font=`900 ${fs*1.3}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=4;c.strokeStyle="#000";c.fillStyle=e.c;c.strokeText(e.s,e.x,e.y-e.t*40);c.fillText(e.s,e.x,e.y-e.t*40);c.globalAlpha=1}
+  else if(e.k==="swing"){c.strokeStyle=`rgba(255,255,255,${a})`;c.lineWidth=6;const a0={r:-.9,l:Math.PI-.9,u:-Math.PI/2-.9,d:Math.PI/2-.9}[e.d]||0;c.beginPath();c.arc(e.x,e.y,40,a0,a0+1.8);c.stroke()}
+  else if(e.k==="shot"){c.strokeStyle=`rgba(255,230,120,${a})`;c.lineWidth=3;c.beginPath();c.moveTo(e.x,e.y);c.lineTo(e.x2,e.y2);c.stroke();c.fillStyle=`rgba(255,200,80,${a})`;c.beginPath();c.arc(e.x,e.y,8,0,7);c.fill()}
+  else if(e.k==="poof"){c.fillStyle=`rgba(220,220,220,${a*.7})`;for(let k=0;k<6;k++){const ang=k/6*7;c.beginPath();c.arc(e.x+Math.cos(ang)*e.t*60,e.y+Math.sin(ang)*e.t*40,10+e.t*14,0,7);c.fill()}}}
+ if(L142.hitT>0){const P=L141.pl;c.fillStyle=`rgba(255,0,0,${L142.hitT})`;c.beginPath();c.arc(P.x,P.y-30,30,0,7);c.fill()}};
+L141.hookOpen=function(el){const b=el.querySelector(".l141-atk");if(b){const dn=e=>{e.preventDefault();e.stopPropagation();L142.atkHeld=true;if(L142.cd<=0)l142Attack()},up=()=>{L142.atkHeld=false};
+  b.addEventListener("pointerdown",dn);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("pointerleave",up)}
+ const h=el.querySelector(".l141-help");if(h)h.textContent=L141.touch?"Arraste o dedo para andar · 👊 ataca inimigos · chegue na porta e toque em Entrar":"WASD andar · Espaço ataca · Shift corre · E entra · M locais · Esc menu";L142.atkHeld=false;l142Build()};
+{const _s=l141Step;l141Step=function(dt){_s(dt);l142Step(dt)}}
+/* avisos de perigo na lista de locais */
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan");const danger={"Morro":"⚠️ traficantes e o Chefão","Zona Industrial":"⚠️ capangas","Mata":"⚠️ lobos, javalis e onça","Lago":"⚠️ animais"};
+ pn.querySelectorAll(".l141-pg h4").forEach(h=>{const d=danger[h.textContent];if(d)h.insertAdjacentHTML("beforeend",` <small class="l142-dg">${d}</small>`)});
+ const tip=pn.querySelector(".l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">🌙 À noite aparecem assaltantes nas avenidas. Inimigos derrotados voltam em 3 minutos.</small>`)}catch(e){}}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 142","17/12/2026","Mapa 2D, etapa 2: inimigos nas ruas",`INIMIGOS NO MAPA
+- Traficantes e o Chefão no Morro, ladrões no Beco, capangas na Zona Industrial, lobos, javalis e onça na Mata e no Lago. À noite, assaltantes nas avenidas.
+- Quem chega perto vê você e vem atrás. Correr (Shift no PC, joystick no máximo no celular) e entrar num prédio despistam.
+- Luta direto no mapa: botão 👊 Atacar no celular, Espaço ou J no PC (segurar repete). Com pistola ou rifle da Loja você atira de longe. Golpe crítico às vezes.
+- A força vem do seu Poder (nível, respeito, arma, veículo e gangue). Os inimigos acompanham o seu nível.
+- Vitória dá dinheiro (cresce com a sua renda), XP e respeito. O inimigo volta em 3 minutos (o Chefão em 8).
+- A vida é a mesma do jogo (❤️). Se zerar, você acorda na porta do Hospital com 30 de vida e perde 10% do dinheiro em mãos.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
