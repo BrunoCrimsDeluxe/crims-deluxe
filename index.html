@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v147</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v148</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6030,6 +6030,14 @@ body.pc #l141fab{left:auto;right:22px;bottom:190px}
 .l147-rb small,.l147-rb span{color:#fff!important;opacity:1!important;text-shadow:0 1px 3px #000c}
 @media (min-width:1000px){.l146-act{bottom:200px}.l147-act{bottom:252px}}
 .l141-pan:not([hidden]) ~ .l146-act,.l141-pan:not([hidden]) ~ .l147-act{display:none!important}
+/* ===== Lote 148 · mapa online ===== */
+.l148-x{position:absolute;left:0;right:0;bottom:calc(236px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none;padding:0 90px}
+.l148-x[hidden]{display:none}.l148-x .l141-b{pointer-events:auto}
+.l141-pan:not([hidden]) ~ .l148-x{display:none!important}
+.l148-on{position:absolute;left:10px;top:calc(122px + env(safe-area-inset-top));background:#06243aee;border:1px solid #7fe3ff88;color:#bff3ff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:11px;pointer-events:none;max-width:calc(100% - 150px)}
+body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .l144-wanted{top:calc(196px + env(safe-area-inset-top))}
+@media (min-width:1000px){.l148-on{top:128px;font-size:13px}body.l141-on .l144-obj{top:166px}body.l141-on .l144-wanted{top:214px}}
+.l141-pan:not([hidden]) ~ .l148-on{display:none}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -25453,7 +25461,7 @@ function l141Click(e){const b=e.target.closest("[data-m]");if(!b)return;e.stopPr
  else if(m==="porta")l141Enter(L141.near)}
 window.addEventListener("keydown",e=>{if(!L141.on)return;const tg=e.target;if(tg&&/INPUT|TEXTAREA|SELECT/.test(tg.tagName))return;if(typeof uiModalOpen==="function"&&uiModalOpen())return;
  const k=e.key.toLowerCase();const pan=L141.el&&!L141.el.querySelector(".l141-pan").hidden;
- if(k==="escape"){e.preventDefault();e.stopImmediatePropagation();if(pan)l141Panel(false);else{l141Close();try{R(1)}catch(_){}}return}
+ if(k==="escape"){e.preventDefault();e.stopImmediatePropagation();if(L141.onEsc&&L141.onEsc())return;if(pan)l141Panel(false);else{l141Close();try{R(1)}catch(_){}}return}
  if(k==="m"){l141Panel(!pan);e.preventDefault();return}
  if((k==="e"||k==="enter")&&!pan&&L141.onE&&L141.onE()){e.preventDefault();return}
  if((k==="e"||k==="enter")&&L141.near&&!pan){e.preventDefault();l141Enter(L141.near);return}
@@ -25480,7 +25488,7 @@ function l141Step(dt){const P=L141.pl,K=L141.keys;L141.t+=dt;
  if((L141.mm=(L141.mm+1)%12)===0){l141Mini(L141.el.querySelector(".l141-mm"));const ds=L141.el.querySelector(".l141-dist"),dn=l141DistAt(P.x,P.y);if(ds.textContent!==dn)ds.textContent=dn;
   const cs=L141.el.querySelector(".l141-cash"),mv=typeof M==="function"?M(S.money):String(Math.round(S.money));if(cs.textContent!==mv)cs.textContent=mv}}
 /* ---------- desenho ---------- */
-function l141Draw(){const cv=L141.el.querySelector(".l141-cv"),dpr=Math.min(2,window.devicePixelRatio||1),Wd=cv.clientWidth,Hd=cv.clientHeight;
+function l141Draw(){const cv=L141.el.querySelector(".l141-cv"),dpr=Math.min(L141.touch?1.5:2,window.devicePixelRatio||1),Wd=cv.clientWidth,Hd=cv.clientHeight;
  if(cv.width!==Math.round(Wd*dpr)||cv.height!==Math.round(Hd*dpr)){cv.width=Math.round(Wd*dpr);cv.height=Math.round(Hd*dpr)}
  const c=cv.getContext("2d"),z=Math.max(.5,Math.min(1,Math.min(Wd,Hd)/820)),cx=L141.cam.x,cy=L141.cam.y,t=L141.t,night=l141Night();
  const vx0=cx-Wd/2/z-60,vx1=cx+Wd/2/z+60,vy0=cy-Hd/2/z-60,vy1=cy+Hd/2/z+200,vis=(x,y,w,h)=>x+w>vx0&&x<vx1&&y+h>vy0&&y<vy1;
@@ -26126,7 +26134,7 @@ const L146={bus:null,busT:25,ride:0,aleT:0,msT:0,g:null,inClub:false,stops:null,
 const L146_ALE={x0:l141Q(3,400),x1:l141Q(3,690),y0:l141Q(0,15),y1:l141Q(0,330)};
 const L146_MB={x0:l141O(0)+40,x1:l141O(0)+L141_B-40,y0:l141O(2)+40,y1:l141O(2)+L141_B-40};
 const L146_GN=["Larissa","Bianca","Jéssica","Camila","Bruna","Thaís","Vitória","Rafaela","Letícia","Duda"];
-const L146_PED=["Bom dia!","Cuidado com os assaltantes à noite.","O ônibus passa de 5 em 5 minutos.","Dizem que o Morro dos Alemão é perigoso.","Que calor hoje!","Tô atrasado pro trabalho!","Já foi no Cassino?","A Boate lota à noite."];
+const L146_PED=["Bom dia!","Cuidado com os assaltantes à noite.","O ônibus circula direto pelos pontos.","Dizem que o Morro dos Alemão é perigoso.","Que calor hoje!","Tô atrasado pro trabalho!","Já foi no Cassino?","A Boate lota à noite."];
 L142_T.ale=["Bandido do Alemão",2,0,"#3b1d1d","#111",["Aqui é o Alemão!","Perdeu, mané!","Sai do nosso morro!"]];
 L142_T.aleg=["Gerente do Alemão",3,0,"#1d1d3b","#111",["Ninguém invade o Alemão!"]];
 /* bichos da Mata saem do espaço do novo morro */
@@ -26207,15 +26215,16 @@ function l146Route(s0){const T=l146Stops(),n=T.length,pts=[{x:T[s0].x,y:T[s0].by
  for(let k=1;k<=n;k++){const A=T[(s0+k-1)%n],B=T[(s0+k)%n];if(A.q!==B.q){const kk=Math.max(0,Math.min(L141_N,Math.round((B.x-L141_RW/2)/L141_ST))),vx=kk*L141_ST+L141_RW*.5;pts.push({x:vx,y:A.by});pts.push({x:vx,y:B.by})}pts.push({x:B.x,y:B.by,stop:(s0+k)%n})}return pts}
 function l146BusSpawn(){const T=l146Stops();if(!T.length)return;L146.s0=((L146.s0===undefined?Math.floor(Math.random()*T.length):L146.s0)+1)%T.length;const pts=l146Route(L146.s0);
  L146.bus={pts,i:0,x:pts[0].x,y:pts[0].y,a:Math.PI,dwell:7};}
-function l146BusStep(dt){const P=L141.pl;if(!L146.bus){L146.busT-=dt;if(L146.busT<=0){L146.busT=300;l146BusSpawn()}return}
- const b=L146.bus;if(b.dwell>0){b.dwell-=dt;if(b.dwell<=0&&b.i>=b.pts.length-1){if(L146.ride){l146BusExit(true)}L146.bus=null}return}
+function l146BusStep(dt){const P=L141.pl;if(!L146.bus){l146BusSpawn();if(!L146.bus)return}
+ const b=L146.bus;if(b.dwell>0){b.dwell-=dt;if(b.dwell<=0&&b.i>=b.pts.length-1){b.i=0}return}
  const nx=b.pts[b.i+1];if(!nx){L146.bus=null;return}const dx=nx.x-b.x,dy=nx.y-b.y,d=Math.hypot(dx,dy);b.a=Math.atan2(dy,dx);
  let sp=340;const st=l144St();if(!L146.ride&&!(st.car&&st.drv)){const ax=P.x-b.x,ay=P.y-b.y,al=ax*Math.cos(b.a)+ay*Math.sin(b.a),pr=Math.abs(-ax*Math.sin(b.a)+ay*Math.cos(b.a));if(al>0&&al<120&&pr<30)sp=0}
  const mv=sp*dt;if(mv>=d){b.x=nx.x;b.y=nx.y;b.i++;if(nx.stop!==undefined)b.dwell=b.i>=b.pts.length-1?5:7}else{b.x+=dx/d*mv;b.y+=dy/d*mv}}
 function l146StopAt(){const b=L146.bus;if(!b||b.dwell<=0)return null;const p=b.pts[b.i];return p&&p.stop!==undefined?l146Stops()[p.stop]:null}
 function l146CanBoard(){const b=L146.bus,st=l144St();return !!(b&&b.dwell>0&&!L146.ride&&!(st.car&&st.drv)&&l146StopAt()&&Math.hypot(L141.pl.x-b.x,L141.pl.y-b.y)<160)}
-function l146Board(){if(!l146CanBoard())return;let G=null;try{G=L82()}catch(e){}if(!G||(+G.cc||0)+1e-12<1){l141Msg("💱 Precisa de ₵1 (CCoin) para pegar o ônibus.",2500);return}
- if(!l82Pay(1,"Ônibus da cidade"))return;L146.ride=1;l141Msg("🚌 Você entrou no ônibus (₵1). No ponto que quiser, aperte F ou toque em Descer.",3200);try{save()}catch(e){}}
+const L146_FARE=100000;
+function l146Board(){if(!l146CanBoard())return;if((S.money||0)<L146_FARE){l141Msg(`💸 A passagem custa ${M(L146_FARE)} em dinheiro.`,2500);return}
+ S.money-=L146_FARE;L146.ride=1;l141Msg(`🚌 Você entrou no ônibus (${M(L146_FARE)}). No ponto que quiser, aperte F ou toque em Descer.`,3200);try{save()}catch(e){}}
 function l146BusExit(force){const b=L146.bus,s=l146StopAt();if(!L146.ride)return;if(!force&&!s){l141Msg("🚌 Espere o ônibus parar no próximo ponto.",1600);return}
  L146.ride=0;const P=L141.pl,q=s?s.q:Math.round(b.y/L141_ST),x=b?b.x+50:P.x;let y=q*L141_ST+14;if(l141Hit(x,y,13))y=q*L141_ST-22;P.x=x;P.y=y;P.dir="d";L141.hideP=false;l141Msg("🚏 Você desceu do ônibus.",1600)}
 function l146DrawBus(c,b,t){c.save();c.translate(b.x,b.y);c.fillStyle="#00000055";c.beginPath();c.ellipse(4,10,76,26,b.a,0,7);c.fill();c.rotate(b.a);
@@ -26223,7 +26232,7 @@ function l146DrawBus(c,b,t){c.save();c.translate(b.x,b.y);c.fillStyle="#00000055
  c.fillStyle="#f2b400";l141RR(c,-70,-23,140,46,10);c.fill();c.fillStyle="#1d6f42";c.fillRect(-70,-4,140,8);
  c.fillStyle="#cfe8ff";for(let k=0;k<6;k++){c.fillRect(-58+k*18,-19,13,10);c.fillRect(-58+k*18,9,13,10)}c.fillStyle="#1b2a3a";c.fillRect(54,-18,10,36);
  c.fillStyle="#ffe9a0";c.fillRect(67,-19,4,9);c.fillRect(67,10,4,9);c.fillStyle="#d32f2f";c.fillRect(-71,-19,3,9);c.fillRect(-71,10,3,9);c.restore();
- c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const tx=L146.ride?"🚌 Você está no ônibus":b.dwell>0?"🚌 Ônibus parado · ₵1":"🚌 Ônibus";c.strokeText(tx,b.x,b.y-40);c.fillText(tx,b.x,b.y-40)}
+ c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#ffe27a";const tx=L146.ride?"🚌 Você está no ônibus":b.dwell>0?"🚌 Ônibus parado · R$ 100 mil":"🚌 Ônibus";c.strokeText(tx,b.x,b.y-40);c.fillText(tx,b.x,b.y-40)}
 /* ---------- namorada (região da Boate) ---------- */
 function l146GfSt(){return l144St()}
 function l146GfMake(saved){const P=L141.pl,nm=saved?saved.nm:L146_GN[Math.floor(Math.random()*L146_GN.length)],lk=saved?saved.lk:Math.floor(Math.random()*4);
@@ -26294,8 +26303,8 @@ L141.onE=function(){const P=L141.pl,g=L146.g;if(L146.ride)return true;
 function l146Ui(){const el=L141.el;if(!el)return;const bar=el.querySelector(".l146-act");if(!bar)return;const P=L141.pl,st=l144St(),g=L146.g,b=L146.bus,K=L141.touch?"":" <kbd>F</kbd>";let h="";
  const act=el.querySelector(".l141-act");if(act){const v=L146.ride?"hidden":"";if(act.style.visibility!==v)act.style.visibility=v}
  if(L146.ride){h+=l146StopAt()?`<button class="l141-b l141-y" data-m="busout">🚪 Descer aqui${K}</button>`:`<span class="l146-chip">🚌 No ônibus · desça no próximo ponto</span>`}
- else if(l146CanBoard())h+=`<button class="l141-b l146-bus" data-m="busin">🚌 Entrar no ônibus · ₵1${K}</button>`;
- else{const s=l146Stops().find(q=>Math.hypot(q.x-P.x,q.y-P.y)<170);if(s)h+=`<span class="l146-chip">🚏 Ponto de ônibus · ${b?"ônibus a caminho":"próximo em "+Math.floor(L146.busT/60)+":"+String(Math.floor(L146.busT%60)).padStart(2,"0")}</span>`}
+ else if(l146CanBoard())h+=`<button class="l141-b l146-bus" data-m="busin">🚌 Entrar no ônibus · R$ 100 mil${K}</button>`;
+ else{const s=l146Stops().find(q=>Math.hypot(q.x-P.x,q.y-P.y)<170);if(s)h+=`<span class="l146-chip">🚏 Ponto de ônibus · ${b?"ônibus "+(b.dwell>0?"parado em um ponto":"a caminho"):"ônibus a caminho"}</span>`}
  if(g&&g.st!=="follow"&&g.st!=="leave"&&Math.hypot(g.x-P.x,g.y-P.y)<110)h+=`<button class="l141-b l146-gfb2" data-m="gftalk">💬 Falar com ${g.nm}${L141.touch?"":" <kbd>E</kbd>"}</button>`;
  if(st.gf)h+=`<span class="l146-chip l146-gfc">💘 ${st.gf.nm} · ❤️ ${Math.ceil(st.gf.hp)}/${st.gf.mx}</span>`;
  if(L146.ui!==h){L146.ui=h;bar.innerHTML=h;bar.hidden=!h}}
@@ -26319,7 +26328,7 @@ function l146Ui(){const el=L141.el;if(!el)return;const bar=el.querySelector(".l1
  c.fillStyle="#5a4632";c.fillRect(A.x0-20,A.y0-10,A.x1-A.x0+40,A.y1-A.y0+30);c.strokeStyle="#7a1d1d";c.lineWidth=6;c.setLineDash([18,12]);c.strokeRect(A.x0-20,A.y0-10,A.x1-A.x0+40,A.y1-A.y0+30);c.setLineDash([])}}
 {const _mm=l141Mini;l141Mini=function(cv,big){_mm(cv,big);if(!cv)return;const c=cv.getContext("2d"),s=cv.width/L141_WS,A=L146_ALE;c.fillStyle="#c0392bcc";c.fillRect(A.x0*s,A.y0*s,(A.x1-A.x0)*s,(A.y1-A.y0)*s);
  if(L146.bus){c.fillStyle="#f2b400";c.fillRect(L146.bus.x*s-3,L146.bus.y*s-3,6,6)}if(L146.g&&!L146.g.hid){c.fillStyle="#ff8ad8";c.fillRect(L146.g.x*s-2,L146.g.y*s-2,4,4)}}}
-{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan"),tip=pn.querySelector(".l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">☠️ Morro dos Alemão (canto da Mata): 5 bandidos hostis; voltam 2 min depois de todos caírem. 🚌 Ônibus passa nos pontos de 5 em 5 min (₵1).</small>`)}catch(e){}}}
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const pn=L141.el.querySelector(".l141-pan"),tip=pn.querySelector(".l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">☠️ Morro dos Alemão (canto da Mata): 5 bandidos hostis; voltam 2 min depois de todos caírem. 🚌 Ônibus circula direto pelos pontos (R$ 100 mil).</small>`)}catch(e){}}}
 /* ---------- Dev Log ---------- */
 try{L81_LOG.unshift(["Lote 146","17/12/2026","Mapa 2D: Morro dos Alemão, trânsito, namorada e ônibus",`RUAS
 - Ruas bem mais largas para dirigir com calma.
@@ -26539,6 +26548,113 @@ MINHA CASA
 - A Casa no mapa agora tem o desenho do tipo que você comprou: Kitnet, Apartamento, Casa, Sobrado, Cobertura, Mansão ou Palácio. Tiramos as árvores da frente.
 GENERAL
 - Sendo General, 3 soldados ficam perto da sua Casa. Aperte E num soldado e ele te segue e te protege. Se os 3 caírem, chegam outros 3 em 10 minutos.`])}catch(e){}
+
+/* ===== Lote 148 · Mapa 2D online, Condomínio dos Jogadores, bandido aliado que te segue ===== */
+const L148={on:[],casas:[],pingT:0,loadT:0,casaT:0,busy:0,lb:0,sent:null,em:null,ui:"",onUi:""};
+const L148_HN=["Kitnet","Apartamento","Casa","Sobrado","Cobertura","Mansão","Palácio"];
+function l148Me(){try{const s=l43Sess();return s&&s.uid&&s.at?s:null}catch(e){return null}}
+/* ================= CONDOMÍNIO DOS JOGADORES (no lugar do Lago) ================= */
+{const d=L141_D.find(q=>q[0]===3&&q[1]===3);if(d){d[2]="Condomínio dos Jogadores";d[3]="#557a45"}}
+for(let i=L142_SP.length-1;i>=0;i--)if(L142_SP[i][1]===3&&L142_SP[i][2]===3)L142_SP.splice(i,1);
+const L148_LOTS=(()=>{const ox=l141O(3),oy=l141O(3),out=[];for(let b=0;b<3;b++)for(let a=0;a<4;a++){const cx=ox+150+a*300,y=oy+70+b*385;out.push({i:out.length,x:cx-115,y,w:230,d:180,h:90,dx:cx,dy:y+180})}return out})();
+{const _b=l141Build;l141Build=function(){const was=L141.built;_b();if(was)return;const ox=l141O(3),oy=l141O(3),inB=(x,y)=>x>ox-10&&x<ox+L141_B+10&&y>oy-10&&y<oy+L141_B+10;
+ for(let i=L141.flat.length-1;i>=0;i--){const f=L141.flat[i];if(f.st==="lake")L141.flat.splice(i,1)}
+ L141.solids=L141.solids.filter(s=>!(s.t==="e"&&inB(s.x,s.y))&&!(s.t==="c"&&inB(s.x,s.y)));L141.trees=L141.trees.filter(t=>!inB(t.x,t.y));
+ for(const L of L148_LOTS){L141.solids.push({t:"r",x:L.x,y:L.y,w:L.w,h:L.d});for(const tx of [L.x-30,L.x+L.w+30])L141.trees.push({x:tx,y:L.y+L.d-10,s:.7,v:.5})}}}
+try{L143_PROPS.push({k:"sign",x:l141O(3)+40,y:l141O(3)+12,t:"Condomínio",dg:false})}catch(e){}
+function l148LotData(){/* casas dos jogadores reais (as maiores primeiro); sem conta, só a sua */const me=l148Me(),out=[];let list=L148.casas.filter(c=>c&&c.tipo>=0);
+ if(!me){let t=-1;try{t=L16().casa.own}catch(e){}if(t>=0)list=[{user_id:"eu",nick:l141Name(),tipo:t}]}
+ list.sort((a,b)=>b.tipo-a.tipo);return list.slice(0,L148_LOTS.length)}
+function l148LotGround(c,L){c.fillStyle="#6f9a55";c.fillRect(L.x-26,L.y-20,L.w+52,L.d+70);c.fillStyle="#cdbf9a";c.fillRect(L.dx-20,L.y+L.d,40,48)}
+function l148DrawLot(c,L,h,t,night){
+ if(!h){c.strokeStyle="#8a6a3a";c.lineWidth=4;c.setLineDash([10,8]);c.strokeRect(L.x,L.y+40,L.w,L.d-40);c.setLineDash([]);c.fillStyle="#7a5a3a";c.fillRect(L.dx-36,L.y+L.d-60,72,34);c.fillStyle="#fff";c.font="800 12px system-ui,sans-serif";c.textAlign="center";c.fillText("LOTE LIVRE",L.dx,L.y+L.d-38);return}
+ const p={x:L.x,y:L.y,w:L.w,d:L.d,h:90,st:"home"};if(h.tipo===2)l141Bld(c,p,t,night,true);else l147House(c,p,t,night,h.tipo)}
+/* ================= MAPA ONLINE ================= */
+function l148Data(){const st=l144St(),P=L141.pl,car=st.car&&st.drv?st.car:null,L=l141Look();
+ return{dir:P.dir,mv:P.mv?1:0,car:car?[Math.round(car.a*100)/100,String(car.nm||"").slice(0,30)]:0,bus:L146.ride?1:0,sk:L.sk,sh:L.sh,hr:L.hr,gf:st.gf&&L146.g&&!L146.g.hid?[String(st.gf.nm).slice(0,20),st.gf.lk]:0,em:L148.em&&Date.now()<L148.em[1]?String(L148.em[0]).slice(0,80):"",hp:Math.round(S.hp||0)}}
+async function l148Ping(){const s=l148Me();if(!s)return;try{await l43Fetch("/rest/v1/rpc/mapa_ping",{m:"POST",tok:s.at,b:{px:Math.round(L141.pl.x),py:Math.round(L141.pl.y),p:l148Data()}})}catch(e){}}
+async function l148Load(){const s=l148Me();if(!s||L148.busy)return;L148.busy=1;try{const r=await l43Fetch("/rest/v1/mapa_on?select=user_id,nick,at,x,y,d&limit=60",{tok:s.at});
+ if(Array.isArray(r)){const old={};for(const o of L148.on)old[o.user_id]=o;L148.on=r.filter(x=>x&&x.user_id&&x.user_id!==s.uid).map(x=>{const o=old[x.user_id];const n={user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),x:+x.x||0,y:+x.y||0,d:x.d||{},rx:o?o.rx:+x.x,ry:o?o.ry:+x.y,t:o?o.t:Math.random()*9};return n})}}catch(e){}finally{L148.busy=0}}
+async function l148Casas(){const s=l148Me();if(!s)return;try{let t=-1;try{t=L16().casa.own}catch(e){}if(L148.sent!==t){await l43Fetch("/rest/v1/rpc/mapa_casa_set",{m:"POST",tok:s.at,b:{t}});L148.sent=t}
+ const r=await l43Fetch("/rest/v1/mapa_casa?select=user_id,nick,tipo&order=tipo.desc,at.desc&limit=40",{tok:s.at});if(Array.isArray(r))L148.casas=r.map(x=>({user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),tipo:+x.tipo}))}catch(e){}}
+function l148NetStep(dt){if(!L141.on||document.hidden)return;L148.pingT-=dt;L148.loadT-=dt;L148.casaT-=dt;
+ if(L148.pingT<=0){L148.pingT=1.2;l148Ping()}if(L148.loadT<=0){L148.loadT=1.5;l148Load()}if(L148.casaT<=0){L148.casaT=60;l148Casas()}
+ const k=Math.min(1,dt*6);for(const o of L148.on){o.t+=dt;const dx=o.x-o.rx,dy=o.y-o.ry;if(Math.hypot(dx,dy)>600){o.rx=o.x;o.ry=o.y}else{o.rx+=dx*k;o.ry+=dy*k}o.mv=Math.hypot(dx,dy)>3}}
+function l148DrawOther(c,o,t,night){const d=o.d||{};if(d.bus)return;
+ if(Array.isArray(d.car)){l144DrawCar(c,{x:o.rx,y:o.ry,a:+d.car[0]||0,nm:d.car[1]||"Carro"},true,night);return}
+ l141Person(c,o.rx,o.ry,d.dir||"d",o.t*7,{sk:d.sk||"#e0ac69",sh:d.sh||"#3498db",hr:d.hr||"#222"},!!(d.mv||o.mv));
+ if(Array.isArray(d.gf)){if(!o.g){o.g=l146GfMake({nm:d.gf[0],lk:+d.gf[1]||0});o.g.st="follow"}o.g.x=o.rx-30;o.g.y=o.ry+18;o.g.dir=d.dir||"d";o.g.mv=!!(d.mv||o.mv);o.g.t=o.t;l146DrawGf(c,o.g)}}
+/* ================= BANDIDO ALIADO QUE TE SEGUE ================= */
+function l148Fol(){return L142.foes.find(f=>f.fol&&f.ally&&!f.dead)||null}
+function l148FolPanel(){const pn=L141.el.querySelector(".l141-pan"),cur=l148Fol(),al=L142.foes.filter(f=>f.ally&&!f.dead);
+ pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>🤝 Seus bandidos do Morro</b><button class="l141-b" data-m="fechar">✕</button></div>
+ <p class="l146-gfs">Escolha 1 bandido para te seguir pela cidade e lutar do seu lado. Só cabe 1 por vez.</p>
+ ${al.map(f=>`<div class="l144-mc${f.fol?" on":""}"><h4>${f.ty==="chefe"?"👑":"🔫"} ${f.T[0]} · nv ${f.lv}</h4><p>❤️ ${Math.round(f.hp)}/${f.mx}</p>${f.fol?`<button class="l141-b" data-m="foldisp">Dispensar</button>`:`<button class="l141-b l141-y" data-m="folsim" data-k="${f.id}">${cur?"Trocar por este":"Chamar para me seguir"}</button>`}</div>`).join("")||"<p>Nenhum aliado no Morro agora.</p>"}</div>`;pn.hidden=false}
+function l148FolSet(id){const st=l144St();for(const f of L142.foes)if(f.fol){f.fol=0;f.st="idle";f.ww=0}const f=L142.foes.find(q=>String(q.id)===String(id)&&q.ally&&!q.dead);st.folId=f?f.id:null;
+ if(f){f.fol=1;l142Say(f,"Fechou, patrão! Tô contigo 🔫");l141Msg(`🤝 ${f.T[0]} agora te segue e luta do seu lado.`,2500)}l141Panel(false);try{save()}catch(e){}}
+function l148FolHurt(f,dmg){f.hp=Math.max(0,f.hp-dmg);f.fl=.15;l142Fx({k:"num",x:f.x,y:f.y-70,s:"-"+dmg,c:"#7dff9b"});
+ if(f.hp<=0){l142Fx({k:"poof",x:f.x,y:f.y-20,life:.7});f.fol=0;f.dead=Date.now()+180000;l144St().folId=null;l141Msg(`💀 ${f.T[0]} caiu te protegendo. Ele volta ao Morro em 3 minutos.`,3500);try{save()}catch(e){}}}
+function l148FolStep(f,dt){const P=L141.pl,me=l142PPow();f.mv=false;
+ if(l147Drv()){if(!f.hid){f.hid=1;f.x=-9999;f.y=-9999}return}if(f.hid){f.hid=0;f.x=P.x+40;f.y=P.y+30;if(l141Hit(f.x,f.y,12)){f.x=P.x;f.y=P.y}}
+ const go=(tx,ty,sp)=>{const ex=tx-f.x,ey=ty-f.y,el=Math.hypot(ex,ey);if(el<3)return;const vx=ex/el*Math.min(el,sp*dt),vy=ey/el*Math.min(el,sp*dt);if(!l141Hit(f.x+vx,f.y,12))f.x+=vx;if(!l141Hit(f.x,f.y+vy,12))f.y+=vy;f.mv=true;f.dir=l147Dir(ex,ey)};
+ const d=Math.hypot(P.x-f.x,P.y-f.y);if(d>800){f.x=P.x+40;f.y=P.y+30;if(l141Hit(f.x,f.y,12)){f.x=P.x;f.y=P.y}}
+ let tg=null,td=1e9;for(const o of L142.foes){if(o===f||!l142Active(o)||o.ally)continue;const dp=Math.hypot(o.x-P.x,o.y-P.y);if(!(o.st==="chase"||o.cop||dp<240))continue;const dd=Math.hypot(o.x-f.x,o.y-f.y);if(dp<380&&dd<td){td=dd;tg=o}}
+ if(tg){if(td>250)go(tg.x,tg.y,230);else f.dir=l147Dir(tg.x-f.x,tg.y-f.y);
+  if(td<340&&f.cd<=0){f.cd=1.05+Math.random()*.4;if(Math.random()<.68){const dmg=Math.round(12+f.T[1]*5+(S.lv||1)*.5);tg.hp-=dmg;tg.fl=.15;if(!tg.cop&&!tg.T[2])tg.st="chase";l145Shot(f.x,f.y,tg.x,tg.y,["-"+dmg,"#7dff9b"]);if(tg.hp<=0)l142Win(tg)}else l145Shot(f.x,f.y,tg.x+(Math.random()-.5)*70,tg.y,null)}
+  if(f.sayT<=0&&Math.random()<dt*.12)l142Say(f,l147Pick(["Encostou no patrão, já era!","Deixa comigo!","Aqui é Morro, mané!"]))}
+ else if(d>90)go(P.x+45,P.y+35,d>250?320:200);
+ for(const o of L142.foes){if(o===f||!l142Active(o)||o.ally||!(o.cop||!o.gun))continue;o.bcd=Math.max(0,(o.bcd||0)-dt);if(o.bcd>0)continue;const dd=Math.hypot(o.x-f.x,o.y-f.y);
+  if(o.cop&&dd<380){o.bcd=2.6;if(Math.random()<.35){l145Shot(o.x,o.y,f.x,f.y,null);l148FolHurt(f,Math.round(6+l144Stars()))}}
+  else if(!o.cop&&o.st==="chase"&&dd<46){o.bcd=1.2;l148FolHurt(f,Math.round((3+o.T[1]*2.5)*Math.max(.45,Math.min(2.2,o.pow/me))))}if(!f.fol)return}}
+{const _e=L142.ext;L142.ext=function(f,dt){if(f.fol){if(!f.ally){f.fol=0;f.hid=0}else return l148FolStep(f,dt)}return _e(f,dt)}}
+{const _g=l147Guards;l147Guards=function(){const out=_g();const f=l148Fol();if(f&&!f.hid)out.push({o:f,k:"s"});return out}}
+{const _sh=l147SoldHurt;l147SoldHurt=function(s,dmg){if(s&&s.fol)return l148FolHurt(s,dmg);return _sh(s,dmg)}}
+/* ================= E, Esc, passo, desenho ================= */
+{const _onE=L141.onE;L141.onE=function(){const P=L141.pl,st=l144St();if(L146.ride||L147.rad)return _onE();
+ const fol=l148Fol();if(fol&&Math.hypot(fol.x-P.x,fol.y-P.y)<80){l142Say(fol,l147Pick(["Tô na área, patrão!","Qualquer coisa é só falar.","Bora pro próximo corre?"]));return true}
+ if(l145Dono()&&!l147StandNear()&&!(L146.g&&st.gf&&L146.g.st==="follow"&&Math.hypot(L146.g.x-P.x,L146.g.y-P.y)<120)){for(const f of L142.foes)if(f.ally&&!f.dead&&!f.fol&&Math.hypot(f.x-P.x,f.y-P.y)<90){l148FolPanel();return true}}
+ for(const o of L148.on){if(Math.hypot(o.rx-P.x,o.ry-P.y)<140){L148.em=[`👋 Oi, ${o.nick}!`,Date.now()+4000];P.say=L148.em[0];P.sayT=3;L148.pingT=0;return true}}
+ const hs=l148LotData();for(let i=0;i<hs.length;i++){const L=L148_LOTS[i];if(Math.hypot(L.dx-P.x,L.dy-P.y)<80){l141Msg(`🏠 Casa de ${hs[i].nick}: ${L148_HN[hs[i].tipo]||"Casa"}.`,2200);return true}}
+ return _onE()}}
+L141.onEsc=function(){if(L147.rad){l147RadClose();return true}return false};
+{const _s=l141Step;l141Step=function(dt){_s(dt);if(!L141.on||!L141.el)return;try{l148NetStep(dt)}catch(e){console.error("[L148 net]",e)}
+ const st=l144St();if(st.folId!=null&&!l148Fol()&&l145Dono()){const f=L142.foes.find(q=>q.id===st.folId&&q.ally&&!q.dead);if(f){f.fol=1;f.x=L141.pl.x+40;f.y=L141.pl.y+30;if(l141Hit(f.x,f.y,12)){f.x=L141.pl.x;f.y=L141.pl.y}}}
+ l148Ui()}}
+function l148Ui(){const el=L141.el,P=L141.pl;if(!el)return;const bar=el.querySelector(".l147-act"),st=l144St();let h="";
+ if(l145Dono()&&!l147Drv()&&L142.foes.some(f=>f.ally&&!f.dead&&!f.fol&&Math.hypot(f.x-P.x,f.y-P.y)<90))h+=`<button class="l141-b" data-m="folpan">🤝 Escolher bandido${L141.touch?"":" <kbd>E</kbd>"}</button>`;
+ const o=L148.on.find(o=>Math.hypot(o.rx-P.x,o.ry-P.y)<140);if(o)h+=`<button class="l141-b" data-m="acenar">👋 Acenar para ${o.nick}</button>`;
+ const box=el.querySelector(".l148-x");if(box&&box.__h!==h){box.__h=h;box.innerHTML=h;box.hidden=!h}
+ if(bar&&box){const v=bar.style.bottom;if(box.__b!==v+"|"+bar.hidden){box.__b=v+"|"+bar.hidden;const b=parseFloat(v)||parseFloat(getComputedStyle(bar).bottom)||0;box.style.bottom=(b+(bar.hidden?0:bar.offsetHeight+6))+"px"}}
+ const on=el.querySelector(".l148-on"),me=l148Me(),txt=me?`🌐 Online · ${L148.on.length} ${L148.on.length===1?"jogador":"jogadores"} no mapa`:"🌐 Entre na sua conta para ver outros jogadores";if(on&&on.__t!==txt){on.__t=txt;on.textContent=txt}}
+{const _c=l141Click;l141Click=function(e){const b=e.target.closest("[data-m]");if(b){const m=b.dataset.m;
+  if(m==="folpan"){e.stopPropagation();l148FolPanel();return}if(m==="folsim"){e.stopPropagation();l148FolSet(b.dataset.k);return}if(m==="foldisp"){e.stopPropagation();l148FolSet(null);l141Msg("🤝 O bandido voltou para o Morro.",1800);return}
+  if(m==="acenar"){e.stopPropagation();const P=L141.pl,o=L148.on.find(o=>Math.hypot(o.rx-P.x,o.ry-P.y)<140);if(o){L148.em=[`👋 Oi, ${o.nick}!`,Date.now()+4000];P.say=L148.em[0];P.sayT=3;L148.pingT=0}return}}
+ return _c.apply(this,arguments)}}
+{const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<div class="l148-x" hidden></div><div class="l148-on"></div>`);L148.pingT=0;L148.loadT=.3;L148.casaT=0;L148.on=[]}}
+{const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h(c,O,vis,t);const night=l143Night(),hs=l148LotData();
+ L148_LOTS.forEach((L,i)=>{if(vis(L.x-40,L.y-40,L.w+80,L.d+110))O.push({y:L.y+L.d,f:()=>l148DrawLot(c,L,hs[i],t,night)})});
+ for(const o of L148.on)if(vis(o.rx-80,o.ry-90,160,120))O.push({y:o.ry+(Array.isArray(o.d.car)?10:0),f:()=>l148DrawOther(c,o,t,night)})}}
+{const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);const fs=Math.max(12,10/z),hs=l148LotData(),onl={};for(const o of L148.on)onl[o.user_id]=1;const me=l148Me();
+ const lab=(x,y,s,col)=>{c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=col;c.strokeText(s,x,y);c.fillText(s,x,y)};
+ L148_LOTS.forEach((L,i)=>{const h=hs[i];if(!h||!vis(L.x,L.y-40,L.w,L.d+60))return;const mine=me?h.user_id===me.uid:h.user_id==="eu";lab(L.dx,L.y+16,`${onl[h.user_id]?"🟢 ":""}🏠 ${mine?"Você":h.nick} · ${L148_HN[h.tipo]||""}`,mine?"#ffd34d":"#fff")});
+ for(const o of L148.on){if((o.d||{}).bus||!vis(o.rx-90,o.ry-130,180,140))continue;lab(o.rx,o.ry-(Array.isArray(o.d.car)?44:80),`🟢 ${o.nick}`,"#7fe3ff");
+  if(o.d.em){c.font=`700 ${fs}px system-ui,sans-serif`;const tw=c.measureText(o.d.em).width+16;c.fillStyle="#fffffff0";l141RR(c,o.rx-tw/2,o.ry-118-fs*1.6,tw,fs*1.5,8);c.fill();c.fillStyle="#111";c.fillText(o.d.em,o.rx,o.ry-118-fs*.45)}}
+ const f=l148Fol();if(f&&!f.hid&&vis(f.x-60,f.y-130,120,60)){c.font=`800 ${fs*.9}px system-ui,sans-serif`;c.fillStyle="#7dff9b";c.strokeStyle="#000";c.lineWidth=3;c.strokeText("⭐ te seguindo",f.x,f.y-100);c.fillText("⭐ te seguindo",f.x,f.y-100)}}}
+{const _mm=l141Mini;l141Mini=function(cv,big){_mm(cv,big);if(!cv)return;const c=cv.getContext("2d"),s=cv.width/L141_WS;for(const o of L148.on){c.fillStyle="#7fe3ff";c.fillRect(o.rx*s-3,o.ry*s-3,6,6)}}}
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const tip=L141.el.querySelector(".l141-pan .l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">🌐 Mapa online: os outros jogadores aparecem com 🟢 (pontos azuis no minimapa). 🏠 Condomínio dos Jogadores no canto de baixo à direita.</small>`)}catch(e){}}}
+{const _f=L141.hookFlat;L141.hookFlat=function(c,vis,t,night){if(_f)_f(c,vis,t,night);for(const L of L148_LOTS)if(vis(L.x-30,L.y-30,L.w+60,L.d+80))l148LotGround(c,L)}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 148","17/12/2026","Mapa 2D online, Condomínio dos Jogadores, ônibus livre",`MAPA ONLINE
+- Quem está logado na conta vê os outros jogadores reais andando pelo mapa ao vivo (nome com 🟢, de carro ou a pé, com a namorada), e pontos azuis no minimapa.
+- Chegue perto e aperte E (ou toque em Acenar) para dar um oi: o balão aparece para o outro jogador.
+CONDOMÍNIO DOS JOGADORES
+- O antigo Lago virou um quarteirão grande com 12 lotes. Cada jogador real tem a casa do tipo que comprou (Kitnet até Palácio), com o nome em cima. As maiores ficam primeiro.
+ÔNIBUS
+- Circula direto pelos pontos, sem esperar 5 minutos. A passagem agora custa R$ 100 mil.
+MORRO
+- Sendo o Dono, aperte E perto de um bandido aliado e escolha 1 para te seguir e lutar do seu lado (só 1 por vez).
+REVISÃO
+- Esc fecha o menu da namorada sem fechar o mapa. Mapa mais leve no celular.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
