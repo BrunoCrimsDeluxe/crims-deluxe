@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v142</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v143</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5973,6 +5973,15 @@ body.pc #l141fab{left:auto;right:22px;bottom:190px}
 .l141-atk[hidden]{display:none}
 .l142-dg{color:#ff8a7a;font-size:11px;text-transform:none;letter-spacing:0;font-weight:700}
 @media (min-width:1000px){.l141-atk{display:none!important}.l141-hud{top:70px}}
+/* ===== Lote 143 · cartão na porta ===== */
+.l143-door{pointer-events:auto;width:min(420px,92vw);background:#0b1424ee;border:1px solid #ffd34d99;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px #000b;display:flex;flex-direction:column;gap:8px;animation:l143in .18s ease-out}
+@keyframes l143in{from{transform:translateY(10px);opacity:0}}
+.l143-dh{display:flex;align-items:center;gap:10px}.l143-dh>span{font-size:32px;line-height:1}.l143-dh div{display:flex;flex-direction:column;min-width:0}
+.l143-dh b{font-size:16px;color:#ffd34d}.l143-dh small{font-size:12px;color:#cfd8e6;line-height:1.3}
+.l143-ch{display:flex;flex-wrap:wrap;gap:5px}.l143-ch em{font-style:normal;font-size:12px;font-weight:700;background:#ffffff14;border:1px solid #ffffff22;border-radius:8px;padding:3px 8px;color:#e6eefa}
+.l143-ch em.ok{border-color:#4cd96466;color:#a8f5b8}.l143-ch em.bad{border-color:#ff3b3088;color:#ffb0a8;background:#5a0d0d55}
+.l143-door .l141-go{width:100%;animation:none;padding:11px}
+.l141-act{bottom:calc(46px + env(safe-area-inset-bottom))!important}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -25417,7 +25426,7 @@ function l141Step(dt){const P=L141.pl,K=L141.keys;L141.t+=dt;
  L141.cam.x+=(P.x-L141.cam.x)*Math.min(1,dt*8);L141.cam.y+=(P.y-L141.cam.y)*Math.min(1,dt*8);
  /* porta próxima */
  let near=null,bd=1e9;for(const p of L141_P){const d=Math.hypot(P.x-p.dx,P.y-p.dy);if(d<78&&d<bd){bd=d;near=p}}
- if(near!==L141.near){L141.near=near;const a=L141.el.querySelector(".l141-act");a.innerHTML=near?`<button class="l141-b l141-go" data-m="porta">${near.ic} Entrar: ${near.n}${L141.touch?"":" <kbd>E</kbd>"}</button>`:""}
+ if(near!==L141.near){L141.near=near;const a=L141.el.querySelector(".l141-act");a.innerHTML=near?(L141.actHtml?L141.actHtml(near):`<button class="l141-b l141-go" data-m="porta">${near.ic} Entrar: ${near.n}${L141.touch?"":" <kbd>E</kbd>"}</button>`):""}
  if((L141.mm=(L141.mm+1)%12)===0){l141Mini(L141.el.querySelector(".l141-mm"));const ds=L141.el.querySelector(".l141-dist"),dn=l141DistAt(P.x,P.y);if(ds.textContent!==dn)ds.textContent=dn;
   const cs=L141.el.querySelector(".l141-cash"),mv=typeof M==="function"?M(S.money):String(Math.round(S.money));if(cs.textContent!==mv)cs.textContent=mv}}
 /* ---------- desenho ---------- */
@@ -25442,6 +25451,7 @@ function l141Draw(){const cv=L141.el.querySelector(".l141-cv"),dpr=Math.min(2,wi
   for(let s=0;s<7;s++){c.fillRect(x+10+s*18,y-26,10,22);c.fillRect(x+10+s*18,y+L141_RW+4,10,22);c.fillRect(x-26,y+10+s*18,22,10);c.fillRect(x+L141_RW+4,y+10+s*18,22,10)}}
  /* chão especial */
  for(const f of L141.flat)l141Flat(c,f,t,vis);
+ if(L141.hookFlat)L141.hookFlat(c,vis,t,night);
  /* carros */
  for(const k of L141.cars){if(!vis(k.x-40,k.y-40,80,80))continue;l141Car(c,k,night)}
  /* objetos com profundidade */
@@ -25491,13 +25501,13 @@ function l141Bld(c,p,t,night,main){if(p.st==="stadium")return l141Stadium(c,p,t,
  else if(kind==="home"||kind==="shack"){c.fillStyle=roof;c.fillRect(x-6,ry,w+12,dR);c.fillStyle=l141Shade(roof,.15);c.beginPath();c.moveTo(x-6,ry);c.lineTo(x+w/2,ry+dR*.18);c.lineTo(x+w+6,ry);c.closePath();c.fill();c.strokeStyle="#0003";c.lineWidth=2;c.beginPath();c.moveTo(x-6,ry+dR/2);c.lineTo(x+w+6,ry+dR/2);c.stroke()}
  else{c.fillStyle=roof;c.fillRect(x,ry,w,dR);c.fillStyle=l141Shade(roof,.12);c.fillRect(x+6,ry+6,w-12,dR-12);
   if(kind==="factory"){for(let k=0;k<3;k++){const sx=x+40+k*70;c.fillStyle="#7c3b2a";c.fillRect(sx,ry-60,22,80);c.fillStyle="#555";c.fillRect(sx-3,ry-64,28,8);
-    for(let s=0;s<3;s++){const a=((t*.35+s/3+k*.2)%1);c.fillStyle=`rgba(200,200,200,${.5*(1-a)})`;c.beginPath();c.arc(sx+11+a*30,ry-70-a*90,10+a*22,0,7);c.fill()}}
+    if(L141.smoke!==false)for(let s=0;s<3;s++){const a=((t*.35+s/3+k*.2)%1);c.fillStyle=`rgba(200,200,200,${.5*(1-a)})`;c.beginPath();c.arc(sx+11+a*30,ry-70-a*90,10+a*22,0,7);c.fill()}}
    for(let k=0;k<5;k++){c.fillStyle="#8a8a8a";c.fillRect(x+w-150+k*28,ry+20,20,dR-40)}}
   if(kind==="hosp"){c.fillStyle="#e74c3c";c.fillRect(x+w/2-12,ry+dR/2-36,24,72);c.fillRect(x+w/2-36,ry+dR/2-12,72,24);c.strokeStyle="#c0392b";c.lineWidth=4;c.beginPath();c.arc(x+w-60,ry+60,34,0,7);c.stroke();c.fillStyle="#c0392b";c.font="900 34px sans-serif";c.textAlign="center";c.fillText("H",x+w-60,ry+72)}
   if(kind==="police"){c.fillStyle="#f1f1f1";c.beginPath();c.arc(x+w-60,ry+60,30,0,7);c.fill();c.fillStyle="#1d335a";c.font="900 30px sans-serif";c.textAlign="center";c.fillText("H",x+w-60,ry+71)}
   if(kind==="congress"){c.fillStyle="#fff";c.beginPath();c.arc(x+w*.3,ry+dR*.5,46,Math.PI,0);c.fill();c.beginPath();c.arc(x+w*.7,ry+dR*.5,46,0,Math.PI);c.fill();c.strokeStyle="#bbb";c.stroke();c.fillStyle="#e9e9e2";c.fillRect(x+w/2-24,ry-70,22,dR*.5+70);c.fillRect(x+w/2+4,ry-70,22,dR*.5+70)}
   if(kind==="casino"){const cl=["#ff3df0","#ffe23d","#3dfcff","#ff6b3d"];for(let k=0;k<24;k++){c.fillStyle=cl[(k+Math.floor(t*6))%4];c.beginPath();c.arc(x+12+k*(w-24)/23,ry+8,5,0,7);c.fill()}c.fillStyle="#ffd34d";c.font="900 46px serif";c.textAlign="center";c.fillText("777",x+w/2,ry+dR/2+16)}
-  if(kind==="club"){const g=c.createRadialGradient(x+w/2,ry+dR/2,4,x+w/2,ry+dR/2,w*.5);g.addColorStop(0,`hsla(${t*90%360},90%,60%,.7)`);g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(x,ry,w,dR)}
+  if(kind==="club"&&L141.clubOpen!==false){const g=c.createRadialGradient(x+w/2,ry+dR/2,4,x+w/2,ry+dR/2,w*.5);g.addColorStop(0,`hsla(${t*90%360},90%,60%,.7)`);g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(x,ry,w,dR)}
   if(kind==="cards"){c.fillStyle="#d4af37";c.font="900 40px serif";c.textAlign="center";c.fillText("♠ ♥ ♦ ♣",x+w/2,ry+dR/2+14)}
   if(kind==="glass"||kind==="big"){c.strokeStyle="#ffffff22";c.lineWidth=2;for(let k=1;k<5;k++){c.beginPath();c.moveTo(x+k*w/5,ry+6);c.lineTo(x+k*w/5,ry+dR-6);c.stroke()}}
   if(kind==="cols"){c.fillStyle=l141Shade(wall,.2);c.beginPath();c.moveTo(x+20,wy);c.lineTo(x+w/2,wy-40);c.lineTo(x+w-20,wy);c.closePath();c.fill()}
@@ -25728,6 +25738,94 @@ try{L81_LOG.unshift(["Lote 142","17/12/2026","Mapa 2D, etapa 2: inimigos nas rua
 - A força vem do seu Poder (nível, respeito, arma, veículo e gangue). Os inimigos acompanham o seu nível.
 - Vitória dá dinheiro (cresce com a sua renda), XP e respeito. O inimigo volta em 3 minutos (o Chefão em 8).
 - A vida é a mesma do jogo (❤️). Se zerar, você acorda na porta do Hospital com 30 de vida e perde 10% do dinheiro em mãos.`])}catch(e){}
+
+/* ===== Lote 143 · Mapa 2D, etapa 3: detalhes dos prédios e dos bairros ===== */
+/* descrição de cada prédio */
+const L143_DESC={aero:"Sua companhia aérea, voos e o terminal",esp:"Foguetes, missões e a Estação Espacial",pent:"Carreira militar, C.I.A. e guerras",ggo:"Guerra online entre gangues",ca:"Caçadas na mata",
+ brw:"Fábricas, produção e estoque",neg:"Compre e melhore seus negócios",bco:"Depósitos, CDB, empréstimos e câmbio",job:"Expediente, profissão e salário",oab:"Advocacia e processos",
+ polit:"Eleições, leis, Câmara e Senado",bai:"Cidades, vizinhos e gestão",fut:"Seu clube, liga e partidas",fav:"Gestão do morro e a Boca",acoes:"Roubos e crimes",
+ hos:"Curar vida, remédios e plano de saúde",del:"Procurado, fiança e presos",gym:"Treino e estamina",cas:"Cartas, roleta, tabuleiro e copas online",nit:"Vida noturna e suas boates",lot:"Bilhetes e sorteio",
+ "hc:mapa":"Luta 2D, arena e história do herói",casa:"Sua casa, imóveis e aluguéis",loja:"Armas, veículos e proteção",cards:"Card Game: coleção, duelos e campeonato",rc:"Corridas, apostas e campeonatos",gar:"Seus carros e o Racha"};
+const L143={st:{},stT:0};
+function l143F(v){try{return M(v)}catch(e){return String(Math.round(v))}}
+/* informações ao vivo (chips) */
+function l143Info(k){const o=[];const add=(t,c)=>{if(t)o.push([t,c||""])};let hs="";try{hs=homeStatus(k)||""}catch(e){}
+ try{switch(k){
+  case"hos":add(`❤️ Vida ${Math.round(S.hp)}/100`,S.hp<40?"bad":"ok");break;
+  case"bco":add(`🏦 Saldo ${l143F(S.bank||0)}`);if(S.loan>0)add(`💳 Dívida ${l143F(S.loan)}`,"bad");break;
+  case"del":add(`🔥 Procurado ${Math.round(S.heat||0)}%`,S.heat>50?"bad":"ok");break;
+  case"cas":case"lot":add(`💵 Em mãos ${l143F(S.money)}`);break;
+  case"nit":{const n=l143Night();add(n?"🌙 Abertas agora":"☀️ Fechadas de dia (as suas abrem para o dono)",n?"ok":"");add(`🪩 Suas boates: ${(S.oc||[]).length}`);break}
+  case"loja":{const w=g3(WEP,S.ew);add(`🔫 Arma: ${w&&w[1]?w[1]:"nenhuma"}`);break}
+  case"acoes":add(`⚡ Energia ${Math.round(S.en||0)}`);add(`🔥 Procurado ${Math.round(S.heat||0)}%`);break;
+  case"aero":{const a=l26Air();add(a.own?"✈️ Você tem um aeroporto":"✈️ Compre um aeroporto",a.own?"ok":"");break}
+  case"neg":case"brw":case"job":case"gym":case"fut":case"casa":case"rc":case"gar":case"hc:mapa":break;
+  default:break}}catch(e){}
+ if(hs)o.unshift([hs,""]);return o.slice(0,3)}
+function l143Night(){try{return isNight()}catch(e){return false}}
+L141.actHtml=function(p){const info=l143Info(p.k);return `<div class="l143-door"><div class="l143-dh"><span>${p.ic}</span><div><b>${p.n}</b><small>${L143_DESC[p.k]||""}</small></div></div>
+ ${info.length?`<div class="l143-ch">${info.map(x=>`<em class="${x[1]}">${x[0]}</em>`).join("")}</div>`:""}
+ <button class="l141-b l141-go" data-m="porta">Entrar${L141.touch?"":" <kbd>E</kbd>"}</button></div>`};
+/* atualiza o cartão e o estado dos prédios a cada segundo */
+{const _s=l141Step;l141Step=function(dt){_s(dt);L143.stT-=dt;if(L143.stT>0)return;L143.stT=1;
+ try{let hs="";try{hs=homeStatus("brw")||""}catch(e){}L141.smoke=!/Parado/i.test(hs)}catch(e){}
+ L141.clubOpen=l143Night();
+ const a=L141.el&&L141.el.querySelector(".l141-act");if(a&&L141.near){const h=L141.actHtml(L141.near);if(a.__h!==h){a.__h=h;a.innerHTML=h}}else if(a)a.__h=""}}
+/* ---------- enfeites fixos dos bairros ---------- */
+const L143_PROPS=[];(function(){const P=L143_PROPS,O=l141O;
+ /* postes nas calçadas e semáforos nos cruzamentos */
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const ox=O(i),oy=O(j);for(let k=0;k<3;k++){P.push({k:"lamp",x:ox+5+k*345,y:oy+700});}
+  P.push({k:"lamp",x:ox+700,y:oy+350})}
+ for(let a=0;a<=4;a++)for(let b=0;b<=4;b++){const x=a*L141_ST,y=b*L141_ST;P.push({k:"tl",x:x-4,y:y-4,ph:(a+b)%2});P.push({k:"tl",x:x+L141_RW+4,y:y+L141_RW+4,ph:(a+b+1)%2})}
+ /* pontos de ônibus */
+ [[1,1],[2,2],[0,3],[3,1],[1,0]].forEach(([i,j])=>P.push({k:"bus",x:O(i)+560,y:O(j)+705}));
+ /* bancos, canteiros e lixeiras */
+ [[2,1,330,360],[2,1,250,690],[0,3,200,590],[0,3,500,590],[3,2,120,520],[3,2,560,520],[1,3,620,340],[1,2,80,360]].forEach(q=>P.push({k:"bench",x:O(q[0])+q[2],y:O(q[1])+q[3]}));
+ [[2,1,420,330],[2,1,200,330],[3,2,250,470],[3,2,470,470],[0,3,120,210],[0,3,560,210],[1,1,350,360],[1,2,360,360]].forEach(q=>P.push({k:"flower",x:O(q[0])+q[2],y:O(q[1])+q[3]}));
+ [[1,1,40,350],[2,2,370,370],[1,2,40,360],[0,1,40,360],[2,3,370,540]].forEach(q=>P.push({k:"bin",x:O(q[0])+q[2],y:O(q[1])+q[3]}));
+ /* placas de boas-vindas dos bairros */
+ L141_D.forEach(d=>{if(d[2]==="Lago")return;P.push({k:"sign",x:O(d[0])+40,y:O(d[1])+12,t:d[2],dg:/Morro|Industrial|Mata/.test(d[2])})});
+ /* veículos parados na frente dos prédios */
+ const at=(k,dx,dy,o)=>{const p=L141_P.find(q=>q.k===k);if(p)P.push(Object.assign({x:p.dx+dx,y:p.dy+dy},o))};
+ at("hos",110,40,{k:"amb"});at("del",-110,40,{k:"pol"});at("del",110,40,{k:"pol"});at("bco",-120,40,{k:"truck"});
+ at("nit",0,46,{k:"queue"});at("cas",-150,46,{k:"crowd"});at("cas",150,46,{k:"crowd"});at("fut",-200,40,{k:"crowd"});at("gym",-110,42,{k:"crowd",n:2});
+ at("gar",0,40,{k:"car",c:"#c0392b"});at("loja",-120,42,{k:"cart"})})();
+function l143Prop(c,p,t,night){const x=p.x,y=p.y;
+ if(p.k==="lamp"){c.fillStyle="#00000033";c.beginPath();c.ellipse(x+3,y,6,2.5,0,0,7);c.fill();c.fillStyle="#3b4048";c.fillRect(x-2,y-44,4,44);c.fillRect(x-2,y-46,14,4);c.fillStyle=night?"#ffe9a0":"#cfd6dd";c.beginPath();c.arc(x+12,y-42,5,0,7);c.fill()}
+ else if(p.k==="tl"){const g=((Math.floor(t/4)+p.ph)%2)===0;c.fillStyle="#2b2b2b";c.fillRect(x-2,y-34,4,34);c.fillStyle="#111";l141RR(c,x-6,y-52,12,24,3);c.fill();c.fillStyle=g?"#3a1010":"#ff3b30";c.beginPath();c.arc(x,y-46,3.5,0,7);c.fill();c.fillStyle=g?"#30ff70":"#0f3a1a";c.beginPath();c.arc(x,y-35,3.5,0,7);c.fill()}
+ else if(p.k==="bus"){c.fillStyle="#00000033";c.fillRect(x-30,y-2,64,8);c.fillStyle="#2e5d8a";c.fillRect(x-30,y-36,60,6);c.fillStyle="#9cc7e688";c.fillRect(x-28,y-30,2,28);c.fillRect(x+26,y-30,2,28);c.fillStyle="#8a5a35";c.fillRect(x-22,y-12,44,5);c.fillStyle="#fff";c.font="700 9px sans-serif";c.textAlign="center";c.fillText("🚌 PONTO",x,y-39)}
+ else if(p.k==="bench"){c.fillStyle="#00000033";c.fillRect(x-20,y-2,44,6);c.fillStyle="#7a4a2a";c.fillRect(x-22,y-14,44,5);c.fillRect(x-22,y-22,44,4);c.fillStyle="#333";c.fillRect(x-20,y-10,3,10);c.fillRect(x+17,y-10,3,10)}
+ else if(p.k==="flower"){c.fillStyle="#6b4a2b";l141RR(c,x-26,y-14,52,16,5);c.fill();const cl=["#ff5a8a","#ffd34d","#ff7a3d","#c38aff"];for(let k=0;k<7;k++){c.fillStyle="#2f7d32";c.beginPath();c.arc(x-20+k*7,y-14,4,0,7);c.fill();c.fillStyle=cl[k%4];c.beginPath();c.arc(x-20+k*7,y-17,2.4,0,7);c.fill()}}
+ else if(p.k==="bin"){c.fillStyle="#2f7d4a";c.fillRect(x-7,y-18,14,18);c.fillStyle="#1f5a34";c.fillRect(x-8,y-20,16,4)}
+ else if(p.k==="sign"){c.fillStyle="#5a3a1f";c.fillRect(x-2,y-30,4,30);c.fillRect(x+70,y-30,4,30);c.fillStyle=p.dg?"#7a1d1d":"#1f4f2f";l141RR(c,x-8,y-58,90,30,5);c.fill();c.strokeStyle="#fff";c.lineWidth=1.5;c.stroke();c.fillStyle="#fff";c.font="800 10px system-ui,sans-serif";c.textAlign="center";const tx=p.t.length>15?p.t.slice(0,14)+"…":p.t;c.fillText(tx,x+37,y-46);c.font="700 8px system-ui,sans-serif";c.fillStyle=p.dg?"#ffb0a0":"#bfe8c8";c.fillText(p.dg?"⚠️ ÁREA PERIGOSA":"BEM-VINDO",x+37,y-34)}
+ else if(p.k==="amb"||p.k==="pol"||p.k==="truck"||p.k==="car"){const col=p.k==="amb"?"#f5f5f5":p.k==="pol"?"#1d335a":p.k==="truck"?"#6b6f75":p.c;l141Car(c,{x,y,hz:true,dir:1,c:col},night);
+  if(p.k==="amb"){c.fillStyle="#e74c3c";c.fillRect(x-6,y-2,12,4);c.fillRect(x-2,y-6,4,12);const on=Math.floor(t*4)%2;c.fillStyle=on?"#ff3b30":"#3b7bff";c.beginPath();c.arc(x-12,y-14,4,0,7);c.fill()}
+  if(p.k==="pol"){c.fillStyle="#fff";c.fillRect(x-14,y-3,28,6);const on=Math.floor(t*5)%2;c.fillStyle=on?"#ff3b30":"#3b7bff";c.beginPath();c.arc(x-4,y-15,4,0,7);c.fill();c.fillStyle=on?"#3b7bff":"#ff3b30";c.beginPath();c.arc(x+4,y-15,4,0,7);c.fill()}
+  if(p.k==="truck"){c.fillStyle="#d4af37";c.font="900 10px sans-serif";c.textAlign="center";c.fillText("$",x,y+4)}}
+ else if(p.k==="queue"){if(!night){c.fillStyle="#000a";l141RR(c,x-48,y-20,96,20,6);c.fill();c.fillStyle="#ccc";c.font="800 11px system-ui,sans-serif";c.textAlign="center";c.fillText("FECHADA",x,y-6);return}
+  const cl=["#e84393","#9b59b6","#3498db","#f39c12","#ecf0f1"];for(let k=0;k<5;k++)l141Person(c,x-80+k*26,y+(k%2)*6,"u",0,{sk:["#f1c27d","#c68642","#8d5524"][k%3],sh:cl[k],hr:"#222"},false)}
+ else if(p.k==="crowd"){const n=p.n||3,cl=["#e74c3c","#2ecc71","#f1c40f","#3498db"];for(let k=0;k<n;k++){const bob=Math.sin(t*2+k)*1.5;l141Person(c,x-20+k*20,y+bob,k%2?"l":"r",0,{sk:["#f1c27d","#c68642","#8d5524"][k%3],sh:cl[(k+n)%4],hr:"#222"},false)}}
+ else if(p.k==="cart"){c.strokeStyle="#bbb";c.lineWidth=2;c.strokeRect(x-12,y-16,24,14);c.beginPath();c.moveTo(x-12,y-16);c.lineTo(x-18,y-22);c.stroke();c.fillStyle="#333";c.beginPath();c.arc(x-8,y,3,0,7);c.arc(x+8,y,3,0,7);c.fill()}}
+/* avião que decola de tempos em tempos e viatura que patrulha */
+function l143Plane(c,t,vis){const r=L141.flat.find(f=>f.st==="runway");if(!r)return;const cyc=40,u=(t%cyc)/cyc;if(u>.35)return;const k=u/.35,x=r.x+60+k*k*(r.w+500),y=r.y+r.h/2,alt=Math.max(0,(k-.45)*260),sc=1+alt/300;
+ if(!vis(x-150,y-alt-120,300,240))return;c.fillStyle=`rgba(0,0,0,${.3-Math.min(.25,alt/800)})`;c.beginPath();c.ellipse(x,y,80,10,0,0,7);c.fill();
+ c.save();c.translate(x,y-alt);c.scale(sc,sc);c.fillStyle="#fff";c.beginPath();c.ellipse(0,0,70,11,0,0,7);c.fill();c.beginPath();c.moveTo(-10,0);c.lineTo(10,-52);c.lineTo(24,-52);c.lineTo(20,0);c.lineTo(24,52);c.lineTo(10,52);c.closePath();c.fill();c.fillStyle="#c0392b";c.fillRect(-60,-3,110,6);c.restore()}
+L141.hookFlat=function(c,vis,t,night){l143Plane(c,t,vis)};
+{const _o=L141.hookO;L141.hookO=function(c,O,vis,t){if(_o)_o(c,O,vis,t);const night=l143Night();for(const p of L143_PROPS){if(!vis(p.x-100,p.y-70,200,90))continue;O.push({y:p.y,f:()=>l143Prop(c,p,t,night)})}}}
+/* status ao vivo embaixo do nome dos prédios próximos */
+{const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);const P=L141.pl,fs=Math.max(12,10.5/z);
+ for(const p of L141_P){const d=Math.hypot(P.x-p.dx,P.y-p.dy);if(d>380||!vis(p.x-60,p.y-60,p.w+120,p.d+90))continue;const info=l143Info(p.k)[0];if(!info)continue;
+  const ly=(p.st==="stadium"?p.y+40:p.st==="pentagon"?p.y+p.d/2:p.y+22)+Math.max(17,12.5/z)*1.35;c.font=`700 ${fs}px system-ui,sans-serif`;c.textAlign="center";const tw=c.measureText(info[0]).width+14;
+  c.fillStyle="#000000b8";l141RR(c,p.dx-tw/2,ly-fs*.25,tw,fs*1.45,fs*.5);c.fill();c.fillStyle=info[1]==="bad"?"#ff9a8a":"#bfe8ff";c.fillText(info[0],p.dx,ly+fs*.85)}}}
+/* ---------- Dev Log ---------- */
+try{L81_LOG.unshift(["Lote 143","17/12/2026","Mapa 2D, etapa 3: detalhes dos prédios e bairros",`PRÉDIOS
+- Na porta de cada prédio aparece um cartão com o que tem lá dentro e informações ao vivo: vida no Hospital, saldo e dívida no Banco, procurado na Delegacia, sorteio da Loteria, sua arma na Loja, boates abertas ou fechadas etc.
+- Perto de um prédio, o status aparece embaixo do nome.
+- Os prédios mudam com o jogo: a Indústria só solta fumaça quando está produzindo; as boates ficam FECHADAS de dia e à noite têm fila e luz neon; um avião decola do aeroporto de tempos em tempos.
+- Ambulância com sirene no Hospital, viaturas piscando na Delegacia, carro-forte no Banco, gente na porta do Cassino, do Estádio e da Academia.
+BAIRROS
+- Postes que acendem à noite, semáforos nos cruzamentos, pontos de ônibus, bancos de praça, canteiros de flores e lixeiras.
+- Placa de boas-vindas em cada bairro; nos perigosos (Morro, Zona Industrial, Mata) a placa avisa ÁREA PERIGOSA.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
