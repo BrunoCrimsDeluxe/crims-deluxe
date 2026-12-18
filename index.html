@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v156</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v157</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6272,6 +6272,14 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 }
 .l156-b.y small{color:#3a2508}
 @media (max-width:600px){.l156-money{display:none}.l156-spot{font-size:10px;padding:4px 8px;border-width:1.5px}.l156-hd b{font-size:15px}}
+.l157-tabs{display:flex;gap:8px;margin:0 0 12px}.l157-tabs button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid #ffffff22;background:#1b2230;color:#cfd6e4;font-weight:800;font-size:15px;cursor:pointer}
+.l157-tabs button.on{background:linear-gradient(180deg,#e8c04a,#b98c1e);color:#1d1503;border-color:#f3d36a}
+.l157-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.l157-grid .l155-ct{margin:0}
+.l157-who{display:block;font-style:normal;font-size:11px;color:#9fb3d1;margin-top:3px}
+.l157-est{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.l157-est button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:14px 10px;border-radius:14px;border:2px solid #ffffff1a;background:#161c28;color:#e6ebf5;cursor:pointer}
+.l157-est button i{font-style:normal;font-size:34px}.l157-est button b{font-size:17px}.l157-est button small{font-size:12px;color:#aeb9cc;line-height:1.35}.l157-est button em{font-style:normal;font-size:12px;font-weight:800;margin-top:auto;padding:5px 10px;border-radius:9px;background:#ffffff14}
+.l157-est button.on{border-color:#e8c04a;background:#2a2412}.l157-est button.on em{background:#e8c04a;color:#1d1503}
+@media(max-width:640px){.l157-est{grid-template-columns:1fr}.l157-est button{flex-direction:row;flex-wrap:wrap;text-align:left;justify-content:flex-start}.l157-est button small{flex-basis:100%}.l157-est button em{margin-top:0;margin-left:auto}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -28287,6 +28295,70 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 156"))L81_LOG
 - Contratos: comprar garotos para a base (lista dos olheiros a cada 3 dias), vender e subir para o elenco.
 - Diretoria: comprar e vender técnicos. Técnico principal soma a força dele ao time; auxiliar soma metade.
 - Elenco e Gestão: em breve.`])}catch(e){}
+
+/* ===== LOTE 157 — Futebol: atributos de goleiro; Escritório › Elenco com Atributos e Estratégia ===== */
+/* 1) atributos de goleiro */
+Object.assign(L155_CT,{
+ gmu:["🧱","Muralha","Fecha o gol: +3 no gol e às vezes anula um gol do adversário.",1],
+ gfo:["💪","Forte","Ganha as bolas altas e os choques: +2 no gol.",1],
+ gfr:["🥀","Fraco","Perde as divididas e solta a bola: −2 no gol.",-1],
+ gra:["⚡","Rápido","Sai do gol e reage rápido: +2 no gol.",1],
+ gle:["🐢","Lento","Demora para cair na bola: −2 no gol.",-1],
+ gsa:["🦊","Sagaz","Lê o chute do atacante antes: +2 no gol.",1],
+ gpr:["😴","Preguiçoso","Treina pouco e se posiciona mal: −2 no gol.",-1],
+ gbc:["🦵","Bom de chute","Tiro de meta longo que vira ataque: +1 no gol.",1],
+ grp:["🙅","Ruim de passe","Erra a saída com os pés: −1 no gol.",-1],
+ gpc:["🎯","Passe certeiro","Sai jogando com precisão: +2 no gol.",1],
+ gpe:["❌","Passe errado","Entrega a bola para o adversário: −2 no gol.",-1],
+ gco:["🧘","Concentrado","Não se distrai em nenhum lance: +2 no gol.",1]
+});
+const L157_GV={gmu:3,gfo:2,gfr:-2,gra:2,gle:-2,gsa:2,gpr:-2,gbc:1,grp:-1,gpc:2,gpe:-2,gco:2};
+/* pares que não podem vir juntos */
+const L157_OPP={gfo:"gfr",gfr:"gfo",gra:"gle",gle:"gra",gpc:"gpe",gpe:"gpc",grp:"gpc",gsa:"gpr",gpr:"gsa",gco:"tdah",tdah:"gco"};
+L155_POOL.GOL=["res","par","pes","mf","cns","tdah","rel","dro"];
+{const _ct=l155Ct;l155Ct=function(p){const ct=_ct.apply(this,arguments);try{if(p&&p.pos==="GOL"&&!p.l157g&&Array.isArray(ct)){
+ const r=l155Rng("gk157|"+(p.id||"")+"|"+(p.n||""));const keys=Object.keys(L157_GV),n=r()<.12?1:r()<.7?2:3;let tries=0;
+ while(ct.filter(k=>L157_GV[k]!==undefined).length<n&&tries++<40){const good=keys.filter(k=>L157_GV[k]>0),bad=keys.filter(k=>L157_GV[k]<0);
+  const src=r()<.6?good:bad,k=src[Math.floor(r()*src.length)];if(ct.includes(k)||ct.includes(L157_OPP[k]))continue;ct.push(k)}
+ p.l157g=1}}catch(e){}return ct}}
+{const _ef=l155Eff;l155Eff=function(p,slot,side){let v=_ef.apply(this,arguments);try{if(slot==="GOL"){let g=0;for(const k of l155Ct(p))if(L157_GV[k]!==undefined)g+=L157_GV[k];if(g)v=Math.max(-7,Math.min(8,v+g))}}catch(e){}return v}}
+
+/* 2) estratégia do time */
+const L157_EST={eq:["⚖️","Equilibrado","Time organizado, sem riscos. O placar depende só da força."],
+ of:["⚔️","Ofensivo","Time todo no ataque: mais chances de marcar (35%), mas também de levar gol (25%). Bom contra times mais fracos."],
+ de:["🛡️","Defensivo","Retranca: menos gols sofridos (35% de chance de evitar um), mas menos gols marcados (25%). Bom contra times mais fortes."]};
+function l157Est(){const t=S.clubTeam;return t&&L157_EST[t.l157s]?t.l157s:"eq"}
+function l157Muralha(){try{const t=S.clubTeam;if(!t)return false;return lineup(t).some(x=>x&&x.p&&x.slot==="GOL"&&l155Ct(x.p).includes("gmu"))}catch(e){return false}}
+{const _sm=simMatch;simMatch=function(adv,knock){const m=_sm.apply(this,arguments);try{if(!S.clubTeam)return m;let x=m.x,y=m.y;const e=l157Est();
+ if(e==="of"){if(Math.random()<.35)x++;if(Math.random()<.25)y++}else if(e==="de"){if(y>0&&Math.random()<.35)y--;if(x>0&&Math.random()<.25)x--}
+ if(y>0&&l157Muralha()&&Math.random()<.12)y--;
+ if(x===m.x&&y===m.y)return m;
+ if(knock&&x===y){const pen=Math.random()<clamp(.5+adv*.35,.3,.7);return{x,y,win:pen,draw:false,pen:true}}
+ return{x,y,win:x>y,draw:x===y,pen:false}}catch(err){return m}}}
+
+/* 3) Escritório › Elenco: abas Atributos e Estratégia */
+const L157={t:"atr"};
+{const _sv=l156SoonView;l156SoonView=function(v){if(v!=="ele")return _sv.apply(this,arguments);try{return l157EleView()}catch(e){console.error("L157 elenco",e);return _sv.apply(this,arguments)}}}
+{const _ov=l156OfficeView;l156OfficeView=function(){let h=_ov.apply(this,arguments);try{h=h.replace("<b>Elenco</b><small>Em breve</small>","<b>Elenco</b><small>Atributos e estratégia</small>")}catch(e){}return h}}
+function l157EleView(){const t=S.clubTeam;const tabs=`<div class="l157-tabs"><button class="${L157.t==="atr"?"on":""}" data-l157="tab" data-v="atr">📖 Atributos</button><button class="${L157.t==="est"?"on":""}" data-l157="tab" data-v="est">🧠 Estratégia</button></div>`;
+ return tabs+(L157.t==="est"?l157EstView(t):l157AtrView(t))}
+function l157AtrView(t){const pl=(t&&t.players)||[];const has={};pl.forEach(p=>{l155Ct(p).forEach(k=>{(has[k]=has[k]||[]).push(p.n)})});
+ const row=k=>{const c=L155_CT[k];if(!c)return "";const w=has[k]||[];return `<div class="l155-ct ${c[3]>0?"g":c[3]<0?"b":"n"}"><i>${c[0]}</i><div><b>${esc(c[1])}</b><small>${esc(c[2])}</small>${w.length?`<em class="l157-who">No seu elenco: ${w.slice(0,4).map(esc).join(", ")}${w.length>4?" e mais "+(w.length-4):""}</em>`:""}</div></div>`};
+ const gk=Object.keys(L157_GV),line=Object.keys(L155_CT).filter(k=>!gk.includes(k));
+ const grp=(ks,f)=>ks.filter(k=>f(L155_CT[k][3])).map(row).join("");
+ return `<div class="l156-sec"><h3>🧤 Atributos de goleiro</h3><p class="rpg-hint">Valem só para quem joga no gol. Verde ajuda, vermelho atrapalha.</p><div class="l157-grid">${grp(gk,v=>v>0)}${grp(gk,v=>v<0)}</div></div>
+<div class="l156-sec"><h3>⚽ Atributos de jogadores de linha</h3><p class="rpg-hint">Pé, lado do campo, passe, chute e comportamento. TDAH, Resistente e outros também aparecem em goleiros.</p><div class="l157-grid">${grp(line,v=>v===0)}${grp(line,v=>v>0)}${grp(line,v=>v<0)}</div></div>`}
+function l157EstView(t){const cur=l157Est();
+ return `<div class="l156-sec"><h3>🧠 Estratégia do time</h3><p class="rpg-hint">Vale para as partidas do seu clube jogadas no jogo: Copas, amistosos, Brasileirão e Copa do Mundo. Atual: <b>${L157_EST[cur][0]} ${L157_EST[cur][1]}</b>.</p>
+<div class="l157-est">${Object.entries(L157_EST).map(([k,[ic,n,d]])=>`<button class="${k===cur?"on":""}" data-l157="est" data-v="${k}"><i>${ic}</i><b>${n}</b><small>${esc(d)}</small>${k===cur?"<em>✔ Em uso</em>":"<em>Escolher</em>"}</button>`).join("")}</div>
+${l157Muralha()?`<p class="l155-note">🧱 Seu goleiro titular é Muralha: às vezes ele anula um gol do adversário.</p>`:""}</div>`}
+{const _ck=l156Click;l156Click=async function(e){const b=e.target.closest("[data-l157]");if(!b)return _ck.apply(this,arguments);e.preventDefault();e.stopPropagation();
+ try{const k=b.dataset.l157,v=b.dataset.v;if(k==="tab")L157.t=v==="est"?"est":"atr";else if(k==="est"&&L157_EST[v]&&S.clubTeam){S.clubTeam.l157s=v;toast(L157_EST[v][0]+" Estratégia: "+L157_EST[v][1])}}catch(err){console.error("L157",err)}
+ try{save()}catch(err){}l156Paint()}}
+
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 157"))L81_LOG.unshift(["Lote 157","18/12/2026","Futebol: atributos de goleiro e Elenco do escritório",`1) GOLEIROS: 12 atributos novos só de goleiro: Muralha, Forte, Fraco, Rápido, Lento, Sagaz, Preguiçoso, Bom de chute, Ruim de passe, Passe certeiro, Passe errado e Concentrado (TDAH continua). Cada goleiro tem de 1 a 3. Muralha ainda pode anular um gol do adversário.
+2) ESCRITÓRIO › ELENCO: aba Atributos com a lista de todos os atributos, o que cada um faz e quem do seu elenco tem; aba Estratégia para escolher Equilibrado, Ofensivo ou Defensivo.
+- Ofensivo: mais gols marcados e mais gols sofridos. Defensivo: menos gols sofridos e menos marcados.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
