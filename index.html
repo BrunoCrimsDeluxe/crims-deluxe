@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v158</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v159</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6280,6 +6280,9 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l157-est button i{font-style:normal;font-size:34px}.l157-est button b{font-size:17px}.l157-est button small{font-size:12px;color:#aeb9cc;line-height:1.35}.l157-est button em{font-style:normal;font-size:12px;font-weight:800;margin-top:auto;padding:5px 10px;border-radius:9px;background:#ffffff14}
 .l157-est button.on{border-color:#e8c04a;background:#2a2412}.l157-est button.on em{background:#e8c04a;color:#1d1503}
 @media(max-width:640px){.l157-est{grid-template-columns:1fr}.l157-est button{flex-direction:row;flex-wrap:wrap;text-align:left;justify-content:flex-start}.l157-est button small{flex-basis:100%}.l157-est button em{margin-top:0;margin-left:auto}}
+.l159-box{max-width:440px}.l159-p{margin:8px 0;font-size:14px;line-height:1.45;color:#e8edf5}.l159-w{color:#ffd27a;font-size:13px}
+.l159-row{display:flex;justify-content:space-between;padding:8px 10px;margin:6px 0;border-radius:10px;background:#ffffff10;font-size:14px}.l159-row b{color:#ffd34d}
+.l159-bt{display:flex;gap:8px;margin-top:12px}.l159-bt .l141-b{flex:1;padding:11px 8px}.l159-bt .l141-b[disabled]{opacity:.5}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -26807,6 +26810,7 @@ try{L143_PROPS.push({k:"sign",x:l141O(3)+40,y:l141O(3)+12,t:"Condomínio",dg:fal
 function l148LotData(){/* Lote 149: lote 0 = a sua casa (o prédio Minha Casa mora aqui); os outros 11 = casas dos jogadores reais, as maiores primeiro */const me=l148Me();let t=-1;try{t=L16().casa.own}catch(e){}
  const list=L148.casas.filter(c=>c&&c.tipo>=0&&(!me||c.user_id!==me.uid));list.sort((a,b)=>b.tipo-a.tipo);
  return[{user_id:me?me.uid:"eu",nick:l141Name(),tipo:t,mine:1}].concat(list.slice(0,L148_LOTS.length-1))}
+function l148MyLot(){return 0}
 function l148LotGround(c,L){c.fillStyle="#6f9a55";c.fillRect(L.x-26,L.y-20,L.w+52,L.d+70);c.fillStyle="#cdbf9a";c.fillRect(L.dx-20,L.y+L.d,40,48)}
 function l148DrawLot(c,L,h,t,night){
  if(!h){c.strokeStyle="#8a6a3a";c.lineWidth=4;c.setLineDash([10,8]);c.strokeRect(L.x,L.y+40,L.w,L.d-40);c.setLineDash([]);c.fillStyle="#7a5a3a";c.fillRect(L.dx-36,L.y+L.d-60,72,34);c.fillStyle="#fff";c.font="800 12px system-ui,sans-serif";c.textAlign="center";c.fillText("LOTE LIVRE",L.dx,L.y+L.d-38);return}
@@ -26856,7 +26860,7 @@ function l148FolStep(f,dt){const P=L141.pl,me=l142PPow();f.mv=false;
  const fol=l148Fol();if(fol&&Math.hypot(fol.x-P.x,fol.y-P.y)<80){l142Say(fol,l147Pick(["Tô na área, patrão!","Qualquer coisa é só falar.","Bora pro próximo corre?"]));return true}
  if(l145Dono()&&!l147StandNear()&&!(L146.g&&st.gf&&L146.g.st==="follow"&&Math.hypot(L146.g.x-P.x,L146.g.y-P.y)<120)){for(const f of L142.foes)if(f.ally&&!f.dead&&!f.fol&&Math.hypot(f.x-P.x,f.y-P.y)<90){l148FolPanel();return true}}
  for(const o of L148.on){if(!(o.d||{}).bus&&Math.hypot(o.rx-P.x,o.ry-P.y)<140){L148.em=[`👋 Oi, ${o.nick}!`,Date.now()+4000];P.say=L148.em[0];P.sayT=3;L148.pingT=0;return true}}
- const hs=l148LotData();for(let i=1;i<hs.length;i++){const L=L148_LOTS[i];if(Math.hypot(L.dx-P.x,L.dy-P.y)<80){l141Msg(`🏠 Casa de ${hs[i].nick}: ${L148_HN[hs[i].tipo]||"Casa"}. Só o dono entra.`,2400);return true}}
+ const hs=l148LotData();for(let i=0;i<hs.length;i++){if(i===l148MyLot()||!hs[i])continue;const L=L148_LOTS[i];if(Math.hypot(L.dx-P.x,L.dy-P.y)<80){l141Msg(`🏠 Casa de ${hs[i].nick}: ${L148_HN[hs[i].tipo]||"Casa"}. Só o dono entra.`,2400);return true}}
  return _onE()}}
 L141.onEsc=function(){if(L147.rad){l147RadClose();return true}return false};
 {const _s=l141Step;l141Step=function(dt){_s(dt);if(!L141.on||!L141.el)return;try{l148NetStep(dt)}catch(e){console.error("[L148 net]",e)}
@@ -26874,11 +26878,11 @@ function l148Ui(){const el=L141.el,P=L141.pl;if(!el)return;const bar=el.querySel
  return _c.apply(this,arguments)}}
 {const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<div class="l148-x" hidden></div><div class="l148-on"></div>`);L148.pingT=0;L148.loadT=.3;L148.casaT=0;L148.on=[]}}
 {const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h(c,O,vis,t);const night=l143Night(),hs=l148LotData();
- L148_LOTS.forEach((L,i)=>{if(i>0&&vis(L.x-40,L.y-40,L.w+80,L.d+110))O.push({y:L.y+L.d,f:()=>l148DrawLot(c,L,hs[i],t,night)})});
+ L148_LOTS.forEach((L,i)=>{if(i!==l148MyLot()&&vis(L.x-40,L.y-40,L.w+80,L.d+110))O.push({y:L.y+L.d,f:()=>l148DrawLot(c,L,hs[i],t,night)})});
  for(const o of L148.on)if(vis(o.rx-80,o.ry-90,160,120))O.push({y:o.ry+(Array.isArray(o.d.car)?10:Array.isArray(o.d.sit)?6:0),f:()=>l148DrawOther(c,o,t,night)})}}
 {const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);const fs=Math.max(12,10/z),hs=l148LotData(),onl={};for(const o of L148.on)onl[o.user_id]=1;const me=l148Me();
  const lab=(x,y,s,col)=>{c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=col;c.strokeText(s,x,y);c.fillText(s,x,y)};
- L148_LOTS.forEach((L,i)=>{const h=hs[i];if(!h||!i||!vis(L.x,L.y-40,L.w,L.d+60))return;const mine=!!h.mine;lab(L.dx,L.y+16,`${onl[h.user_id]?"🟢 ":""}🏠 ${mine?"Você":h.nick} · ${L148_HN[h.tipo]||""}`,mine?"#ffd34d":"#fff")});
+ L148_LOTS.forEach((L,i)=>{const h=hs[i];if(!h||i===l148MyLot()||!vis(L.x,L.y-40,L.w,L.d+60))return;const mine=!!h.mine;lab(L.dx,L.y+16,`${onl[h.user_id]?"🟢 ":""}🏠 ${mine?"Você":h.nick} · ${L148_HN[h.tipo]||""}`,mine?"#ffd34d":"#fff")});
  for(const o of L148.on){if((o.d||{}).bus||!vis(o.rx-90,o.ry-130,180,140))continue;lab(o.rx,o.ry-(Array.isArray(o.d.car)?44:80),`🟢 ${o.nick}`,"#7fe3ff");
   if(o.d.em){c.font=`700 ${fs}px system-ui,sans-serif`;const tw=c.measureText(o.d.em).width+16;c.fillStyle="#fffffff0";l141RR(c,o.rx-tw/2,o.ry-118-fs*1.6,tw,fs*1.5,8);c.fill();c.fillStyle="#111";c.fillText(o.d.em,o.rx,o.ry-118-fs*.45)}}
  const f=l148Fol();if(f&&!f.hid&&vis(f.x-60,f.y-130,120,60)){c.font=`800 ${fs*.9}px system-ui,sans-serif`;c.fillStyle="#7dff9b";c.strokeStyle="#000";c.lineWidth=3;c.strokeText("⭐ te seguindo",f.x,f.y-100);c.fillText("⭐ te seguindo",f.x,f.y-100)}}}
@@ -28373,6 +28377,73 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 158"))L81_LOG
 - Para andar na luta: A/D ou as setas; seta para cima pula (2× ou F voa), seta para baixo desce. Espaço continua sendo o dash.
 - Fora da luta (cidade e floresta) nada mudou: WASD anda e E entra.
 - As teclas antigas (J, K, L, U, O, I) continuam funcionando.`])}catch(e){}
+
+/* ===== LOTE 159 — Condomínio com lotes à venda (R$ 5 mi), casa no lote escolhido, nascer na frente de casa, mudança ===== */
+const L159={back:false,busy:0,sync:0};
+const L159_PRICE=5e6;
+L148_HN[-1]="Terreno";
+function l159S(){if(!S.l159||typeof S.l159!=="object")S.l159={lote:-1};if(!Number.isInteger(S.l159.lote)||S.l159.lote<-1||S.l159.lote>=L148_LOTS.length)S.l159.lote=-1;return S.l159}
+function l159My(){try{return l159S().lote}catch(e){return -1}}
+l148MyLot=function(){return l159My()};
+function l159Gate(){const ox=l141O(3),oy=l141O(3);return{x:ox+600,y:oy+36}}
+/* o prédio "Minha Casa" fica no lote escolhido; sem lote, ele some do mapa (continua em Locais) */
+function l159Place(){const H=L141_P.find(p=>p.k==="casa");if(!H)return;const i=l159My(),L=L148_LOTS[i];
+ if(L){H.x=L.x;H.y=L.y;H.w=L.w;H.d=L.d;H.dx=L.dx;H.dy=L.dy;H.hid=0}else{H.x=-9000;H.y=-9000;H.dx=-9000+H.w/2;H.dy=-9000+H.d;H.hid=1}}
+function l159Home(){const H=L141_P.find(p=>p.k==="casa");if(H&&!H.hid)return{x:H.dx,y:H.dy+40};const g=l159Gate();return{x:g.x,y:g.y+20}}
+/* com H escondido, quem usa a posição da casa usa a portaria */
+function l159AtGate(fn){return function(){const H=L141_P.find(p=>p.k==="casa");if(!H||!H.hid)return fn.apply(this,arguments);const g=l159Gate(),o={dx:H.dx,dy:H.dy};H.dx=g.x;H.dy=g.y-40;try{return fn.apply(this,arguments)}finally{H.dx=o.dx;H.dy=o.dy}}}
+l147RetMake=l159AtGate(l147RetMake);l147SoldSpawn=l159AtGate(l147SoldSpawn);
+{const _p=l144Pick;l144Pick=function(ex){const H=L141_P.find(p=>p.k==="casa");return _p((ex||[]).concat(H&&H.hid?[H]:[]))}}
+{const _t=l141Taxi;l141Taxi=function(k){const H=L141_P.find(p=>p.k==="casa");if(k==="casa"&&H&&H.hid&&L141.pl){const g=l159Gate();L141.pl.x=g.x;L141.pl.y=g.y+20;L141.pl.dir="d";L141.cam.x=g.x;L141.cam.y=g.y;l141Panel(false);l141Msg("🚕 Condomínio dos Jogadores. Escolha um lote livre para construir sua casa (R$ 5 mi).",3200);return}return _t.apply(this,arguments)}}
+try{l159Place()}catch(e){}
+{const _n=l148NetStep;l148NetStep=function(dt){_n.apply(this,arguments);if(L148.casaT>20)L148.casaT=20}}
+/* nasce na frente de casa ao abrir o mapa; ao voltar de um prédio do mapa, volta para a porta dele */
+{const _e=l141Enter;l141Enter=function(p){if(p)L159.back=true;return _e.apply(this,arguments)}}
+{const _o=l141Open;l141Open=function(){if(L141.on)return _o.apply(this,arguments);l159Place();try{if(!L159.back){const st=l141St(),h=l159Home();st.x=h.x;st.y=h.y}}catch(e){}L159.back=false;L148.casaT=0;return _o.apply(this,arguments)}}
+/* dados dos lotes: índice = número do lote */
+l148LotData=function(){const me=l148Me(),my=l159My(),out=new Array(L148_LOTS.length).fill(null);let t=-1;try{t=L16().casa.own}catch(e){}
+ for(const c of L148.casas){if(!c||!Number.isInteger(c.lote)||c.lote<0||c.lote>=out.length)continue;if(me&&c.user_id===me.uid)continue;if(c.lote===my)continue;out[c.lote]=c}
+ if(my>=0)out[my]={user_id:me?me.uid:"eu",nick:l141Name(),tipo:t,mine:1};return out};
+{const _d=l148DrawLot;l148DrawLot=function(c,L,h,t,night){
+ if(h&&!(h.tipo>=0)){c.strokeStyle="#8a6a3a";c.lineWidth=4;c.strokeRect(L.x,L.y+40,L.w,L.d-40);c.fillStyle="#a07a4a";c.fillRect(L.dx-50,L.y+L.d-62,100,38);c.fillStyle="#fff";c.font="800 12px system-ui,sans-serif";c.textAlign="center";c.fillText("TERRENO",L.dx,L.y+L.d-46);c.font="700 11px system-ui,sans-serif";c.fillText(String(h.nick||"").slice(0,14),L.dx,L.y+L.d-31);return}
+ _d.apply(this,arguments);if(!h){c.fillStyle="#ffd34d";c.font="800 12px system-ui,sans-serif";c.textAlign="center";c.fillText(`Nº ${L.i+1} · R$ 5 mi`,L.dx,L.y+L.d-12)}}}
+/* servidor: lê casas com o número do lote e acerta o meu */
+l148Casas=async function(){const s=l148Me();if(!s)return;try{let t=-1;try{t=L16().casa.own}catch(e){}if(L148.sent!==t){await l43Fetch("/rest/v1/rpc/mapa_casa_set",{m:"POST",tok:s.at,b:{t}});L148.sent=t}
+ const r=await l43Fetch("/rest/v1/mapa_casa?select=user_id,nick,tipo,lote&lote=not.is.null&limit=60",{tok:s.at});if(!Array.isArray(r))return;
+ L148.casas=r.map(x=>({user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),tipo:+x.tipo,lote:Number.isInteger(+x.lote)?+x.lote:null}));
+ const mine=r.find(x=>x.user_id===s.uid),st=l159S(),srv=mine&&mine.lote!=null?+mine.lote:-1;
+ if(srv>=0&&srv!==st.lote){st.lote=srv;l159Place()}
+ else if(srv<0&&st.lote>=0&&!L159.sync){L159.sync=1;const ok=await l43Fetch("/rest/v1/rpc/mapa_lote",{m:"POST",tok:s.at,b:{l:st.lote}});if(ok!=="ok"){l141Msg&&l141Msg("⚠️ Seu lote foi ocupado por outro jogador. Escolha outro no Condomínio (sem pagar de novo).",4200);st.credit=1;st.lote=-1;l159Place()}}
+ }catch(e){}};
+/* perto de um lote livre: comprar ou mudar */
+function l159NearFree(){const P=L141.pl;if(!P||l147Drv()||L146.ride||(typeof L149!=="undefined"&&(L149.sit||L149.pas)))return -1;const hs=l148LotData(),my=l159My();
+ for(const L of L148_LOTS){if(L.i===my||hs[L.i])continue;if(Math.hypot(L.dx-P.x,L.dy+10-P.y)<85)return L.i}return -1}
+function l159Free(){const st=l159S();return st.lote>=0||!!st.credit}
+{const _b=l149Btns;l149Btns=function(){let h=_b.apply(this,arguments);try{const i=l159NearFree();if(i>=0){const K=L141.touch?"":" <kbd>E</kbd>";h=`<button class="l141-b l141-y" data-m="l159lote" data-k="${i}">${l159Free()?"🚚 Mudar para o lote "+(i+1):"🏗️ Comprar o lote "+(i+1)+" · R$ 5 mi"}${K}</button>`+h}}catch(e){}return h}}
+{const _onE=L141.onE;L141.onE=function(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!(pn&&!pn.hidden)){const i=l159NearFree();if(i>=0){l159Panel(i);return true}}return _onE?_onE():false}}
+function l159Panel(i){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;const st=l159S(),free=l159Free(),me=l148Me(),cost=free?0:L159_PRICE,can=S.money>=cost;
+ pn.innerHTML=`<div class="l141-pbox l159-box"><div class="l141-ph"><b>🏡 Lote ${i+1} · Condomínio dos Jogadores</b><button class="l141-b" data-m="fechar">✕</button></div>
+ <p class="l159-p">${free?`Você já tem um lote${st.lote>=0?` (nº ${st.lote+1})`:""}. Quer se <b>mudar</b> para o lote ${i+1}? A sua casa vai junto e a mudança é grátis. O lote antigo fica livre para outro jogador.`:`Compre este lote e a <b>sua casa</b> passa a ficar aqui. Sempre que entrar no mapa, você nasce na frente dela.`}</p>
+ ${me?"":`<p class="l159-p l159-w">Você está sem conta conectada: o lote fica só neste aparelho e os outros jogadores não veem.</p>`}
+ <div class="l159-row"><span>${free?"Mudança":"Preço"}</span><b>${free?"Grátis":M(cost)}</b></div><div class="l159-row"><span>Seu dinheiro</span><b>${M(S.money)}</b></div>
+ <div class="l159-bt"><button class="l141-b" data-m="fechar">Cancelar</button><button class="l141-b l141-y" data-m="l159ok" data-k="${i}" ${can?"":"disabled"}>${free?"🚚 Mudar para cá":can?"🏗️ Comprar lote":"Dinheiro insuficiente"}</button></div></div>`;pn.hidden=false}
+async function l159Buy(i){if(L159.busy)return;const st=l159S(),free=l159Free(),cost=free?0:L159_PRICE;if(S.money<cost){l141Msg("💸 Dinheiro insuficiente: o lote custa R$ 5 mi.",2400);return}
+ if(!Number.isInteger(i)||i<0||i>=L148_LOTS.length)return;if(l148LotData()[i]){l141Msg("Este lote já tem dono.",2000);l141Panel(false);return}
+ const s=l148Me();L159.busy=1;try{if(s){let r=null;try{r=await l43Fetch("/rest/v1/rpc/mapa_lote",{m:"POST",tok:s.at,b:{l:i}})}catch(e){r=null}
+   if(r!=="ok"){l141Msg(r==="ocupado"?"⚠️ Outro jogador acabou de pegar este lote. Escolha outro.":"⚠️ Sem conexão com o servidor. Tente de novo.",2800);L148.casaT=0;l141Panel(false);return}}
+  const old=st.lote;if(cost)S.money-=cost;st.credit=0;st.lote=i;L159.sync=1;l159Place();l141Panel(false);
+  l141Msg(old>=0?`🚚 Mudança feita! Sua casa agora fica no lote ${i+1}.`:`🏡 Lote ${i+1} comprado! Sua casa agora fica aqui.`,3000);
+  try{L148.casas=L148.casas.filter(c=>!(s&&c.user_id===s.uid))}catch(e){}L148.casaT=1.5;try{save()}catch(e){}}finally{L159.busy=0}}
+{const _c=l141Click;l141Click=function(e){const b=e.target.closest("[data-m]");if(b){const m=b.dataset.m;
+ if(m==="l159lote"){e.stopPropagation();l159Panel(+b.dataset.k);return}if(m==="l159ok"){e.stopPropagation();l159Buy(+b.dataset.k);return}}return _c.apply(this,arguments)}}
+/* texto do Locais: casa sem lote */
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on||l159My()>=0)return;const pn=L141.el.querySelector(".l141-pan .l141-tip");if(pn&&!L141.el.querySelector(".l159-tip"))pn.insertAdjacentHTML("afterend",`<small class="l141-tip l159-tip">🏡 Você ainda não tem lote no Condomínio dos Jogadores. Vá até lá e compre um (R$ 5 mi) para a sua casa aparecer no mapa.</small>`)}catch(e){}}}
+
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 159"))L81_LOG.unshift(["Lote 159","18/12/2026","Mapa 2D: lotes do Condomínio e revisão",`1) CONDOMÍNIO DOS JOGADORES: os 12 lotes começam vazios. Cada jogador real compra o seu por R$ 5 mi e a casa dele fica sempre nesse lote.
+- Ao entrar no mapa 2D você nasce na frente da sua casa (ao sair de um prédio do mapa, continua na porta dele).
+- Mudança: quem já tem lote pode trocar para qualquer lote livre, de graça. O lote antigo fica livre.
+- Os lotes são guardados no servidor: dois jogadores não podem ter o mesmo lote.
+- Sem lote, a sua casa não aparece no mapa (continua em Locais › Entrar).`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
