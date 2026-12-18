@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v157</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v158</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -28359,6 +28359,20 @@ ${l157Muralha()?`<p class="l155-note">🧱 Seu goleiro titular é Muralha: às v
 try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 157"))L81_LOG.unshift(["Lote 157","18/12/2026","Futebol: atributos de goleiro e Elenco do escritório",`1) GOLEIROS: 12 atributos novos só de goleiro: Muralha, Forte, Fraco, Rápido, Lento, Sagaz, Preguiçoso, Bom de chute, Ruim de passe, Passe certeiro, Passe errado e Concentrado (TDAH continua). Cada goleiro tem de 1 a 3. Muralha ainda pode anular um gol do adversário.
 2) ESCRITÓRIO › ELENCO: aba Atributos com a lista de todos os atributos, o que cada um faz e quem do seu elenco tem; aba Estratégia para escolher Equilibrado, Ofensivo ou Defensivo.
 - Ofensivo: mais gols marcados e mais gols sofridos. Defensivo: menos gols sofridos e menos marcados.`])}catch(e){}
+
+/* ===== LOTE 158 — Hero Combat: novas teclas de luta (Q soco, W chute, E ki, R onda, S carregar, Shift defesa) ===== */
+function l158Luta(){try{return typeof HC!=="undefined"&&HC.scr==="luta"}catch(e){return false}}
+{const LUTA={KeyQ:"p",KeyW:"k",KeyE:"ki",KeyR:"sp",KeyS:"ch",ShiftLeft:"bl",ShiftRight:"bl"};
+ for(const code of Object.keys(LUTA)){const fora=HC_KEYS[code];
+  Object.defineProperty(HC_KEYS,code,{configurable:true,enumerable:true,get(){return l158Luta()?LUTA[code]:fora}})}}
+/* textos de ajuda */
+const L158_HINT="A/D ou ←/→ mover · ↑ pula (2× ou F voa) · ↓ desce · Q soco · W chute · E ki · R onda · S carregar · Shift defesa · Espaço dash · Esc pausa";
+{const _ch=hcCtlHtml;hcCtlHtml=function(fight){let h=_ch.apply(this,arguments);try{if(fight)h=h.replace(/(<div class="hc-keyhint">)[^<]*(<\/div>)/,"$1"+L158_HINT+"$2")}catch(e){}return h}}
+{const _v=HC_VIEW.heroi;HC_VIEW.heroi=()=>{let h=_v();try{h=h.replace(/<div class="hc-keys">[\s\S]*?<\/div>/,`<div class="hc-keys"><span><kbd>A D</kbd> ou setas mover · <kbd>↑</kbd> pula, 2× voa · <kbd>F</kbd> voar</span><span><kbd>Q</kbd> soco · <kbd>W</kbd> chute · <kbd>E</kbd> rajada de ki</span><span><kbd>R</kbd> onda de energia · <kbd>S</kbd> segurar carrega ki</span><span><kbd>Shift</kbd> defesa (ou segurar para trás) · <kbd>Espaço</kbd> dash</span></div>`)}catch(e){}return h}}
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 158"))L81_LOG.unshift(["Lote 158","18/12/2026","Hero Combat: novas teclas de luta",`Na luta, no PC: Q soco, W chute, E rajada de ki, R onda de energia, S (segurar) carregar ki, Shift defesa.
+- Para andar na luta: A/D ou as setas; seta para cima pula (2× ou F voa), seta para baixo desce. Espaço continua sendo o dash.
+- Fora da luta (cidade e floresta) nada mudou: WASD anda e E entra.
+- As teclas antigas (J, K, L, U, O, I) continuam funcionando.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
