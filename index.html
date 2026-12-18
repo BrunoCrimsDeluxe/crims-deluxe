@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v159</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v160</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -25245,16 +25245,17 @@ function hcNetDoneBtn(){const R=HC.el&&HC.el.querySelector(".hc-res");if(R)R.que
 
 /* ---------- integração com o Crims: o Templo RPG vira Hero Combat ---------- */
 try{HC.snd=(localStorage.hc_snd||"1")==="1"}catch(e){}
-try{const G=HOME_GROUPS.find(x=>x.id==="rpg");if(G){G.ic="🥋";G.name="Hero Combat";G.desc="Luta 2D, 5 cidades, história e arena ao vivo";G.color="#e8762a";
-  G.cards=[["hc:mapa","🗺️","Jogar","5 cidades para explorar"],["hc:arena","🏟️","Arena","Adversários e ao vivo"],["hc:historia","📜","Modo história","10 capítulos"],["hc:heroi","🦸","Meu herói","Atributos e itens"],["hc:academia","🏋️","Academia","Treinar atributos"]]}
- const lz=HOME_GROUPS.find(x=>x.id==="laz");if(lz)lz.cards=lz.cards.map(c=>c[0]==="grp:rpg"?["grp:rpg","🥋","Hero Combat","Luta 2D, mapa e arena ao vivo"]:c);
- if(!NAV.some(n=>n[0]==="hc"))NAV.push(["hc","🥋","Hero Combat"]);HOME_PARENT.hc="rpg";HOME_TITLES.hc=["🥋","Hero Combat"];HOME_PARENT.tem="rpg";HOME_PARENT.bes="rpg"}catch(e){console.error("HC menu",e)}
+/* Lote 160: o Templo RPG voltou; o Hero Combat tem o seu próprio grupo dentro de Lazer */
+try{const HCG={id:"hcg",ic:"🥋",name:"Hero Combat",desc:"Luta 2D, 5 cidades, história e arena ao vivo",color:"#e8762a",
+  cards:[["hc:mapa","🗺️","Jogar","5 cidades para explorar"],["hc:arena","🏟️","Arena","Adversários e ao vivo"],["hc:historia","📜","Modo história","10 capítulos"],["hc:heroi","🦸","Meu herói","Atributos e itens"],["hc:academia","🏋️","Academia","Treinar atributos"]]};
+ if(!HOME_GROUPS.some(x=>x.id==="hcg")){const ri=HOME_GROUPS.findIndex(x=>x.id==="rpg");HOME_GROUPS.splice(ri>=0?ri+1:HOME_GROUPS.length,0,HCG)}
+ const lz=HOME_GROUPS.find(x=>x.id==="laz");if(lz&&!lz.cards.some(c=>c[0]==="grp:hcg")){const k=lz.cards.findIndex(c=>c[0]==="grp:rpg");lz.cards.splice(k>=0?k+1:lz.cards.length,0,["grp:hcg","🥋","Hero Combat","Luta 2D, mapa e arena ao vivo"])}
+ if(!NAV.some(n=>n[0]==="hc"))NAV.push(["hc","🥋","Hero Combat"]);HOME_PARENT.hc="hcg";HOME_TITLES.hc=["🥋","Hero Combat"]}catch(e){console.error("HC menu",e)}
 VW.hc=function(){const h=hcS().h;return `<div class="card hc-launch"><div class="hc-logo">HERO<span>COMBAT</span></div><p>Luta 2D estilo anime: voe, faça combos, solte rajadas de ki e ondas de energia. Treine na academia, explore 5 cidades, siga a história e lute ao vivo contra jogadores reais.</p>
  ${h?`<div class="hc-lh"><img class="hc-port" src="${hcPortrait(h.look)}" alt=""><div><b>${esc(h.n)}</b><small>Nível ${h.lv} · ${HC_CITIES[hcS().city].ic} ${HC_CITIES[hcS().city].n}</small></div></div>`:""}
  <div class="hc-lbtn">${B(h?"▶ Jogar":"🦸 Criar herói","hcOpen","","y")}${h?B("🏟️ Arena","hcOpen","arena","g")+B("📜 História","hcOpen","historia","s2")+B("🦸 Meu herói","hcOpen","heroi","s2"):""}</div></div>`};
-VW.tem=VW.hc;VW.bes=VW.hc;
 A.hcOpen=function(p){hcOpen(p||null);if(p&&hcH()&&p!=="cidade"){HC.stk=["cidade"]}};
-{const _g=A.homeGo;A.homeGo=function(k){k=String(k||"");if(k==="tem"||k.startsWith("tem:")||k==="bes"){const t=k.split(":")[1];k="hc:"+({arena:"arena",historia:"historia",treino:"academia",herois:"heroi"}[t]||"mapa")}const [v,t]=k.split(":");const r=_g.call(this,v==="hc"?"hc":k);
+{const _g=A.homeGo;A.homeGo=function(k){k=String(k||"");const [v,t]=k.split(":");const r=_g.call(this,v==="hc"?"hc":k);
   if(v==="hc"&&t){setTimeout(()=>{try{const want={mapa:"mapa",arena:"arena",historia:"historia",heroi:"heroi",academia:"academia"}[t];if(!hcH())hcOpen("novo");else{hcOpen(want==="mapa"?"cidade":want);if(want!=="mapa")HC.stk=["cidade"];if(want==="mapa"){HC.stk=[]}}}catch(e){console.error(e)}},0)}
   return r}}
 {const _hs=homeStatus;homeStatus=function(k){if(k==="hc:mapa"||k==="hc"){const h=hcS().h;return h?`⭐ Nível ${h.lv} · ${HC_CITIES[hcS().city].n}`:"Crie seu herói"}if(k==="hc:historia")return `Capítulo ${Math.min(hcS().story+1,HC_STORY.length)} de ${HC_STORY.length}`;if(k==="hc:heroi"){const h=hcS().h;return h?`🍗 ${Math.round(h.fome)} · 💧 ${Math.round(h.sede)}`:""}if(k==="hc:arena")return `${hcS().st.w} vitórias`;return _hs.apply(this,arguments)}}
@@ -28444,6 +28445,18 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 159"))L81_LOG
 - Mudança: quem já tem lote pode trocar para qualquer lote livre, de graça. O lote antigo fica livre.
 - Os lotes são guardados no servidor: dois jogadores não podem ter o mesmo lote.
 - Sem lote, a sua casa não aparece no mapa (continua em Locais › Entrar).`])}catch(e){}
+
+/* ===== LOTE 160 — o Templo RPG volta para Lazer (com os saves antigos), Hero Combat continua; Futebol vai para Negócios ===== */
+{const _u=homeUp;homeUp=function(){if(V==="grp"){const g=homeTry(()=>localStorage.crims3_grp,"");if(g==="hcg")return "grp:laz"}return _u.apply(this,arguments)}}
+{const _s=l28Sec;l28Sec=function(){const g=V==="grp"?homeTry(()=>localStorage.crims3_grp,""):HOME_PARENT[V];if(g==="hcg"||g==="rpg")return "laz";return _s.apply(this,arguments)}}
+/* Futebol: de Lazer para Negócios */
+try{const lz=HOME_GROUPS.find(x=>x.id==="laz"),im=HOME_GROUPS.find(x=>x.id==="imp");if(lz&&im){const i=lz.cards.findIndex(c=>c[0]==="fut");if(i>=0){const [c]=lz.cards.splice(i,1);if(!im.cards.some(x=>x[0]==="fut")){const k=im.cards.findIndex(x=>x[0]==="aero");im.cards.splice(k>=0?k+1:im.cards.length,0,c)}}
+ Object.keys(HOME_PARENT).forEach(k=>{if(k==="fut")HOME_PARENT[k]="imp"});lz.desc="Noite, apostas, corridas, RPG e Hero Combat"}}catch(e){console.error("L160 menu",e)}
+try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 160"))L81_LOG.unshift(["Lote 160","18/12/2026","O RPG voltou e Futebol foi para Negócios",`1) TEMPLO RPG DE VOLTA: o RPG antigo voltou com tudo (heróis, arena, treino, Mesa do Mestre, mercado de relíquias, inventário, Oásis e Bestiário), na aba Lazer.
+- Os saves de quem jogava o RPG foram mantidos: os heróis e itens antigos aparecem de novo.
+2) HERO COMBAT continua em Lazer, agora com o seu próprio cartão ao lado do Templo RPG.
+3) FUTEBOL saiu de Lazer e agora fica na aba Negócios.`])}catch(e){}
+try{L139_FUN.tem="RPG";L139_FUN.bes="RPG"}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
