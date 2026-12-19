@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v172</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v173</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6475,6 +6475,10 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l171-log{display:flex;flex-direction:column;gap:2px;background:#0003;border-radius:8px;padding:6px 8px;margin-bottom:8px}
 .l171-log small{font-size:11.5px;opacity:.9}
 .l171-note{background:#2e5a2655;border:1px solid #7fc35a66;border-radius:8px;padding:6px 8px;font-size:12.5px;margin:6px 0}
+.l173-act{position:absolute;left:0;right:0;bottom:calc(230px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none;padding:0 90px}
+.l173-act[hidden]{display:none}.l173-act .l141-b{pointer-events:auto}
+@media (min-width:1000px){.l173-act{bottom:300px}}
+.l141-pan:not([hidden]) ~ .l173-act{display:none!important}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -26727,7 +26731,7 @@ function l146GfYes(){const g=L146.g;if(!g)return;const st=l146GfSt(),mx=Math.rou
  l141Msg(`💘 Você está namorando com ${g.nm}! Ela te acompanha e te protege nas brigas.`,3500);try{log(`💘 Começou a namorar ${g.nm} no mapa.`)}catch(e){}try{save()}catch(e){}}
 function l146GfNo(){const g=L146.g;if(!g)return;g.st="leave";g.tm=6;g.say="Que pena... 💔";g.sayT=2;l141Panel(false);l146GfSt().gfT=Date.now()+2*86400000;l141Msg(`💔 ${g.nm} foi embora. Ela pode voltar em 2 dias.`,2600);try{save()}catch(e){}}
 function l146GfHurt(dmg){const st=l146GfSt(),g=L146.g;if(!st.gf||!g)return;st.gf.hp=Math.max(0,st.gf.hp-dmg);g.fl=.15;l142Fx({k:"num",x:g.x,y:g.y-70,s:"-"+dmg,c:"#ff8ad8"});
- if(st.gf.hp<=0){l142Fx({k:"poof",x:g.x,y:g.y-20,life:.8});l141Msg(`💔 ${g.nm} caiu em combate protegendo você. Uma nova pretendente pode aparecer na Boate em 2 dias.`,5000);try{log(`💔 ${g.nm} morreu numa briga no mapa.`)}catch(e){}st.gf=null;st.gfT=Date.now()+2*86400000;L146.g=null;try{save()}catch(e){}}}
+ if(st.gf.hp<=0){l142Fx({k:"poof",x:g.x,y:g.y-20,life:.8});l141Msg(`💔 ${g.nm} caiu em combate protegendo você. Outras moças andam pelo mapa: converse com elas.`,5000);try{log(`💔 ${g.nm} morreu numa briga no mapa.`)}catch(e){}st.gf=null;st.gfT=Date.now()+2*86400000;L146.g=null;try{save()}catch(e){}}}
 function l146GfStep(dt){const st=l146GfSt(),P=L141.pl,inV=!!(st.car&&st.drv)||L146.ride;
  /* entrou na região da Boate */
  const nit=L141_P.find(p=>p.k==="nit"),inC=Math.hypot(P.x-nit.dx,P.y-nit.dy)<600;if(inC&&!L146.inClub&&!inV)l146ClubRoll(false);L146.inClub=inC;
@@ -26876,7 +26880,7 @@ function l147Do(k){const g=L146.g,st=l144St(),P=L141.pl;l147RadClose();if(!g||!s
 /* ---------- mandar a namorada em missão ---------- */
 function l147MsPanel(){const pn=L141.el.querySelector(".l141-pan"),st=l144St(),g=L146.g;if(!g||!st.gf)return;const of=l144Offers();
  pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>📋 Mandar ${g.nm} em missão</b><button class="l141-b" data-m="fechar">✕</button></div>
- <p class="l146-gfs">Ela some por 2 dias do jogo, faz a missão por você e volta na porta da sua Casa com o prêmio. Enquanto isso, outra moça pode aparecer na Boate... cuidado com o ciúme 😈</p>
+ <p class="l146-gfs">Ela some por 2 dias do jogo, faz a missão por você e volta na porta da sua Casa com o prêmio. Enquanto isso, você pode conhecer outra moça pelo mapa... cuidado com o ciúme 😈</p>
  ${of.map(o=>`<div class="l144-mc"><h4>${L144_MT[o.ty][0]} ${L144_MT[o.ty][1]}</h4><p>${o.txt}</p><p class="l144-rw">💵 ${M(o.rw)} · ⭐ ${o.xp} XP</p><button class="l141-b l146-gfb2" data-m="gfms" data-k="${o.id}">💘 Mandar ${g.nm}</button></div>`).join("")||"<p>Sem missões agora.</p>"}</div>`;pn.hidden=false}
 function l147Send(id){const st=l144St(),g=L146.g;if(!g||!st.gf)return;const o=l144Offers().find(q=>q.id===id);if(!o)return;st.offers=st.offers.filter(q=>q.id!==id);
  st.gfAway=Object.assign({},st.gf,{o,until:(S.day||0)+2,back:0,rival:0});st.gf=null;st.gfT=0;l142Fx({k:"poof",x:g.x,y:g.y-20,life:.6});L146.g=null;l141Panel(false);
@@ -27401,7 +27405,7 @@ if(!L147_ACT.some(a=>a[0]==="terminar"))L147_ACT.push(["terminar","💔","Termin
  if(!L150.ask||Date.now()-L150.ask>5000){L150.ask=Date.now();l141Msg(`💔 Tem certeza? Toque em Terminar de novo para terminar com ${g.nm}.`,3500);return}
  L150.ask=0;l147RadClose();const nm=g.nm;g.say=l147Pick(["Tudo bem... adeus 💔","Você vai se arrepender!","Então é isso? Tchau."]);g.sayT=3;
  st.gf=null;st.gfT=Date.now()+2*86400000;setTimeout(()=>{if(L146.g===g){l142Fx({k:"poof",x:g.x,y:g.y-20,life:.7});L146.g=null}},1800);
- l141Msg(`💔 Você terminou com ${nm}. Uma nova pretendente pode aparecer na Boate em 2 dias.`,4000);try{log(`💔 Terminou o namoro com ${nm}.`)}catch(e){}try{save()}catch(e){}}}
+ l141Msg(`💔 Você terminou com ${nm}. Outras moças andam pelo mapa: converse com elas.`,4000);try{log(`💔 Terminou o namoro com ${nm}.`)}catch(e){}try{save()}catch(e){}}}
 /* ---------- táxi de Locais custa ₵1 ---------- */
 const L150_TAXI=1;
 function l150TaxiPay(k){let cc=0;try{cc=L82().cc}catch(e){}if(cc+1e-9<L150_TAXI){l141Msg(`💱 O táxi custa ₵${L150_TAXI} (CCoin). Você tem ₵${(+cc||0).toFixed(2)}.`,2600);return false}
@@ -30115,6 +30119,89 @@ try{L81_LOG.unshift(["Lote 171","19/12/2026","Fazendeiro na Zona Rural",`ZONA RU
 /* ===== Lote 172 · Mercado Ilegal: pichação "P.V" no lugar de "CV" (troca feita em lote164.js) ===== */
 try{L81_LOG.unshift(["Lote 172","19/12/2026","Pichação do Mercado Ilegal",`MAPA 2D · MORRO
 - A pichação na parede do Mercado Ilegal agora é "P.V" (antes era "CV").`])}catch(e){}
+
+/* ===== Lote 173 · Namoro com qualquer moça do mapa 2D (40% de dia, 35% à noite); ciúme entre a namorada antiga e a nova; fim da namorada da Boate ===== */
+const L173_N=16,L173_DIA=.40,L173_NOITE=.35;
+const L173_NM=["Larissa","Bianca","Jéssica","Camila","Bruna","Thaís","Vitória","Rafaela","Letícia","Duda","Amanda","Gabi","Isabela","Mariana","Júlia","Fernanda","Paula","Renata","Carol","Yasmin","Lívia","Manu","Natália","Sabrina"];
+const L173={w:[],near:null,duel:null,ui:"",built:0};
+/* a Boate não sorteia mais namorada */
+l146ClubRoll=function(){return false};
+/* fora das ruas: cada moça passeia dentro do quarteirão (calçadas e praças) */
+function l173Road(x,y){const m=18;return (x%L141_ST)<L141_RW+m||(y%L141_ST)<L141_RW+m}
+function l173Blk(x,y){return Math.floor(x/L141_ST)+":"+Math.floor(y/L141_ST)}
+function l173Free(x,y,blk){return x>60&&y>60&&x<L141_WX-60&&y<L141_WY-60&&!l173Road(x,y)&&(!blk||l173Blk(x,y)===blk)&&!l141Hit(x,y,14)}
+function l173Spot(nx,ny,rad){const bk=l173Blk(nx,ny);for(let t=0;t<40;t++){const a=Math.random()*Math.PI*2,d=Math.random()*rad,x=nx+Math.cos(a)*d,y=ny+Math.sin(a)*d;if(l173Free(x,y,bk))return{x,y}}return null}
+function l173Make(){const used=new Set(L173.w.map(w=>w.nm));const st=l144St();if(st.gf)used.add(st.gf.nm);const pool=L173_NM.filter(n=>!used.has(n));
+ const g=l146GfMake(null);g.nm=pool.length?pool[Math.floor(Math.random()*pool.length)]:g.nm;g.st="walk";g.no=0;g.tx=null;g.ty=null;g.wt=Math.random()*3;
+ for(let t=0;t<300;t++){const x=60+Math.random()*(L141_WX-120),y=60+Math.random()*(L141_WY-120);if(l173Free(x,y)){g.x=x;g.y=y;return g}}return null}
+function l173Fill(){while(L173.w.length<L173_N){const g=l173Make();if(!g)break;L173.w.push(g)}}
+function l173Day(){try{return !l141Night()}catch(e){return true}}
+function l173Chance(){return l173Day()?L173_DIA:L173_NOITE}
+/* ----- passeio aleatório ----- */
+function l173Walk(g,dt){g.t+=dt;g.sayT=Math.max(0,g.sayT-dt);g.fl=Math.max(0,g.fl-dt);g.mv=false;const P=L141.pl;
+ if(L173.near===g&&Math.hypot(P.x-g.x,P.y-g.y)<120){g.dir=l146Dir(P.x-g.x,P.y-g.y);return}
+ if(g.wt>0){g.wt-=dt;return}
+ if(g.tx==null){const s=l173Spot(g.x,g.y,520);if(!s){g.wt=1;return}g.tx=s.x;g.ty=s.y}
+ const ex=g.tx-g.x,ey=g.ty-g.y,el=Math.hypot(ex,ey);if(el<6){g.tx=null;g.wt=1+Math.random()*4;return}
+ const sp=62,vx=ex/el*Math.min(el,sp*dt),vy=ey/el*Math.min(el,sp*dt);let mv=0;if(!l141Hit(g.x+vx,g.y,12)){g.x+=vx;mv=1}if(!l141Hit(g.x,g.y+vy,12)){g.y+=vy;mv=1}
+ if(!mv){g.tx=null;g.wt=.5;return}g.mv=true;g.dir=l146Dir(ex,ey)}
+/* ----- conversa e pedido de namoro ----- */
+function l173Talk(g){if(!g||!L141.el)return;const st=l144St(),pn=L141.el.querySelector(".l141-pan");if(!pn)return;L173.near=g;const pc=Math.round(l173Chance()*100);
+ const cur=st.gf?`<p class="l170-warn">⚠️ Você já namora ${esc(st.gf.nm)}. Se ${esc(g.nm)} aceitar, as duas vão brigar até a morte: a ${esc(st.gf.nm)} tenta matar a ${esc(g.nm)} e a ${esc(g.nm)} tenta matar a ${esc(st.gf.nm)}. Quem sobreviver fica com você.</p>`:"";
+ const wait=g.no>Date.now()?`<p class="l170-warn">${esc(g.nm)} já te deu um fora. Tente de novo em ${l170Tm(g.no-Date.now())}.</p>`:"";
+ pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>💕 ${esc(g.nm)}</b><button class="l141-b" data-m="fechar">✕</button></div>
+ <p class="l146-gfp">"${["Oi! Tudo bem?","Oi, sumido... quer dizer, prazer!","Ei, você mora por aqui?","Oi! Tá passeando também?"][Math.floor(g.lk+g.nm.length)%4]}"</p>
+ <p class="l146-gfs">Peça ${esc(g.nm)} em namoro. Chance de ela aceitar: ${pc}% (${l173Day()?"de dia 40%":"à noite 35%"}). Se aceitar, ela passa a te seguir e te proteger nas brigas.</p>${cur}${wait}
+ <div class="l146-gfb"><button class="l141-b l141-y" data-m="l173pedir"${wait?" disabled":""}>💘 Pedir em namoro</button><button class="l141-b" data-m="l173oi">👋 Só conversar</button></div></div>`;pn.hidden=false}
+function l173Ask(){const g=L173.near;if(!g||L173.w.indexOf(g)<0)return;if(g.no>Date.now())return;l141Panel(false);const st=l144St();
+ if(Math.random()>=l173Chance()){g.no=Date.now()+3*60000;g.say=["Desculpa, não rola 😅","Tô bem sozinha, valeu!","Hmm... não. 🙄","Você não faz meu tipo 😬"][Math.floor(Math.random()*4)];g.sayT=2.8;g.tx=null;g.wt=0;
+  l141Msg(`💔 ${g.nm} não quis namorar. Tente outra moça (ou ela de novo em 3 min).`,2600);return}
+ L173.w.splice(L173.w.indexOf(g),1);L173.near=null;const mx=Math.round(120+(S.lv||1)*4);
+ if(st.gf&&L146.g&&!L146.g.hid&&L146.g.st==="follow"){l173DuelStart(g,mx);return}
+ st.gf={nm:g.nm,lk:g.lk,mx,hp:mx};st.gfT=0;const n=l146GfMake(st.gf);n.x=g.x;n.y=g.y;n.say="Sim! Agora você é meu! 💘";n.sayT=2.8;L146.g=n;
+ l141Msg(`💘 ${g.nm} aceitou! Agora ela te segue e te protege nas brigas.`,3500);try{log(`💘 Começou a namorar ${g.nm} no mapa.`)}catch(e){}try{save()}catch(e){}l173Fill()}
+/* ----- ciúme: a primeira tenta matar a segunda e a segunda tenta matar a primeira ----- */
+function l173DuelStart(g,mx){const st=l144St(),a=L146.g;g.st="duel";g.hp=mx;g.mx=mx;g.cd=.6;g.say="Sim! Mas e ela?? 😡";g.sayT=2.6;a.cd=1.1;a.say=`Quem é essa, ${S.name||"amor"}?! 😡`;a.sayT=2.6;
+ L173.duel={a,b:g,t:0};l141Msg(`😡 ${g.nm} aceitou, mas ${st.gf.nm} viu tudo! A ${st.gf.nm} quer matar a ${g.nm} e a ${g.nm} quer matar a ${st.gf.nm}.`,4200);try{log(`😡 ${st.gf.nm} e ${g.nm} brigaram por você no mapa.`)}catch(e){}}
+function l173DuelStep(dt){const D=L173.duel,st=l144St();if(!D)return;const a=D.a,b=D.b;if(!st.gf||L146.g!==a){L173.duel=null;if(b.hp>0){b.st="follow";st.gf={nm:b.nm,lk:b.lk,mx:b.mx,hp:b.hp};const n=l146GfMake(st.gf);n.x=b.x;n.y=b.y;L146.g=n;try{save()}catch(e){}}return}
+ D.t+=dt;for(const g of [a,b]){g.t+=dt;g.sayT=Math.max(0,g.sayT-dt);g.fl=Math.max(0,g.fl-dt);g.cd=Math.max(0,g.cd-dt);g.mv=false}
+ const go=(g,tx,ty,sp)=>{const ex=tx-g.x,ey=ty-g.y,el=Math.hypot(ex,ey);if(el<3)return;const vx=ex/el*Math.min(el,sp*dt),vy=ey/el*Math.min(el,sp*dt);if(!l141Hit(g.x+vx,g.y,12))g.x+=vx;if(!l141Hit(g.x,g.y+vy,12))g.y+=vy;g.mv=true;g.dir=l146Dir(ex,ey)};
+ const d=Math.hypot(a.x-b.x,a.y-b.y);if(d>900){b.x=a.x+200;b.y=a.y;if(l141Hit(b.x,b.y,12)){b.x=a.x;b.y=a.y+40}}
+ const fire=(s,o,hit)=>{if(s.cd>0)return;s.cd=.9;if(Math.random()<.7){const dmg=Math.round(12+(S.lv||1)*.5);hit(dmg);o.fl=.15;l145Shot(s.x,s.y,o.x,o.y,["-"+dmg,"#ff8ad8"])}else l145Shot(s.x,s.y,o.x+(Math.random()-.5)*60,o.y,null);try{l142Snd(0)}catch(e){}
+  if(s.sayT<=0&&Math.random()<.35){s.say=["Ele é MEU!","Sai daqui, sua falsa!","Vai se arrepender!","Ninguém tira ele de mim!","Some da minha frente!"][Math.floor(Math.random()*5)];s.sayT=1.8}};
+ for(const [s,o] of [[a,b],[b,a]]){if(d>240)go(s,o.x,o.y,170);else s.dir=l146Dir(o.x-s.x,o.y-s.y);if(d<330)fire(s,o,s===a?(dm=>{b.hp-=dm}):(dm=>{st.gf.hp-=dm}))}
+ if(b.hp<=0){l142Fx({k:"poof",x:b.x,y:b.y-20,life:.8});L173.duel=null;a.say="Ninguém tira você de mim 😘";a.sayT=3;
+  l141Msg(`💔 ${b.nm} caiu na briga. ${st.gf.nm} continua sendo sua namorada.`,4200);try{log(`💔 ${b.nm} morreu na briga com ${st.gf.nm}.`)}catch(e){}try{save()}catch(e){}l173Fill();return}
+ if(st.gf.hp<=0){l142Fx({k:"poof",x:a.x,y:a.y-20,life:.8});const old=st.gf.nm;st.gf={nm:b.nm,lk:b.lk,mx:b.mx,hp:Math.max(1,b.hp)};st.gfT=0;const n=l146GfMake(st.gf);n.x=b.x;n.y=b.y;n.say="Agora você é só meu 💘";n.sayT=3;L146.g=n;L173.duel=null;
+  l141Msg(`💔 ${old} caiu na briga. ${b.nm} agora é sua namorada.`,4200);try{log(`💔 ${old} morreu na briga com ${b.nm}, a nova namorada.`)}catch(e){}try{save()}catch(e){}l173Fill()}}
+{const _g=l146GfStep;l146GfStep=function(dt){if(L173.duel){try{l173DuelStep(dt)}catch(e){console.error("[L173 duel]",e);L173.duel=null}return}return _g.apply(this,arguments)}}
+/* ----- passo, E, botões e desenho ----- */
+{const _s=l141Step;l141Step=function(dt){_s.apply(this,arguments);try{if(!L141.on||!L141.el)return;if(!L173.built){L173.built=1;l173Fill()}
+ const P=L141.pl,st=l144St(),inV=!!(st.car&&st.drv)||L146.ride;let nb=null,bd=95;for(const g of L173.w){l173Walk(g,dt);if(inV)continue;const d=Math.hypot(g.x-P.x,g.y-P.y);if(d<bd){bd=d;nb=g}}
+ const pn=L141.el.querySelector(".l141-pan");if(!(pn&&!pn.hidden&&pn.querySelector('[data-m="l173pedir"]')))L173.near=L173.duel?null:nb;l173Ui()}catch(e){console.error("[L173]",e)}}}
+{const _e=L141.onE;L141.onE=function(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!(pn&&!pn.hidden)&&L173.near&&!L141.near){const g=L146.g,P=L141.pl;if(!(g&&!g.hid&&Math.hypot(g.x-P.x,g.y-P.y)<Math.hypot(L173.near.x-P.x,L173.near.y-P.y))){l173Talk(L173.near);return true}}return _e?_e.apply(this,arguments):false}}
+function l173Ui(){const el=L141.el,bar=el&&el.querySelector(".l173-act");if(!bar)return;const g=L173.near,kb=L141.touch?"":" <kbd>E</kbd>";
+ const h=L173.duel?`<span class="l146-chip l146-gfc">😡 ${esc(L173.duel.b.nm)} x ${esc(l144St().gf?l144St().gf.nm:"")} · briga por você!</span>`:g&&!L141.near?`<button class="l141-b l146-gfb2" data-m="l173falar">💕 Falar com ${esc(g.nm)}${kb}</button>`:"";
+ if(L173.ui!==h){L173.ui=h;bar.innerHTML=h;bar.hidden=!h}}
+{const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);el.insertAdjacentHTML("beforeend",`<div class="l173-act" hidden></div>`);L173.ui="";L173.near=null;if(L173.duel){L173.duel=null}}}
+{const _c=l141Click;l141Click=function(e){const b=e&&e.target&&e.target.closest&&e.target.closest("[data-m]");if(b){const m=b.dataset.m;
+  if(m==="l173falar"){e.stopPropagation();l173Talk(L173.near);return}if(m==="l173pedir"){e.stopPropagation();l173Ask();return}
+  if(m==="l173oi"){e.stopPropagation();const g=L173.near;l141Panel(false);if(g){g.say=["Foi bom conversar! 😊","Até mais! 👋","Hehe, você é engraçado 😄","Passa aqui mais vezes!"][Math.floor(Math.random()*4)];g.sayT=2.6}return}}
+ return _c.apply(this,arguments)}}
+{const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h(c,O,vis,t);try{for(const g of L173.w)if(vis(g.x-30,g.y-90,60,100))O.push({y:g.y,f:()=>l146DrawGf(c,g)});const D=L173.duel;if(D&&vis(D.b.x-30,D.b.y-90,60,100))O.push({y:D.b.y,f:()=>l146DrawGf(c,D.b)})}catch(e){}}}
+{const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);try{const fs=Math.max(12,10/z),P=L141.pl;
+ const bub=(x,y,s)=>{c.font=`700 ${fs}px system-ui,sans-serif`;c.textAlign="center";const tw=c.measureText(s).width+16;c.fillStyle="#fffffff0";l141RR(c,x-tw/2,y-fs*1.6,tw,fs*1.5,8);c.fill();c.fillStyle="#111";c.fillText(s,x,y-fs*.45)};
+ const lab=(g,tx,col)=>{c.font=`800 ${fs}px system-ui,sans-serif`;c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle=col;const ly=g.y-82;c.strokeText(tx,g.x,ly);c.fillText(tx,g.x,ly);return ly};
+ for(const g of L173.w){if(!vis(g.x-80,g.y-120,160,130))continue;const nearP=Math.hypot(g.x-P.x,g.y-P.y)<300;if(nearP||g.sayT>0){const ly=lab(g,`💕 ${g.nm}`,"#ffc2e6");if(g.sayT>0)bub(g.x,ly-14,g.say)}}
+ const D=L173.duel,st=l144St();if(D&&st.gf){for(const [g,hp,mx,nm] of [[D.b,D.b.hp,D.b.mx,`😡 ${D.b.nm} · nova`],[D.a,st.gf.hp,st.gf.mx,null]]){if(!vis(g.x-80,g.y-130,160,140))continue;let ly=g.y-82;if(nm)ly=lab(g,nm,"#ff8ad8");
+   if(nm){const w=56;c.fillStyle="#000a";c.fillRect(g.x-w/2,ly+4,w,7);c.fillStyle="#ff4d8d";c.fillRect(g.x-w/2+1,ly+5,(w-2)*Math.max(0,hp/mx),5)}if(nm&&g.sayT>0)bub(g.x,ly-14,g.say)}}}catch(e){}}}
+{const _mm=l141Mini;l141Mini=function(cv,big){_mm.apply(this,arguments);try{if(!cv||(typeof l170Rural==="function"&&l170Rural()&&!big))return;const c=cv.getContext("2d"),s=cv.width/L141_WS;c.fillStyle="#ffc2e6";for(const g of L173.w)c.fillRect(g.x*s-1.5,g.y*s-1.5,3,3)}catch(e){}}}
+try{L81_LOG.unshift(["Lote 173","19/12/2026","Namoro com as moças do mapa",`MAPA 2D · NAMORO
+- Agora andam moças pelo mapa inteiro, passeando sem rumo. Chegue perto de qualquer uma e toque em Falar (no PC, E).
+- Peça em namoro: ela aceita com 40% de chance de dia e 35% à noite. Se recusar, tente outra (ou a mesma de novo em 3 minutos).
+- Se aceitar, ela passa a te seguir e te proteger nas brigas (menu da namorada, missões e lanchonete continuam iguais).
+- Se você já tem namorada e outra aceita, dá briga: a primeira tenta matar a segunda e a segunda tenta matar a primeira. Quem sobreviver fica com você.
+- A namorada da Boate foi removida: as moças agora estão pelo mapa todo.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
