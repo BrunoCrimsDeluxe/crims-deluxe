@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v165</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v166</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -5215,8 +5215,8 @@ body.l118-on{overflow:hidden}
 .tr-vira{display:flex;flex-direction:column;align-items:center;gap:3px;--cw:min(15vw,66px)}.tr-vira .l118-cd{--cw:min(15vw,66px);transform:rotate(-8deg)}
 .tr-vira small{font-size:10px;letter-spacing:.1em;opacity:.8}.tr-vira em{font-style:normal;font-size:11px;background:#0007;border-radius:7px;padding:1px 6px}.tr-vira em b{color:#ffd23c}
 .tr-play{display:flex;flex-direction:column;align-items:center;gap:6px}
-.tr-slot{min-height:calc(var(--cw)*1.4*.8);display:flex;align-items:center;justify-content:center}
-.tr-slot .l118-cd{--cw:calc(var(--cw)*.8)}
+.tr-slot{--tw:calc(var(--cw)*.8);min-height:calc(var(--cw)*1.4*.8);display:flex;align-items:center;justify-content:center}
+.tr-slot .l118-cd{--cw:var(--tw)}
 .tr-slot .l118-cd.in{animation:trin .25s ease-out}.tr-slot.op .l118-cd.in{animation-name:trin2}
 .tr-slot .l118-cd.win{box-shadow:0 0 0 3px #ffd23c,0 0 18px #ffd23c}
 @keyframes trin{from{transform:translateY(60px) scale(.8);opacity:.3}}@keyframes trin2{from{transform:translateY(-60px) scale(.8);opacity:.3}}
@@ -29670,6 +29670,8 @@ function l164WT(r){if(r.ty==="cop")return L145_COP;return L142_T[r.ty]||L142_T.a
 try{L81_LOG.unshift(["Lote 165","19/12/2026","Chat do mapa no canto inferior direito",`MAPA 2D
 - A janela do chat agora fica no canto inferior direito. O mapa continua visível e você pode andar com o chat aberto.
 - O botão 💬 Chat abre e fecha a janela.`])}catch(e){}
+try{L81_LOG.unshift(["Lote 166","19/12/2026","Truco: carta jogada aparece na mesa",`CASSINO
+- Truco: a carta que você e o computador jogam agora aparece no meio da mesa (antes ficava com tamanho zero e sumia). Vale também para o Truco ao vivo da Copa.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
