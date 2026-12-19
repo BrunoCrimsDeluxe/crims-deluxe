@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v170</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v171</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6464,6 +6464,17 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l170-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.l170-st>div{padding:6px;border-radius:9px;background:#ffffff0c;text-align:center}.l170-st small{display:block;font-size:10.5px;opacity:.65}.l170-st b{font-size:13px}
 .l170-mk{background:linear-gradient(160deg,#1d2a16,#12180d)!important;border:1px solid #7fa55566}
 @media (max-width:600px){.l170-st{grid-template-columns:repeat(2,1fr)}}
+.l171-card{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#3a2a12,#5a4220);border:1px solid #e6c45a66;border-radius:12px;padding:10px;margin:6px 0 8px}
+.l171-card.on{background:linear-gradient(135deg,#1f3a1b,#2e5a26);border-color:#7fc35a88}
+.l171-av{font-size:38px;line-height:1}
+.l171-tx{flex:1;display:flex;flex-direction:column;gap:5px}
+.l171-tx b{font-size:15px}.l171-tx small{opacity:.85;font-size:12px;line-height:1.3}
+.l171-tx .l141-b{align-self:flex-start}
+.l171-sd{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.l171-sd .l141-b{font-size:12px;padding:5px 8px}
+.l171-log{display:flex;flex-direction:column;gap:2px;background:#0003;border-radius:8px;padding:6px 8px;margin-bottom:8px}
+.l171-log small{font-size:11.5px;opacity:.9}
+.l171-note{background:#2e5a2655;border:1px solid #7fc35a66;border-radius:8px;padding:6px 8px;font-size:12.5px;margin:6px 0}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30013,6 +30024,93 @@ try{L81_LOG.unshift(["Lote 170","19/12/2026","Zona Rural com fazenda e Mercado R
 - Mercado Rural: compre sementes e adubo e deposite a colheita (preço muda a cada hora). Nível da fazenda libera mais lotes e melhora o preço.
 - Ponto de ônibus na Zona Rural e na entrada da cidade, e Zona Rural nos Locais da cidade.`])}catch(e){}
 {const _d=l141DistAt;l141DistAt=function(x,y){if(x>L141_WX-20){if(x<L170_ZX)return "Estrada da Floresta";if(y<L170_RY0)return x<L170_ZX+L141_ST?"Zona Rural · Mercado":"Zona Rural · Lavouras";return y>L170_RY1?"Zona Rural · Pasto":"Zona Rural"}return _d.apply(this,arguments)}}
+
+/* ===== Lote 171 · Zona Rural: NPC Fazendeiro (planta, rega, aduba e colhe sozinho; colheita vai para o estoque do Mercado) ===== */
+const L171_PRECO=250000;
+function L171S(){const s=S.l171||(S.l171={});s.on=s.on||0;s.since=s.since||0;s.pref=s.pref||"auto";s.col=s.col||0;s.un=s.un||0;s.log=s.log||[];if(s.pause==null)s.pause=0;return s}
+const L171={busy:0,ldT:0,loaded:0,fx:0,fy:0,tgt:null,lt:0,act:"",actT:0};
+/* marca quando os lotes do servidor chegaram (o Fazendeiro só mexe depois de ler os lotes) */
+{const _l=l170Load;l170Load=async function(){const ok=!!l170Me()&&!L170.busy;const r=await _l.apply(this,arguments);if(ok)L171.loaded=Date.now();return r}}
+function l171Seed(){const S_=L170S(),F=L171S();if(F.pref!=="auto"&&(S_.sd[F.pref]||0)>0)return F.pref;
+ const has=L170_CROPS.filter(c=>(S_.sd[c[0]]||0)>0).sort((a,b)=>b[5]*b[6]-a[5]*a[6]);return has.length?has[0][0]:null}
+function l171Log(tx){const F=L171S();F.log.unshift([Date.now(),tx]);if(F.log.length>8)F.log.length=8}
+/* o trabalho num lote, inclusive o que ficou para trás enquanto o jogo estava fechado */
+function l171Work(i,p,now){const S_=L170S(),F=L171S();let d=Object.assign({},p.d||{}),ch=0,done=[];let cur=d.h?Math.max(d.h,F.since):now;
+ for(let it=0;it<40;it++){
+  if(!d.c){const id=l171Seed();if(!id)break;const c=l170C(id);S_.sd[id]--;const t0=Math.min(now,cur);d={a:1,n:1,c:id,t:t0,w1:t0};if(S_.ad>0){S_.ad--;d.f=1}ch=1;done.push(`${c[2]} plantou e regou ${c[1]}${d.f?" com adubo":""}`);continue}
+  if(!d.w1){d.w1=Math.min(now,Math.max(d.t||now,F.since));ch=1;done.push("💧 regou")}
+  if(!d.f&&S_.ad>0){const g0=l170Grow(d,now);if(g0.st==="seca"||g0.st==="cresce"){S_.ad--;d.f=1;ch=1;done.push("🧪 adubou")}}
+  const T=l170T(d),h=T/2,g=l170Grow(d,now);
+  if(g.st==="seca"){d.w2=Math.min(now,Math.max(d.w1+h,F.since));ch=1;done.push("💧 regou de novo");continue}
+  if(g.st==="madura"||g.st==="murcha"){const c=l170C(d.c),s2=Math.max(d.w2||0,d.w1+h),ripe=s2+h;
+   if(c&&(g.st==="madura"||ripe>=F.since)){S_.inv[c[0]]=(S_.inv[c[0]]||0)+c[5];S_.xp+=c[5]*c[7];F.col++;F.un+=c[5];done.push(`🧺 colheu ${c[5]} ${c[1]} → estoque do Mercado`);cur=Math.min(now,Math.max(ripe,F.since))}
+   else{done.push("🧹 limpou a terra murcha");cur=now}
+   d={a:1,n:1,h:cur};ch=1;continue}
+  break}
+ if(ch&&!d.n)d.n=1;return{ch,d,done}}
+async function l171Tick(){if(L171.busy||typeof S==="undefined"||!S)return;const F=L171S();if(!F.on||F.pause)return;const me=l170Me();
+ if(me&&(!L171.loaded||Date.now()-L171.loaded>60000)){if(Date.now()-L171.ldT>15000){L171.ldT=Date.now();try{await l170Load()}catch(e){}}if(!L171.loaded)return}
+ L171.busy=1;try{const now=Date.now(),lv0=l170Lv();let any=0;
+  for(let i=0;i<L170_N;i++){const p=l170Get(i);if(!l170Mine(p))continue;if(p.pend&&now-p.pend<6000)continue;const r=l171Work(i,p,now);if(!r.ch)continue;any=1;
+   await l170Save(i,r.d);L171.tgt=i;for(const tx of r.done)l171Log(`Lote ${i+1}: ${tx}`);
+   const last=r.done[r.done.length-1]||"";L171.act=last;L171.actT=now;
+   if(/colheu/.test(last)&&L141.el&&!L141.el.hidden&&l170Rural())try{l141Msg(`👨‍🌾 Fazendeiro: ${last}`,2200)}catch(e){}}
+  if(any){if(l170Lv()>lv0)try{log(`🚜 O Fazendeiro subiu a fazenda para o nível ${l170Lv()}!`)}catch(e){}try{save()}catch(e){}
+   try{const pn=l170Pan();if(pn&&!pn.hidden&&L170.open==="mk")l170MkPanel();else if(pn&&!pn.hidden&&L170.open!=null)l170PlotPanel(L170.open,true)}catch(e){}}}
+ catch(e){console.error("L171",e)}finally{L171.busy=0}}
+setInterval(()=>{l171Tick()},4000);
+/* ----- contratar ----- */
+function l171Hire(){const F=L171S();if(F.on)return;if(!pay(L171_PRECO)){try{l141Msg(`💸 Faltam ${M(L171_PRECO-(S.money||0))} para contratar o Fazendeiro.`,2200)}catch(e){}return}
+ F.on=1;F.since=Date.now();F.pause=0;l171Log("Contratado! Começou a trabalhar nos seus lotes.");try{log(`👨‍🌾 Contratou o Fazendeiro por ${M(L171_PRECO)}.`)}catch(e){}
+ try{l141Msg("👨‍🌾 Fazendeiro contratado! Ele cuida dos seus lotes sozinho.",2600)}catch(e){}try{save()}catch(e){}l170MkPanel("fazenda");setTimeout(l171Tick,300)}
+function l171Card(){const F=L171S(),S_=L170S();
+ if(!F.on)return `<div class="l171-card"><div class="l171-av">👨‍🌾</div><div class="l171-tx"><b>Fazendeiro</b><small>Planta, rega, coloca adubo (se você tiver no estoque) e colhe sozinho nos seus lotes. A colheita vai direto para o estoque do Mercado, na aba Vender.</small>
+  <button class="l141-b l141-y" data-m="l171hire"${(S.money||0)>=L171_PRECO?"":" disabled"}>👨‍🌾 Contratar · ${M(L171_PRECO)}</button></div></div>`;
+ const seeds=L170_CROPS.reduce((a,c)=>a+(S_.sd[c[0]]||0),0);
+ const opts=[["auto","⭐ Automático"]].concat(L170_CROPS.map(c=>[c[0],`${c[2]} ${c[1]}`])).map(o=>`<button class="l141-b${F.pref===o[0]?" l141-y":""}" data-m="l171pref" data-k="${o[0]}">${o[1]}${o[0]!=="auto"?` <small>(${S_.sd[o[0]]||0})</small>`:""}</button>`).join("");
+ const warn=F.pause?`<p class="l170-warn">⏸ O Fazendeiro está de folga. Toque em Voltar ao trabalho.</p>`:!l170MyCount()?`<p class="l170-warn">Ele trabalha nos lotes que são seus. Ande até um lote livre e toque em "Pegar este lote".</p>`:!seeds?`<p class="l170-warn">Sem sementes no estoque: compre na aba 🌱 Sementes para ele plantar.</p>`:"";
+ return `<div class="l171-card on"><div class="l171-av">👨‍🌾</div><div class="l171-tx"><b>Fazendeiro ${F.pause?"· de folga":"· trabalhando"}</b><small>${F.col} colheitas · ${F.un} unidades para o Mercado · adubo no estoque: ${S_.ad}</small>
+  <button class="l141-b" data-m="l171pause">${F.pause?"▶ Voltar ao trabalho":"⏸ Dar folga"}</button></div></div>${warn}
+  <p class="l146-gfs">Semente que ele planta (Automático = a mais valiosa que você tiver; se acabar a escolhida, ele usa outra):</p><div class="l171-sd">${opts}</div>
+  ${F.log.length?`<div class="l171-log">${F.log.slice(0,5).map(x=>`<small>${new Date(x[0]).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} · ${esc(x[1])}</small>`).join("")}</div>`:""}`}
+{const _mk=l170MkPanel;l170MkPanel=function(tab){_mk.apply(this,arguments);try{if((L170.mtab||"vender")!=="fazenda")return;const b=l170Pan()&&l170Pan().querySelector(".l170-body");if(b)b.insertAdjacentHTML("afterbegin",l171Card())}catch(e){console.error("L171 card",e)}}}
+/* lote cuidado pelo Fazendeiro */
+{const _pp=l170PlotPanel;l170PlotPanel=function(i,refresh){_pp.apply(this,arguments);try{const pn=l170Pan(),p=l170Get(i);if(!pn||pn.hidden||!pn.querySelector(".l170-p"))return;
+ if(l170Mine(p)&&L171S().on&&!L171S().pause){const a=pn.querySelector(".l170-acts");if(a)a.insertAdjacentHTML("beforebegin",`<p class="l171-note">👨‍🌾 O seu Fazendeiro cuida deste lote: planta, rega, aduba e colhe sozinho.</p>`)}
+ else if(p&&!l170Mine(p)&&p.d&&p.d.n){const a=pn.querySelector(".l170-acts");if(a)a.insertAdjacentHTML("beforebegin",`<p class="l171-note">👨‍🌾 Este lote tem um Fazendeiro trabalhando.</p>`)}}catch(e){}}}
+{const _c=l141Click;l141Click=function(e){const b=e&&e.target&&e.target.closest&&e.target.closest("[data-m]");if(b){const m=b.dataset.m,k=b.dataset.k||"";
+  if(m==="l171hire"){e.stopPropagation();l171Hire();return}
+  if(m==="l171pref"){e.stopPropagation();L171S().pref=k;try{save()}catch(x){}l170MkPanel("fazenda");setTimeout(l171Tick,200);return}
+  if(m==="l171pause"){e.stopPropagation();const F=L171S();F.pause=F.pause?0:1;l171Log(F.pause?"Folga.":"Voltou ao trabalho.");try{save()}catch(x){}l170MkPanel("fazenda");if(!F.pause)setTimeout(l171Tick,200);return}}
+ return _c.apply(this,arguments)}}
+/* ----- o Fazendeiro andando pela fazenda ----- */
+function l171Home(){return{x:L170_BARN.x+L170_BARN.w/2,y:L170_BARN.y+L170_BARN.d+40}}
+function l171Target(){if(L171.tgt!=null){const R=l170Plot(L171.tgt);return{x:R.x+R.w/2,y:R.y+R.h+18}}
+ for(let i=0;i<L170_N;i++)if(l170Mine(l170Get(i))){const R=l170Plot(i);return{x:R.x+R.w/2,y:R.y+R.h+18}}return l171Home()}
+function l171Draw(c,x,y,t,walk){const sw=walk?Math.sin(t*9)*5:0;c.save();c.translate(x,y);
+ c.fillStyle="#00000035";c.beginPath();c.ellipse(0,4,16,6,0,0,7);c.fill();
+ c.fillStyle="#3b3f6b";c.fillRect(-8,-22,6,22+(walk?sw*.4:0));c.fillRect(2,-22,6,22-(walk?sw*.4:0));
+ c.fillStyle="#4a2a12";c.fillRect(-9,-2,8,5);c.fillRect(1,-2,8,5);
+ c.fillStyle="#c0392b";c.fillRect(-11,-46,22,26);c.fillStyle="#3d5a99";c.fillRect(-9,-38,18,18);c.fillRect(-9,-46,3,10);c.fillRect(6,-46,3,10);
+ c.fillStyle="#d9a77a";c.fillRect(-16,-44+sw*.3,5,18);c.fillRect(11,-44-sw*.3,5,18);
+ /* enxada */
+ c.strokeStyle="#7a5a32";c.lineWidth=3;c.beginPath();c.moveTo(15,-30-sw*.3);c.lineTo(22,-62-sw*.3);c.stroke();c.fillStyle="#9aa0a6";c.fillRect(17,-66-sw*.3,12,5);
+ c.fillStyle="#e0b48a";c.beginPath();c.arc(0,-55,9,0,7);c.fill();c.fillStyle="#222";c.fillRect(-4,-57,2,2);c.fillRect(2,-57,2,2);
+ /* chapéu de palha */
+ c.fillStyle="#e6c45a";c.beginPath();c.ellipse(0,-62,18,5,0,0,7);c.fill();c.fillStyle="#d4ae45";c.fillRect(-9,-72,18,10);c.fillStyle="#8a5a2b";c.fillRect(-9,-65,18,3);
+ c.fillStyle="#000a";c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.fillStyle="#fff";c.strokeStyle="#000";c.lineWidth=3;c.strokeText("Fazendeiro",0,-80);c.fillText("Fazendeiro",0,-80);
+ c.restore()}
+{const _o=L141.hookO;L141.hookO=function(c,O,vis,t){if(_o)_o(c,O,vis,t);try{const F=L171S();if(!F.on)return;
+ if(!L171.fx){const h=l171Home();L171.fx=h.x;L171.fy=h.y}const T=F.pause?l171Home():l171Target(),dt=Math.min(.1,Math.max(0,t-(L171.lt||t)));L171.lt=t;
+ const dx=T.x-L171.fx,dy=T.y-L171.fy,dd=Math.hypot(dx,dy),sp=Math.min(dd,240*dt);if(dd>2000){L171.fx=T.x;L171.fy=T.y}else if(dd>1){L171.fx+=dx/dd*sp;L171.fy+=dy/dd*sp}
+ const x=L171.fx,y=L171.fy,walk=dd>4;if(vis(x-40,y-100,80,110))O.push({y,f:()=>{l171Draw(c,x,y,t,walk);if(!walk&&Date.now()-L171.actT<4000&&L171.act){c.font="20px system-ui";c.textAlign="center";c.fillText(L171.act.split(" ")[0],x,y-96+Math.sin(t*4)*3)}}})}catch(e){}}}
+try{L81_LOG.unshift(["Lote 171","19/12/2026","Fazendeiro na Zona Rural",`ZONA RURAL · FAZENDEIRO
+- Novo: contrate o Fazendeiro por R$ 250 mil no Mercado Rural, aba Minha fazenda.
+- Ele planta, rega, coloca adubo (se você tiver adubo no estoque) e colhe sozinho, em todos os lotes que são seus.
+- A colheita do Fazendeiro vai direto para o estoque do Mercado Rural, na aba Vender.
+- Você escolhe a semente que ele planta, ou deixa no Automático (a mais valiosa que você tiver). Dá para dar folga e chamar de volta.
+- Com o jogo fechado ele também trabalha: quando você volta, ele faz o que ficou para trás (enquanto houver sementes).
+- O Fazendeiro aparece andando pela fazenda, de chapéu de palha.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
