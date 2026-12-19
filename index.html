@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v162</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v163</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6316,6 +6316,72 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l162-sw{display:block;width:26px;height:26px;border-radius:7px;border:1px solid #ffffff55}
 .l162-cv{display:block;margin:6px auto 0;max-width:100%;background:#3a3d42;border-radius:10px}
 .l162-gwh{border-left:3px solid #ffd34d;padding-left:8px}
+/* ===== Lote 163 ===== */
+/* Arena */
+.l163-ar{max-width:1240px}
+.l163-me{display:flex;align-items:center;gap:12px;margin:10px 0 12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#2a2140,#171225);border:1px solid #ffffff14}
+.l163-me img{width:56px;height:74px;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}
+.l163-me b{display:block;font-size:15px}
+.l163-me small{display:block;color:#b8b0d0;font-size:12px;line-height:1.35}
+.l163-me em{font-style:normal;color:#ffd34d;font-weight:800}
+.l163-foes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){.l163-foes{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.l163-foes{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media (min-width:1400px){.l163-foes{grid-template-columns:repeat(6,1fr)}}
+.l163-foe{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#1a1528;border:1px solid #ffffff14;box-shadow:0 6px 16px #0006;transition:transform .15s}
+.l163-foe:hover{transform:translateY(-2px)}
+.l163-foe.top{border-color:#ffd34d88;box-shadow:0 0 0 1px #ffd34d55,0 8px 20px #0008}
+.l163-st{position:relative;height:150px;background:radial-gradient(ellipse at 50% 92%,#ffffff22 0 22%,#0000 23%),radial-gradient(circle at 50% 35%,#4a3a6a,#151020 72%)}
+.l163-foe.bad .l163-st{background:radial-gradient(ellipse at 50% 92%,#ffffff22 0 22%,#0000 23%),radial-gradient(circle at 50% 35%,#6a2a34,#1a0e14 72%)}
+.l163-foe.ok .l163-st{background:radial-gradient(ellipse at 50% 92%,#ffffff22 0 22%,#0000 23%),radial-gradient(circle at 50% 35%,#2a5a46,#0e1a14 72%)}
+.l163-st img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:146px;width:auto;filter:drop-shadow(0 6px 8px #000a)}
+@media (min-width:1000px){.l163-st{height:190px}.l163-st img{height:186px}}
+.l163-lv{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:99px;background:#000a;font-size:11px;font-weight:800}
+.l163-cr{position:absolute;right:8px;top:8px;padding:2px 8px;border-radius:99px;background:#ffd34d;color:#2a1d00;font-size:11px;font-weight:800}
+.l163-df{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#b8862e;color:#fff}
+.l163-foe.bad .l163-df{background:#c0392b}.l163-foe.ok .l163-df{background:#1f9a5a}
+.l163-in{display:flex;flex-direction:column;gap:3px;padding:8px 10px 10px}
+.l163-in b{font-size:15px}
+.l163-in small{color:#b8b0d0;font-size:12px}
+.l163-in em{font-style:normal;color:#fff;font-weight:800}
+.l163-rw{color:#ffd88a!important;font-weight:700}
+.l163-pw{height:6px;border-radius:9px;background:#2fbf71;overflow:hidden;margin:3px 0 1px}
+.l163-pw i{display:block;height:100%;background:#e0503c}
+.l163-in .hc-b{margin-top:6px;width:100%;justify-content:center}
+
+/* Personalizar */
+.l163-vis{display:grid;grid-template-columns:38% 1fr;gap:10px;align-items:start;max-width:1100px}
+@media (min-width:1000px){.l163-vis{grid-template-columns:380px 1fr;gap:20px}}
+.l163-l{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border-radius:18px;background:linear-gradient(180deg,#221a36,#130f1f);border:1px solid #ffffff14;z-index:2}
+.l163-stg{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 94%,#ffffff26 0 20%,#0000 21%),radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--au) 35%,#1a1430),#0d0a16 75%)}
+.l163-fr{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);height:96%;width:auto;filter:drop-shadow(0 8px 10px #000b)}
+.l163-po{position:absolute;right:6px;top:6px;width:30%;max-width:84px;aspect-ratio:1;border-radius:10px;background:#0008;border:1px solid #ffffff22}
+.l163-nm{font-size:16px;min-height:20px;text-align:center;word-break:break-word}
+.l163-cost{color:#b8b0d0;font-size:12px;text-align:center;line-height:1.35}
+.l163-cost b{color:#7dff9a}
+.l163-btns{display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+@media (min-width:1000px){.l163-btns{grid-template-columns:1fr 1fr}.l163-btns .hc-go{grid-column:1/-1}}
+.l163-btns .hc-b{width:100%;justify-content:center;font-size:13px}
+.l163-r{display:flex;flex-direction:column;gap:8px;min-width:0}
+.l163-sec{padding:8px 10px 10px;border-radius:14px;background:#1a1528;border:1px solid #ffffff12}
+.l163-sec h4{margin:0 0 6px;font-size:14px;color:#f3c86a}
+.l163-sub{margin-top:4px}
+.l163-sub small,.l163-note{display:block;color:#a8a0c0;font-size:11px;margin:2px 0}
+.l163-in-nm{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid #ffffff33;background:#0b1220;color:#fff}
+.l163-ch{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.l163-ch .hc-b{font-size:12px;padding:6px 9px}
+.l163-ch .hc-b.on{outline:2px solid #ffd34d;background:#3a2f10}
+.l163-sw{display:flex;flex-wrap:wrap;gap:5px}
+.l163-c{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0;box-shadow:inset 0 -4px 6px #0004}
+.l163-c.on{border-color:#ffd34d;box-shadow:0 0 0 2px #ffd34d88;transform:scale(1.12)}
+@media (min-width:1000px){.l163-c{width:34px;height:34px;border-width:3px}.l163-sw{gap:7px}.l163-sec{padding:12px 14px}.l163-sec h4{font-size:15px}.l163-ch .hc-b{font-size:13px;padding:7px 12px}}
+
+/* Comprar 1 / 10 / máximo */
+.l163-bk{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.l163-bk button{width:auto!important;flex:1 1 0!important;flex:1 1 auto;min-width:0;padding:5px 8px;font-size:11.5px;line-height:1.2}
+.l163-foe .l163-in b{color:#fff!important}
+.l163-ch .hc-b.on{color:#ffe08a!important}
+.l34-nb>.l163-bk{margin:6px 0 2px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -25786,7 +25852,7 @@ function l141Step(dt){const P=L141.pl,K=L141.keys;L141.t+=dt;
  let ix=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0),iy=(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0);
  if(L141.joy){ix+=L141.joy.x;iy+=L141.joy.y}
  let m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m;m=1}
- const sp=(K.shift?330:220)*(L141.joy?(m>.85?1.35:1):1);
+ const sp=(K.shift?430:150)*(L141.joy?(m>.85?2.1:1):1); /* Lote 163: andar mais devagar, correr mais rápido */
  P.mv=m>.12;if(P.mv){const vx=ix*sp*dt,vy=iy*sp*dt;if(!l141Hit(P.x+vx,P.y,13))P.x+=vx;if(!l141Hit(P.x,P.y+vy,13))P.y+=vy;P.walk+=dt*(sp/220)*9;
   P.dir=Math.abs(ix)>Math.abs(iy)?(ix>0?"r":"l"):(iy>0?"d":"u")}
  /* carros e pedestres */
@@ -26302,7 +26368,7 @@ function l144MStep(){const st=l144St(),m=st.ms;if(!m)return;const P=L141.pl,now=
 function l144MWin(){const st=l144St(),m=st.ms;if(!m)return;st.ms=null;st.mc=(st.mc||0)+1;S.money+=m.rw;try{gain(m.xp)}catch(e){}if(m.ty==="fuga")S.heat=Math.max(0,l144Heat()-20);
  l141Msg(`✅ Missão cumprida: ${L144_MT[m.ty][1]}! +${M(m.rw)} · +${m.xp} XP`,4000);try{log(`✅ Missão no mapa (${L144_MT[m.ty][1]}): +${M(m.rw)}.`)}catch(e){}try{save()}catch(e){}}
 function l144MFail(why){const st=l144St(),m=st.ms;if(!m)return;st.ms=null;l141Msg(`❌ Missão falhou: ${why}`,3500);try{save()}catch(e){}}
-{const _w=l142Win;l142Win=function(f){_w(f);try{if(!f.T[2])S.heat=Math.min(100,l144Heat()+15);const m=l144St().ms;if(m&&m.ty==="caca"&&f.ty==="assalt"){m.got=(m.got||0)+1;if(m.got>=m.n)l144MWin();else l141Msg(`👊 ${m.got}/${m.n} assaltantes`,1500)}}catch(e){}}}
+{const _w=l142Win;l142Win=function(f){_w(f);try{if(!f.T[2])S.heat=Math.min(100,l144Heat()+5);const m=l144St().ms;if(m&&m.ty==="caca"&&f.ty==="assalt"){m.got=(m.got||0)+1;if(m.got>=m.n)l144MWin();else l141Msg(`👊 ${m.got}/${m.n} assaltantes`,1500)}}catch(e){}}}
 function l144MPanel(on){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;if(!on){pn.hidden=true;pn.innerHTML="";return}const st=l144St(),m=st.ms,of=l144Offers();
  pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>📋 Missões pela cidade</b><button class="l141-b" data-m="fechar">✕</button></div>
  ${m?`<div class="l144-mc on"><h4>${L144_MT[m.ty][0]} Em andamento: ${L144_MT[m.ty][1]}</h4><p>${m.txt}</p><p class="l144-rw">💵 ${M(m.rw)} · ⭐ ${m.xp} XP</p><button class="l141-b" data-m="desistir">Desistir</button></div>`:""}
@@ -26735,7 +26801,7 @@ function l147RetStep(dt){const st=l144St(),a=st.gfAway;if(!a){L147.ret=null;retu
 function l147Back(){const st=l144St(),a=st.gfAway,r=L147.ret;if(!a)return;st.gf={nm:a.nm,lk:a.lk,mx:a.mx,hp:Math.max(1,a.hp),am:a.am||0};st.gfAway=null;const g=l146GfMake(st.gf);if(r){g.x=r.x;g.y=r.y}g.say="Agora eu não saio mais do teu lado 💕";g.sayT=3;L146.g=g;L147.ret=null;try{save()}catch(e){}}
 /* ================= SOLDADOS DO GENERAL ================= */
 function l147Gen(){try{return (L23().mil.rank||0)>=8}catch(e){return false}}
-function l147SoldSpawn(){const h=L141_P.find(p=>p.k==="casa");L147.sold=[];for(let k=0;k<3;k++){let x=h.dx-140+k*140,y=h.dy+130;for(let t=0;t<20&&l141Hit(x,y,14);t++){x=h.dx+(Math.random()-.5)*360;y=h.dy+60+Math.random()*200}
+function l147SoldSpawn(){const h=L141_P.find(p=>p.k==="casa");L147.sold=[];for(let k=0;k<3;k++){const q=typeof l163SoldPos==="function"&&l163SoldPos(k);let x=q?q.x:h.dx-140+k*140,y=q?q.y:h.dy+130;for(let t=0;t<20&&l141Hit(x,y,14);t++){x=h.dx+(Math.random()-.5)*360;y=h.dy+60+Math.random()*200} /* Lote 163: fileira */
  const mx=Math.round(150+(S.lv||1)*5);L147.sold.push({id:k,x,y,hx:x,hy:y,wx:x,wy:y,dir:"d",t:Math.random()*9,mv:false,st:"idle",hp:mx,mx,cd:0,say:"",sayT:0,fl:0})}}
 function l147SoldHurt(s,dmg){s.hp=Math.max(0,s.hp-dmg);s.fl=.15;l142Fx({k:"num",x:s.x,y:s.y-70,s:"-"+dmg,c:"#9fe07a"});
  if(s.hp<=0){l142Fx({k:"poof",x:s.x,y:s.y-20,life:.7});const i=L147.sold.indexOf(s);if(i>=0)L147.sold.splice(i,1);l141Msg("🪖 Um soldado caiu em combate.",2000);
@@ -26745,7 +26811,7 @@ function l147SoldStep(dt){const st=l144St(),P=L141.pl;if(!l147Gen()){L147.sold=[
  const inV=l147Drv(),me=l142PPow();
  L147.sold.forEach((s,i)=>{s.t+=dt;s.cd=Math.max(0,s.cd-dt);s.fl=Math.max(0,s.fl-dt);s.sayT=Math.max(0,s.sayT-dt);s.mv=false;
   const go=(tx,ty,sp)=>{const ex=tx-s.x,ey=ty-s.y,el=Math.hypot(ex,ey);if(el<3)return;const vx=ex/el*Math.min(el,sp*dt),vy=ey/el*Math.min(el,sp*dt);if(!l141Hit(s.x+vx,s.y,12))s.x+=vx;if(!l141Hit(s.x,s.y+vy,12))s.y+=vy;s.mv=true;s.dir=l147Dir(ex,ey)};
-  if(s.st==="idle"){if(Math.hypot(s.wx-s.x,s.wy-s.y)<8||Math.random()<dt*.1){s.wx=s.hx+(Math.random()-.5)*260;s.wy=s.hy+(Math.random()-.5)*160}go(s.wx,s.wy,45);return}
+  if(s.st==="idle"){const q=typeof l163SoldPos==="function"&&l163SoldPos(i);if(q){s.hx=q.x;s.hy=q.y}if(Math.hypot(s.hx-s.x,s.hy-s.y)>4)go(s.hx,s.hy,90);else{s.x=s.hx;s.y=s.hy;s.dir="d";s.mv=false}return} /* Lote 163: parados em fileira */
   if(inV){s.x=P.x;s.y=P.y;s.hid=1;return}if(s.hid){s.hid=0;s.x=P.x+(i-1)*40;s.y=P.y+40;if(l141Hit(s.x,s.y,12)){s.x=P.x;s.y=P.y}}
   const d=Math.hypot(P.x-s.x,P.y-s.y);if(d>800){s.x=P.x+(i-1)*40;s.y=P.y+40;if(l141Hit(s.x,s.y,12)){s.x=P.x;s.y=P.y}}
   let tg=null,td=1e9;for(const o of L142.foes){if(!l142Active(o)||o.ally)continue;const dp=Math.hypot(o.x-P.x,o.y-P.y);if(!(o.st==="chase"||o.cop||dp<240))continue;const dd=Math.hypot(o.x-s.x,o.y-s.y);if(dp<380&&dd<td){td=dd;tg=o}}
@@ -26845,7 +26911,7 @@ function l147Ui(){const el=L141.el,bar=el&&el.querySelector(".l147-act");if(!bar
  const g=L146.g;if(g&&g.hearts>0&&!g.hid){for(let k=0;k<5;k++){const a2=(t*1.3+k/5)%1;c.globalAlpha=Math.max(0,1-a2);c.font=`${fs*1.4}px system-ui`;c.fillText("💗",(g.x+P.x)/2+Math.sin(k*2.1+t*3)*24,g.y-60-a2*70)}c.globalAlpha=1}
  if(L147.smoke>0&&!L141.hideP){for(let k=0;k<4;k++){const a2=((t*.6+k/4)%1);c.fillStyle=`rgba(220,220,220,${.5*(1-a2)})`;c.beginPath();c.arc(P.x+10+a2*14,P.y-48-a2*50,4+a2*10,0,7);c.fill()}}}}
 {const _mm=l141Mini;l141Mini=function(cv,big){_mm(cv,big);if(!cv)return;const c=cv.getContext("2d"),s=cv.width/L141_WS,S_=L147_STAND;c.fillStyle="#ffb300";c.fillRect(S_.x*s-2,S_.y*s-2,4,4);for(const q of L147.sold){c.fillStyle="#b6f08a";c.fillRect(q.x*s-2,q.y*s-2,4,4)}if(L147.ret){c.fillStyle="#ff8ad8";c.fillRect(L147.ret.x*s-2,L147.ret.y*s-2,4,4)}}}
-{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const tip=L141.el.querySelector(".l141-pan .l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">⚠️ Bandidos agora atiram de longe e cada um derrotado sobe 15% de procurado (1 estrela). 🌭 Lanchonete ao lado da Boate.</small>`)}catch(e){}}}
+{const _p=l141Panel;l141Panel=function(on){_p(on);try{if(!on)return;const tip=L141.el.querySelector(".l141-pan .l141-tip");if(tip)tip.insertAdjacentHTML("afterend",`<small class="l141-tip">⚠️ Bandidos agora atiram de longe e cada um derrotado sobe 5% de procurado. 🌭 Lanchonete ao lado da Boate.</small>`)}catch(e){}}}
 /* ---------- Dev Log ---------- */
 try{L81_LOG.unshift(["Lote 147","17/12/2026","Mapa 2D: tiroteio, namorada amorosa, lanchonete, casa e soldados",`COMBATE
 - Bandidos (Morro, Beco, Indústria, Alemão, assaltantes) agora atiram de longe, andam de lado e mantêm distância. Inimigos têm bem mais vida: a luta demora mais.
@@ -29067,6 +29133,181 @@ GUERRA
 
 HERO COMBAT
 - Cidades com visual urbano e realista, cores sóbrias: prédios de concreto e tijolo com janelas de vidro, lojas no térreo, calçada de concreto, asfalto, postes, placas de trânsito e horizonte de prédios.`])}catch(e){}
+
+/* ===== Lote 163 · Arena com adversários à vista, Personalizar em 2 colunas, Comprar 1/10/máximo,
+   mapa: conversas de NPCs, assaltantes só à noite, andar/correr, soldados em fileira, procurado +5%,
+   namorada mais frequente, ônibus que respeita sinal e trânsito ===== */
+
+/* =================== 1. HERO COMBAT · ARENA =================== */
+HC_VIEW.arena=()=>{const s=hcS(),h=hcH(),foes=hcArenaFoes(s.city),mp=hcPow(h.lv,hcAt(h));
+ let me="";try{me=hcFrontImg(h.look)}catch(e){}
+ return `<div class="hc-pan l163-ar"><div class="hc-tabs"><button class="hc-b on">🎯 Escolher adversário</button><button class="hc-b" data-h="go" data-p="reais">🌐 Heróis de jogadores</button><button class="hc-b hc-live" data-h="go" data-p="online">⚡ Ao vivo</button></div>
+ <div class="l163-me"><img src="${me}" alt=""><div><b>${esc(h.n)}</b><small>Nível ${h.lv} · Poder <em>${hcFmt(mp)}</em></small><small>Vitória dá ouro e XP. Cada luta gasta 6 de fome e 8 de sede. Melhor de 3 rounds.</small></div></div>
+ <div class="l163-foes">${foes.map(f=>{const p=hcPow(f.lv,f.at),df=p>mp*1.15?"Difícil":p<mp*.85?"Fácil":"Equilibrado",cl=df==="Difícil"?"bad":df==="Fácil"?"ok":"mid",w=hcArenaRw(f,foes);
+  let img="";try{img=hcFrontImg(f.look)}catch(e){}const pc=Math.max(6,Math.min(100,Math.round(p/(p+mp)*100)));
+  return `<div class="l163-foe ${cl}${w.top?" top":""}"><div class="l163-st"><img src="${img}" alt="${esc(f.n)}" loading="lazy"><span class="l163-lv">Nv ${f.lv}</span>${w.top?`<span class="l163-cr">👑 Campeão</span>`:""}<span class="l163-df">${df}</span></div>
+   <div class="l163-in"><b>${esc(f.n)}</b><small>${f.arc}</small><div class="l163-pw" title="Poder dele x o seu"><i style="width:${pc}%"></i></div><small>Poder <em>${hcFmt(p)}</em> · você ${hcFmt(mp)}</small><small class="l163-rw">🪙 ${hcFmt(w.g)} · ✨ ${w.x} XP</small>
+   <button class="hc-b hc-go" data-h="fight" data-p="${f.id}">⚔️ Lutar</button></div></div>`}).join("")}</div></div>`};
+
+/* =================== 2. HERO COMBAT · PERSONALIZAR (herói à esquerda, opções à direita) =================== */
+HC_VIEW.l161vis=()=>{const d=l161Draft();if(!d)return "";const L=Object.assign({},d);delete L.n;if(!L.awk)delete L.awk;
+ const sw=(key,arr)=>`<div class="l163-sw">${arr.map(c=>`<button class="l163-c${(d[key]||"")===c?" on":""}" data-h="l161set" data-p="${key}|${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>`;
+ const cc=(()=>{try{return l82C(L82().cc)}catch(e){return "?"}})();
+ let fr="",po="";try{fr=hcFrontImg(L)}catch(e){}try{po=hcPortrait(L)}catch(e){}
+ const sec=(ic,t,body)=>`<section class="l163-sec"><h4>${ic} ${t}</h4>${body}</section>`;
+ const sub=(t,body)=>`<div class="l163-sub"><small>${t}</small>${body}</div>`;
+ return `<div class="hc-pan l163-vis"><div class="l163-l"><div class="l163-stg" style="--au:${d.aura||"#7fd6ff"}"><img class="l163-fr" src="${fr}" alt="Prévia do herói"><img class="l163-po" src="${po}" alt="Prévia de lado"></div>
+  <b class="l163-nm">${esc(d.n||"")}</b><small class="l163-cost">Só paga ao salvar: <b>₵ 10</b><br>Seu saldo: ${cc}</small>
+  <div class="l163-btns"><button class="hc-b hc-go" data-h="l161save">💾 Salvar · ₵ 10</button><button class="hc-b" data-h="l163rnd">🎲 Aleatório</button><button class="hc-b" data-h="l163rst">↩️ Desfazer</button><button class="hc-b" data-h="back">Cancelar</button></div></div>
+ <div class="l163-r">
+  ${sec("✏️","Nome",`<input id="l161-nome" class="l163-in-nm" maxlength="16" value="${esc(d.n||"")}">`)}
+  ${sec("💇","Cabelo",`<div class="l163-ch">${L161_HS.map(([n,k])=>`<button class="hc-b${d.hs===k?" on":""}" data-h="l161set" data-p="hs|${k}">${n}</button>`).join("")}</div>${sw("hair",L161_HAIR)}`)}
+  ${sec("🧑","Pele",sw("skin",L161_SKIN))}
+  ${sec("🥋","Roupa",sub("Cor principal",sw("gi",L161_CLOTH))+sub("Gola e detalhes",sw("gi2",L161_CLOTH))+sub("Faixa da cintura",sw("belt",L161_CLOTH))+sub("Botas",sw("boot",L161_CLOTH)))}
+  ${sec("🎀","Acessórios",`<div class="l163-ch"><button class="hc-b${d.band?" on":""}" data-h="l161set" data-p="band|${d.band?0:1}">Faixa na cabeça: ${d.band?"sim":"não"}</button><button class="hc-b${d.wrist?" on":""}" data-h="l161set" data-p="wrist|${d.wrist?0:1}">Munhequeira: ${d.wrist?"sim":"não"}</button></div>`)}
+  ${sec("🔵","Cor do ki",sw("aura",L161_AURA))}
+  ${sec("⚡","Cor do Despertar",`<small class="l163-note">Cabelo e aura quando você desperta.</small>`+sw("awk",L161_AURA.concat(L161_HAIR.slice(4,8))))}
+ </div></div>`};
+function l163VisKeep(fn){const el=HC.el;const a=el&&el.querySelector(".hc-body"),b=el&&el.querySelector(".l163-r");const ya=a?a.scrollTop:0,yb=b?b.scrollTop:0;fn();
+ const a2=HC.el&&HC.el.querySelector(".hc-body"),b2=HC.el&&HC.el.querySelector(".l163-r");if(a2)a2.scrollTop=ya;if(b2)b2.scrollTop=yb}
+{const _s=HC_ACT.l161set;HC_ACT.l161set=function(p){l163VisKeep(()=>_s.call(this,p))}}
+HC_ACT.l163rnd=function(){const d=l161Draft();if(!d)return;const inp=HC.el&&HC.el.querySelector("#l161-nome");if(inp)d.n=inp.value;const pk=a=>a[Math.floor(Math.random()*a.length)];
+ d.hs=pk(L161_HS)[1];d.hair=pk(L161_HAIR);d.skin=pk(L161_SKIN);d.gi=pk(L161_CLOTH);d.gi2=pk(L161_CLOTH);d.belt=pk(L161_CLOTH);d.boot=pk(L161_CLOTH);d.aura=pk(L161_AURA);d.awk=pk(L161_AURA);d.band=Math.random()<.4;d.wrist=Math.random()<.5;
+ l163VisKeep(()=>hcRender())};
+HC_ACT.l163rst=function(){const h=hcH();if(!h)return;HC.l161d=Object.assign(JSON.parse(JSON.stringify(h.look||{})),{n:h.n});if(!HC.l161d.awk)HC.l161d.awk="";l163VisKeep(()=>hcRender())};
+/* o nome digitado aparece embaixo da prévia na hora */
+document.addEventListener("input",e=>{try{if(e.target&&e.target.id==="l161-nome"){const d=l161Draft();if(d)d.n=e.target.value;const nm=document.querySelector(".l163-vis .l163-nm");if(nm)nm.textContent=e.target.value}}catch(_){}});
+
+/* =================== 3. NEGÓCIOS E FÁBRICAS · COMPRAR 1 / 10 / MÁXIMO =================== */
+function l163Lv(t,p){if(t==="biz")return S.biz[p]||0;if(t==="fb")return (S.fb[p]||{}).l||0;if(t==="br")return S.br.l||0;if(t==="ff")return S.ff.l||0;return 0}
+function l163Cost(t,p){try{if(t==="biz"){const b=BIZ.find(x=>x[0]==p);return b?bizCost(b):Infinity}if(t==="fb"){const q=FAB.find(x=>x[0]==p);return q?fcost(q):Infinity}if(t==="br")return Math.round(20000*Math.pow(1.8,S.br.l));if(t==="ff")return ffcost()}catch(e){}return Infinity}
+function l163Do(t,p){if(t==="biz")return A.biz(p);if(t==="fb")return A.fbuild(p);if(t==="br")return A.brbuild();if(t==="ff")return A.ffbuild()}
+/* quantos níveis o dinheiro (até o nível 20) e o CCoin (do 20 em diante) pagam */
+function l163Plan(t,p,n){let l=l163Lv(t,p),m=S.money||0,k=0,cost=0;
+ if(t==="biz"){const b=BIZ.find(x=>x[0]==p);while(k<n&&l<L103_LV){const c=Math.floor(b[2]*Math.pow(1.7,l)*.65);if(c>m)break;m-=c;cost+=c;l++;k++}}
+ else if(t==="fb"){const q=FAB.find(x=>x[0]==p);while(k<n&&l<L103_LV){const c=Math.round(q[3]*Math.pow(1.8,l));if(c>m)break;m-=c;cost+=c;l++;k++}}
+ else{const base=t==="br"?20000:30000;while(k<n&&l<L103_LV){const c=Math.round(base*Math.pow(1.8,l));if(c>m)break;m-=c;cost+=c;l++;k++}}
+ let cc=0,kc=0;const have=(()=>{try{return L82().cc||0}catch(e){return 0}})();
+ if(k<n&&l>=L103_LV){while(k+kc<n&&kc<1000){const c=l103UpCC(l+kc);if(cc+c>have)break;cc+=c;kc++}}
+ return {k,cost,kc,cc}}
+A.l163Bulk=async function(arg){const [t,p,nS]=String(arg).split("~");const n=nS==="max"?1e6:Math.max(1,+nS||1);
+ if(!["biz","fb","br","ff"].includes(t))return;const l0=l163Lv(t,p),pl=l163Plan(t,p,n);
+ if(!pl.k&&!pl.kc){if(l0>=L103_LV)toast(`💱 Sem CCoin para o próximo nível (₵ ${l103UpCC(l0)}).`);else toast("💸 Dinheiro insuficiente para o próximo nível.");return}
+ const log0=S.log.slice(),t0=toast;let up=0,spent=0;
+ try{toast=function(){};
+  for(let g=0;g<pl.k&&g<2000;g++){const l=l163Lv(t,p);if(l>=L103_LV)break;const c=l163Cost(t,p);if(!(c<=S.money))break;const m0=S.money;await l163Do(t,p);if(l163Lv(t,p)<=l)break;up++;spent+=Math.max(0,m0-S.money)}}
+ finally{toast=t0}
+ let upc=0,cc=0;
+ if(pl.kc&&l163Lv(t,p)>=L103_LV&&up===pl.k){const l=l163Lv(t,p);let tot=0;for(let g=0;g<pl.kc;g++)tot+=l103UpCC(l+g);
+  if(await uiConfirm(`💎 Pago com CCoin\n\nSubir ${pl.kc} nível(is): ${l} → ${l+pl.kc}\nPreço total: ${l82C(tot)}\nSeu saldo: ${l82C(L82().cc)}`)){
+   const c0=window.uiConfirm;window.uiConfirm=async()=>true;toast=function(){};
+   try{for(let g=0;g<pl.kc;g++){const lv=l163Lv(t,p),c=l103UpCC(lv);if(!l85Has(c))break;const ok=await l163Do(t,p);if(l163Lv(t,p)<=lv)break;upc++;cc+=c}}finally{window.uiConfirm=c0;toast=t0}}}
+ const tot=up+upc;if(!tot)return;
+ S.log=log0;const nm=t==="biz"?l103BizName(p):t==="fb"?((FAB.find(x=>x[0]==p)||[])[2]||"Fábrica"):t==="br"?"Cervejaria":"Fábrica de alimentos";
+ const msg=`⬆️ ${nm}: +${tot} nível(is) → nível ${l163Lv(t,p)}${spent?" · "+M(spent):""}${cc?" · ₵ "+cc:""}`;try{log(msg)}catch(e){}toast(msg)};
+function l163BulkBar(t,p){return `<div class="l163-bk" data-t="${t}" data-p="${p}"><button class="g" data-a="l163Bulk" data-p="${t}~${p}~1">Comprar 1</button><button class="g" data-a="l163Bulk" data-p="${t}~${p}~10">Comprar 10</button><button class="y" data-a="l163Bulk" data-p="${t}~${p}~max">Comprar máximo</button></div>`}
+function l163BulkBtns(){try{
+ const put=(b,t,p)=>{const pa=b.parentElement;if(!pa||pa.querySelector(":scope > .l163-bk"))return;const tg=[...pa.children].filter(e=>e.tagName==="BUTTON").length>1?pa:b;if(tg.nextElementSibling&&tg.nextElementSibling.classList.contains("l163-bk"))return;tg.insertAdjacentHTML("afterend",l163BulkBar(t,p))};
+ if(V==="neg")document.querySelectorAll('#v [data-a="biz"]').forEach(b=>put(b,"biz",b.dataset.p));
+ if(V==="brw"){const one=(sel,t)=>document.querySelectorAll(sel).forEach(b=>put(b,t,t==="fb"?b.dataset.p:"0"));
+  one('#v [data-a="brbuild"]',"br");one('#v [data-a="ffbuild"]',"ff");one('#v [data-a="fbuild"]',"fb")}
+ /* o botão Máximo mostra quantos níveis cabem no bolso agora */
+ document.querySelectorAll("#v .l163-bk").forEach(w=>{const t=w.dataset.t,p=w.dataset.p,pl=l163Plan(t,p,1e6),n=pl.k+pl.kc,mx=w.querySelector('[data-p$="~max"]');if(mx){mx.textContent=n?`Comprar máximo (+${n})`:"Comprar máximo";mx.disabled=!n}
+  const o=w.querySelector('[data-p$="~1"]');if(o)o.disabled=!n;const d=w.querySelector('[data-p$="~10"]');if(d)d.disabled=!n})}catch(e){console.error("L163 bulk",e)}}
+{const _R=R;R=function(){const r=_R.apply(this,arguments);try{if(V==="neg"||V==="brw")l163BulkBtns()}catch(e){}return r}}
+
+/* =================== 4. MAPA 2D =================== */
+const L163={chatT:0,grp:null,gfT:0,busA:0};
+/* 4a. pessoas que se encontram na calçada param e conversam */
+const L163_CH=["Oi! Quanto tempo!","E aí, tudo certo?","Viu o preço do pão?","Bora no Shopping depois?","Tá sabendo da guerra?","Que calor hoje, hein!","Meu chefe é fogo...","Vamos tomar um café?","Kkkkk verdade!","Hoje tem jogo!","Cuidado à noite por aqui.","Tô indo pra Praça."];
+function l163Pick(a){return a[Math.floor(Math.random()*a.length)]}
+function l163ChatStep(dt){L163.chatT-=dt;const N=L141.npcs;
+ for(const n of N)if(n.l163c>0){n.l163c-=dt;if(n.l163c<=0){n.stop=0;n.l163cd=25+Math.random()*30}else if(n.sayT<=0&&Math.random()<dt*.5){n.say=l163Pick(L163_CH);n.sayT=2.2}}else if(n.l163cd>0)n.l163cd-=dt;
+ if(L163.chatT>0)return;L163.chatT=.2;
+ for(let i=0;i<N.length;i++){const a=N[i];if(a.l163c>0||a.l163cd>0||a.cr!=null||a.stop>0)continue;
+  for(let j=i+1;j<N.length;j++){const b=N[j];if(b.l163c>0||b.l163cd>0||b.cr!=null||b.stop>0)continue;
+   if(a.hz!==b.hz||a.l!==b.l||Math.abs(a.side-b.side)>4||a.dir===b.dir)continue;const gap=(b.p-a.p)*a.dir;if(gap<14||gap>70)continue;
+   if(Math.random()<.45){const d=8+Math.random()*8,mid=(a.p+b.p)/2;a.p=mid-a.dir*14;b.p=mid+a.dir*14;l162PedPos(a);l162PedPos(b);a.l163c=b.l163c=d;a.stop=b.stop=d+.2;a.say=l163Pick(["Oi!","E aí!","Olá!","Opa, beleza?"]);a.sayT=2}else{a.l163cd=b.l163cd=12}break}}}
+{const _p=L141.pedStep;if(_p)L141.pedStep=function(dt){_p.apply(this,arguments);try{l163ChatStep(dt)}catch(e){console.error("[L163 chat]",e)}}}
+/* 4b. rodas de conversa nos quarteirões seguros (aparecem e somem) */
+const L163_SAFE=[[1,1],[2,1],[1,2],[4,0],[4,2],[1,3],[3,1]];
+function l163Grp(){if(L163.grp)return L163.grp;const r=l141Rng(1630),sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#5d6d7e","#7b241c","#1f618d","#117a65","#b9770e","#6c3483","#2e4053","#a04000","#c0392b","#16a085"],hr=["#222","#5a3a1a","#111","#8a6a3a","#c9a15a"];
+ L163.grp=L163_SAFE.map((b,g)=>({b,on:0,t:3+r()*25,m:Array.from({length:2+(g%2)},(_,k)=>({L:{sk:sk[(g+k)%5],sh:sh[(g*3+k)%10],hr:hr[(g+k*2)%5]},x:0,y:0,dir:"d",say:"",sayT:0,ph:r()*6}))}));return L163.grp}
+function l163GrpPlace(G){const[i,j]=G.b,P=L141.pl;for(let tr=0;tr<30;tr++){const cx=l141Q(i,60+Math.random()*580),cy=l141Q(j,60+Math.random()*580);if(P&&Math.hypot(cx-P.x,cy-P.y)<260)continue;
+  const n=G.m.length,pts=G.m.map((_,k)=>{const a=k/n*Math.PI*2+.6;return[cx+Math.cos(a)*24,cy+Math.sin(a)*14]});if(pts.some(([x,y])=>l141Hit(x,y,16)))continue;
+  G.m.forEach((m,k)=>{m.x=pts[k][0];m.y=pts[k][1];const dx=cx-m.x,dy=cy-m.y;m.dir=Math.abs(dx)>Math.abs(dy)*1.3?(dx>0?"r":"l"):(dy>0?"d":"u");m.sayT=0});return true}return false}
+function l163GrpStep(dt){for(const G of l163Grp()){G.t-=dt;if(G.t<=0){if(G.on){G.on=0;G.t=15+Math.random()*40}else if(l163GrpPlace(G)){G.on=1;G.t=40+Math.random()*60}else G.t=5}
+  if(G.on)for(const m of G.m){m.sayT-=dt;if(m.sayT<=0&&Math.random()<dt*.25&&!G.m.some(o=>o!==m&&o.sayT>0)){m.say=l163Pick(L162_TALK.concat(L163_CH)).slice(0,34);m.sayT=2.6}}}}
+{const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h.apply(this,arguments);try{for(const G of l163Grp()){if(!G.on)continue;for(const m of G.m){if(!vis(m.x-40,m.y-120,80,140))continue;
+  O.push({y:m.y,f:()=>{l141Person(c,m.x,m.y,m.dir,0,m.L,false);if(m.sayT>0)l162Bubble(c,m.x,m.y-66,m.say)}})}}}catch(e){}}}
+/* 4c. ladrões só à noite; assaltantes também perto do Shopping */
+{const _b=l142Build;l142Build=function(){const was=L142.built;_b.apply(this,arguments);if(was)return;try{
+ L142.foes.forEach(f=>{if(f.ty==="ladrao")f.night=1});
+ const RW=L141_RW,ST=L141_ST,pts=[[l141Q(4,180),2*ST+RW*.5],[4*ST+RW*.5,l141Q(2,420)],[l141Q(4,560),3*ST+RW*.5]];
+ pts.forEach(([x,y],k)=>{const f={id:110+k,ty:"assalt",T:L142_T.assalt,night:1,hx:x,hy:y,x,y,dir:"d",t:k,st:"idle",hp:1,mx:1,cd:0,dead:0,wx:x,wy:y,say:"",sayT:0,fl:0};L142.foes.push(f);l142Spawn(f)})}catch(e){console.error("L163 foes",e)}}}
+/* 4d. soldados do General parados em fileira na frente da casa (ver lote147) */
+function l163SoldPos(k){const h=L141_P.find(p=>p.k==="casa");if(!h)return null;let x=h.dx+(k-1)*84,y=h.dy+175;if(l141Hit(x,y,14)){for(let t=0;t<12&&l141Hit(x,y,14);t++)y+=12}return{x,y}}
+/* 4e. namorada aparece mais na Boate: 60% de chance ao chegar e de novo a cada minuto por lá */
+{const _r=l146ClubRoll;l146ClubRoll=function(force){if(force)return _r.call(this,true);const st=l146GfSt();if(st.gf||L146.g)return false;if(Date.now()<(L163.gfT||0))return false;
+ if(Math.random()>=.6){L163.gfT=Date.now()+60000;return false}const ok=_r.call(this,true);if(ok){st.gfT=Date.now()+20*60000;L163.gfT=Date.now()+20*60000}return ok}}
+/* 4f. ônibus: faixas certas, cruzamentos, sinal vermelho e fila de carros */
+const L163_D={E:[1,0],W:[-1,0],S:[0,1],N:[0,-1]},L163_OP={E:"W",W:"E",S:"N",N:"S"};
+function l163LaneX(k,d){return k*L141_ST+L141_RW*(d==="S"?.3:.7)}
+function l163LaneY(q,d){return q*L141_ST+L141_RW*(d==="E"?.7:.3)}
+function l163Corner(k,q,din,dout){const hz=d=>d==="E"||d==="W";
+ if(hz(din)&&hz(dout))return{x:k*L141_ST+L141_RW/2,y:l163LaneY(q,din)};if(!hz(din)&&!hz(dout))return{x:l163LaneX(k,din),y:q*L141_ST+L141_RW/2};
+ return hz(din)?{x:l163LaneX(k,dout),y:l163LaneY(q,din)}:{x:l163LaneX(k,din),y:l163LaneY(q,dout)}}
+function l163Path(k0,q0,k1,q1){const key=(k,q,d)=>k+","+q+","+d,prev={},Q=[[k0,q0,"W"]];prev[key(k0,q0,"W")]=null;
+ while(Q.length){const [k,q,d]=Q.shift();if(k===k1&&q===q1&&d!=="E"){const out=[];let c=key(k,q,d);while(c){const [a,b,e]=c.split(",");out.unshift([+a,+b,e]);c=prev[c]}return out}
+  for(const nd of ["W","S","N","E"]){if(nd===L163_OP[d])continue;const [dx,dy]=L163_D[nd],nk=k+dx,nq=q+dy;if(nk<0||nq<0||nk>L141_NX||nq>L141_NY)continue;const kk=key(nk,nq,nd);if(kk in prev)continue;prev[kk]=key(k,q,d);Q.push([nk,nq,nd])}}
+ return null}
+l146Route=function(s0){const T=l146Stops(),n=T.length,ST=L141_ST,pts=[{x:T[s0].x,y:T[s0].by,stop:s0}];
+ for(let s=1;s<=n;s++){const A=T[(s0+s-1)%n],B=T[(s0+s)%n],iA=Math.floor((A.x-L141_RW)/ST),iB=Math.floor((B.x-L141_RW)/ST);
+  const path=l163Path(iA,A.q,iB+1,B.q);
+  if(path)path.forEach((st,m)=>{const nx=path[m+1],dout=nx?nx[2]:"W",c=l163Corner(st[0],st[1],st[2],dout);pts.push({x:c.x,y:c.y})});
+  pts.push({x:B.x,y:B.by,stop:(s0+s)%n})}
+ /* tira pontos repetidos em linha reta */
+ const o=[pts[0]];for(let m=1;m<pts.length;m++){const a=o[o.length-1],b=pts[m];if(Math.abs(a.x-b.x)<.5&&Math.abs(a.y-b.y)<.5){if(b.stop!==undefined)a.stop=b.stop;continue}o.push(b)}return o};
+l146BusStep=function(dt){const P=L141.pl;if(!L146.bus){l146BusSpawn();if(!L146.bus)return}
+ const b=L146.bus,RW=L141_RW,ST=L141_ST;if(b.cv===undefined){b.cv=0;b.wt=0;b.gh=0}
+ if(b.dwell>0){b.dwell-=dt;b.cv=0;if(b.dwell<=0&&b.i>=b.pts.length-1){b.i=0}return}
+ const nx=b.pts[b.i+1];if(!nx){L146.bus=null;return}const dx=nx.x-b.x,dy=nx.y-b.y,d=Math.hypot(dx,dy);
+ const ta=Math.atan2(dy,dx);let da=ta-b.a;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;b.a+=da*Math.min(1,dt*7);
+ const hz=Math.abs(dx)>=Math.abs(dy),dir=hz?Math.sign(dx)||1:Math.sign(dy)||1;let want=260,rl=0;b.gh=Math.max(0,b.gh-dt);
+ if(d<60&&nx.stop!==undefined)want=Math.min(want,40+d*3);
+ /* semáforo */
+ const pos=hz?b.x:b.y,front=pos+dir*72,lat=hz?b.y:b.x,l=Math.round((lat-RW/2)/ST);let kk,gap;
+ if(dir>0){kk=Math.ceil((front-4)/ST);gap=kk*ST-front}else{kk=Math.floor((front+4-RW)/ST);gap=front-(kk*ST+RW)}
+ if(kk>=0&&kk<=(hz?L141_NX:L141_NY)&&gap>-2&&gap<130+b.cv*.4&&typeof l162Sig==="function"){const sg=hz?l162Sig(kk,l).h:l162Sig(l,kk).v;
+  if(sg==="r"||(sg==="y"&&gap>b.cv*.3+14)){want=Math.min(want,Math.max(0,(gap-6)*2));rl=1}}
+ /* carros, seu carro, você e pedestres na frente */
+ if(!b.gh){const ux=hz?dir:0,uy=hz?0:dir,chk=(ox,oy,r)=>{const al=(ox-b.x)*ux+(oy-b.y)*uy,per=Math.abs(-(ox-b.x)*uy+(oy-b.y)*ux);if(al>0&&al<150+b.cv*.6+r&&per<r+18)want=Math.min(want,Math.max(0,(al-r-80)*1.8))};
+  for(const c of L141.cars){if(c.off)continue;chk(c.x,c.y,34)}const st=l144St();
+  if(st.car&&!(L146.ride))chk(st.car.x,st.car.y,36);if(!L146.ride&&!(st.car&&st.drv))chk(P.x,P.y,14);
+  for(const n of L141.npcs)if(n.cr!=null)chk(n.x,n.y,12)}
+ b.cv=want<b.cv?Math.max(want,b.cv-520*dt):Math.min(want,b.cv+120*dt);
+ if(b.cv<4&&!rl){b.wt+=dt;if(b.wt>6){b.gh=3;b.wt=0}}else b.wt=0;
+ const mv=b.cv*dt;if(mv>=d){b.x=nx.x;b.y=nx.y;b.i++;if(nx.stop!==undefined){b.dwell=b.i>=b.pts.length-1?5:7;b.cv=0}}else if(d>0){b.x+=dx/d*mv;b.y+=dy/d*mv}};
+/* passos do mapa */
+{const _s=l141Step;l141Step=function(dt){_s.apply(this,arguments);try{if(!L141.on)return;l163GrpStep(dt);
+ if(L146.inClub&&!L146.g&&!(l144St().car&&l144St().drv))l146ClubRoll(false)}catch(e){console.error("[L163 step]",e)}}}
+
+/* =================== 5. DEV LOG =================== */
+try{L81_LOG.unshift(["Lote 163","19/12/2026","Arena com adversários à vista · Personalizar herói novo · Comprar 1/10/máximo · mapa mais vivo · ônibus no trânsito",`HERO COMBAT
+- Arena: cada adversário aparece de corpo inteiro num cartão, com nível, poder (barra comparando com o seu), dificuldade e prêmio.
+- Personalizar herói: o herói fica à esquerda e as opções à direita, então dá para ver cada mudança na hora. Novos botões Aleatório e Desfazer.
+
+NEGÓCIOS E FÁBRICAS
+- Botões Comprar 1, Comprar 10 e Comprar máximo em cada negócio, fábrica, Cervejaria e Fábrica de alimentos. O máximo sobe tudo o que o dinheiro paga. Do nível 20 em diante, paga em CCoin com uma confirmação só.
+
+MAPA 2D
+- Pessoas que se cruzam na calçada às vezes param e conversam. Rodas de conversa aparecem e somem nos quarteirões seguros.
+- Ladrões e assaltantes só aparecem à noite; alguns assaltantes rondam o Shopping à noite.
+- Andar ficou mais devagar e correr no Shift ficou bem mais rápido.
+- Soldados do General ficam parados em fileira na frente da casa, um pouco longe da porta.
+- Matar um bandido agora dá +5% de procurado.
+- A moça da Boate aparece com muito mais frequência.
+- Ônibus: trajeto corrigido nas faixas certas, para no sinal vermelho e respeita a fila de carros.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
