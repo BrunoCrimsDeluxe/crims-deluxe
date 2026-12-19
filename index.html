@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v166</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v167</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -29672,6 +29672,39 @@ try{L81_LOG.unshift(["Lote 165","19/12/2026","Chat do mapa no canto inferior dir
 - O botão 💬 Chat abre e fecha a janela.`])}catch(e){}
 try{L81_LOG.unshift(["Lote 166","19/12/2026","Truco: carta jogada aparece na mesa",`CASSINO
 - Truco: a carta que você e o computador jogam agora aparece no meio da mesa (antes ficava com tamanho zero e sumia). Vale também para o Truco ao vivo da Copa.`])}catch(e){}
+/* ===== Lote 167 · Mapa inteiro igual para todos: carros, pedestres, Praça e ônibus seguem o anfitrião ===== */
+const L167={snap:[],hostAt:null,on:false,DELAY:1900};
+const L167_F={r:[1,1],l:[1,-1],d:[0,1],u:[0,-1]};
+function l167Face(n){return n.hz?(n.dir>0?"r":"l"):(n.dir>0?"d":"u")}
+function l167Others(){try{return typeof l149Me==="function"&&l149Me()&&L148.on.some(o=>typeof l149Fresh==="function"&&l149Fresh(o))}catch(e){return false}}
+/* anfitrião manda o mundo inteiro */
+{const _d=l148Data;l148Data=function(){const d=_d.apply(this,arguments);try{if(L149.host&&l167Others()){
+  d.wn={c:L141.cars.map(c=>c.off?0:[Math.round(c.x),Math.round(c.y)]),n:L141.npcs.map(n=>[Math.round(n.x),Math.round(n.y),l167Face(n)]),
+   z:(L162PZ.l||[]).map(n=>[Math.round(n.x),Math.round(n.y),n.dir||"d"]),b:L146.bus?[Math.round(L146.bus.x),Math.round(L146.bus.y),Math.round(L146.bus.a*100)/100,Math.round(Math.max(0,L146.bus.dwell||0)*10)]:0};
+  if(JSON.stringify(d).length>11000){delete d.wn.z;if(JSON.stringify(d).length>11000)delete d.wn}}}catch(e){}return d}}
+/* os outros guardam as fotos do anfitrião e desenham com 1,9 s de atraso, suave */
+function l167Grab(){if(L149.host){L167.snap=[];return}const h=L148.on.find(o=>o.user_id===L149.hostId);if(!h||!h.d||!h.d.wn||h.at===L167.hostAt)return;L167.hostAt=h.at;
+ L167.snap.push({t:Date.now(),w:h.d.wn});if(L167.snap.length>6)L167.snap.shift()}
+function l167Pair(){const S_=L167.snap,rt=Date.now()-L167.DELAY;if(!S_.length||Date.now()-S_[S_.length-1].t>7000)return null;
+ let a=S_[0],b=S_[0];for(let i=0;i<S_.length;i++){if(S_[i].t<=rt)a=S_[i];if(S_[i].t>=rt){b=S_[i];break}b=S_[i]}
+ const k=b.t>a.t?Math.max(0,Math.min(1,(rt-a.t)/(b.t-a.t))):1;return{a:a.w,b:b.w,k}}
+function l167L(p,q,k){return p+(q-p)*k}
+function l167Apply(){L167.on=false;if(L149.host||!l167Others())return;l167Grab();const P_=l167Pair();if(!P_)return;const {a,b,k}=P_;L167.on=true;
+ const C=L141.cars;for(let i=0;i<C.length;i++){const c=C[i],pa=a.c&&a.c[i],pb=b.c&&b.c[i];if(!pb){c.l167off=1;c.x=-9999;c.y=-9999;continue}c.l167off=0;
+  const s=pa&&Math.hypot(pb[0]-pa[0],pb[1]-pa[1])<900?pa:pb;c.x=l167L(s[0],pb[0],k);c.y=l167L(s[1],pb[1],k)}
+ const N=L141.npcs;for(let i=0;i<N.length;i++){const n=N[i],pa=a.n&&a.n[i],pb=b.n&&b.n[i];if(!pb)continue;const s=pa&&Math.hypot(pb[0]-pa[0],pb[1]-pa[1])<600?pa:pb;
+  n._o=[n.hz,n.dir];n.x=l167L(s[0],pb[0],k);n.y=l167L(s[1],pb[1],k);const f=L167_F[pb[2]]||L167_F.d;n.hz=!!f[0];n.dir=f[1]}
+ const Z=L162PZ.l||[];for(let i=0;i<Z.length;i++){const n=Z[i],pa=a.z&&a.z[i],pb=b.z&&b.z[i];if(!pb)continue;const s=pa||pb;n.x=l167L(s[0],pb[0],k);n.y=l167L(s[1],pb[1],k);n.dir=pb[2]}
+ if(b.b&&L146.bus){const B=L146.bus,s=a.b&&Math.hypot(b.b[0]-a.b[0],b.b[1]-a.b[1])<700?a.b:b.b;B.x=l167L(s[0],b.b[0],k);B.y=l167L(s[1],b.b[1],k);
+  let da=b.b[2]-s[2];while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;B.a=s[2]+da*k;B.dwell=b.b[3]/10;
+  if(L146.ride){L141.pl.x=B.x;L141.pl.y=B.y}}}
+/* antes do passo local, devolve a direção lógica dos pedestres (a simulação local continua por baixo) */
+{const _st=l141Step;l141Step=function(dt){for(const n of L141.npcs)if(n._o){n.hz=n._o[0];n.dir=n._o[1];n._o=null}const r=_st.apply(this,arguments);try{l167Apply()}catch(e){console.error("L167",e)}return r}}
+/* carro escondido pela noite do anfitrião */
+{const _c=l141Car;l141Car=function(c,k,night){if(L167.on&&k.l167off)return;return _c.apply(this,arguments)}}
+try{L81_LOG.unshift(["Lote 167","19/12/2026","Mapa 2D inteiro igual para todos",`MAPA 2D
+- Os carros comuns, os pedestres, as pessoas da Praça de Lazer e o ônibus agora são os mesmos para todos os jogadores. Um jogador do mapa (o anfitrião) comanda a cidade e os outros veem tudo igual, com movimento suave.
+- Junto com o Lote 164 (polícia, bandidos, viaturas, tiros e dia/noite), o mapa fica igual para todo mundo.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
