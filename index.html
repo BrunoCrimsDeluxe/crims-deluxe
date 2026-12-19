@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v168</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v169</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -10552,8 +10552,14 @@ function bjView(){let h=VW.cas0();h=h.replace(/<button class="y" data-a="bj" dat
 /* ---------- Dama (você = brancas, embaixo) ---------- */
 const dmSide=p=>p?p.toLowerCase():"";
 function dmInit(){const b=Array(64).fill("");for(let i=0;i<64;i++){const r=i>>3,c=i&7;if((r+c)%2===1){if(r<3)b[i]="b";else if(r>4)b[i]="w"}}return b}
-function dmCaps(b,i){const p=b[i];if(!p)return[];const s=dmSide(p),r=i>>3,c=i&7,out=[];[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,e])=>{const tr=r+2*a,tc=c+2*e;if(tr<0||tr>7||tc<0||tc>7)return;const m=b[(r+a)*8+c+e];if(m&&dmSide(m)!==s&&!b[tr*8+tc])out.push({f:i,t:tr*8+tc,cap:(r+a)*8+c+e})});return out}
-function dmSteps(b,i){const p=b[i];if(!p)return[];const king=p!==p.toLowerCase(),s=dmSide(p),r=i>>3,c=i&7,dirs=king?[[1,1],[1,-1],[-1,1],[-1,-1]]:s==="w"?[[-1,1],[-1,-1]]:[[1,1],[1,-1]],out=[];dirs.forEach(([a,e])=>{const tr=r+a,tc=c+e;if(tr<0||tr>7||tc<0||tc>7)return;if(!b[tr*8+tc])out.push({f:i,t:tr*8+tc})});return out}
+function dmKing(p){return !!p&&p!==p.toLowerCase()}
+/* Lote 169: a dama anda livre pela diagonal e captura à distância (regra brasileira) */
+function dmCaps(b,i){const p=b[i];if(!p)return[];const s=dmSide(p),r=i>>3,c=i&7,out=[],K=dmKing(p);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,e])=>{
+ if(!K){const tr=r+2*a,tc=c+2*e;if(tr<0||tr>7||tc<0||tc>7)return;const m=b[(r+a)*8+c+e];if(m&&dmSide(m)!==s&&!b[tr*8+tc])out.push({f:i,t:tr*8+tc,cap:(r+a)*8+c+e});return}
+ let tr=r+a,tc=c+e;while(tr>=0&&tr<=7&&tc>=0&&tc<=7&&!b[tr*8+tc]){tr+=a;tc+=e}if(tr<0||tr>7||tc<0||tc>7)return;const ci=tr*8+tc;if(dmSide(b[ci])===s)return;
+ tr+=a;tc+=e;while(tr>=0&&tr<=7&&tc>=0&&tc<=7&&!b[tr*8+tc]){out.push({f:i,t:tr*8+tc,cap:ci});tr+=a;tc+=e}});return out}
+function dmSteps(b,i){const p=b[i];if(!p)return[];const king=dmKing(p),s=dmSide(p),r=i>>3,c=i&7,dirs=king?[[1,1],[1,-1],[-1,1],[-1,-1]]:s==="w"?[[-1,1],[-1,-1]]:[[1,1],[1,-1]],out=[];
+ dirs.forEach(([a,e])=>{let tr=r+a,tc=c+e;while(tr>=0&&tr<=7&&tc>=0&&tc<=7&&!b[tr*8+tc]){out.push({f:i,t:tr*8+tc});if(!king)break;tr+=a;tc+=e}});return out}
 function dmMoves(b,s,chain){if(chain!=null)return dmCaps(b,chain);let caps=[],st=[];for(let i=0;i<64;i++){if(dmSide(b[i])!==s)continue;caps=caps.concat(dmCaps(b,i));st=st.concat(dmSteps(b,i))}return caps.length?caps:st}
 function dmApply(b,m){const n=b.slice();n[m.t]=n[m.f];n[m.f]="";if(m.cap!=null)n[m.cap]="";const r=m.t>>3;let pr=false;if(n[m.t]==="w"&&r===0){n[m.t]="W";pr=true}if(n[m.t]==="b"&&r===7){n[m.t]="B";pr=true}return {b:n,pr,cont:m.cap!=null&&!pr&&dmCaps(n,m.t).length>0}}
 function dmCount(b,s){return b.filter(p=>dmSide(p)===s).length}
@@ -10574,7 +10580,7 @@ function dmView(){const G=dmSt(),b=G?G.b:dmInit(),on=G&&!G.done,ms=on?dmMoves(b,
  const cells=b.map((p,i)=>{const r=i>>3,c=i&7,dk=(r+c)%2===1,cls=["l15-sq",dk?"d":"l",G&&G.sel===i?"sel":"",tg.includes(i)?"tg":"",last.includes(i)?"ls":"",on&&mov.has(i)&&ms[0]&&ms[0].cap!=null?"must":""].filter(Boolean).join(" ");
   const pc=p?`<span class="l15-dp ${dmSide(p)}${p!==p.toLowerCase()?" k":""}">${p!==p.toLowerCase()?"♛︎":""}</span>`:"";return dk&&on?`<button class="${cls}" data-a="dmSq" data-p="${i}">${pc}</button>`:`<div class="${cls}">${pc}</div>`}).join("");
  const btns=on?B("🏳️ Desistir","dmQuit","","s2"):B("▶ Nova partida · aposta "+M(l15Bet()),"dmStart","","y",S.money<l15Bet());
- return `<div class="card l15-game"><h2>⚪ Dama</h2><div class="l15-score"><span>⚪ Você <b>${dmCount(b,"w")}</b></span><span>Lances <b>${G?G.plies:0}</b></span><span>⚫ Banca <b>${dmCount(b,"b")}</b></span></div><div class="l15-board">${cells}</div>${G?`<p class="l15-msg ${G.res||""}">${esc(G.msg)}</p>`:`<p class="l15-msg">Peças andam 1 casa na diagonal para frente e capturam para frente e para trás. Captura é obrigatória. Chegou ao fim do tabuleiro, vira dama (anda 1 casa em qualquer diagonal).</p>`}<div class="l15-act">${btns}</div><small class="l15-foot">Vitória paga 1,9× a aposta · empate (160 lances) devolve.</small></div>`}
+ return `<div class="card l15-game"><h2>⚪ Dama</h2><div class="l15-score"><span>⚪ Você <b>${dmCount(b,"w")}</b></span><span>Lances <b>${G?G.plies:0}</b></span><span>⚫ Banca <b>${dmCount(b,"b")}</b></span></div><div class="l15-board">${cells}</div>${G?`<p class="l15-msg ${G.res||""}">${esc(G.msg)}</p>`:`<p class="l15-msg">Peças andam 1 casa na diagonal para frente e capturam para frente e para trás. Captura é obrigatória. Chegou ao fim do tabuleiro, vira dama: anda quantas casas quiser em qualquer diagonal e captura à distância.</p>`}<div class="l15-act">${btns}</div><small class="l15-foot">Vitória paga 1,9× a aposta · empate (160 lances) devolve.</small></div>`}
 
 /* ---------- Xadrez (você = brancas) ---------- */
 const CH_V={p:1,n:3,b:3.2,r:5,q:9,k:100},CH_G={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
@@ -29757,6 +29763,9 @@ IMPOSTO SOBRE GRANDES FORTUNAS
 SALDOS ANTIGOS
 - Quem tinha mais de R$ 100 mil em dinheiro teve o saldo convertido uma vez para a nova escala. Quem tinha mais continua na frente.
 - Imóveis, negócios, boates, carros e CCoin não mudaram.`])}catch(e){}
+
+try{L81_LOG.unshift(["Lote 169","19/12/2026","Dama anda livre no jogo de Damas",`CASSINO
+- Damas: a dama agora anda quantas casas quiser na diagonal e captura à distância (pode pousar em qualquer casa livre depois da peça capturada), como na regra brasileira. As peças comuns continuam andando 1 casa.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
