@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v171</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v172</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -29559,7 +29559,7 @@ function l164MkDraw(c,t,night){const R=l164MkRect(),x=R.x,y=R.y,w=R.w,d=R.d,H=70
  const g=c.createLinearGradient(0,wy,0,y+d);g.addColorStop(0,"#3b3f46");g.addColorStop(1,"#22252a");c.fillStyle=g;c.fillRect(x,wy,w,H);
  c.strokeStyle="#00000055";c.lineWidth=2;for(let s=x+14;s<x+w;s+=14){c.beginPath();c.moveTo(s,wy);c.lineTo(s,y+d);c.stroke()}
  /* pichações */
- c.font="900 13px system-ui,sans-serif";c.textAlign="left";c.fillStyle="#2ecc71aa";c.fillText("CV",x+10,y+d-12);c.fillStyle="#e84393aa";c.fillText("$$$",x+w-38,y+d-30);
+ c.font="900 13px system-ui,sans-serif";c.textAlign="left";c.fillStyle="#2ecc71aa";c.fillText("P.V",x+10,y+d-12);c.fillStyle="#e84393aa";c.fillText("$$$",x+w-38,y+d-30);
  /* toldo listrado */
  for(let k=0;k<10;k++){c.fillStyle=k%2?"#7b1f2e":"#1c1c1c";c.fillRect(x+10+k*19,wy-12,19,14)}c.fillStyle="#00000044";c.fillRect(x+10,wy+2,190,4);
  /* balcão com grade */
@@ -30111,6 +30111,10 @@ try{L81_LOG.unshift(["Lote 171","19/12/2026","Fazendeiro na Zona Rural",`ZONA RU
 - Você escolhe a semente que ele planta, ou deixa no Automático (a mais valiosa que você tiver). Dá para dar folga e chamar de volta.
 - Com o jogo fechado ele também trabalha: quando você volta, ele faz o que ficou para trás (enquanto houver sementes).
 - O Fazendeiro aparece andando pela fazenda, de chapéu de palha.`])}catch(e){}
+
+/* ===== Lote 172 · Mercado Ilegal: pichação "P.V" no lugar de "CV" (troca feita em lote164.js) ===== */
+try{L81_LOG.unshift(["Lote 172","19/12/2026","Pichação do Mercado Ilegal",`MAPA 2D · MORRO
+- A pichação na parede do Mercado Ilegal agora é "P.V" (antes era "CV").`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
