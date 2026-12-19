@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v164</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v165</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6437,6 +6437,14 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l164-pp{display:flex;gap:4px;align-items:center}.l164-pv{width:96px;text-align:right}
 .l164-pr em{font-style:normal;font-weight:700}.l164-pr em.hot{color:#ff6b6b}.l164-pr em.ok{color:#7dff9b}.l164-pr em.mid{color:#f1c40f}.l164-pr em.bad{color:#95a5a6}
 .l164-bt{display:flex;flex-direction:column;gap:4px;align-items:stretch}.l164-bt small{opacity:.6;font-size:11px;text-align:center}
+/* Lote 165 · chat no canto inferior direito */
+.l164-chw{position:absolute;right:10px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:30;width:min(360px,calc(100% - 20px));display:flex}
+.l164-chw[hidden]{display:none}
+.l164-chw .l164-ch{width:100%;max-height:min(46vh,440px);box-sizing:border-box;padding:10px;margin:0;border-radius:14px;background:#10141bf0;border:1px solid #ffffff26;box-shadow:0 8px 24px #000a}
+.l164-chw .l164-list{min-height:90px;max-height:none}
+.l164-chw .l141-tip{font-size:11px}
+@media (max-width:600px){.l164-chw{right:6px;width:calc(100% - 12px)}.l164-chw .l164-ch{max-height:42vh;padding:8px}.l164-chw .l141-tip{display:none}}
+@media (min-width:900px){.l164-chw{width:400px;right:14px;bottom:52px}.l164-chw .l164-ch{max-height:420px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -29442,7 +29450,9 @@ function l164ChLocalRecv(){const P=L141.pl;if(!P)return;for(const o of L148.on){
  const dist=Math.hypot((o.rx||o.x)-P.x,(o.ry||o.y)-P.y);if(dist>1600)continue;L164C.log.push({n:o.nick,t:String(d.lc[1]).slice(0,120),at:Date.now()});L164C.log=L164C.log.slice(-40);if(!L164C.open||L164C.tab!=="loc")L164C.unread++;l164ChBadge();if(L164C.open&&L164C.tab==="loc")l164ChRender()}}
 function l164ChBadge(){const b=L141.el&&L141.el.querySelector('[data-m="l164ch"]');if(b)b.innerHTML=`💬 Chat${L164C.unread?` <i class="l164-bd">${L164C.unread}</i>`:""}`}
 function l164ChOpen(tab){L164C.open=1;if(tab)L164C.tab=tab;if(L164C.tab==="loc")L164C.unread=0;l164ChBadge();try{if(L164C.tab!=="loc"){l101Load();l101Players()}}catch(e){}l164ChRender()}
-function l164ChRender(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;const me=l164ChMe(),uid=me&&me.uid,tab=L164C.tab;
+function l164ChWin(){if(!L141.el)return null;let w=L141.el.querySelector(".l164-chw");if(!w){w=document.createElement("div");w.className="l164-chw";w.hidden=true;L141.el.appendChild(w);w.addEventListener("keydown",e=>e.stopPropagation());w.addEventListener("pointerdown",e=>e.stopPropagation());w.addEventListener("touchstart",e=>e.stopPropagation(),{passive:true})}return w}
+function l164ChClose(){L164C.open=0;const w=L141.el&&L141.el.querySelector(".l164-chw");if(w){w.hidden=true;w.innerHTML=""}}
+function l164ChRender(){const pn=l164ChWin();if(!pn)return;const me=l164ChMe(),uid=me&&me.uid,tab=L164C.tab;
  const tb=(k,ic,n)=>`<button class="l141-b${tab===k?" l141-y":""}" data-m="l164cht" data-k="${k}">${ic} ${n}</button>`;
  let list="",hint="",to="";
  if(tab==="loc"){list=L164C.log.slice(-30).map(m=>`<div class="l164-m${m.me?" me":""}"><b>${esc(m.n)}</b><span>${esc(m.t)}</span></div>`).join("");hint="Quem está perto de você no mapa vê a mensagem num balão em cima do seu personagem.";}
@@ -29452,7 +29462,7 @@ function l164ChRender(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(
   if(tab==="dir"){const onl=(L148.on||[]).map(o=>({user_id:o.user_id,nick:o.nick,on:1})),pl=onl.concat((L101.pl||[]).filter(p=>!onl.some(o=>o.user_id===p.user_id))).slice(0,60);
    to=`<select class="l164-to" aria-label="Para quem"><option value="">Escolha um jogador…</option>${pl.map(p=>`<option value="${esc(p.user_id)}"${p.user_id===L164C.to?" selected":""}>${p.on?"🟢 ":""}${esc(p.nick)}</option>`).join("")}</select>`}}
  const login=!uid&&tab!=="loc"?`<p class="l164-warn">🔐 Entre na sua conta para usar o chat global e o direto.</p>`:"";
- pn.innerHTML=`<div class="l141-pbox l164-ch"><div class="l141-ph"><b>💬 Chat da cidade</b><button class="l141-b" data-m="fechar">✕</button></div>
+ pn.innerHTML=`<div class="l141-pbox l164-ch"><div class="l141-ph"><b>💬 Chat da cidade</b><button class="l141-b" data-m="l164chx">✕</button></div>
  <div class="l164-tabs">${tb("loc","📍","Local")}${tb("glo","🌎","Global")}${tb("dir","✉️","Direto")}</div><small class="l141-tip">${hint}</small>${login}${to}
  <div class="l164-list">${list||`<p class="l164-empty">Nenhuma mensagem ainda.</p>`}</div>
  <form class="l164-f"><input class="l164-in" maxlength="${tab==="loc"?120:300}" placeholder="${tab==="loc"?"Fale com quem está perto…":tab==="glo"?"Mensagem para todos…":"Mensagem direta…"}" autocomplete="off"><button class="l141-b l141-y" type="submit">Enviar</button></form></div>`;
@@ -29466,7 +29476,7 @@ async function l164ChSend(t){const tab=L164C.tab;
  try{const tk=await l43Tok();await l43Fetch("/rest/v1/rpc/chat_enviar",{m:"POST",tok:(tk||s).at,b:{p_para:tab==="dir"?L164C.to:null,p_texto:t.slice(0,300)}});await l101Load()}catch(e){l141Msg("⚠️ "+(e&&e.message||"Não foi possível enviar."),2400)}
  if(L164C.open&&L164C.tab===tab)l164ChRender()}
 {const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);const side=el.querySelector(".l141-side");if(side&&!side.querySelector('[data-m="l164ch"]'))side.insertAdjacentHTML("beforeend",`<button class="l141-b" data-m="l164ch">💬 Chat</button>`);L164C.open=0;l164ChBadge()}}
-{const _p=l141Panel;l141Panel=function(on){if(!on)L164C.open=0;return _p.apply(this,arguments)}}
+
 
 /* =================== 5. MERCADO ILEGAL (dono do Morro) =================== */
 const L164_MK_DEF=[["Cigarro paraguaio",5e3],["Relógio falsificado",2e4],["Celular sem nota",8e4],["Perfume importado",3e5]];
@@ -29564,7 +29574,8 @@ function l164Safe(){if(!l164MkOn())return;const P=L141.pl,R=l164MkRect();if(!P||
   if(m==="l164res"){e.stopPropagation();l164MkRes();return}
   if(m==="l164pr"){e.stopPropagation();const [i,f]=k.split("|"),K=l164MkS(),it=K.it[+i];if(it){it.p=Math.max(1,Math.round(it.p*(+f)));try{save()}catch(_){}}l164MkPanel();return}
   if(m==="l164gen"){e.stopPropagation();l164SetGen(k);return}
-  if(m==="l164ch"){e.stopPropagation();l164ChOpen();return}
+  if(m==="l164ch"){e.stopPropagation();if(L164C.open)l164ChClose();else l164ChOpen();return}
+  if(m==="l164chx"){e.stopPropagation();l164ChClose();return}
   if(m==="l164cht"){e.stopPropagation();l164ChOpen(k);return}}
  return _c.apply(this,arguments)}}
 /* fala no balão de quem está perto também vale para você */
@@ -29656,6 +29667,9 @@ function l164WT(r){if(r.ty==="cop")return L145_COP;return L142_T[r.ty]||L142_T.a
 {const _mm=l141Mini;l141Mini=function(cv,big){_mm(cv,big);try{if(!cv||!l164WOn())return;const c=cv.getContext("2d"),s=cv.width/L141_WS;
  for(const p of L164W.pv.values()){c.fillStyle="#3b7bff";c.fillRect(p.rx*s-3,p.ry*s-3,6,6)}for(const r of L164W.rm.values()){c.fillStyle=r.ty==="cop"?"#6fa0ff":r.fl&1?"#27ae60":"#e74c3c";c.fillRect(r.rx*s-1.5,r.ry*s-1.5,3,3)}}catch(e){}}}
 {const _st=l141Step;l141Step=function(dt){const r=_st.apply(this,arguments);try{l164WSync(dt)}catch(e){console.error("L164 sync",e)}return r}}
+try{L81_LOG.unshift(["Lote 165","19/12/2026","Chat do mapa no canto inferior direito",`MAPA 2D
+- A janela do chat agora fica no canto inferior direito. O mapa continua visível e você pode andar com o chat aberto.
+- O botão 💬 Chat abre e fecha a janela.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
