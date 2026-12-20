@@ -158,7 +158,7 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 <datalist id="kwl"></datalist>
 <div class="kwrow"><select id="e_ka" style="flex:1 1 200px;width:auto;margin:0" aria-label="Adicionar poder"></select><button type="button" class="b" id="e_kb">Adicionar poder</button><button type="button" class="b" id="e_kt">Gerar texto pelos poderes</button></div></div>
 <div class="w"><label for="e_x">Texto da carta (o que ela faz)</label><textarea id="e_x"></textarea></div>
-<div class="acts"><button type="button" class="b pri" id="e_s">Salvar</button><button type="button" class="b" id="e_u">Voltar ao original</button><button type="button" class="b dng" id="e_d">Excluir carta</button><button type="button" class="b" id="e_q">Cancelar</button></div>
+<div class="acts"><button type="button" class="b pri" id="e_s">Salvar</button><button type="button" class="b" id="e_u">Voltar ao original</button><button type="button" class="b dng" id="e_d">Excluir carta</button><button type="button" class="b" id="e_cx">Cancelar</button></div>
 </form></dialog>
 
 <section class="band alt" id="colecoes"><div class="in">
@@ -354,7 +354,7 @@ $("e_s").addEventListener("click",()=>{const o=readForm();if(!o.n){$("e_n").focu
  const b=B[cur];if(b&&FIELDS.every(f=>String(b[f])===String(o[f]))&&b.k.join(",")===o.k.join(","))save(cur,null);else save(cur,o);$("dlg").close();cur=null;snap()});
 $("e_u").addEventListener("click",()=>{save(cur,null);$("dlg").close();cur=null;snap()});
 $("e_d").addEventListener("click",()=>{if(B[cur])save(cur,{del:true});else save(cur,null);$("dlg").close();cur=null;snap()});
-$("e_q").addEventListener("click",()=>{$("dlg").close();cur=null;snap()});
+$("e_cx").addEventListener("click",()=>{$("dlg").close();cur=null;snap()});
 $("dlg").addEventListener("cancel",()=>{cur=null;snap()});
 $("e_kb").addEventListener("click",()=>{const k=$("e_ka").value,L=$("e_k").value.split(",").map(s=>s.trim()).filter(Boolean);if(!L.includes(k))L.push(k);$("e_k").value=L.join(", ");snap()});
 $("e_kt").addEventListener("click",()=>{const L=$("e_k").value.split(",").map(s=>s.trim()).filter(Boolean);$("e_x").value=L.map(k=>KX[k]?k+": "+KX[k]:k).join(" · ");snap()});
