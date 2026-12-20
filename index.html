@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v177</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v178</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6492,6 +6492,12 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 
 .l174-ls{display:block;margin:12px 0 4px;padding:12px 14px;border:1px solid #6b5524;border-radius:12px;background:rgba(0,0,0,.25);color:#e0b95b;text-decoration:none;font-weight:700;text-align:center}
 .l174-ls:hover{border-color:#e0b95b}
+.l178-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.l178-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-weight:800}
+.l178-tabs small{font-weight:700;color:inherit;opacity:.95;font-size:12px}
+.l178-h{margin:4px 0 8px}
+.l178-pc{width:100%;max-width:560px}
+.l178-pc .l178-h{display:none}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30433,6 +30439,31 @@ try{L81_LOG.unshift(["Lote 177","20/12/2026","Criar Poder e Gerar Poder na lista
 - Botão Gerar Poder (no editor da carta): lê o texto da carta, coloca os poderes que já existem e cria o poder novo para o que falta.
 - O ícone da carta não precisa mais ser escolhido: a lista põe um pelo elemento.
 - Segurança: nomes e textos que vêm da lista são limpos antes de aparecer no jogo.`])}catch(e){}
+
+/* ===== Lote 178 · HeXeN › Decks: coleção separada em Oficiais (inclui as cartas da Lista de cartas) e Autorais (Forja e lojas dos jogadores) ===== */
+const l178Aut=id=>/^u\d/.test(String(id));
+function l178With(kind,fn){const save=MA_POOL.slice();try{const keep=save.filter(id=>kind==="au"?l178Aut(id):!l178Aut(id));MA_POOL.length=0;keep.forEach(x=>MA_POOL.push(x));return fn()}finally{MA_POOL.length=0;save.forEach(x=>MA_POOL.push(x))}}
+function l178Cnt(kind){const G=MAS();let n=0,d=0;for(const id in G.col){if(!(G.col[id]>0)||!MA_ID[id])continue;if((kind==="au")===l178Aut(id)){n+=G.col[id];d++}}return {n,d}}
+function l178Bar(kind){const o=l178Cnt("of"),a=l178Cnt("au");
+ return `<div class="l178-tabs" role="tablist"><button class="${kind==="of"?"y":"s2"}" data-a="l178T" data-p="of" role="tab" aria-selected="${kind==="of"}">🏛️ Oficiais <small>${o.d} ${o.d===1?"carta":"cartas"} · ${o.n} ${o.n===1?"cópia":"cópias"}</small></button><button class="${kind==="au"?"y":"s2"}" data-a="l178T" data-p="au" role="tab" aria-selected="${kind==="au"}">✍️ Autorais <small>${a.d} ${a.d===1?"carta":"cartas"} · ${a.n} ${a.n===1?"cópia":"cópias"}</small></button></div>
+ <p class="rpg-hint l178-h">${kind==="au"?"Cartas criadas por jogadores na Forja e compradas nas lojas dos jogadores.":"Cartas oficiais do HeXeN, incluindo as criadas pela Lista de cartas."}</p>`}
+A.l178T=function(k){const G=MAS();G.l178=k==="au"?"au":"of"};
+const L178_LIM="limite de cópias de cada carta (padrão 3, Lendária 1)";
+{const _d=maDeckView;maDeckView=function(){const G=MAS(),kind=G.l178||"of";let h=l178With(kind,()=>_d.apply(this,arguments));try{
+ h=h.replace(/<div class="card"><h2>📚 Coleção \(\d+\)<\/h2>/,`<div class="card l178-col"><h2>📚 Coleção</h2>${l178Bar(kind)}`).replace(/até 3 cópias · Lendária só 1/g,L178_LIM);
+ if(kind==="au"&&!l178Cnt("au").d)h=h.replace('<div class="mc-col"></div>','<div class="mc-col"><p class="rpg-hint">Você ainda não tem cartas autorais. Elas saem da Forja e das lojas dos jogadores.</p></div>');
+ if(kind==="of"&&!l178Cnt("of").d)h=h.replace('<div class="mc-col"></div>','<div class="mc-col"><p class="rpg-hint">Nenhuma carta oficial ainda. Compre pacotes na Loja.</p></div>')}catch(e){console.error("L178",e)}return h}}
+{const _v=l70View;l70View=function(){const G=MAS(),kind=G.l178||"of";let h=l178With(kind,()=>_v.apply(this,arguments));try{
+ h=h.replace('<div class="l70-fl">',`<div class="l178-pc">${l178Bar(kind)}</div><div class="l70-fl">`).replace(/até 3 cópias · Lendária só 1/g,L178_LIM)}catch(e){console.error("L178 pc",e)}return h}}
+/* lista nova chegando no meio de um duelo: espera o duelo acabar para não mudar as cartas na mão e na mesa */
+const L178={pend:null};
+{const _u=l175Use;l175Use=function(row,quiet){try{const g=MAS().g;if(!L178.force&&g&&!g.end&&g.tb&&Date.now()-(+g.tb.t||0)<6e5&&row&&row.ver!==L175.ver){L178.pend=[row,quiet];return}}catch(e){}L178.pend=null;return _u.apply(this,arguments)}}
+{const _n=maNewGame;maNewGame=function(){try{if(L178.pend){const [row,q]=L178.pend;L178.pend=null;L178.force=1;l175Use(row,q)}}catch(e){}L178.force=0;return _n.apply(this,arguments)}}
+{const _f=maFinish;maFinish=function(){const r=_f.apply(this,arguments);try{if(L178.pend){const [row,q]=L178.pend;L178.pend=null;setTimeout(()=>l175Use(row,q),50)}}catch(e){}return r}}
+try{L81_LOG.unshift(["Lote 178","20/12/2026","Coleção com Oficiais e Autorais",`HEXEN · DECKS
+- Em HeXeN › Decks, a Coleção agora tem duas abas: 🏛️ Oficiais (todas as cartas do jogo, inclusive as criadas pela Lista de cartas) e ✍️ Autorais (cartas da Forja e das lojas dos jogadores).
+- O deck pode misturar as duas; a contagem de cada aba mostra quantas cartas diferentes e quantas cópias você tem.
+- Revisão do HeXeN: duelos simulados com todas as coleções e com os poderes criados na lista, sem erros.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
