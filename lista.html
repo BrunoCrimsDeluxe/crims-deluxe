@@ -137,6 +137,7 @@ section.band h2{text-align:center}.sh{justify-content:center!important;gap:14px;
 section.band .in>p.note,#criacao .note{text-align:center;max-width:760px;margin-inline:auto}
 body:not(.can) section.band:not(header),body:not(.can) .tabs{display:none!important}body.can .lock{display:none}
 .lock{max-width:560px;margin:60px auto;padding:28px;text-align:center;border:1px solid var(--gold);border-radius:16px;background:rgba(0,0,0,.3)}.lock b{font:700 24px Cinzel,serif;color:var(--gold)}.lock p{color:var(--ink);font-size:16px}
+#mc_add.ok,#pw_add.ok{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 button.send.ok{background:#2f8f55;border-color:#7fe0a0}
 @media(max-width:700px){header.band{position:static}.tabs button{padding:8px 10px;font-size:14px}.tabs .fsb{display:none}}
 .gwarn{grid-column:1/-1;font-size:14px;color:#ffd27a}
@@ -548,7 +549,7 @@ $("pw_g").addEventListener("click",()=>{const r=pwParse($("pw_x").value);if(!r.e
 const renameInCards=(o,n)=>{colCards().forEach(c=>{if(!(c.k||[]).includes(o))return;const k=n?c.k.map(x=>x===o?n:x):c.k.filter(x=>x!==o);const b=Object.assign({},c,E[c.id]||{},{k});delete b._e;delete b._n;delete b.id;E[c.id]=b});lsSave()};
 $("pw_s").addEventListener("click",()=>{const n=$("pw_n").value.trim().replace(/[<>&"'`,]/g,"");if(!n){$("pw_n").focus();return}
  const rows=JSON.parse(JSON.stringify(sec("poderes")));if(rows.some(p=>p.n.toLowerCase()===n.toLowerCase()&&p.k!==pk0)){$("pw_m").textContent="Já existe um poder com esse nome.";return}
- if(!pfx.e.length){$("pw_m").textContent="Coloque pelo menos um efeito.";return}
+ if(!pfx.e.length){const r=pwParse($("pw_x").value);if(r.e.length){pfx={w:r.w,c:r.c,e:r.e};drawFx()}else{$("pw_m").textContent="Não consegui transformar a explicação em efeitos do jogo. Toque em \"Adicionar efeito\" e escolha o efeito, em quem e a quantidade. Depois salve.";const b=$("pw_add");b.classList.add("ok");b.scrollIntoView({block:"center"});setTimeout(()=>b.classList.remove("ok"),2500);return}}
  const x=$("pw_x").value.trim()||pwDesc(pfx);
  if(pk0){const i=rows.findIndex(p=>p.k===pk0),old=rows[i].n;rows[i]=Object.assign(rows[i],{n,x,fx:pfx});if(old!==n)renameInCards(old,n)}
  else rows.push({g:"Poderes criados",i:"✨",n,x,k:newK(n),fx:pfx});
@@ -609,14 +610,18 @@ $("mc_add").addEventListener("click",()=>{mfx.e.push({t:"dano",a:"oponente",n:1}
 $("mc_w").addEventListener("change",()=>{mfx.w=$("mc_w").value;mcDraw()});
 $("mc_gn").addEventListener("input",()=>{mfx.g=Math.max(1,Math.min(10,Math.round(+$("mc_gn").value||1)));$("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):""});
 $("mc_mx").addEventListener("input",()=>{mfx.max=Math.max(1,Math.min(30,Math.round(+$("mc_mx").value||3)));$("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):""});
-$("mc_g").addEventListener("click",()=>{const t=$("mc_x").value;const parts=t.split(/[.;]\s*(?=com \d|quando (?:tiver|chegar|encher)|ao chegar|ao encher)/i);
- const r=pwParse(t.replace(/(com|ao chegar a|quando (?:tiver|chegar a|encher com))\s*\d+[^:]*:/ig,". "));const mx=nrm(t).match(/(?:com|chegar a|tiver|encher com|ao juntar)\s*(\d+)/),gn=nrm(t).match(/ganha\w*\s+(\d+)/);
- if(!r.e.length){$("mc_m").textContent="Não consegui montar efeitos. Escreva por exemplo: \"Ao atacar, ganha 1. Com 3: 2 de dano em todas as criaturas inimigas.\" Ou adicione à mão.";return}
- mfx={w:r.w,g:gn?Math.max(1,Math.min(10,+gn[1])):1,max:mx?Math.max(1,Math.min(30,+mx[1])):3,e:r.e};mcDraw();$("mc_m").textContent=r.miss.length?"Parte que eu não entendi: "+r.miss.join(" / "):"Entendi a explicação. Confira abaixo."});
+const mcParse=()=>{const t=$("mc_x").value;if(!t.trim())return false;const tn=nrm(t);
+ const r=pwParse(t.replace(/(com|ao chegar a|ao acumular|quando (?:tiver|chegar a|encher com|acumular)|ao juntar|ao completar)\s*\d+[^:,.]*[:,]/ig,". "));
+ const mx=tn.match(/(?:com|chegar a|tiver|encher com|ao juntar|acumul\w*|complet\w*|atingir|chegar em)\s*(\d+)/),gn=tn.match(/(?:ganha|recebe|adiciona|acumula)\w*\s+(\d+)/);
+ if(!r.e.length)return false;{const W=[["morre",/morr|destruid|morte/],["ataca",/atac/],["ini",/(comeco|inicio) d[oe] (seu )?turno/],["fim",/(fim|final) d[oe] (seu )?turno/],["entra",/entr[ae]|jogad|invocad|ao usar/]];let best=null;W.forEach(([k,rx])=>{const m=tn.match(rx);if(m&&(best==null||m.index<best[1]))best=[k,m.index]});if(best)r.w=best[0]}mfx={w:r.w,g:gn?Math.max(1,Math.min(10,+gn[1])):1,max:mx?Math.max(1,Math.min(30,+mx[1])):3,e:r.e};mcDraw();
+ $("mc_m").textContent=r.miss.length?"Parte que eu não entendi (fica só como texto): "+r.miss.join(" / "):"Entendi a explicação. Confira abaixo.";return true};
+const mcNoFx=()=>{$("mc_m").textContent="Não consegui transformar a explicação em efeitos do jogo. Toque em \"Adicionar efeito\" e escolha o efeito (dano, cura, comprar cartas, +X/+X, congelar, destruir…), em quem e a quantidade. Depois salve.";
+ const b=$("mc_add");b.classList.add("ok");b.scrollIntoView({block:"center"});setTimeout(()=>b.classList.remove("ok"),2500)};
+$("mc_g").addEventListener("click",()=>{if(!mcParse())mcNoFx()});
 const mcSlug=n=>{const used=new Set(sec("mecs").map(p=>p.k));let k="mc_"+slug(n),i=2;while(used.has(k))k="mc_"+slug(n).slice(0,26)+"_"+(i++);return k};
 $("mc_s").addEventListener("click",()=>{const n=$("mc_n").value.trim().replace(/[<>&"'`,]/g,"").slice(0,30);if(!n){$("mc_n").focus();return}
- const rows=JSON.parse(JSON.stringify(sec("mecs")));if(rows.some(p=>p.n.toLowerCase()===n.toLowerCase()&&p.k!==mk0)||sec("poderes").some(p=>p.n.toLowerCase()===n.toLowerCase())){$("mc_m").textContent="Já existe um poder ou mecânica com esse nome.";return}
- if(!mfx.e.length){$("mc_m").textContent="Coloque pelo menos um efeito.";return}
+ const rows=JSON.parse(JSON.stringify(sec("mecs")));{const dup=rows.find(p=>p.n.toLowerCase()===n.toLowerCase()&&p.k!==mk0),dp=sec("poderes").find(p=>p.n.toLowerCase()===n.toLowerCase());if(dup||dp){$("mc_m").textContent=`Já existe ${dp?"um poder":"uma mecânica"} chamado "${dp?dp.n:dup.n}". Escolha outro nome para a mecânica (ex.: "${n} II").`;$("mc_n").focus();return}}
+ if(!mfx.e.length&&!mcParse()){mcNoFx();return}
  const i=($("mc_i").value.trim().replace(/[<>&"'`]/g,"")||"🔷").slice(0,4),x=$("mc_x").value.trim().replace(/[<>]/g,"")||mcDesc({n,fx:mfx});
  if(mk0){const j=rows.findIndex(p=>p.k===mk0),old=rows[j].n;rows[j]=Object.assign(rows[j],{n,i,x,fx:mfx});if(old!==n)renameInCards(old,n)}else rows.push({k:mcSlug(n),n,i,x,fx:mfx});
  saveSec("mecs",rows);$("mcd").close();mk0=null});
