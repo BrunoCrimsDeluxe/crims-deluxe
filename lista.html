@@ -358,7 +358,7 @@ $("e_cx").addEventListener("click",()=>{$("dlg").close();cur=null;snap()});
 $("dlg").addEventListener("cancel",()=>{cur=null;snap()});
 $("e_kb").addEventListener("click",()=>{const k=$("e_ka").value,L=$("e_k").value.split(",").map(s=>s.trim()).filter(Boolean);if(!L.includes(k))L.push(k);$("e_k").value=L.join(", ");snap()});
 $("e_kt").addEventListener("click",()=>{const L=$("e_k").value.split(",").map(s=>s.trim()).filter(Boolean);$("e_x").value=L.map(k=>KX[k]?k+": "+KX[k]:k).join(" · ");snap()});
-$("ef").addEventListener("input",()=>snap());
+$("ef").addEventListener("input",()=>snap());$("ef").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("e_s").click()}});
 $("new").addEventListener("click",()=>openEd(null));
 $("fx").addEventListener("change",draw);
 $("cp").addEventListener("click",async()=>{const L=Object.keys(E).map(id=>{const e=E[id],b=B[id];if(e.del)return `EXCLUIR ${id} (${b?b.n:""})`;
