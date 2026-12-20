@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v181</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v183</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6528,6 +6528,22 @@ body:not(.pc) .l70-deck{border-left:0;border-top:1px solid #ffffff26;max-height:
 .l181-st.on{border-color:#e0b84a!important;background:#e0b84a22!important}.l181-st.use{box-shadow:0 0 0 2px #2f8f55 inset}
 .l181-add{border-style:dashed!important;opacity:.85}
 .l181-sla{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.l181-sla button{width:auto!important;flex:1 1 auto}
+
+/* ===== Lote 183 · menu radial de conselhos dos NPCs ===== */
+.l183-rad{position:absolute;inset:0;background:radial-gradient(circle,#0a142a99 0,#0000 62%);display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none}
+.l183-ring{position:relative;width:340px;height:340px;pointer-events:auto;animation:l183in .18s ease-out}
+@keyframes l183in{from{transform:scale(.6);opacity:0}}
+.l183-rb{position:absolute;width:82px;height:82px;margin:-41px 0 0 -41px;border-radius:50%;border:2px solid #cfe3ff;background:radial-gradient(circle at 35% 30%,#5b8def,#1d3d86);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 4px;cursor:pointer;box-shadow:0 6px 18px #000a}
+.l183-rb span{font-size:24px;line-height:1}.l183-rb small{font-size:10.5px;font-weight:900;line-height:1.05;text-align:center}.l183-rb em{font-style:normal;font-size:9.5px;font-weight:800;color:#ffe08a;line-height:1}
+.l183-rb:hover{transform:scale(1.08);background:radial-gradient(circle at 35% 30%,#7aa6ff,#2752ad)}
+.l183-rb[data-k=roubar]{background:radial-gradient(circle at 35% 30%,#e8605a,#7a1d1d);border-color:#ffd0cc}
+.l183-rb[data-k=mercado]{background:radial-gradient(circle at 35% 30%,#7c6a9a,#2b2140);border-color:#e0d0ff}
+.l183-rb[data-k=honesto],.l183-rb[data-k=parar]{background:radial-gradient(circle at 35% 30%,#4fc08d,#1d6b47);border-color:#d0ffe6}
+.l183-rc{position:absolute;left:50%;top:50%;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid #fff;background:#0d1526f0;color:#dbe7ff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:6px;gap:2px}
+.l183-rc b{font-size:13px}.l183-rc small{font-size:9.5px;color:#9fc0ff;line-height:1.1;text-align:center}.l183-rc i{font-style:normal;font-size:13px;color:#fff}
+.l183-tr{display:grid;grid-template-columns:14px 52px;gap:1px 3px;align-items:center}.l183-tr u{text-decoration:none;font-size:10px}
+.l183-tr i{display:block;height:5px;border-radius:3px;background:#ffd34d;box-shadow:0 0 0 1px #ffffff33}
+@media (max-width:400px){.l183-ring{width:300px;height:300px}.l183-rb{width:74px;height:74px;margin:-37px 0 0 -37px}.l183-rb span{font-size:20px}.l183-rb small{font-size:9.5px}}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30621,6 +30637,193 @@ LISTA DE CARTAS
 - Visual novo em abas no centro da tela (Cartas, Criação, Decks, Regras) e botão Tela cheia. Criação tem Coleção, Cartas, Poderes e Mecânicas.
 - O que é salvo na lista vai direto para o jogo, sem precisar tocar em ENVIAR.
 - Só o ADM e a conta do Dr.Zeta usam a Lista de cartas.`])}catch(e){}
+
+/* ===== Lote 183 · Mapa 2D: livre-arbítrio dos NPCs e menu radial de conselhos =====
+   Cada pedestre tem uma "mente" (n.ai) com tendências próprias: crime, lei, fumo, mercado, passeio.
+   De tempos em tempos ele decide sozinho: fumar, passear por qualquer quarteirão, ir ao Mercado Ilegal,
+   virar assaltante (vira inimigo do mapa) ou policial (reforça a frota que persegue o jogador).
+   Tocar/clicar num NPC abre um menu radial de conselhos: cada conselho tem uma chance e um tempo. */
+const L183_NM=["Zé","Tonho","Maria","Juca","Dona Rosa","Beto","Cris","Léo","Paulão","Sandra","Nando","Kátia","Dudu","Seu Lima","Bia","Mano","Rita","Biel","Joana","Fábio","Lia","Tião","Vera","Caio","Neusa","Russo","Lúcia","Gui","Toninho","Fafá","Didi","Marta","Pedrão","Sol","Jair","Nina","Edu","Dani","Rafa","Cida"];
+/* conselhos: [chave, ícone, texto, chance %, segundos, tendência que sobe] */
+const L183_ADV=[["roubar","🔫","Vá roubar!",48,50,"cr"],["policia","👮","Vire policial!",40,60,"lei"],["mercado","🕶️","Vá ao Mercado Ilegal",55,30,"me"],["fumar","🚬","Fume um cigarro",70,10,"fu"],
+ ["passear","🚶","Vá passear",80,5,"pa"],["casa","🏠","Vá para casa",75,8,"pa"],["honesto","😇","Seja honesto",60,15,"cr"],["parar","🚭","Pare de fumar",65,6,"fu"]];
+const L183_ADV_COP=["largar","🧢","Largue a farda",40,30,"lei"];
+const L183_TXT={andar:"Andando pela calçada",vai:"Indo a algum lugar",fuma:"Fumando um cigarro",compra:"Comprando no Mercado Ilegal",dentro:"Passeando no quarteirão",casa:"Em casa",del:"Na Delegacia",assalt:"Virou assaltante",perse:"Perseguindo você",ferido:"No hospital"};
+const L183={on:1,rad:null,dn:null,cntT:0,polT:0,polMsg:0,cops:0,robs:0,msgT:0};
+function l183Night(){try{return typeof l141Night==="function"&&l141Night()}catch(e){return false}}
+function l183Pick(a){return a[Math.floor(Math.random()*a.length)]}
+function l183Say(n,s,t){n.say=s;n.sayT=t||2.6}
+function l183Toast(s,ms){try{l141Msg(s,ms||3200)}catch(e){}}
+/* ---------- mente de cada NPC ---------- */
+function l183Mind(n,i){if(n.ai)return n.ai;const r=l141Rng(1830+i*97),q=()=>Math.round(r()*100)/100;
+ n.ai={i,nm:L183_NM[i%L183_NM.length]+(i>=L183_NM.length?" "+(1+Math.floor(i/L183_NM.length)):""),cr:q()*.8,lei:q()*.8,fu:q(),me:q(),pa:.3+q()*.7,
+  st:"andar",ctl:0,t:8+r()*40,path:null,wait:0,adv:null,cop:0,sh0:n.sh,foe:null,hx:0,hy:0};return n.ai}
+function l183Minds(){const N=L141.npcs;for(let i=0;i<N.length;i++)l183Mind(N[i],i);return N}
+/* ---------- calçadas: cada calçada é uma linha contínua; os cruzamentos são as faixas ---------- */
+function l183SW(){return typeof L162_SW!=="undefined"?L162_SW:40}
+function l183Lane(v,max){const ST=L141_ST,RW=L141_RW,SW=l183SW();let k=Math.round((v-RW/2)/ST);k=Math.max(0,Math.min(max,k));const a=k*ST+SW/2,b=k*ST+RW-SW/2;return Math.abs(v-a)<Math.abs(v-b)?a:b}
+function l183LX(x){return l183Lane(x,L141_NX)}
+function l183LY(y){return l183Lane(y,L141_NY)}
+/* projeção do ponto na calçada mais próxima (h=true: calçada horizontal) */
+function l183Proj(x,y){const lx=l183LX(x),ly=l183LY(y);return Math.abs(x-lx)<Math.abs(y-ly)?{x:lx,y,h:false}:{x,y:ly,h:true}}
+/* caminho pelas calçadas até o ponto q (dentro de um quarteirão ou numa porta) */
+function l183Route(x,y,qx,qy){const s=l183Proj(x,y),e=l183Proj(qx,qy),P=[];if(Math.hypot(s.x-x,s.y-y)>2)P.push([s.x,s.y]);
+ const nx=e.h?l183LX(e.x):e.x,ny=e.h?e.y:l183LY(e.y);/* esquina antes do destino */
+ if(s.h){P.push([nx,s.y]);P.push([nx,ny])}else{P.push([s.x,ny]);P.push([nx,ny])}
+ P.push([e.x,e.y]);if(Math.hypot(qx-e.x,qy-e.y)>2)P.push([qx,qy]);return P}
+function l183Clear(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),k=Math.max(1,Math.ceil(d/18));for(let s=1;s<=k;s++){const t=s/k;if(l141Hit(x0+(x1-x0)*t,y0+(y1-y0)*t,12))return false}return true}
+/* ponto livre dentro do quarteirão (i,j) que dá para alcançar em linha reta da calçada */
+function l183Spot(i,j){for(let k=0;k<30;k++){const x=l141O(i)+60+Math.random()*(L141_B-120),y=l141O(j)+60+Math.random()*(L141_B-120);if(l141Hit(x,y,16))continue;const e=l183Proj(x,y);if(l183Clear(e.x,e.y,x,y))return[x,y]}return null}
+function l183Door(k){const p=L141_P.find(q=>q.k===k);return p?[p.dx,p.dy+18]:null}
+function l183MkDoor(){try{const R=l164MkRect();return[R.dx,R.dy+20]}catch(e){return l183Door("acoes")}}
+/* ---------- controle: o NPC sai da caminhada automática ---------- */
+function l183Take(n){const a=n.ai;if(a.ctl)return;a.ctl=1;n.stop=0;n.l163c=0;n.l163cd=20;n.cr=null}
+function l183Release(n){const a=n.ai;a.ctl=0;a.path=null;a.wait=0;a.st="andar";n.cr=null;n.arr=null;
+ const SW=l183SW(),RW=L141_RW,ST=L141_ST,s=l183Proj(n.x,n.y);n.x=s.x;n.y=s.y;n.hz=s.h;
+ if(s.h){n.l=Math.max(0,Math.min(L141_NY,Math.round((s.y-RW/2)/ST)));n.side=s.y-n.l*ST<RW/2?SW/2:RW-SW/2;n.p=s.x}
+ else{n.l=Math.max(0,Math.min(L141_NX,Math.round((s.x-RW/2)/ST)));n.side=s.x-n.l*ST<RW/2?SW/2:RW-SW/2;n.p=s.y}
+ if(n.dir!==1&&n.dir!==-1)n.dir=1;n.l162=1;try{l162PedFix(n)}catch(e){}a.t=20+Math.random()*40}
+function l183Go(n,q,st,then){if(!q)return false;const a=n.ai;l183Take(n);a.path=l183Route(n.x,n.y,q[0],q[1]);a.st=st||"vai";a.then=then||null;return true}
+function l183Hide(n,s){const a=n.ai;l183Take(n);a.hx=n.x;a.hy=n.y;n.x=-9999;n.y=-9999;a.hid=1;a.wait=s;n.sayT=0}
+function l183Show(n,x,y){const a=n.ai;a.hid=0;n.x=x;n.y=y}
+/* anda pelo caminho; marca "atravessando" quando está na faixa (os carros param) */
+function l183Walk(n,dt){const a=n.ai,P=a.path;if(!P||!P.length)return true;const sp=n.v*1.6*dt;let [tx,ty]=P[0];const dx=tx-n.x,dy=ty-n.y,d=Math.hypot(dx,dy);
+ if(d<=sp){n.x=tx;n.y=ty;P.shift()}else{n.x+=dx/d*sp;n.y+=dy/d*sp}
+ if(Math.abs(dx)>=Math.abs(dy)){n.hz=true;n.dir=dx>=0?1:-1}else{n.hz=false;n.dir=dy>=0?1:-1}n.t=(n.t||0)+dt;
+ const SW=l183SW(),RW=L141_RW,ST=L141_ST,lx=n.x-Math.floor(n.x/ST)*ST,ly=n.y-Math.floor(n.y/ST)*ST;
+ n.cr=((n.hz&&lx>SW&&lx<RW-SW&&ly<RW)||(!n.hz&&ly>SW&&ly<RW-SW&&lx<RW))?1:null;return !P.length}
+/* ---------- ações ---------- */
+function l183Count(){let c=0,r=0;for(const n of L141.npcs){const a=n.ai;if(!a)continue;if(a.cop&&a.st!=="ferido")c++;if(a.st==="assalt")r++}L183.cops=c;L183.robs=r}
+function l183Start(n,k){const a=n.ai;if(a.st==="assalt"||a.st==="perse"||a.st==="ferido")return false;if(!a.ctl&&n.cr!=null&&k!=="honesto"&&k!=="parar"&&k!=="largar")return false;
+ if(k==="fumar"){l183Take(n);a.path=null;a.st="fuma";a.wait=10+Math.random()*12;l183Say(n,l183Pick(["Hora do cigarrinho 🚬","Só um tragozinho...","Ahhh, que alívio."]));return true}
+ if(k==="passear"){for(let t=0;t<6;t++){const D=l183Pick(L141_D),q=l183Spot(D[0],D[1]);if(q){l183Say(n,l183Pick([`Vou dar uma volta no ${D[2]}.`,"Bora passear!","Vou esticar as pernas."]));return l183Go(n,q,"vai",{k:"dentro",s:8+Math.random()*14})}}return false}
+ if(k==="casa"){const q=l183Spot(0,3)||l183Spot(0,3);if(!q)return false;l183Say(n,"Vou pra casa descansar 🏠");return l183Go(n,q,"vai",{k:"casa",s:50+Math.random()*60})}
+ if(k==="mercado"){const q=l183MkDoor();if(!q)return false;l183Say(n,l183Pick(["Vou dar um pulo no Mercado Ilegal 🕶️","Preciso de uma encomenda lá no Morro..."]));return l183Go(n,q,"vai",{k:"compra",s:4})}
+ if(k==="policia"){if(a.cop)return false;const q=l183Door("del");if(!q)return false;l183Say(n,"Vou me alistar na polícia! 👮");return l183Go(n,q,"vai",{k:"del",s:6})}
+ if(k==="largar"){if(!a.cop)return false;a.cop=0;n.sh=a.sh0;n.l183cop=0;l183Say(n,"Chega de farda. Vou viver em paz.");return true}
+ if(k==="roubar")return l183Rob(n);
+ if(k==="honesto"){a.cr=Math.max(0,a.cr-.25);l183Say(n,"Tem razão, crime não compensa. 😇");return true}
+ if(k==="parar"){a.fu=Math.max(0,a.fu-.25);if(a.st==="fuma"){l183Release(n)}n.l183fu=0;l183Say(n,"Vou largar esse vício! 🚭");return true}
+ return false}
+/* vira assaltante: some da calçada e entra como inimigo do mapa */
+function l183Rob(n){const a=n.ai;if(a.cop||typeof L142==="undefined")return false;try{l142Build()}catch(e){}
+ const T=["Assaltante "+a.nm,2,0,"#1d1d2b","#111",["Perdi o emprego, agora é assim!","Passa tudo, playboy!","Isso é um assalto!"]];
+ const x=a.hid?a.hx:n.x,y=a.hid?a.hy:n.y,f={id:"n183_"+a.i,ty:"assalt",T,hx:x,hy:y,x,y,dir:"d",t:0,st:"idle",hp:1,mx:1,cd:0,dead:0,wx:x,wy:y,say:"",sayT:0,fl:0,l183:n};
+ L142.foes.push(f);try{l142Spawn(f)}catch(e){}l142Say(f,"Hoje eu vou roubar! 😈");
+ l183Take(n);a.path=null;a.foe=f;a.st="assalt";a.wait=120+Math.random()*80;a.hx=x;a.hy=y;n.x=-9999;n.y=-9999;a.hid=1;return true}
+function l183FoeGone(f){const i=L142.foes.indexOf(f);if(i>=0)L142.foes.splice(i,1)}
+/* volta a ser pedestre onde o inimigo estava */
+function l183Back(n,msg){const a=n.ai,f=a.foe;let x=a.hx,y=a.hy;if(f){if(isFinite(f.x)&&f.x>0){x=f.x;y=f.y}l183FoeGone(f)}a.foe=null;a.hid=0;n.x=x;n.y=y;
+ const s=l183Proj(x,y);a.path=[[s.x,s.y]];a.st="vai";a.then=null;if(msg)l183Say(n,msg)}
+/* ---------- decisão por conta própria ---------- */
+function l183Decide(n){const a=n.ai,night=l183Night();l183Count();
+ const W=[["nada",1],["fumar",.08+.3*a.fu],["passear",.12+.3*a.pa],["mercado",(.03+.15*a.me)*(night?2:.6)]];
+ if(!a.cop&&L183.robs<4)W.push(["roubar",a.cr*(night?.12:.015)]);
+ if(!a.cop&&L183.cops<6)W.push(["policia",a.lei*.025]);
+ if(a.cop&&Math.random()<.02)W.push(["largar",.2]);
+ if(Math.random()<.15)W.push(["casa",.15]);
+ let s=0;for(const w of W)s+=w[1];let r=Math.random()*s;for(const [k,p] of W){r-=p;if(r<=0){if(k!=="nada")l183Start(n,k);return}}}
+/* chega ao destino */
+function l183Arrive(n){const a=n.ai,T=a.then;a.then=null;if(!T){l183Release(n);return}
+ if(T.k==="dentro"){a.st="dentro";a.wait=T.s;return}
+ if(T.k==="casa"){a.st="casa";l183Hide(n,T.s);return}
+ if(T.k==="del"){a.st="del";l183Hide(n,T.s);return}
+ if(T.k==="compra"){a.st="compra";a.wait=T.s;l183Buy(n);return}
+ l183Release(n)}
+function l183Buy(n){let on=false;try{on=l164MkOn()&&l164Night()&&!(l164MkS().raid)}catch(e){}
+ if(!on){l183Say(n,l183Pick(["Fechado... volto depois 😒","Ih, não tem ninguém vendendo agora."]));return}
+ try{const K=l164MkS(),i=Math.floor(Math.random()*K.it.length),v=K.it[i].p;K.cash+=v;K.tot+=v;L164M.sold++;L164M.last=[i,Date.now()];l183Say(n,"Me vê um desses 🕶️");
+  const P=L141.pl;if(P&&Math.hypot(P.x-n.x,P.y-n.y)<1600)l183Toast(`🕶️ ${n.ai.nm} comprou no seu Mercado Ilegal: +${M(v)} no caixa`,2600)}catch(e){}}
+/* ---------- passo ---------- */
+function l183Step(dt){if(!L141.on||!L183.on)return;const N=l183Minds(),P=L141.pl,now=Date.now();
+ L183.cntT-=dt;if(L183.cntT<=0){L183.cntT=1;l183Count()}
+ for(const n of N){const a=n.ai;
+  /* conselho pendente */
+  if(a.adv&&now>=a.adv.at&&!a.ctl&&n.cr!=null)a.adv.at+=1500;
+  if(a.adv&&now>=a.adv.at){const v=a.adv;a.adv=null;n.l183think=0;
+   if(Math.random()*100<v.p&&l183Start(n,v.k)){l183Toast(`🧠 ${a.nm} seguiu seu conselho: ${v.t}`)}
+   else{if(!a.hid)l183Say(n,l183Pick(["Pensei bem... melhor não. 🙅","Hoje não, valeu!","Nah, não tô a fim."]));l183Toast(`🧠 ${a.nm} pensou e não seguiu o conselho (${v.p}%)`,2200)}}
+  if(a.st==="assalt"){const f=a.foe;if(!f||L142.foes.indexOf(f)<0){l183Back(n,null);continue}
+   a.hx=f.x;a.hy=f.y;a.wait-=dt;
+   if(f.sayT<=0&&Math.random()<dt*.08){let v=null,vd=220;for(const o of N){if(o===n||o.ai&&o.ai.hid)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<vd){vd=d;v=o}}if(v){l142Say(f,"Passa a carteira! 🔫");l183Say(v,"Socorro! 😱",2.2)}}
+   if(a.wait<=0&&f.st!=="chase"){l183Back(n,"Larguei essa vida de crime...");a.cr=Math.max(0,a.cr-.1)}continue}
+  if(a.st==="perse"){const f=a.foe;if(!f||L142.foes.indexOf(f)<0)l183Back(n,"Perdi o suspeito de vista.");else{a.hx=f.x;a.hy=f.y}continue}
+  if(a.st==="ferido"){a.wait-=dt;if(a.wait<=0){l183Show(n,a.hx,a.hy);const s=l183Proj(a.hx,a.hy);a.path=[[s.x,s.y]];a.st="vai";a.then=null;l183Say(n,"Saí do hospital. Que dia...")}continue}
+  if(a.hid){a.wait-=dt;if(a.wait<=0){l183Show(n,a.hx,a.hy);
+    if(a.st==="del"){a.cop=1;n.sh="#1f3f8f";n.l183cop=1;a.lei=Math.min(1,a.lei+.2);l183Say(n,"Agora eu sou da polícia! 👮",3);const P2=L141.pl;if(P2&&Math.hypot(P2.x-n.x,P2.y-n.y)<1600)l183Toast(`👮 ${a.nm} virou policial: a frota que te persegue ficou maior.`)}
+    const s=l183Proj(n.x,n.y);a.path=[[s.x,s.y]];a.st="vai";a.then=null}continue}
+  if(a.st==="vai"){if(l183Walk(n,dt))l183Arrive(n);continue}
+  if(a.st==="fuma"||a.st==="dentro"||a.st==="compra"){a.wait-=dt;n.cr=null;n.l183fu=a.st==="fuma"?1:0;
+   if(a.wait<=0){n.l183fu=0;if(a.st==="fuma")l183Release(n);else{const s=l183Proj(n.x,n.y);a.path=[[s.x,s.y]];a.st="vai";a.then=null}}continue}
+  /* andando normal: decide de vez em quando */
+  a.t-=dt;if(a.t<=0){a.t=20+Math.random()*40;if(!a.adv)l183Decide(n)}
+  /* policial vê você sendo perseguido e entra na perseguição */
+  if(a.cop&&P&&typeof L144!=="undefined"&&L144.pol.length&&l144Heat()>=60&&!a.ctl){const d=Math.hypot(P.x-n.x,P.y-n.y);
+   if(d<450&&L142.foes.filter(f=>f.l183c).length<3){try{const f=l145Cop(n.x,n.y,null);f.l183c=n;f.T=Object.assign([],f.T);f.T[0]="Policial "+a.nm;l183Take(n);a.foe=f;a.st="perse";a.hx=n.x;a.hy=n.y;n.x=-9999;n.y=-9999;a.hid=1;a.wait=1e9}catch(e){}}}}}
+/* ---------- integra com o resto do mapa ---------- */
+/* a caminhada automática (calçada/faixa) e as conversas ignoram quem está sob controle da mente */
+{const _p=L141.pedStep;if(_p)L141.pedStep=function(dt){const all=L141.npcs,free=all.filter(n=>!(n.ai&&n.ai.ctl));if(free.length===all.length)return _p.apply(this,arguments);
+ L141.npcs=free;try{return _p.apply(this,arguments)}finally{L141.npcs=all}}}
+{const _s=l141Step;l141Step=function(dt){const r=_s.apply(this,arguments);try{l183Step(dt)}catch(e){console.error("[L183]",e)}return r}}
+/* mapa sincronizado: quem a mente controla fica na posição local */
+if(typeof l167Apply==="function"){const _a=l167Apply;l167Apply=function(){const keep=[];for(const n of L141.npcs)if(n.ai&&n.ai.ctl)keep.push([n,n.x,n.y,n.hz,n.dir]);const r=_a.apply(this,arguments);for(const [n,x,y,h,d] of keep){n.x=x;n.y=y;n.hz=h;n.dir=d;n._o=null}return r}}
+/* derrotou o assaltante que era NPC: vai para o hospital e volta depois */
+{const _w=l142Win;l142Win=function(f){const r=_w.apply(this,arguments);if(f&&f.l183){const n=f.l183,a=n.ai;l183FoeGone(f);a.foe=null;a.st="ferido";a.wait=90;a.hid=1;a.hx=f.x;a.hy=f.y;n.x=-9999;n.y=-9999;a.cr=Math.max(0,a.cr-.2)}return r}}
+if(typeof l145CopDown==="function"){const _c=l145CopDown;l145CopDown=function(f,byAlly){const n=f&&f.l183c;const r=_c.apply(this,arguments);if(n){const a=n.ai;a.foe=null;a.st="ferido";a.wait=90;a.hid=1;a.hx=f.x;a.hy=f.y;a.cop=0;n.sh=a.sh0;n.l183cop=0;n.x=-9999;n.y=-9999}return r}}
+/* NPCs policiais aumentam a frota de viaturas na perseguição */
+function l183Fleet(){return Math.min(3,Math.ceil(L183.cops/2))}
+if(typeof l144PolStep==="function"){const _p=l144PolStep;l144PolStep=function(dt){const r=_p.apply(this,arguments);try{const h=l144Heat(),base=h>=60?(h>=100?4:h>=80?3:2):0,ex=l183Fleet();
+ if(base>0&&ex>0&&L144.pol.length>=1&&L144.pol.length<base+ex){L183.polT-=dt;if(L183.polT<=0){L183.polT=4;l144SpawnPol();if(Date.now()-L183.polMsg>30000){L183.polMsg=Date.now();l183Toast(`🚨 Os ${L183.cops} NPCs policiais reforçaram a perseguição: +${ex} viatura${ex>1?"s":""}`)}}}}catch(e){}return r}}
+/* desenho: farda e quepe, cigarro com fumaça, balão de pensamento */
+{const _p=l141Person;l141Person=function(c,x,y,dir,wt,L,mv){const r=_p.apply(this,arguments);if(!L)return r;try{
+ if(L.l183cop){c.fillStyle="#13254f";c.fillRect(x-10,y-58,20,6);c.beginPath();c.ellipse(x,y-58,12,3.5,0,0,7);c.fill();c.fillStyle="#f2c94c";c.fillRect(x-2,y-57,4,3);if(dir!=="u"){c.fillRect(x-7,y-33,4,4)}}
+ if(L.l183fu&&dir!=="u"){const fx=dir==="l"?-1:1,cx=x+fx*7,cy=y-46;c.strokeStyle="#f4f4f4";c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+fx*8,cy+1);c.stroke();c.fillStyle="#ff6a2b";c.fillRect(cx+fx*8-1,cy-.5,2.5,2.5);
+  const t=(L141.t||0);for(let k=0;k<3;k++){const ph=(t*.7+k/3)%1;c.fillStyle=`rgba(220,220,220,${.5*(1-ph)})`;c.beginPath();c.arc(cx+fx*9+Math.sin(ph*6+k)*4,cy-4-ph*26,2.5+ph*5,0,7);c.fill()}}}catch(e){}return r}}
+{const _t=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(_t)_t(c,vis,t,z);const fs=Math.max(12,10/z);
+ for(const n of L141.npcs){const a=n.ai;if(!a||a.hid||!vis(n.x-40,n.y-110,80,120))continue;let ic="";
+  if(a.adv)ic="🤔";else if(a.st==="vai"&&a.then){const k=a.then.k;ic=k==="compra"?"🕶️":k==="del"?"👮":k==="casa"?"🏠":"🚶"}
+  if(L183.rad&&L183.rad.n===n){c.strokeStyle="#ffd34d";c.lineWidth=3;c.beginPath();c.ellipse(n.x,n.y,18,7,0,0,7);c.stroke()}
+  if(!ic||n.sayT>0)continue;c.font=`${fs}px system-ui,sans-serif`;c.textAlign="center";c.fillText(ic,n.x,n.y-(a.cop?70:64))}}}
+/* ---------- tocar/clicar num NPC abre o menu radial ---------- */
+function l183World(cv,e){const r=cv.getBoundingClientRect(),Wd=cv.clientWidth,Hd=cv.clientHeight,z=Math.max(.5,Math.min(1,Math.min(Wd,Hd)/820));
+ return{x:L141.cam.x+(e.clientX-r.left-Wd/2)/z,y:L141.cam.y+(e.clientY-r.top-Hd/2)/z}}
+function l183NpcAt(wx,wy){let best=null,bd=46;for(const n of L141.npcs){if(!n.ai||n.ai.hid)continue;const d=Math.hypot(n.x-wx,(n.y-28)-wy);if(d<bd){bd=d;best=n}}return best}
+{const _o=L141.hookOpen;L141.hookOpen=function(el){if(_o)_o(el);L183.rad=null;const cv=el.querySelector(".l141-cv");if(!cv)return;l183Minds();
+ cv.addEventListener("pointerdown",e=>{L183.dn={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}});
+ cv.addEventListener("pointerup",e=>{const D=L183.dn;L183.dn=null;if(!D||D.id!==e.pointerId)return;if(Math.hypot(e.clientX-D.x,e.clientY-D.y)>12||performance.now()-D.t>450)return;
+  L183.tap={clientX:e.clientX,clientY:e.clientY,t:performance.now()}});
+ /* abre no "click" (vem depois do pointerup), assim o mesmo toque não aperta o botão do meio do menu */
+ cv.addEventListener("click",e=>{const T=L183.tap;L183.tap=null;if(!T||performance.now()-T.t>600)return;
+  const w=l183World(cv,T),n=l183NpcAt(w.x,w.y);if(n){L141.joy=null;l183RadOpen(n)}else if(L183.rad)l183RadClose()});
+ const h=el.querySelector(".l141-help");if(h)h.textContent+=L141.touch?" · toque num pedestre para dar um conselho":" · clique num pedestre para dar um conselho"}}
+function l183Bar(v){return `<i style="width:${Math.round(Math.max(0,Math.min(1,v))*100)}%"></i>`}
+function l183RadOpen(n){if(!L141.el||!n.ai)return;try{if(typeof l147RadClose==="function")l147RadClose()}catch(e){}l183RadClose();const a=n.ai;L183.rad={n};
+ const list=L183_ADV.map(x=>x[0]==="policia"&&a.cop?L183_ADV_COP:x),R_=window.innerWidth<420?118:128;
+ const el=document.createElement("div");el.className="l183-rad";
+ el.innerHTML=`<div class="l183-ring">${list.map((x,i)=>{const ang=-Math.PI/2+i*2*Math.PI/list.length;return `<button class="l183-rb" data-m="l183a" data-k="${x[0]}" style="left:calc(50% + ${Math.round(Math.cos(ang)*R_)}px);top:calc(50% + ${Math.round(Math.sin(ang)*R_)}px)"><span>${x[1]}</span><small>${x[2]}</small><em>${x[3]}% · ${x[4]}s</em></button>`}).join("")}
+ <button class="l183-rc" data-m="l183x"><b>🧠 ${a.nm}</b><small>${a.cop?"👮 Policial · ":""}${a.adv?"🤔 pensando no seu conselho":L183_TXT[a.st]||""}</small>
+ <span class="l183-tr"><u>😈</u>${l183Bar(a.cr)}<u>👮</u>${l183Bar(a.lei)}<u>🚬</u>${l183Bar(a.fu)}<u>🕶️</u>${l183Bar(a.me)}</span><i>✕</i></button></div>`;
+ L141.el.appendChild(el)}
+function l183RadClose(){L183.rad=null;const r=L141.el&&L141.el.querySelector(".l183-rad");if(r)r.remove()}
+function l183Advise(k){const R=L183.rad;l183RadClose();if(!R)return;const n=R.n,a=n.ai;if(!a)return;const x=(k==="largar"?L183_ADV_COP:L183_ADV.find(q=>q[0]===k));if(!x)return;
+ a[x[5]]=Math.max(0,Math.min(1,a[x[5]]+(k==="honesto"||k==="parar"||k==="largar"?-.1:.12)));
+ const p=x[3];
+ a.adv={k,at:Date.now()+x[4]*1000,p,t:x[2].replace(/!$/,"")};n.l183think=1;
+ l183Say(n,l183Pick(["Hmm... vou pensar nisso. 🤔","Será? Deixa eu pensar...","Talvez... 🤔"]),2.4);
+ l183Toast(`🧠 Conselho para ${a.nm}: "${x[2]}" · ${p}% de chance em ${x[4]} s`,2600)}
+{const _c=l141Click;l141Click=function(e){const b=e&&e.target&&e.target.closest&&e.target.closest("[data-m]");if(b){const m=b.dataset.m;
+  if(m==="l183a"){e.stopPropagation();l183Advise(b.dataset.k);return}if(m==="l183x"){e.stopPropagation();l183RadClose();return}}
+ return _c.apply(this,arguments)}}
+{const _esc=L141.onEsc;L141.onEsc=function(){if(L183.rad){l183RadClose();return true}return _esc?_esc():false}}
+try{L81_LOG.unshift(["Lote 183","20/12/2026","Livre-arbítrio dos NPCs do mapa",`MAPA 2D · NPCS COM VONTADE PRÓPRIA
+- Cada pedestre agora tem nome e uma "mente" com tendências próprias (crime, lei, fumo, Mercado Ilegal, passeio). De tempos em tempos ele decide sozinho o que fazer.
+- Pode fumar um cigarro parado na calçada, passear por qualquer quarteirão da cidade (sempre pela calçada e atravessando na faixa), ir para casa, ou ir até o Mercado Ilegal do Morro. Se o Mercado for seu e estiver aberto, a compra dele cai no seu caixa.
+- Pode virar assaltante: sai da calçada e vira um inimigo do mapa por uns 2 a 3 minutos, assusta os outros pedestres e ataca você se chegar perto. Derrotado, vai para o hospital e volta depois.
+- Pode virar policial: vai até a Delegacia e sai de farda azul e quepe. Cada 2 NPCs policiais põem mais 1 viatura atrás de você quando a polícia te persegue (até +3), e o policial que estiver perto entra na perseguição a pé.
+MAPA 2D · CONSELHOS (MENU RADIAL)
+- Toque (celular) ou clique (PC) num pedestre: abre um menu radial com 8 conselhos, cada um com a chance e o tempo. Ex.: "Vá roubar!" = 48% de virar assaltante depois de 50 s.
+- Conselhos: Vá roubar, Vire policial (ou Largue a farda), Vá ao Mercado Ilegal, Fume um cigarro, Vá passear, Vá para casa, Seja honesto, Pare de fumar.
+- Cada conselho também muda a tendência do NPC para sempre (aparece nas barrinhas do centro do menu), então ele passa a fazer aquilo mais vezes por conta própria.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
