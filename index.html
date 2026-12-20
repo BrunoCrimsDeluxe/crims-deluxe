@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v183</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v184</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30824,6 +30824,47 @@ MAPA 2D · CONSELHOS (MENU RADIAL)
 - Toque (celular) ou clique (PC) num pedestre: abre um menu radial com 8 conselhos, cada um com a chance e o tempo. Ex.: "Vá roubar!" = 48% de virar assaltante depois de 50 s.
 - Conselhos: Vá roubar, Vire policial (ou Largue a farda), Vá ao Mercado Ilegal, Fume um cigarro, Vá passear, Vá para casa, Seja honesto, Pare de fumar.
 - Cada conselho também muda a tendência do NPC para sempre (aparece nas barrinhas do centro do menu), então ele passa a fazer aquilo mais vezes por conta própria.`])}catch(e){}
+
+/* ===== Lote 184 · HeXeN: carta excluída na Lista de cartas sai do jogo inteiro =====
+   Antes: a lista tirava a carta do catálogo, mas ela continuava na coleção, no deck, nos slots e no duelo salvo do jogador;
+   a tela do HeXeN tentava desenhar uma carta que não existe mais e quebrava (o jogo não abria nessa tela).
+   Agora toda carta que não existe no catálogo é retirada de: coleção, deck personalizado, 10 slots, duelo em andamento
+   (mão, baralho, mesa dos dois lados), decks prontos, pacotes e coleções. E a tela do HeXeN nunca mais quebra por isso. */
+const L184={n:0,last:""};
+function l184Ok(id){return !!(id&&MA_ID[id])}
+function l184Purge(why){let n=0;const gone=new Set();const ok=id=>{if(l184Ok(id))return true;n++;gone.add(String(id));return false};
+ try{
+  /* catálogo */
+  for(let i=MA_POOL.length-1;i>=0;i--)if(!ok(MA_POOL[i]))MA_POOL.splice(i,1);
+  for(const k in MA_DECKS){const L=MA_DECKS[k]&&MA_DECKS[k][3];if(L&&typeof L==="object")for(const id in L)if(!ok(id))delete L[id]}
+  try{L152_COLS.forEach(c=>{if(Array.isArray(c.ids))c.ids=c.ids.filter(ok);if(c.cover&&!l184Ok(c.cover))c.cover=null})}catch(e){}
+  /* jogador */
+  const G=MAS();
+  if(G.col&&typeof G.col==="object")for(const id in G.col)if(!ok(id))delete G.col[id];
+  if(Array.isArray(G.cus))G.cus=G.cus.filter(ok);
+  if(G.l181d&&Array.isArray(G.l181d.s))G.l181d.s.forEach(s=>{if(s&&Array.isArray(s.l))s.l=s.l.filter(ok)});
+  const g=G.g;
+  if(g&&typeof g==="object")["me","ai"].forEach(w=>{const P=g[w];if(!P)return;
+   if(Array.isArray(P.deck))P.deck=P.deck.filter(ok);if(Array.isArray(P.hand))P.hand=P.hand.filter(ok);
+   if(Array.isArray(P.bd))P.bd=P.bd.filter(u=>u&&ok(u.id));
+   if(Array.isArray(P.cem))P.cem=P.cem.filter(x=>ok(x&&typeof x==="object"?x.id:x))});
+  if(g&&g.sel)g.sel=null;
+ }catch(e){console.error("L184 limpar",e)}
+ if(n){L184.n+=n;L184.last=[...gone].join(", ");console.warn(`[CD3] HeXeN: ${n} referência(s) a carta excluída retiradas (${L184.last}) · ${why||""}`);try{if(typeof save==="function")save()}catch(e){}}
+ return n}
+/* depois de cada lista aplicada (servidor, cache ou volta ao original) */
+{const _a=l175Apply;l175Apply=function(){const r=_a.apply(this,arguments);try{l184Purge("lista")}catch(e){}return r}}
+/* duelo novo nunca começa com carta inexistente */
+{const _n=maNewGame;maNewGame=function(){l184Purge("duelo");const g=_n.apply(this,arguments);try{l184Purge("duelo")}catch(e){}return g}}
+/* rede de segurança: se a tela do HeXeN falhar, limpa e tenta de novo; se ainda falhar, fecha o duelo salvo */
+{const _v=VW.cards;VW.cards=function(){try{return _v.apply(this,arguments)}catch(e1){console.error("L184 tela",e1);l184Purge("tela");
+  try{return _v.apply(this,arguments)}catch(e2){const G=MAS();if(G.g){G.g=null;try{toast("🃏 O duelo salvo tinha uma carta que não existe mais e foi encerrado.")}catch(_){}}
+   try{return _v.apply(this,arguments)}catch(e3){console.error("L184 tela 2",e3);G.tab="jog";return `<div class="card"><h2>🃏 HeXeN</h2><p>A lista de cartas mudou. Toque em Voltar e abra de novo.</p></div>`}}}}}
+try{l184Purge("abrir")}catch(e){}
+try{L81_LOG.unshift(["Lote 184","20/12/2026","HeXeN: carta excluída sai do jogo inteiro",`HEXEN · CARTA EXCLUÍDA
+- Corrigido: quando uma carta era excluída na Lista de cartas, ela continuava na coleção, no deck e no duelo salvo dos jogadores, e a tela do HeXeN dava erro e não abria.
+- Agora a carta excluída sai de tudo: catálogo, coleção, deck personalizado, os 10 slots de deck, decks prontos, pacotes, coleções e o duelo em andamento.
+- Se mesmo assim alguma tela do HeXeN falhar, o jogo limpa sozinho e abre de novo (um duelo salvo com carta que não existe mais é encerrado).`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
