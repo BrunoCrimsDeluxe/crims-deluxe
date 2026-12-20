@@ -138,6 +138,7 @@ section.band .in>p.note,#criacao .note{text-align:center;max-width:760px;margin-
 body:not(.can) section.band:not(header),body:not(.can) .tabs{display:none!important}body.can .lock{display:none}
 .lock{max-width:560px;margin:60px auto;padding:28px;text-align:center;border:1px solid var(--gold);border-radius:16px;background:rgba(0,0,0,.3)}.lock b{font:700 24px Cinzel,serif;color:var(--gold)}.lock p{color:var(--ink);font-size:16px}
 #mc_add.ok,#pw_add.ok{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.p2h{margin:4px 0;font-size:14px}.p2h summary{cursor:pointer;color:var(--gold)}.p2h p{margin:6px 0}
 button.send.ok{background:#2f8f55;border-color:#7fe0a0}
 @media(max-width:700px){header.band{position:static}.tabs button{padding:8px 10px;font-size:14px}.tabs .fsb{display:none}}
 .gwarn{grid-column:1/-1;font-size:14px;color:#ffd27a}
@@ -264,6 +265,7 @@ button.send.ok{background:#2f8f55;border-color:#7fe0a0}
 <div class="row"><div class="wide"><label for="pw_n">Nome do poder (palavra-chave)</label><input id="pw_n" placeholder="Ex.: Ganhar Turno"></div>
 <div class="wide"><label for="pw_x">Como funciona (explicação)</label><textarea id="pw_x" placeholder="Ex.: Ao entrar: encerra o turno com vitória."></textarea></div>
 <div class="wide"><button type="button" class="b pri" id="pw_g">Montar pela explicação</button></div></div>
+<details class="note p2h"><summary>O que a explicação entende</summary><p><b>Quando:</b> ao entrar / ao ser jogada, ao morrer / ao ser destruída / último suspiro, ao atacar / toda vez que atacar, no começo do turno, no fim do turno. Chance: "30%".</p><p><b>Efeitos:</b> causa N de dano (no oponente, numa criatura aleatória, na mais forte/mais fraca, em todas as inimigas, em todas), o oponente perde N de vida, você perde N de vida, cura/recupera N de vida, compra/saca N cartas, o oponente compra, descarta N, congela/paralisa (não pode atacar), destrói/elimina/mata, +N/+N, +N de ataque, +N de vida, ganha N de mana, invoca N esqueletos/fichas, ganha escudo, vence o duelo / encerra com vitória, perde o duelo / encerra com derrota, encerra/passa o turno.</p><p><b>Mecânica:</b> "ganha 1 marcador" e "ao acumular 3" / "com 3:" / "ao chegar a 3".</p></details>
 <p class="note" id="pw_m" role="status"></p>
 <div class="row"><div><label for="pw_w">Quando acontece</label><select id="pw_w"></select></div><div><label for="pw_c">Chance (%)</label><input id="pw_c" type="number" min="1" max="100"></div></div>
 <div id="pw_r"></div>
@@ -278,6 +280,7 @@ button.send.ok{background:#2f8f55;border-color:#7fe0a0}
 <div class="row"><div><label for="mc_n">Nome da mecânica</label><input id="mc_n" placeholder="Ex.: Fúria"></div><div><label for="mc_i">Ícone (emoji)</label><input id="mc_i" maxlength="4" placeholder="🔥"></div>
 <div class="wide"><label for="mc_x">Como funciona (explicação)</label><textarea id="mc_x" placeholder="Ex.: Ao atacar, ganha 1 de Fúria. Com 3: 2 de dano em todas as criaturas inimigas."></textarea></div>
 <div class="wide"><button type="button" class="b pri" id="mc_g">Montar pela explicação</button></div></div>
+<details class="note p2h"><summary>O que a explicação entende</summary><p><b>Quando:</b> ao entrar / ao ser jogada, ao morrer / ao ser destruída / último suspiro, ao atacar / toda vez que atacar, no começo do turno, no fim do turno. Chance: "30%".</p><p><b>Efeitos:</b> causa N de dano (no oponente, numa criatura aleatória, na mais forte/mais fraca, em todas as inimigas, em todas), o oponente perde N de vida, você perde N de vida, cura/recupera N de vida, compra/saca N cartas, o oponente compra, descarta N, congela/paralisa (não pode atacar), destrói/elimina/mata, +N/+N, +N de ataque, +N de vida, ganha N de mana, invoca N esqueletos/fichas, ganha escudo, vence o duelo / encerra com vitória, perde o duelo / encerra com derrota, encerra/passa o turno.</p><p><b>Mecânica:</b> "ganha 1 marcador" e "ao acumular 3" / "com 3:" / "ao chegar a 3".</p></details>
 <p class="note" id="mc_m" role="status"></p>
 <div class="row"><div><label for="mc_w">Enche quando</label><select id="mc_w"></select></div><div><label for="mc_gn">Ganha por vez</label><input id="mc_gn" type="number" min="1" max="10"></div><div><label for="mc_mx">Dispara com</label><input id="mc_mx" type="number" min="1" max="30"></div></div>
 <div id="mc_r"></div>
@@ -580,6 +583,68 @@ $("e_gp").addEventListener("click",()=>{const name=$("e_n").value.trim(),text=$(
  if(r.miss.length)msg.push("Parte que eu não entendi (fica só como texto): "+r.miss.join(" / ")+". Use Criar Poder para explicar.");
  $("e_k").value=K.join(", ");out.textContent=msg.join(" ");snap()});
 
+/* ---------- leitor de explicações v2 (Lote 182): entende muito mais jeitos de escrever em português ---------- */
+const P2={NT:"(\\d+|uma?|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)",NW:{um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10}};
+const p2n=s=>s==null?1:(P2.NW[s]||+s||1);
+const p2norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[“”"']/g,"").replace(/\s+/g," ").trim();
+const p2W=[["entra",/ao (entrar|ser (jogad|invocad|colocad|baixad|lancad)|chegar ao campo|ser posto)|quando (entra|entrar|for (jogad|invocad|colocad)|e (jogad|invocad))|\bentrada\b|ao (jogar|usar|lancar|conjurar) (esta|essa|o feitico|a carta)|ao ser usad|grito de guerra/],
+ ["morre",/(toda vez|cada vez) que .{0,40}morr|quando .{0,30}(for|e|ser) (destruid|derrotad|mort)|ao (morrer|ser (destruid|derrotad|morto)|ir (para|pro) o cemiterio|cair)|quando (morre|morrer|for (destruid|derrotad|morto)|e destruid)|ultimo suspiro|sempre que .{0,40}morr|apos morrer|(na|em) sua morte/],
+ ["ataca",/(toda vez|cada vez) que .{0,30}atac|ao (atacar|realizar (um )?ataque|entrar em combate|combater)|quando (ataca|atacar|atacando)|sempre que .{0,30}atac|apos atacar|durante o ataque/],
+ ["ini",/(comeco|inicio|abertura) d[oe] (seu |cada |cada um d[oe]s seus |todo )?turno|ao (comecar|iniciar) (o |seu |cada )?turno/],
+ ["fim",/(fim|final|termino) d[oe] (seu |cada |todo )?turno|ao (terminar|encerrar|finalizar) (o |seu |cada )?turno(?! com)/]];
+function p2Tgt(r,kind,def){
+ if(/(esta|essa|a propria|nesta|nessa) (criatura|carta|unidade)|si mesm|a si\b|nela mesma|em si\b|propria criatura/.test(r))return "si";
+ if(/(suas|seus) (criaturas|aliad|lacaios|unidades|monstros)|criaturas aliadas|aliados|todas as suas|cada (criatura|aliado) (sua|seu)/.test(r))return kind==="dano"?"inimigos":"suas";
+ if(/(todas|todos|cada)( as| os)? (criaturas |unidades |lacaios |monstros )?(inimig|do oponente|do adversario|do inimigo)|criaturas (inimigas|do oponente|do adversario)|todos os inimigos|todas as inimigas|lado inimigo|campo inimigo/.test(r))return "inimigos";
+ if(/todas as (criaturas|unidades)|todos os (lacaios|monstros)|toda a mesa|todo o campo|ambos os lados|cada criatura/.test(r))return "todas";
+ if(/mais forte|maior (ataque|forca|poder|vida)|mais poderos|mais perigos|mais alta/.test(r))return "forte";
+ if(/mais fraca|mais fraco|menor (ataque|forca|vida)|mais baixa/.test(r))return "fraco";
+ if(/aleatori|qualquer|ao acaso|sorte|alvo|uma criatura|1 criatura|outra criatura|criatura inimiga|unidade inimiga/.test(r))return "rnd";
+ if(/oponente|adversario|heroi inimigo|jogador inimigo|mago inimigo|inimigo|rosto|na cara|diretamente|no jogador adversario/.test(r))return "oponente";
+ if(/\bvoce\b|seu heroi|seu mago|o jogador|seu dono|o dono|a si/.test(r))return "voce";
+ return def}
+function p2Parse(text){const t=p2norm(text),N=P2.NT,e=[],used=[];let w="entra",c=100;
+ /* momento: o primeiro que aparece no texto */
+ let best=null;p2W.forEach(([k,rx])=>{const m=t.match(rx);if(m&&(!best||m.index<best[1]))best=[k,m.index]});if(best)w=best[0];
+ const pc=t.match(/(\d+)\s*(%|por cento)/);if(pc)c=Math.max(1,Math.min(100,+pc[1]));else if(/metade das vezes|50\/50|cara ou coroa/.test(t))c=50;
+ const free=(a,b)=>!used.some(([x,y])=>a<y&&b>x);
+ const reg=(i,len)=>{const s=t.slice(i+len);const cut=s.search(/[.;!?]|\s(e|depois|entao)\s(?=(\d|uma?|dois|duas|tres|o oponente|voce|compr|cur|cong|destr|ganh|perd|invoc|descart|caus|inflig|da\s|cri|ataq))/);return (cut<0?s:s.slice(0,cut)).slice(0,90)};
+ const before=i=>t.slice(Math.max(0,i-60),i).split(/[.;!?]/).pop();
+ const add=(m,f)=>{const i=m.index,j=i+m[0].length;if(!free(i,j))return;const x=f(m,reg(i,m[0].length),before(i));if(!x)return;used.push([i,j]);(Array.isArray(x)?x:[x]).forEach(y=>{y._i=i;e.push(y)})};
+ const R=(rx,f)=>{for(const m of t.matchAll(new RegExp(rx,"g")))add(m,f)};
+ R("(encerr|termin|finaliz|acab)\\w*[^.;]{0,25}(com |em )?vitoria|(venc|ganh)\\w* (o |a |este |esse )?(duelo|partida|jogo|batalha|combate)|vitoria (automatica|imediata|instantanea)|\\bvence\\b(?! \\d)",()=>({t:"vencer",a:"",n:0}));
+ R("(encerr|termin|finaliz|acab)\\w*[^.;]{0,25}(com |em )?derrota|(perd)\\w* (o |a |este |esse )?(duelo|partida|jogo|batalha|combate)|derrota (automatica|imediata|instantanea)",()=>({t:"perder",a:"",n:0}));
+ R("(encerr|termin|finaliz|acab|pass)\\w* (o |seu |a |sua )?(turno|vez)(?! com)",()=>({t:"fim_turno",a:"",n:0}));
+ R("\\+?"+N+"\\s*\\/\\s*\\+?"+N+"(?!\\s*%)",(m,r,b)=>({t:"bonus",a:p2Tgt(r+" "+b,"bonus","si"),n:p2n(m[1])}));
+ R("(ganh|receb|aument|adicion|soma|da|concede)\\w*\\s+\\+?"+N+"\\s+(de |pontos? de )?(ataque|forca|poder|atk|dano de ataque)\\s+e\\s+\\+?"+N+"\\s+(de |pontos? de )?(vida|defesa|resistencia|hp)",(m,r,b)=>{const a=p2n(m[2]),v=p2n(m[5]),tg=p2Tgt(r+" "+b,"bonus","si");return a===v?{t:"bonus",a:tg,n:a}:[{t:"ataque",a:tg,n:a},{t:"vida",a:tg,n:v}]});
+ R("\\+\\s*"+N+"\\s+(de |pontos? de )?(ataque|forca|poder|atk)|(ganh|receb|aument|adicion|soma|concede)\\w*\\s+\\+?"+N+"\\s+(de |pontos? de )?(ataque|forca|poder|atk)|(ataque|forca) (aumenta|sobe) (em )?"+N,(m,r,b)=>({t:"ataque",a:p2Tgt(r+" "+b,"ataque","si"),n:p2n(m[1]||m[4]||m[9])}));
+ R("\\+\\s*"+N+"\\s+(de |pontos? de )?(vida maxima|vida|defesa|resistencia|hp)|(ganh|receb|aument|adicion)\\w*\\s+\\+?"+N+"\\s+(de |pontos? de )?(vida maxima|defesa|resistencia|hp)",(m,r,b)=>({t:"vida",a:p2Tgt(r+" "+b,"vida","si"),n:p2n(m[1]||m[4])}));
+ R("(o oponente|o inimigo|o adversario|o heroi inimigo|o jogador inimigo) (perde|sofre|recebe|toma|leva) "+N+" (pontos? )?(de )?(vida|dano)",m=>({t:"dano",a:"oponente",n:p2n(m[3])}));
+ R("(voce|o jogador|seu heroi|o dono) (perde|sofre|recebe|toma|leva) "+N+" (pontos? )?(de )?(vida|dano)|(perc|perd)a "+N+" (pontos? )?de vida",m=>({t:"dano",a:"voce",n:p2n(m[3]||m[8])}));
+ R("(todas as |todos os |as |os )?(criaturas?|unidades?|lacaios?|inimigos?|aliad\\w*)( \\w+){0,3} (perde|perdem|sofre|sofrem|recebe|recebem|toma|tomam|leva|levam) "+N+" (pontos? )?(de )?(vida|dano)",(m,r,b)=>({t:"dano",a:p2Tgt(m[0]+" "+b,"dano","rnd"),n:p2n(m[6])}));
+ R("(tira|remove|retira|drena|rouba|suga)\\w* "+N+" (pontos? )?de vida",(m,r,b)=>({t:"dano",a:p2Tgt(r+" "+b,"dano","oponente"),n:p2n(m[2])}));
+ R(N+" (pontos? )?(de )?dano|dano (igual a|de) "+N,(m,r,b)=>{const rr=r+" "+(/(caus|inflig|aplic|desfer|dispar|lanc)/.test(b)?"":b.replace(/.*(caus|inflig)\w*/,""));return {t:"dano",a:p2Tgt(rr,"dano",/criatura|unidade|lacaio/.test(rr)?"rnd":"oponente"),n:p2n(m[1]||m[5])}});
+ R("(cura|curar|cure|curam|recupera|recuperar|recupere|restaura|restaurar|regenera|regenerar|ganha|ganhe|ganhar|recebe|receba|recebem|ganham)\\w*\\s+"+N+"\\s+(pontos? )?(de )?vida(?! maxima)|(cura|curar|cure|recupera|restaura)\\w*\\s+"+N,(m,r,b)=>{const rr=r+" "+b;const a=/suas criaturas|seus aliados|todas as suas|aliad/.test(rr)?"suas":/(esta|essa|a propria) criatura|si mesm|propria/.test(rr)?"si":"voce";return {t:"cura",a,n:p2n(m[2]||m[6])}});
+ R("(o oponente|o inimigo|o adversario) (compra|saca|puxa)\\w*\\s+"+N+"?\\s*cartas?",m=>({t:"comprar",a:"oponente",n:p2n(m[3])}));
+ R("(compr|sac|pux|peg|retir|tir)\\w*\\s+(mais\\s+)?"+N+"?\\s*(nova |novas )?cartas?( do (seu )?(baralho|deck))?|(compr)\\w* (uma |1 )?carta",m=>({t:"comprar",a:"voce",n:p2n(m[3])}));
+ R("(voce|o jogador) descart\\w*(\\s+"+N+")?(\\s*cartas?)?|descart\\w*\\s+"+N+"(\\s*cartas?)?|descart\\w*\\s+(uma |a |sua )?cartas?",(m,r,b)=>({t:"descartar",a:m[1]?"voce":/(oponente|inimigo|adversario)[^.;,]{0,25}$/.test(b)||/^\\w*\\s+(da mao )?(do|o) (oponente|inimigo|adversario)/.test(r)?"oponente":"voce",n:p2n(m[3]||m[5])}));
+ R("(congel|paralis|atordo|imobiliz|prend|enraiz|petrific|aprision)\\w*|(nao (pode|podera|consegue) atacar|perde (o |seu )?proximo ataque|fica sem atacar)",(m,r,b)=>({t:"congelar",a:p2Tgt(r+" "+b,"congelar","forte")==="si"?"forte":(()=>{const x=p2Tgt(r+" "+b,"congelar","forte");return ["forte","fraco","rnd","inimigos"].includes(x)?x:"forte"})(),n:0}));
+ R("(destroi|destruir|destrua|destroem|elimina|eliminar|elimine|mata|matar|mate|aniquila|aniquilar|executa|executar|extermina)\\b",(m,r,b)=>{const x=p2Tgt(r,"destruir","forte");return {t:"destruir",a:["forte","fraco","rnd","inimigos"].includes(x)?x:x==="todas"?"inimigos":"forte",n:0}});
+ R("(ganh|receb|recuper|ger|adicion)\\w*\\s+\\+?"+N+"\\s+(de )?(mana|cristal|cristais|energia magica)|\\+\\s*"+N+"\\s+(de )?(mana|cristal)",m=>({t:"mana",a:"",n:p2n(m[2]||m[5])}));
+ R("(invoc|invoq|convoc|convoq|cri|ger|levant|ergu|chama|traz)\\w*\\s+"+N+"?\\s*(esqueletos?|fichas?|zumbis?|lacaios?|soldados?|criaturas? 1\\/1|servos?|mortos?)",m=>({t:"invocar",a:"",n:p2n(m[2])}));
+ R("(ganh|receb|d[ae]|concede|recebem|ganham|ativa|com)\\w*\\s+(um |uma |o )?(escudo|barreira|protecao|blindagem)",(m,r,b)=>({t:"escudo",a:/suas criaturas|aliad|todas as suas/.test(r+" "+b)?"suas":"si",n:0}));
+ e.sort((a,b)=>a._i-b._i);e.forEach(x=>delete x._i);
+ /* mecânicas: quanto ganha e com quanto dispara */
+ const gm=t.match(new RegExp("(ganh|receb|adicion|acumul|coloc|som|ger|carreg)\\w*\\s+(\\+\\s*)?"+N+"\\s+(marcador|ponto|carga|contador|nivel|token|ficha de|de\\s+\\w+)")),
+  mm=t.match(new RegExp("(acumul\\w*|junt\\w*|cheg\\w* (a|em)|ating\\w*|complet\\w*|tiver|ter|alcanc\\w*|reun\\w*|encher com|somar|chegando a|bater|com)\\s+"+N+"\\s*(marcadores?|pontos?|cargas?|contadores?|niveis|tokens?|de\\s+[a-z]+)?\\s*[:,.]?"));
+ const g=gm?p2n(gm[3]):null,max=mm?p2n(mm[3]):null;
+ /* o que ficou sem entender */
+ const miss=[];t.split(/[.;!?\n]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>{const i=t.indexOf(s);const hit=used.some(([a,b])=>a<i+s.length&&b>i);
+  if(!hit&&!p2W.some(([,rx])=>rx.test(s))&&!/^(caso|se |quando|sempre|ao |com \d|acumul|ganha \d|cada vez)/.test(s)&&s.length>3)miss.push(s)});
+ return {w,c,e:e.slice(0,8),miss,g,max}}
+/* troca o leitor antigo pelo novo nos poderes e nas mecânicas */
+try{pwParse=p2Parse}catch(_){}
+
 /* ---------- excluir (Lote 179): toque duas vezes para confirmar ---------- */
 const twice=(b,txt,fn)=>{if(b.dataset.ok){delete b.dataset.ok;b.classList.remove("ok");fn();return}b.dataset.ok=1;b.classList.add("ok");const t0=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.classList.remove("ok");b.textContent=t0}},4000)};
 document.addEventListener("click",e=>{const c=e.target.closest("[data-cdel]");if(c){const id=c.dataset.cdel,nm=(colCards().find(x=>x.id===id)||{}).n||id;
@@ -610,11 +675,9 @@ $("mc_add").addEventListener("click",()=>{mfx.e.push({t:"dano",a:"oponente",n:1}
 $("mc_w").addEventListener("change",()=>{mfx.w=$("mc_w").value;mcDraw()});
 $("mc_gn").addEventListener("input",()=>{mfx.g=Math.max(1,Math.min(10,Math.round(+$("mc_gn").value||1)));$("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):""});
 $("mc_mx").addEventListener("input",()=>{mfx.max=Math.max(1,Math.min(30,Math.round(+$("mc_mx").value||3)));$("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):""});
-const mcParse=()=>{const t=$("mc_x").value;if(!t.trim())return false;const tn=nrm(t);
- const r=pwParse(t.replace(/(com|ao chegar a|ao acumular|quando (?:tiver|chegar a|encher com|acumular)|ao juntar|ao completar)\s*\d+[^:,.]*[:,]/ig,". "));
- const mx=tn.match(/(?:com|chegar a|tiver|encher com|ao juntar|acumul\w*|complet\w*|atingir|chegar em)\s*(\d+)/),gn=tn.match(/(?:ganha|recebe|adiciona|acumula)\w*\s+(\d+)/);
- if(!r.e.length)return false;{const W=[["morre",/morr|destruid|morte/],["ataca",/atac/],["ini",/(comeco|inicio) d[oe] (seu )?turno/],["fim",/(fim|final) d[oe] (seu )?turno/],["entra",/entr[ae]|jogad|invocad|ao usar/]];let best=null;W.forEach(([k,rx])=>{const m=tn.match(rx);if(m&&(best==null||m.index<best[1]))best=[k,m.index]});if(best)r.w=best[0]}mfx={w:r.w,g:gn?Math.max(1,Math.min(10,+gn[1])):1,max:mx?Math.max(1,Math.min(30,+mx[1])):3,e:r.e};mcDraw();
- $("mc_m").textContent=r.miss.length?"Parte que eu não entendi (fica só como texto): "+r.miss.join(" / "):"Entendi a explicação. Confira abaixo.";return true};
+const mcParse=()=>{const t=$("mc_x").value;if(!t.trim())return false;const r=p2Parse(t);if(!r.e.length)return false;
+ mfx={w:r.w,g:Math.max(1,Math.min(10,r.g||1)),max:Math.max(1,Math.min(30,r.max||3)),e:r.e};mcDraw();
+ $("mc_m").textContent=(r.miss.length?"Parte que eu não entendi (fica só como texto): "+r.miss.join(" / ")+". ":"Entendi a explicação. ")+`Confira abaixo: enche ${PW_WS[mfx.w].toLowerCase()}, +${mfx.g} por vez, dispara com ${mfx.max}.`;return true};
 const mcNoFx=()=>{$("mc_m").textContent="Não consegui transformar a explicação em efeitos do jogo. Toque em \"Adicionar efeito\" e escolha o efeito (dano, cura, comprar cartas, +X/+X, congelar, destruir…), em quem e a quantidade. Depois salve.";
  const b=$("mc_add");b.classList.add("ok");b.scrollIntoView({block:"center"});setTimeout(()=>b.classList.remove("ok"),2500)};
 $("mc_g").addEventListener("click",()=>{if(!mcParse())mcNoFx()});
