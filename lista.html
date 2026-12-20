@@ -106,6 +106,12 @@ button.dng{border-color:#8a3a2c;color:#ffb4a0}
 .gpl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gpl input{flex:1 1 150px;width:auto;margin:0}.gpl button{width:auto;flex:none;cursor:pointer;margin:0}
 button.send{width:auto;min-height:52px;padding:10px 20px;font:700 17px Cinzel,serif;letter-spacing:0;background:#c0392b;border-color:#ff8f7a;color:#fff;cursor:pointer;margin:0}
 button.send:disabled{opacity:.5;cursor:not-allowed}
+.pkl{max-height:46vh;overflow:auto;display:grid;gap:4px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px}
+.pk{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;color:var(--ink);font-size:15px;cursor:pointer}.pk:hover{background:rgba(255,255,255,.05)}
+.pk input{width:22px;min-height:22px;margin:0;flex:none}.pk small{color:var(--mute)}
+body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
+#ncol{width:auto;padding:8px 18px}
+
 .gwarn{grid-column:1/-1;font-size:14px;color:#ffd27a}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -118,7 +124,7 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
 <div id="lg" class="gpl"></div>
 <button type="button" class="b send" id="send">ENVIAR PARA O JOGO</button></div>
 <div class="stats" id="stats"></div>
-<nav class="nav"><a href="#cartas">Cartas</a><a href="#poderes">Poderes e magias</a><a href="#decks">Decks prontos</a><a href="#regras">Regras</a><a href="#loja">Raridades e pacotes</a><a href="#extras">Fichas invocadas</a></nav>
+<nav class="nav"><a href="#cartas">Cartas</a><a href="#colecoes">Coleções</a><a href="#poderes">Poderes e magias</a><a href="#decks">Decks prontos</a><a href="#regras">Regras</a><a href="#loja">Raridades e pacotes</a><a href="#extras">Fichas invocadas</a></nav>
 </div></header>
 
 <section class="band" id="cartas"><div class="in">
@@ -131,7 +137,7 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
 <div><label for="fr">Raridade</label><select id="fr"></select></div>
 <div><label for="fo">Ordenar por</label><select id="fo"><option value="col">Coleção e custo</option><option value="m">Custo</option><option value="n">Nome</option><option value="a">Ataque (maior)</option><option value="v">Vida (maior)</option><option value="r">Raridade</option></select></div>
 </form>
-<div class="bar"><span id="cnt"></span><span id="sv"></span><div class="tools"><button class="b pri" id="new" type="button">Nova carta</button><label style="display:flex;gap:6px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="fx" style="width:20px;min-height:20px;margin:0"> Só editadas, novas e excluídas</label><button class="b" id="cp" type="button">Copiar mudanças</button><button class="b" id="clr" type="button">Limpar filtros</button></div></div>
+<div class="bar"><span id="cnt"></span><span id="sv"></span><div class="tools"><button class="b pri" id="new" type="button">Criar Cartas</button><label style="display:flex;gap:6px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="fx" style="width:20px;min-height:20px;margin:0"> Só editadas, novas e excluídas</label><button class="b" id="cp" type="button">Copiar mudanças</button><button class="b" id="clr" type="button">Limpar filtros</button></div></div>
 <div id="grid"></div>
 </div></section>
 
@@ -147,6 +153,7 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
 <div><label for="e_m">Custo de mana</label><input id="e_m" type="number" min="0" max="20"></div>
 <div><label for="e_a">Ataque</label><input id="e_a" type="number" min="0" max="99"></div>
 <div><label for="e_v">Vida</label><input id="e_v" type="number" min="0" max="99"></div>
+<div><label for="e_q">Máx. de cópias no deck</label><input id="e_q" type="number" min="1" max="9"></div>
 <div class="w"><label for="e_k">Poderes (separados por vírgula)</label><input id="e_k" list="kwl" placeholder="Ex.: Guardião, Escudo">
 <datalist id="kwl"></datalist>
 <div class="kwrow"><select id="e_ka" style="flex:1 1 200px;width:auto;margin:0" aria-label="Adicionar poder"></select><button type="button" class="b" id="e_kb">Adicionar poder</button><button type="button" class="b" id="e_kt">Gerar texto pelos poderes</button></div></div>
@@ -154,7 +161,22 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
 <div class="acts"><button type="button" class="b pri" id="e_s">Salvar</button><button type="button" class="b" id="e_u">Voltar ao original</button><button type="button" class="b dng" id="e_d">Excluir carta</button><button type="button" class="b" id="e_q">Cancelar</button></div>
 </form></dialog>
 
-<section class="band alt" id="poderes"><div class="in">
+<section class="band alt" id="colecoes"><div class="in">
+<div class="sh"><h2>Coleções</h2><button type="button" class="b pri ed" id="ncol">Criar coleção</button></div>
+<p class="note">Cada coleção tem o seu booster na Loja do HeXeN. Escolha as cartas, o nome e o preço do booster; depois toque em ENVIAR PARA O JOGO.</p>
+<div class="dk" id="cl"></div>
+</div></section>
+
+<dialog id="co"><div class="sf">
+<h2 id="cot" style="margin:0">Criar coleção</h2>
+<div class="row"><div><label for="co_i">Ícone (emoji)</label><input id="co_i"></div><div><label for="co_n">Nome da coleção</label><input id="co_n"></div><div id="co_pw"><label for="co_p">Preço do booster (R$)</label><input id="co_p" type="number" min="0" step="1000"></div><div class="wide"><label for="co_x">Descrição</label><textarea id="co_x" style="min-height:60px"></textarea></div></div>
+<p class="note" id="co_bn"></p>
+<div id="co_pick"><div class="row"><div><label for="co_q">Buscar carta</label><input id="co_q" type="search"></div><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="co_o" style="width:20px;min-height:20px;margin:0"> Só as escolhidas</label><b id="co_n2" class="note"></b></div>
+<div id="co_l" class="pkl"></div></div>
+<div class="acts"><button type="button" class="b pri" id="co_s">Salvar coleção</button><button type="button" class="b dng" id="co_del">Excluir coleção</button><button type="button" class="b" id="co_c">Cancelar</button></div>
+</div></dialog>
+
+<section class="band" id="poderes"><div class="in">
 <div class="sh"><h2>Poderes e magias</h2><button type="button" class="ed" data-sec="poderes">Editar poderes</button></div>
 <p class="note">Toque num poder para ver todas as cartas que o têm. O número mostra quantas criaturas usam cada um.</p>
 <div id="gloss"></div>
@@ -205,7 +227,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const RC={c:"#b9b9c2",u:"#4fc3ff",r:"#c77dff",l:"#ffc53d"},RO={c:0,u:1,r:2,l:3},CO={arc:0,zum:1,sam:2,rob:3};
 const money=v=>v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR")+" mi":v>=1e3?"R$ "+(v/1e3).toLocaleString("pt-BR")+" mil":"R$ "+v;
-let C0=D.cards.slice(),B={};C0.forEach(c=>B[c.id]=c);let SRV={};
+let C0=D.cards.map(c=>Object.assign({q:c.r==="l"?1:3},c)),B={};C0.forEach(c=>B[c.id]=c);let SRV={};
 let E={},C=[];
 let KX={};D.G.forEach(g=>KX[g.n]=g.x);
 const merge=()=>{C=C0.map(c=>{const e=E[c.id],b=Object.assign({},c,{p:RP(c.r)||c.p});return e?Object.assign(b,e,{_e:1}):b}).concat(Object.keys(E).filter(id=>!B[id]&&!E[id].del).map(id=>Object.assign({id},E[id],{_n:1})));
@@ -218,19 +240,19 @@ $("kwl").innerHTML=D.G.map(g=>`<option value="${esc(g.n)}">`).join("");
 $("e_ka").innerHTML=D.G.map(g=>`<option value="${esc(g.n)}">${esc(g.g)}: ${esc(g.n)}</option>`).join("");
 opt("fe","Todos",Object.entries(D.EL).map(([k,v])=>[k,v[1]]));
 opt("fr","Todas",["c","u","r","l"].map(k=>[k,D.RAR[k][0]]));
-const stats=()=>{const L=C.filter(c=>!c.del);$("stats").innerHTML=`<button class="stat" data-c=""><b>${L.length}</b><span>cartas no total</span></button>`+Object.entries(D.COLS).map(([k,v])=>`<button class="stat" data-c="${k}"><b>${L.filter(c=>c.c===k).length}</b><span>${esc(v)}</span></button>`).join("")};
+const stats=()=>{const L=C.filter(c=>!c.del);$("stats").innerHTML=`<button class="stat" data-c=""><b>${L.length}</b><span>cartas no total</span></button>`+colList().map(([k,v])=>`<button class="stat" data-c="${k}"><b>${L.filter(c=>inCol(c,k)).length}</b><span>${esc(v)}</span></button>`).join("")};
 const KWRX=new RegExp("(ENTRADA:?|"+D.G.map(g=>g.n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).concat(["Ascender","Avanço","Drena","Renascer \\(1\\)","Infectad[oa]s?","Honra","Energia Nuclear","Energia","Cemitério"]).sort((a,b)=>b.length-a.length).join("|")+")","g");
 const hi=t=>esc(t).replace(KWRX,"<b>$1</b>");
 const tile=c=>{const el=D.EL[c.e]||["","?"];return `<article class="cd${c.del?" gone":""}" style="--rc:${RC[c.r]||"#888"}">
-<div class="top"><div class="mn" title="Custo de mana">${+c.m||0}</div><div><div class="nm">${esc(c.n)}</div><div class="sub">${c.t==="c"?"Criatura":"Feitiço"} · ${el[0]} ${el[1]} · ${esc(D.COLS[c.c])}</div></div><div class="ic" aria-hidden="true">${esc(c.i||"")}</div></div>
+<div class="top"><div class="mn" title="Custo de mana">${+c.m||0}</div><div><div class="nm">${esc(c.n)}</div><div class="sub">${c.t==="c"?"Criatura":"Feitiço"} · ${el[0]} ${el[1]} · ${esc(colName(c.c))} · até ${+c.q||(c.r==="l"?1:3)} no deck</div></div><div class="ic" aria-hidden="true">${esc(c.i||"")}</div></div>
 ${c.t==="c"?`<div class="st"><span class="pill atk">Ataque ${+c.a||0}</span><span class="pill vid">Vida ${+c.v||0}</span>${(c.k||[]).map(k=>`<button type="button" class="pill kw" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>`:""}
 <div class="tx">${hi(c.x||"")}</div>
 <div class="ft"><span class="rr">${esc(RN(c.r))} ${c.del?'<span class="tag del">Excluída</span>':c._n?'<span class="tag">Nova</span>':c._e?'<span class="tag">Editada</span>':""}</span><span>${money(c.p||0)} · ${esc(c.id)}</span></div>
 <button type="button" class="ed" data-ed="${esc(c.id)}">${c.del?"Restaurar":"Editar"}</button></article>`};
-const rowOf=c=>({"Nome":c.n,"Coleção":D.COLS[c.c],"Tipo":c.t==="c"?"Criatura":"Feitiço","Elemento":(D.EL[c.e]||["",""])[1],"Custo":String(c.m),"Ataque":c.t==="c"?String(c.a):"","Vida":c.t==="c"?String(c.v):"","Poderes":(c.k||[]).join(", "),"Efeito":c.x,"Raridade":RN(c.r),"Preço base":money(c.p||0),"Situação":c.del?"Excluída":c._n?"Nova":c._e?"Editada":"Original","ID":c.id});
+const rowOf=c=>({"Nome":c.n,"Coleção":colName(c.c),"Tipo":c.t==="c"?"Criatura":"Feitiço","Elemento":(D.EL[c.e]||["",""])[1],"Custo":String(c.m),"Ataque":c.t==="c"?String(c.a):"","Vida":c.t==="c"?String(c.v):"","Poderes":(c.k||[]).join(", "),"Efeito":c.x,"Raridade":RN(c.r),"Máx. no deck":String(c.q||""),"Preço base":money(c.p||0),"Situação":c.del?"Excluída":c._n?"Nova":c._e?"Editada":"Original","ID":c.id});
 let shown=C;
 const draw=()=>{merge();stats();const q=$("q").value.trim().toLowerCase(),fc=$("fc").value,ft=$("ft").value,fe=$("fe").value,fr=$("fr").value,fo=$("fo").value;
- let L=C.filter(c=>(!fc||c.c===fc)&&(!ft||c.t===ft)&&(!fe||c.e===fe)&&(!fr||c.r===fr)&&(!$("fx").checked||c.del||c._n||c._e)&&(!q||(c.n+" "+(c.k||[]).join(" ")+" "+(c.x||"")).toLowerCase().includes(q)));
+ let L=C.filter(c=>(!fc||inCol(c,fc))&&(!ft||c.t===ft)&&(!fe||c.e===fe)&&(!fr||c.r===fr)&&(!$("fx").checked||c.del||c._n||c._e)&&(!q||(c.n+" "+(c.k||[]).join(" ")+" "+(c.x||"")).toLowerCase().includes(q)));
  const s={col:(a,b)=>(CO[a.c]??9)-(CO[b.c]??9)||(a.t>b.t?1:a.t<b.t?-1:0)||a.m-b.m||a.n.localeCompare(b.n),m:(a,b)=>a.m-b.m||a.n.localeCompare(b.n),n:(a,b)=>a.n.localeCompare(b.n),a:(a,b)=>b.a-a.a||a.m-b.m,v:(a,b)=>b.v-a.v||a.m-b.m,r:(a,b)=>RO[b.r]-RO[a.r]||a.m-b.m}[fo];
  L.sort(s);shown=L;
  const nE=Object.keys(E).length,nS=Object.keys(S).length;$("sv").textContent=[nE?`${nE} ${nE===1?"carta mudada":"cartas mudadas"}`:"",nS?`${nS} ${nS===1?"seção mudada":"seções mudadas"}`:""].filter(Boolean).join(" · ");
@@ -251,6 +273,7 @@ const DEF={
  rar:["c","u","r","l"].map(k=>({k,n:D.RAR[k][0],p:D.RAR[k][2]})),
  packs:D.packs.map(p=>({n:p[2],p:p[3],x:p[4]})),
  opp:D.opp.map(o=>({n:o[0],lv:o[2],ap:o[3],hp:o[4],mx:o[5]})),
+ cols:[["arc","🔮",0],["zum","🧟",800000],["sam","⛩️",800000],["rob","🤖",800000]].map(([k,i,p])=>({k,i,n:D.COLS[k],x:"",p,ids:[]})),
  fichas:[...D.tokens.filter(t=>t.id!=="coin").map(t=>({i:t.i,n:t.n,m:t.m,a:t.a,v:t.v,x:{z0:"Levantado do Cemitério (Senhor da Cova, Cova Coletiva, Infectado que morre).",sm0:"Postura: recebe 1 a menos de dano de criaturas. Vem de Guarda de Honra.",rb0:"Ascender (voa). Vem de Drones, Nave-mãe e Enxame de Drones."}[t.id]||""})),{i:"💀",n:"Esqueleto Soldado",m:1,a:1,v:1,x:"O Necromante (Ritual dos Ossos) invoca 2 cópias desta carta comum."}]};
 const SCH={
  regras:{t:"Regras do duelo",f:[["x","Regra","area"]]},
@@ -281,7 +304,7 @@ const renderSecs=()=>{
  $("pk").innerHTML=sec("packs").map(p=>`<tr><td>${esc(p.n)}</td><td>${money(+p.p||0)}</td><td>${esc(p.x)}</td></tr>`).join("");
  $("op").innerHTML=sec("opp").map(o=>`<tr><td>${esc(o.n)}</td><td>${+o.lv||0}</td><td>${money(+o.ap||0)}</td><td>${+o.hp||0}</td><td>${+o.mx?"+"+(+o.mx):"não"}</td></tr>`).join("");
  $("tk").innerHTML=sec("fichas").map(t=>`<div><b>${esc(t.i)} ${esc(t.n)}</b><div class="note">Custo ${+t.m||0} · Ataque ${+t.a||0} · Vida ${+t.v||0}</div><div class="tx">${esc(t.x)}</div></div>`).join("");
- keepOpt("fr","Todas",sec("rar").map(r=>[r.k,r.n]));{const v=$("e_r").value;$("e_r").innerHTML=sec("rar").map(r=>`<option value="${r.k}">${esc(r.n)}</option>`).join("");if(v)$("e_r").value=v}
+ keepOpt("fr","Todas",sec("rar").map(r=>[r.k,r.n]));keepOpt("fc","Todas",colList());{const v=$("e_c").value;$("e_c").innerHTML=colList().map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join("");if(v)$("e_c").value=v}renderCols();{const v=$("e_r").value;$("e_r").innerHTML=sec("rar").map(r=>`<option value="${r.k}">${esc(r.n)}</option>`).join("");if(v)$("e_r").value=v}
  $("kwl").innerHTML=P.map(g=>`<option value="${esc(g.n)}">`).join("");
  {const v=$("e_ka").value;$("e_ka").innerHTML=P.map(g=>`<option value="${esc(g.n)}">${esc(g.g)}: ${esc(g.n)}</option>`).join("");$("e_ka").value=v}};
 /* editor de seção */
@@ -322,11 +345,11 @@ const saveSec=async(k,rw)=>{if(rw)S[k]={rows:JSON.parse(JSON.stringify(rw))};els
 const save=async(id,data)=>{if(data)E[id]=data;else delete E[id];lsSave();draw();
  if(!db){say("Guardado neste aparelho. Toque em ENVIAR PARA O JOGO para valer no jogo.");return}
  try{const d=db.doc("cartas/"+id);if(data)await d.set(data);else await d.delete();say("Salvo")}catch(e){say("Não salvou no servidor: tente de novo")}};
-const FIELDS=["n","i","c","t","e","r","p","m","a","v","x"];
-const openEd=id=>{const c=id?C.find(x=>x.id===id)||B[id]:{n:"",i:"✨",c:"arc",t:"c",e:"fo",r:"c",p:8000,m:1,a:1,v:1,k:[],x:""};cur=id||("n"+Date.now().toString(36));
+const FIELDS=["n","i","c","t","e","r","p","m","a","v","q","x"];
+const openEd=id=>{const c=id?C.find(x=>x.id===id)||B[id]:{n:"",i:"✨",c:"arc",t:"c",e:"fo",r:"c",p:8000,m:1,a:1,v:1,q:3,k:[],x:""};cur=id||("n"+Date.now().toString(36));
  $("dt").textContent=id?"Editar carta":"Nova carta";FIELDS.forEach(f=>$("e_"+f).value=c[f]??"");$("e_k").value=(c.k||[]).join(", ");
  $("e_u").hidden=!(id&&B[id]&&E[id]);$("e_u").textContent="Voltar ao que está no jogo";$("e_d").hidden=!id;$("dlg").showModal();snap()};
-const readForm=()=>{const o={};FIELDS.forEach(f=>{const v=$("e_"+f).value;o[f]=["p","m","a","v"].includes(f)?Math.max(0,+v||0):v.trim()});o.k=$("e_k").value.split(",").map(s=>s.trim()).filter(Boolean);if(o.t==="s"){o.a=0;o.v=0;o.k=[]}return o};
+const readForm=()=>{const o={};FIELDS.forEach(f=>{const v=$("e_"+f).value;o[f]=f==="q"?Math.max(1,Math.min(9,Math.round(+v||1))):["p","m","a","v"].includes(f)?Math.max(0,+v||0):v.trim()});o.k=$("e_k").value.split(",").map(s=>s.trim()).filter(Boolean);if(o.t==="s"){o.a=0;o.v=0;o.k=[]}return o};
 $("e_s").addEventListener("click",()=>{const o=readForm();if(!o.n){$("e_n").focus();return}
  const b=B[cur];if(b&&FIELDS.every(f=>String(b[f])===String(o[f]))&&b.k.join(",")===o.k.join(","))save(cur,null);else save(cur,o);$("dlg").close();cur=null;snap()});
 $("e_u").addEventListener("click",()=>{save(cur,null);$("dlg").close();cur=null;snap()});
@@ -346,6 +369,39 @@ $("cp").addEventListener("click",async()=>{const L=Object.keys(E).map(id=>{const
 const snap=()=>{try{window.claude?.hot?.snapshot(()=>cur?{cur,f:readForm()}:sk?{sk,sdi,rows}:{})}catch(e){}};
 const restore=d=>{if(d&&d.sk&&SCH[d.sk]){openSec(d.sk,d.sdi);rows=d.rows||rows;drawRows();return}if(d&&d.cur){openEd(B[d.cur]||E[d.cur]?d.cur:null);cur=d.cur;FIELDS.forEach(f=>{if(d.f[f]!=null)$("e_"+f).value=d.f[f]});$("e_k").value=(d.f.k||[]).join(", ")}};
 try{window.claude?.hot?.ready?window.claude.hot.ready(restore):0}catch(e){}
+/* ---------- coleções (Lote 176) ---------- */
+const BASEC=["arc","zum","sam","rob"],PKI={zum:3,sam:4,rob:5};
+const colName=k=>{const r=sec("cols").find(x=>x.k===k);return r?r.n:(D.COLS[k]||k)};
+const colList=()=>sec("cols").map(r=>[r.k,r.n]);
+const inCol=(c,k)=>c.c===k||(sec("cols").find(x=>x.k===k)||{ids:[]}).ids.includes(c.id);
+let ck=null,cpick=new Set();
+const colCards=()=>C0.concat(Object.keys(E).filter(id=>!B[id]).map(id=>Object.assign({id},E[id]))).map(c=>E[c.id]&&B[c.id]?Object.assign({},c,E[c.id]):c).filter(c=>!c.del);
+const drawPick=()=>{const q=$("co_q").value.trim().toLowerCase(),only=$("co_o").checked;
+ const L=colCards().filter(c=>(!q||(c.n+" "+(c.x||"")).toLowerCase().includes(q))&&(!only||cpick.has(c.id))).sort((a,b)=>a.n.localeCompare(b.n));
+ $("co_l").innerHTML=L.map(c=>`<label class="pk"><input type="checkbox" data-pk="${esc(c.id)}" ${cpick.has(c.id)?"checked":""}><span>${esc(c.i||"")} <b>${esc(c.n)}</b> <small>${c.t==="c"?"Criatura "+(+c.a||0)+"/"+(+c.v||0):"Feitiço"} · custo ${+c.m||0} · ${esc(RN(c.r))} · ${esc(colName(c.c))}</small></span></label>`).join("")||`<p class="note">Nenhuma carta.</p>`;
+ $("co_n2").textContent=`${cpick.size} ${cpick.size===1?"carta escolhida":"cartas escolhidas"}`};
+const openCol=k=>{ck=k||("c"+Date.now().toString(36));const r=sec("cols").find(x=>x.k===k)||{k:ck,i:"🃏",n:"",x:"",p:800000,ids:[]};
+ $("cot").textContent=k?"Editar coleção":"Criar coleção";$("co_i").value=r.i||"";$("co_n").value=r.n||"";$("co_p").value=+r.p||0;$("co_x").value=r.x||"";
+ const base=BASEC.includes(ck);$("co_pw").hidden=ck==="arc";$("co_pick").hidden=base;$("co_del").hidden=!k||base;
+ $("co_bn").textContent=ck==="arc"?"A coleção clássica usa os Pacotes Básico, Épico e Lendário (edite em Raridades e pacotes).":base?"As cartas desta coleção são as da própria coleção. Aqui você muda o nome, o ícone e o preço do booster.":"Marque as cartas que entram na coleção. Uma carta pode estar em mais de uma coleção. Cartas criadas com esta coleção entram sozinhas.";
+ cpick=new Set(r.ids||[]);$("co_q").value="";$("co_o").checked=false;if(!base)drawPick();$("co").showModal()};
+const saveCols=rows=>saveSec("cols",rows);
+$("co_l").addEventListener("change",e=>{const id=e.target.dataset.pk;if(!id)return;if(e.target.checked)cpick.add(id);else cpick.delete(id);$("co_n2").textContent=`${cpick.size} ${cpick.size===1?"carta escolhida":"cartas escolhidas"}`});
+$("co_q").addEventListener("input",drawPick);$("co_o").addEventListener("change",drawPick);
+$("co_s").addEventListener("click",()=>{const n=$("co_n").value.trim();if(!n){$("co_n").focus();return}
+ const base=BASEC.includes(ck);if(!base&&!cpick.size&&!colCards().some(c=>c.c===ck)){say("Escolha pelo menos uma carta para a coleção.");return}
+ const rows=JSON.parse(JSON.stringify(sec("cols"))),o={k:ck,i:$("co_i").value.trim()||"🃏",n,x:$("co_x").value.trim(),p:Math.max(0,+$("co_p").value||0),ids:base?[]:[...cpick]};
+ const i=rows.findIndex(x=>x.k===ck);if(i>=0)rows[i]=o;else rows.push(o);saveCols(rows);
+ if(PKI[ck]!=null){const P=JSON.parse(JSON.stringify(sec("packs")));if(P[PKI[ck]]){P[PKI[ck]].n="Pacote "+n;if(o.p>0)P[PKI[ck]].p=o.p;saveSec("packs",P)}}
+ $("co").close();ck=null});
+$("co_del").addEventListener("click",()=>{const rows=sec("cols").filter(x=>x.k!==ck);saveCols(rows);$("co").close();ck=null});
+$("co_c").addEventListener("click",()=>{$("co").close();ck=null});
+$("ncol").addEventListener("click",()=>openCol(null));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(b)openCol(b.dataset.col)});
+const renderCols=()=>{const L=colCards();$("cl").innerHTML=sec("cols").map(r=>{const n=L.filter(c=>inCol(c,r.k)).length;
+ return `<div><h3 style="margin-top:0">${esc(r.i||"")} ${esc(r.n)}</h3><div class="note">${n} ${n===1?"carta":"cartas"} · ${r.k==="arc"?"Pacotes Básico, Épico e Lendário":"Booster "+money(+r.p||0)}${BASEC.includes(r.k)?"":" · criada na lista"}</div>${r.x?`<div class="tx">${esc(r.x)}</div>`:""}<button type="button" class="ed" data-col="${esc(r.k)}">Editar</button> <button type="button" class="ed" data-sc="${esc(r.k)}">Ver cartas</button></div>`}).join("")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b){go("",b.dataset.sc)}});
+
 /* ---------- ligação com o jogo (Supabase do Crims Deluxe 3) ---------- */
 const SB="https://lvbenlctouzsntfrzquc.supabase.co",SK="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",SESS="crims3_cloud_sess";
 const SITE="https://brunocrimsdeluxe.github.io/crims-deluxe/lista.html";
@@ -361,14 +417,14 @@ const tok=async()=>{const v=sGet();if(!v||!v.at)return null;if(Date.now()<v.exp)
 const when=t=>{try{return new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
 /* a versão do jogo vira a base da lista; as mudanças deste aparelho ficam por cima */
 const useSrv=row=>{const d=row&&row.d;if(!d||!Array.isArray(d.cards))return;
- C0=D.cards.slice();const idx={};C0.forEach((c,i)=>idx[c.id]=i);
+ C0=D.cards.map(c=>Object.assign({q:c.r==="l"?1:3},c));const idx={};C0.forEach((c,i)=>idx[c.id]=i);
  G.dels=[];d.cards.forEach(c=>{if(!c||!c.id)return;if(c.del){G.dels.push({id:c.id,n:c.n||"",del:true});if(idx[c.id]!=null)C0[idx[c.id]]=null;return}
-  const o={id:c.id,n:c.n,c:c.c,e:c.e,t:c.t,m:+c.m||0,a:+c.a||0,v:+c.v||0,r:c.r,k:Array.isArray(c.k)?c.k.slice():[],x:c.x||"",i:c.i||"",p:+c.p||0};
+  const o={id:c.id,n:c.n,c:c.c,e:c.e,t:c.t,m:+c.m||0,a:+c.a||0,v:+c.v||0,q:+c.q||(c.r==="l"?1:3),r:c.r,k:Array.isArray(c.k)?c.k.slice():[],x:c.x||"",i:c.i||"",p:+c.p||0};
   if(idx[c.id]!=null&&C0[idx[c.id]])C0[idx[c.id]]=o;else if(idx[c.id]==null){idx[c.id]=C0.length;C0.push(o)}});
  C0=C0.filter(Boolean);B={};C0.forEach(c=>B[c.id]=c);
  SRV=d.secs&&typeof d.secs==="object"?JSON.parse(JSON.stringify(d.secs)):{};
  /* mudança local que ficou igual ao jogo deixa de contar como mudança */
- Object.keys(E).forEach(id=>{const b=B[id],e=E[id];if(b&&!e.del&&["n","i","c","t","e","r","m","a","v","x"].every(f=>String(b[f])===String(e[f]))&&(b.k||[]).join(",")===(e.k||[]).join(","))delete E[id]});lsSave();
+ Object.keys(E).forEach(id=>{const b=B[id],e=E[id];if(b&&!e.del&&["n","i","c","t","e","r","m","a","v","q","x"].every(f=>String(b[f])===String(e[f]))&&(b.k||[]).join(",")===(e.k||[]).join(","))delete E[id]});lsSave();
  G.ver=row.ver||0;G.by=row.by_nick||"";G.at=row.at||"";G.ok=true;draw();ui()};
 const pull=async()=>{try{const r=await sbF("/rest/v1/cg_lista?select=d,ver,at,by_nick&id=eq.1");G.off=false;if(r&&r[0]){if(r[0].ver!==G.ver)useSrv(r[0])}else{G.ok=true;ui()}return r&&r[0]}
  catch(e){G.off=true;ui();return null}};
@@ -376,18 +432,18 @@ const who=async()=>{const v=await tok();if(!v){G.nick="";G.pode=false;ui();retur
  try{const r=await sbF("/rest/v1/ranking?select=nick&user_id=eq."+encodeURIComponent(v.uid),{tok:v.at});G.nick=(r&&r[0]&&r[0].nick)||v.em||"jogador"}catch(e){G.nick=v.em||"jogador"}
  try{G.pode=!!await sbF("/rest/v1/rpc/cg_lista_pode",{m:"POST",tok:v.at,b:{}})}catch(e){G.pode=false}ui()};
 const nPend=()=>Object.keys(E).length+Object.keys(S).length;
-const ui=()=>{const v=sGet();
+const ui=()=>{const v=sGet();document.body.classList.toggle("can",!!(G.pode&&v&&v.at&&!G.off));
  $("gv").textContent=G.off?"Sem ligação com o jogo neste endereço":G.ok?(G.ver?`Lista do jogo: versão ${G.ver}`:"Lista do jogo: ainda não enviada"):"Lista do jogo: carregando…";
  $("gs").innerHTML=G.off?`Este endereço não consegue falar com o servidor do jogo. Para enviar, abra a lista no site: <a href="${SITE}" target="_blank" rel="noopener">${SITE.replace("https://","")}</a>`
   :G.ver?esc(`Enviada por ${G.by||"?"}${G.at?" em "+when(G.at):""}.`)+(nPend()?` ${nPend()} ${nPend()===1?"mudança":"mudanças"} deste aparelho ainda não ${nPend()===1?"foi enviada":"foram enviadas"}.`:" Nada pendente neste aparelho."):"";
  const lg=$("lg");
  if(G.off)lg.innerHTML="";
- else if(v&&v.at&&G.nick)lg.innerHTML=`<span class="note">Conectado como <b style="color:var(--ink)">${esc(G.nick)}</b>${G.pode?"":" · sem permissão para enviar (peça ao ADM)"}</span><button type="button" class="b" id="lgo">Sair</button>`;
+ else if(v&&v.at&&G.nick)lg.innerHTML=`<span class="note">Conectado como <b style="color:var(--ink)">${esc(G.nick)}</b>${G.pode?"":" · sem permissão para editar e enviar (peça ao ADM)"}</span><button type="button" class="b" id="lgo">Sair</button>`;
  else if(!lg.querySelector("#lge"))lg.innerHTML=`<input id="lge" type="email" autocomplete="username" placeholder="E-mail da conta do jogo" aria-label="E-mail da conta do jogo"><input id="lgp" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha"><button type="button" class="b" id="lgi">Entrar</button>`;
  $("send").disabled=G.off||G.busy||!G.ok;$("send").textContent=G.busy?"Enviando…":"ENVIAR PARA O JOGO"};
 const payload=()=>{const cards=C0.map(c=>{const e=E[c.id];if(e&&e.del)return {id:c.id,n:c.n,del:true};const o=Object.assign({},c,e||{},{p:RP((e||c).r)||(e||c).p||0});delete o._e;delete o._n;return o})
   .concat(Object.keys(E).filter(id=>!B[id]&&!E[id].del).map(id=>Object.assign({id},E[id]))).concat(G.dels.filter(x=>!E[x.id]));
- const secs={};["regras","recursos","poderes","decks","rar","packs","opp","fichas"].forEach(k=>secs[k]=JSON.parse(JSON.stringify(sec(k))));
+ const secs={};["regras","recursos","poderes","decks","rar","packs","opp","fichas","cols"].forEach(k=>secs[k]=JSON.parse(JSON.stringify(sec(k))));
  const kn={};D.G.forEach(g=>kn[g.n]=g.k);(secs.poderes||[]).forEach(p=>{if(p&&!p.k&&kn[p.n])p.k=kn[p.n]});
  return {v:1,cards,secs,meta:{de:"lista",em:new Date().toISOString()}}};
 const send=async()=>{if(G.busy)return;let v=await tok();

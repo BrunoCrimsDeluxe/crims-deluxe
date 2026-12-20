@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v175</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v176</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30324,6 +30324,50 @@ try{L81_LOG.unshift(["Lote 175","20/12/2026","HeXeN ligado à lista de cartas",`
 - Números escritos no texto também valem (ex.: "Cure 4 de vida", "compre 2 cartas", "+3/+3").
 - A lista fica no site, em Lazer › Jogos de cartas › 📋 Lista de cartas do HeXeN (link: brunocrimsdeluxe.github.io/crims-deluxe/lista.html). Para enviar, entre com a conta do jogo: ADM e editores liberados (Dr.Zeta já está liberado).
 - Já entram as mudanças da lista atual: Tritão Sentinela, Feiticeira das Ondas, Golem de Lava, Serpente das Marés, Luz Curativa, Corvo Carniceiro, Bando de Corvos, Saco de Pus, Vigia Orbital e outros.`])}catch(e){}
+
+/* ===== Lote 176 · Lista de cartas: Criar Cartas (com máximo de cópias no deck) e Criar coleção (cartas escolhidas, nome e preço do booster) ===== */
+const L176={cols:[],orig:null};
+const L176_BASE=["arc","zum","sam","rob"];
+function l176Snap(){if(L176.orig)return;L176.orig={cols:L152_COLS.map(c=>({k:c.k,em:c.em,nm:c.nm,tx:c.tx})),n:L152_COLS.length}}
+{const _r=l175Reset;l175Reset=function(){_r.apply(this,arguments);try{
+ for(const id in MA_ID){const r=MA_ID[id];if(r){if(r.length>11)r.length=11;delete r._l176c}}
+ const O=L176.orig;if(O){L152_COLS.length=O.n;O.cols.forEach((o,i)=>Object.assign(L152_COLS[i],o))}L176.cols=[]}catch(e){console.error("L176 reset",e)}}}
+/* máximo de cópias por carta (campo "q" da lista) */
+{const _m=maMaxCopies;maMaxCopies=function(id){const r=MA_ID[id];if(r&&+r[11]>0)return +r[11];return _m.apply(this,arguments)}}
+{const _a=A.maAdd;A.maAdd=function(id){const r=MA_ID[id];if(r&&+r[11]>0){const n=maInDeck(id),G=MAS();if(n<(G.col[id]||0)&&n>=+r[11]&&G.cus.length<MA_DMAX)return toast(`Máximo de ${r[11]} ${+r[11]===1?"cópia":"cópias"} dessa carta no deck.`)}
+ return _a.apply(this,arguments)}}
+function l176Ids(c){const s=new Set((c.ids||[]).filter(id=>MA_ID[id]&&MA_POOL.includes(id)));MA_POOL.forEach(id=>{if(MA_ID[id]&&MA_ID[id]._l176c===c.k)s.add(id)});return [...s]}
+function l176Roll(ids,r){const p=ids.filter(id=>MA_ID[id][10]===r);return p.length?p[Math.floor(Math.random()*p.length)]:null}
+{const _p=maPackRoll;maPackRoll=function(k){const c=L176.cols.find(x=>x.k===k);if(!c)return _p.apply(this,arguments);const ids=l176Ids(c);if(!ids.length)return [];
+ const pick=w=>{for(const r of w){const x=l176Roll(ids,r);if(x)return x}return ids[Math.floor(Math.random()*ids.length)]};
+ const out=[pick(Math.random()<.1?["l","r","u","c"]:["r","u","c","l"])];for(let i=0;i<4;i++){const x=Math.random();out.push(pick(x<.02?["l","r","u","c"]:x<.15?["r","u","c"]:x<.55?["u","c"]:["c","u"]))}return out}}
+{const _a=l175Apply;l175Apply=function(d){l176Snap();const ok=_a.apply(this,arguments);if(!ok)return ok;try{
+ /* cópias por carta e coleção de cada carta */
+ (d.cards||[]).forEach(c=>{const r=c&&MA_ID[c.id];if(!r||c.del)return;const q=Math.round(+c.q||0);if(q>=1&&q<=9)r[11]=q;if(c.c&&!L176_BASE.includes(c.c))r._l176c=c.c;else delete r._l176c});
+ const cols=(d.secs&&d.secs.cols)||[];
+ cols.forEach(c=>{if(!c||!c.k)return;const k=String(c.k);const n=String(c.n||k).slice(0,40),em=String(c.i||"🃏").slice(0,8),tx=String(c.x||"").slice(0,160),p=Math.max(0,+c.p||0);
+  if(k==="arc")return;
+  const old=L152_COLS.find(x=>x.k===k);
+  if(old){old.nm=n;old.em=em;if(tx)old.tx=tx;const pk=MA_PACKS.find(x=>x[0]===old.pack);if(pk){pk[1]=em;pk[2]="Pacote "+n;if(p>0)pk[3]=p}return}
+  const C={k,em,nm:n,tx:tx||"Coleção criada na Lista de cartas.",ids:[],pack:k,deck:k};C.ids=(c.ids||[]).map(String);L176.cols.push(C);
+  const ids=l176Ids(C);if(!ids.length)return;
+  L152_COLS.push({k,em,nm:n,tx:C.tx,ids:()=>l176Ids(C),cover:ids.slice().sort((a,b)=>MA_ID[b][4]-MA_ID[a][4])[0],pack:k,deck:k});
+  MA_PACKS.push([k,em,"Pacote "+n,p||800000,`5 cartas da coleção ${n} · 1 Rara garantida (se houver) · chance de Lendária`]);
+  /* deck pronto da coleção: até 30 cartas, respeitando o máximo de cópias */
+  const L={};let tot=0;const srt=ids.slice().sort((a,b)=>MA_ID[a][4]-MA_ID[b][4]);
+  for(let pass=0;pass<3&&tot<30;pass++)for(const id of srt){if(tot>=30)break;const mx=maMaxCopies(id);if((L[id]||0)<Math.min(mx,pass+1)){L[id]=(L[id]||0)+1;tot++}}
+  if(tot>=20)MA_DECKS[k]=[em,n,tx||"Deck da coleção "+n,L];else C.deck=null});
+ L152_COLS.forEach(c=>{if(c.deck&&!MA_DECKS[c.deck])c.deck=null})}catch(e){console.error("L176 apply",e)}return ok}}
+/* coleção sem deck pronto: esconde o botão "Usar o deck pronto" */
+{const _s=l152ColShow;l152ColShow=function(){_s.apply(this,arguments);try{const C=L152_COLS.find(x=>x.k===(L152.col||{}).k);if(C&&!C.deck)document.querySelectorAll(".l152-co [data-u]").forEach(b=>b.remove())}catch(e){}}}
+/* a lista do aparelho foi lida antes destas regras: aplica de novo */
+try{const c=JSON.parse(localStorage.getItem(L175_KEY)||"null");if(c){L175.ver=0;L175.ok=0;l175Use(c,true)}}catch(e){console.error("L176 cache",e)}
+try{L81_LOG.unshift(["Lote 176","20/12/2026","Criar cartas e coleções pela lista",`HEXEN · LISTA DE CARTAS
+- Botão "Criar Cartas" na lista: quem tem permissão (ADM ou editor liberado) cria uma carta com tudo: nome, ícone, coleção, tipo, elemento, raridade, preço, custo, ataque, vida, poderes, texto e quantas cópias podem entrar no deck.
+- Toda carta agora tem "Máx. no deck" (o padrão continua 3, e Lendária 1). O jogo respeita esse número ao montar o deck.
+- Botão "Criar coleção": escolha as cartas, o nome, o ícone e o preço do booster. Depois de ENVIAR PARA O JOGO, a coleção aparece em HeXeN › Decks/Loja (Coleções de deck), com o Pacote dela na Loja e um deck pronto (se tiver cartas para 20+).
+- As coleções que já existiam (Zumbi, Samurai, Robôs) também podem ser renomeadas e ter o preço do booster mudado.
+- Na lista, só quem entrou com conta que pode enviar vê os botões de editar.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
