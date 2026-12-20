@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v179</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v180</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6498,6 +6498,19 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l178-h{margin:4px 0 8px}
 .l178-pc{width:100%;max-width:560px}
 .l178-pc .l178-h{display:none}
+
+/* Lote 180: botão de tela cheia da Coleção e tela cheia no celular */
+.l180-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.l180-h h2{margin:0}
+.l180-fs{width:auto!important;padding:8px 14px!important;font-weight:800;font-size:13px!important;border-radius:10px!important}
+body:not(.pc) .l70-top{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:8px 10px;max-height:46vh;overflow-y:auto}
+body:not(.pc) .l70-top>.l70-fl,body:not(.pc) .l70-top>.l178-pc{grid-column:1/-1}
+body:not(.pc) .l70-fl{align-items:stretch}body:not(.pc) .l70-fl>div{justify-content:flex-start}
+body:not(.pc) .l70-tt b{font-size:17px}
+body:not(.pc) .l70-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+body:not(.pc) .l70-main{padding:12px 10px 24px}
+body:not(.pc) .l70-grid.mc-col{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 8px}
+body:not(.pc) .l70-grid .mc-cc{zoom:1}
+body:not(.pc) .l70-deck{border-left:0;border-top:1px solid #ffffff26;max-height:30vh;padding:8px 10px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30493,6 +30506,19 @@ try{L81_LOG.unshift(["Lote 179","20/12/2026","Excluir carta, coleção ou deck p
 - Depois de ENVIAR PARA O JOGO: a carta excluída sai dos pacotes e dos decks prontos; o deck excluído some de Decks prontos (quem usava passa para outro deck); a coleção excluída sai da tela Coleções e o pacote dela sai da Loja.
 - Ao excluir uma coleção dá para excluir junto todas as cartas dela.
 - Cartas que o jogador já tem continuam na coleção dele.`])}catch(e){}
+
+/* ===== Lote 180 · HeXeN › Decks: botão para ver a coleção em tela cheia (PC e celular) ===== */
+{const _v=VW.cards;VW.cards=function(){const G=MAS(),fs=G.l70===1&&(G.tab||"jog")==="dk"&&!G.g;
+ if(fs&&!l70Pc()){try{_v.apply(this,arguments)}catch(e){}G.l70=1;return l70View()}
+ let h=_v.apply(this,arguments);try{if((G.tab||"jog")==="dk"&&!G.g&&!h.includes("l70-fs")){
+  h=h.replace(/<div class="card l70-open">[\s\S]*?<\/div>/,"");
+  const btn=`<button class="y l180-fs" data-a="l70Col" data-p="1">⛶ Ver a coleção em tela cheia</button>`;
+  if(h.includes('<h2>📚 Coleção</h2>'))h=h.replace('<h2>📚 Coleção</h2>',`<div class="l180-h"><h2>📚 Coleção</h2>${btn}</div>`);
+  else h=h.replace(/(<h2>📚 Coleção[^<]*<\/h2>)/,`<div class="l180-h">$1${btn}</div>`)}}catch(e){console.error("L180",e)}return h}}
+try{L81_LOG.unshift(["Lote 180","20/12/2026","Coleção do deck em tela cheia",`HEXEN · DECKS
+- Botão "⛶ Ver a coleção em tela cheia" ao lado do título da Coleção, no PC e no celular.
+- Na tela cheia: filtros por elemento, tipo, raridade e ordem, abas Oficiais e Autorais, e o seu deck do lado (no celular, embaixo). Toque numa carta para ver grande e pôr no deck; ⬅ Voltar (ou Esc no PC) fecha.
+- Correção: o botão de tela cheia do PC tinha sumido desde o Lote 178.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
