@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v180</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v181</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6511,6 +6511,23 @@ body:not(.pc) .l70-main{padding:12px 10px 24px}
 body:not(.pc) .l70-grid.mc-col{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 8px}
 body:not(.pc) .l70-grid .mc-cc{zoom:1}
 body:not(.pc) .l70-deck{border-left:0;border-top:1px solid #ffffff26;max-height:30vh;padding:8px 10px}
+
+/* Lote 181: dois campeonatos online */
+.l181-cs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.l181-cs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px!important;border-radius:12px!important}
+.l181-cs b{font-size:15px}.l181-cs small{font-size:11px;opacity:.8;font-weight:500}
+.l181-w{border:1px solid #e0a64a88!important;background:#e0a64a1a!important;font-size:13px}
+.l181-mc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;padding:3px 5px;border-radius:9px;background:linear-gradient(0deg,#6a4cff88 var(--p),#ffffff10 var(--p));border:1px solid #9c87ff88;font-size:10px;line-height:1.1;color:#fff}
+.l181-mc i{font-style:normal;font-size:15px}.l181-mc b{font-size:10px}
+.l181-mc.on{animation:l181p .5s ease 3;box-shadow:0 0 14px #b8a6ff}
+@keyframes l181p{50%{transform:scale(1.25)}}
+.l181-sl{border:1px solid #ffffff22;border-radius:12px;padding:10px;margin-bottom:10px;background:#0006}
+.l181-slh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.l181-slh small{opacity:.7}
+.l181-sll{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.l181-st{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px!important;border-radius:10px!important;background:#ffffff0d!important;border:1px solid #ffffff22!important;color:inherit;text-align:left;width:auto!important}
+.l181-st b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.l181-st small{font-size:11px}.l181-st small.gd{color:#7fe0a0}.l181-st small.bd{color:#ffb38a}
+.l181-st.on{border-color:#e0b84a!important;background:#e0b84a22!important}.l181-st.use{box-shadow:0 0 0 2px #2f8f55 inset}
+.l181-add{border-style:dashed!important;opacity:.85}
+.l181-sla{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.l181-sla button{width:auto!important;flex:1 1 auto}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30519,6 +30536,91 @@ try{L81_LOG.unshift(["Lote 180","20/12/2026","Coleção do deck em tela cheia",`
 - Botão "⛶ Ver a coleção em tela cheia" ao lado do título da Coleção, no PC e no celular.
 - Na tela cheia: filtros por elemento, tipo, raridade e ordem, abas Oficiais e Autorais, e o seu deck do lado (no celular, embaixo). Toque numa carta para ver grande e pôr no deck; ⬅ Voltar (ou Esc no PC) fecha.
 - Correção: o botão de tela cheia do PC tinha sumido desde o Lote 178.`])}catch(e){}
+
+/* ===== Lote 181 · Campeonato Arcano online: Oficial e Autoral; Mecânicas da Lista de cartas no duelo ===== */
+/* ---------- dois campeonatos: o tipo escolhido (of/au) vai em todas as consultas e ações ---------- */
+const L181={k:"of"};
+function l181K(){const G=MAS();return G.l181==="au"?"au":"of"}
+{const _g=l71Get;l71Get=function(path){if(/^cg_tor\?/.test(path))path+="&tipo=eq."+l181K();return _g.call(this,path)}}
+{const _r=l71Rpc;l71Rpc=function(fn,b){if(/^cg_(open|inscrever|sair|comecar)$/.test(fn))b=Object.assign({},b||{},{p_tipo:l181K()});return _r.call(this,fn,b)}}
+function l181DeckErr(k){const d=maMyList(),na=d.filter(id=>/^u\d/.test(id)).length;
+ if(k==="of"&&na)return `O Campeonato Oficial só aceita cartas oficiais. Seu deck tem ${na} ${na===1?"carta autoral":"cartas autorais"}.`;
+ if(k==="au"&&!na)return "O Campeonato Autoral pede pelo menos 1 carta autoral (da Forja ou das lojas dos jogadores) no deck.";return ""}
+{const _i=A.l71Ins;A.l71Ins=function(){const e=l181DeckErr(l181K());if(e)return toast("⚠️ "+e);return _i.apply(this,arguments)}}
+{const _d=A.l71Deck;A.l71Deck=function(){const e=l181DeckErr(l181K());if(e)return toast("⚠️ "+e);return _d.apply(this,arguments)}}
+A.l181C=function(k){const G=MAS();k=k==="au"?"au":"of";if(G.l181===k)return;G.l181=k;Object.assign(L71,{tor:null,next:null,ins:[],ms:[],hist:[],cur:null,t:0,err:""});l71Load(true)};
+{const _v=l71View;l71View=function(){const k=l181K();let h=_v.apply(this,arguments);try{
+ const nm=k==="au"?"Campeonato Arcano Autoral":"Campeonato Arcano Oficial";h=h.replace("🌐 Campeonato Arcano online",`🌐 ${nm}`);
+ const bar=`<div class="l181-cs"><button class="${k==="of"?"y":"s2"}" data-a="l181C" data-p="of"><b>🏛️ Oficial</b><small>só cartas oficiais do jogo</small></button><button class="${k==="au"?"y":"s2"}" data-a="l181C" data-p="au"><b>✍️ Autoral</b><small>deck com cartas autorais (pelo menos 1)</small></button></div>`;
+ const e=l181DeckErr(k),warn=e?`<div class="card l181-w">⚠️ ${esc(e)}</div>`:"";h=bar+h.replace(/(<div class="card l71-hd">[\s\S]*?l71Ref[\s\S]*?<\/button><\/div>)/,`$1${warn}`)}catch(x){console.error("L181 view",x)}return h}}
+/* ---------- MECÂNICAS (criadas na Lista de cartas): cada lado tem um marcador na mesa; cartas com a mecânica enchem o marcador
+   quando o momento acontece (entrar, morrer, atacar, começo/fim do turno); cheio = os efeitos disparam e o marcador zera ---------- */
+const L181M={M:{}};
+function l181Mfx(fx){const b=l177Fx(Object.assign({},fx||{},{c:100}));if(!b)return null;return {w:b.w,c:100,e:b.e,g:Math.max(1,Math.min(10,Math.round(+(fx&&fx.g)||1))),max:Math.max(1,Math.min(30,Math.round(+(fx&&fx.max)||3)))}}
+{const _r=l175Reset;l175Reset=function(){_r.apply(this,arguments);try{for(const id in MA_ID){const r=MA_ID[id];if(r)delete r._mc}for(const k in L181M.M)delete L177.P[k];L181M.M={}}catch(e){}}}
+{const _a=l175Apply;l175Apply=function(d){const ok=_a.apply(this,arguments);if(!ok)return ok;try{
+ const Ms=(d.secs&&d.secs.mecs)||[],N2C={};for(const k in L181M.M)delete L177.P[k];L181M.M={};
+ Ms.forEach(m=>{if(!m||!/^mc_[a-z0-9_]{1,40}$/.test(String(m.k||"")))return;const fx=l181Mfx(m.fx);if(!fx)return;
+  const def={n:l177Clean(m.n).slice(0,30)||"Mecânica",i:l177Clean(m.i).slice(0,8)||"🔷",x:l177Clean(m.x).slice(0,300),fx};L181M.M[m.k]=def;L177.P[m.k]=def;N2C[String(m.n).trim()]=m.k});
+ (d.cards||[]).forEach(c=>{const r=c&&MA_ID[c.id];if(!r||c.del)return;const L=(c.k||[]).map(n=>N2C[String(n).trim()]).filter(Boolean);if(L.length)r._mc=[...new Set(L)].slice(0,3);else delete r._mc;
+  if(L.length)L175.warn=(L175.warn||[]).filter(w=>!L.some(k=>w.includes(L181M.M[k].n)))})
+}catch(e){console.error("L181 mecânicas",e)}return ok}}
+const l181Has=(id,when)=>{const r=MA_ID[id];return r&&r._mc?r._mc.filter(k=>L181M.M[k]&&L181M.M[k].fx.w===when):[]};
+function l181Hit(w,u,k,src){const g=MAS().g,def=L181M.M[k];if(!g||g.end||!def)return;const P=maP(w);P.mc=P.mc||{};
+ P.mc[k]=(P.mc[k]||0)+def.fx.g;if(P.mc[k]>=def.fx.max){P.mc[k]=0;P.mcf=P.mcf||{};P.mcf[k]=Date.now();maLog(`${def.i} ${def.n} cheia!`);l177Run(w,u,k,src)}}
+{const _e=maEnter;maEnter=function(w,u){const r=_e.apply(this,arguments);try{l181Has(u.id,"entra").forEach(k=>l181Hit(w,u,k))}catch(e){}return r}}
+{const _c=maCast;maCast=function(w,id,t){const r=_c.apply(this,arguments);try{const c=MA_ID[id];if(c&&c._mc&&c[3]==="s")c._mc.forEach(k=>l181Hit(w,null,k,id))}catch(e){}return r}}
+{const _t=maAttack;maAttack=function(w,ai,ti){const u=maP(w).bd[ai];const r=_t.apply(this,arguments);try{if(r&&u)l181Has(u.id,"ataca").forEach(k=>l181Hit(w,u,k))}catch(e){}return r}}
+{const _s=maTurnStart;maTurnStart=function(w){try{const g=MAS().g;if(g&&!g.end){const o=maOther(w);maP(o).bd.slice().forEach(u=>l181Has(u.id,"fim").forEach(k=>l181Hit(o,u,k)))}}catch(e){}
+ const r=_s.apply(this,arguments);try{const g=MAS().g;if(g&&!g.end)maP(w).bd.slice().forEach(u=>l181Has(u.id,"ini").forEach(k=>l181Hit(w,u,k)))}catch(e){}return r}}
+{const _k=maCheck;maCheck=function(){try{const g=MAS().g;if(g&&!g.end)[["me",g.me],["ai",g.ai]].forEach(([w,P])=>P.bd.slice().forEach(u=>{if(u.h<=0&&!u._mcd){const L=l181Has(u.id,"morre");if(L.length){u._mcd=1;L.forEach(k=>l181Hit(w,u,k))}}}))}catch(e){}return _k.apply(this,arguments)}}
+/* mesa: marcador de cada mecânica em jogo, ao lado das pilhas; criatura com mecânica mostra o ícone */
+function l181InPlay(P){const S=new Set(Object.keys(P.mc||{}).filter(k=>L181M.M[k]));const add=a=>(a||[]).forEach(x=>{const r=MA_ID[typeof x==="string"?x:x&&x.id];if(r&&r._mc)r._mc.forEach(k=>{if(L181M.M[k])S.add(k)})});add(P.bd);add(P.hand);add(P.deck);return [...S]}
+{const _g=maGame;maGame=function(){let h=_g.apply(this,arguments);try{const g=MAS().g;if(!g||!Object.keys(L181M.M).length)return h;const now=Date.now();
+ h=h.replace(/<div class="mc-piles">/g,(m,off)=>{const pre=h.slice(0,off),a=pre.lastIndexOf('mc-side ai'),b=pre.lastIndexOf('mc-side me'),w=a>b?"ai":"me";const P=maP(w),ks=l181InPlay(P);if(!ks.length)return m;
+  return m+ks.map(k=>{const d=L181M.M[k],v=(P.mc&&P.mc[k])||0,f=P.mcf&&now-(P.mcf[k]||0)<1500;return `<div class="l181-mc${f?" on":""}" title="${esc(d.n)}: ${v} de ${d.fx.max}. ${esc(d.x)}" style="--p:${Math.round(100*v/d.fx.max)}%"><i>${d.i}</i><b>${v}/${d.fx.max}</b></div>`}).join("")})}catch(e){}return h}}
+{const _u=maUnitH;maUnitH=function(u){let h=_u.apply(this,arguments);try{const r=u&&MA_ID[u.id];if(r&&r._mc){const ic=r._mc.map(k=>L181M.M[k]&&L181M.M[k].i).filter(Boolean).join("");if(ic)h=h.replace('<i class="mc-kw">','<i class="mc-kw">'+ic)}}catch(e){}return h}}
+try{const c=JSON.parse(localStorage.getItem(L175_KEY)||"null");if(c){L175.ver=0;L175.ok=0;l175Use(c,true)}}catch(e){console.error("L181 cache",e)}
+{const _n=maNeed;maNeed=function(id){const c=MA_ID[id];if(c&&c._mc&&!c[7]&&!c._cp)return "";return _n.apply(this,arguments)}}
+/* ---------- SLOTS DE DECK: até 10 decks montados pelo jogador; o slot ativo é o "Meu deck" (G.cus) ---------- */
+const L181_SL=10;
+function l181D(){const G=MAS();if(!G.l181d||!Array.isArray(G.l181d.s)||!G.l181d.s.length)G.l181d={s:[{n:"Meu deck 1",l:(G.cus||[]).slice()}],i:0};const D=G.l181d;
+ D.i=Math.max(0,Math.min(D.s.length-1,+D.i||0));D.s.forEach((s,k)=>{if(!s||typeof s!=="object")D.s[k]={n:"Meu deck "+(k+1),l:[]};if(!Array.isArray(D.s[k].l))D.s[k].l=[]});return D}
+function l181Sync(){try{const G=MAS(),D=l181D();D.s[D.i].l=(G.cus||[]).slice()}catch(e){}}
+function l181Ok(l){return l.length>=MA_DMIN&&l.length<=MA_DMAX}
+A.l181S=function(i){const G=MAS();if(G.g&&!G.g.end)return toast("Termine o duelo para trocar de deck.");l181Sync();const D=l181D();i=+i;if(!D.s[i]||i===D.i)return;
+ D.i=i;G.cus=D.s[i].l.filter(id=>MA_ID[id]);if(G.deck==="cus"&&!maDeckOk()){G.deck=Object.keys(MA_DECKS)[0]||"fen";toast("Este slot ainda não tem de "+MA_DMIN+" a "+MA_DMAX+" cartas: o jogo usa um deck pronto até você completar.")}};
+A.l181Use=function(i){A.l181S(i);const G=MAS();if(+i!==l181D().i)return;if(!maDeckOk())return toast(`Monte de ${MA_DMIN} a ${MA_DMAX} cartas neste slot primeiro.`);G.deck="cus";toast("✅ Jogando com "+l181D().s[l181D().i].n+".")};
+A.l181New=function(){const D=l181D();if(D.s.length>=L181_SL)return toast(`Máximo de ${L181_SL} slots de deck.`);l181Sync();D.s.push({n:"Meu deck "+(D.s.length+1),l:[]});A.l181S(D.s.length-1);toast("🆕 Slot novo: toque nas cartas da coleção para montar.")};
+A.l181Ren=async function(){const D=l181D(),s=D.s[D.i];const v=await uiPrompt("Nome do deck",s.n);if(v==null)return;const n=String(v).replace(/[<>&"'`\\]/g,"").trim().slice(0,24);if(n)s.n=n;try{R(1)}catch(e){}};
+A.l181Del=async function(){const G=MAS(),D=l181D();if(D.s.length<=1)return toast("Precisa ficar pelo menos 1 slot.");if(G.g&&!G.g.end)return toast("Termine o duelo primeiro.");
+ if(!await uiConfirm(`Apagar o slot "${D.s[D.i].n}"? As cartas voltam para a coleção.`))return;const wasUse=G.deck==="cus";D.s.splice(D.i,1);D.i=Math.max(0,D.i-1);G.cus=D.s[D.i].l.slice();
+ if(wasUse&&!maDeckOk())G.deck=Object.keys(MA_DECKS)[0]||"fen";try{R(1)}catch(e){}};
+/* "Copiar" de um deck pronto: vai para um slot novo (se o atual já tem cartas e ainda cabe slot) */
+{const _c=A.maCopy;A.maCopy=function(k){const G=MAS(),D=l181D();if(G.cus.length&&D.s.length<L181_SL&&MA_DECKS[k]){l181Sync();D.s.push({n:String(MA_DECKS[k][1]).slice(0,24),l:[]});D.i=D.s.length-1;G.cus=[]}
+ const r=_c.apply(this,arguments);l181Sync();return r}}
+{const _v=maDeckView;maDeckView=function(){const G=MAS();l181Sync();let h=_v.apply(this,arguments);try{const D=l181D(),inUse=G.deck==="cus";
+ const bar=`<div class="l181-sl"><div class="l181-slh"><b>🎴 Meus slots de deck</b><small>${D.s.length}/${L181_SL}</small></div><div class="l181-sll">${D.s.map((s,k)=>{const n=k===D.i?G.cus.length:s.l.length,ok=n>=MA_DMIN&&n<=MA_DMAX;
+  return `<button class="l181-st${k===D.i?" on":""}${k===D.i&&inUse?" use":""}" data-a="l181S" data-p="${k}"><b>${esc(s.n)}</b><small class="${ok?"gd":"bd"}">${n}/${MA_DMAX}${k===D.i&&inUse?" · em uso":""}</small></button>`}).join("")}
+  ${D.s.length<L181_SL?`<button class="l181-st l181-add" data-a="l181New"><b>＋ Novo slot</b><small>deck vazio</small></button>`:""}</div>
+  <div class="l181-sla">${B(inUse?"✅ Jogando com este deck":"▶ Jogar com este deck","l181Use",String(D.i),inUse?"g":"y",inUse)}${B("✏️ Renomear","l181Ren","","s2")}${B("🗑️ Apagar slot","l181Del","","s2",D.s.length<=1)}</div>
+  <small class="rpg-hint">Monte até ${L181_SL} decks. Toque num slot para editar; as cartas da coleção entram no slot aberto. Em Decks prontos, "Copiar" cria um slot novo com as cartas daquele deck que você tem.</small></div>`;
+ h=h.replace('<div class="card mc-build"><div class="mc-bh"><h2>🛠️ Meu deck</h2>',`<div class="card mc-build">${bar}<div class="mc-bh"><h2>🛠️ ${esc(D.s[D.i].n)}</h2>`)}catch(e){console.error("L181 slots",e)}return h}}
+{const _n=maNewGame;maNewGame=function(){l181Sync();return _n.apply(this,arguments)}}
+{const _a=A.maAdd;A.maAdd=function(){const r=_a.apply(this,arguments);l181Sync();return r}}
+{const _r=A.maRem;A.maRem=function(){const r=_r.apply(this,arguments);l181Sync();return r}}
+{const _l=A.maClr;A.maClr=function(){const r=_l.apply(this,arguments);l181Sync();return r}}
+try{L81_LOG.unshift(["Lote 181","20/12/2026","Dois campeonatos, slots de deck e Mecânicas",`HEXEN · CAMPEONATO ARCANO ONLINE
+- Agora são 2 campeonatos ao mesmo tempo: 🏛️ Oficial (só cartas oficiais do jogo) e ✍️ Autoral (deck com pelo menos 1 carta autoral). Botões no topo da aba Online; dá para se inscrever nos dois.
+HEXEN · DECKS
+- Slots de deck: até 10 decks montados por você. Toque num slot para editar, "Jogar com este deck" para usar, Renomear e Apagar slot.
+- "Copiar" de um deck pronto cria um slot novo com as cartas daquele deck que você tem.
+HEXEN · MECÂNICAS
+- Mecânicas criadas na Lista de cartas mudam a mesa do duelo: cada lado ganha um marcador com o ícone da mecânica; as cartas com ela enchem o marcador (ao entrar, morrer, atacar, começo ou fim do turno) e, quando enche, os efeitos acontecem.
+LISTA DE CARTAS
+- Visual novo em abas no centro da tela (Cartas, Criação, Decks, Regras) e botão Tela cheia. Criação tem Coleção, Cartas, Poderes e Mecânicas.
+- O que é salvo na lista vai direto para o jogo, sem precisar tocar em ENVIAR.
+- Só o ADM e a conta do Dr.Zeta usam a Lista de cartas.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->

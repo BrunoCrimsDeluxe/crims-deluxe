@@ -117,6 +117,28 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 .pwr{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .eds{display:flex;gap:6px;flex-wrap:wrap}.eds .ed{flex:1 1 auto}
 .ed.xdel{color:#ffb4a0;border-color:#8a3a2c}.ed.xdel.ok,button.dng.ok{background:#c0392b;color:#fff;border-color:#ff8f7a}
+
+/* Lote 181: tela cheia centralizada com abas */
+html,body{min-height:100%}body{display:flex;flex-direction:column;align-items:stretch}
+header.band{position:sticky;top:0;z-index:30;padding:14px max(3vw,14px) 0;background:linear-gradient(180deg,rgba(10,14,12,.98),rgba(10,14,12,.94));backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.band h1{font-size:clamp(22px,3vw,34px);margin:0 0 4px;text-align:center}header.band .lead{display:none}
+header.band .in{max-width:1240px}.gp{margin:8px auto 6px;max-width:1240px}
+#stats{display:none}
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.tabs button,.subtabs button{width:auto;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.04);color:var(--ink);font:700 16px Cinzel,serif;letter-spacing:0;cursor:pointer;margin:0}
+.tabs button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}.tabs .fsb{font:600 14px system-ui,sans-serif;opacity:.85;margin-inline-start:auto}
+.subtabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 0;border-bottom:1px solid var(--gold)}
+.subtabs button{font-size:15px;min-height:40px}.subtabs button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+main,section.band{flex:none}section.band{padding:22px max(3vw,14px) 40px}section.band>.in{max-width:1240px;margin:0 auto}
+#crbox>section.band{padding:18px 0 0;background:none}#crbox>section.band>.in{max-width:none}
+section.band h2{text-align:center}.sh{justify-content:center!important;gap:14px;flex-wrap:wrap}
+#criacao>.in>h2{margin-bottom:4px}.crn{text-align:center}body:not(.can) #criacao .crn{color:#ffd27a}
+#ccnew .b,#new{min-height:46px;padding:8px 26px;width:auto!important;display:block;margin:0 auto}#ccnew{display:block;width:100%}
+section.band .in>p.note,#criacao .note{text-align:center;max-width:760px;margin-inline:auto}
+body:not(.can) section.band:not(header),body:not(.can) .tabs{display:none!important}body.can .lock{display:none}
+.lock{max-width:560px;margin:60px auto;padding:28px;text-align:center;border:1px solid var(--gold);border-radius:16px;background:rgba(0,0,0,.3)}.lock b{font:700 24px Cinzel,serif;color:var(--gold)}.lock p{color:var(--ink);font-size:16px}
+button.send.ok{background:#2f8f55;border-color:#7fe0a0}
+@media(max-width:700px){header.band{position:static}.tabs button{padding:8px 10px;font-size:14px}.tabs .fsb{display:none}}
 .gwarn{grid-column:1/-1;font-size:14px;color:#ffd27a}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -129,9 +151,10 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 <div id="lg" class="gpl"></div>
 <button type="button" class="b send" id="send">ENVIAR PARA O JOGO</button></div>
 <div class="stats" id="stats"></div>
-<nav class="nav"><a href="#cartas">Cartas</a><a href="#colecoes">Coleções</a><a href="#poderes">Poderes e magias</a><a href="#decks">Decks prontos</a><a href="#regras">Regras</a><a href="#loja">Raridades e pacotes</a><a href="#extras">Fichas invocadas</a></nav>
+<nav class="tabs" id="tbar"><button type="button" data-tab="cartas">🃏 Cartas</button><button type="button" data-tab="criacao">🛠️ Criação</button><button type="button" data-tab="decks">🗂️ Decks</button><button type="button" data-tab="regras">📜 Regras</button><button type="button" class="fsb" id="fsb">⛶ Tela cheia</button></nav>
 </div></header>
 
+<div id="lock" class="lock"><b>🔒 Lista de cartas do HeXeN</b><p>Só o ADM e o Dr.Zeta usam a Lista de cartas. Entre acima com a conta permitida.</p></div>
 <section class="band" id="cartas"><div class="in">
 <h2>Todas as cartas</h2>
 <form class="filters" id="f" onsubmit="return false">
@@ -167,6 +190,17 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 <div class="acts"><button type="button" class="b pri" id="e_s">Salvar</button><button type="button" class="b" id="e_u">Voltar ao original</button><button type="button" class="b dng" id="e_d">Excluir carta</button><button type="button" class="b" id="e_cx">Cancelar</button></div>
 </form></dialog>
 
+<section class="band" id="criacao"><div class="in">
+<h2>Criação</h2>
+<p class="note crn">Só quem tem permissão (ADM ou editor) cria e edita. Tudo o que você salvar aqui vai direto para o jogo.</p>
+<nav class="subtabs"><button type="button" data-sub="col">📦 Coleção</button><button type="button" data-sub="car">🃏 Cartas</button><button type="button" data-sub="pod">✨ Poderes</button><button type="button" data-sub="mec">⚙️ Mecânicas</button></nav>
+<div id="crbox">
+<section class="band" id="ccards"><div class="in"><div class="sh"><h2>Cartas criadas</h2><span id="ccnew"></span></div>
+<p class="note">As cartas criadas pela lista e as que você mudou. Para ver e editar todas as cartas do jogo, use a aba Cartas. <b id="cccnt"></b></p><div id="ccgrid" class="grid"></div></div></section>
+<section class="band" id="mecs"><div class="in"><div class="sh"><h2>Mecânicas</h2><div class="tools"><button type="button" class="ed" id="mc_new">CRIAR MECÂNICA</button></div></div>
+<p class="note">Uma mecânica muda a mesa do duelo: cada jogador ganha um marcador com o ícone dela, as cartas com a mecânica enchem esse marcador e, quando ele enche, os efeitos acontecem. Para pôr numa carta, escreva o nome da mecânica no campo Poderes da carta (ou escolha em "Adicionar poder").</p>
+<div id="mcl" class="gloss"></div></div></section>
+</div></div></section>
 <section class="band alt" id="colecoes"><div class="in">
 <div class="sh"><h2>Coleções</h2><button type="button" class="b pri ed" id="ncol">Criar coleção</button></div>
 <p class="note">Cada coleção tem o seu booster na Loja do HeXeN. Escolha as cartas, o nome e o preço do booster; depois toque em ENVIAR PARA O JOGO.</p>
@@ -233,6 +267,20 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 <div class="acts"><button type="button" class="b pri" id="pw_s">Salvar poder</button><button type="button" class="b dng" id="pw_d">Excluir poder</button><button type="button" class="b" id="pw_q">Cancelar</button></div>
 </div></dialog>
 
+<dialog id="mcd"><div class="sf">
+<h2 id="mct" style="margin:0">Criar mecânica</h2>
+<p class="note">Mecânica é uma regra nova da mesa: cada jogador ganha um marcador com o ícone dela. As cartas com a mecânica enchem o marcador quando o momento acontece; quando ele enche, os efeitos disparam e o marcador volta a zero. Depois coloque o nome da mecânica no campo Poderes das cartas.</p>
+<div class="row"><div><label for="mc_n">Nome da mecânica</label><input id="mc_n" placeholder="Ex.: Fúria"></div><div><label for="mc_i">Ícone (emoji)</label><input id="mc_i" maxlength="4" placeholder="🔥"></div>
+<div class="wide"><label for="mc_x">Como funciona (explicação)</label><textarea id="mc_x" placeholder="Ex.: Ao atacar, ganha 1 de Fúria. Com 3: 2 de dano em todas as criaturas inimigas."></textarea></div>
+<div class="wide"><button type="button" class="b pri" id="mc_g">Montar pela explicação</button></div></div>
+<p class="note" id="mc_m" role="status"></p>
+<div class="row"><div><label for="mc_w">Enche quando</label><select id="mc_w"></select></div><div><label for="mc_gn">Ganha por vez</label><input id="mc_gn" type="number" min="1" max="10"></div><div><label for="mc_mx">Dispara com</label><input id="mc_mx" type="number" min="1" max="30"></div></div>
+<div id="mc_r"></div>
+<div class="acts"><button type="button" class="b" id="mc_add">Adicionar efeito</button></div>
+<p class="pwp" id="mc_p"></p>
+<div class="acts"><button type="button" class="b pri" id="mc_s">Salvar mecânica</button><button type="button" class="b dng" id="mc_d">Excluir mecânica</button><button type="button" class="b" id="mc_q">Cancelar</button></div>
+</div></dialog>
+
 <dialog id="sd"><div class="sf">
 <h2 id="sdt" style="margin:0">Editar</h2>
 <p class="note" id="sdn"></p>
@@ -279,7 +327,7 @@ const draw=()=>{merge();stats();const q=$("q").value.trim().toLowerCase(),fc=$("
  const nE=Object.keys(E).length,nS=Object.keys(S).length;$("sv").textContent=[nE?`${nE} ${nE===1?"carta mudada":"cartas mudadas"}`:"",nS?`${nS} ${nS===1?"seção mudada":"seções mudadas"}`:""].filter(Boolean).join(" · ");
  $("cnt").textContent=L.length===C.length?`Mostrando as ${C.length} cartas`:`${L.length} de ${C.length} cartas`;
  $("grid").innerHTML=L.length?L.map(tile).join(""):`<div class="empty">Nenhuma carta com esses filtros.</div>`;
- renderSecs();try{window.__ui&&window.__ui()}catch(e){}try{localStorage.setItem("cg_list_f",JSON.stringify({q:$("q").value,fc,ft,fe,fr,fo}))}catch(e){}};
+ renderSecs();try{window.__d181&&window.__d181()}catch(e){}try{window.__ui&&window.__ui()}catch(e){}try{localStorage.setItem("cg_list_f",JSON.stringify({q:$("q").value,fc,ft,fe,fr,fo}))}catch(e){}};
 try{const s=JSON.parse(localStorage.getItem("cg_list_f")||"null");if(s){$("q").value=s.q||"";["fc","ft","fe","fr","fo"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}}catch(e){}
 $("f").addEventListener("input",draw);$("f").addEventListener("change",draw);
 $("clr").addEventListener("click",()=>{$("fx").checked=false;$("q").value="";["fc","ft","fe","fr"].forEach(k=>$(k).value="");$("fo").value="col";draw()});
@@ -294,6 +342,7 @@ const DEF={
  rar:["c","u","r","l"].map(k=>({k,n:D.RAR[k][0],p:D.RAR[k][2]})),
  packs:D.packs.map(p=>({n:p[2],p:p[3],x:p[4]})),
  opp:D.opp.map(o=>({n:o[0],lv:o[2],ap:o[3],hp:o[4],mx:o[5]})),
+ mecs:[],
  cols:[["arc","🔮",0],["zum","🧟",800000],["sam","⛩️",800000],["rob","🤖",800000]].map(([k,i,p])=>({k,i,n:D.COLS[k],x:"",p,ids:[]})),
  fichas:[...D.tokens.filter(t=>t.id!=="coin").map(t=>({i:t.i,n:t.n,m:t.m,a:t.a,v:t.v,x:{z0:"Levantado do Cemitério (Senhor da Cova, Cova Coletiva, Infectado que morre).",sm0:"Postura: recebe 1 a menos de dano de criaturas. Vem de Guarda de Honra.",rb0:"Ascender (voa). Vem de Drones, Nave-mãe e Enxame de Drones."}[t.id]||""})),{i:"💀",n:"Esqueleto Soldado",m:1,a:1,v:1,x:"O Necromante (Ritual dos Ossos) invoca 2 cópias desta carta comum."}]};
 const SCH={
@@ -360,11 +409,11 @@ try{E=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){E={}}
 const say=t=>{$("sv").textContent=t};
 const KEY2="cg_list_secs";try{S=JSON.parse(localStorage.getItem(KEY2)||"{}")||{}}catch(e){S={}}
 const saveSec=async(k,rw)=>{if(k==="decks"&&rw)rw.forEach((r,i)=>{if(!r.k)r.k="dl"+Date.now().toString(36)+i});if(rw)S[k]={rows:JSON.parse(JSON.stringify(rw))};else delete S[k];try{localStorage.setItem(KEY2,JSON.stringify(S))}catch(e){}draw();
- if(!db){say("Guardado neste aparelho. Toque em ENVIAR PARA O JOGO para valer no jogo.");return}
+ if(!db){if(window.__auto)window.__auto();else say("Guardado neste aparelho.");return}
  try{const d=db.doc("secoes/"+k);if(rw)await d.set({rows:S[k].rows});else await d.delete();say("Salvo")}catch(e){say("Não salvou no servidor: tente de novo")}};
 /* save(id, data): data=null apaga a mudança (volta ao original); data={del:true} exclui */
 const save=async(id,data)=>{if(data)E[id]=data;else delete E[id];lsSave();draw();
- if(!db){say("Guardado neste aparelho. Toque em ENVIAR PARA O JOGO para valer no jogo.");return}
+ if(!db){if(window.__auto)window.__auto();else say("Guardado neste aparelho.");return}
  try{const d=db.doc("cartas/"+id);if(data)await d.set(data);else await d.delete();say("Salvo")}catch(e){say("Não salvou no servidor: tente de novo")}};
 const FIELDS=["n","i","c","t","e","r","p","m","a","v","q","x"];
 const openEd=id=>{const c=id?C.find(x=>x.id===id)||B[id]:{n:"",i:"",c:"arc",t:"c",e:"fo",r:"c",p:8000,m:1,a:1,v:1,q:3,k:[],x:""};cur=id||("n"+Date.now().toString(36));
@@ -537,6 +586,69 @@ $("co_del").addEventListener("click",e=>{const b=$("co_del");if(!b.dataset.ok){e
  if($("co_dc").checked){colCards().filter(c=>c.c===ck).forEach(c=>{if(B[c.id])E[c.id]={del:true};else delete E[c.id]});lsSave();
   const dk=sec("decks"),rest=dk.filter(x=>x.k!==ck);if(rest.length&&rest.length<dk.length)saveSec("decks",JSON.parse(JSON.stringify(rest)))}},true);
 
+/* ---------- MECÂNICAS (Lote 181): marcador na mesa que enche e dispara efeitos ---------- */
+const mcDesc=m=>m&&m.fx&&m.fx.e&&m.fx.e.length?`${PW_WS[m.fx.w]||"Ao entrar"}, a carta enche ${+m.fx.g||1} de ${m.n||"mecânica"}. Com ${+m.fx.max||3}: ${m.fx.e.map(fxLine).join("; ")}.`:"";
+let mk0=null,mfx={w:"ataca",g:1,max:3,e:[]};
+$("mc_w").innerHTML=pwOpt(PW_W,"ataca");
+const mcDraw=()=>{$("mc_w").value=mfx.w;$("mc_gn").value=mfx.g;$("mc_mx").value=mfx.max;
+ $("mc_r").innerHTML=mfx.e.map((e,i)=>{const T=PW_T[e.t]||PW_T.dano;return `<div class="row pwr"><div><label for="mc_t${i}">Efeito</label><select id="mc_t${i}" data-i="${i}" data-f="t">${pwOpt(PW_T,e.t)}</select></div>
+  ${T[2].length?`<div><label for="mc_a${i}">Em quem</label><select id="mc_a${i}" data-i="${i}" data-f="a">${T[2].map(a=>`<option value="${a}"${a===e.a?" selected":""}>${esc(aName(e.t,a))}</option>`).join("")}</select></div>`:""}
+  ${T[1]?`<div><label for="mc_v${i}">Quantidade</label><input id="mc_v${i}" type="number" min="1" max="20" data-i="${i}" data-f="n" value="${+e.n||1}"></div>`:""}
+  <div class="rb"><button type="button" class="b dng" data-rmmc="${i}">Tirar</button></div></div>`}).join("")||`<p class="note">Nenhum efeito ainda. Escreva a explicação e toque em "Montar pela explicação", ou adicione um efeito.</p>`;
+ $("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):"";$("mc_add").disabled=mfx.e.length>=8};
+const openMc=k=>{const r=k?sec("mecs").find(p=>p.k===k):null;mk0=r?r.k:null;$("mct").textContent=r?"Editar mecânica":"Criar mecânica";
+ $("mc_n").value=r?r.n:"";$("mc_i").value=r?r.i||"":"";$("mc_x").value=r?r.x||"":"";mfx=r&&r.fx?JSON.parse(JSON.stringify(r.fx)):{w:"ataca",g:1,max:3,e:[]};$("mc_d").hidden=!r;$("mc_m").textContent="";mcDraw();$("mcd").showModal()};
+$("mc_r").addEventListener("change",e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null)return;const x=mfx.e[i];
+ if(f==="t"){x.t=el.value;const T=PW_T[x.t];if(!T[2].includes(x.a))x.a=T[2][0]||"";if(T[1]&&!x.n)x.n=1}else if(f==="n")x.n=Math.max(1,Math.min(20,Math.round(+el.value||1)));else x[f]=el.value;mcDraw()});
+$("mc_r").addEventListener("click",e=>{const b=e.target.closest("[data-rmmc]");if(b){mfx.e.splice(+b.dataset.rmmc,1);mcDraw()}});
+$("mc_add").addEventListener("click",()=>{mfx.e.push({t:"dano",a:"oponente",n:1});mcDraw()});
+$("mc_w").addEventListener("change",()=>{mfx.w=$("mc_w").value;mcDraw()});
+$("mc_gn").addEventListener("input",()=>{mfx.g=Math.max(1,Math.min(10,Math.round(+$("mc_gn").value||1)));$("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):""});
+$("mc_mx").addEventListener("input",()=>{mfx.max=Math.max(1,Math.min(30,Math.round(+$("mc_mx").value||3)));$("mc_p").textContent=mfx.e.length?"No jogo: "+mcDesc({n:$("mc_n").value.trim(),fx:mfx}):""});
+$("mc_g").addEventListener("click",()=>{const t=$("mc_x").value;const parts=t.split(/[.;]\s*(?=com \d|quando (?:tiver|chegar|encher)|ao chegar|ao encher)/i);
+ const r=pwParse(t.replace(/(com|ao chegar a|quando (?:tiver|chegar a|encher com))\s*\d+[^:]*:/ig,". "));const mx=nrm(t).match(/(?:com|chegar a|tiver|encher com|ao juntar)\s*(\d+)/),gn=nrm(t).match(/ganha\w*\s+(\d+)/);
+ if(!r.e.length){$("mc_m").textContent="Não consegui montar efeitos. Escreva por exemplo: \"Ao atacar, ganha 1. Com 3: 2 de dano em todas as criaturas inimigas.\" Ou adicione à mão.";return}
+ mfx={w:r.w,g:gn?Math.max(1,Math.min(10,+gn[1])):1,max:mx?Math.max(1,Math.min(30,+mx[1])):3,e:r.e};mcDraw();$("mc_m").textContent=r.miss.length?"Parte que eu não entendi: "+r.miss.join(" / "):"Entendi a explicação. Confira abaixo."});
+const mcSlug=n=>{const used=new Set(sec("mecs").map(p=>p.k));let k="mc_"+slug(n),i=2;while(used.has(k))k="mc_"+slug(n).slice(0,26)+"_"+(i++);return k};
+$("mc_s").addEventListener("click",()=>{const n=$("mc_n").value.trim().replace(/[<>&"'`,]/g,"").slice(0,30);if(!n){$("mc_n").focus();return}
+ const rows=JSON.parse(JSON.stringify(sec("mecs")));if(rows.some(p=>p.n.toLowerCase()===n.toLowerCase()&&p.k!==mk0)||sec("poderes").some(p=>p.n.toLowerCase()===n.toLowerCase())){$("mc_m").textContent="Já existe um poder ou mecânica com esse nome.";return}
+ if(!mfx.e.length){$("mc_m").textContent="Coloque pelo menos um efeito.";return}
+ const i=($("mc_i").value.trim().replace(/[<>&"'`]/g,"")||"🔷").slice(0,4),x=$("mc_x").value.trim().replace(/[<>]/g,"")||mcDesc({n,fx:mfx});
+ if(mk0){const j=rows.findIndex(p=>p.k===mk0),old=rows[j].n;rows[j]=Object.assign(rows[j],{n,i,x,fx:mfx});if(old!==n)renameInCards(old,n)}else rows.push({k:mcSlug(n),n,i,x,fx:mfx});
+ saveSec("mecs",rows);$("mcd").close();mk0=null});
+$("mc_d").addEventListener("click",()=>{const r=sec("mecs").find(p=>p.k===mk0);if(!r)return;const b=$("mc_d");if(!b.dataset.ok){b.dataset.ok=1;b.classList.add("ok");b.textContent="Tocar de novo para excluir";return}
+ delete b.dataset.ok;b.classList.remove("ok");b.textContent="Excluir mecânica";renameInCards(r.n,null);saveSec("mecs",sec("mecs").filter(p=>p.k!==mk0));$("mcd").close();mk0=null});
+$("mc_q").addEventListener("click",()=>{$("mcd").close();mk0=null});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mc]");if(b)openMc(b.dataset.mc);if(e.target.closest("#mc_new"))openMc(null)});
+const mcList=()=>{const el=$("mcl");if(!el)return;const live=colCards().filter(c=>!c.del),M=sec("mecs");
+ el.innerHTML=M.length?M.map(m=>{const u=live.filter(c=>(c.k||[]).includes(m.n)).length;return `<div class="gw"><button type="button" class="gi" data-k="${esc(m.n)}"><b>${esc(m.i||"🔷")} ${esc(m.n)}</b> · ${esc(m.x||"")}<small class="pwp">No jogo: ${esc(mcDesc(m))}</small><small>${u} ${u===1?"carta usa":"cartas usam"}</small></button><button type="button" class="ed" data-mc="${esc(m.k)}">Editar mecânica</button></div>`}).join("")
+  :`<p class="note">Nenhuma mecânica criada ainda.</p>`};
+
+/* ---------- abas (Lote 181): Cartas · Criação (Coleção, Cartas, Poderes, Mecânicas) · Decks · Regras ---------- */
+const TB={cartas:["cartas"],criacao:["criacao"],decks:["decks"],regras:["regras","loja","extras"]};
+const SUB={col:"colecoes",car:"ccards",pod:"poderes",mec:"mecs"};
+let tab="cartas",sub="car";try{const t=JSON.parse(localStorage.getItem("cg_list_tab")||"null");if(t){if(TB[t.t])tab=t.t;if(SUB[t.s])sub=t.s}}catch(e){}
+(()=>{const cr=$("criacao"),box=$("crbox");Object.values(SUB).forEach(id=>{const el=$(id);if(el&&el.parentNode!==box)box.appendChild(el)});
+ const nb=$("new");if(nb)$("ccnew").replaceWith(nb)})();
+const setTab=(t,s)=>{if(TB[t])tab=t;if(s&&SUB[s])sub=s;
+ document.querySelectorAll("section.band[id]").forEach(el=>{if(el.closest("#crbox"))return;el.hidden=!(TB[tab]||[]).includes(el.id)});
+ Object.entries(SUB).forEach(([k,id])=>{const el=$(id);if(el)el.hidden=k!==sub});
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));document.querySelectorAll("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));
+ try{localStorage.setItem("cg_list_tab",JSON.stringify({t:tab,s:sub}))}catch(e){}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){setTab(t.dataset.tab);window.scrollTo({top:0});return}const s=e.target.closest("[data-sub]");if(s){setTab("criacao",s.dataset.sub);return}
+ if(e.target.closest("#fsb")){const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{});return}
+ if(e.target.closest("[data-k],.stat[data-c]"))setTab("cartas")},true);
+document.addEventListener("fullscreenchange",()=>{const b=$("fsb");if(b)b.textContent=document.fullscreenElement?"⛶ Sair da tela cheia":"⛶ Tela cheia"});
+/* Criação › Cartas: as cartas criadas na lista e as que mudaram neste aparelho */
+const BASEID=new Set(D.cards.map(c=>c.id));
+window.__d181=()=>{const g=$("ccgrid");if(g){const L=C.filter(c=>!BASEID.has(c.id)||c._n||c._e||c.del);
+  g.innerHTML=L.length?L.map(tile).join(""):`<div class="empty">Nenhuma carta criada na lista ainda. Toque em Criar Cartas.</div>`;$("cccnt").textContent=L.length?`${L.length} ${L.length===1?"carta":"cartas"}`:""}
+ try{mcList()}catch(e){}
+ const P=sec("poderes").map(p=>p.n),M=sec("mecs").map(m=>m.n),ka=$("e_ka");
+ if(ka){const v=ka.value;ka.innerHTML=sec("poderes").map(g=>`<option value="${esc(g.n)}">${esc(g.g||"Poder")}: ${esc(g.n)}</option>`).join("")+sec("mecs").map(m=>`<option value="${esc(m.n)}">Mecânica: ${esc(m.i||"")} ${esc(m.n)}</option>`).join("");if(v)ka.value=v}
+ $("kwl").innerHTML=P.concat(M).map(n=>`<option value="${esc(n)}">`).join("")};
+setTab(tab);
+
 /* ---------- ligação com o jogo (Supabase do Crims Deluxe 3) ---------- */
 const SB="https://lvbenlctouzsntfrzquc.supabase.co",SK="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",SESS="crims3_cloud_sess";
 const SITE="https://brunocrimsdeluxe.github.io/crims-deluxe/lista.html";
@@ -575,25 +687,28 @@ const ui=()=>{const v=sGet();document.body.classList.toggle("can",!!(G.pode&&v&&
  if(G.off)lg.innerHTML="";
  else if(v&&v.at&&G.nick)lg.innerHTML=`<span class="note">Conectado como <b style="color:var(--ink)">${esc(G.nick)}</b>${G.pode?"":" · sem permissão para editar e enviar (peça ao ADM)"}</span><button type="button" class="b" id="lgo">Sair</button>`;
  else if(!lg.querySelector("#lge"))lg.innerHTML=`<input id="lge" type="email" autocomplete="username" placeholder="E-mail da conta do jogo" aria-label="E-mail da conta do jogo"><input id="lgp" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha"><button type="button" class="b" id="lgi">Entrar</button>`;
- $("send").disabled=G.off||G.busy||!G.ok;$("send").textContent=G.busy?"Enviando…":"ENVIAR PARA O JOGO"};
+ $("send").disabled=G.off||G.busy||!G.ok;$("send").textContent=G.busy?"Salvando no jogo…":nPend()?"ENVIAR PARA O JOGO":"✔ Tudo salvo no jogo";$("send").classList.toggle("ok",!G.busy&&!nPend()&&G.ok&&!G.off)};
 const payload=()=>{const cards=C0.map(c=>{const e=E[c.id];if(e&&e.del)return {id:c.id,n:c.n,del:true};const o=Object.assign({},c,e||{},{p:RP((e||c).r)||(e||c).p||0});delete o._e;delete o._n;return o})
   .concat(Object.keys(E).filter(id=>!B[id]&&!E[id].del).map(id=>Object.assign({id},E[id]))).concat(G.dels.filter(x=>!E[x.id]));
- const secs={};["regras","recursos","poderes","decks","rar","packs","opp","fichas","cols"].forEach(k=>secs[k]=JSON.parse(JSON.stringify(sec(k))));
+ const secs={};["regras","recursos","poderes","decks","rar","packs","opp","fichas","cols","mecs"].forEach(k=>secs[k]=JSON.parse(JSON.stringify(sec(k))));
  const kn={};D.G.forEach(g=>kn[g.n]=g.k);(secs.poderes||[]).forEach(p=>{if(p&&!p.k&&kn[p.n])p.k=kn[p.n]});
  /* o servidor recusa < e > (segurança): tira antes de enviar */
  return JSON.parse(JSON.stringify({v:1,cards,secs,meta:{de:"lista",em:new Date().toISOString()}}).replace(/[<>]/g,""))};
-const send=async()=>{if(G.busy)return;let v=await tok();
+const send=async(quiet)=>{quiet=quiet===true;if(G.busy){if(quiet)setTimeout(()=>window.__auto&&window.__auto(),1500);return}let v=await tok();
  if(!v){say("Entre com a conta do jogo para enviar.");const e=$("lge");if(e)e.focus();return}
  if(!G.pode){await who();if(!G.pode){say("Esta conta não tem permissão para enviar a lista. Peça ao ADM.");return}}
  G.busy=true;ui();
  try{const prev=G.ver;await pull();/* se alguém enviou antes, as mudanças daqui vão por cima da versão nova */
   v=await tok();const r=await sbF("/rest/v1/rpc/cg_lista_enviar",{m:"POST",tok:v&&v.at,b:{p:payload()}});
   if(typeof r==="string"&&r.startsWith("ok:")){E={};S={};lsSave();try{localStorage.setItem(KEY2,"{}")}catch(e){}G.ver=-1;await pull();
-   say(`Enviado! O jogo agora usa a versão ${r.slice(3)}${prev&&G.ver-prev>1?" (havia uma versão mais nova de outra pessoa; suas mudanças foram por cima dela)":""}.`)}
+   say(quiet?`✔ Salvo no jogo (versão ${r.slice(3)}).`:`Enviado! O jogo agora usa a versão ${r.slice(3)}${prev&&G.ver-prev>1?" (havia uma versão mais nova de outra pessoa; suas mudanças foram por cima dela)":""}.`)}
   else say({login:"Entre de novo com a conta do jogo.",sem_permissao:"Esta conta não tem permissão para enviar a lista.",invalido:"A lista ficou inválida (precisa ter cartas). Nada foi enviado.",simbolo:"A lista tem os símbolos < ou >, que não são aceitos. Tire e envie de novo."}[r]||("Resposta do servidor: "+r))}
  catch(e){say("Não enviou: "+e.message+". Tente de novo.")}
  G.busy=false;ui()};
-$("send").addEventListener("click",send);
+$("send").addEventListener("click",()=>send(false));
+/* Lote 181: cada mudança salva vai direto para o jogo (sem precisar tocar em ENVIAR) */
+let autoT=null;window.__auto=()=>{const v=sGet();if(G.off||!v||!v.at){say("Guardado neste aparelho. Entre com a conta do jogo para salvar no jogo.");return}
+ say("Salvando no jogo…");clearTimeout(autoT);autoT=setTimeout(()=>send(true),900)};
 $("lg").addEventListener("click",async e=>{
  if(e.target.id==="lgo"){const v=sGet();if(v&&v.at){try{await sbF("/auth/v1/logout",{m:"POST",tok:v.at})}catch(x){}}sSet(null);G.nick="";G.pode=false;$("lg").innerHTML="";ui();return}
  if(e.target.id==="lgi"){const em=$("lge").value.trim(),pw=$("lgp").value;if(!em||!pw){say("Digite e-mail e senha da conta do jogo.");return}
