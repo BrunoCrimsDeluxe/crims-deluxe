@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v174</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v175</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6489,6 +6489,9 @@ body.l141-on .l144-obj{top:calc(150px + env(safe-area-inset-top))}body.l141-on .
 .l174-hx b{text-shadow:0 0 10px #c9a3ff}
 .l174-sn{background:linear-gradient(160deg,#2b2f38,#1a1d23);opacity:.75}
 .l174-back{margin:0 0 8px}.l174-back .s2{width:auto;padding:8px 12px}
+
+.l174-ls{display:block;margin:12px 0 4px;padding:12px 14px;border:1px solid #6b5524;border-radius:12px;background:rgba(0,0,0,.25);color:#e0b95b;text-decoration:none;font-weight:700;text-align:center}
+.l174-ls:hover{border-color:#e0b95b}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30221,6 +30224,7 @@ const L174={in:0};
 {const _g=A.homeGo;A.homeGo=function(k){const v=String(k||"").split(":")[0];if(v!=="cards"||V!=="cards")L174.in=0;return _g.apply(this,arguments)}}
 {const _v=VW.cards;VW.cards=function(){if(L174.in)return _v.apply(this,arguments);
  return `<div class="card l174-hub"><small>LAZER · JOGOS DE CARTAS</small><b>🪄 Escolha o jogo</b><em>Toque no jogo que você quer jogar.</em></div>
+ <a class="l174-ls" href="https://brunocrimsdeluxe.github.io/crims-deluxe/lista.html" target="_blank" rel="noopener">📋 Lista de cartas do HeXeN · ver, editar e ENVIAR PARA O JOGO</a>
  <div class="l174-gr">
   <button class="l174-g l174-hx" data-a="l174Hex"><span class="l174-ic">🪄</span><b>HeXeN</b><small>Duelos de magos, coleções, loja e campeonato</small></button>
   <button class="l174-g l174-sn" data-a="l174Soon"><span class="l174-ic">🔒</span><b>Em breve</b><small>Novo jogo de cartas chegando</small></button>
@@ -30238,6 +30242,88 @@ try{L81_LOG.unshift(["Lote 174","20/12/2026","HeXeN: o HeXeN ganhou nome e menu"
 CARTAS (pela lista de cartas atualizada)
 - Saco de Pus: custo 3 (era 1). Ao morrer, 2 de dano em uma criatura inimiga (a de maior ataque).
 - Explosão Pútrida (Bombeiro Carbonizado, Bombardeiro Pútrido, Zumbi Inchado): ao morrer, deixa Congelado por 1 turno quem a matou (se morreu por feitiço, congela a criatura inimiga mais forte).`])}catch(e){}
+
+/* ===== Lote 175 · HeXeN ligado à "Lista de cartas": a lista oficial fica no servidor (tabela cg_lista) e o jogo aplica sozinho
+   cartas (nome, ícone, custo, ataque, vida, raridade, elemento, poderes, texto), cartas novas e excluídas, decks, raridades,
+   pacotes, oponentes, fichas e regras. ===== */
+const L175_N2K={"Avanço": "pre", "Ascender": "voa", "Guardião": "gua", "Escudo": "esc", "Escudo Mágico": "escm", "Drenar": "dre", "Renascer": "ren", "Faísca": "ping1", "Cura": "cur2", "Cura maior": "cur3", "Cura 8": "cur8", "Sabedoria": "draw1", "Grito de guerra": "rally1", "Onda arcana": "aoe2", "Ritual dos Ossos": "sum2", "Congelar": "frz", "Ceifar": "slay", "Magia de Sangue": "msan", "Magia de Fogo": "mfog", "Magia de Água": "magu", "Magia de Vento": "mven", "Magia de Luz": "mluz", "Magia de Sombra": "msom", "Magia de Terra": "mter", "Magia da Natureza": "mnat", "Magia do Vazio": "mvaz", "Magia Sagrada": "msag", "Necromancia": "mnec", "Mordida": "zinf", "Renascer da Cova": "zcov", "Necrófago": "znec", "Horda": "zhor", "Carniça": "zban", "Explosão Pútrida": "zexp", "Levantar Mortos": "zlev", "Coveiro": "zexu", "Devorar": "zdev", "Senhor da Cova": "zlord", "Corte Duplo": "ycor", "Postura": "ypos", "Ronin": "yron", "Mestre": "ymes", "Seppuku": "ysep", "Iaijutsu": "yiai", "Bushidō": "ybus", "Juramento": "yjur", "Xogum": "yxog", "Lâmina Radioativa": "yrad", "Reator": "qrea", "Carga Nuclear": "qcar", "Titã": "qtit", "Drones": "qdro", "Nave-mãe": "qnav", "Laser": "qlas", "PEM": "qpem", "Ogiva": "qogi", "Montagem": "qmon", "Invasor": "qinv"};
+const L175_KEY="cd3_cglista",L175={ver:0,at:"",by:"",orig:null,warn:[],ok:0,t:0};
+function l175Snap(){if(L175.orig)return;const rows={};MA_C.forEach(r=>{if(!/^u\d/.test(r[0]))rows[r[0]]=r.slice()});
+ L175.orig={rows,pool:MA_POOL.slice(),decks:JSON.parse(JSON.stringify(MA_DECKS)),dk:Object.keys(MA_DECKS),opp:JSON.parse(JSON.stringify(MA_OPP)),packs:JSON.parse(JSON.stringify(MA_PACKS)),rar:JSON.parse(JSON.stringify(MA_RAR))}}
+function l175Reset(){const O=L175.orig;if(!O)return;
+ for(const id in O.rows){const r=MA_ID[id];if(r)O.rows[id].forEach((v,i)=>r[i]=v)}
+ for(let i=MA_C.length-1;i>=0;i--)if(MA_C[i]._l175){delete MA_ID[MA_C[i][0]];MA_C.splice(i,1)}
+ const extra=MA_POOL.filter(id=>/^u\d/.test(id)&&!O.pool.includes(id));MA_POOL.length=0;O.pool.concat(extra).forEach(id=>MA_POOL.push(id));
+ for(const k in MA_DECKS)if(!O.decks[k])delete MA_DECKS[k];for(const k in O.decks)MA_DECKS[k]=JSON.parse(JSON.stringify(O.decks[k]));
+ MA_OPP.length=0;O.opp.forEach(o=>MA_OPP.push(o.slice()));MA_PACKS.length=0;O.packs.forEach(o=>MA_PACKS.push(o.slice()));for(const k in O.rar)MA_RAR[k]=O.rar[k].slice()}
+/* número escrito no texto vale para o efeito (ex.: "Cure 4 de vida" vira cura 4) */
+function l175Num(x,rx){const m=String(x||"").match(rx);return m?Math.max(0,Math.min(99,+m[1])):null}
+function l175SpellCode(base,x){let n;const t=String(x||"");
+ if(base){const f=base.match(/^(dmg|cdmg|aoe|heal|buff|draw)(\d+)$/);if(!f)return base;
+  if(f[1]==="heal")n=l175Num(t,/cur[ae]s?\s+(\d+)/i);else if(f[1]==="buff")n=l175Num(t,/\+(\d+)\s*\/\s*\+\d+/);else if(f[1]==="draw")n=l175Num(t,/compr[ae]\s+(\d+)/i);else n=l175Num(t,/(\d+)\s+de\s+dano/i);
+  return n?f[1]+n:base}
+ if((n=l175Num(t,/\+(\d+)\s*\/\s*\+\d+/)))return "buff"+n;if((n=l175Num(t,/cur[ae]s?\s+(\d+)/i)))return "heal"+n;if((n=l175Num(t,/compr[ae]\s+(\d+)/i)))return "draw"+n;
+ if((n=l175Num(t,/(\d+)\s+de\s+dano\s+(em\s+)?(todas\s+as|nas|cada)\s+criaturas?\s+inimiga/i)))return "aoe"+n;if((n=l175Num(t,/(\d+)\s+de\s+dano/i)))return (/criatura/i.test(t)?"cdmg":"dmg")+n;
+ if(/n[ãa]o ataca/i.test(t))return "root";if(/destr[óo]i/i.test(t))return "kill";if(/escudo/i.test(t))return "shield";return ""}
+function l175CreatureCode(base,k,x,N2K){const known=new Set(Object.values(N2K));const out=[];
+ (k||[]).forEach(nm=>{const q=String(nm).trim(),c=N2K[q]||(known.has(q)||/^[a-z]+\d*$/.test(q)&&String(base||"").split(" ").includes(q)?q:"");if(c)out.push(c);else L175.warn.push("Poder sem efeito no jogo ainda: "+nm)});
+ String(base||"").split(" ").filter(Boolean).forEach(c=>{if(!known.has(c)&&!out.includes(c))out.push(c)});
+ const t=String(x||"");return out.map(c=>{let n;
+  if(/^cur\d+$/.test(c)&&(n=l175Num(t,/cura\s+(\d+)/i)))return "cur"+n;
+  if(/^draw\d+$/.test(c)&&(n=l175Num(t,/compr[ae]\s+(\d+)/i)))return "draw"+n;
+  if(/^aoe\d+$/.test(c)&&(n=l175Num(t,/(\d+)\s+de\s+dano\s+nas\s+criaturas/i)))return "aoe"+n;
+  if(/^ping\d+$/.test(c)&&(n=l175Num(t,/(\d+)\s+de\s+dano\s+no\s+oponente/i)))return "ping"+n;return c}).join(" ")}
+function l175Apply(d){if(!d||!Array.isArray(d.cards))return false;l175Snap();l175Reset();L175.warn=[];const S_=d.secs||{};
+ const N2K=Object.assign({},L175_N2K);(S_.poderes||[]).forEach(p=>{if(p&&p.n&&p.k)N2K[String(p.n).trim()]=p.k});
+ const EL={fo:1,ag:1,na:1,so:1,lu:1};
+ for(const c of d.cards){if(!c||!c.id)continue;let r=MA_ID[c.id];
+  if(c.del){if(r){const i=MA_POOL.indexOf(c.id);if(i>=0)MA_POOL.splice(i,1)}continue}
+  const base=r?(L175.orig.rows[c.id]||r)[7]:"";const t=c.t==="s"?"s":"c";
+  const kw=t==="s"?l175SpellCode(r&&r[3]==="s"?base:"",c.x):l175CreatureCode(base,c.k,c.x,N2K);
+  if(t==="s"&&!kw)L175.warn.push("Feitiço sem efeito reconhecido: "+c.n);
+  if(!r){r=[c.id,"","fo","c",0,0,0,"","✨","","c"];r._l175=1;MA_C.push(r);MA_ID[c.id]=r;if(!MA_POOL.includes(c.id))MA_POOL.push(c.id)}
+  r[1]=String(c.n||r[1]).slice(0,40);r[2]=EL[c.e]?c.e:r[2];r[3]=t;r[4]=Math.max(0,Math.min(10,+c.m||0));r[5]=t==="s"?0:Math.max(0,Math.min(30,+c.a||0));r[6]=t==="s"?0:Math.max(1,Math.min(40,+c.v||1));
+  r[7]=kw;r[8]=c.i||r[8];r[9]=String(c.x||"");if(MA_RAR[c.r]&&c.r!=="x")r[10]=c.r}
+ (S_.rar||[]).forEach(x=>{if(x&&MA_RAR[x.k]){if(x.n)MA_RAR[x.k][0]=String(x.n);if(+x.p>0)MA_RAR[x.k][2]=+x.p}});
+ (S_.opp||[]).forEach((o,i)=>{if(!o)return;const b=MA_OPP[i]||[o.n,"🧙",1,10000,20,0];MA_OPP[i]=[String(o.n||b[0]),b[1],Math.max(1,+o.lv||b[2]),Math.max(0,+o.ap||0),Math.max(1,+o.hp||b[4]),Math.max(0,+o.mx||0)]});
+ if(S_.opp&&S_.opp.length)MA_OPP.length=S_.opp.length;
+ (S_.packs||[]).forEach((p,i)=>{const b=MA_PACKS[i];if(!b||!p)return;b[2]=String(p.n||b[2]);if(+p.p>0)b[3]=+p.p;b[4]=String(p.x||b[4])});
+ (S_.decks||[]).forEach((k,i)=>{if(!k)return;const key=L175.orig.dk[i]||("l175d"+i),b=MA_DECKS[key]||["🃏",k.n,k.x,{}];const L={};(k.l||[]).forEach(x=>{if(x&&MA_ID[x.id]&&+x.q>0)L[x.id]=(L[x.id]||0)+Math.min(9,+x.q)});
+  MA_DECKS[key]=[b[0],String(k.n||b[1]),String(k.x||b[2]),Object.keys(L).length?L:b[3]]});
+ const TK=["z0","sm0","rb0","s2"];(S_.fichas||[]).forEach((f,i)=>{const r=MA_ID[TK[i]];if(!r||!f)return;r[1]=String(f.n||r[1]);r[8]=f.i||r[8];r[4]=+f.m||0;r[5]=+f.a||0;r[6]=Math.max(1,+f.v||1);if(TK[i]!=="s2"&&f.x)r[9]=String(f.x)});
+ L175.secs=S_;L175.ok=1;return true}
+/* efeitos com qualquer número (o jogo original só tinha alguns) */
+{const _e=maEnter;maEnter=function(w,u){const r=_e.apply(this,arguments);try{const P=maP(w),ow=maOther(w),E=maP(ow),c=MA_ID[u.id];if(!c)return r;
+ String(c[7]).split(" ").forEach(k=>{let m;
+  if((m=k.match(/^draw(\d+)$/))&&k!=="draw1"){maDraw(P,+m[1]);maLog(`${c[8]} ${c[1]}: ${w==="me"?"você comprou":"oponente comprou"} ${m[1]} cartas.`)}
+  else if((m=k.match(/^aoe(\d+)$/))&&k!=="aoe2"){E.bd.forEach((x,j)=>maDmg(x,+m[1],ow,j));maLog(`${c[8]} ${c[1]} solta uma onda de ${m[1]} de dano.`)}
+  else if((m=k.match(/^ping(\d+)$/))&&k!=="ping1"){maHero(ow,+m[1]);maLog(`${c[8]} ${c[1]} acerta ${m[1]} no ${w==="me"?"oponente":"você"}.`)}
+  else if((m=k.match(/^cur(\d\d+)$/)))maHeal(P,+m[1]-+m[1][0],w)})}catch(e){console.error("L175 entrada",e)}return r}}
+{const _c=maCast;maCast=function(w,id,t){const c=MA_ID[id],k=c&&c[7]||"";let m;const P=maP(w),ow=maOther(w),E=maP(ow);
+ if((m=k.match(/^buff(\d+)$/))&&k!=="buff2"){const n=+m[1],u=P.bd[t&&t.i];if(u){u.a+=n;u.h+=n;u.mh+=n;u.bf+=n;maFx(w,t.i,"+"+n,"h");maLog(`${c[8]} ${MA_ID[u.id][1]} ganhou +${n}/+${n}.`)}P.gy++;return}
+ if((m=k.match(/^draw(\d+)$/))&&k!=="draw2"){maDraw(P,+m[1]);maLog(`${c[8]} ${w==="me"?"Você comprou":"Oponente comprou"} ${m[1]} cartas.`);P.gy++;return}
+ if((m=k.match(/^(dmg|cdmg|aoe|heal)(\d\d+)$/))){const n=+m[2];if(m[1]==="heal")maHeal(P,n,w);else if(m[1]==="aoe")E.bd.forEach((u,j)=>maDmg(u,n,ow,j));else if(t&&t.i<0)maHero(t.s,n);else{const u=t&&maP(t.s).bd[t.i];if(u)maDmg(u,n,t.s,t.i)}maLog(`${c[8]} ${c[1]}.`);P.gy++;return}
+ return _c.apply(this,arguments)}}
+{const _n=maNeed;maNeed=function(id){const k=(MA_ID[id]||[])[7]||"";if(/^buff\d+$/.test(k))return "myC";if(/^draw\d+$/.test(k))return "";return _n.apply(this,arguments)}}
+/* regras: quando a lista tem regras/recursos/poderes, a tela Regras mostra o que está na lista */
+{const _r=maRules;maRules=function(){const S_=L175.secs;if(!S_||!(S_.regras||S_.recursos||S_.poderes))return _r.apply(this,arguments);
+ const e=s=>esc(String(s==null?"":s));const P=S_.poderes||[],groups=[...new Set(P.map(p=>p.g))];
+ return `<div class="card mc-rules l175-rules"><h2>📖 Como jogar</h2><small class="l175-v">Lista oficial do HeXeN · versão ${L175.ver||"?"}${L175.by?" · enviada por "+e(L175.by):""}</small>
+ <ol>${(S_.regras||[]).map(r=>`<li>${e(r.x)}</li>`).join("")}</ol>
+ ${(S_.recursos||[]).length?`<h3 class="l17-h3">Recursos das coleções</h3><ul class="l39-ul">${S_.recursos.map(r=>`<li><b>${e(r.t)}</b>: ${e(r.x)}</li>`).join("")}</ul>`:""}
+ ${groups.map(g=>`<h3 class="l17-h3">${e(g)}</h3><ul class="l39-ul l94-rul">${P.filter(p=>p.g===g).map(p=>`<li>${e(p.i)} <b class="l94-kw">${e(p.n)}</b>: ${e(p.x)}</li>`).join("")}</ul>`).join("")}</div>`}}
+/* ----- baixar a lista do servidor ----- */
+function l175Use(row,quiet){try{const d=row&&row.d;if(!d)return;if(row.ver===L175.ver&&L175.ok)return;if(!l175Apply(d))return;L175.ver=row.ver||0;L175.at=row.at||"";L175.by=row.by_nick||"";
+ try{localStorage.setItem(L175_KEY,JSON.stringify(row))}catch(e){}if(!quiet){try{toast(`📜 HeXeN atualizado pela lista de cartas (versão ${L175.ver}).`)}catch(e){}try{if(V==="cards")R(1)}catch(e){}}}catch(e){console.error("L175 aplicar",e)}}
+async function l175Pull(quiet){try{const r=await l43Fetch("/rest/v1/cg_lista?select=d,ver,at,by_nick&id=eq.1");if(Array.isArray(r)&&r[0])l175Use(r[0],quiet)}catch(e){}}
+try{const c=JSON.parse(localStorage.getItem(L175_KEY)||"null");if(c)l175Use(c,true)}catch(e){console.error("L175 cache",e)}
+setTimeout(()=>l175Pull(false),2500);setInterval(()=>{if(!document.hidden)l175Pull(false)},180000);
+try{L81_LOG.unshift(["Lote 175","20/12/2026","HeXeN ligado à lista de cartas",`HEXEN · LISTA DE CARTAS
+- A "Lista de cartas" agora manda no jogo: quem tem permissão aperta ENVIAR PARA O JOGO e o HeXeN de todos os jogadores se atualiza sozinho (em até 3 minutos, ou ao abrir o jogo).
+- Vale tudo que está na lista: nome, ícone, custo, ataque, vida, raridade, elemento, poderes e texto das cartas; cartas novas e excluídas; decks prontos; preços das raridades; pacotes; oponentes do modo solo; fichas; e as regras da tela Como jogar.
+- Números escritos no texto também valem (ex.: "Cure 4 de vida", "compre 2 cartas", "+3/+3").
+- A lista fica no site, em Lazer › Jogos de cartas › 📋 Lista de cartas do HeXeN (link: brunocrimsdeluxe.github.io/crims-deluxe/lista.html). Para enviar, entre com a conta do jogo: ADM e editores liberados (Dr.Zeta já está liberado).
+- Já entram as mudanças da lista atual: Tritão Sentinela, Feiticeira das Ondas, Golem de Lava, Serpente das Marés, Luz Curativa, Corvo Carniceiro, Bando de Corvos, Saco de Pus, Vigia Orbital e outros.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
