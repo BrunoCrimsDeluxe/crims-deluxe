@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v176</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v177</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30368,6 +30368,71 @@ try{L81_LOG.unshift(["Lote 176","20/12/2026","Criar cartas e coleções pela lis
 - Botão "Criar coleção": escolha as cartas, o nome, o ícone e o preço do booster. Depois de ENVIAR PARA O JOGO, a coleção aparece em HeXeN › Decks/Loja (Coleções de deck), com o Pacote dela na Loja e um deck pronto (se tiver cartas para 20+).
 - As coleções que já existiam (Zumbi, Samurai, Robôs) também podem ser renomeadas e ter o preço do booster mudado.
 - Na lista, só quem entrou com conta que pode enviar vê os botões de editar.`])}catch(e){}
+
+/* ===== Lote 177 · Poderes criados na Lista de cartas: cada poder novo tem um momento (ao entrar, ao morrer, ao atacar,
+   começo ou fim do turno), uma chance e uma lista de efeitos feitos com o que o HeXeN já sabe fazer. ===== */
+const L177={P:{},depth:0};
+const L177_W={entra:"ao entrar",morre:"ao morrer",ataca:"ao atacar",ini:"no começo do seu turno",fim:"no fim do seu turno"};
+/* textos que vêm da lista nunca viram código na tela */
+const l177Clean=s=>String(s==null?"":s).replace(/[<>&"'`\\]/g,"").slice(0,400);
+function l177Fx(fx){if(!fx||typeof fx!=="object")return null;const w=L177_W[fx.w]?fx.w:"entra",c=Math.max(1,Math.min(100,Math.round(+fx.c||100)));
+ const T=["dano","cura","comprar","congelar","destruir","bonus","ataque","vida","mana","invocar","escudo","descartar","vencer","perder","fim_turno"];
+ const e=(Array.isArray(fx.e)?fx.e:[]).slice(0,8).map(x=>({t:T.includes(x&&x.t)?x.t:"",a:String(x&&x.a||""),n:Math.max(0,Math.min(20,Math.round(+(x&&x.n)||0)))})).filter(x=>x.t);
+ return e.length?{w,c,e}:null}
+{const _r=l175Reset;l175Reset=function(){_r.apply(this,arguments);try{for(const id in MA_ID){const r=MA_ID[id];if(r)delete r._cp}L177.P={}}catch(e){}}}
+{const _a=l175Apply;l175Apply=function(d){const ok=_a.apply(this,arguments);if(!ok)return ok;try{
+ const P=(d.secs&&d.secs.poderes)||[],N2C={};L177.P={};
+ P.forEach(p=>{if(!p||!/^cp_[a-z0-9_]{1,40}$/.test(String(p.k||"")))return;const fx=l177Fx(p.fx);if(!fx)return;L177.P[p.k]={n:l177Clean(p.n).slice(0,40),i:l177Clean(p.i).slice(0,8),fx};N2C[String(p.n).trim()]=p.k});
+ (d.cards||[]).forEach(c=>{const r=c&&MA_ID[c.id];if(!r||c.del)return;
+  r[7]=String(r[7]||"").split(" ").filter(k=>k&&!/^cp_/.test(k)).join(" ");
+  const cp=(c.k||[]).map(n=>N2C[String(n).trim()]).filter(Boolean);if(cp.length)r._cp=[...new Set(cp)];else delete r._cp;
+  if(cp.length)L175.warn=(L175.warn||[]).filter(w=>!cp.some(k=>w.includes(L177.P[k].n)))});
+ /* carta excluída sai dos decks prontos */
+ for(const k in MA_DECKS){const L=MA_DECKS[k]&&MA_DECKS[k][3];if(L&&typeof L==="object")for(const id in L)if(!MA_POOL.includes(id)&&!/^(z0|sm0|rb0|s2|coin)$/.test(id)&&MA_ID[id]&&!/^u\d/.test(id))delete L[id]}
+ /* nomes e textos da lista: sem símbolos que viram código */
+ (d.cards||[]).forEach(c=>{const r=c&&!c.del&&MA_ID[c.id];if(!r)return;r[1]=l177Clean(r[1]).slice(0,40);r[9]=l177Clean(r[9]);r[8]=l177Clean(r[8]).slice(0,8)||"✨"})
+}catch(e){console.error("L177 apply",e)}return ok}}
+function l177Pick(L,how){const live=L.map((u,i)=>[u,i]).filter(([u])=>u.h>0);if(!live.length)return [];
+ if(how==="todos")return live;if(how==="forte")return [live.slice().sort((a,b)=>b[0].a-a[0].a||b[0].h-a[0].h)[0]];
+ if(how==="fraco")return [live.slice().sort((a,b)=>(a[0].a+a[0].h)-(b[0].a+b[0].h))[0]];return [live[Math.floor(Math.random()*live.length)]]}
+function l177Run(w,u,code,src){const def=L177.P[code];if(!def)return;if(L177.depth>6)return;const fx=def.fx;if(fx.c<100&&Math.random()*100>=fx.c)return;
+ const g=MAS().g;if(!g||g.end)return;L177.depth++;
+ try{const P=maP(w),ow=maOther(w),E=maP(ow),c=MA_ID[(u&&u.id)||src]||["","","","c",0,0,0,"","✨","",""];const who=w==="me"?"você":"o oponente";
+  maLog(`${def.i||c[8]} ${c[1]}: ${def.n}!`);
+  const tgt=(a,mine)=>{const L=mine?P.bd:E.bd;if(a==="si")return u&&P.bd.includes(u)?[[u,P.bd.indexOf(u)]]:[];
+   if(/^(inimigos|suas)$/.test(a))return l177Pick(L,"todos");if(/forte/.test(a))return l177Pick(L,"forte");if(/fraco/.test(a))return l177Pick(L,"fraco");return l177Pick(L,"rnd")};
+  for(const e of fx.e){const n=e.n||1,a=e.a;
+   if(e.t==="dano"){if(a==="oponente")maHero(ow,n);else if(a==="voce")maHero(w,n);else if(a==="todas"){E.bd.forEach((x,j)=>maDmg(x,n,ow,j));P.bd.forEach((x,j)=>{if(x!==u)maDmg(x,n,w,j)})}
+    else tgt(a,a==="si").forEach(([x,j])=>maDmg(x,n,a==="si"?w:ow,j))}
+   else if(e.t==="cura"){if(a==="suas"||a==="si")tgt(a,true).forEach(([x,j])=>{x.h=Math.min(x.mh,x.h+n);maFx(w,j,n,"h")});else maHeal(P,n,w)}
+   else if(e.t==="comprar")maDraw(a==="oponente"?E:P,n);
+   else if(e.t==="congelar")tgt(a,false).forEach(([x])=>{x.frz=1});
+   else if(e.t==="destruir")tgt(a,false).forEach(([x,j])=>{x.h=0;maFx(ow,j,"☠️")});
+   else if(e.t==="bonus"||e.t==="ataque"||e.t==="vida")tgt(a==="si"?"si":a==="suas"?"suas":"rnd",true).forEach(([x,j])=>{if(e.t!=="vida")x.a+=n;if(e.t!=="ataque"){x.h+=n;x.mh+=n}maFx(w,j,"+"+n,"h")});
+   else if(e.t==="mana")P.mana=Math.min(10,P.mana+n);
+   else if(e.t==="invocar"){for(let i=0;i<Math.min(n,5);i++){if(P.bd.length>=MA_BOARD)break;const id=MA_ID.s2?"s2":null;if(!id)break;const x=maUnit(id);x.nw=Date.now();P.bd.push(x)}}
+   else if(e.t==="escudo")tgt(a==="suas"?"suas":"si",true).forEach(([x])=>{x.esc=1});
+   else if(e.t==="descartar"){const H=a==="voce"?P:E;for(let i=0;i<n&&H.hand.length;i++){H.hand.splice(Math.floor(Math.random()*H.hand.length),1);H.gy++}}
+   else if(e.t==="vencer"){E.hp=0;maLog(`🏆 ${def.n}: ${who} vence o duelo!`)}
+   else if(e.t==="perder"){P.hp=0;maLog(`💀 ${def.n}: ${who} perde o duelo!`)}
+   else if(e.t==="fim_turno"){P.mana=0;P.bd.forEach(x=>x.used=1);if(w==="me"&&g.who==="me")setTimeout(()=>{try{if(!MAS().g.end&&MAS().g.who==="me"){A.maEnd();R(1)}}catch(_){}},700)}}
+ }catch(err){console.error("L177 poder",err)}L177.depth--;if(!L177.depth)maCheck()}
+const l177Has=(id,when)=>{const r=MA_ID[id];return r&&r._cp?r._cp.filter(k=>L177.P[k]&&L177.P[k].fx.w===when):[]};
+{const _e=maEnter;maEnter=function(w,u){const r=_e.apply(this,arguments);try{l177Has(u.id,"entra").forEach(k=>l177Run(w,u,k))}catch(e){}return r}}
+{const _c=maCast;maCast=function(w,id,t){const r=_c.apply(this,arguments);try{const c=MA_ID[id];if(c&&c._cp)c._cp.forEach(k=>l177Run(w,null,k,id))}catch(e){}return r}}
+{const _n=maNeed;maNeed=function(id){const c=MA_ID[id];if(c&&c._cp&&!c[7])return "";return _n.apply(this,arguments)}}
+{const _t=maAttack;maAttack=function(w,ai,ti){const u=maP(w).bd[ai];const r=_t.apply(this,arguments);try{if(r&&u)l177Has(u.id,"ataca").forEach(k=>l177Run(w,u,k))}catch(e){}return r}}
+{const _s=maTurnStart;maTurnStart=function(w){try{const g=MAS().g;if(g&&!g.end){const o=maOther(w);maP(o).bd.slice().forEach(u=>l177Has(u.id,"fim").forEach(k=>l177Run(o,u,k)))}}catch(e){}
+ const r=_s.apply(this,arguments);try{const g=MAS().g;if(g&&!g.end)maP(w).bd.slice().forEach(u=>l177Has(u.id,"ini").forEach(k=>l177Run(w,u,k)))}catch(e){}return r}}
+{const _k=maCheck;maCheck=function(){try{const g=MAS().g;if(g&&!g.end)[["me",g.me],["ai",g.ai]].forEach(([w,P])=>P.bd.slice().forEach(u=>{if(u.h<=0&&!u._cpd){const L=l177Has(u.id,"morre");if(L.length){u._cpd=1;L.forEach(k=>l177Run(w,u,k))}}}))}catch(e){}return _k.apply(this,arguments)}}
+/* lista lida antes destas regras (cache do aparelho): aplica de novo */
+try{const c=JSON.parse(localStorage.getItem(L175_KEY)||"null");if(c){L175.ver=0;L175.ok=0;l175Use(c,true)}}catch(e){console.error("L177 cache",e)}
+try{L81_LOG.unshift(["Lote 177","20/12/2026","Criar Poder e Gerar Poder na lista",`HEXEN · LISTA DE CARTAS
+- Botão CRIAR PODER: quem tem permissão cria uma palavra-chave (ex.: "Ganhar Turno"), explica como funciona e escolhe quando acontece (ao entrar, ao morrer, ao atacar, no começo ou no fim do turno), a chance e os efeitos. O botão "Montar pela explicação" lê a explicação e já preenche os efeitos.
+- Efeitos disponíveis: dano (oponente, você, a inimiga mais forte/mais fraca/aleatória, todas as inimigas, todas as criaturas), cura, comprar, congelar, destruir, +X/+X, +ataque, +vida, mana, invocar Esqueletos, Escudo, descartar, vencer o duelo, perder o duelo e encerrar o turno.
+- Botão Gerar Poder (no editor da carta): lê o texto da carta, coloca os poderes que já existem e cria o poder novo para o que falta.
+- O ícone da carta não precisa mais ser escolhido: a lista põe um pelo elemento.
+- Segurança: nomes e textos que vêm da lista são limpos antes de aparecer no jogo.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
