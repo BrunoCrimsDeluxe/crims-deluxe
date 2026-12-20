@@ -115,6 +115,8 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 .gw{display:flex;flex-direction:column;gap:6px}.gw .gi{flex:1}.gw .ed{align-self:flex-start}
 .pwp{color:#ffd27a!important;font-size:14px}
 .pwr{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.eds{display:flex;gap:6px;flex-wrap:wrap}.eds .ed{flex:1 1 auto}
+.ed.xdel{color:#ffb4a0;border-color:#8a3a2c}.ed.xdel.ok,button.dng.ok{background:#c0392b;color:#fff;border-color:#ff8f7a}
 .gwarn{grid-column:1/-1;font-size:14px;color:#ffd27a}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -177,6 +179,7 @@ body:not(.can) .ed,body:not(.can) #new,body:not(.can) #ncol{display:none}
 <p class="note" id="co_bn"></p>
 <div id="co_pick"><div class="row"><div><label for="co_q">Buscar carta</label><input id="co_q" type="search"></div><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="co_o" style="width:20px;min-height:20px;margin:0"> Só as escolhidas</label><b id="co_n2" class="note"></b></div>
 <div id="co_l" class="pkl"></div></div>
+<label id="co_dw" class="pk"><input type="checkbox" id="co_dc"><span id="co_dcl">Excluir também as cartas desta coleção</span></label>
 <div class="acts"><button type="button" class="b pri" id="co_s">Salvar coleção</button><button type="button" class="b dng" id="co_del">Excluir coleção</button><button type="button" class="b" id="co_c">Cancelar</button></div>
 </div></dialog>
 
@@ -266,7 +269,7 @@ const tile=c=>{const el=D.EL[c.e]||["","?"];return `<article class="cd${c.del?" 
 ${c.t==="c"?`<div class="st"><span class="pill atk">Ataque ${+c.a||0}</span><span class="pill vid">Vida ${+c.v||0}</span>${(c.k||[]).map(k=>`<button type="button" class="pill kw" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>`:""}
 <div class="tx">${hi(c.x||"")}</div>
 <div class="ft"><span class="rr">${esc(RN(c.r))} ${c.del?'<span class="tag del">Excluída</span>':c._n?'<span class="tag">Nova</span>':c._e?'<span class="tag">Editada</span>':""}</span><span>${money(c.p||0)} · ${esc(c.id)}</span></div>
-<button type="button" class="ed" data-ed="${esc(c.id)}">${c.del?"Restaurar":"Editar"}</button></article>`};
+<div class="eds"><button type="button" class="ed" data-ed="${esc(c.id)}">${c.del?"Restaurar":"Editar"}</button>${c.del?"":`<button type="button" class="ed xdel" data-cdel="${esc(c.id)}">Excluir</button>`}</div></article>`};
 const rowOf=c=>({"Nome":c.n,"Coleção":colName(c.c),"Tipo":c.t==="c"?"Criatura":"Feitiço","Elemento":(D.EL[c.e]||["",""])[1],"Custo":String(c.m),"Ataque":c.t==="c"?String(c.a):"","Vida":c.t==="c"?String(c.v):"","Poderes":(c.k||[]).join(", "),"Efeito":c.x,"Raridade":RN(c.r),"Máx. no deck":String(c.q||""),"Preço base":money(c.p||0),"Situação":c.del?"Excluída":c._n?"Nova":c._e?"Editada":"Original","ID":c.id});
 let shown=C;
 const draw=()=>{merge();stats();const q=$("q").value.trim().toLowerCase(),fc=$("fc").value,ft=$("ft").value,fe=$("fe").value,fr=$("fr").value,fo=$("fo").value;
@@ -287,7 +290,7 @@ const DEF={
  regras:["Você começa com 20 de vida. A mana sobe 1 por turno, até 10. Cada turno você compra 1 carta. Mão máxima de 8: a carta extra queima. Sem baralho, você leva dano de cansaço.","Cara ou coroa decide quem começa. Todos começam com 5 cartas; quem joga em segundo começa com 1 carta a mais. Antes de começar dá para trocar cartas da mão inicial.","Criaturas vão para o campo, no máximo 5. Criatura nova só ataca no turno seguinte, menos as com Avanço.","Qualquer criatura pode atacar o oponente direto. Só o Guardião obriga a atacar ele primeiro, e criatura com Ascender só é atacada por quem também tem Ascender.","Carta virada (deitada) não pode atacar agora: acabou de entrar, já atacou ou está congelada. No começo do seu turno ela desvira.","Deck montado por você: de 20 a 30 cartas. Zere a vida do oponente para vencer."].map(x=>({x})),
  recursos:[["Cemitério (Horda Zumbi)","Toda criatura que morre e todo feitiço usado vão para o Cemitério do dono. As cartas zumbis usam os cadáveres de lá."],["Infectado (Horda Zumbi)","Perde 1 de vida no começo do turno do dono. Se morrer Infectado, levanta do lado de quem infectou como Zumbi Errante 2/2."],["Honra (Samurai), de 0 a 10","+1 quando um samurai seu vence um combate (mata e sobrevive) e +1 quando um samurai seu morre. Cartas samurais gastam Honra para ficar mais fortes."],["Energia Nuclear (Robôs), de 0 a 10","Reatores e Cargas enchem o reator. Ao chegar a 10 acontece a Detonação: 3 de dano em todas as criaturas inimigas e 3 no oponente, e a Energia volta a 0. Bombas gastam a Energia antes disso."]].map(([t,x])=>({t,x})),
  poderes:D.G.map(g=>({g:g.g,i:g.i,n:g.n,x:g.x,k:g.k})),
- decks:D.decks.map(k=>({n:k.n,x:k.x,l:k.l})),
+ decks:D.decks.map((k,i)=>({k:["fen","mar","nec","zum","sam","rob"][i]||"d"+i,n:k.n,x:k.x,l:k.l})),
  rar:["c","u","r","l"].map(k=>({k,n:D.RAR[k][0],p:D.RAR[k][2]})),
  packs:D.packs.map(p=>({n:p[2],p:p[3],x:p[4]})),
  opp:D.opp.map(o=>({n:o[0],lv:o[2],ap:o[3],hp:o[4],mx:o[5]})),
@@ -315,7 +318,7 @@ const renderSecs=()=>{
  $("gloss").innerHTML=groups.map(g=>`<h3>${esc(g)}</h3><div class="gl">${P.filter(x=>x.g===g).map(x=>{const u=live.filter(c=>(c.k||[]).includes(x.n)).length;return `<div class="gw"><button type="button" class="gi" data-k="${esc(x.n)}"><b>${esc(x.i||"✨")} ${esc(x.n)}</b> · ${esc(x.x)}${x.fx?`<small class="pwp">No jogo: ${esc(pwDesc(x.fx))}</small>`:""}<small>${u} ${u===1?"carta usa":"cartas usam"}</small></button>${x.fx?`<button type="button" class="ed" data-pw="${esc(x.k)}">Editar poder</button>`:""}</div>`}).join("")}</div>`).join("")
   +`<h3>Feitiços</h3><p class="note">Cada feitiço tem o efeito escrito na própria carta. Filtre por Tipo › Feitiço na lista para ver os ${live.filter(c=>c.t==="s").length}.</p>`;
  $("dk").innerHTML=sec("decks").map((k,i)=>{const l=(k.l||[]).slice().sort((a,b)=>((B[a.id]||{}).m||0)-((B[b.id]||{}).m||0)),tot=l.reduce((s,x)=>s+(+x.q||0),0);
-  return `<div><h3 style="margin-top:0">${esc(k.n)}</h3><div class="note">${esc(k.x)} · ${tot} cartas</div><ul>${l.map(x=>{const c=C.find(z=>z.id===x.id)||B[x.id];return `<li><i>${+x.q||0}×</i>${esc(c?c.n:x.id)} <span class="note">(custo ${c?+c.m||0:"?"})</span></li>`}).join("")}</ul><button type="button" class="ed" data-deck="${i}">Editar cartas</button></div>`}).join("");
+  return `<div><h3 style="margin-top:0">${esc(k.n)}</h3><div class="note">${esc(k.x)} · ${tot} cartas</div><ul>${l.map(x=>{const c=C.find(z=>z.id===x.id)||B[x.id];return `<li><i>${+x.q||0}×</i>${esc(c?c.n:x.id)} <span class="note">(custo ${c?+c.m||0:"?"})</span></li>`}).join("")}</ul><div class="eds"><button type="button" class="ed" data-deck="${i}">Editar cartas</button><button type="button" class="ed xdel" data-dkdel="${i}">Excluir deck</button></div></div>`}).join("");
  $("rg").innerHTML=sec("regras").map(r=>`<li>${esc(r.x)}</li>`).join("");
  $("rc").innerHTML=sec("recursos").map(r=>`<li><b>${esc(r.t)}:</b> ${esc(r.x)}</li>`).join("");
  $("rar").innerHTML=sec("rar").map(r=>`<tr><td style="color:${RC[r.k]||"#ccc"};font-weight:600">${esc(r.n)}</td><td>${money(+r.p||0)}</td><td>${live.filter(c=>c.r===r.k).length}</td></tr>`).join("");
@@ -356,7 +359,7 @@ const lsSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}};
 try{E=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){E={}}
 const say=t=>{$("sv").textContent=t};
 const KEY2="cg_list_secs";try{S=JSON.parse(localStorage.getItem(KEY2)||"{}")||{}}catch(e){S={}}
-const saveSec=async(k,rw)=>{if(rw)S[k]={rows:JSON.parse(JSON.stringify(rw))};else delete S[k];try{localStorage.setItem(KEY2,JSON.stringify(S))}catch(e){}draw();
+const saveSec=async(k,rw)=>{if(k==="decks"&&rw)rw.forEach((r,i)=>{if(!r.k)r.k="dl"+Date.now().toString(36)+i});if(rw)S[k]={rows:JSON.parse(JSON.stringify(rw))};else delete S[k];try{localStorage.setItem(KEY2,JSON.stringify(S))}catch(e){}draw();
  if(!db){say("Guardado neste aparelho. Toque em ENVIAR PARA O JOGO para valer no jogo.");return}
  try{const d=db.doc("secoes/"+k);if(rw)await d.set({rows:S[k].rows});else await d.delete();say("Salvo")}catch(e){say("Não salvou no servidor: tente de novo")}};
 /* save(id, data): data=null apaga a mudança (volta ao original); data={del:true} exclui */
@@ -400,7 +403,7 @@ const drawPick=()=>{const q=$("co_q").value.trim().toLowerCase(),only=$("co_o").
  $("co_n2").textContent=`${cpick.size} ${cpick.size===1?"carta escolhida":"cartas escolhidas"}`};
 const openCol=k=>{ck=k||("c"+Date.now().toString(36));const r=sec("cols").find(x=>x.k===k)||{k:ck,i:"🃏",n:"",x:"",p:800000,ids:[]};
  $("cot").textContent=k?"Editar coleção":"Criar coleção";$("co_i").value=r.i||"";$("co_n").value=r.n||"";$("co_p").value=+r.p||0;$("co_x").value=r.x||"";
- const base=BASEC.includes(ck);$("co_pw").hidden=ck==="arc";$("co_pick").hidden=base;$("co_del").hidden=!k||base;
+ const base=BASEC.includes(ck);$("co_pw").hidden=ck==="arc";$("co_pick").hidden=base;$("co_del").hidden=!k||ck==="arc";$("co_dw").hidden=!k||ck==="arc";$("co_dc").checked=false;$("co_del").textContent="Excluir coleção";delete $("co_del").dataset.ok;$("co_del").classList.remove("ok");{const n=colCards().filter(c=>c.c===ck).length;$("co_dcl").textContent=`Excluir também as ${n} ${n===1?"carta":"cartas"} desta coleção`}
  $("co_bn").textContent=ck==="arc"?"A coleção clássica usa os Pacotes Básico, Épico e Lendário (edite em Raridades e pacotes).":base?"As cartas desta coleção são as da própria coleção. Aqui você muda o nome, o ícone e o preço do booster.":"Marque as cartas que entram na coleção. Uma carta pode estar em mais de uma coleção. Cartas criadas com esta coleção entram sozinhas.";
  cpick=new Set(r.ids||[]);$("co_q").value="";$("co_o").checked=false;if(!base)drawPick();$("co").showModal()};
 const saveCols=rows=>saveSec("cols",rows);
@@ -417,7 +420,7 @@ $("co_c").addEventListener("click",()=>{$("co").close();ck=null});
 $("ncol").addEventListener("click",()=>openCol(null));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(b)openCol(b.dataset.col)});
 const renderCols=()=>{const L=colCards();$("cl").innerHTML=sec("cols").map(r=>{const n=L.filter(c=>inCol(c,r.k)).length;
- return `<div><h3 style="margin-top:0">${esc(r.i||"")} ${esc(r.n)}</h3><div class="note">${n} ${n===1?"carta":"cartas"} · ${r.k==="arc"?"Pacotes Básico, Épico e Lendário":"Booster "+money(+r.p||0)}${BASEC.includes(r.k)?"":" · criada na lista"}</div>${r.x?`<div class="tx">${esc(r.x)}</div>`:""}<button type="button" class="ed" data-col="${esc(r.k)}">Editar</button> <button type="button" class="ed" data-sc="${esc(r.k)}">Ver cartas</button></div>`}).join("")};
+ return `<div><h3 style="margin-top:0">${esc(r.i||"")} ${esc(r.n)}</h3><div class="note">${n} ${n===1?"carta":"cartas"} · ${r.k==="arc"?"Pacotes Básico, Épico e Lendário":"Booster "+money(+r.p||0)}${BASEC.includes(r.k)?"":" · criada na lista"}</div>${r.x?`<div class="tx">${esc(r.x)}</div>`:""}<button type="button" class="ed" data-col="${esc(r.k)}">Editar</button>${r.k==="arc"?"":` <button type="button" class="ed xdel" data-col="${esc(r.k)}">Excluir</button>`} <button type="button" class="ed" data-sc="${esc(r.k)}">Ver cartas</button></div>`}).join("")};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b){go("",b.dataset.sc)}});
 
 /* ---------- poderes criados na lista (Lote 177) ---------- */
@@ -523,6 +526,17 @@ $("e_gp").addEventListener("click",()=>{const name=$("e_n").value.trim(),text=$(
  if(r.miss.length)msg.push("Parte que eu não entendi (fica só como texto): "+r.miss.join(" / ")+". Use Criar Poder para explicar.");
  $("e_k").value=K.join(", ");out.textContent=msg.join(" ");snap()});
 
+/* ---------- excluir (Lote 179): toque duas vezes para confirmar ---------- */
+const twice=(b,txt,fn)=>{if(b.dataset.ok){delete b.dataset.ok;b.classList.remove("ok");fn();return}b.dataset.ok=1;b.classList.add("ok");const t0=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.classList.remove("ok");b.textContent=t0}},4000)};
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cdel]");if(c){const id=c.dataset.cdel,nm=(colCards().find(x=>x.id===id)||{}).n||id;
+  twice(c,"Tocar de novo para excluir",()=>{if(B[id])save(id,{del:true});else save(id,null);say(`"${nm}" excluída. Envie para o jogo para valer.`)});return}
+ const d=e.target.closest("[data-dkdel]");if(d){const i=+d.dataset.dkdel,rows=JSON.parse(JSON.stringify(sec("decks")));if(rows.length<=1){say("O jogo precisa de pelo menos 1 deck pronto.");return}
+  twice(d,"Tocar de novo para excluir",()=>{const nm=rows[i]&&rows[i].n;rows.splice(i,1);saveSec("decks",rows);say(`Deck "${nm}" excluído. Envie para o jogo para valer.`)})}},true);
+$("co_del").addEventListener("click",e=>{const b=$("co_del");if(!b.dataset.ok){e.stopImmediatePropagation();b.dataset.ok=1;b.classList.add("ok");b.textContent="Tocar de novo para excluir";return}
+ delete b.dataset.ok;b.classList.remove("ok");
+ if($("co_dc").checked){colCards().filter(c=>c.c===ck).forEach(c=>{if(B[c.id])E[c.id]={del:true};else delete E[c.id]});lsSave();
+  const dk=sec("decks"),rest=dk.filter(x=>x.k!==ck);if(rest.length&&rest.length<dk.length)saveSec("decks",JSON.parse(JSON.stringify(rest)))}},true);
+
 /* ---------- ligação com o jogo (Supabase do Crims Deluxe 3) ---------- */
 const SB="https://lvbenlctouzsntfrzquc.supabase.co",SK="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",SESS="crims3_cloud_sess";
 const SITE="https://brunocrimsdeluxe.github.io/crims-deluxe/lista.html";
@@ -543,7 +557,7 @@ const useSrv=row=>{const d=row&&row.d;if(!d||!Array.isArray(d.cards))return;
   const o={id:c.id,n:c.n,c:c.c,e:c.e,t:c.t,m:+c.m||0,a:+c.a||0,v:+c.v||0,q:+c.q||(c.r==="l"?1:3),r:c.r,k:Array.isArray(c.k)?c.k.slice():[],x:c.x||"",i:c.i||"",p:+c.p||0};
   if(idx[c.id]!=null&&C0[idx[c.id]])C0[idx[c.id]]=o;else if(idx[c.id]==null){idx[c.id]=C0.length;C0.push(o)}});
  C0=C0.filter(Boolean);B={};C0.forEach(c=>B[c.id]=c);
- SRV=d.secs&&typeof d.secs==="object"?JSON.parse(JSON.stringify(d.secs)):{};
+ SRV=d.secs&&typeof d.secs==="object"?JSON.parse(JSON.stringify(d.secs)):{};const DKK=["fen","mar","nec","zum","sam","rob"];if(Array.isArray(SRV.decks))SRV.decks.forEach((r,i)=>{if(r&&!r.k)r.k=DKK[i]||"d"+i});
  /* mudança local que ficou igual ao jogo deixa de contar como mudança */
  Object.keys(E).forEach(id=>{const b=B[id],e=E[id];if(b&&!e.del&&["n","i","c","t","e","r","m","a","v","q","x"].every(f=>String(b[f])===String(e[f]))&&(b.k||[]).join(",")===(e.k||[]).join(","))delete E[id]});lsSave();
  G.ver=row.ver||0;G.by=row.by_nick||"";G.at=row.at||"";G.ok=true;draw();ui()};

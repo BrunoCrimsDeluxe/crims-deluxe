@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v178</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v179</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30464,6 +30464,35 @@ try{L81_LOG.unshift(["Lote 178","20/12/2026","Coleção com Oficiais e Autorais"
 - Em HeXeN › Decks, a Coleção agora tem duas abas: 🏛️ Oficiais (todas as cartas do jogo, inclusive as criadas pela Lista de cartas) e ✍️ Autorais (cartas da Forja e das lojas dos jogadores).
 - O deck pode misturar as duas; a contagem de cada aba mostra quantas cartas diferentes e quantas cópias você tem.
 - Revisão do HeXeN: duelos simulados com todas as coleções e com os poderes criados na lista, sem erros.`])}catch(e){}
+
+/* ===== Lote 179 · Lista de cartas: excluir carta, coleção ou deck (o jogo tira o deck e a coleção excluídos) ===== */
+const L179={cols0:null};
+function l179Fix(){try{const G=MAS(),ks=Object.keys(MA_DECKS);if(!ks.length)return;if(G.deck!=="cus"&&!MA_DECKS[G.deck])G.deck=ks[0];
+ L152_COLS.forEach(c=>{if(c.deck&&!MA_DECKS[c.deck])c.deck=null})}catch(e){}}
+{const _r=l175Reset;l175Reset=function(){try{if(L179.cols0){L152_COLS.length=0;L179.cols0.forEach(c=>L152_COLS.push(c))}}catch(e){}return _r.apply(this,arguments)}}
+{const _a=l175Apply;l175Apply=function(d){if(!L179.cols0)L179.cols0=L152_COLS.slice();const ok=_a.apply(this,arguments);if(!ok)return ok;try{const S_=d.secs||{};
+ /* decks: cada deck da lista tem a sua chave (k); deck que saiu da lista sai do jogo */
+ if(Array.isArray(S_.decks)&&S_.decks.some(x=>x&&x.k)){const O=L175.orig.decks,keep={};
+  S_.decks.forEach((x,i)=>{if(!x)return;const key=/^[a-z0-9_]{1,30}$/.test(String(x.k||""))?String(x.k):(L175.orig.dk[i]||"l179d"+i);const b=O[key]||MA_DECKS[key]||["🃏",x.n,x.x,{}];const L={};
+   (x.l||[]).forEach(y=>{if(y&&MA_ID[y.id]&&MA_POOL.includes(y.id)&&+y.q>0)L[y.id]=(L[y.id]||0)+Math.min(9,+y.q)});
+   let Q=Object.keys(L).length?L:JSON.parse(JSON.stringify(b[3]||{}));for(const id in Q)if(!MA_ID[id]||!MA_POOL.includes(id))delete Q[id];
+   if(Object.keys(Q).length)keep[key]=[b[0],l177Clean(x.n||b[1]).slice(0,40),l177Clean(x.x||b[2]),Q]});
+  const extra={};L152_COLS.forEach(c=>{if(c.deck&&MA_DECKS[c.deck]&&!O[c.deck])extra[c.deck]=MA_DECKS[c.deck]});
+  for(const k in extra){const Q=extra[k][3]||{};if(!Object.keys(Q).some(id=>MA_ID[id]&&MA_POOL.includes(id)))delete extra[k]}
+  if(Object.keys(keep).length){for(const k in MA_DECKS)delete MA_DECKS[k];Object.assign(MA_DECKS,keep,extra)}}
+ /* coleções: Zumbi/Samurai/Robôs fora da lista saem do jogo (tela Coleções e o pacote delas na Loja) */
+ if(Array.isArray(S_.cols)&&S_.cols.length){const ks=new Set(S_.cols.map(c=>c&&c.k));
+  for(let i=L152_COLS.length-1;i>=0;i--){const c=L152_COLS[i];if(!ks.has(c.k)){const pi=MA_PACKS.findIndex(p=>p[0]===c.pack);if(pi>=0)MA_PACKS.splice(pi,1);L152_COLS.splice(i,1)}}}
+ l179Fix()}catch(e){console.error("L179 apply",e)}return ok}}
+{const _n=maNewGame;maNewGame=function(){l179Fix();return _n.apply(this,arguments)}}
+{const _v=VW.cards;VW.cards=function(){l179Fix();return _v.apply(this,arguments)}}
+{const _p=A.maPack;A.maPack=function(k){if(!MA_PACKS.some(p=>p[0]===k))return toast("Este pacote saiu da Loja.");return _p.apply(this,arguments)}}
+try{const c=JSON.parse(localStorage.getItem(L175_KEY)||"null");if(c){L175.ver=0;L175.ok=0;l175Use(c,true)}}catch(e){console.error("L179 cache",e)}
+try{L81_LOG.unshift(["Lote 179","20/12/2026","Excluir carta, coleção ou deck pela lista",`HEXEN · LISTA DE CARTAS
+- Botão Excluir em cada carta, em cada coleção e em cada deck pronto da Lista de cartas (toque duas vezes para confirmar).
+- Depois de ENVIAR PARA O JOGO: a carta excluída sai dos pacotes e dos decks prontos; o deck excluído some de Decks prontos (quem usava passa para outro deck); a coleção excluída sai da tela Coleções e o pacote dela sai da Loja.
+- Ao excluir uma coleção dá para excluir junto todas as cartas dela.
+- Cartas que o jogador já tem continuam na coleção dele.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
