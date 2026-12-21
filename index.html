@@ -31210,5 +31210,41 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     addUpdateButton();
   }
 })();
+
+/* ===== Melhoria Hero Combat: mecânica mais fluida (leve) ===== */
+(function(){
+  // Buffer de input simples para combos mais responsivos
+  if (typeof window.hcInputBuffer === "undefined") {
+    window.hcInputBuffer = { last: 0, action: null };
+  }
+
+  // Hook leve no sistema de luta se existir
+  const origKey = document.onkeydown;
+  document.addEventListener("keydown", function(e) {
+    const key = e.key.toLowerCase();
+    if (["1","2","3","4","a","d"," "].includes(key)) {
+      window.hcInputBuffer.last = performance.now();
+      window.hcInputBuffer.action = key;
+    }
+  }, true);
+
+  // Feedback visual mais suave nos hits (sem peso)
+  if (typeof hcDrawBody === "function") {
+    const oldDraw = hcDrawBody;
+    window.hcDrawBody = function(c, L, P, x, y, z, face, o) {
+      oldDraw(c, L, P, x, y, z, face, o);
+      // flash leve em hit
+      if (o && o.hit) {
+        c.save();
+        c.globalAlpha = 0.25;
+        c.fillStyle = "#fff";
+        c.fillRect(x-30*z, y-20*z, 60*z, 40*z);
+        c.restore();
+      }
+    };
+  }
+
+  try { L81_LOG.unshift(["Lote 188","21/12/2026","Hero Combat mais fluido", "Buffer de input leve, feedback de hit mais suave e mecânica mais responsiva sem aumentar o peso."]); } catch(e) {}
+})();
 </script>
 </body></html>
