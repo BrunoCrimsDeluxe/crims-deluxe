@@ -34726,5 +34726,223 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 196"))L81_LOG
 
   try { L81_LOG.unshift(["Lote 193","21/12/2026","Mapa híbrido estilo exemplo (PC)", "Versão PC com iluminação e volume de prédios mais próximos do exemplo híbrido. Celular continua 2D puro. Aproximação leve."]); } catch(e) {}
 })();
+
+/* ===== Blitz Policial no Mapa 2D ===== */
+(function(){
+  if (!S.policia) S.policia = {};
+  const P = S.policia;
+  if (P.patente == null) P.patente = 50; // 0-100
+  if (!P.presos) P.presos = 0;
+  if (!P.blitz) P.blitz = null;
+
+  function isNearViatura() {
+    if (!P.ronda || !P.carroPolicial || !L141.pl) return false;
+    return Math.hypot(L141.pl.x - P.carroPolicial.x, L141.pl.y - P.carroPolicial.y) < 80;
+  }
+
+  // Botão Fazer Blitz
+  setInterval(() => {
+    let btn = document.getElementById("btn-blitz");
+    if (isNearViatura() && !P.blitz) {
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.id = "btn-blitz";
+        btn.textContent = "Fazer Blitz";
+        btn.style.cssText = "position:fixed;z-index:999999;bottom:90px;left:50%;transform:translateX(-50%);background:#1a5a3a;color:#fff;font-weight:700;padding:12px 22px;border:0;border-radius:10px;box-shadow:0 4px 12px #0008;";
+        btn.onclick = iniciarBlitz;
+        document.body.appendChild(btn);
+      }
+    } else if (btn && (P.blitz || !isNearViatura())) btn.remove();
+  }, 400);
+
+  function iniciarBlitz() {
+    if (!P.ronda || !P.carroPolicial) return toast("Precisa estar em ronda com a viatura.");
+    const lanes = [0, 1, 2];
+    const lane = lanes[Math.floor(Math.random() * lanes.length)];
+    const base = P.carroPolicial;
+    P.blitz = {
+      x: base.x + (lane - 1) * 40,
+      y: base.y - 60,
+      fila: [],
+      ativo: true
+    };
+    // Gera fila inicial
+    for (let i = 0; i < 4; i++) {
+      P.blitz.fila.push({ id: Date.now() + i, tipo: Math.random() < 0.3 ? "suspeito" : "normal" });
+    }
+    toast("🚨 Blitz iniciada. Posicione a viatura na marcação.");
+    log("🚨 Iniciou blitz policial.");
+  }
+
+  function finalizarBlitz() {
+    P.blitz = null;
+    toast("🚨 Blitz encerrada.");
+  }
+
+  // Desenho da blitz e fila
+  const oldHook = L141.hookO;
+  L141.hookO = function(c, O, vis, t) {
+    if (oldHook) oldHook(c, O, vis, t);
+    if (!P.blitz || !P.blitz.ativo) return;
+    try {
+      const b = P.blitz;
+      // Marcação no meio da faixa
+      if (vis(b.x - 30, b.y - 20, 60, 40)) {
+        O.push({ y: b.y, f: () => {
+          c.strokeStyle = "#ff0";
+          c.lineWidth = 3;
+          c.setLineDash([8, 4]);
+          c.strokeRect(b.x - 25, b.y - 15, 50, 30);
+          c.setLineDash([]);
+          c.fillStyle = "#ff0";
+          c.font = "bold 11px system-ui";
+          c.textAlign = "center";
+          c.fillText("BLITZ", b.x, b.y - 22);
+        }});
+      }
+      // Fila de carros
+      b.fila.forEach((car, i) => {
+        const cx = b.x;
+        const cy = b.y + 40 + i * 36;
+        if (vis(cx - 20, cy - 15, 40, 30)) {
+          O.push({ y: cy, f: () => {
+            c.fillStyle = car.tipo === "suspeito" ? "#c0392b" : "#3498db";
+            c.fillRect(cx - 16, cy - 10, 32, 20);
+            c.fillStyle = "#fff";
+            c.font = "10px system-ui";
+            c.textAlign = "center";
+            c.fillText(car.tipo === "suspeito" ? "SUSPEITO" : "CIVIL", cx, cy + 4);
+          }});
+        }
+      });
+    } catch(e) {}
+  };
+
+  // Clique nos carros da fila → menu radial
+  document.addEventListener("click", function(e) {
+    if (!P.blitz || !P.blitz.ativo || !L141.pl) return;
+    const b = P.blitz;
+    // Verifica se a viatura está na marcação
+    const naMarcacao = P.carroPolicial && Math.hypot(P.carroPolicial.x - b.x, P.carroPolicial.y - b.y) < 40;
+    if (!naMarcacao) return;
+
+    b.fila.forEach((car, i) => {
+      const cx = b.x, cy = b.y + 40 + i * 36;
+      if (Math.hypot(L141.pl.x - cx, L141.pl.y - cy) < 40) {
+        e.preventDefault();
+        abrirMenuBlitz(car, i);
+      }
+    });
+  });
+
+  function abrirMenuBlitz(car, index) {
+    const menu = document.createElement("div");
+    menu.style.cssText = "position:fixed;z-index:1000000;left:50%;top:50%;transform:translate(-50%,-50%);background:#1a2230;color:#fff;padding:16px;border-radius:14px;text-align:center;box-shadow:0 8px 24px #000a;min-width:220px;";
+    const acoes = [
+      ["Prender", "prender"],
+      ["Multar", "multar"],
+      ["Pegar Documento", "documento"],
+      ["Ameaçar", "ameacar"],
+      ["Deixar ir", "deixar"],
+      ["Apreender", "apreender"],
+      ["Matar", "matar"]
+    ];
+    menu.innerHTML = `<b>Ação no veículo</b><br><small>Patente: ${P.patente}</small><br>` +
+      acoes.map(a => `<button data-acao="${a[1]}" style="display:block;width:100%;margin:4px 0;padding:8px;background:#2a3a4a;color:#fff;border:0;border-radius:6px">${a[0]}</button>`).join("") +
+      `<button onclick="this.parentElement.remove()" style="margin-top:8px;background:#444;color:#fff;border:0;padding:6px 12px;border-radius:6px">Fechar</button>`;
+    menu.querySelectorAll("button[data-acao]").forEach(btn => {
+      btn.onclick = () => {
+        executarAcaoBlitz(btn.dataset.acao, car, index);
+        menu.remove();
+      };
+    });
+    document.body.appendChild(menu);
+  }
+
+  function executarAcaoBlitz(acao, car, index) {
+    const sucesso = Math.random() < (0.6 + P.patente / 200);
+    let msg = "", dinheiro = 0, patenteDelta = 0;
+
+    if (acao === "prender") {
+      if (sucesso) {
+        P.presos = (P.presos || 0) + 1;
+        P.blitz.fila.splice(index, 1);
+        dinheiro = 800 + Math.floor(Math.random() * 1200);
+        patenteDelta = 3;
+        msg = "👮 Preso! Leve até a Delegacia. +" + dinheiro;
+        // Marca para levar preso (reusa lógica anterior)
+        P.bandidoNoCarro = true;
+        P.marcacao = true;
+      } else {
+        patenteDelta = -4;
+        msg = "Falhou ao prender. O suspeito fugiu.";
+        P.blitz.fila.splice(index, 1);
+      }
+    } else if (acao === "multar") {
+      dinheiro = sucesso ? 400 + Math.floor(Math.random() * 600) : -200;
+      patenteDelta = sucesso ? 2 : -2;
+      msg = sucesso ? "Multa aplicada. +" + dinheiro : "Multa contestada. -200";
+      P.blitz.fila.splice(index, 1);
+    } else if (acao === "documento") {
+      patenteDelta = sucesso ? 1 : -1;
+      msg = sucesso ? "Documentos ok." : "Documentos irregulares.";
+      if (!sucesso) dinheiro = 300;
+    } else if (acao === "ameacar") {
+      patenteDelta = sucesso ? -1 : -5;
+      dinheiro = sucesso ? 200 : -500;
+      msg = sucesso ? "Ameaça funcionou." : "Ameaça deu errado.";
+    } else if (acao === "deixar") {
+      patenteDelta = 1;
+      msg = "Deixou ir embora.";
+      P.blitz.fila.splice(index, 1);
+    } else if (acao === "apreender") {
+      if (sucesso) {
+        dinheiro = 1500;
+        patenteDelta = 4;
+        msg = "Veículo apreendido. +1500";
+        P.blitz.fila.splice(index, 1);
+      } else {
+        patenteDelta = -3;
+        msg = "Não conseguiu apreender.";
+      }
+    } else if (acao === "matar") {
+      patenteDelta = -15;
+      dinheiro = -1000;
+      msg = "Ação extrema. Patente caiu muito.";
+      P.blitz.fila.splice(index, 1);
+    }
+
+    P.patente = Math.max(0, Math.min(100, P.patente + patenteDelta));
+    if (dinheiro) S.money += dinheiro;
+    toast(msg);
+    log("🚨 Blitz: " + msg);
+    if (P.blitz && P.blitz.fila.length === 0) {
+      // Nova leva
+      setTimeout(() => {
+        if (P.blitz) {
+          for (let i = 0; i < 3; i++) P.blitz.fila.push({ id: Date.now()+i, tipo: Math.random()<0.25?"suspeito":"normal" });
+        }
+      }, 2000);
+    }
+    save();
+  }
+
+  // Botão para encerrar blitz
+  setInterval(() => {
+    let btn = document.getElementById("btn-fim-blitz");
+    if (P.blitz && P.blitz.ativo) {
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.id = "btn-fim-blitz";
+        btn.textContent = "Encerrar Blitz";
+        btn.style.cssText = "position:fixed;z-index:999999;bottom:140px;left:50%;transform:translateX(-50%);background:#6a1a1a;color:#fff;font-weight:700;padding:10px 18px;border:0;border-radius:8px;";
+        btn.onclick = finalizarBlitz;
+        document.body.appendChild(btn);
+      }
+    } else if (btn) btn.remove();
+  }, 500);
+
+  try { L81_LOG.unshift(["Lote 194","21/12/2026","Blitz Policial", "Ao estar com a viatura em ronda: botão Fazer Blitz. Marcação na faixa, fila de carros, menu radial de ações (prender, multar, etc.) com chances de sucesso e medidor de Patente."]); } catch(e) {}
+})();
 </script>
 </body></html>
