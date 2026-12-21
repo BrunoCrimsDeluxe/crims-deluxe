@@ -25963,9 +25963,17 @@ function l141Build(){if(L141.built)return;L141.built=1;const r=l141Rng(141),S_=L
  /* carros */
  const cc=["#d64541","#2e86de","#f5f6fa","#222","#f1c40f","#27ae60","#8e44ad","#e67e22"];
  for(let k=0;k<=L141_NX;k++)for(let n=0;n<3;n++){if(k<=L141_NY)L141.cars.push({hz:true,l:k,dir:n%2?-1:1,p:r()*L141_WX,v:90+r()*80,c:cc[(k*3+n)%cc.length]});L141.cars.push({hz:false,l:k,dir:n%2?-1:1,p:r()*L141_WY,v:90+r()*80,c:cc[(k*5+n+2)%cc.length]})}
- /* pedestres andando nas calçadas */
- const sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#e74c3c","#3498db","#2ecc71","#f39c12","#9b59b6","#ecf0f1","#34495e","#e84393"];
- for(let k=0;k<26;k++){const hz=r()<.5,l=Math.floor(r()*((hz?L141_NY:L141_NX)+1)),side=r()<.5?14:L141_RW-14;L141.npcs.push({hz,l,side,p:r()*(hz?L141_WX:L141_WY),dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[k%8],hr:["#222","#5a3a1a","#c9a15a","#111"][k%4]})}}
+ /* pedestres andando nas calçadas (mais fluxo + mais mulheres) */
+ const sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac","#f5d0b5"];
+ const shM=["#e74c3c","#3498db","#2ecc71","#f39c12","#34495e","#2c3e50"];
+ const shF=["#e84393","#fd79a8","#a29bfe","#ffeaa7","#fab1a0","#ff7675","#dfe6e9","#fdcb6e"];
+ for(let k=0;k<58;k++){
+  const hz=r()<.5,l=Math.floor(r()*((hz?L141_NY:L141_NX)+1)),side=r()<.5?14:L141_RW-14;
+  const isWoman = r() < 0.55; // mais mulheres
+  const shirt = isWoman ? shF[k % shF.length] : shM[k % shM.length];
+  const hair = isWoman ? ["#c9a15a","#5a3a1a","#222","#d4a574","#8b4513"][k%5] : ["#222","#5a3a1a","#111","#3d2b1f"][k%4];
+  L141.npcs.push({hz,l,side,p:r()*(hz?L141_WX:L141_WY),dir:r()<.5?-1:1,v:28+r()*32,t:r()*9,sk:sk[k%sk.length],sh:shirt,hr:hair,woman:isWoman});
+ }}
 function l141Hit(x,y,rad){for(const s of L141.solids){if(s.t==="r"){if(x>s.x-rad&&x<s.x+s.w+rad&&y>s.y-rad&&y<s.y+s.h+rad)return true}
  else if(s.t==="c"){const dx=x-s.x,dy=y-s.y;if(dx*dx+dy*dy<(s.r+rad)*(s.r+rad))return true}
  else{const dx=(x-s.x)/(s.rx+rad),dy=(y-s.y)/(s.ry+rad);if(dx*dx+dy*dy<1)return true}}return x<rad||y<rad||x>L141_WX-rad||y>L141_WY-rad}
