@@ -33339,116 +33339,15 @@ BASQUETE
     c.rect(x, y, w, h);
   }
 
-  /* pessoa de corpo inteiro: cabeça, cabelo, roupa, braços e pernas */
+  /* mesmo modelo dos pedestres da calçada: l141Person */
   function drawPerson(c, x, y, t, i, look, mode){
-    const beat = t * (mode === "dance" ? 5.6 : 1.8) + i * 0.9;
-    const pose = i % 4;
-    let bob = 0, lean = 0, step = 0;
-    let aL = 0.35, aR = -0.25, eL = 0.4, eR = -0.3;
-    if (mode === "dance") {
-      bob = Math.sin(beat) * 3.4;
-      step = Math.sin(beat * 1.05);
-      if (pose === 0) { lean = Math.sin(beat * 0.5) * 0.08; aL = -2.3 + Math.sin(beat) * 0.35; aR = -2.1 + Math.cos(beat) * 0.3; eL = -0.4; eR = 0.35; }
-      else if (pose === 1) { lean = -0.1 + Math.sin(beat * 0.5) * 0.06; aL = -0.2 + Math.sin(beat) * 0.5; aR = -2.5 + Math.cos(beat * 1.1) * 0.25; eL = 0.8; eR = -0.2; }
-      else if (pose === 2) { lean = Math.sin(beat * 0.45) * 0.12; aL = 0.15 + Math.sin(beat) * 0.25; aR = -0.1 + Math.cos(beat) * 0.25; eL = 0.15; eR = -0.15; }
-      else { bob = Math.sin(beat * 1.2) * 4.2; aL = -1.5 + Math.sin(beat) * 0.4; aR = -1.3 + Math.cos(beat * 0.9) * 0.4; eL = -1.1; eR = 1.0; }
-    } else if (mode === "queue") {
-      bob = Math.sin(beat) * 0.8;
-      lean = Math.sin(beat * 0.6) * 0.02;
-      aL = 1.15; aR = -1.15; eL = 0.15; eR = -0.15;
-    } else {
-      bob = Math.sin(t * 1.3 + i) * 0.4;
-      aL = 0.15; aR = -0.15; eL = 0.55; eR = -0.55;
-    }
-    const sc = mode === "guard" ? 1.78 : mode === "queue" ? 1.28 : 1.62;
-    c.save();
-    c.translate(x, y + bob);
-    c.rotate(lean);
-    c.scale(sc, sc);
-    c.fillStyle = "rgba(0,0,0,.38)";
-    c.beginPath(); c.ellipse(0, 3, 11, 4.2, 0, 0, 7); c.fill();
-
-    const skin = mode === "guard" ? "#e0b089" : look.skin;
-    const shirt = mode === "guard" ? "#171b24" : look.shirt;
-    const pants = mode === "guard" ? "#12151c" : look.pants;
-    const hair = mode === "guard" ? "#1a1a1a" : look.hair;
-
-    /* pernas e sapatos */
-    c.fillStyle = pants;
-    c.save(); c.rotate(step * 0.12);
-    rr(c, -7.2, -20, 6.2, 20, 2); c.fill();
-    c.restore();
-    c.save(); c.rotate(-step * 0.1);
-    rr(c, 1.2, -20 + (step > 0 ? -2 : 1), 6.2, 20, 2); c.fill();
-    c.restore();
-    c.fillStyle = "#141414";
-    rr(c, -8, -3.2, 7.2, 3.4, 1.2); c.fill();
-    rr(c, 1.2, -3.2, 7.2, 3.4, 1.2); c.fill();
-
-    /* braço de trás */
-    function arm(side, sh, el){
-      const sx = side * 8, sy = -36;
-      const ex = sx + side * Math.cos(sh) * 9;
-      const ey = sy + Math.sin(sh) * 10 + 8;
-      const hx = ex + side * Math.cos(sh + el) * 8;
-      const hy = ey + Math.sin(sh + el) * 8;
-      c.strokeStyle = mode === "guard" ? shirt : skin;
-      c.lineWidth = 5.1; c.lineCap = "round"; c.lineJoin = "round";
-      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(hx, hy); c.stroke();
-      c.fillStyle = skin;
-      c.beginPath(); c.arc(hx, hy, 2.3, 0, 7); c.fill();
-    }
-    arm(-1, aL, eL);
-
-    /* tronco */
-    c.fillStyle = shirt;
-    if (mode !== "guard" && look.dress) {
-      c.beginPath();
-      c.moveTo(-7, -42); c.lineTo(7, -42); c.lineTo(11, -18); c.lineTo(-11, -18); c.closePath(); c.fill();
-    } else {
-      rr(c, -9.5, -43, 19, 24, 4); c.fill();
-    }
-    if (mode === "guard") {
-      c.fillStyle = "#f4f1ea";
-      c.beginPath(); c.moveTo(-3.2, -42); c.lineTo(3.2, -42); c.lineTo(2.2, -30); c.lineTo(-2.2, -30); c.closePath(); c.fill();
-      c.fillStyle = "#8d1f2d";
-      c.fillRect(-1.1, -40, 2.2, 13);
-    } else {
-      c.fillStyle = "rgba(255,255,255,.16)";
-      c.fillRect(-5, -38, 10, 2.4);
-    }
-    c.fillStyle = skin;
-    c.fillRect(-2.2, -45, 4.4, 3.2);
-
-    arm(1, aR, eR);
-
-    /* cabeça, orelha, cabelo, olhos */
-    c.fillStyle = skin;
-    c.beginPath(); c.ellipse(0, -52, 7.4, 8.2, 0, 0, 7); c.fill();
-    c.beginPath(); c.ellipse(-7.2, -51.5, 1.6, 2.2, 0, 0, 7); c.fill();
-    c.beginPath(); c.ellipse(7.2, -51.5, 1.6, 2.2, 0, 0, 7); c.fill();
-    c.fillStyle = hair;
-    c.beginPath();
-    if (mode !== "guard" && look.style === "long") {
-      c.arc(0, -54, 8, Math.PI * 1.02, Math.PI * 2.02); c.fill();
-      c.fillRect(-8.2, -52, 3.1, 14); c.fillRect(5.2, -52, 3.1, 14);
-    } else if (mode !== "guard" && look.style === "bun") {
-      c.arc(0, -54.5, 7.8, Math.PI, 0.05); c.fill();
-      c.beginPath(); c.arc(0, -61, 3.2, 0, 7); c.fill();
-    } else {
-      c.arc(0, -54.2, 7.7, Math.PI, 0.08); c.fill();
-      c.fillRect(-7.4, -53, 2.2, 5); c.fillRect(5.2, -53, 2.2, 5);
-    }
-    c.fillStyle = "#1c140e";
-    c.beginPath(); c.arc(-2.5, -51.6, 1.05, 0, 7); c.arc(2.6, -51.6, 1.05, 0, 7); c.fill();
-    c.strokeStyle = "rgba(80,40,30,.55)"; c.lineWidth = 1;
-    c.beginPath(); c.arc(0, -48.6, 2.1, 0.2, Math.PI - 0.2); c.stroke();
-    if (mode === "guard") {
-      c.strokeStyle = "#d5dde8"; c.lineWidth = 1.3;
-      c.beginPath(); c.arc(7.4, -51, 3.1, -0.3, 1.5); c.stroke();
-      c.fillStyle = "#9fd0ff"; c.fillRect(8.2, -50.2, 1.6, 1.6);
-    }
-    c.restore();
+    const L = mode === "guard"
+      ? { sk: "#e0b089", sh: "#171b24", hr: "#1a1a1a" }
+      : { sk: look.skin, sh: look.shirt, hr: look.hair };
+    const dance = mode === "dance";
+    const dir = dance ? (i % 2 ? "l" : "r") : "d";
+    const wt = dance ? t * 8 + i * 0.7 : 0;
+    if (typeof l141Person === "function") l141Person(c, x, y + (dance ? Math.sin(t * 6 + i) * 2 : 0), dir, wt, L, dance);
   }
 
   let garcom = { x: 0, y: 0, dir: 1, t: 0 };
@@ -33576,20 +33475,10 @@ BASQUETE
         const gy = pos.y + 140 + Math.cos(garcom.t * 0.5) * 30;
         garcom.x = gx; garcom.y = gy;
         O.push({ y: gy, f: () => {
-          c.save();
-          c.translate(gx, gy);
-          c.scale(1.45, 1.45);
-          c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(0, 3, 10, 4, 0, 0, 7); c.fill();
-          c.fillStyle = "#243044"; c.fillRect(-6, -18, 5, 18); c.fillRect(1, -18, 5, 18);
-          c.fillStyle = "#f7f7f7"; rr(c, -8, -40, 16, 23, 3); c.fill();
-          c.fillStyle = "#1a1a1a"; c.fillRect(-2, -40, 4, 16);
-          c.fillStyle = "#e0ac69"; c.beginPath(); c.arc(0, -47, 6.4, 0, 7); c.fill();
-          c.fillStyle = "#2a2118"; c.beginPath(); c.arc(0, -49, 6.5, Math.PI, 0); c.fill();
-          c.fillStyle = "#e5ad42"; c.fillRect(-11, -30, 22, 3);
-          c.fillStyle = "#f4f7fb"; c.beginPath(); c.ellipse(12, -28, 8, 3, 0, 0, 7); c.fill();
-          c.fillStyle = "#fff"; c.font = "800 9px system-ui"; c.textAlign = "center";
-          c.fillText("Garçom", 0, -58);
-          c.restore();
+          if (typeof l141Person === "function") l141Person(c, gx, gy, garcom.dir > 0 ? "r" : "l", garcom.t * 40, { sk: "#e0ac69", sh: "#f4f6f8", hr: "#2a2118" }, true);
+          c.fillStyle = "#e5ad42"; c.fillRect(gx - 10, gy - 30, 20, 3);
+          c.fillStyle = "#fff"; c.font = "800 11px system-ui"; c.textAlign = "center";
+          c.fillText("Garçom", gx, gy - 58);
         }});
         const n = queueN();
         club().clientes = n;
