@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v184</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v185</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30865,6 +30865,16 @@ try{L81_LOG.unshift(["Lote 184","20/12/2026","HeXeN: carta excluída sai do jogo
 - Corrigido: quando uma carta era excluída na Lista de cartas, ela continuava na coleção, no deck e no duelo salvo dos jogadores, e a tela do HeXeN dava erro e não abria.
 - Agora a carta excluída sai de tudo: catálogo, coleção, deck personalizado, os 10 slots de deck, decks prontos, pacotes, coleções e o duelo em andamento.
 - Se mesmo assim alguma tela do HeXeN falhar, o jogo limpa sozinho e abre de novo (um duelo salvo com carta que não existe mais é encerrado).`])}catch(e){}
+
+/* ===== Lote 185 · Banco: CDB que nunca vencia ===== 
+   O botão do prazo manda "60" como texto; S.day+"60" virava "30960" (dia 309 + 60 = dia 30.960) e o CDB nunca vencia.
+   Agora o prazo vira número ao aplicar e, antes de pagar os CDBs, todo vencimento errado é recalculado (dia da aplicação + prazo). */
+function l185CdbFix(){try{(S.cdb||[]).forEach(q=>{const c=Number(q.createdDay),d=Number(q.days);if(isFinite(c)&&d>0){const m=c+d;if(Number(q.maturityDay)!==m)q.maturityDay=m;q.days=d;q.createdDay=c}})}catch(e){console.error("L185 cdb",e)}}
+{const _c=A.cdbApply;if(_c)A.cdbApply=async function(days){const r=await _c.call(this,Number(days));l185CdbFix();return r}}
+{const _s=settleCDB;settleCDB=function(){l185CdbFix();return _s.apply(this,arguments)}}
+setTimeout(()=>{try{if(typeof S!=="undefined"&&S)l185CdbFix()}catch(e){}},0);
+try{L81_LOG.unshift(["Lote 185","20/12/2026","Banco: CDB que nunca vencia",`BANCO · CDB
+- Corrigido: o CDB contratado pelo botão do prazo ganhava um vencimento errado (ex.: dia 309 + 60 dias virava dia 30.960) e o dinheiro ficava preso para sempre. Agora o vencimento é o dia da aplicação + o prazo, e os CDBs que já estavam presos foram consertados: os vencidos são pagos na virada do próximo dia.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
