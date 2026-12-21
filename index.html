@@ -33869,6 +33869,48 @@ BASQUETE
       toast("🚔 Saiu do carro policial.");
     }
   });
+
+  // Recrutar NPCs policiais durante a ronda
+  if (!P.recrutados) P.recrutados = [];
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key.toLowerCase() !== "r" || !P.ronda) return;
+    if (!L141.pl || !L141.npcs) return;
+    // Procura NPC próximo
+    let nearest = null, nd = 80;
+    for (const n of L141.npcs) {
+      if (n.recrutado) continue;
+      const d = Math.hypot(L141.pl.x - n.x, L141.pl.y - n.y);
+      if (d < nd) { nd = d; nearest = n; }
+    }
+    if (nearest) {
+      e.preventDefault();
+      nearest.recrutado = true;
+      nearest.defende = true;
+      P.recrutados.push(nearest);
+      toast("👮 NPC policial recrutado! Ele vai te seguir e defender.");
+      log("👮 Recrutou um policial para a ronda.");
+    } else {
+      toast("Nenhum NPC próximo para recrutar.");
+    }
+  });
+
+  // Faz os recrutados seguirem o player
+  const oldPed = L141.pedStep;
+  L141.pedStep = function(dt) {
+    if (oldPed) oldPed(dt);
+    if (!P.ronda || !P.recrutados.length || !L141.pl) return;
+    for (const n of P.recrutados) {
+      if (!n.recrutado) continue;
+      const dx = L141.pl.x - n.x, dy = L141.pl.y - n.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 40) {
+        n.x += (dx / dist) * 28 * dt;
+        n.y += (dy / dist) * 28 * dt;
+        n.dir = dx > 0 ? 1 : -1;
+      }
+    }
+  };
 try { L81_LOG.unshift(["Lote 191","21/12/2026","Profissão Policial no Mapa 2D", "Com diploma de policial: Iniciar/Finalizar Ronda na Delegacia. Uniforme, carro de bandido aleatório, prisão na marcação, recompensa sem aumentar procurado. Bandidos no minimapa."]); } catch(e) {}
 })();
 
