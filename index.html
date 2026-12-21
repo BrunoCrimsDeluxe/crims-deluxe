@@ -31740,7 +31740,7 @@ try{
   if(_flat)_flat.apply(this,arguments);
   try{
    const B=L141_B;
-   for(const [i,j,n,soon] of [[0,4,19,1],[1,4,20,1],[3,4,21,1],[4,4,22,1]]){
+   for(const [i,j,n,soon] of [[1,4,20,1],[3,4,21,1],[4,4,22,1]]){ /* Q19 é a boate */
     const ox=l141O(i),oy=l141O(j);if(!vis(ox,oy,B,B))continue;
     c.fillStyle="#9b8b6c";c.fillRect(ox+16,oy+16,B-32,B-32);
     c.strokeStyle="#6b5a3c";c.lineWidth=5;c.setLineDash([26,12]);c.strokeRect(ox+40,oy+40,B-80,B-80);c.setLineDash([]);
@@ -33212,155 +33212,465 @@ BASQUETE
     clientes: 0
   };
   const B = S.boate19;
-
-  function isNightNow() {
-    try { return typeof isNight === "function" && isNight(); } catch(e) { return true; }
+  function club(){
+    if (!S.boate19 || typeof S.boate19 !== "object") S.boate19 = B;
+    const o = S.boate19;
+    if (!o.nome) o.nome = "Ekron Night";
+    if (!Number.isFinite(+o.ingresso)) o.ingresso = 500;
+    if (!Number.isFinite(+o.estoqueComida)) o.estoqueComida = 2000;
+    if (!Number.isFinite(+o.estoqueBebida)) o.estoqueBebida = 2000;
+    if (!Number.isFinite(+o.capacidade)) o.capacidade = 200;
+    if (!Number.isFinite(+o.estrelas)) o.estrelas = 3;
+    o.ingresso = Math.max(0, Math.round(+o.ingresso));
+    o.estoqueComida = Math.max(0, Math.round(+o.estoqueComida));
+    o.estoqueBebida = Math.max(0, Math.round(+o.estoqueBebida));
+    o.estrelas = Math.max(0, Math.min(5, Math.round(+o.estrelas)));
+    return o;
   }
 
-  function canManage() {
+  const FOOD = ["pao","mas","car","sob"];
+  const DRINK = ["lag","ipa","sto","vod","rum","whi","vin"];
+  const LOOKS = [
+    {skin:"#f1c27d", hair:"#3b2414", shirt:"#e23d8c", pants:"#243044", dress:1, style:"long"},
+    {skin:"#c68642", hair:"#1a120c", shirt:"#2f6fed", pants:"#1c2433", dress:0, style:"short"},
+    {skin:"#8d5524", hair:"#140e0a", shirt:"#7c4dff", pants:"#22202a", dress:1, style:"bun"},
+    {skin:"#e0ac69", hair:"#5a3a1a", shirt:"#f0b429", pants:"#2a2118", dress:0, style:"short"},
+    {skin:"#f6d7c3", hair:"#c9a15a", shirt:"#ff5fa8", pants:"#3a2040", dress:1, style:"long"},
+    {skin:"#a86b45", hair:"#2b2118", shirt:"#1fbf8a", pants:"#1a1a1a", dress:0, style:"short"},
+    {skin:"#f3c7a4", hair:"#6b2d1a", shirt:"#ef5b4c", pants:"#2c1814", dress:1, style:"bun"},
+    {skin:"#d7a57a", hair:"#24180f", shirt:"#4aa3df", pants:"#1b2836", dress:0, style:"short"}
+  ];
+
+  function isNightNow(){
+    try { return typeof isNight === "function" && isNight(); } catch(e) { return false; }
+  }
+  function canManage(){
     try { return (S.oc && S.oc.length >= 10); } catch(e) { return false; }
   }
-
-  function getBoatePos() {
+  function getBoatePos(){
     try {
       const d = L141_D.find(q => q[2] === "Quarteirão 19");
       if (d) {
         const ox = l141O(d[0]), oy = l141O(d[1]);
-        return { x: ox + 20, y: oy + 20, w: L141_B - 40, d: L141_B - 40 };
+        return { ox, oy, x: ox + 20, y: oy + 20, w: L141_B - 40, d: L141_B - 40,
+          doorX: ox + L141_B/2, doorY: oy + L141_B - 78 };
       }
     } catch(e) {}
-    return { x: 200, y: 200, w: 600, d: 600 };
+    return { ox:0, oy:0, x:20, y:20, w:1160, d:1160, doorX:600, doorY:1122 };
   }
-
-  function isNearBoate() {
+  function isNearBoate(){
     try {
       const pos = getBoatePos();
-      const P = L141.pl;
-      return P && Math.hypot(P.x - (pos.x + pos.w/2), P.y - (pos.y + pos.d/2)) < 220;
+      const P = L141 && L141.pl;
+      return !!(P && Math.hypot(P.x - pos.doorX, P.y - pos.doorY) < 210);
     } catch(e) { return false; }
   }
 
-  // Garçom state
+  function invCount(keys){
+    let n = 0;
+    try { keys.forEach(k => n += Math.max(0, Math.floor(Number(S.di && S.di[k]) || 0))); } catch(e) {}
+    return n;
+  }
+  function stock(){
+    const o = club();
+    const food = o.estoqueComida + invCount(FOOD);
+    const drink = o.estoqueBebida + invCount(DRINK);
+    return { food, drink };
+  }
+  function market(){
+    const o = club();
+    let sum = 0, n = 0, lv = 0, dj = 0, ds = 0, owned = 0;
+    try {
+      (S.nc || []).forEach(c => { sum += Number(c.p) || 0; n++; });
+      (S.oc || []).forEach(c => {
+        sum += Number(c.p) || 0; n++; owned++;
+        lv += Number(c.level) || 0;
+        if (c.dj) dj += Number(c.dj.s) || 0;
+        ds += (c.dancers || []).length;
+      });
+    } catch(e) {}
+    return {
+      market: n ? sum / n : 80000 + o.estrelas * 40000,
+      level: owned ? lv / owned : o.estrelas,
+      dj, dancers: ds, stars: o.estrelas, ingresso: o.ingresso
+    };
+  }
+  function attract(){
+    const v = market();
+    let a = 0.22 + 0.38 * (v.stars / 5) + 0.16 * Math.min(1, v.market / 280000)
+      + 0.12 * (v.level / 5) + 0.06 * Math.min(1, v.dj / 8) + 0.06 * Math.min(1, v.dancers / 8);
+    try { if (typeof clubFun === "function") a += 0.06 * (clubFun() / 100); } catch(e) {}
+    return Math.max(0.08, Math.min(1, a));
+  }
+  function priceFactor(){
+    const p = club().ingresso;
+    return Math.max(0.04, Math.min(1.18, 1.22 - p / 2100));
+  }
+  function sideFactor(n){
+    if (n <= 0) return 0.08;
+    if (n < 25) return 0.2;
+    return Math.max(0.22, Math.min(1, n / 900));
+  }
+  function stockFactor(){
+    const s = stock();
+    return Math.sqrt(sideFactor(s.food) * sideFactor(s.drink));
+  }
+  function queueN(){
+    if (!isNightNow()) return 0;
+    const n = Math.round(1 + 20 * attract() * stockFactor() * priceFactor());
+    const cap = Math.max(4, Math.min(22, Math.round((club().capacidade || 200) / 10)));
+    return Math.max(0, Math.min(cap, n));
+  }
+  function queueInfo(){
+    const o = club(), s = stock(), v = market();
+    return {
+      fila: queueN(), noite: isNightNow(), ingresso: o.ingresso, estrelas: o.estrelas,
+      estoqueComida: o.estoqueComida, estoqueBebida: o.estoqueBebida,
+      comidaTotal: s.food, bebidaTotal: s.drink,
+      attract: +attract().toFixed(3), priceFactor: +priceFactor().toFixed(3),
+      stockFactor: +stockFactor().toFixed(3), valorMercado: Math.round(v.market)
+    };
+  }
+  window.l193QueueN = queueN;
+  window.l193QueueInfo = queueInfo;
+
+  function rr(c, x, y, w, h, r){
+    if (typeof l141RR === "function") { l141RR(c, x, y, w, h, r); return; }
+    c.rect(x, y, w, h);
+  }
+
+  /* pessoa de corpo inteiro: cabeça, cabelo, roupa, braços e pernas */
+  function drawPerson(c, x, y, t, i, look, mode){
+    const beat = t * (mode === "dance" ? 5.6 : 1.8) + i * 0.9;
+    const pose = i % 4;
+    let bob = 0, lean = 0, step = 0;
+    let aL = 0.35, aR = -0.25, eL = 0.4, eR = -0.3;
+    if (mode === "dance") {
+      bob = Math.sin(beat) * 3.4;
+      step = Math.sin(beat * 1.05);
+      if (pose === 0) { lean = Math.sin(beat * 0.5) * 0.08; aL = -2.3 + Math.sin(beat) * 0.35; aR = -2.1 + Math.cos(beat) * 0.3; eL = -0.4; eR = 0.35; }
+      else if (pose === 1) { lean = -0.1 + Math.sin(beat * 0.5) * 0.06; aL = -0.2 + Math.sin(beat) * 0.5; aR = -2.5 + Math.cos(beat * 1.1) * 0.25; eL = 0.8; eR = -0.2; }
+      else if (pose === 2) { lean = Math.sin(beat * 0.45) * 0.12; aL = 0.15 + Math.sin(beat) * 0.25; aR = -0.1 + Math.cos(beat) * 0.25; eL = 0.15; eR = -0.15; }
+      else { bob = Math.sin(beat * 1.2) * 4.2; aL = -1.5 + Math.sin(beat) * 0.4; aR = -1.3 + Math.cos(beat * 0.9) * 0.4; eL = -1.1; eR = 1.0; }
+    } else if (mode === "queue") {
+      bob = Math.sin(beat) * 0.8;
+      lean = Math.sin(beat * 0.6) * 0.02;
+      aL = 1.15; aR = -1.15; eL = 0.15; eR = -0.15;
+    } else {
+      bob = Math.sin(t * 1.3 + i) * 0.4;
+      aL = 0.15; aR = -0.15; eL = 0.55; eR = -0.55;
+    }
+    const sc = mode === "guard" ? 1.78 : mode === "queue" ? 1.28 : 1.62;
+    c.save();
+    c.translate(x, y + bob);
+    c.rotate(lean);
+    c.scale(sc, sc);
+    c.fillStyle = "rgba(0,0,0,.38)";
+    c.beginPath(); c.ellipse(0, 3, 11, 4.2, 0, 0, 7); c.fill();
+
+    const skin = mode === "guard" ? "#e0b089" : look.skin;
+    const shirt = mode === "guard" ? "#171b24" : look.shirt;
+    const pants = mode === "guard" ? "#12151c" : look.pants;
+    const hair = mode === "guard" ? "#1a1a1a" : look.hair;
+
+    /* pernas e sapatos */
+    c.fillStyle = pants;
+    c.save(); c.rotate(step * 0.12);
+    rr(c, -7.2, -20, 6.2, 20, 2); c.fill();
+    c.restore();
+    c.save(); c.rotate(-step * 0.1);
+    rr(c, 1.2, -20 + (step > 0 ? -2 : 1), 6.2, 20, 2); c.fill();
+    c.restore();
+    c.fillStyle = "#141414";
+    rr(c, -8, -3.2, 7.2, 3.4, 1.2); c.fill();
+    rr(c, 1.2, -3.2, 7.2, 3.4, 1.2); c.fill();
+
+    /* braço de trás */
+    function arm(side, sh, el){
+      const sx = side * 8, sy = -36;
+      const ex = sx + side * Math.cos(sh) * 9;
+      const ey = sy + Math.sin(sh) * 10 + 8;
+      const hx = ex + side * Math.cos(sh + el) * 8;
+      const hy = ey + Math.sin(sh + el) * 8;
+      c.strokeStyle = mode === "guard" ? shirt : skin;
+      c.lineWidth = 5.1; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(hx, hy); c.stroke();
+      c.fillStyle = skin;
+      c.beginPath(); c.arc(hx, hy, 2.3, 0, 7); c.fill();
+    }
+    arm(-1, aL, eL);
+
+    /* tronco */
+    c.fillStyle = shirt;
+    if (mode !== "guard" && look.dress) {
+      c.beginPath();
+      c.moveTo(-7, -42); c.lineTo(7, -42); c.lineTo(11, -18); c.lineTo(-11, -18); c.closePath(); c.fill();
+    } else {
+      rr(c, -9.5, -43, 19, 24, 4); c.fill();
+    }
+    if (mode === "guard") {
+      c.fillStyle = "#f4f1ea";
+      c.beginPath(); c.moveTo(-3.2, -42); c.lineTo(3.2, -42); c.lineTo(2.2, -30); c.lineTo(-2.2, -30); c.closePath(); c.fill();
+      c.fillStyle = "#8d1f2d";
+      c.fillRect(-1.1, -40, 2.2, 13);
+    } else {
+      c.fillStyle = "rgba(255,255,255,.16)";
+      c.fillRect(-5, -38, 10, 2.4);
+    }
+    c.fillStyle = skin;
+    c.fillRect(-2.2, -45, 4.4, 3.2);
+
+    arm(1, aR, eR);
+
+    /* cabeça, orelha, cabelo, olhos */
+    c.fillStyle = skin;
+    c.beginPath(); c.ellipse(0, -52, 7.4, 8.2, 0, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(-7.2, -51.5, 1.6, 2.2, 0, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(7.2, -51.5, 1.6, 2.2, 0, 0, 7); c.fill();
+    c.fillStyle = hair;
+    c.beginPath();
+    if (mode !== "guard" && look.style === "long") {
+      c.arc(0, -54, 8, Math.PI * 1.02, Math.PI * 2.02); c.fill();
+      c.fillRect(-8.2, -52, 3.1, 14); c.fillRect(5.2, -52, 3.1, 14);
+    } else if (mode !== "guard" && look.style === "bun") {
+      c.arc(0, -54.5, 7.8, Math.PI, 0.05); c.fill();
+      c.beginPath(); c.arc(0, -61, 3.2, 0, 7); c.fill();
+    } else {
+      c.arc(0, -54.2, 7.7, Math.PI, 0.08); c.fill();
+      c.fillRect(-7.4, -53, 2.2, 5); c.fillRect(5.2, -53, 2.2, 5);
+    }
+    c.fillStyle = "#1c140e";
+    c.beginPath(); c.arc(-2.5, -51.6, 1.05, 0, 7); c.arc(2.6, -51.6, 1.05, 0, 7); c.fill();
+    c.strokeStyle = "rgba(80,40,30,.55)"; c.lineWidth = 1;
+    c.beginPath(); c.arc(0, -48.6, 2.1, 0.2, Math.PI - 0.2); c.stroke();
+    if (mode === "guard") {
+      c.strokeStyle = "#d5dde8"; c.lineWidth = 1.3;
+      c.beginPath(); c.arc(7.4, -51, 3.1, -0.3, 1.5); c.stroke();
+      c.fillStyle = "#9fd0ff"; c.fillRect(8.2, -50.2, 1.6, 1.6);
+    }
+    c.restore();
+  }
+
   let garcom = { x: 0, y: 0, dir: 1, t: 0 };
+
+  function drawClubFloor(c, vis, t){
+    const pos = getBoatePos();
+    if (!vis(pos.ox, pos.oy, L141_B, L141_B)) return;
+    const night = isNightNow();
+    const o = club();
+    /* chão mais claro, para os personagens aparecerem */
+    c.fillStyle = night ? "#2a1a3a" : "#3a2a4a";
+    c.fillRect(pos.x, pos.y, pos.w, pos.d);
+    c.fillStyle = night ? "#3a2548" : "#4a3558";
+    for (let i = 0; i < 8; i++) c.fillRect(pos.x + 10, pos.y + 80 + i * 50, pos.w - 20, 8);
+    /* pista */
+    const fx = pos.x + 70, fy = pos.y + 108, fw = pos.w - 140, fh = pos.d - 250;
+    c.fillStyle = night ? "#241433" : "#32243c";
+    c.fillRect(fx, fy, fw, fh);
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) {
+      const on = night && ((i + j + Math.floor(t * 3)) % 3 === 0);
+      c.fillStyle = on ? ["rgba(255,63,164,.28)","rgba(63,208,255,.24)","rgba(255,210,63,.22)"][(i+j)%3] : "rgba(255,255,255,.04)";
+      c.fillRect(fx + 6 + i * (fw - 12) / 9, fy + 6 + j * (fh - 12) / 6, (fw - 12) / 9 - 3, (fh - 12) / 6 - 3);
+    }
+    c.strokeStyle = "#e5ad42";
+    c.lineWidth = 5;
+    c.strokeRect(pos.x, pos.y, pos.w, pos.d);
+
+    /* fachada sul */
+    c.fillStyle = night ? "#1a1024" : "#24182c";
+    c.fillRect(pos.x + 4, pos.y + pos.d - 92, pos.w - 8, 88);
+    for (let w = 0; w < 6; w++) {
+      const wx = pos.x + 80 + w * ((pos.w - 160) / 5);
+      if (Math.abs(wx - pos.doorX) < 78) continue;
+      c.fillStyle = night ? "#ffd27a" : "#1c1424";
+      c.globalAlpha = night ? 0.72 : 1;
+      c.fillRect(wx - 18, pos.y + pos.d - 78, 36, 46);
+      c.globalAlpha = 1;
+      c.strokeStyle = "rgba(0,0,0,.45)"; c.lineWidth = 2;
+      c.strokeRect(wx - 18, pos.y + pos.d - 78, 36, 46);
+      c.beginPath(); c.moveTo(wx, pos.y + pos.d - 78); c.lineTo(wx, pos.y + pos.d - 32); c.stroke();
+    }
+    /* letreiro da rua */
+    c.fillStyle = "#0c0812";
+    c.fillRect(pos.doorX - 168, pos.y + pos.d - 128, 336, 34);
+    c.strokeStyle = night ? "#ff4fa8" : "#e5ad42";
+    c.lineWidth = 3;
+    c.strokeRect(pos.doorX - 168, pos.y + pos.d - 128, 336, 34);
+    c.fillStyle = night ? "#ffe6f5" : "#f2c230";
+    c.font = "900 20px Georgia, serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(o.nome, pos.doorX, pos.y + pos.d - 111);
+    /* letreiro do topo, com estrelas */
+    c.fillStyle = night ? "#ff3d9a" : "#e5ad42";
+    c.font = "bold 22px system-ui";
+    c.fillText(o.nome, pos.x + pos.w/2, pos.y + 36);
+    c.font = "bold 14px system-ui";
+    c.fillStyle = "#e5ad42";
+    c.fillText("★".repeat(o.estrelas) + "☆".repeat(5 - o.estrelas) + "  ·  QUARTEIRÃO 19", pos.x + pos.w/2, pos.y + 58);
+
+    /* porta */
+    c.fillStyle = "#07070c";
+    c.fillRect(pos.doorX - 28, pos.y + pos.d - 86, 56, 82);
+    c.fillStyle = night ? "#c42378" : "#3a3044";
+    c.fillRect(pos.doorX - 20, pos.y + pos.d - 76, 40, 68);
+    c.fillStyle = "#e5ad42";
+    c.fillRect(pos.doorX + 10, pos.y + pos.d - 46, 4, 4);
+    c.fillRect(pos.doorX - 36, pos.y + pos.d - 6, 72, 6);
+
+    if (night) {
+      for (let i = 0; i < 6; i++) {
+        const lx = pos.x + 60 + i * (pos.w - 120) / 5;
+        const pulse = 0.35 + 0.35 * (Math.sin(t * 2.2 + i) * 0.5 + 0.5);
+        const g = c.createRadialGradient(lx, pos.y + 92, 2, lx, pos.y + 92, 54);
+        g.addColorStop(0, i % 2 ? "rgba(61,154,255," + pulse + ")" : "rgba(255,61,154," + pulse + ")");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = g;
+        c.fillRect(lx - 54, pos.y + 40, 108, 108);
+      }
+      const n = queueN();
+      const rows = Math.max(1, Math.ceil(n / 2));
+      c.strokeStyle = "#d4af55"; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(pos.doorX - 78, pos.doorY + 40); c.lineTo(pos.doorX - 78, pos.doorY + 56 + rows * 50); c.stroke();
+      c.beginPath(); c.moveTo(pos.doorX + 78, pos.doorY + 40); c.lineTo(pos.doorX + 78, pos.doorY + 56 + rows * 50); c.stroke();
+      c.fillStyle = "#e5ad42";
+      for (let r = 0; r <= rows; r++) {
+        c.beginPath(); c.arc(pos.doorX - 78, pos.doorY + 56 + r * 50, 3.2, 0, 7); c.fill();
+        c.beginPath(); c.arc(pos.doorX + 78, pos.doorY + 56 + r * 50, 3.2, 0, 7); c.fill();
+      }
+    } else {
+      c.fillStyle = "rgba(0,0,0,.72)";
+      rr(c, pos.doorX - 78, pos.y + pos.d - 36, 156, 22, 8); c.fill();
+      c.fillStyle = "#ddd"; c.font = "800 12px system-ui"; c.textAlign = "center";
+      c.fillText("FECHADA · abre à noite", pos.doorX, pos.y + pos.d - 24);
+    }
+  }
+
+  try {
+    const _flat = L141.hookFlat;
+    L141.hookFlat = function(c, vis, t, night){
+      if (_flat) _flat.apply(this, arguments);
+      try { drawClubFloor(c, vis, t); } catch(e) {}
+    };
+  } catch(e) {}
 
   const oldHook = L141.hookO;
   L141.hookO = function(c, O, vis, t) {
     if (oldHook) oldHook(c, O, vis, t);
     try {
       const pos = getBoatePos();
-      if (!vis(pos.x - 10, pos.y - 10, pos.w + 20, pos.d + 20)) return;
+      if (!vis(pos.x - 30, pos.y - 30, pos.w + 60, pos.d + 420)) return;
       const night = isNightNow();
-      const time = Date.now() / 350;
-
-      O.push({
-        y: pos.y + pos.d,
-        f: () => {
-          // Prédio ocupando quase todo o quarteirão
-          c.fillStyle = night ? "#12081c" : "#1e1630";
-          c.fillRect(pos.x, pos.y, pos.w, pos.d);
-          c.strokeStyle = "#e5ad42";
-          c.lineWidth = 5;
-          c.strokeRect(pos.x, pos.y, pos.w, pos.d);
-
-          // Letreiro grande
-          c.fillStyle = night ? "#ff3d9a" : "#e5ad42";
-          c.font = "bold 22px system-ui";
-          c.textAlign = "center";
-          c.fillText(B.nome, pos.x + pos.w/2, pos.y + 36);
-          c.font = "bold 14px system-ui";
-          c.fillText("★".repeat(Math.max(0,B.estrelas)) + "☆".repeat(Math.max(0,5-B.estrelas)), pos.x + pos.w/2, pos.y + 58);
-
-          // Porta central
-          c.fillStyle = "#0a0a0a";
-          c.fillRect(pos.x + pos.w/2 - 22, pos.y + pos.d - 42, 44, 42);
-
-          // 2 Seguranças
-          c.fillStyle = "#1a1a1a";
-          c.fillRect(pos.x + pos.w/2 - 60, pos.y + pos.d - 28, 18, 34);
-          c.fillRect(pos.x + pos.w/2 + 42, pos.y + pos.d - 28, 18, 34);
-          c.fillStyle = "#f1c27d";
-          c.beginPath(); c.arc(pos.x + pos.w/2 - 51, pos.y + pos.d - 40, 7, 0, 7); c.fill();
-          c.beginPath(); c.arc(pos.x + pos.w/2 + 51, pos.y + pos.d - 40, 7, 0, 7); c.fill();
-
-          if (night) {
-            // Luzes
-            for (let i = 0; i < 6; i++) {
-              const lx = pos.x + 60 + i * (pos.w - 120) / 5;
-              c.fillStyle = (i % 2 === 0 ? "#ff3d9a" : "#3d9aff") + (Math.sin(time + i) > 0 ? "cc" : "55");
-              c.beginPath(); c.arc(lx, pos.y + 90, 10, 0, 7); c.fill();
-            }
-
-            // Muitos NPCs dançando (homens e mulheres)
-            const colors = ["#ff6b9d","#6bc5ff","#ffd93d","#c084fc","#4ade80","#fb7185","#60a5fa","#f472b6"];
-            for (let i = 0; i < 22; i++) {
-              const col = i % 6;
-              const row = Math.floor(i / 6);
-              const dx = pos.x + 50 + col * (pos.w - 100) / 5;
-              const dy = pos.y + 120 + row * 48 + Math.sin(time + i * 0.7) * 5;
-              const isWoman = i % 3 !== 0;
-              c.fillStyle = colors[i % colors.length];
-              // corpo
-              c.fillRect(dx - 7, dy, 14, 20);
-              // cabeça
-              c.fillStyle = isWoman ? "#f5d0b5" : "#e0ac69";
-              c.beginPath(); c.arc(dx, dy - 7, 6.5, 0, 7); c.fill();
-              // cabelo simples para mulher
-              if (isWoman) {
-                c.fillStyle = "#5a3a1a";
-                c.beginPath(); c.arc(dx, dy - 9, 7, Math.PI, 0); c.fill();
-              }
-              // braços dançando
-              c.strokeStyle = colors[i % colors.length];
-              c.lineWidth = 3;
-              c.beginPath();
-              c.moveTo(dx - 7, dy + 5);
-              c.lineTo(dx - 16, dy + Math.sin(time * 2 + i) * 10);
-              c.moveTo(dx + 7, dy + 5);
-              c.lineTo(dx + 16, dy + Math.sin(time * 2 + i + 1) * 10);
-              c.stroke();
-            }
-
-            // Fila na porta
-            const fila = Math.min(8, Math.floor((B.clientes || 40) / 8));
-            for (let i = 0; i < fila; i++) {
-              const qx = pos.x + pos.w/2 - 8;
-              const qy = pos.y + pos.d + 8 + i * 20;
-              c.fillStyle = "#444";
-              c.fillRect(qx - 5, qy, 10, 16);
-              c.fillStyle = "#e0ac69";
-              c.beginPath(); c.arc(qx, qy - 5, 5, 0, 7); c.fill();
-            }
-
-            // Garçom andando bem devagar, só dentro da boate
-            garcom.t += 0.0025;
-            const gx = pos.x + 70 + Math.sin(garcom.t) * (pos.w - 140);
-            const gy = pos.y + 140 + Math.cos(garcom.t * 0.5) * 30;
-            garcom.x = gx; garcom.y = gy;
-            c.fillStyle = "#ffffff";
-            c.fillRect(gx - 6, gy, 12, 22);
-            c.fillStyle = "#333";
-            c.beginPath(); c.arc(gx, gy - 6, 6, 0, 7); c.fill();
-            c.fillStyle = "#e5ad42";
-            c.fillRect(gx - 8, gy + 4, 16, 4); // bandeja
-            c.font = "bold 11px system-ui";
-            c.fillStyle = "#fff";
-            c.textAlign = "center";
-            c.fillText("Garçom", gx, gy - 16);
-          }
+      if (night) {
+        const nDance = 24;
+        for (let i = 0; i < nDance; i++) {
+          const col = i % 6;
+          const row = Math.floor(i / 6);
+          const dx = pos.x + 78 + col * (pos.w - 156) / 5 + ((row % 2) * 16);
+          const dy = pos.y + 150 + row * 92;
+          const look = LOOKS[i % LOOKS.length];
+          O.push({ y: dy, f: () => drawPerson(c, dx, dy, t, i, look, "dance") });
         }
-      });
+        /* garçom bem devagar, só dentro da boate */
+        garcom.t += 0.0025;
+        const gx = pos.x + 70 + ((Math.sin(garcom.t) + 1) / 2) * (pos.w - 140);
+        const gy = pos.y + 140 + Math.cos(garcom.t * 0.5) * 30;
+        garcom.x = gx; garcom.y = gy;
+        O.push({ y: gy, f: () => {
+          c.save();
+          c.translate(gx, gy);
+          c.scale(1.45, 1.45);
+          c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(0, 3, 10, 4, 0, 0, 7); c.fill();
+          c.fillStyle = "#243044"; c.fillRect(-6, -18, 5, 18); c.fillRect(1, -18, 5, 18);
+          c.fillStyle = "#f7f7f7"; rr(c, -8, -40, 16, 23, 3); c.fill();
+          c.fillStyle = "#1a1a1a"; c.fillRect(-2, -40, 4, 16);
+          c.fillStyle = "#e0ac69"; c.beginPath(); c.arc(0, -47, 6.4, 0, 7); c.fill();
+          c.fillStyle = "#2a2118"; c.beginPath(); c.arc(0, -49, 6.5, Math.PI, 0); c.fill();
+          c.fillStyle = "#e5ad42"; c.fillRect(-11, -30, 22, 3);
+          c.fillStyle = "#f4f7fb"; c.beginPath(); c.ellipse(12, -28, 8, 3, 0, 0, 7); c.fill();
+          c.fillStyle = "#fff"; c.font = "800 9px system-ui"; c.textAlign = "center";
+          c.fillText("Garçom", 0, -58);
+          c.restore();
+        }});
+        const n = queueN();
+        club().clientes = n;
+        for (let i = 0; i < n; i++) {
+          const qx = pos.doorX + ((i % 2) ? 28 : -28);
+          const qy = pos.doorY + 74 + Math.floor(i / 2) * 50;
+          const look = LOOKS[(i + 3) % LOOKS.length];
+          O.push({ y: qy, f: () => drawPerson(c, qx, qy, t, i, look, "queue") });
+        }
+        O.push({ y: pos.doorY + 900, f: () => {
+          const txt = "Fila: " + n + " · " + (typeof M === "function" ? M(club().ingresso) : ("R$ " + club().ingresso));
+          c.fillStyle = "rgba(0,0,0,.78)";
+          rr(c, pos.doorX + 98, pos.doorY - 6, 196, 24, 8); c.fill();
+          c.fillStyle = "#ffe27a"; c.font = "800 13px system-ui"; c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText(txt, pos.doorX + 196, pos.doorY + 6);
+        }});
+      } else {
+        club().clientes = 0;
+      }
+      /* dois seguranças parados na porta, de terno */
+      O.push({ y: pos.doorY + 2, f: () => drawPerson(c, pos.doorX - 52, pos.doorY - 4, t, 0, LOOKS[0], "guard") });
+      O.push({ y: pos.doorY + 2, f: () => drawPerson(c, pos.doorX + 52, pos.doorY - 4, t, 1, LOOKS[1], "guard") });
+      O.push({ y: pos.doorY + 880, f: () => {
+        c.fillStyle = "#0c0812";
+        c.fillRect(pos.doorX - 150, pos.y + pos.d - 132, 300, 32);
+        c.strokeStyle = night ? "#ff4fa8" : "#e5ad42"; c.lineWidth = 3;
+        c.strokeRect(pos.doorX - 150, pos.y + pos.d - 132, 300, 32);
+        c.fillStyle = night ? "#ffe6f5" : "#f2c230";
+        c.font = "900 18px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText(club().nome, pos.doorX, pos.y + pos.d - 116);
+        c.fillStyle = "#f2c230"; c.font = "800 10px system-ui";
+        c.fillText("SEGURANÇA", pos.doorX - 52, pos.doorY - 86);
+        c.fillText("SEGURANÇA", pos.doorX + 52, pos.doorY - 86);
+      }});
     } catch(e) {}
   };
 
-  // Clique no garçom
+  function ensureDoor(){
+    try {
+      if (typeof L141_P === "undefined" || L141_P.some(p => p.k === "nitq19")) return;
+      const pos = getBoatePos();
+      L141_P.push({
+        k: "nitq19", n: "Boate · " + club().nome, ic: "🪩", b: [0, 4],
+        r: [0, 0, 0, 0], st: "l193club", h: 40, c: "#2a1d3d",
+        w: pos.w, d: pos.d, x: pos.x, y: pos.y, dx: pos.doorX, dy: pos.doorY, dist: "Quarteirão 19"
+      });
+    } catch(e) {}
+  }
+  ensureDoor();
+
+  try {
+    const _bld = l141Bld;
+    l141Bld = function(c, p, t, night, main){
+      if (p && p.st === "l193club") return;
+      return _bld.apply(this, arguments);
+    };
+  } catch(e) {}
+  try {
+    const _ent = l141Enter;
+    l141Enter = function(p){
+      if (p && p.k === "nitq19") {
+        l141Close();
+        const st = l141St();
+        st.x = Math.round(p.dx); st.y = Math.round(p.dy + 34); st.in = "nit";
+        try { A.homeGo("nit"); } catch(e) {}
+        try { check(); } catch(e) {}
+        try { R(1); } catch(e) {}
+        try { save(); } catch(e) {}
+        return;
+      }
+      return _ent.apply(this, arguments);
+    };
+  } catch(e) {}
+
   document.addEventListener("click", function(e) {
     if (!isNightNow()) return;
-    const pos = getBoatePos();
+    if (!L141 || !L141.on) return;
     const P = L141.pl;
     if (!P) return;
-    // Aproximação simples: se clicar perto do garçom e do player
+    if (e.target && e.target.closest && e.target.closest("#l193-gestao,#btn-gestao-boate,.l141-b,.l141-top,.l141-side")) return;
     if (Math.hypot(P.x - garcom.x, P.y - garcom.y) < 60) {
-      e.preventDefault();
       const menu = document.createElement("div");
       menu.style.cssText = "position:fixed;z-index:1000000;bottom:100px;left:50%;transform:translateX(-50%);background:#1a2230;color:#fff;padding:14px;border-radius:12px;text-align:center;box-shadow:0 6px 20px #000a;";
       menu.innerHTML = `<b>Garçom</b><br><small>O que deseja?</small><br>
@@ -33373,22 +33683,74 @@ BASQUETE
     }
   });
 
-  // Botão Gestão (mantido)
+  function closeGestao(){ const el = document.getElementById("l193-gestao"); if (el) el.remove(); }
+  function openGestao(){
+    closeGestao();
+    const o = club(), q = queueInfo();
+    const div = document.createElement("div");
+    div.id = "l193-gestao";
+    div.innerHTML = `<div class="l193-gbox"><div class="l193-gh"><b>🎛️ ${o.nome} · Q19</b><button type="button" class="l193-x" data-l193="fechar">✕</button></div>
+      <p>Fila agora: <b>${q.fila}</b> · ${q.noite ? "noite" : "dia"}</p>
+      <div class="l193-ga">
+        <button type="button" data-l193="ing" data-v="150">Ingresso barato</button>
+        <button type="button" data-l193="ing" data-v="500">Ingresso médio</button>
+        <button type="button" data-l193="ing" data-v="4500">Ingresso caro</button>
+        <button type="button" data-l193="est" data-v="5">Estrelas 5</button>
+        <button type="button" data-l193="est" data-v="1">Estrelas 1</button>
+        <button type="button" data-l193="food" data-v="0">Zerar comida</button>
+        <button type="button" data-l193="drink" data-v="0">Zerar bebida</button>
+        <button type="button" data-l193="food" data-v="2000">Abastecer comida</button>
+        <button type="button" data-l193="drink" data-v="2000">Abastecer bebida</button>
+      </div>
+      <small>A fila usa ingresso, estrelas e valores das boates, e a comida e a bebida da casa mais o estoque.</small></div>`;
+    document.body.appendChild(div);
+  }
+  document.addEventListener("click", function(e){
+    const t = e.target && e.target.closest && e.target.closest("[data-l193]");
+    if (!t) return;
+    const a = t.getAttribute("data-l193"), v = +t.getAttribute("data-v"), o = club();
+    if (a === "fechar") { closeGestao(); return; }
+    if (a === "abrir") { openGestao(); return; }
+    if (a === "ing") o.ingresso = Math.max(0, v);
+    if (a === "est") o.estrelas = Math.max(0, Math.min(5, v));
+    if (a === "food") o.estoqueComida = Math.max(0, v);
+    if (a === "drink") o.estoqueBebida = Math.max(0, v);
+    try { save(); } catch(err) {}
+    openGestao();
+  });
+
   setInterval(() => {
     let btn = document.getElementById("btn-gestao-boate");
-    if (isNearBoate() && isNightNow() && canManage()) {
+    const show = isNearBoate() && isNightNow();
+    if (show && L141 && L141.on) {
       if (!btn) {
         btn = document.createElement("button");
         btn.id = "btn-gestao-boate";
-        btn.textContent = "Gestão da Boate";
-        btn.style.cssText = "position:fixed;z-index:999999;bottom:70px;left:50%;transform:translateX(-50%);background:#e5ad42;color:#111;font-weight:800;padding:12px 20px;border:0;border-radius:10px;box-shadow:0 4px 12px #0008;";
-        btn.onclick = () => toast("Abra a gestão pelo painel (em breve mais opções)");
+        btn.type = "button";
+        btn.setAttribute("data-l193", "abrir");
+        btn.textContent = "Gestão da Boate · fila " + queueN();
         document.body.appendChild(btn);
-      }
+      } else btn.textContent = "Gestão da Boate · fila " + queueN();
     } else if (btn) btn.remove();
+    try { club().clientes = queueN(); } catch(e) {}
   }, 400);
 
-  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa todo o quarteirão. Muitos NPCs homens e mulheres dançando. Garçom andando devagar — clique nele para pedir comida, bebida ou cigarro. Fila só à noite."]); } catch(e) {}
+  try {
+    const st = document.createElement("style");
+    st.textContent = `
+#btn-gestao-boate{position:fixed;z-index:999999;bottom:132px;left:50%;transform:translateX(-50%);background:#e5ad42;color:#111;font-weight:800;padding:12px 18px;border:0;border-radius:10px;box-shadow:0 4px 12px #0008;max-width:min(92vw,420px)}
+#l193-gestao{position:fixed;inset:0;z-index:1000000;background:#0b1020ee;display:flex;align-items:center;justify-content:center;padding:16px}
+.l193-gbox{background:#1a2230;color:#fff;padding:16px;border-radius:16px;max-width:520px;width:100%;font-family:system-ui}
+.l193-gh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.l193-x{border:0;background:#ffffff18;color:#fff;border-radius:8px;padding:6px 10px}
+.l193-ga{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.l193-ga button{border:0;border-radius:8px;padding:8px 10px;font-weight:700;background:#2a3a55;color:#fff}
+@media (min-width:1200px){#btn-gestao-boate{bottom:28px;left:auto;right:28px;transform:none}.l193-gbox{max-width:640px}}
+`;
+    document.head.appendChild(st);
+  } catch(e) {}
+
+  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa todo o quarteirão. NPCs com corpo dançando, dois seguranças de terno na porta, garçom devagar dentro da casa e fila à noite conforme ingresso, valores e estoque de comida e bebida."]); } catch(e) {}
 })();
 
 </script>
