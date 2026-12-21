@@ -33749,20 +33749,31 @@ BASQUETE
     if (oldHook) oldHook(c, O, vis, t);
     if (!P.ronda) return;
     try {
-      // Carro policial
+      // Carro policial (mesma mecânica do carro pessoal)
       if (P.carroPolicial && P.carroPolicial.ativo) {
         const cp = P.carroPolicial;
-        if (vis(cp.x-30, cp.y-20, 60, 40)) {
+        if (vis(cp.x-40, cp.y-30, 80, 50)) {
           O.push({ y: cp.y, f: () => {
-            c.fillStyle = "#1a3a6a";
-            c.fillRect(cp.x-22, cp.y-12, 44, 24);
+            // Usa o desenho de carro existente
+            try { l141Car(c, {x:cp.x, y:cp.y, hz:true, dir:1, c:"#1a3a6a"}, false); } catch(e) {
+              c.fillStyle = "#1a3a6a";
+              c.fillRect(cp.x-28, cp.y-14, 56, 28);
+            }
             c.fillStyle = "#fff";
-            c.fillRect(cp.x-14, cp.y-6, 28, 10);
-            c.fillStyle = "#ff0";
-            c.font = "bold 10px system-ui";
+            c.font = "bold 11px system-ui";
             c.textAlign = "center";
-            c.fillText("POLÍCIA", cp.x, cp.y-18);
+            c.fillText("POLÍCIA", cp.x, cp.y - 22);
+            // Indicador de entrar
+            if (L141.pl && Math.hypot(L141.pl.x - cp.x, L141.pl.y - cp.y) < 55) {
+              c.fillStyle = "#e5ad42";
+              c.font = "bold 12px system-ui";
+              c.fillText("[E] Entrar", cp.x, cp.y + 28);
+            }
           }});
+        }
+        // Entrar no carro com E
+        if (L141.pl && Math.hypot(L141.pl.x - cp.x, L141.pl.y - cp.y) < 55 && !P.dirigindo) {
+          // Será tratado no keydown
         }
       }
       // Carro de bandido
@@ -33833,7 +33844,32 @@ BASQUETE
     } catch(e) {}
   };
 
-  try { L81_LOG.unshift(["Lote 191","21/12/2026","Profissão Policial no Mapa 2D", "Com diploma de policial: Iniciar/Finalizar Ronda na Delegacia. Uniforme, carro de bandido aleatório, prisão na marcação, recompensa sem aumentar procurado. Bandidos no minimapa."]); } catch(e) {}
+  
+  // Entrar/sair do carro policial com E
+  document.addEventListener("keydown", function(e) {
+    if (e.key.toLowerCase() !== "e" || !P.ronda || !P.carroPolicial) return;
+    const cp = P.carroPolicial;
+    if (!L141.pl) return;
+    const near = Math.hypot(L141.pl.x - cp.x, L141.pl.y - cp.y) < 55;
+    if (near && !P.dirigindo) {
+      e.preventDefault();
+      P.dirigindo = true;
+      // Usa o sistema de dirigir existente se possível
+      try {
+        if (typeof l144Take === "function") {
+          // Simula entrar
+          L141.pl.x = cp.x;
+          L141.pl.y = cp.y;
+        }
+      } catch(err) {}
+      toast("🚔 Entrou no carro policial. Use WASD para dirigir.");
+    } else if (P.dirigindo) {
+      e.preventDefault();
+      P.dirigindo = false;
+      toast("🚔 Saiu do carro policial.");
+    }
+  });
+try { L81_LOG.unshift(["Lote 191","21/12/2026","Profissão Policial no Mapa 2D", "Com diploma de policial: Iniciar/Finalizar Ronda na Delegacia. Uniforme, carro de bandido aleatório, prisão na marcação, recompensa sem aumentar procurado. Bandidos no minimapa."]); } catch(e) {}
 })();
 
 /* Aumenta ainda mais o fluxo de NPCs nas calçadas */
