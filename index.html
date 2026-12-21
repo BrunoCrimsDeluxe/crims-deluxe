@@ -33212,5 +33212,166 @@ BASQUETE
 - Gestão, estádio, técnico, treino e campeonato permanecem.`]);}catch(e){}
 })();
 
+
+/* ===== Lote 190 · Boate no Quarteirão 19 ===== */
+(function(){
+  // Estado da boate especial
+  if (!S.boate19) S.boate19 = {
+    nome: "Ekron Night",
+    ingresso: 500,
+    estoqueComida: 1000,
+    estoqueBebida: 1000,
+    capacidade: 80,
+    estrelas: 3,
+    diversao: 65,
+    clientes: 0
+  };
+  const B = S.boate19;
+
+  function isNightNow() {
+    try { return typeof isNight === "function" && isNight(); } catch(e) { return true; }
+  }
+
+  function canManage() {
+    try { return (S.oc && S.oc.length >= 10); } catch(e) { return false; }
+  }
+
+  function getBoatePos() {
+    try {
+      const d = L141_D.find(q => q[2] === "Quarteirão 19");
+      if (d) {
+        const ox = l141O(d[0]), oy = l141O(d[1]);
+        return { x: ox + 280, y: oy + 200, w: 220, d: 140 };
+      }
+    } catch(e) {}
+    return { x: 600, y: 500, w: 220, d: 140 };
+  }
+
+  function isNearBoate() {
+    try {
+      const pos = getBoatePos();
+      const P = L141.pl;
+      return P && Math.hypot(P.x - (pos.x + pos.w/2), P.y - (pos.y + pos.d/2)) < 140;
+    } catch(e) { return false; }
+  }
+
+  // Desenho da boate
+  const oldHook = L141.hookO;
+  L141.hookO = function(c, O, vis, t) {
+    if (oldHook) oldHook(c, O, vis, t);
+    try {
+      const pos = getBoatePos();
+      if (!vis(pos.x - 20, pos.y - 20, pos.w + 40, pos.d + 40)) return;
+      O.push({
+        y: pos.y + pos.d,
+        f: () => {
+          const night = isNightNow();
+          // Prédio da boate
+          c.fillStyle = night ? "#1a1030" : "#2a2040";
+          c.fillRect(pos.x, pos.y, pos.w, pos.d);
+          c.strokeStyle = "#e5ad42";
+          c.lineWidth = 4;
+          c.strokeRect(pos.x, pos.y, pos.w, pos.d);
+          // Letreiro
+          c.fillStyle = night ? "#ff3d9a" : "#e5ad42";
+          c.font = "bold 18px system-ui";
+          c.textAlign = "center";
+          c.fillText(B.nome, pos.x + pos.w/2, pos.y + 28);
+          c.font = "bold 12px system-ui";
+          c.fillText("★".repeat(B.estrelas) + "☆".repeat(5 - B.estrelas), pos.x + pos.w/2, pos.y + 48);
+          // Porta
+          c.fillStyle = "#111";
+          c.fillRect(pos.x + pos.w/2 - 18, pos.y + pos.d - 36, 36, 36);
+          // Seguranças
+          c.fillStyle = "#333";
+          c.fillRect(pos.x + pos.w/2 - 50, pos.y + pos.d - 20, 14, 28);
+          c.fillRect(pos.x + pos.w/2 + 36, pos.y + pos.d - 20, 14, 28);
+          if (night) {
+            // Luzes
+            c.fillStyle = "#ff3d9a88";
+            c.beginPath(); c.arc(pos.x + 40, pos.y + 70, 8, 0, 7); c.fill();
+            c.fillStyle = "#3d9aff88";
+            c.beginPath(); c.arc(pos.x + pos.w - 40, pos.y + 70, 8, 0, 7); c.fill();
+          }
+        }
+      });
+    } catch(e) {}
+  };
+
+  // Botão Gestão
+  setInterval(() => {
+    let btn = document.getElementById("btn-gestao-boate");
+    if (isNearBoate() && isNightNow() && canManage()) {
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.id = "btn-gestao-boate";
+        btn.textContent = "Gestão da Boate";
+        btn.style.cssText = "position:fixed;z-index:999999;bottom:70px;left:50%;transform:translateX(-50%);background:#e5ad42;color:#111;font-weight:800;padding:12px 20px;border:0;border-radius:10px;box-shadow:0 4px 12px #0008;";
+        btn.onclick = openGestao;
+        document.body.appendChild(btn);
+      }
+    } else if (btn) btn.remove();
+  }, 400);
+
+  function openGestao() {
+    const div = document.createElement("div");
+    div.style.cssText = "position:fixed;inset:0;z-index:1000000;background:#0b1020ee;display:flex;align-items:center;justify-content:center;padding:20px;";
+    div.innerHTML = `
+      <div style="background:#1a2230;color:#fff;padding:20px;border-radius:16px;max-width:420px;width:100%;font-family:system-ui">
+        <h2 style="margin:0 0 12px">🎛️ Gestão · ${B.nome}</h2>
+        <p>⭐ Reputação: ${B.estrelas}/5 &nbsp; 🎉 Diversão: ${B.diversao}%</p>
+        <p>📦 Comida: ${B.estoqueComida.toLocaleString()} &nbsp; 🥤 Bebida: ${B.estoqueBebida.toLocaleString()}</p>
+        <p>👥 Capacidade: ${B.capacidade} &nbsp; 🎟️ Ingresso: R$ ${B.ingresso}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+          <button onclick="window.boateBuy('comida',10)">+10 Comida</button>
+          <button onclick="window.boateBuy('comida',100)">+100 Comida</button>
+          <button onclick="window.boateBuy('comida',999999)">Max Comida</button>
+          <button onclick="window.boateBuy('bebida',10)">+10 Bebida</button>
+          <button onclick="window.boateBuy('bebida',100)">+100 Bebida</button>
+          <button onclick="window.boateBuy('bebida',999999)">Max Bebida</button>
+        </div>
+        <button onclick="this.parentElement.parentElement.remove()" style="margin-top:12px;background:#e5ad42;color:#111;font-weight:700;padding:8px 16px;border:0;border-radius:8px">Fechar</button>
+      </div>`;
+    document.body.appendChild(div);
+  }
+
+  window.boateBuy = function(tipo, qtd) {
+    const max = 5000000;
+    if (tipo === "comida") B.estoqueComida = Math.min(max, B.estoqueComida + qtd);
+    else B.estoqueBebida = Math.min(max, B.estoqueBebida + qtd);
+    toast("Estoque atualizado");
+    save();
+  };
+
+  // Simulação leve de clientes e reputação
+  setInterval(() => {
+    if (!isNightNow()) { B.clientes = 0; return; }
+    if (B.estoqueComida < 10 || B.estoqueBebida < 10) {
+      B.clientes = Math.max(0, B.clientes - 5);
+      if (Math.random() < 0.1 && B.estrelas > 0) B.estrelas--;
+      return;
+    }
+    const base = [5, 12, 25, 45, 70, 100][B.estrelas] || 20;
+    B.clientes = Math.min(B.capacidade, base + Math.floor(Math.random() * 10));
+    const consumo = Math.max(1, Math.floor(B.clientes / 8));
+    B.estoqueComida = Math.max(1, B.estoqueComida - consumo);
+    B.estoqueBebida = Math.max(1, B.estoqueBebida - consumo);
+    // Diversão
+    B.diversao = Math.max(0, Math.min(100, B.diversao + (Math.random() * 6 - 2)));
+    if (B.diversao <= 10 && B.estrelas > 0 && Math.random() < 0.05) B.estrelas--;
+    if (B.diversao >= 70 && B.estrelas < 5 && Math.random() < 0.05) B.estrelas++;
+    // Ingresso conforme estrelas
+    if (B.estrelas <= 2) B.ingresso = 10 + Math.floor(Math.random() * 990);
+    else if (B.estrelas === 3) B.ingresso = 3000 + Math.floor(Math.random() * 2000);
+    else B.ingresso = 5000 + Math.floor(Math.random() * 5000);
+    // Renda
+    if (B.clientes > 0) {
+      S.money += Math.round(B.clientes * B.ingresso * 0.15);
+    }
+    try { save(); } catch(e) {}
+  }, 8000);
+
+  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate no Quarteirão 19", "Boate aberta à noite com seguranças, gestão (se tiver 10 boates), estoque, reputação por estrelas e medidor de diversão."]); } catch(e) {}
+})();
 </script>
 </body></html>
