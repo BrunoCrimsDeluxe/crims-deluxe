@@ -33714,8 +33714,11 @@ BASQUETE
     P.ronda = true;
     P.roupaAnterior = L141.pl ? L141.pl.outfit : null;
     if (L141.pl) L141.pl.outfit = "policial";
-    toast("👮 Ronda iniciada. Uniforme policial equipado.");
-    log("👮 Iniciou ronda policial.");
+    // Carro policial aparece fora da Delegacia
+    const delPos = getDelegaciaPos();
+    P.carroPolicial = { x: delPos.x + 70, y: delPos.y + 10, ativo: true };
+    toast("👮 Ronda iniciada. Carro policial disponível fora da Delegacia.");
+    log("👮 Iniciou ronda policial. Carro policial spawnado.");
     save();
   }
 
@@ -33733,7 +33736,7 @@ BASQUETE
   // Spawn de carro de bandido a cada ~2 minutos enquanto em ronda
   setInterval(() => {
     if (!P.ronda || P.bandidoCarro) return;
-    if (Math.random() < 0.15) { // chance a cada intervalo
+    if (Math.random() < 0.35) { // chance a cada intervalo
       const pos = getDelegaciaPos();
       P.bandidoCarro = { x: pos.x + 200 + Math.random()*100, y: pos.y - 100, vx: -1.2, vy: 0 };
       toast("🚔 Carro de bandido avistado! Persiga.");
@@ -33746,6 +33749,22 @@ BASQUETE
     if (oldHook) oldHook(c, O, vis, t);
     if (!P.ronda) return;
     try {
+      // Carro policial
+      if (P.carroPolicial && P.carroPolicial.ativo) {
+        const cp = P.carroPolicial;
+        if (vis(cp.x-30, cp.y-20, 60, 40)) {
+          O.push({ y: cp.y, f: () => {
+            c.fillStyle = "#1a3a6a";
+            c.fillRect(cp.x-22, cp.y-12, 44, 24);
+            c.fillStyle = "#fff";
+            c.fillRect(cp.x-14, cp.y-6, 28, 10);
+            c.fillStyle = "#ff0";
+            c.font = "bold 10px system-ui";
+            c.textAlign = "center";
+            c.fillText("POLÍCIA", cp.x, cp.y-18);
+          }});
+        }
+      }
       // Carro de bandido
       if (P.bandidoCarro) {
         const b = P.bandidoCarro;
