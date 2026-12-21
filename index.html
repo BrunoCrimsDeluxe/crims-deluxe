@@ -33060,21 +33060,6 @@ try{window.l190BbClose=l190BbClose;window.l190BbPauseToggle=l190BbPauseToggle;wi
     {id:"elite", n:"Caça a Elite", preco:8000, recompensa:25000, desc:"Enfrente um inimigo mais forte."}
   ];
 
-  // Adiciona opção de comprar missão na casa (se a função de casa existir)
-  if (typeof VW !== "undefined" && VW.casa) {
-    const oldCasa = VW.casa;
-    VW.casa = function() {
-      let h = oldCasa.apply(this, arguments);
-      try {
-        const missoesHtml = `<div class="card"><h2>🎯 Missões Hero Combat</h2><p class="rpg-hint">Compre missões para ganhar recompensas maiores.</p>` +
-          HC_MISSOES.map(m => `<div class="row"><b>${m.n}</b><small>${m.desc}</small>${B("Comprar · "+M(m.preco),"hcMissao",m.id,"y",S.money<m.preco)}</div>`).join("") +
-          `</div>`;
-        h = h.replace("</div>", missoesHtml + "</div>");
-      } catch(e) {}
-      return h;
-    };
-  }
-
   A.hcMissao = function(id) {
     const m = HC_MISSOES.find(x => x.id === id);
     if (!m) return;
