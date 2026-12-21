@@ -25636,6 +25636,9 @@ HC_VIEW.casa=()=>{const s=hcS(),h=hcH(),ci=s.city,C=HC_CITIES[ci],own=hcCasaTem(
  return `<div class="hc-pan hc-casa"><div class="hc-casaimg own"><span>🛏️</span><em>SUA CASA</em></div><h2>Sua casa em ${C.n}</h2>
   <div class="hc-bars"><div>🍗 Fome <i><em style="width:${h.fome}%"></em></i><b>${Math.round(h.fome)}</b></div><div>💧 Sede <i class="w"><em style="width:${h.sede}%"></em></i><b>${Math.round(h.sede)}</b></div></div>
   <button class="hc-b hc-go hc-sleep" data-h="casadorme" ${rem>0?"disabled":""}>😴 Dormir${rem>0?` · espere ${Math.ceil(rem/1000)} s`:" · recupera 100% e passa 1 dia"}</button>
+  <div style="margin-top:12px;text-align:left;padding:0 8px"><b>🎯 Missões</b>
+  <div id="hc-missoes-list"></div>
+  </div>
   <p class="hc-hint">Dormir recupera fome e sede do herói, recupera 100% do seu personagem (vida, energia, fome, sede, estamina) e o jogo avança 1 dia, com a renda do resto do dia. Pode dormir a cada 1 minuto.</p>
   ${lista.length>1?`<p class="hc-mini">Suas casas: ${lista.map(x=>x.ic+" "+x.n).join(" · ")}</p>`:""}</div>`};
 HC_INIT.casa=()=>{const s=hcS(),rem=(s.slp||0)+HC_SLP_MS-Date.now();clearTimeout(HC.slpT);if(rem>0&&hcCasaTem(s.city)){const tick=()=>{if(!HC.el||HC.scr!=="casa")return;const b=HC.el.querySelector(".hc-sleep"),r=(s.slp||0)+HC_SLP_MS-Date.now();if(!b)return;if(r<=0){hcRender();return}b.textContent=`😴 Dormir · espere ${Math.ceil(r/1000)} s`;HC.slpT=setTimeout(tick,1000)};HC.slpT=setTimeout(tick,1000)}};
@@ -32410,6 +32413,35 @@ BASQUETE (LAZER)
   } catch(e) {}
 
   try { L81_LOG.unshift(["Lote 189","21/12/2026","Hero Combat melhorado", "Missões compráveis na casa. Visuais de cidade/floresta mais atmosféricos. Animações de combate mais suaves. Personagens e NPCs com melhor sensação de realismo (leve)."]); } catch(e) {}
+})();
+
+(function(){
+  window.HC_MISSOES = [
+    {id:"patrulha", n:"Patrulha na Cidade", preco:25, desc:"Elimine inimigos na cidade."},
+    {id:"floresta", n:"Limpeza da Floresta", preco:40, desc:"Derrote ameaças na floresta."},
+    {id:"elite", n:"Caça a Elite", preco:80, desc:"Enfrente um inimigo forte."}
+  ];
+  HC_ACT.hcmissao = function(id) {
+    const m = HC_MISSOES.find(x => x.id === id);
+    if (!m) return;
+    const s = hcS();
+    if (s.ouro < m.preco) return hcToast("Ouro insuficiente.");
+    s.ouro -= m.preco;
+    hcSaveSoon();
+    hcToast("Missão comprada: " + m.n);
+  };
+  const oldInit = HC_INIT.casa;
+  HC_INIT.casa = function() {
+    if (oldInit) oldInit();
+    setTimeout(() => {
+      const list = document.getElementById("hc-missoes-list");
+      if (!list) return;
+      list.innerHTML = HC_MISSOES.map(m => 
+        `<div style="margin:6px 0;padding:8px;background:#1a2230;border-radius:8px"><b>${m.n}</b><br><small>${m.desc}</small><br>
+         <button class="hc-b" onclick="HC_ACT.hcmissao('${m.id}')" style="margin-top:4px">Comprar · 🪙 ${m.preco}</button></div>`
+      ).join("");
+    }, 50);
+  };
 })();
 </script>
 </body></html>
