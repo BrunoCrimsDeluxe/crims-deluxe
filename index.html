@@ -34619,5 +34619,54 @@ L141.hookOpen=function(el){
 };
 try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 196"))L81_LOG.unshift(["Lote 196","21/12/2026","Cigarro no Q e basquete", "No mapa 2D, Q fora do veículo acende o cigarro e Q de novo apaga. Esse cigarro não tira vida e não dá respeito. No basquete, a quadra e os jogadores ficaram mais realistas, a cesta rebate no aro quando erra, e a barra de espaço é o arremesso."]);}catch(e){}
 })();
+
+/* ===== Mapa 2.5D apenas na versão PC ===== */
+(function(){
+  function isPC() {
+    return document.body.classList.contains("pc") || window.innerWidth >= 1100;
+  }
+
+  // Hook visual 2.5D só no PC
+  const oldHook = L141.hookO;
+  L141.hookO = function(c, O, vis, t) {
+    if (oldHook) oldHook(c, O, vis, t);
+    if (!isPC()) return; // celular continua 2D puro
+
+    try {
+      // Desenha "altura" nos prédios principais (efeito 2.5D)
+      if (L141_P && Array.isArray(L141_P)) {
+        for (const p of L141_P) {
+          if (!p || !vis(p.x - 10, p.y - 40, (p.w||80)+20, (p.d||60)+50)) continue;
+          O.push({
+            y: p.y - 10,
+            f: () => {
+              const h = Math.min(36, (p.h || 40) * 0.45);
+              // face superior (telhado)
+              c.fillStyle = "#5a6a7a";
+              c.beginPath();
+              c.moveTo(p.x, p.y);
+              c.lineTo(p.x + (p.w||80), p.y);
+              c.lineTo(p.x + (p.w||80) + 12, p.y - h);
+              c.lineTo(p.x + 12, p.y - h);
+              c.closePath();
+              c.fill();
+              // face lateral
+              c.fillStyle = "#3a4a5a";
+              c.beginPath();
+              c.moveTo(p.x + (p.w||80), p.y);
+              c.lineTo(p.x + (p.w||80) + 12, p.y - h);
+              c.lineTo(p.x + (p.w||80) + 12, p.y + (p.d||50) - h);
+              c.lineTo(p.x + (p.w||80), p.y + (p.d||50));
+              c.closePath();
+              c.fill();
+            }
+          });
+        }
+      }
+    } catch(e) {}
+  };
+
+  try { L81_LOG.unshift(["Lote 192","21/12/2026","Mapa 2.5D só no PC", "Versão PC ganha efeito 2.5D (prédios com altura e profundidade). Versão celular continua 100% 2D."]); } catch(e) {}
+})();
 </script>
 </body></html>
