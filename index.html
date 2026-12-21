@@ -31189,27 +31189,6 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
   try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco: para ao se afastar", "Imagem do palco + cadeira na Praça de Lazer. Botão Fazer Show. Ao se afastar, para de tocar e de receber dinheiro/respeito."]); } catch(e) {}
 })();
 
-/* ===== Botão Atualizar (some ao clicar) ===== */
-(function(){
-  function addUpdateButton() {
-    if (document.getElementById("btn-atualizar")) return;
-    const btn = document.createElement("button");
-    btn.id = "btn-atualizar";
-    btn.textContent = "🔄 Atualizar";
-    btn.style.cssText = "position:fixed;top:12px;right:12px;z-index:999999;background:#e5ad42;color:#111;font-weight:800;font-size:14px;padding:8px 14px;border:0;border-radius:8px;box-shadow:0 3px 10px #0006;cursor:pointer;";
-    btn.onclick = function() {
-      btn.remove();
-      try { localStorage.setItem("hexen_updated", Date.now()); } catch(e) {}
-      location.reload(true);
-    };
-    document.body.appendChild(btn);
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", addUpdateButton);
-  } else {
-    addUpdateButton();
-  }
-})();
 
 /* ===== Melhoria Hero Combat: mecânica mais fluida (leve) ===== */
 (function(){
