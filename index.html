@@ -31096,12 +31096,12 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
 
   function getPos() {
     try {
-      const d = L141_D.find(q => q[2] === "Praça de Lazer");
-      if (d) {
-        const ox = l141O(d[0]), oy = l141O(d[1]);
-        return { x: ox + 180, y: oy + 220 };
+      // Usa a posição atual do personagem
+      if (L141 && L141.pl && isFinite(L141.pl.x) && isFinite(L141.pl.y)) {
+        return { x: L141.pl.x, y: L141.pl.y };
       }
     } catch(e) {}
+    // Fallback
     return { x: 300, y: 400 };
   }
 
