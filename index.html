@@ -31646,7 +31646,7 @@ try{
 .l190-bb-tabs button.on{background:#e5ad42;color:#1a1206}
 .l190-bb-body{overflow:auto;padding:12px}
 .l190-bb-court{width:100%;max-width:920px;margin:0 auto;display:block;background:#1b3a28;border-radius:14px;touch-action:none}
-.l190-bb-ov.l191-live{padding:0;background:#070b10}
+.l190-bb-ov.l191-live{padding:0;background:linear-gradient(180deg,#8B5A2B 0%,#6B4226 40%,#5A341C 100%)}
 .l190-bb-ov.l191-live .l190-bb-box{display:block;width:100%;max-width:none;height:100%}
 .l190-bb-ov.l191-live .l190-bb-hd,.l190-bb-ov.l191-live .l190-bb-tabs{display:none}
 .l190-bb-ov.l191-live .l190-bb-body{padding:0;overflow:hidden;height:100%;width:100%}
@@ -32118,19 +32118,22 @@ function l190BbHaltLive(){
  }
 }
 function l190BbClose(){
- try{l190BbHaltLive()}catch(e){console.error(e)}
+ try{l190BbHaltLive()}catch(e){console.error("halt",e)}
  try{
-  const ov=L190_BB.ov||document.querySelector(".l190-bb-ov");
-  if(ov)ov.remove();
+  document.querySelectorAll(".l190-bb-ov").forEach(ov=>ov.remove());
  }catch(e){}
  L190_BB.ov=null;
  L190_BB.g=null;
+ L190_BB.raf=0;
  try{document.body.classList.remove("l192-bb-lock")}catch(e){}
- try{R(1)}catch(e){
-  console.error("Erro ao voltar do basquete:",e);
-  try{location.hash="";}catch(_){}
-  try{if(typeof go==="function")go("home")}catch(_){}
- }
+ try{document.body.style.overflow=""}catch(e){}
+ setTimeout(()=>{
+  try{R(1)}catch(e){
+   console.error("R(1) failed",e);
+   try{if(typeof go==="function")go("home")}catch(_){}
+   try{location.reload()}catch(_){}
+  }
+ },50);
 }
 function l190BbClick(e){
  const b=e.target.closest("[data-l190]");if(!b)return;e.preventDefault();e.stopPropagation();
