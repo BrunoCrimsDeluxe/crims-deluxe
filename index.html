@@ -30920,56 +30920,58 @@ window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())
  setTimeout(function(){tryR();if(vok())window.CD3_BOOTED=true;else fail()},2500);
 })();
 
-/* ===== Lote 187 · Mapa 2D: Palco na Praça de Lazer ===== */
+
+/* ===== Lote 187 · Mapa 2D: Palco na Praça de Lazer (corrigido) ===== */
 (function(){
   const STAGE = (() => {
     const n = (typeof L141_P !== "undefined") && L141_P.find(p => p.k === "nit");
-    if (!n) return {x: 400, y: 300, w: 120, d: 70};
-    return {x: n.dx + 175 + 140, y: n.dy + 40, w: 110, d: 60};
+    if (!n) return {x: 420, y: 320, w: 130, d: 70};
+    return {x: n.dx + 175 + 160, y: n.dy + 50, w: 120, d: 65};
   })();
 
   let playing = false;
-  let timer = 0;
   let interval = null;
 
   function isNear() {
     if (typeof L141 === "undefined" || !L141.pl) return false;
     const P = L141.pl;
-    return Math.hypot(P.x - STAGE.x, P.y - (STAGE.y + 20)) < 90;
+    return Math.hypot(P.x - STAGE.x, P.y - STAGE.y) < 100;
   }
 
   function drawStage(c, night) {
-    const x = STAGE.x - STAGE.w/2, y = STAGE.y - STAGE.d;
-    c.fillStyle = "#1a1420";
+    const x = STAGE.x - STAGE.w/2, y = STAGE.y - STAGE.d/2;
+    // shadow
+    c.fillStyle = "#00000050";
+    c.fillRect(x+8, STAGE.y+4, STAGE.w, 12);
+    // platform
+    c.fillStyle = "#1c1525";
     c.fillRect(x, y, STAGE.w, STAGE.d);
     c.strokeStyle = "#e5ad42";
-    c.lineWidth = 3;
+    c.lineWidth = 4;
     c.strokeRect(x, y, STAGE.w, STAGE.d);
-    // stage floor
-    c.fillStyle = "#2a2030";
-    c.fillRect(x+4, y+4, STAGE.w-8, STAGE.d-8);
-    // microphone / guitar icon
+    // floor highlight
+    c.fillStyle = "#2d2038";
+    c.fillRect(x+6, y+6, STAGE.w-12, STAGE.d-12);
+    // guitar
     c.fillStyle = night ? "#ffd34d" : "#e5ad42";
-    c.font = "bold 22px system-ui";
+    c.font = "bold 28px system-ui";
     c.textAlign = "center";
-    c.fillText("🎸", STAGE.x, y + 28);
-    c.font = "700 11px system-ui";
-    c.fillText("PALCO", STAGE.x, y + 46);
+    c.fillText("🎸", STAGE.x, y + 32);
+    c.font = "800 13px system-ui";
+    c.fillText("PALCO", STAGE.x, y + 52);
   }
 
   function startShow() {
     if (playing) return;
     playing = true;
-    timer = 0;
     if (typeof l141Msg === "function") l141Msg("🎸 Você sentou no palco e começou a tocar violão...", 2500);
     if (typeof log === "function") log("🎸 Começou a fazer show no palco da Praça de Lazer.");
     if (interval) clearInterval(interval);
     interval = setInterval(() => {
       if (!playing) { clearInterval(interval); return; }
-      timer += 10;
       S.money = (S.money || 0) + 1000;
-      S.hu = 100; // fome
-      S.th = 100; // sede
+      S.hu = 100;
+      S.th = 100;
       S.res = (S.res || 0) + 10;
       if (typeof l141Msg === "function") l141Msg("🎸 +R$ 1.000 · Fome e sede restauradas · +10 Respeito", 1800);
       if (typeof log === "function") log("🎸 Show: +R$ 1.000, fome/sede restauradas, +10 respeito.");
@@ -30985,25 +30987,25 @@ window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())
     if (typeof l141Msg === "function") l141Msg("🎸 Você parou de tocar.", 1500);
   }
 
-  // Hook drawing
-  if (typeof L141 !== "undefined" && L141.hookO) {
+  // Proper hook using O.push so it renders in the correct order
+  if (typeof L141 !== "undefined") {
     const oldHook = L141.hookO;
     L141.hookO = function(c, O, vis, t) {
       if (oldHook) oldHook(c, O, vis, t);
-      drawStage(c, typeof l143Night === "function" && l143Night());
+      const night = typeof l143Night === "function" && l143Night();
+      O.push({ y: STAGE.y, f: () => drawStage(c, night) });
     };
   }
 
-  // Interaction: when near, show button or use E
+  // Interaction
   document.addEventListener("keydown", function(e) {
     if (e.key.toLowerCase() !== "e") return;
     if (!isNear()) return;
     e.preventDefault();
-    if (playing) stopShow();
-    else startShow();
+    if (playing) stopShow(); else startShow();
   });
 
-  // Also add a floating button when near
+  // Floating button
   setInterval(() => {
     let btn = document.getElementById("hexen-show-btn");
     if (isNear() && !playing) {
@@ -31011,14 +31013,12 @@ window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())
         btn = document.createElement("button");
         btn.id = "hexen-show-btn";
         btn.textContent = "🎸 FAZER SHOW";
-        btn.style.cssText = "position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:9999;background:#e5ad42;color:#111;font-weight:700;padding:10px 16px;border:0;border-radius:8px;box-shadow:0 4px 12px #0006;";
+        btn.style.cssText = "position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:99999;background:#e5ad42;color:#111;font-weight:800;padding:12px 18px;border:0;border-radius:10px;box-shadow:0 4px 14px #0008;font-size:15px;";
         btn.onclick = () => { startShow(); btn.remove(); };
         document.body.appendChild(btn);
       }
-    } else if (btn) {
-      btn.remove();
-    }
-  }, 500);
+    } else if (btn) btn.remove();
+  }, 400);
 
   try {
     if (typeof L81_LOG !== "undefined") L81_LOG.unshift(["Lote 187","21/12/2026","Mapa 2D: palco na Praça de Lazer",`PRAÇA DE LAZER
