@@ -31054,12 +31054,12 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
 
 
 
-/* ===== Lote 187 · Palco como imagem + botão Fazer Show (não é prédio) ===== */
+
+/* ===== Lote 187 · Palco imagem + para ao se afastar ===== */
 (function(){
   let playing = false;
   let interval = null;
 
-  // Posição fixa na Praça de Lazer (aproximada, ao lado de onde ficam lanches)
   function getPos() {
     try {
       const d = L141_D.find(q => q[2] === "Praça de Lazer");
@@ -31079,17 +31079,28 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     } catch(e) { return false; }
   }
 
+  function stopShow() {
+    if (!playing) return;
+    playing = false;
+    if (interval) clearInterval(interval);
+    interval = null;
+    try { l141Msg("🎸 Você se afastou e parou de tocar.", 1400); } catch(e) {}
+    try { log("🎸 Parou de tocar ao se afastar do palco."); } catch(e) {}
+  }
+
   function startShow() {
     if (playing) return;
     playing = true;
     try {
       if (L141.pl) L141.pl.dir = "d";
-      l141Msg("🎸 Você sentou na cadeira e começou a tocar violão.", 2000);
-      log("🎸 Começou a tocar violão.");
+      l141Msg("🎸 Sentou na cadeira e começou a tocar violão.", 2000);
+      log("🎸 Começou a tocar violão no palco.");
     } catch(e) {}
     if (interval) clearInterval(interval);
     interval = setInterval(() => {
       if (!playing) { clearInterval(interval); return; }
+      // se afastou, para
+      if (!isNear()) { stopShow(); return; }
       try {
         S.money += 1000;
         S.res = (S.res || 0) + 10;
@@ -31100,14 +31111,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     }, 10000);
   }
 
-  function stopShow() {
-    playing = false;
-    if (interval) clearInterval(interval);
-    interval = null;
-    try { l141Msg("🎸 Parou de tocar.", 1200); } catch(e) {}
-  }
-
-  // Desenha apenas a imagem do palco + cadeira (não é prédio)
+  // Desenho da imagem do palco + cadeira
   const oldHook = L141.hookO;
   L141.hookO = function(c, O, vis, t) {
     if (oldHook) oldHook(c, O, vis, t);
@@ -31117,7 +31121,6 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
         O.push({
           y: pos.y,
           f: () => {
-            // imagem simples do palco de madeira
             c.fillStyle = "#6b4226";
             c.fillRect(pos.x - 55, pos.y - 30, 110, 50);
             c.strokeStyle = "#3e2414";
@@ -31143,7 +31146,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     } catch(e) {}
   };
 
-  // Botão Fazer Show
+  // Botão
   setInterval(() => {
     let btn = document.getElementById("btn-fazer-show");
     if (isNear() && !playing) {
@@ -31156,7 +31159,9 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
         document.body.appendChild(btn);
       }
     } else if (btn) btn.remove();
-  }, 280);
+    // se estiver tocando e se afastar, para
+    if (playing && !isNear()) stopShow();
+  }, 250);
 
   document.addEventListener("keydown", e => {
     if (e.key.toLowerCase() === "e" && isNear()) {
@@ -31165,7 +31170,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     }
   });
 
-  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco como imagem", "Palco não é mais prédio. Apenas imagem de madeira + cadeira na Praça de Lazer. Botão Fazer Show. Personagem vira de frente e toca. A cada 10s +1000 e +10 respeito."]); } catch(e) {}
+  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco: para ao se afastar", "Imagem do palco + cadeira na Praça de Lazer. Botão Fazer Show. Ao se afastar, para de tocar e de receber dinheiro/respeito."]); } catch(e) {}
 })();
 </script>
 </body></html>
