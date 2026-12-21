@@ -33270,14 +33270,9 @@ BASQUETE
       O.push({
         y: pos.y + pos.d,
         f: () => {
-          // Prédio ocupando quase todo o quarteirão (chão mais claro para personagens aparecerem)
-          c.fillStyle = night ? "#2a1a3a" : "#3a2a4a";
+          // Prédio ocupando quase todo o quarteirão
+          c.fillStyle = night ? "#12081c" : "#1e1630";
           c.fillRect(pos.x, pos.y, pos.w, pos.d);
-          // Piso da boate (padrão)
-          c.fillStyle = night ? "#3a2548" : "#4a3558";
-          for (let i = 0; i < 8; i++) {
-            c.fillRect(pos.x + 10, pos.y + 80 + i * 50, pos.w - 20, 8);
-          }
           c.strokeStyle = "#e5ad42";
           c.lineWidth = 5;
           c.strokeRect(pos.x, pos.y, pos.w, pos.d);
@@ -33319,16 +33314,11 @@ BASQUETE
               const dy = pos.y + 120 + row * 48 + Math.sin(time + i * 0.7) * 5;
               const isWoman = i % 3 !== 0;
               c.fillStyle = colors[i % colors.length];
-              // corpo mais visível
-              c.fillRect(dx - 8, dy, 16, 22);
-              c.strokeStyle = "#00000088";
-              c.lineWidth = 1;
-              c.strokeRect(dx - 8, dy, 16, 22);
+              // corpo
+              c.fillRect(dx - 7, dy, 14, 20);
               // cabeça
               c.fillStyle = isWoman ? "#f5d0b5" : "#e0ac69";
-              c.beginPath(); c.arc(dx, dy - 8, 7, 0, 7); c.fill();
-              c.strokeStyle = "#00000066";
-              c.stroke();
+              c.beginPath(); c.arc(dx, dy - 7, 6.5, 0, 7); c.fill();
               // cabelo simples para mulher
               if (isWoman) {
                 c.fillStyle = "#5a3a1a";
@@ -33356,10 +33346,10 @@ BASQUETE
               c.beginPath(); c.arc(qx, qy - 5, 5, 0, 7); c.fill();
             }
 
-            // Garçom andando devagar
-            garcom.t += 0.008;
-            const gx = pos.x + 80 + Math.sin(garcom.t) * (pos.w - 160);
-            const gy = pos.y + 160 + Math.cos(garcom.t * 0.7) * 40;
+            // Garçom andando bem devagar, só dentro da boate
+            garcom.t += 0.0025;
+            const gx = pos.x + 70 + Math.sin(garcom.t) * (pos.w - 140);
+            const gy = pos.y + 140 + Math.cos(garcom.t * 0.5) * 30;
             garcom.x = gx; garcom.y = gy;
             c.fillStyle = "#ffffff";
             c.fillRect(gx - 6, gy, 12, 22);
