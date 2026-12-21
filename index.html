@@ -25880,7 +25880,7 @@ const L141_D=[
  [0,0,"Aeroporto","#59616b"],[1,0,"Base Espacial","#6b6f5a"],[2,0,"Área Militar","#55603f"],[3,0,"Mata","#2f5a2a"],
  [0,1,"Zona Industrial","#5e5a55"],[1,1,"Centro Financeiro","#7d7f86"],[2,1,"Praça dos Poderes","#8b8676"],[3,1,"Estádio","#3c6b33"],
  [0,2,"Morro","#6b5a45"],[1,2,"Serviços","#767a80"],[2,2,"Zona de Lazer","#4a3f5c"],[3,2,"Dojo Hero Combat","#3f6b3a"],
- [0,3,"Bairro Residencial","#4f7a3f"],[1,3,"Shopping","#7a7680"],[2,3,"Autódromo","#4d5a4a"],[3,3,"Lago","#3f7040"],
+ [0,3,"Praça de Lazer","#6f7d5c"],[1,3,"Shopping","#7a7680"],[2,3,"Autódromo","#4d5a4a"],[3,3,"Lago","#3f7040"],
  [4,0,"Parque da Cidade","#3d6e35"],[4,1,"Quarteirão 17","#8a8270"],[4,2,"Quarteirão 18","#8a8270"],[4,3,"Oficina de Pintura","#6a6e74"]];
 /* locais: k = tela do jogo, b = quarteirão, r = [x,y,w,d] dentro do quarteirão, st = estilo, h = altura */
 const L141_P=[
@@ -26210,7 +26210,7 @@ setInterval(()=>{try{l141Fab()}catch(e){}},700);setTimeout(()=>{try{l141Fab()}ca
 /* ---------- Dev Log ---------- */
 try{L81_LOG.unshift(["Lote 141","17/12/2026","Mapa 2D aberto da cidade (etapa 1)",`MAPA DA CIDADE
 - Novo: o jogo agora tem uma cidade 2D vista de cima para explorar. Abra pelo cartão "Explorar a cidade" no Início ou pelo botão 🗺️ Mapa no canto da tela.
-- 16 bairros: Aeroporto, Base Espacial, Área Militar, Mata, Zona Industrial, Centro Financeiro, Praça dos Poderes, Estádio, Morro, Serviços, Zona de Lazer, Dojo, Bairro Residencial, Shopping, Autódromo e Lago.
+- 16 bairros: Aeroporto, Base Espacial, Área Militar, Mata, Zona Industrial, Centro Financeiro, Praça dos Poderes, Estádio, Morro, Serviços, Zona de Lazer, Dojo, Praça de Lazer, Shopping, Autódromo e Lago.
 - 27 prédios, cada um é um conteúdo do jogo: chegue na porta e toque em Entrar (ou E no PC) para abrir a tela de sempre.
 - Ruas com carros, pedestres andando nas calçadas, fumaça na indústria, luzes do cassino, bola rolando no estádio e corrida no autódromo. À noite a cidade escurece e os postes acendem.
 - Celular: arraste o dedo na tela para andar. PC: WASD ou setas, Shift corre, M abre os locais.
@@ -27217,7 +27217,7 @@ const L149={host:false,hostId:null,carT:null,busT:null,hitQ:[],fxQ:[],seenEv:{},
 function l149Me(){return l148Me()}
 /* ================= CASA SÓ NO CONDOMÍNIO ================= */
 {const H=L141_P.find(p=>p.k==="casa"),L=L148_LOTS[0];if(H&&L){H.b=[3,3];H.x=L.x;H.y=L.y;H.w=L.w;H.d=L.d;H.dx=L.dx;H.dy=L.dy;H.dist="Condomínio dos Jogadores";H.n="Minha Casa · Condomínio"}}
-/* ================= PRAÇA DE LAZER (no antigo Bairro Residencial) ================= */
+/* ================= PRAÇA DE LAZER (no antigo Praça de Lazer) ================= */
 {const d=L141_D.find(q=>q[0]===0&&q[1]===3);if(d){d[2]="Praça de Lazer";d[3]="#6f7d5c"}}
 const L149_PZ=(()=>{const ox=l141O(0),oy=l141O(3);
  const kiosk={x:ox+260,y:oy+250,w:200,d:90};
@@ -27442,7 +27442,7 @@ GANGUE DE JOGADORES REAIS
 - Quem é da sua gangue aparece com 🤝 e ponto verde no minimapa. Perto do carro de um membro que está dirigindo, aperte F (ou Pegar carona) para ir junto.
 CONDOMÍNIO
 - A sua casa agora fica só no Condomínio dos Jogadores (primeiro lote). Aperte Entrar na porta para entrar na sua casa.
-PRAÇA DE LAZER (antigo Bairro Residencial)
+PRAÇA DE LAZER (antigo Praça de Lazer)
 - Quiosque de lanches e bebidas, 4 mesas de cartas (Truco e Última Carta ao vivo com jogadores reais, Truco, Sueca, Buraco, Paciência) e bancos para sentar e fumar um cigarro.`])}catch(e){}
 
 /* ===== Lote 150 · Praça de Lazer com campeonatos do Cassino, cigarro sem tempo, Demitir, Terminar namoro,
