@@ -33495,9 +33495,9 @@ BASQUETE
         O.push({ y: pos.doorY + 8, f: () => {
           const txt = "Fila: " + n + " · " + (typeof M === "function" ? M(club().ingresso) : ("R$ " + club().ingresso));
           c.fillStyle = "rgba(0,0,0,.78)";
-          rr(c, pos.x + 18, pos.y + pos.d - 118, 196, 24, 8); c.fill();
+          rr(c, pos.x + pos.w - 230, pos.y + pos.d - 118, 196, 24, 8); c.fill();
           c.fillStyle = "#ffe27a"; c.font = "800 13px system-ui"; c.textAlign = "center"; c.textBaseline = "middle";
-          c.fillText(txt, pos.x + 116, pos.y + pos.d - 106);
+          c.fillText(txt, pos.x + pos.w - 132, pos.y + pos.d - 106);
         }});
       } else {
         club().clientes = 0;
@@ -33517,8 +33517,44 @@ BASQUETE
         c.fillText("SEGURANÇA", pos.doorX - 52, pos.doorY - 86);
         c.fillText("SEGURANÇA", pos.doorX + 52, pos.doorY - 86);
       }});
+      for (const b of clubBenches()) {
+        if (!vis(b.x - b.w, b.y - 40, b.w * 2, 80)) continue;
+        O.push({ y: b.y + 12, f: () => { if (typeof l149Bench === "function") l149Bench(c, b); } });
+      }
     } catch(e) {}
   };
+
+
+  function clubBenches(){
+    const pos = getBoatePos();
+    const x = pos.x + 86;
+    const y0 = pos.y + pos.d - 200;
+    return [0,1,2,3,4,5].map(i => {
+      const y = y0 - i * 90;
+      const b = { i: "q19" + i, x, y, w: 110, d: 26 };
+      b.seats = [-28, 28].map((dx, j) => ({ x: x + dx, y: y + 8, dir: "d", bn: "q19" + i, j }));
+      return b;
+    });
+  }
+  try {
+    const _all = l149AllSeats;
+    l149AllSeats = function(){
+      const out = _all();
+      try { clubBenches().forEach(b => out.push.apply(out, b.seats)); } catch(e) {}
+      return out;
+    };
+  } catch(e) {}
+  try {
+    const _build = l141Build;
+    l141Build = function(){
+      const was = L141.built;
+      _build.apply(this, arguments);
+      if (was) return;
+      try {
+        clubBenches().forEach(b => L141.solids.push({ t: "r", x: b.x - b.w / 2, y: b.y - 4, w: b.w, h: b.d - 8 }));
+      } catch(e) {}
+    };
+  } catch(e) {}
 
   function ensureDoor(){
     /* prédio aberto: sem porta e sem colisão. Não entra em L141_P, então o mapa não bloqueia a entrada. */
@@ -33626,7 +33662,7 @@ BASQUETE
     document.head.appendChild(st);
   } catch(e) {}
 
-  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa o quarteirão e fica aberta: o jogador entra andando, sem abrir as Boates. Fila à noite na calçada lateral esquerda, conforme ingresso, valores e estoque."]); } catch(e) {}
+  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa o quarteirão e fica aberta: o jogador entra andando, sem abrir as Boates. Fila à noite na calçada lateral esquerda. Seis bancos na lateral esquerda, logo na entrada, para sentar e fumar como na Praça de Lazer."]); } catch(e) {}
 })();
 
 </script>
