@@ -31100,7 +31100,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
       const d = L141_D.find(q => q[2] === "Praça de Lazer");
       if (d) {
         const ox = l141O(d[0]), oy = l141O(d[1]);
-        return { x: ox + 200, y: oy + 250 };
+        return { x: ox + 290, y: oy + 250 };
       }
     } catch(e) {}
     return { x: 400, y: 450 };
@@ -33681,12 +33681,6 @@ BASQUETE
   function temDiplomaPolicial(){
     try { return typeof l26Dip === "function" && l26Dip("pol"); } catch(e) { return false; }
   }
-  function turnoCltPolicial(){
-    try {
-      const J = jobState();
-      return !!(J && J.on === "pol" && J.until && Date.now() < J.until);
-    } catch(e) { return false; }
-  }
   function delPos(){
     const del = L141_P.find(p => p.k === "del");
     return del ? { x: del.dx, y: del.dy, del } : { x: 2991, y: 4179, del: null };
@@ -33776,7 +33770,7 @@ BASQUETE
   }
   function podeRecrutar(){
     const P = pol();
-    return !!(P.ronda && temDiplomaPolicial() && turnoCltPolicial() && L141.on && L141.pl);
+    return !!(P.ronda && temDiplomaPolicial() && L141.on && L141.pl);
   }
   function soltarRecruta(){
     const P = pol();
@@ -33794,7 +33788,6 @@ BASQUETE
     const P = pol();
     if (!P.ronda) return toast("Inicie a ronda para recrutar.");
     if (!temDiplomaPolicial()) return toast("Você precisa do diploma de policial.");
-    if (!turnoCltPolicial()) return toast("Inicie o turno da C.L.T. como Policial para recrutar.");
     if (P.recrutaNpc) return toast("Você já tem um policial recrutado.");
     const n = policialNaFrente();
     if (!n) return toast("Chegue na frente de um policial na rua.");
@@ -33803,15 +33796,28 @@ BASQUETE
     n.recrutado = true;
     n.defende = true;
     n.hz = false;
+    n.mx = 70;
+    n.hp = 70;
     P.recrutaNpc = n;
     P.recrutado = true;
-    toast("👮 Policial recrutado. Ele vai te seguir e te proteger.");
+    toast("👮 Policial recrutado. Ele te protege até cair.");
     try { log("👮 Recrutou um policial na ronda."); } catch(e) {}
   }
   function protegido(){
     const P = pol(), n = P.recrutaNpc;
-    if (!P.ronda || !n || !n.recrutado || !L141.pl) return false;
+    if (!P.ronda || !n || !n.recrutado || !(n.hp > 0) || !L141.pl) return false;
     return Math.hypot(n.x - L141.pl.x, n.y - L141.pl.y) < 190;
+  }
+  function ferirRecruta(dmg){
+    const P = pol(), n = P.recrutaNpc;
+    if (!n || !n.recrutado) return;
+    n.hp = Math.max(0, (n.hp == null ? 70 : n.hp) - Math.max(1, Math.round(dmg)));
+    try { l142Fx({ k: "num", x: n.x, y: n.y - 70, s: "-" + Math.max(1, Math.round(dmg)), c: "#9fc4ff" }); } catch(e) {}
+    if (n.hp <= 0) {
+      toast("👮 O policial recrutado caiu. A proteção acabou.");
+      try { log("👮 O policial recrutado foi derrubado."); } catch(e) {}
+      soltarRecruta();
+    }
   }
   function seguirRecruta(dt){
     const P = pol(), n = P.recrutaNpc, pl = L141.pl;
@@ -33918,6 +33924,17 @@ BASQUETE
     }
   }, 120000);
 
+  const oldTop = L141.hookTop;
+  L141.hookTop = function(c, vis, t, z){
+    if (oldTop) oldTop(c, vis, t, z);
+    const n = pol().recrutaNpc;
+    if (!n || !n.recrutado || !vis(n.x - 40, n.y - 100, 80, 110)) return;
+    const w = 46, hp = Math.max(0, n.hp == null ? 70 : n.hp), mx = n.mx || 70;
+    c.fillStyle = "#000a";
+    c.fillRect(n.x - w / 2, n.y - 78, w, 6);
+    c.fillStyle = hp / mx > .4 ? "#4d7dff" : "#ff5a5a";
+    c.fillRect(n.x - w / 2 + 1, n.y - 77, (w - 2) * (hp / mx), 4);
+  };
   const oldHook = L141.hookO;
   L141.hookO = function(c, O, vis, t){
     if (oldHook) oldHook(c, O, vis, t);
@@ -34039,6 +34056,10 @@ BASQUETE
     const _hurt = l142Hurt;
     l142Hurt = function(f){
       if (protegido()) {
+        const me = typeof l142PPow === "function" ? l142PPow() : 10;
+        const ratio = f ? Math.max(.45, Math.min(2.2, (f.pow || me) / me)) : 1;
+        const dmg = f ? Math.round((3 + ((f.T && f.T[1]) || 1) * 2.5) * ratio) : 6;
+        ferirRecruta(dmg);
         try { l141Msg("👮 O policial recrutado segurou o ataque.", 1200); } catch(e) {}
         if (f) { f.hp -= 12; f.fl = 0.15; if (f.hp <= 0 && typeof l142Win === "function") l142Win(f); }
         return;
@@ -34052,8 +34073,10 @@ BASQUETE
       const hp0 = S.hp;
       const r = _ext ? _ext.apply(this, arguments) : undefined;
       if (protegido() && S.hp < hp0) {
+        const dmg = hp0 - S.hp;
         S.hp = hp0;
         L142.hitT = 0;
+        ferirRecruta(dmg);
         try { l141Msg("👮 O policial recrutado te protegeu.", 1200); } catch(e) {}
       }
       return r;
