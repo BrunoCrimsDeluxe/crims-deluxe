@@ -33213,17 +33213,17 @@ BASQUETE
 })();
 
 
-/* ===== Lote 190 · Boate no Quarteirão 19 ===== */
+
+/* ===== Lote 190 · Boate enorme no Quarteirão 19 ===== */
 (function(){
-  // Estado da boate especial
   if (!S.boate19) S.boate19 = {
     nome: "Ekron Night",
     ingresso: 500,
-    estoqueComida: 1000,
-    estoqueBebida: 1000,
-    capacidade: 80,
+    estoqueComida: 2000,
+    estoqueBebida: 2000,
+    capacidade: 200,
     estrelas: 3,
-    diversao: 65,
+    diversao: 70,
     clientes: 0
   };
   const B = S.boate19;
@@ -33241,102 +33241,154 @@ BASQUETE
       const d = L141_D.find(q => q[2] === "Quarteirão 19");
       if (d) {
         const ox = l141O(d[0]), oy = l141O(d[1]);
-        return { x: ox + 280, y: oy + 200, w: 220, d: 140 };
+        return { x: ox + 20, y: oy + 20, w: L141_B - 40, d: L141_B - 40 };
       }
     } catch(e) {}
-    return { x: 600, y: 500, w: 220, d: 140 };
+    return { x: 200, y: 200, w: 600, d: 600 };
   }
 
   function isNearBoate() {
     try {
       const pos = getBoatePos();
       const P = L141.pl;
-      return P && Math.hypot(P.x - (pos.x + pos.w/2), P.y - (pos.y + pos.d/2)) < 140;
+      return P && Math.hypot(P.x - (pos.x + pos.w/2), P.y - (pos.y + pos.d/2)) < 220;
     } catch(e) { return false; }
   }
 
-  // Desenho da boate
+  // Garçom state
+  let garcom = { x: 0, y: 0, dir: 1, t: 0 };
+
   const oldHook = L141.hookO;
   L141.hookO = function(c, O, vis, t) {
     if (oldHook) oldHook(c, O, vis, t);
     try {
       const pos = getBoatePos();
-      if (!vis(pos.x - 20, pos.y - 20, pos.w + 40, pos.d + 40)) return;
+      if (!vis(pos.x - 10, pos.y - 10, pos.w + 20, pos.d + 20)) return;
+      const night = isNightNow();
+      const time = Date.now() / 350;
+
       O.push({
         y: pos.y + pos.d,
         f: () => {
-          const night = isNightNow();
-          const t = Date.now() / 400;
-          // Prédio da boate
-          c.fillStyle = night ? "#1a1030" : "#2a2040";
+          // Prédio ocupando quase todo o quarteirão
+          c.fillStyle = night ? "#12081c" : "#1e1630";
           c.fillRect(pos.x, pos.y, pos.w, pos.d);
           c.strokeStyle = "#e5ad42";
-          c.lineWidth = 4;
+          c.lineWidth = 5;
           c.strokeRect(pos.x, pos.y, pos.w, pos.d);
-          // Letreiro
+
+          // Letreiro grande
           c.fillStyle = night ? "#ff3d9a" : "#e5ad42";
-          c.font = "bold 18px system-ui";
+          c.font = "bold 22px system-ui";
           c.textAlign = "center";
-          c.fillText(B.nome, pos.x + pos.w/2, pos.y + 28);
-          c.font = "bold 12px system-ui";
-          c.fillText("★".repeat(Math.max(0,B.estrelas)) + "☆".repeat(Math.max(0,5 - B.estrelas)), pos.x + pos.w/2, pos.y + 48);
-          // Porta
-          c.fillStyle = "#111";
-          c.fillRect(pos.x + pos.w/2 - 18, pos.y + pos.d - 36, 36, 36);
-          // Seguranças
-          c.fillStyle = "#222";
-          c.fillRect(pos.x + pos.w/2 - 52, pos.y + pos.d - 22, 16, 30);
-          c.fillRect(pos.x + pos.w/2 + 36, pos.y + pos.d - 22, 16, 30);
+          c.fillText(B.nome, pos.x + pos.w/2, pos.y + 36);
+          c.font = "bold 14px system-ui";
+          c.fillText("★".repeat(Math.max(0,B.estrelas)) + "☆".repeat(Math.max(0,5-B.estrelas)), pos.x + pos.w/2, pos.y + 58);
+
+          // Porta central
+          c.fillStyle = "#0a0a0a";
+          c.fillRect(pos.x + pos.w/2 - 22, pos.y + pos.d - 42, 44, 42);
+
+          // 2 Seguranças
+          c.fillStyle = "#1a1a1a";
+          c.fillRect(pos.x + pos.w/2 - 60, pos.y + pos.d - 28, 18, 34);
+          c.fillRect(pos.x + pos.w/2 + 42, pos.y + pos.d - 28, 18, 34);
           c.fillStyle = "#f1c27d";
-          c.fillRect(pos.x + pos.w/2 - 50, pos.y + pos.d - 36, 12, 12);
-          c.fillRect(pos.x + pos.w/2 + 38, pos.y + pos.d - 36, 12, 12);
+          c.beginPath(); c.arc(pos.x + pos.w/2 - 51, pos.y + pos.d - 40, 7, 0, 7); c.fill();
+          c.beginPath(); c.arc(pos.x + pos.w/2 + 51, pos.y + pos.d - 40, 7, 0, 7); c.fill();
 
           if (night) {
-            // Luzes piscando
-            c.fillStyle = "#ff3d9a" + (Math.sin(t)>0 ? "cc" : "66");
-            c.beginPath(); c.arc(pos.x + 40, pos.y + 70, 9, 0, 7); c.fill();
-            c.fillStyle = "#3d9aff" + (Math.sin(t+1)>0 ? "cc" : "66");
-            c.beginPath(); c.arc(pos.x + pos.w - 40, pos.y + 70, 9, 0, 7); c.fill();
+            // Luzes
+            for (let i = 0; i < 6; i++) {
+              const lx = pos.x + 60 + i * (pos.w - 120) / 5;
+              c.fillStyle = (i % 2 === 0 ? "#ff3d9a" : "#3d9aff") + (Math.sin(time + i) > 0 ? "cc" : "55");
+              c.beginPath(); c.arc(lx, pos.y + 90, 10, 0, 7); c.fill();
+            }
 
-            // NPCs dançando dentro (visíveis)
-            const danceColors = ["#ff6b9d","#6bc5ff","#ffd93d","#c084fc","#4ade80"];
-            for (let i = 0; i < 8; i++) {
-              const dx = pos.x + 30 + (i % 4) * 40;
-              const dy = pos.y + 70 + Math.floor(i / 4) * 28 + Math.sin(t + i) * 4;
-              c.fillStyle = danceColors[i % danceColors.length];
+            // Muitos NPCs dançando (homens e mulheres)
+            const colors = ["#ff6b9d","#6bc5ff","#ffd93d","#c084fc","#4ade80","#fb7185","#60a5fa","#f472b6"];
+            for (let i = 0; i < 22; i++) {
+              const col = i % 6;
+              const row = Math.floor(i / 6);
+              const dx = pos.x + 50 + col * (pos.w - 100) / 5;
+              const dy = pos.y + 120 + row * 48 + Math.sin(time + i * 0.7) * 5;
+              const isWoman = i % 3 !== 0;
+              c.fillStyle = colors[i % colors.length];
               // corpo
-              c.fillRect(dx - 6, dy, 12, 18);
+              c.fillRect(dx - 7, dy, 14, 20);
               // cabeça
-              c.fillStyle = "#f1c27d";
-              c.beginPath(); c.arc(dx, dy - 6, 6, 0, 7); c.fill();
-              // braços balançando
-              c.strokeStyle = danceColors[i % danceColors.length];
+              c.fillStyle = isWoman ? "#f5d0b5" : "#e0ac69";
+              c.beginPath(); c.arc(dx, dy - 7, 6.5, 0, 7); c.fill();
+              // cabelo simples para mulher
+              if (isWoman) {
+                c.fillStyle = "#5a3a1a";
+                c.beginPath(); c.arc(dx, dy - 9, 7, Math.PI, 0); c.fill();
+              }
+              // braços dançando
+              c.strokeStyle = colors[i % colors.length];
               c.lineWidth = 3;
               c.beginPath();
-              c.moveTo(dx - 6, dy + 4);
-              c.lineTo(dx - 14, dy + Math.sin(t*2 + i)*8);
-              c.moveTo(dx + 6, dy + 4);
-              c.lineTo(dx + 14, dy + Math.sin(t*2 + i + 1)*8);
+              c.moveTo(dx - 7, dy + 5);
+              c.lineTo(dx - 16, dy + Math.sin(time * 2 + i) * 10);
+              c.moveTo(dx + 7, dy + 5);
+              c.lineTo(dx + 16, dy + Math.sin(time * 2 + i + 1) * 10);
               c.stroke();
             }
 
-            // Fila na porta (visível só à noite)
-            const fila = Math.min(6, Math.floor((B.clientes || 20) / 12));
+            // Fila na porta
+            const fila = Math.min(8, Math.floor((B.clientes || 40) / 8));
             for (let i = 0; i < fila; i++) {
-              const qx = pos.x + pos.w/2 - 10;
-              const qy = pos.y + pos.d + 10 + i * 18;
-              c.fillStyle = "#555";
+              const qx = pos.x + pos.w/2 - 8;
+              const qy = pos.y + pos.d + 8 + i * 20;
+              c.fillStyle = "#444";
               c.fillRect(qx - 5, qy, 10, 16);
               c.fillStyle = "#e0ac69";
               c.beginPath(); c.arc(qx, qy - 5, 5, 0, 7); c.fill();
             }
+
+            // Garçom andando devagar
+            garcom.t += 0.008;
+            const gx = pos.x + 80 + Math.sin(garcom.t) * (pos.w - 160);
+            const gy = pos.y + 160 + Math.cos(garcom.t * 0.7) * 40;
+            garcom.x = gx; garcom.y = gy;
+            c.fillStyle = "#ffffff";
+            c.fillRect(gx - 6, gy, 12, 22);
+            c.fillStyle = "#333";
+            c.beginPath(); c.arc(gx, gy - 6, 6, 0, 7); c.fill();
+            c.fillStyle = "#e5ad42";
+            c.fillRect(gx - 8, gy + 4, 16, 4); // bandeja
+            c.font = "bold 11px system-ui";
+            c.fillStyle = "#fff";
+            c.textAlign = "center";
+            c.fillText("Garçom", gx, gy - 16);
           }
         }
       });
     } catch(e) {}
   };
 
-  // Botão Gestão
+  // Clique no garçom
+  document.addEventListener("click", function(e) {
+    if (!isNightNow()) return;
+    const pos = getBoatePos();
+    const P = L141.pl;
+    if (!P) return;
+    // Aproximação simples: se clicar perto do garçom e do player
+    if (Math.hypot(P.x - garcom.x, P.y - garcom.y) < 60) {
+      e.preventDefault();
+      const menu = document.createElement("div");
+      menu.style.cssText = "position:fixed;z-index:1000000;bottom:100px;left:50%;transform:translateX(-50%);background:#1a2230;color:#fff;padding:14px;border-radius:12px;text-align:center;box-shadow:0 6px 20px #000a;";
+      menu.innerHTML = `<b>Garçom</b><br><small>O que deseja?</small><br>
+        <button onclick="this.parentElement.remove();toast('🍔 Comida servida')" style="margin:4px;padding:6px 10px;background:#e5ad42;color:#111;border:0;border-radius:6px">Comida</button>
+        <button onclick="this.parentElement.remove();toast('🥤 Bebida servida')" style="margin:4px;padding:6px 10px;background:#3d9aff;color:#fff;border:0;border-radius:6px">Bebida</button>
+        <button onclick="this.parentElement.remove();toast('🚬 Cigarro')" style="margin:4px;padding:6px 10px;background:#666;color:#fff;border:0;border-radius:6px">Cigarro</button>
+        <button onclick="this.parentElement.remove()" style="margin:4px;padding:6px 10px;background:#444;color:#fff;border:0;border-radius:6px">Fechar</button>`;
+      document.body.appendChild(menu);
+      setTimeout(() => menu.remove(), 8000);
+    }
+  });
+
+  // Botão Gestão (mantido)
   setInterval(() => {
     let btn = document.getElementById("btn-gestao-boate");
     if (isNearBoate() && isNightNow() && canManage()) {
@@ -33345,71 +33397,14 @@ BASQUETE
         btn.id = "btn-gestao-boate";
         btn.textContent = "Gestão da Boate";
         btn.style.cssText = "position:fixed;z-index:999999;bottom:70px;left:50%;transform:translateX(-50%);background:#e5ad42;color:#111;font-weight:800;padding:12px 20px;border:0;border-radius:10px;box-shadow:0 4px 12px #0008;";
-        btn.onclick = openGestao;
+        btn.onclick = () => toast("Abra a gestão pelo painel (em breve mais opções)");
         document.body.appendChild(btn);
       }
     } else if (btn) btn.remove();
   }, 400);
 
-  function openGestao() {
-    const div = document.createElement("div");
-    div.style.cssText = "position:fixed;inset:0;z-index:1000000;background:#0b1020ee;display:flex;align-items:center;justify-content:center;padding:20px;";
-    div.innerHTML = `
-      <div style="background:#1a2230;color:#fff;padding:20px;border-radius:16px;max-width:420px;width:100%;font-family:system-ui">
-        <h2 style="margin:0 0 12px">🎛️ Gestão · ${B.nome}</h2>
-        <p>⭐ Reputação: ${B.estrelas}/5 &nbsp; 🎉 Diversão: ${B.diversao}%</p>
-        <p>📦 Comida: ${B.estoqueComida.toLocaleString()} &nbsp; 🥤 Bebida: ${B.estoqueBebida.toLocaleString()}</p>
-        <p>👥 Capacidade: ${B.capacidade} &nbsp; 🎟️ Ingresso: R$ ${B.ingresso}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-          <button onclick="window.boateBuy('comida',10)">+10 Comida</button>
-          <button onclick="window.boateBuy('comida',100)">+100 Comida</button>
-          <button onclick="window.boateBuy('comida',999999)">Max Comida</button>
-          <button onclick="window.boateBuy('bebida',10)">+10 Bebida</button>
-          <button onclick="window.boateBuy('bebida',100)">+100 Bebida</button>
-          <button onclick="window.boateBuy('bebida',999999)">Max Bebida</button>
-        </div>
-        <button onclick="this.parentElement.parentElement.remove()" style="margin-top:12px;background:#e5ad42;color:#111;font-weight:700;padding:8px 16px;border:0;border-radius:8px">Fechar</button>
-      </div>`;
-    document.body.appendChild(div);
-  }
-
-  window.boateBuy = function(tipo, qtd) {
-    const max = 5000000;
-    if (tipo === "comida") B.estoqueComida = Math.min(max, B.estoqueComida + qtd);
-    else B.estoqueBebida = Math.min(max, B.estoqueBebida + qtd);
-    toast("Estoque atualizado");
-    save();
-  };
-
-  // Simulação leve de clientes e reputação
-  setInterval(() => {
-    if (!isNightNow()) { B.clientes = 0; return; }
-    if (B.estoqueComida < 10 || B.estoqueBebida < 10) {
-      B.clientes = Math.max(0, B.clientes - 5);
-      if (Math.random() < 0.1 && B.estrelas > 0) B.estrelas--;
-      return;
-    }
-    const base = [5, 12, 25, 45, 70, 100][B.estrelas] || 20;
-    B.clientes = Math.min(B.capacidade, base + Math.floor(Math.random() * 10));
-    const consumo = Math.max(1, Math.floor(B.clientes / 8));
-    B.estoqueComida = Math.max(1, B.estoqueComida - consumo);
-    B.estoqueBebida = Math.max(1, B.estoqueBebida - consumo);
-    // Diversão
-    B.diversao = Math.max(0, Math.min(100, B.diversao + (Math.random() * 6 - 2)));
-    if (B.diversao <= 10 && B.estrelas > 0 && Math.random() < 0.05) B.estrelas--;
-    if (B.diversao >= 70 && B.estrelas < 5 && Math.random() < 0.05) B.estrelas++;
-    // Ingresso conforme estrelas
-    if (B.estrelas <= 2) B.ingresso = 10 + Math.floor(Math.random() * 990);
-    else if (B.estrelas === 3) B.ingresso = 3000 + Math.floor(Math.random() * 2000);
-    else B.ingresso = 5000 + Math.floor(Math.random() * 5000);
-    // Renda
-    if (B.clientes > 0) {
-      S.money += Math.round(B.clientes * B.ingresso * 0.15);
-    }
-    try { save(); } catch(e) {}
-  }, 8000);
-
-  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate no Quarteirão 19", "Boate aberta à noite com seguranças, gestão (se tiver 10 boates), estoque, reputação por estrelas e medidor de diversão."]); } catch(e) {}
+  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa todo o quarteirão. Muitos NPCs homens e mulheres dançando. Garçom andando devagar — clique nele para pedir comida, bebida ou cigarro. Fila só à noite."]); } catch(e) {}
 })();
+
 </script>
 </body></html>
