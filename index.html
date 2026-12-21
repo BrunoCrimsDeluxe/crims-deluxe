@@ -31048,55 +31048,83 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
  apply();
 })();
 
-/* ===== Lote 187 · Palco na Praça de Lazer (PC + Mobile) ===== */
+
+
+/* ===== Lote 187 · Palco de madeira na Praça de Lazer ===== */
 (function(){
-  function getStage() {
+  let STAGE = null;
+  let playing = false;
+  let interval = null;
+  let benchVisible = false;
+
+  function calcStage() {
     try {
       const n = L141_P.find(p => p.k === "nit");
-      if (n) return {x: n.dx + 175 + 150, y: n.dy + 45, w: 120, d: 65};
+      if (n) return {x: n.dx + 320, y: n.dy + 60, w: 140, d: 90};
     } catch(e) {}
-    return {x: 450, y: 340, w: 120, d: 65};
+    return {x: 500, y: 360, w: 140, d: 90};
   }
-  const STAGE = getStage();
-  let playing = false, interval = null;
 
   function isNear() {
-    try { const P = L141.pl; return P && Math.hypot(P.x - STAGE.x, P.y - STAGE.y) < 110; } catch(e) { return false; }
+    if (!STAGE || !L141 || !L141.pl) return false;
+    const P = L141.pl;
+    return Math.hypot(P.x - STAGE.x, P.y - STAGE.y) < 130;
   }
 
-  function drawStage(c, night) {
-    const x = STAGE.x - STAGE.w/2, y = STAGE.y - STAGE.d/2;
-    c.fillStyle = "#00000060";
-    c.fillRect(x+10, STAGE.y+6, STAGE.w, 14);
-    c.fillStyle = "#1a1224";
+  function drawWoodenStage(c) {
+    if (!STAGE) STAGE = calcStage();
+    const x = STAGE.x - STAGE.w/2;
+    const y = STAGE.y - STAGE.d/2;
+
+    // wooden platform
+    c.fillStyle = "#5c3a21";
     c.fillRect(x, y, STAGE.w, STAGE.d);
-    c.strokeStyle = "#e5ad42";
-    c.lineWidth = 4;
+    c.strokeStyle = "#3d2415";
+    c.lineWidth = 6;
     c.strokeRect(x, y, STAGE.w, STAGE.d);
-    c.fillStyle = "#2a1c38";
-    c.fillRect(x+5, y+5, STAGE.w-10, STAGE.d-10);
-    c.fillStyle = night ? "#ffd34d" : "#e5ad42";
-    c.font = "bold 26px system-ui";
+
+    // wood grain lines
+    c.strokeStyle = "#7a4e2d";
+    c.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      c.beginPath();
+      c.moveTo(x + 8, y + 12 + i * 16);
+      c.lineTo(x + STAGE.w - 8, y + 12 + i * 16);
+      c.stroke();
+    }
+
+    // label
+    c.fillStyle = "#f0e0c0";
+    c.font = "bold 14px system-ui";
     c.textAlign = "center";
-    c.fillText("🎸", STAGE.x, y + 30);
-    c.font = "800 12px system-ui";
-    c.fillText("PALCO", STAGE.x, y + 48);
+    c.fillText("PALCO", STAGE.x, y + 28);
+
+    // bench if playing
+    if (benchVisible) {
+      c.fillStyle = "#4a2f1a";
+      c.fillRect(STAGE.x - 30, STAGE.y + 8, 60, 12);
+      c.fillRect(STAGE.x - 28, STAGE.y + 20, 8, 10);
+      c.fillRect(STAGE.x + 20, STAGE.y + 20, 8, 10);
+      c.fillStyle = "#f0e0c0";
+      c.font = "bold 20px system-ui";
+      c.fillText("🎸", STAGE.x, STAGE.y - 5);
+    }
   }
 
   function startShow() {
     if (playing) return;
     playing = true;
-    try { l141Msg("🎸 Você começou a tocar violão no palco!", 2200); } catch(e) {}
-    try { log("🎸 Show iniciado na Praça de Lazer."); } catch(e) {}
+    benchVisible = true;
+    try { l141Msg("🎸 Você sentou no banco e começou a tocar violão!", 2200); } catch(e) {}
+    try { log("🎸 Começou o show no palco."); } catch(e) {}
     if (interval) clearInterval(interval);
     interval = setInterval(() => {
       if (!playing) { clearInterval(interval); return; }
       try {
-        S.money = (S.money||0) + 1000;
-        S.hu = 100; S.th = 100;
-        S.res = (S.res||0) + 10;
-        l141Msg("🎸 +R$1.000 · Fome/Sede 100 · +10 Respeito", 1600);
-        log("🎸 Show: +1000, fome/sede restauradas, +10 respeito.");
+        S.money = (S.money || 0) + 1000;
+        S.res = (S.res || 0) + 10;
+        l141Msg("🎸 +R$ 1.000 · +10 Respeito", 1500);
+        log("🎸 Show: +1000 reais e +10 respeito.");
         save();
       } catch(e) {}
     }, 10000);
@@ -31104,44 +31132,48 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
 
   function stopShow() {
     playing = false;
+    benchVisible = false;
     if (interval) clearInterval(interval);
     interval = null;
     try { l141Msg("🎸 Você parou de tocar.", 1400); } catch(e) {}
   }
 
-  // Hook drawing correctly
+  // Drawing hook
   const oldHook = L141.hookO;
   L141.hookO = function(c, O, vis, t) {
     if (oldHook) oldHook(c, O, vis, t);
     try {
-      const night = l143Night();
-      O.push({y: STAGE.y, f: () => drawStage(c, night)});
+      if (!STAGE) STAGE = calcStage();
+      O.push({ y: STAGE.y, f: () => drawWoodenStage(c) });
     } catch(e) {}
   };
 
-  // Key E
-  document.addEventListener("keydown", e => {
-    if (e.key.toLowerCase() !== "e" || !isNear()) return;
-    e.preventDefault();
-    playing ? stopShow() : startShow();
-  });
-
-  // Button
+  // Floating button always when near
   setInterval(() => {
-    let btn = document.getElementById("hexen-show-btn");
+    let btn = document.getElementById("fazer-show-btn");
     if (isNear() && !playing) {
       if (!btn) {
         btn = document.createElement("button");
-        btn.id = "hexen-show-btn";
-        btn.textContent = "🎸 FAZER SHOW";
-        btn.style.cssText = "position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:99999;background:linear-gradient(135deg,#e5ad42,#c89030);color:#111;font-weight:800;padding:12px 20px;border:0;border-radius:12px;box-shadow:0 6px 16px #0008;font-size:16px;cursor:pointer;";
-        btn.onclick = () => { startShow(); btn.remove(); };
+        btn.id = "fazer-show-btn";
+        btn.textContent = "Fazer Show";
+        btn.style.cssText = "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:999999;background:#8B5A2B;color:#fff;font-weight:700;padding:14px 24px;border:3px solid #5c3a21;border-radius:8px;font-size:16px;box-shadow:0 4px 12px #0008;cursor:pointer;";
+        btn.onclick = startShow;
         document.body.appendChild(btn);
       }
-    } else if (btn) btn.remove();
-  }, 350);
+    } else if (btn) {
+      btn.remove();
+    }
+  }, 300);
 
-  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco na Praça de Lazer", "Palco ao lado dos lanches. FAZER SHOW ou tecla E. A cada 10s: +1000, fome/sede 100, +10 respeito."]); } catch(e) {}
+  // Key E as alternative
+  document.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() === "e" && isNear()) {
+      e.preventDefault();
+      if (playing) stopShow(); else startShow();
+    }
+  });
+
+  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco de madeira", "Quadrado de madeira na Praça de Lazer. Botão Fazer Show. Banco + violão. A cada 10s +1000 e +10 respeito."]); } catch(e) {}
 })();
 </script>
 </body></html>
