@@ -28998,17 +28998,25 @@ function l162PedFix(n){const RW=L141_RW,ST=L141_ST,SW=L162_SW,W=n.hz?L141_WX:L14
 function l162PedTurn(n,k){const RW=L141_RW,ST=L141_ST,SW=L162_SW,lat=n.l*ST+n.side,W2=n.hz?L141_WY:L141_WX;let nd=n.side<RW/2?-1:1;if(lat+nd*80<30||lat+nd*80>W2-30)nd=-nd;
  n.side=n.dir>0?SW/2:RW-SW/2;n.hz=!n.hz;n.l=k;n.p=lat;n.dir=nd;n.arr=null;n.cr=null;l162PedPos(n);return true}
 L141.pedStep=function(dt){const RW=L141_RW,ST=L141_ST,SW=L162_SW;
- for(const n of L141.npcs){if(!n.l162){n.l162=1;n.side=n.side<RW/2?SW/2:RW-SW/2;n.cr=null;n.arr=null;l162PedFix(n)}
+ for(const n of L141.npcs){if(!n.l162){n.l162=1;n.side=n.side<RW/2?SW/2:RW-SW/2;n.cr=null;n.arr=null;n.pause=0;n.think=0;l162PedFix(n)}
   const W=n.hz?L141_WX:L141_WY,N=n.hz?L141_NX:L141_NY;
-  if(n.stop>0){n.p+=n.dir*n.v*dt;l162PedPos(n);continue}/* o Lote 146 desfaz este passo enquanto a pessoa conversa */
-  const sp=n.v*(n.cr!=null?1.6:1);let nx=n.p+n.dir*sp*dt;
+  // IA melhorada: pausas ocasionais, mudanças de direção mais naturais
+  n.think = (n.think||0) - dt;
+  if(n.pause>0){n.pause-=dt;l162PedPos(n);continue}
+  if(n.think<=0 && Math.random()<0.04){
+    n.think = 2 + Math.random()*4;
+    if(Math.random()<0.3){n.pause=0.6+Math.random()*1.2;continue} // para um pouco
+    if(Math.random()<0.25)n.dir*=-1; // muda de direção
+  }
+  if(n.stop>0){n.p+=n.dir*n.v*dt;l162PedPos(n);continue}
+  const sp=n.v*(n.cr!=null?1.5:1);let nx=n.p+n.dir*sp*dt;
   if(n.cr!=null){const k=n.cr;if(n.dir>0?nx>k*ST+RW-SW:nx<k*ST+SW){n.cr=null;n.arr=null}}
   else{let k,b;if(n.dir>0){k=Math.ceil((n.p-SW+.01)/ST);b=k*ST+SW}else{k=Math.floor((n.p-(RW-SW)-.01)/ST);b=k*ST+RW-SW}
    if(k>=0&&k<=N&&(n.dir>0?nx>=b:nx<=b)){
-    if(n.arr!==k){n.arr=k;if(Math.random()<.35){l162PedTurn(n,k);continue}}
+    if(n.arr!==k){n.arr=k;if(Math.random()<.4){l162PedTurn(n,k);continue}}
     const sg=n.hz?l162Sig(k,n.l):l162Sig(n.l,k),ok=(n.hz?sg.h:sg.v)==="g"&&sg.left>(RW-2*SW)/(n.v*1.6)+.5;
     if(ok)n.cr=k;else nx=b-n.dir*.5}
-   else if(Math.random()<dt*.01)n.dir*=-1}
+   else if(Math.random()<dt*.008)n.dir*=-1}
   if(nx<20||nx>W-20){n.dir*=-1;nx=Math.max(20,Math.min(W-20,nx));n.cr=null}
   if(Math.abs(nx-n.p)>.01)n.t+=dt;n.p=nx;l162PedPos(n)}};
 /* mais gente andando pela cidade */
