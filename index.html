@@ -26207,22 +26207,31 @@ function l141Person(c,x,y,dir,wt,L,mv){const sw=mv?Math.sin(wt):0,side=dir==="l"
  if(dir==="u"){c.arc(x,y-47,10.5,0,7)}else{c.arc(x-fx*2,y-50,10.5,Math.PI*1.05,Math.PI*1.95)}c.fill();
  if(dir!=="u"){c.fillStyle="#111";if(side){c.fillRect(x+fx*5-1,y-47,2.5,3)}else{c.fillRect(x-4,y-47,2.5,3);c.fillRect(x+2,y-47,2.5,3)}}}
 function l141EkBox(){const fw=2*L141_ST,y0=-fw,oy=y0-2*L141_ST-L141_RW,ox=L141_RW,wx=ox+5*L141_ST,road=l141O(2)+L141_B/2-L141_RW/2;return{fw,y0,oy,ox,wx,road}}
-function l141MiniMap(cv){const W=cv.width,E=l141EkBox(),top=E.oy-180,bot=L141_WY+60,left=-60,right=Math.max(L141_WX,E.wx)+60,span=Math.max(right-left,bot-top),s=W/span,ox=(W-(right-left)*s)/2-left*s,oy=(W-(bot-top)*s)/2-top*s;return{s,ox,oy,W}}
+function l141MiniEkron(){const P=L141.pl;if(!P||P.y>=0)return false;if(typeof l170Rural==="function"&&l170Rural())return false;return true}
+function l141MiniMap(cv){const W=cv.width,big=!!(cv.classList&&cv.classList.contains("l141-big"));
+ if(!big&&l141MiniEkron()){const E=l141EkBox(),top=E.oy-L141_RW-80,bot=80,left=-40,right=L141_WX+40,span=Math.max(right-left,bot-top),s=W/span,ox=(W-(right-left)*s)/2-left*s,oy=(W-(bot-top)*s)/2-top*s;return{s,ox,oy,W,reg:"ekron"}}
+ return{s:W/L141_WS,ox:0,oy:0,W,reg:"cidade"}}
 function l141Mini(cv,big){if(!cv)return;const c=cv.getContext("2d"),M=l141MiniMap(cv),s=M.s,X=x=>x*s+M.ox,Y=y=>y*s+M.oy;c.setTransform(1,0,0,1,0,0);
  c.fillStyle="#10180f";c.fillRect(0,0,M.W,M.W);
- {const E=l141EkBox();
+ if(M.reg==="ekron"){
+  const E=l141EkBox();
   c.fillStyle="#1a3320";c.fillRect(X(0),Y(E.y0),L141_WX*s,(0-E.y0)*s);
-  c.fillStyle="#3c4452";c.fillRect(X(E.road),Y(E.oy),Math.max(3,L141_RW*s),(L141_RW-E.oy)*s);
+  c.fillStyle="#2a4a28";c.fillRect(X(0),Y(0),L141_WX*s,Math.max(4,70*s));
+  c.fillStyle="#3c4452";c.fillRect(X(E.road),Y(E.oy),Math.max(3,L141_RW*s),(40-E.oy)*s);
+  c.fillStyle="#4c5564";
+  for(let k=0;k<=5;k++)c.fillRect(X(E.ox+k*L141_ST-L141_RW),Y(E.oy),Math.max(2,L141_RW*s),(2*L141_ST+L141_RW)*s);
+  for(let k=0;k<=2;k++)c.fillRect(X(E.ox-L141_RW),Y(E.oy+k*L141_ST), (5*L141_ST+L141_RW)*s, Math.max(2,L141_RW*s));
   const cols=["#7a6f5c","#6e7a68","#6a7080","#7a6870","#687a76","#756a68","#68756a","#5c6068","#6f687a","#68706f"];
-  for(let j=0;j<2;j++)for(let i=0;i<5;i++){const x=E.ox+i*L141_ST,y=E.oy+j*L141_ST;c.fillStyle=cols[i+j*5];c.fillRect(X(x),Y(y),L141_B*s,L141_B*s);c.strokeStyle="#ffffff22";c.lineWidth=1;c.strokeRect(X(x),Y(y),L141_B*s,L141_B*s)}
-  c.fillStyle="#d9ffe6";c.font="800 "+(big?13:8)+"px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("EKRON",X((E.ox+E.wx)/2),Y(E.oy-70));
+  for(let j=0;j<2;j++)for(let i=0;i<5;i++){const x=E.ox+i*L141_ST,y=E.oy+j*L141_ST;c.fillStyle=cols[i+j*5];c.fillRect(X(x),Y(y),L141_B*s,L141_B*s);c.strokeStyle="#ffffff33";c.lineWidth=1;c.strokeRect(X(x),Y(y),L141_B*s,L141_B*s)}
+  c.fillStyle="#d9ffe6";c.font="800 "+(big?13:9)+"px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("EKRON",X((E.ox+E.wx)/2),Y(E.oy-56));
+  c.fillStyle="#f6e7b0";c.font="800 8px system-ui,sans-serif";c.fillText("CIDADE",X(L141_WX/2),Y(36));
+ }else{
+  for(const d of L141_D){const x=l141O(d[0]),y=l141O(d[1]);c.fillStyle=d[3];c.fillRect(X(x),Y(y),L141_B*s,L141_B*s);c.strokeStyle="#00000040";c.lineWidth=1;c.strokeRect(X(x)+.5,Y(y)+.5,L141_B*s-1,L141_B*s-1)}
+  c.fillStyle="#4c5564";for(let k=0;k<=L141_NX;k++)c.fillRect(X(k*L141_ST),Y(0),Math.max(2,L141_RW*s),L141_WY*s);for(let k=0;k<=L141_NY;k++)c.fillRect(X(0),Y(k*L141_ST),L141_WX*s,Math.max(2,L141_RW*s));
+  try{const q=L141_D.find(d=>d[2]==="Quarteirão 19");if(q){const cx=l141O(q[0])+L141_B/2,cy=l141O(q[1])+L141_B/2;c.fillStyle="#ff4fa8";c.beginPath();c.arc(X(cx),Y(cy),big?6:3.5,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1;c.stroke();if(big){c.fillStyle="#ffe6f5";c.font="11px system-ui";c.fillText("Ekron Night",X(cx),Y(cy)-10)}}}catch(e){}
+  for(const p of L141_P){if(p.hid||p.x<0)continue;c.fillStyle=L141.near===p?"#ffd34d":"#f3eee2";c.fillRect(X(p.x),Y(p.y),Math.max(2,p.w*s),Math.max(2,p.d*s))}
+  if(big){c.font="14px sans-serif";c.textAlign="center";c.fillStyle="#fff";for(const p of L141_P)if(!p.hid&&p.x>=0)c.fillText(p.ic,X(p.dx),Y(p.y+p.d/2)+4)}
  }
- for(const d of L141_D){const x=l141O(d[0]),y=l141O(d[1]);c.fillStyle=d[3];c.fillRect(X(x),Y(y),L141_B*s,L141_B*s);c.strokeStyle="#00000040";c.lineWidth=1;c.strokeRect(X(x)+.5,Y(y)+.5,L141_B*s-1,L141_B*s-1)}
- c.fillStyle="#4c5564";for(let k=0;k<=L141_NX;k++)c.fillRect(X(k*L141_ST),Y(0),Math.max(2,L141_RW*s),L141_WY*s);for(let k=0;k<=L141_NY;k++)c.fillRect(X(0),Y(k*L141_ST),L141_WX*s,Math.max(2,L141_RW*s));
- c.fillStyle="#f6e7b0";c.font="800 "+(big?12:8)+"px system-ui,sans-serif";c.textAlign="center";c.fillText("CIDADE",X(L141_WX/2),Y(L141_WY+28));
- try{const q=L141_D.find(d=>d[2]==="Quarteirão 19");if(q){const cx=l141O(q[0])+L141_B/2,cy=l141O(q[1])+L141_B/2;c.fillStyle="#ff4fa8";c.beginPath();c.arc(X(cx),Y(cy),big?6:3.5,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1;c.stroke();if(big){c.fillStyle="#ffe6f5";c.font="11px system-ui";c.fillText("Ekron Night",X(cx),Y(cy)-10)}}}catch(e){}
- for(const p of L141_P){if(p.hid||p.x<0)continue;c.fillStyle=L141.near===p?"#ffd34d":"#f3eee2";c.fillRect(X(p.x),Y(p.y),Math.max(2,p.w*s),Math.max(2,p.d*s))}
- if(big){c.font="14px sans-serif";c.textAlign="center";c.fillStyle="#fff";for(const p of L141_P)if(!p.hid&&p.x>=0)c.fillText(p.ic,X(p.dx),Y(p.y+p.d/2)+4)}
  c.fillStyle="#d7ecff";c.font="800 "+(big?12:9)+"px system-ui";c.textAlign="left";c.textBaseline="alphabetic";c.fillText("N",7,13);
  const P=L141.pl;if(P){c.fillStyle="#ff3b3b";c.strokeStyle="#fff";c.lineWidth=big?2.5:1.8;c.beginPath();c.arc(X(P.x),Y(P.y),big?6:4.2,0,7);c.fill();c.stroke()}}
 /* ---------- entradas no menu ---------- */
@@ -34427,6 +34436,7 @@ BASQUETE
 
   try { L81_LOG.unshift(["Lote 193","21/12/2026","Ronda: até 5 recrutas e perseguição", "O policial pode recrutar até 5 NPCs da calçada. Os recrutados entram na viatura com o jogador e saem junto. A perseguição do bandido usa um carro de verdade, foge e é atualizada no passo do jogo."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 194")) L81_LOG.unshift(["Lote 194","21/12/2026","Perseguição, show, garçom e minimapa", "A perseguição policial acontece a cada 3 minutos e o bandido aparece longe, para o policial atravessar o mapa. O Fazer Show paga R$ 2.000. Na Ekron Night o garçom vende comida e bebida. Ekron aparece no minimapa, com moldura dourada e os rótulos EKRON, CIDADE e N."]); } catch(e) {}
+  try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 195")) L81_LOG.unshift(["Lote 195","21/12/2026","Minimapa por região", "Na cidade o minimapa mostra só a CIDADE. Ao entrar em Ekron, o minimapa passa a mostrar só Ekron. Na Zona Rural continua o mapa da fazenda."]); } catch(e) {}
 })();
 
 /* Aumenta ainda mais o fluxo de NPCs nas calçadas */
