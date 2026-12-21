@@ -33619,13 +33619,18 @@ BASQUETE
           const look = LOOKS[i % LOOKS.length];
           O.push({ y: dy, f: () => drawPerson(c, dx, dy, t, i, look, "dance") });
         }
-        /* garçom bem devagar, só dentro da boate */
-        garcom.t += 0.0025;
-        const gx = pos.x + 70 + ((Math.sin(garcom.t) + 1) / 2) * (pos.w - 140);
-        const gy = pos.y + 140 + Math.cos(garcom.t * 0.5) * 30;
-        garcom.x = gx; garcom.y = gy;
+        /* garçom bem devagar, só dentro da boate; para enquanto o menu de pedido está aberto */
+        const pedidoAberto = !!document.getElementById("l193-garcom");
+        if (!pedidoAberto) {
+          garcom.t += 0.0025;
+          garcom.x = pos.x + 70 + ((Math.sin(garcom.t) + 1) / 2) * (pos.w - 140);
+          garcom.y = pos.y + 140 + Math.cos(garcom.t * 0.5) * 30;
+          garcom.dir = Math.cos(garcom.t) >= 0 ? 1 : -1;
+        }
+        const gx = garcom.x, gy = garcom.y;
+        const face = pedidoAberto && L141.pl ? (L141.pl.x < gx ? "l" : "r") : (garcom.dir > 0 ? "r" : "l");
         O.push({ y: gy, f: () => {
-          if (typeof l141Person === "function") l141Person(c, gx, gy, garcom.dir > 0 ? "r" : "l", garcom.t * 40, { sk: "#e0ac69", sh: "#f4f6f8", hr: "#2a2118" }, true);
+          if (typeof l141Person === "function") l141Person(c, gx, gy, face, pedidoAberto ? 0 : garcom.t * 40, { sk: "#e0ac69", sh: "#f4f6f8", hr: "#2a2118" }, !pedidoAberto);
           c.fillStyle = "#e5ad42"; c.fillRect(gx - 10, gy - 30, 20, 3);
           c.fillStyle = "#fff"; c.font = "800 11px system-ui"; c.textAlign = "center";
           c.fillText("Garçom", gx, gy - 58);
@@ -34475,6 +34480,7 @@ BASQUETE
   try { L81_LOG.unshift(["Lote 193","21/12/2026","Ronda: até 5 recrutas e perseguição", "O policial pode recrutar até 5 NPCs da calçada. Os recrutados entram na viatura com o jogador e saem junto. A perseguição do bandido usa um carro de verdade, foge e é atualizada no passo do jogo."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 194")) L81_LOG.unshift(["Lote 194","21/12/2026","Perseguição, show, garçom e minimapa", "A perseguição policial acontece a cada 3 minutos e o bandido aparece longe, para o policial atravessar o mapa. O Fazer Show paga R$ 2.000. Na Ekron Night o garçom vende comida e bebida. Ekron aparece no minimapa, com moldura dourada e os rótulos EKRON, CIDADE e N."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 195")) L81_LOG.unshift(["Lote 195","21/12/2026","Minimapa por região", "Na cidade o minimapa mostra só a CIDADE. Ao entrar em Ekron, o minimapa passa a mostrar só Ekron. Na Zona Rural continua o mapa da fazenda."]); } catch(e) {}
+  try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 197")) L81_LOG.unshift(["Lote 197","21/12/2026","Garçom parado no pedido", "Ao clicar em Pedir ao garçom, o garçom da Ekron Night fica parado até o jogador fechar o menu."]); } catch(e) {}
 })();
 
 /* Aumenta ainda mais o fluxo de NPCs nas calçadas */
