@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v189</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v190</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -14571,7 +14571,7 @@ function l36MgEnd(){const G=L36MG;if(!G||G.done)return;G.done=true;cancelAnimati
 
 /* ================= 20. Favela: 45% de chance de virar Dono e gestão do morro ================= */
 l30CoupRisk=function(){return 55};
-const L36_POLX=1.5,L36_BMAX=50,L36_BCOST=20000,L36_BSAL=2000;
+const L36_POLX=1.5,L36_BMAX=52,L36_BCOST=20000,L36_BSAL=2000; /* Lote 190: +2 bandidos (máx 52) */
 const L36_PROD=[["cig","🚬","Cigarros",30000,600,140],["acu","🍬","Açúcar",80000,1500,90],["ped","🪨","Pedra",200000,4000,60],["vac","💉","Vacina",150000,3000,55],["per","🌸","Perfume",100000,2200,75]];
 const L36_PR=[["Barato",.8,1.3],["Normal",1,1],["Caro",1.4,.6]];
 const L36_ARM=[[1,0,[["pist","🔫","Pistola",15000,3],["de","🔫","Desert Eagle",35000,5],["gra","💣","Granada",25000,6]]],[2,10,[["f762","🪖","Fuzil 762",120000,14],["colt","🔫","Colt",80000,10],["ak","🪖","AK-47",150000,16],["esc","💥","Escopeta",90000,12]]],
@@ -25873,7 +25873,7 @@ ECONOMIA
 /* ===== Lote 141 · Mapa 2D aberto da cidade (etapa 1) =====
    O jogador anda por uma cidade vista de cima. Cada conteúdo do jogo é um prédio:
    chegar na porta e tocar em Entrar abre a tela que já existe. O menu continua como atalho. */
-const L141_B=1200,L141_K=L141_B/700,L141_RW=300,L141_ST=L141_RW+L141_B,L141_N=4,L141_NX=5,L141_NY=4,L141_WX=L141_RW+L141_NX*L141_ST,L141_WY=L141_RW+L141_NY*L141_ST,L141_WS=Math.max(L141_WX,L141_WY); /* Lote 161: ruas de 300, 5 colunas x 4 linhas */ /* mundo 6000 x 6000 (Lote 144: quarteirões de 1200; Lote 146: ruas de 240) */
+const L141_B=1200,L141_K=L141_B/700,L141_RW=450,L141_ST=L141_RW+L141_B,L141_N=4,L141_NX=5,L141_NY=5,L141_WX=L141_RW+L141_NX*L141_ST,L141_WY=L141_RW+L141_NY*L141_ST,L141_WS=Math.max(L141_WX,L141_WY); /* Lote 190: ruas 450, 5x5 (=+5 quarteirões), cidade = CIDADE */ /* Lote 161: ruas de 300, 5 colunas x 4 linhas */ /* mundo 6000 x 6000 (Lote 144: quarteirões de 1200; Lote 146: ruas de 240) */
 const l141O=i=>L141_RW+i*L141_ST; /* origem do quarteirão i */
 const l141Q=(i,v)=>l141O(i)+v*L141_K; /* posição local (0–700) esticada para o quarteirão grande */
 /* quarteirões: [col,linha,nome,chão] */
@@ -25882,7 +25882,8 @@ const L141_D=[
  [0,1,"Zona Industrial","#5e5a55"],[1,1,"Centro Financeiro","#7d7f86"],[2,1,"Praça dos Poderes","#8b8676"],[3,1,"Estádio","#3c6b33"],
  [0,2,"Morro","#6b5a45"],[1,2,"Serviços","#767a80"],[2,2,"Zona de Lazer","#4a3f5c"],[3,2,"Dojo Hero Combat","#3f6b3a"],
  [0,3,"Praça de Lazer","#6f7d5c"],[1,3,"Shopping","#7a7680"],[2,3,"Autódromo","#4d5a4a"],[3,3,"Lago","#3f7040"],
- [4,0,"Parque da Cidade","#3d6e35"],[4,1,"Quarteirão 17","#8a8270"],[4,2,"Quarteirão 18","#8a8270"],[4,3,"Oficina de Pintura","#6a6e74"]];
+ [4,0,"Parque da Cidade","#3d6e35"],[4,1,"Quarteirão 17","#8a8270"],[4,2,"Quarteirão 18","#8a8270"],[4,3,"Oficina de Pintura","#6a6e74"],
+ [0,4,"Quarteirão 19","#8a8270"],[1,4,"Quarteirão 20","#8a8270"],[2,4,"Arena de Basquete","#c45c26"],[3,4,"Quarteirão 21","#8a8270"],[4,4,"Quarteirão 22","#8a8270"]];
 /* locais: k = tela do jogo, b = quarteirão, r = [x,y,w,d] dentro do quarteirão, st = estilo, h = altura */
 const L141_P=[
  {k:"aero",n:"Aeroporto",ic:"✈️",b:[0,0],r:[110,330,480,190],st:"terminal",h:70},
@@ -25986,7 +25987,7 @@ function l141Open(){if(L141.on)return;l141Build();const st=l141St();if(l141Hit(s
  L141.touch=(typeof matchMedia==="function"&&matchMedia("(pointer: coarse)").matches)||("ontouchstart" in window&&innerWidth<1000);
  const el=document.createElement("div");el.className="l141"+(L141.touch?" touch":"");L141.el=el;
  el.innerHTML=`<canvas class="l141-cv"></canvas>
- <div class="l141-top"><button class="l141-b" data-m="sair" aria-label="Sair do mapa">⬅ Menu</button><div class="l141-tt"><b>🗺️ <span class="l141-dist">Cidade</span></b><small class="l141-cash"></small></div></div>
+ <div class="l141-top"><button class="l141-b" data-m="sair" aria-label="Sair do mapa">⬅ Menu</button><div class="l141-tt"><b>🗺️ <span class="l141-dist">CIDADE</span></b><small class="l141-cash"></small></div></div>
  <div class="l141-side"><canvas class="l141-mm" width="132" height="132" data-m="locais" aria-label="Minimapa"></canvas><button class="l141-b" data-m="locais">🧭 Locais</button></div>
  <div class="l141-hud"></div><button class="l141-atk" type="button" hidden aria-label="Atacar">👊<small>Atacar</small></button>
  <div class="l141-act"></div><div class="l141-msg"></div>
@@ -26002,7 +26003,7 @@ function l141Open(){if(L141.on)return;l141Build();const st=l141St();if(l141Hit(s
  const up=e=>{if(L141.joy&&L141.joy.id===e.pointerId)L141.joy=null};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
  let last=performance.now();const fr=now=>{if(!L141.on)return;L141.raf=requestAnimationFrame(fr);const dt=Math.min(.05,(now-last)/1000);last=now;try{l141Step(dt);l141Draw()}catch(e){console.error("[L141]",e)}};
  L141.raf=requestAnimationFrame(fr);
- if(!st.seen){st.seen=1;l141Msg(L141.touch?"Bem-vindo à cidade! Arraste o dedo para andar. Cada prédio é um conteúdo do jogo.":"Bem-vindo à cidade! Ande com WASD. Cada prédio é um conteúdo do jogo.",5000)}
+ if(!st.seen){st.seen=1;l141Msg(L141.touch?"Bem-vindo à CIDADE! Arraste o dedo para andar. Cada prédio é um conteúdo do jogo.":"Bem-vindo à CIDADE! Ande com WASD. Cada prédio é um conteúdo do jogo.",5000)}
  try{save()}catch(e){}}
 function l141Close(){if(!L141.on)return;L141.on=false;cancelAnimationFrame(L141.raf);const st=l141St();if(L141.pl){st.x=Math.round(L141.pl.x);st.y=Math.round(L141.pl.y)}
  if(L141.el)L141.el.remove();L141.el=null;document.body.classList.remove("l141-on");try{save()}catch(e){}}
@@ -26012,7 +26013,7 @@ function l141Msg(t,ms){const m=L141.el&&L141.el.querySelector(".l141-msg");if(!m
 function l141Taxi(k){const p=L141_P.find(q=>q.k===k);if(!p||!L141.pl)return;L141.pl.x=p.dx;L141.pl.y=p.dy+34;L141.pl.dir="u";L141.cam.x=L141.pl.x;L141.cam.y=L141.pl.y;l141Panel(false);l141Msg(`🚕 Táxi até ${p.ic} ${p.n}`)}
 function l141Panel(on){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;if(!on){pn.hidden=true;pn.innerHTML="";return}
  const grp={};L141_P.forEach(p=>{(grp[p.dist]=grp[p.dist]||[]).push(p)});
- pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>🧭 Locais da cidade</b><button class="l141-b" data-m="fechar">✕</button></div><canvas class="l141-big" width="300" height="300"></canvas><small class="l141-tip">Toque em 🚕 para ir de táxi até a porta (grátis) ou em Entrar para abrir direto.</small>
+ pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>🧭 Locais da CIDADE</b><button class="l141-b" data-m="fechar">✕</button></div><canvas class="l141-big" width="300" height="300"></canvas><small class="l141-tip">Toque em 🚕 para ir de táxi até a porta (grátis) ou em Entrar para abrir direto.</small>
  ${Object.keys(grp).map(d=>`<div class="l141-pg"><h4>${d}</h4>${grp[d].map(p=>`<div class="l141-pi"><span>${p.ic}</span><b>${p.n}</b><button class="l141-b" data-m="taxi" data-k="${p.k}">🚕</button><button class="l141-b l141-y" data-m="entrar" data-k="${p.k}">Entrar</button></div>`).join("")}</div>`).join("")}</div>`;
  pn.hidden=false;l141Mini(pn.querySelector(".l141-big"),true)}
 function l141Click(e){const b=e.target.closest("[data-m]");if(!b)return;e.stopPropagation();const m=b.dataset.m;
@@ -31611,5 +31612,734 @@ PERFORMANCE
 O ajuste superficial "Lote 188 Hero Combat mais fluido" foi substituído por este overhaul.`])
 }}catch(e){}
 })();
+
+/* ===== Lote 190 · CIDADE + Ekron + Auto Shopping + Basquete (v190) =====
+   1) Mapa atual rotulado CIDADE; +5 quarteirões; ruas mais largas; +2 bandidos no morro.
+   2) Auto Shopping: +5 modelos; preview com escala/aspecto consistentes.
+   3) Nova cidade ao norte: Ekron (10 quarteirões com placa; 1 com 5 lojas "em breve").
+   4) Lazer › Basquete: partida 2D, gestão (time/estádio/técnico/renda/patrocínio/treino) e campeonato online (Supabase RPC ou stub). */
+(function(){
+"use strict";
+try{document.title="Crims Deluxe 3 · v190"}catch(e){}
+
+/* ---------- CSS ---------- */
+try{
+ const st=document.createElement("style");st.id="l190-css";
+ st.textContent=`
+.l190-cargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;margin:8px 0 4px}
+.l190-carcard{display:grid;justify-items:center;gap:4px;padding:8px 6px;border-radius:12px;background:#ffffff0f;border:1px solid #ffffff22}
+.l190-carcard.on{border-color:#7dff9b;background:#7dff9b18}
+.l190-carcard canvas{width:96px;height:54px;display:block;background:#2a2e35;border-radius:8px}
+.l190-carcard b{font-size:11px;text-align:center;line-height:1.2}
+.l190-carcard small{font-size:10px;color:#b8c4d4}
+.l190-placa{pointer-events:none}
+.l190-bb-ov{position:fixed;inset:0;z-index:12000;background:#0b1020f2;display:flex;align-items:stretch;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.l190-bb-box{width:min(1100px,100%);height:100%;display:grid;grid-template-rows:auto 1fr;gap:0;color:#e8eef8}
+.l190-bb-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#12182a;border-bottom:1px solid #ffffff22;flex-wrap:wrap}
+.l190-bb-hd b{font-size:16px}.l190-bb-hd .sp{flex:1}
+.l190-bb-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#0f1524;border-bottom:1px solid #ffffff14}
+.l190-bb-tabs button{border:0;border-radius:999px;padding:7px 12px;background:#ffffff14;color:#dfe7f5;font-weight:700;cursor:pointer}
+.l190-bb-tabs button.on{background:#e5ad42;color:#1a1206}
+.l190-bb-body{overflow:auto;padding:12px}
+.l190-bb-court{width:100%;max-width:920px;margin:0 auto;display:block;background:#1b3a28;border-radius:14px;touch-action:none}
+.l190-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.l190-kpi>div{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:12px;padding:10px}
+.l190-kpi small{display:block;color:#9eb0c8;font-size:11px}.l190-kpi b{font-size:15px}
+.l190-list{display:grid;gap:8px}.l190-it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1a}
+.l190-soon{display:grid;justify-items:center;gap:2px;padding:10px 6px;border:1px dashed #ffffff33;border-radius:10px;background:repeating-linear-gradient(135deg,#ffffff08 0 8px,#0000 8px 16px)}
+.l190-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
+`;
+ if(!document.getElementById("l190-css"))document.head.appendChild(st);
+}catch(e){console.error("L190 css",e)}
+
+/* ---------- 1) CIDADE: placas + distAt + bandidos + quarteirões vazios novos ---------- */
+try{
+ const _dist=l141DistAt;
+ l141DistAt=function(x,y){
+  try{if(typeof l190EkDist==="function"){const e=l190EkDist(x,y);if(e)return e}}catch(e){}
+  const n=_dist.apply(this,arguments);
+  if(n==="Avenida")return "CIDADE · Avenida";
+  if(n&&!/^CIDADE|^Ekron|^Estrada|^Zona Rural|^Floresta/.test(n))return "CIDADE · "+n;
+  return n;
+ };
+}catch(e){console.error("L190 dist",e)}
+
+try{
+ /* entrada da CIDADE (sul e norte internos) */
+ const _top=L141.hookTop;
+ L141.hookTop=function(c,vis,t,z){
+  if(_top)_top.apply(this,arguments);
+  try{
+   const sx=L141_WX/2,sy=L141_RW/2;
+   if(vis(sx-220,20,440,90)){
+    c.save();c.translate(sx,48);
+    c.fillStyle="#1b1b1b";c.fillRect(-180,-28,360,56);c.fillStyle="#f2c230";c.fillRect(-174,-22,348,44);
+    c.fillStyle="#1b1b1b";c.font="900 28px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("CIDADE",0,0);
+    c.restore();
+   }
+   const sx2=L141_WX/2,sy2=L141_WY-L141_RW/2;
+   if(vis(sx2-220,sy2-40,440,90)){
+    c.save();c.translate(sx2,sy2);
+    c.fillStyle="#1b1b1b";c.fillRect(-180,-28,360,56);c.fillStyle="#f2c230";c.fillRect(-174,-22,348,44);
+    c.fillStyle="#1b1b1b";c.font="900 28px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("CIDADE",0,0);
+    c.restore();
+   }
+  }catch(e){}
+ };
+}catch(e){console.error("L190 cidade sign",e)}
+
+try{
+ /* desenha placas nos quarteirões 19–22 e marca Arena */
+ const _flat=L141.hookFlat;
+ L141.hookFlat=function(c,vis,t,night){
+  if(_flat)_flat.apply(this,arguments);
+  try{
+   const B=L141_B;
+   for(const [i,j,n,soon] of [[0,4,19,1],[1,4,20,1],[3,4,21,1],[4,4,22,1]]){
+    const ox=l141O(i),oy=l141O(j);if(!vis(ox,oy,B,B))continue;
+    c.fillStyle="#9b8b6c";c.fillRect(ox+16,oy+16,B-32,B-32);
+    c.strokeStyle="#6b5a3c";c.lineWidth=5;c.setLineDash([26,12]);c.strokeRect(ox+40,oy+40,B-80,B-80);c.setLineDash([]);
+    c.save();c.globalAlpha=.28;c.fillStyle="#fff";c.font="900 320px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(String(n),ox+B/2,oy+B/2);c.restore();
+    const sx=ox+B/2,sy=oy+B-110;
+    c.fillStyle="#3b2a18";c.fillRect(sx-5,sy,10,56);
+    c.fillStyle="#1b1b1b";c.fillRect(sx-150,sy-62,300,68);
+    c.fillStyle="#f2c230";c.fillRect(sx-144,sy-56,288,56);
+    c.fillStyle="#1b1b1b";c.textAlign="center";c.font="900 26px system-ui,sans-serif";c.fillText("QUARTEIRÃO "+n,sx,sy-28);
+    c.font="800 18px system-ui,sans-serif";c.fillText(soon?"EM BREVE":"",sx,sy-6);
+   }
+   /* arena de basquete (chão) */
+   {const ox=l141O(2),oy=l141O(4);if(vis(ox,oy,B,B)){
+    c.fillStyle="#2f6b45";c.fillRect(ox+40,oy+40,B-80,B-80);
+    c.strokeStyle="#fff";c.lineWidth=4;c.strokeRect(ox+120,oy+180,B-240,B-360);
+    c.beginPath();c.arc(ox+B/2,oy+B/2,70,0,7);c.stroke();
+    c.fillStyle="#e5ad42";c.font="900 36px system-ui,sans-serif";c.textAlign="center";c.fillText("BASQUETE",ox+B/2,oy+120);
+   }}
+  }catch(e){}
+ };
+}catch(e){console.error("L190 flats",e)}
+
+try{
+ /* porta da Arena de Basquete no mapa */
+ const ox=l141O(2),oy=l141O(4);
+ if(!L141_P.some(p=>p.k==="l190bb")){
+  const p={k:"l190bb",n:"Arena de Basquete",ic:"🏀",b:[2,4],r:[180,220,340,280],st:"l190arena",h:70,c:"#c45c26"};
+  p.w=520;p.d=360;p.x=ox+220;p.y=oy+260;p.dx=p.x+p.w/2;p.dy=p.y+p.d;p.dist="Arena de Basquete";
+  L141_P.push(p);
+ }
+ const _bld=l141Bld;
+ l141Bld=function(c,p,t,night,main){
+  if(p&&p.st==="l190arena"){
+   const x=p.x,y=p.y,w=p.w,d=p.d,H=p.h||70,wy=y+d-H;
+   c.fillStyle="#00000044";c.fillRect(x+8,y+d-4,w,14);
+   c.fillStyle="#2f6b45";c.fillRect(x,y,w,d-H);
+   c.strokeStyle="#ffffffcc";c.lineWidth=3;c.strokeRect(x+30,y+30,w-60,d-H-60);
+   c.beginPath();c.arc(x+w/2,y+(d-H)/2,40,0,7);c.stroke();
+   c.fillStyle="#d35400";c.fillRect(x,wy,w,H);
+   c.fillStyle="#fff";c.font="900 28px system-ui,sans-serif";c.textAlign="center";c.fillText("🏀 ARENA",x+w/2,wy+H/2+8);
+   return;
+  }
+  return _bld.apply(this,arguments);
+ };
+ const _ent=l141Enter;
+ l141Enter=function(p){if(p&&p.k==="l190bb"){l190BbOpen("jogo");return}return _ent.apply(this,arguments)};
+}catch(e){console.error("L190 arena porta",e)}
+
+try{
+ /* +2 bandidos uma vez para quem já é dono */
+ function l190BandBoost(){
+  if(!S||!S.l36||!S.l36.fav)return;
+  if(S.l190&&S.l190.band2)return;
+  S.l190=S.l190||{};
+  try{if(typeof l36Dono==="function"&&l36Dono()){S.l36.fav.b=Math.min(L36_BMAX,(S.l36.fav.b||0)+2);S.l190.band2=1;try{save()}catch(e){}}}catch(e){}
+ }
+ setTimeout(l190BandBoost,800);
+}catch(e){console.error("L190 band",e)}
+
+/* ---------- 2) Auto Shopping: +5 modelos + escala ---------- */
+try{
+ const extra=[
+  ["van","Van familiar",9e6,1.02],
+  ["trk","Caminhonete turbo",18e6,1.08],
+  ["rac","Protótipo de pista",4e7,1.22],
+  ["lux","Limusine blindada",7e7,.92],
+  ["off","Jipe off-road",12e6,1.05]
+ ];
+ if(L162_SHOP&&L162_SHOP.cs){
+  const have=new Set(L162_SHOP.cs.it.map(x=>x[0]));
+  extra.forEach(it=>{if(!have.has(it[0]))L162_SHOP.cs.it.push(it)});
+  L162_SHOP.cs.d=L162_SHOP.cs.it.length+" estilos de carro";
+ }
+ const L190_CAR_SZ={sed:[88,38],pic:[96,42],suv:[90,44],spt:[86,40],cls:[94,38],van:[100,46],trk:[102,44],rac:[84,36],lux:[110,42],off:[98,46]};
+ const L190_CAR_COL={sed:"#2c3e50",pic:"#a04000",suv:"#1c1c1c",spt:"#c0392b",cls:"#1f618d",van:"#5d6d7e",trk:"#7d3c98",rac:"#e67e22",lux:"#111111",off:"#1e8449"};
+ const _body=l162CarBody;
+ l162CarBody=function(c,sty,col,driving,night){
+  if(["van","trk","rac","lux","off"].includes(sty)){
+   const sh=k=>l141Shade(col,k);const L=L190_CAR_SZ[sty]||[90,40],hl=L[0]/2,hw=L[1]/2;
+   c.fillStyle="#111";c.fillRect(-hl+10,-hw-4,16,8);c.fillRect(hl-28,-hw-4,16,8);c.fillRect(-hl+10,hw-4,16,8);c.fillRect(hl-28,hw-4,16,8);
+   c.fillStyle=col;
+   if(sty==="rac"){c.beginPath();c.moveTo(-hl,-hw+8);c.lineTo(hl-8,-hw);c.lineTo(hl,0);c.lineTo(hl-8,hw);c.lineTo(-hl,hw-8);c.closePath();c.fill();c.fillStyle="#1b2a3a";c.fillRect(-8,-12,28,24);c.fillStyle="#ffffffcc";c.fillRect(-hl,-3,L[0]-10,2);c.fillRect(-hl,1,L[0]-10,2)}
+   else if(sty==="lux"){l141RR(c,-hl,-hw,L[0],L[1],12);c.fill();c.fillStyle=sh(.18);l141RR(c,-hl+14,-hw+5,70,L[1]-10,8);c.fill();c.fillStyle="#1b2a3a";c.fillRect(hl-28,-hw+6,12,L[1]-12);c.fillRect(-hl+8,-hw+7,10,L[1]-14)}
+   else if(sty==="van"){l141RR(c,-hl,-hw,L[0],L[1],8);c.fill();c.fillStyle=sh(.2);l141RR(c,-hl+8,-hw+4,L[0]-28,L[1]-8,6);c.fill();c.fillStyle="#1b2a3a";c.fillRect(hl-22,-hw+6,10,L[1]-12);for(let k=0;k<3;k++)c.fillRect(-hl+18+k*18,-hw+8,12,L[1]-16)}
+   else if(sty==="trk"){l141RR(c,-hl,-hw,L[0],L[1],7);c.fill();c.fillStyle=sh(-.25);c.fillRect(-hl+6,-hw+5,52,L[1]-10);c.fillStyle=sh(.15);l141RR(c,hl-42,-hw+3,34,L[1]-6,6);c.fill();c.fillStyle="#1b2a3a";c.fillRect(hl-18,-hw+6,8,L[1]-12)}
+   else{l141RR(c,-hl,-hw,L[0],L[1],8);c.fill();c.fillStyle=sh(.15);l141RR(c,-hl+12,-hw+5,55,L[1]-10,6);c.fill();c.fillStyle="#1b2a3a";c.fillRect(hl-24,-hw+7,10,L[1]-14);c.fillStyle="#5a3a1a";c.fillRect(-hl-2,-hw+10,8,L[1]-20)}
+   c.fillStyle="#ffe9a0";c.fillRect(hl-3,-hw+4,4,7);c.fillRect(hl-3,hw-11,4,7);c.fillStyle="#d32f2f";c.fillRect(-hl-1,-hw+4,3,7);c.fillRect(-hl-1,hw-11,3,7);
+   if(driving){c.fillStyle="#f1c27d";c.beginPath();c.arc(-2,-7,6.5,0,7);c.fill()}
+   if(night&&driving){c.globalCompositeOperation="lighter";c.fillStyle="#fff6c055";c.beginPath();c.moveTo(hl,-hw+4);c.lineTo(hl+120,-50);c.lineTo(hl+120,50);c.lineTo(hl,hw-4);c.fill();c.globalCompositeOperation="source-over"}
+   return;
+  }
+  return _body.apply(this,arguments);
+ };
+ /* preview do shopping com escala uniforme */
+ const _shop=l162Shop;
+ l162Shop=function(t){
+  const r=_shop.apply(this,arguments);
+  try{
+   if(t==="cs"){
+    const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return r;
+    const old=pn.querySelector(".l162-cv");if(old)old.remove();
+    const list=pn.querySelector(".l162-list");if(!list)return r;
+    const G=L162(),Sx=L162_SHOP.cs,eq=G.cs;
+    const grid=document.createElement("div");grid.className="l190-cargrid";
+    Sx.it.forEach(it=>{
+     const card=document.createElement("div");card.className="l190-carcard"+(eq===it[0]?" on":"");
+     const cv=document.createElement("canvas");cv.width=192;cv.height=108;
+     const c=cv.getContext("2d");c.fillStyle="#2a2e35";c.fillRect(0,0,192,108);
+     c.save();c.translate(96,58);c.scale(1.15,1.15);c.rotate(-Math.PI/2);
+     try{l162CarBody(c,it[0],L161().cc||L190_CAR_COL[it[0]]||"#444",false,false)}catch(e){}
+     c.restore();
+     card.appendChild(cv);
+     const b=document.createElement("b");b.textContent=it[1];card.appendChild(b);
+     const sm=document.createElement("small");sm.textContent="×"+String(it[3]).replace(".",",");card.appendChild(sm);
+     grid.appendChild(card);
+    });
+    list.parentNode.insertBefore(grid,list);
+   }
+  }catch(e){console.error("L190 shop preview",e)}
+  return r;
+ };
+ /* defaults de cor nos cars online */
+ const _draw=l144DrawCar;
+ l144DrawCar=function(c,car,driving,night){
+  try{
+   const st=l144St();let sty=car&&car.sty;if(car&&car===st.car)sty=L162().cs;
+   if(sty&&L190_CAR_SZ[sty]&&l162Item("cs",sty)){
+    const cc=car===st.car?(L161().cc||""):car.col;
+    c.save();c.translate(car.x,car.y);c.fillStyle="#00000055";c.beginPath();c.ellipse(4,8,48,24,car.a,0,7);c.fill();c.rotate(car.a);
+    l162CarBody(c,sty,cc||L190_CAR_COL[sty]||"#444",driving,night);c.restore();
+    if(!driving&&car===st.car){c.font="800 13px system-ui,sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";c.fillStyle="#9fe0ff";const t="🚗 "+(l162Item("cs",sty)[1]);c.strokeText(t,car.x,car.y-34);c.fillText(t,car.x,car.y-34)}
+    return;
+   }
+  }catch(e){}
+  return _draw.apply(this,arguments);
+ };
+}catch(e){console.error("L190 cars",e)}
+
+/* ---------- 3) Ekron (norte) ---------- */
+const L190_EK_FW=2*L141_ST; /* floresta buffer */
+const L190_EK_Y1=0; /* sul da floresta = topo da CIDADE */
+const L190_EK_Y0=-L190_EK_FW; /* norte da floresta */
+const L190_EK_NX=5,L190_EK_NY=2;
+const L190_EK_OX=L141_RW; /* alinhado com a grade da CIDADE */
+const L190_EK_OY=L190_EK_Y0-L190_EK_NY*L141_ST-L141_RW;
+const L190_EK_WX=L190_EK_OX+L190_EK_NX*L141_ST;
+const L190_EK_WY0=L190_EK_OY;
+const L190_EK_WY1=L190_EK_Y0;
+const L190_EK_ROAD_X=l141O(2)+L141_B/2-L141_RW/2; /* estrada vertical saindo do quarteirão col 2 */
+const L190={ekNear:null,ekBuilt:0};
+const L190_EK_D=[];
+(function(){
+ const names=[
+  [0,0,"Ekron · Q1"],[1,0,"Ekron · Q2"],[2,0,"Ekron · Q3"],[3,0,"Ekron · Q4"],[4,0,"Ekron · Q5"],
+  [0,1,"Ekron · Q6"],[1,1,"Ekron · Q7"],[2,1,"Ekron · Galeria"],[3,1,"Ekron · Q9"],[4,1,"Ekron · Q10"]
+ ];
+ const cols=["#7a6f5c","#6e7a68","#6a7080","#7a6870","#687a76","#756a68","#68756a","#5c6068","#6f687a","#68706f"];
+ names.forEach(([i,j,n],k)=>L190_EK_D.push([i,j,n,cols[k%cols.length]]));
+})();
+function l190EkO(i,j){return {x:L190_EK_OX+i*L141_ST,y:L190_EK_OY+j*L141_ST}}
+function l190EkIn(x,y,rad){rad=rad||0; /* estrada + floresta + cidade Ekron */
+ if(x>L190_EK_ROAD_X+rad&&x<L190_EK_ROAD_X+L141_RW-rad&&y>L190_EK_OY+rad&&y<L141_RW)return true;
+ if(x>L190_EK_OX-L141_RW+rad&&x<L190_EK_WX+L141_RW-rad&&y>L190_EK_OY+rad&&y<L190_EK_Y0+L141_RW)return true;
+ return false;
+}
+function l190EkSolid(x,y,rad){
+ for(const d of L190_EK_D){
+  const o=l190EkO(d[0],d[1]),bx=o.x+16,by=o.y+16,bw=L141_B-32,bh=L141_B-32;
+  /* deixar passagem nas calçadas externas dos quarteirões */
+  if(x>bx+40-rad&&x<bx+bw-40+rad&&y>by+40-rad&&y<by+bh-40+rad){
+   /* galeria (lojas) tem praça central walkable */
+   if(d[0]===2&&d[1]===1){
+    if(x>bx+180-rad&&x<bx+bw-180+rad&&y>by+200-rad&&y<by+bh-200+rad)return false;
+   }
+   return true;
+  }
+ }
+ return false;
+}
+function l190EkDist(x,y){
+ if(y>=0)return null;
+ if(y>L190_EK_Y0-20&&x>L190_EK_ROAD_X-40&&x<L190_EK_ROAD_X+L141_RW+40)return "Estrada para Ekron";
+ if(y>L190_EK_Y0)return "Floresta do Norte";
+ for(const d of L190_EK_D){const o=l190EkO(d[0],d[1]);if(x>=o.x&&x<=o.x+L141_B&&y>=o.y&&y<=o.y+L141_B)return d[2]}
+ if(l190EkIn(x,y,0))return "Ekron";
+ return null;
+}
+try{
+ const _hit=l141Hit;
+ l141Hit=function(x,y,rad){
+  if(y<rad||y<0){
+   if(l190EkIn(x,y,rad))return l190EkSolid(x,y,rad);
+   /* permite só a estrada norte ligada à CIDADE */
+   if(x>L190_EK_ROAD_X+rad&&x<L190_EK_ROAD_X+L141_RW-rad&&y>-L190_EK_FW-L141_RW)return false;
+   if(y<0)return true;
+  }
+  return _hit.apply(this,arguments);
+ };
+}catch(e){console.error("L190 ek hit",e)}
+
+function l190EkDraw(c,vis,t,night){
+ /* floresta buffer */
+ if(vis(0,L190_EK_Y0-20,L141_WX,L190_EK_FW+40)){
+  c.fillStyle="#1f3a1c";c.fillRect(0,L190_EK_Y0,L141_WX,L190_EK_FW);
+ }
+ /* estrada norte */
+ c.fillStyle="#3a3d42";c.fillRect(L190_EK_ROAD_X,L190_EK_OY,L141_RW, -L190_EK_OY+L141_RW);
+ c.fillStyle="#e8d36a";for(let s=L190_EK_OY;s<L141_RW;s+=60)c.fillRect(L190_EK_ROAD_X+L141_RW/2-2,s,4,30);
+ /* grade Ekron */
+ c.fillStyle="#3a3d42";
+ for(let k=0;k<=L190_EK_NX;k++)c.fillRect(L190_EK_OX+k*L141_ST-L141_RW,L190_EK_OY,L141_RW,L190_EK_NY*L141_ST+L141_RW);
+ for(let k=0;k<=L190_EK_NY;k++)c.fillRect(L190_EK_OX-L141_RW,L190_EK_OY+k*L141_ST,L190_EK_NX*L141_ST+L141_RW,L141_RW);
+ for(const d of L190_EK_D){
+  const o=l190EkO(d[0],d[1]);if(!vis(o.x-20,o.y-20,L141_B+40,L141_B+40))continue;
+  c.fillStyle="#b9b4a8";c.fillRect(o.x-12,o.y-12,L141_B+24,L141_B+24);
+  c.fillStyle=d[3];c.fillRect(o.x+16,o.y+16,L141_B-32,L141_B-32);
+  /* placa pequena na entrada (sul do quarteirão) */
+  const sx=o.x+L141_B/2,sy=o.y+L141_B-36;
+  c.fillStyle="#2a1c10";c.fillRect(sx-4,sy,8,28);
+  c.fillStyle="#1b1b1b";c.fillRect(sx-78,sy-34,156,34);
+  c.fillStyle="#f2c230";c.fillRect(sx-74,sy-30,148,26);
+  c.fillStyle="#1b1b1b";c.font="900 14px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
+  const num=(d[0]+d[1]*5)+1;c.fillText("EKRON · Q"+num,sx,sy-17);
+  /* Galeria: 5 lojas em breve */
+  if(d[0]===2&&d[1]===1){
+   c.fillStyle="#4c5057";c.fillRect(o.x+80,o.y+120,L141_B-160,420);
+   c.fillStyle="#c9ccd1";c.fillRect(o.x+110,o.y+150,L141_B-220,280);
+   for(let k=0;k<5;k++){
+    const sx2=o.x+150+k*180;
+    c.fillStyle="#2c3e50";c.fillRect(sx2,o.y+190,150,180);
+    c.fillStyle="#f2c230";c.fillRect(sx2+10,o.y+200,130,36);
+    c.fillStyle="#1b1b1b";c.font="800 16px system-ui,sans-serif";c.fillText("LOJA "+(k+1),sx2+75,o.y+218);
+    c.fillStyle="#fff";c.font="700 13px system-ui,sans-serif";c.fillText("em breve",sx2+75,o.y+250);
+    c.fillStyle="#ffffff55";c.fillRect(sx2+20,o.y+280,110,70);
+   }
+   c.fillStyle="#e9ebee";c.font="900 28px system-ui,sans-serif";c.fillText("GALERIA EKRON",o.x+L141_B/2,o.y+100);
+  }
+ }
+ /* placa Bem-vindo a Ekron */
+ const wx=L190_EK_ROAD_X+L141_RW/2,wy=L190_EK_Y0-40;
+ if(vis(wx-160,wy-40,320,80)){
+  c.fillStyle="#1b1b1b";c.fillRect(wx-150,wy-28,300,56);c.fillStyle="#7dff9b";c.fillRect(wx-144,wy-22,288,44);
+  c.fillStyle="#0b1a10";c.font="900 22px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("EKRON",wx,wy);
+ }
+}
+try{
+ const _flat2=L141.hookFlat;
+ L141.hookFlat=function(c,vis,t,night){if(_flat2)_flat2.apply(this,arguments);try{l190EkDraw(c,vis,t,night)}catch(e){}};
+}catch(e){}
+
+/* locais / táxi Ekron */
+try{
+ if(!L141_P.some(p=>p.k==="l190ek")){
+  const o=l190EkO(2,1);
+  L141_P.push({k:"l190ek",n:"Ekron · Galeria",ic:"🏪",b:[-1,-1],r:[0,0,0,0],st:"l190ek",h:40,w:200,d:80,x:o.x+L141_B/2-100,y:o.y+L141_B-160,dx:o.x+L141_B/2,dy:o.y+L141_B-80,dist:"Ekron"});
+ }
+ const _panel=l141Panel;
+ l141Panel=function(on){
+  const r=_panel.apply(this,arguments);
+  try{
+   if(!on)return r;
+   const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return r;
+   const box=pn.querySelector(".l141-pbox");if(!box||box.querySelector(".l190-ekgrp"))return r;
+   const g=document.createElement("div");g.className="l141-pg l190-ekgrp";
+   g.innerHTML=`<h4>Ekron (norte)</h4>
+   <div class="l141-pi"><span>🛤️</span><b>Estrada para Ekron</b><button class="l141-b" data-m="l190ekgo" data-k="road">🚕</button></div>
+   <div class="l141-pi"><span>🏪</span><b>Galeria Ekron · 5 lojas em breve</b><button class="l141-b" data-m="l190ekgo" data-k="gal">🚕</button><button class="l141-b l141-y" data-m="l190ekopen">Entrar</button></div>`;
+   box.appendChild(g);
+  }catch(e){}
+  return r;
+ };
+ const _click=l141Click;
+ l141Click=function(e){
+  const b=e.target.closest("[data-m]");
+  if(b&&(b.dataset.m==="l190ekgo"||b.dataset.m==="l190ekopen")){
+   e.stopPropagation();
+   if(b.dataset.m==="l190ekopen"){l190EkShop();return}
+   if(b.dataset.k==="gal"){const o=l190EkO(2,1);if(L141.pl){L141.pl.x=o.x+L141_B/2;L141.pl.y=o.y+L141_B-70;L141.cam.x=L141.pl.x;L141.cam.y=L141.pl.y}l141Panel(false);l141Msg("🚕 Ekron · Galeria");return}
+   if(L141.pl){L141.pl.x=L190_EK_ROAD_X+L141_RW/2;L141.pl.y=-80;L141.cam.x=L141.pl.x;L141.cam.y=L141.pl.y}l141Panel(false);l141Msg("🚕 Estrada para Ekron");
+   return;
+  }
+  return _click.apply(this,arguments);
+ };
+}catch(e){console.error("L190 ek panel",e)}
+
+function l190EkShop(){
+ const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn){ /* abrir overlay simples */ }
+ const soon=Array.from({length:5},(_,i)=>`<div class="l190-soon"><span>🔒</span><b>Loja ${i+1}</b><small>em breve serão abertas</small></div>`).join("");
+ if(pn){
+  pn.innerHTML=`<div class="l141-pbox l162-box"><div class="l141-ph"><b>🏪 Galeria Ekron</b><button class="l141-b" data-m="fechar">✕</button></div>
+  <p class="l146-gfs">Cidade ao norte da CIDADE. Este quarteirão terá 5 lojas — por enquanto todas estão fechadas.</p>
+  <div class="l190-sg">${soon}</div></div>`;pn.hidden=false;return;
+ }
+ toast("Galeria Ekron: 5 lojas em breve serão abertas.");
+}
+try{
+ const _ent2=l141Enter;
+ l141Enter=function(p){if(p&&p.k==="l190ek"){l190EkShop();return}return _ent2.apply(this,arguments)};
+ /* proximidade na galeria */
+ const _step=l141Step;
+ l141Step=function(dt){
+  const r=_step.apply(this,arguments);
+  try{
+   const P=L141.pl;if(!P||!L141.on)return r;
+   const o=l190EkO(2,1),dx=P.x-(o.x+L141_B/2),dy=P.y-(o.y+L141_B-90);
+   if(Math.hypot(dx,dy)<90){
+    const a=L141.el&&L141.el.querySelector(".l141-act");
+    if(a&&!a.querySelector("[data-m=l190ekopen]"))a.innerHTML=`<button class="l141-b l141-go" data-m="l190ekopen">🏪 Entrar: Galeria Ekron</button>`;
+   }
+  }catch(e){}
+  return r;
+ };
+}catch(e){}
+
+/* ---------- 4) Basquete ---------- */
+function L190S(){if(!S.l190||typeof S.l190!=="object")S.l190={};const o=S.l190;
+ if(!o.bb||typeof o.bb!=="object")o.bb={};
+ const b=o.bb;
+ if(!b.team)b.team={name:"HeXeN Ballers",cash:0,fans:100,chem:50};
+ if(!Array.isArray(b.roster)||!b.roster.length)b.roster=[
+  {n:"Bruno G.",pos:"PG",ovr:72,stam:100},{n:"Rafa S.",pos:"SG",ovr:70,stam:100},{n:"Leo M.",pos:"SF",ovr:68,stam:100},
+  {n:"Diego A.",pos:"PF",ovr:69,stam:100},{n:"Caio T.",pos:"C",ovr:71,stam:100}
+ ];
+ if(!b.stad)b.stad={name:"Ginásio Crims",cap:2500,lv:1,income:8000,up:0};
+ if(!b.coach)b.coach={n:"Técnico Amador",b:1,sal:1500};
+ if(!b.sponsors)b.sponsors=[];
+ if(!b.train)b.train={last:0,xp:0};
+ if(!b.rec)b.rec={w:0,l:0};
+ if(b.dayInc==null)b.dayInc=-1;
+ return b;
+}
+function l190BbPow(){const b=L190S();const avg=b.roster.reduce((a,p)=>a+p.ovr,0)/b.roster.length;return Math.round(avg+(b.coach.b||0)+(b.stad.up||0)*.5+(b.team.chem||0)*.05)}
+function l190BbDay(){
+ const b=L190S();if(b.dayInc===S.day)return;b.dayInc=S.day;
+ const inc=Math.round(b.stad.income*(1+.12*(b.stad.up||0))*(1+.05*b.sponsors.length));
+ S.money+=inc;b.team.cash=(b.team.cash||0)+inc;
+ b.sponsors.forEach(sp=>{const pay=sp.pay||0;if(pay){S.money+=pay;b.team.cash+=pay}});
+ if(b.coach&&b.coach.sal){const sal=b.coach.sal;if(S.money>=sal)S.money-=sal;else S.money=0}
+ try{log(`🏀 Renda do ginásio: +${M(inc)}`+(b.sponsors.length?` · patrocínios +${M(b.sponsors.reduce((a,s)=>a+(s.pay||0),0))}`:""))}catch(e){}
+}
+try{const _nd=typeof nextDay==="function"?nextDay:null; /* day hook via save day check in open */
+ const _check=typeof check==="function"?check:null;
+ if(_check){check=function(){const r=_check.apply(this,arguments);try{l190BbDay()}catch(e){}return r}}
+}catch(e){}
+
+const L190_BB={ov:null,tab:"jogo",raf:0,g:null};
+const L190_SP_OFFERS=[
+ {id:"hex",n:"HeXeN Energy",pay:4000,fee:25000},
+ {id:"crims",n:"Crims Motors",pay:7000,fee:50000},
+ {id:"bolsa",n:"Bolsa Deluxe",pay:12000,fee:90000},
+ {id:"club",n:"Boate Neon",pay:5000,fee:35000}
+];
+
+function l190BbOpen(tab){
+ L190_BB.tab=tab||"jogo";l190BbDay();
+ let ov=document.querySelector(".l190-bb-ov");
+ if(!ov){ov=document.createElement("div");ov.className="l190-bb-ov";document.body.appendChild(ov);ov.addEventListener("click",l190BbClick)}
+ L190_BB.ov=ov;l190BbPaint();
+}
+function l190BbClose(){cancelAnimationFrame(L190_BB.raf);L190_BB.g=null;if(L190_BB.ov)L190_BB.ov.remove();L190_BB.ov=null;try{R(1)}catch(e){}}
+function l190BbClick(e){
+ const b=e.target.closest("[data-l190]");if(!b)return;e.preventDefault();e.stopPropagation();
+ const k=b.dataset.l190,v=b.dataset.v||"";
+ if(k==="x")return l190BbClose();
+ if(k==="tab"){L190_BB.tab=v;cancelAnimationFrame(L190_BB.raf);L190_BB.g=null;return l190BbPaint()}
+ if(k==="rename")return l190BbRename();
+ if(k==="stadup")return l190BbStadUp();
+ if(k==="coach")return l190BbHireCoach();
+ if(k==="sponsor")return l190BbSponsor(v);
+ if(k==="train")return l190BbTrain();
+ if(k==="match"){L190_BB.tab="jogo";l190BbPaint();return l190BbStartMatch()}
+ if(k==="champ")return l190BbChampSync();
+ if(k==="champ_reg")return l190BbChampReg();
+ try{save()}catch(e){}l190BbPaint();
+}
+async function l190BbRename(){
+ const b=L190S();const v=await uiShow({title:"🏀 Nome do time",msg:"Escolha o nome do seu time de basquete.",input:true,def:b.team.name,ok:"Salvar"});
+ if(v==null)return;const n=String(v).trim().slice(0,24);if(n.length<3)return toast("Use pelo menos 3 letras.");b.team.name=n;toast("Time: "+n);try{save()}catch(e){}l190BbPaint();
+}
+function l190BbStadUp(){
+ const b=L190S();if((b.stad.up||0)>=5)return toast("Ginásio no máximo.");
+ const cost=Math.round(40000*Math.pow(1.55,(b.stad.up||0)));
+ if(!pay(cost))return;b.stad.up=(b.stad.up||0)+1;b.stad.cap=Math.round(b.stad.cap*1.18);b.stad.income=Math.round(b.stad.income*1.15);
+ toast("🏟️ Ginásio nível "+b.stad.up);try{save()}catch(e){}l190BbPaint();
+}
+function l190BbHireCoach(){
+ const b=L190S();const fee=80000+(b.coach.b||1)*25000;if(!pay(fee))return;
+ b.coach={n:["Mestre Corte","Coach Dinâmico","Tática Fria","Zona Total"][Math.floor(Math.random()*4)],b:Math.min(8,(b.coach.b||1)+1),sal:1500+2000*(b.coach.b||1)};
+ toast("👔 Novo técnico: "+b.coach.n+" (+"+b.coach.b+")");try{save()}catch(e){}l190BbPaint();
+}
+function l190BbSponsor(id){
+ const b=L190S();const off=L190_SP_OFFERS.find(x=>x.id===id);if(!off)return;
+ if(b.sponsors.some(s=>s.id===id))return toast("Já patrocinado.");
+ if(!pay(off.fee))return;b.sponsors.push({id:off.id,n:off.n,pay:off.pay});toast("📢 Patrocínio: "+off.n);try{save()}catch(e){}l190BbPaint();
+}
+function l190BbTrain(){
+ const b=L190S();if(b.train.last===S.day)return toast("Treino já feito hoje.");
+ if((S.en||0)<12)return toast("Sem energia.");S.en-=12;b.train.last=S.day;b.train.xp=(b.train.xp||0)+1;
+ let up=0;b.roster.forEach(p=>{if(p.ovr<92&&Math.random()<.35){p.ovr++;up++}p.stam=100});
+ b.team.chem=Math.min(100,(b.team.chem||50)+3);
+ toast(up?`🏋️ Treino: +${up} evolução(ões)`:"🏋️ Treino concluído");try{save()}catch(e){}l190BbPaint();
+}
+
+/* partida 2D */
+function l190BbStartMatch(){
+ const b=L190S();const g={t:0,score:[0,0],clock:60,phase:"play",ball:{x:450,y:250,vx:0,vy:0,owner:0},
+  me:{x:300,y:250,a:0},ai:{x:600,y:250,a:Math.PI},pow:l190BbPow(),aip:60+Math.floor(Math.random()*25),shotCd:0,msg:"Partida · toque/clique para arremessar · arraste para mover"};
+ L190_BB.g=g;cancelAnimationFrame(L190_BB.raf);
+ const cv=L190_BB.ov&&L190_BB.ov.querySelector(".l190-bb-court");if(!cv)return;
+ const ctx=cv.getContext("2d");
+ let ptr=null;
+ const down=e=>{e.preventDefault();const r=cv.getBoundingClientRect();const p=e.touches?e.touches[0]:e;ptr={x:(p.clientX-r.left)*cv.width/r.width,y:(p.clientY-r.top)*cv.height/r.height,sx:0,sy:0,t:performance.now()};ptr.sx=ptr.x;ptr.sy=ptr.y};
+ const move=e=>{if(!ptr)return;const r=cv.getBoundingClientRect();const p=e.touches?e.touches[0]:e;ptr.x=(p.clientX-r.left)*cv.width/r.width;ptr.y=(p.clientY-r.top)*cv.height/r.height};
+ const up=e=>{if(!ptr||!L190_BB.g||L190_BB.g.phase!=="play"){ptr=null;return}
+  const dt=performance.now()-ptr.t,dx=ptr.x-ptr.sx,dy=ptr.y-ptr.sy;
+  if(dt<220&&Math.hypot(dx,dy)<18)l190BbShoot();
+  ptr=null};
+ cv.onpointerdown=down;cv.onpointermove=move;cv.onpointerup=up;cv.onpointercancel=up;
+ let last=performance.now();
+ const fr=now=>{if(!L190_BB.g||L190_BB.tab!=="jogo")return;L190_BB.raf=requestAnimationFrame(fr);const dt=Math.min(.05,(now-last)/1000);last=now;l190BbSim(dt,ptr);l190BbDraw(ctx,cv)};
+ L190_BB.raf=requestAnimationFrame(fr);
+}
+function l190BbShoot(){
+ const g=L190_BB.g;if(!g||g.shotCd>0||g.phase!=="play")return;g.shotCd=.35;
+ const hoop={x:820,y:250};const dx=hoop.x-g.me.x,dy=hoop.y-g.me.y;const dist=Math.hypot(dx,dy);
+ g.ball.owner=-1;g.ball.x=g.me.x;g.ball.y=g.me.y;
+ const skill=g.pow/100;const acc=Math.max(.18,Math.min(.92,1.15-dist/700))*skill*(.75+Math.random()*.4);
+ const spd=420+Math.random()*80;g.ball.vx=dx/dist*spd;g.ball.vy=dy/dist*spd+(Math.random()-.5)*40*(1-acc);
+ g.pending={side:0,acc,hoop};
+}
+function l190BbSim(dt,ptr){
+ const g=L190_BB.g;if(!g||g.phase!=="play")return;g.t+=dt;g.clock=Math.max(0,g.clock-dt);g.shotCd=Math.max(0,g.shotCd-dt);
+ if(ptr){g.me.x+=(ptr.x-g.me.x)*Math.min(1,dt*6);g.me.y+=(ptr.y-g.me.y)*Math.min(1,dt*6)}
+ g.me.x=Math.max(40,Math.min(860,g.me.x));g.me.y=Math.max(40,Math.min(460,g.me.y));
+ /* AI */
+ const target=g.ball.owner===1?{x:80,y:250}:{x:g.ball.x,y:g.ball.y};
+ g.ai.x+=(target.x-g.ai.x)*dt*(1.1+g.aip/200);g.ai.y+=(target.y-g.ai.y)*dt*(1.1+g.aip/200);
+ if(g.ball.owner===1&&Math.random()<dt*.9){
+  const hoop={x:80,y:250},dx=hoop.x-g.ai.x,dy=hoop.y-g.ai.y,dist=Math.hypot(dx,dy)||1;
+  g.ball.owner=-1;g.ball.x=g.ai.x;g.ball.y=g.ai.y;const acc=Math.max(.15,Math.min(.85,.95-dist/750))*(g.aip/100);
+  const spd=400;g.ball.vx=dx/dist*spd;g.ball.vy=dy/dist*spd+(Math.random()-.5)*50;g.pending={side:1,acc,hoop};
+ }
+ if(g.ball.owner===0){g.ball.x=g.me.x+18;g.ball.y=g.me.y}
+ else if(g.ball.owner===1){g.ball.x=g.ai.x-18;g.ball.y=g.ai.y}
+ else{
+  g.ball.x+=g.ball.vx*dt;g.ball.y+=g.ball.vy*dt;g.ball.vx*=.995;g.ball.vy*=.995;
+  if(g.pending){
+   const h=g.pending.hoop;if(Math.hypot(g.ball.x-h.x,g.ball.y-h.y)<28){
+    const ok=Math.random()<g.pending.acc;g.score[g.pending.side]+=ok?2:0;g.msg=ok?(g.pending.side?"Máquina: CESTA!":"Você: CESTA!"):(g.pending.side?"Máquina errou":"Errou o arremesso");
+    g.ball.owner=ok?1-g.pending.side:g.pending.side;g.pending=null;g.ball.vx=0;g.ball.vy=0;
+    if(g.ball.owner===0){g.me.x=200;g.me.y=250}else{g.ai.x=700;g.ai.y=250}
+   }
+  }
+  if(g.ball.x<20||g.ball.x>880||g.ball.y<20||g.ball.y>480){g.ball.owner=Math.random()<.5?0:1;g.pending=null;g.ball.vx=0;g.ball.vy=0}
+  if(Math.hypot(g.ball.x-g.me.x,g.ball.y-g.me.y)<22){g.ball.owner=0;g.pending=null}
+  if(Math.hypot(g.ball.x-g.ai.x,g.ball.y-g.ai.y)<22){g.ball.owner=1;g.pending=null}
+ }
+ if(g.clock<=0){
+  g.phase="end";const b=L190S();const win=g.score[0]>g.score[1],draw=g.score[0]===g.score[1];
+  if(win){b.rec.w++;const prize=15000+b.stad.up*3000;S.money+=prize;b.team.cash+=prize;g.msg=`Vitória ${g.score[0]}×${g.score[1]} · +${M(prize)}`;try{log("🏀 Vitória no basquete "+g.score[0]+"×"+g.score[1]+".")}catch(e){}}
+  else if(draw){g.msg=`Empate ${g.score[0]}×${g.score[1]}`;b.rec.l+=0}
+  else{b.rec.l++;g.msg=`Derrota ${g.score[0]}×${g.score[1]}`}
+  try{l190BbChampReport(g.score[0],g.score[1],win)}catch(e){}
+  try{save()}catch(e){}
+ }
+}
+function l190BbDraw(ctx,cv){
+ const g=L190_BB.g;if(!g)return;const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#1b3a28";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#ffffffcc";ctx.lineWidth=4;ctx.strokeRect(40,40,W-80,H-80);
+ ctx.beginPath();ctx.moveTo(W/2,40);ctx.lineTo(W/2,H-40);ctx.stroke();
+ ctx.beginPath();ctx.arc(W/2,H/2,60,0,7);ctx.stroke();
+ /* cestas */
+ [[80,H/2],[W-80,H/2]].forEach(([x,y],i)=>{ctx.fillStyle="#c45c26";ctx.fillRect(x-8,y-40,16,80);ctx.strokeStyle="#fff";ctx.beginPath();ctx.arc(x+(i? -18:18),y,16,0,7);ctx.stroke()});
+ /* players */
+ function guy(p,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,16,0,7);ctx.fill();ctx.fillStyle="#f1c27d";ctx.beginPath();ctx.arc(p.x,p.y-20,10,0,7);ctx.fill()}
+ guy(g.me,"#2e86de");guy(g.ai,"#c0392b");
+ ctx.fillStyle="#e67e22";ctx.beginPath();ctx.arc(g.ball.x,g.ball.y,9,0,7);ctx.fill();
+ ctx.fillStyle="#fff";ctx.font="800 22px system-ui,sans-serif";ctx.textAlign="center";
+ ctx.fillText(`${g.score[0]}  ×  ${g.score[1]}`,W/2,28);
+ ctx.font="700 14px system-ui,sans-serif";ctx.fillText(`${Math.ceil(g.clock)}s · ${g.msg}`,W/2,H-14);
+ if(g.phase==="end"){ctx.fillStyle="#00000088";ctx.fillRect(0,0,W,H);ctx.fillStyle="#e5ad42";ctx.font="900 36px system-ui,sans-serif";ctx.fillText(g.msg,W/2,H/2)}
+}
+
+function l190BbPaint(){
+ const ov=L190_BB.ov;if(!ov)return;const b=L190S(),tab=L190_BB.tab;
+ const tabs=[["jogo","🏀","Partida"],["time","👥","Time"],["estadio","🏟️","Estádio"],["tec","👔","Técnico"],["treino","🏋️","Treino"],["champ","🌐","Campeonato"]].map(([k,ic,n])=>`<button class="${tab===k?"on":""}" data-l190="tab" data-v="${k}">${ic} ${n}</button>`).join("");
+ let body="";
+ if(tab==="jogo"){
+  body=`<div class="l190-kpi"><div><small>Força</small><b>${l190BbPow()}</b></div><div><small>Cartel</small><b>${b.rec.w}V · ${b.rec.l}D</b></div><div><small>Fãs</small><b>${b.team.fans}</b></div><div><small>Saldo</small><b>${M(S.money)}</b></div></div>
+  <p class="rpg-hint">Partida 2D: você × máquina. Arraste para mover, toque rápido para arremessar na cesta da direita. 60 segundos.</p>
+  <canvas class="l190-bb-court" width="900" height="500"></canvas>
+  <div class="l7-row" style="margin-top:10px"><button class="y" data-l190="match">▶️ Jogar partida</button></div>`;
+ }
+ else if(tab==="time"){
+  body=`<div class="l190-kpi"><div><small>Time</small><b>${esc(b.team.name)}</b></div><div><small>Química</small><b>${b.team.chem}</b></div><div><small>Caixa do clube</small><b>${M(b.team.cash||0)}</b></div></div>
+  <div class="l7-row"><button class="s2" data-l190="rename">✏️ Renomear time</button></div>
+  <div class="l190-list">${b.roster.map(p=>`<div class="l190-it"><span>🏀</span><div><b>${esc(p.n)}</b><small>${p.pos} · OVR ${p.ovr} · stamina ${Math.round(p.stam)}</small></div><em>${p.ovr}</em></div>`).join("")}</div>`;
+ }
+ else if(tab==="estadio"){
+  const cost=Math.round(40000*Math.pow(1.55,(b.stad.up||0)));
+  const day=Math.round(b.stad.income*(1+.12*(b.stad.up||0))*(1+.05*b.sponsors.length));
+  body=`<div class="l190-kpi"><div><small>Ginásio</small><b>${esc(b.stad.name)}</b></div><div><small>Nível</small><b>${b.stad.up||0}/5</b></div><div><small>Capacidade</small><b>${b.stad.cap.toLocaleString("pt-BR")}</b></div><div><small>Renda diária</small><b>${M(day)}</b></div></div>
+  <p class="rpg-hint">A renda do estádio cai todo dia (com o jogo aberto / ao passar o dia). Patrocínios somam à renda.</p>
+  <button class="y" data-l190="stadup" ${(b.stad.up||0)>=5||S.money<cost?"disabled":""}>Ampliar ginásio · ${M(cost)}</button>
+  <h3>📢 Patrocínios</h3>
+  <div class="l190-list">${L190_SP_OFFERS.map(sp=>{const on=b.sponsors.some(s=>s.id===sp.id);return `<div class="l190-it"><span>💼</span><div><b>${esc(sp.n)}</b><small>${M(sp.pay)}/dia · taxa ${M(sp.fee)}</small></div><button class="${on?"":"y"}" data-l190="sponsor" data-v="${sp.id}" ${on||S.money<sp.fee?"disabled":""}>${on?"Ativo":"Assinar"}</button></div>`}).join("")}</div>`;
+ }
+ else if(tab==="tec"){
+  const fee=80000+(b.coach.b||1)*25000;
+  body=`<div class="l190-kpi"><div><small>Técnico</small><b>${esc(b.coach.n)}</b></div><div><small>Bônus</small><b>+${b.coach.b}</b></div><div><small>Salário/dia</small><b>${M(b.coach.sal||0)}</b></div></div>
+  <p class="rpg-hint">Contratar um técnico melhor aumenta a força do time nas partidas.</p>
+  <button class="y" data-l190="coach" ${S.money<fee?"disabled":""}>👔 Contratar técnico melhor · ${M(fee)}</button>`;
+ }
+ else if(tab==="treino"){
+  body=`<div class="l190-kpi"><div><small>Treinos</small><b>${b.train.xp||0}</b></div><div><small>Hoje</small><b>${b.train.last===S.day?"feito":"disponível"}</b></div><div><small>Energia</small><b>${Math.round(S.en||0)}</b></div></div>
+  <p class="rpg-hint">Treino diário: −12 de energia, sobe química e pode evoluir OVRs. Aba do estádio/clube.</p>
+  <button class="y" data-l190="train" ${b.train.last===S.day||(S.en||0)<12?"disabled":""}>🏋️ Treinar elenco</button>`;
+ }
+ else{
+  body=l190BbChampView();
+ }
+ ov.innerHTML=`<div class="l190-bb-box"><div class="l190-bb-hd"><button class="l141-b" data-l190="x">⬅</button><div><small>LAZER</small><b>🏀 Basquete</b></div><span class="sp"></span><span>${M(S.money)}</span><button class="l141-b" data-l190="x">✕</button></div>
+ <div class="l190-bb-tabs">${tabs}</div><div class="l190-bb-body">${body}</div></div>`;
+ if(tab==="jogo"&&!L190_BB.g){/* idle court */const cv=ov.querySelector(".l190-bb-court");if(cv){const ctx=cv.getContext("2d");L190_BB.g={t:0,score:[0,0],clock:60,phase:"idle",ball:{x:450,y:250,vx:0,vy:0,owner:0},me:{x:300,y:250},ai:{x:600,y:250},pow:l190BbPow(),aip:70,shotCd:0,msg:"Toque em Jogar partida"};l190BbDraw(ctx,cv);L190_BB.g=null}}
+}
+
+/* campeonato online: tenta RPC Supabase; senão stub local documentado */
+const L190_BB_SQL=`-- supabase_lote190_basquete.sql
+-- Tabelas / RPC sugeridos para o Campeonato de Basquete online
+create table if not exists bb_team (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  nick text not null,
+  team text not null,
+  pow int not null default 0,
+  w int not null default 0,
+  l int not null default 0,
+  pts int not null default 0,
+  updated_at timestamptz default now()
+);
+create or replace function bb_registrar(p_team text, p_pow int)
+returns text language plpgsql security definer as $$
+declare n text;
+begin
+  select nick into n from profiles where user_id=auth.uid();
+  if n is null then return 'sem_nick'; end if;
+  insert into bb_team(user_id,nick,team,pow) values(auth.uid(),n,left(p_team,24),p_pow)
+  on conflict(user_id) do update set team=excluded.team,pow=excluded.pow,updated_at=now();
+  return 'ok';
+end;$$;
+create or replace function bb_reportar(p_pf int, p_pa int, p_win boolean)
+returns text language plpgsql security definer as $$
+begin
+  update bb_team set w=w+(case when p_win then 1 else 0 end),
+    l=l+(case when p_win then 0 else 1 end),
+    pts=pts+(case when p_win then 3 when p_pf=p_pa then 1 else 0 end),
+    updated_at=now() where user_id=auth.uid();
+  return 'ok';
+end;$$;
+-- ranking: select nick,team,pow,w,l,pts from bb_team order by pts desc, pow desc limit 50;`;
+
+const L190_CH={rows:null,err:"",busy:0,t:0,stub:0};
+async function l190BbChampReg(){
+ const b=L190S();const me=typeof l43Sess==="function"?l43Sess():null;
+ if(!me){L190_CH.stub=1;b.champOn=1;toast("📋 Inscrito no campeonato local (sem conta na nuvem).");try{save()}catch(e){}return l190BbPaint()}
+ try{
+  const r=await l43Fetch("/rest/v1/rpc/bb_registrar",{m:"POST",tok:me.at,b:{p_team:b.team.name,p_pow:l190BbPow()}});
+  if(r==="ok"||r==null){b.champOn=1;toast("✅ Inscrito no Campeonato de Basquete online!");}
+  else if(r==="sem_nick")toast("Escolha um apelido no Ranking online primeiro.");
+  else{L190_CH.stub=1;b.champOn=1;toast("📋 Servidor sem RPC ainda — inscrição local ativa. Veja o SQL no Dev Log.");}
+ }catch(e){L190_CH.stub=1;b.champOn=1;toast("📋 Nuvem indisponível — campeonato local. SQL documentado no Dev Log.");}
+ try{save()}catch(e){}l190BbPaint();
+}
+async function l190BbChampReport(pf,pa,win){
+ const me=typeof l43Sess==="function"?l43Sess():null;if(!me||L190_CH.stub)return;
+ try{await l43Fetch("/rest/v1/rpc/bb_reportar",{m:"POST",tok:me.at,b:{p_pf:pf,p_pa:pa,p_win:!!win}})}catch(e){}
+}
+async function l190BbChampSync(){
+ if(L190_CH.busy)return;L190_CH.busy=1;L190_CH.err="";
+ try{
+  const rows=await l43Fetch("/rest/v1/bb_team?select=nick,team,pow,w,l,pts&order=pts.desc,pow.desc&limit=50");
+  if(Array.isArray(rows)){L190_CH.rows=rows;L190_CH.stub=0;L190_CH.t=Date.now()}
+  else throw new Error("empty");
+ }catch(e){
+  L190_CH.stub=1;L190_CH.err="Tabela/RPC ainda não criados no Supabase — usando stub local.";
+  const b=L190S();L190_CH.rows=[{nick:"Você",team:b.team.name,pow:l190BbPow(),w:b.rec.w,l:b.rec.l,pts:b.rec.w*3}];
+ }
+ finally{L190_CH.busy=0;l190BbPaint()}
+}
+function l190BbChampView(){
+ const b=L190S();
+ if(!L190_CH.rows&&!L190_CH.busy)setTimeout(()=>l190BbChampSync(),0);
+ const list=!L190_CH.rows?`<p class="rpg-hint">Carregando ranking…</p>`:
+  `<div class="l190-list">${L190_CH.rows.map((r,i)=>`<div class="l190-it"><span>${i<3?["🥇","🥈","🥉"][i]:(i+1)+"º"}</span><div><b>${esc(r.nick||"?")}</b><small>${esc(r.team||"")} · força ${r.pow||0}</small></div><em>${r.pts||0} pts · ${r.w||0}V/${r.l||0}D</em></div>`).join("")}</div>`;
+ return `<div class="l190-kpi"><div><small>Inscrição</small><b>${b.champOn?"ativa":"pendente"}</b></div><div><small>Modo</small><b>${L190_CH.stub?"stub local":"online"}</b></div></div>
+ <p class="rpg-hint">Campeonato entre jogadores. Com conta Supabase + SQL do Lote 190, o ranking fica online. Sem isso, roda em stub local.</p>
+ ${L190_CH.err?`<p class="rpg-hint">${esc(L190_CH.err)}</p>`:""}
+ <div class="l7-row"><button class="y" data-l190="champ_reg">${b.champOn?"Atualizar inscrição":"Inscrever time"}</button><button class="s2" data-l190="champ">🔄 Atualizar ranking</button></div>
+ <h3>🏆 Ranking</h3>${list}
+ <details style="margin-top:12px"><summary>SQL / RPC (Supabase)</summary><pre style="white-space:pre-wrap;font-size:11px;opacity:.85">${esc(L190_BB_SQL)}</pre></details>`;
+}
+
+/* menu Lazer + NAV */
+try{
+ const lz=HOME_GROUPS.find(x=>x.id==="laz");
+ if(lz&&!lz.cards.some(c=>c[0]==="l190bb")){
+  const i=lz.cards.findIndex(c=>c[0]==="fut");
+  lz.cards.splice(i>=0?i+1:lz.cards.length,0,["l190bb","🏀","Basquete","Partida 2D, ginásio e campeonato"]);
+ }
+ HOME_PARENT.l190bb="laz";
+}catch(e){}
+try{if(!NAV.some(x=>x[0]==="l190bb")){const i=NAV.findIndex(x=>x[0]==="fut");NAV.splice(i>=0?i+1:NAV.length,0,["l190bb","🏀","Basquete"])}}catch(e){}
+VW.l190bb=function(){setTimeout(()=>l190BbOpen(L190_BB.tab||"jogo"),0);return C("🏀 Basquete",`<p class="rpg-hint">Abrindo a Arena de Basquete…</p>${B("Abrir arena","l190BbGo","","y")}`)};
+A.l190BbGo=function(){l190BbOpen("jogo")};
+A.go190=A.l190BbGo;
+
+/* version label */
+try{const _s=VW.sys;VW.sys=function(){return _s.apply(this,arguments).replace(/versão \d+/g,"versão 190").replace(/v189/g,"v190")}}catch(e){}
+
+/* Dev Log */
+try{
+ if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 190"))L81_LOG.unshift(["Lote 190","21/12/2026","CIDADE, Ekron, Auto Shopping e Basquete",`LOTE 190 · v190
+
+MAPA 2D · CIDADE
+- O mapa atual passa a se chamar CIDADE (placas, HUD, locais e bairros).
+- +5 quarteirões (linha nova): Q19–Q22 e Arena de Basquete.
+- Distância entre quarteirões maior (ruas de 300 → 450).
+- Morro: limite de bandidos 50 → 52 (+2); donos recebem +2 bandidos uma vez.
+
+AUTO SHOPPING
+- +5 modelos: Van familiar, Caminhonete turbo, Protótipo de pista, Limusine blindada, Jipe off-road.
+- Preview com escala/aspecto consistentes (grade de cards).
+
+EKRON (NORTE)
+- Nova cidade ao norte, além da floresta, ligada por estrada.
+- 10 quarteirões (Q1–Q10) com placa pequena na entrada.
+- Galeria Ekron: 5 lojas "em breve serão abertas".
+
+BASQUETE (LAZER)
+- Partida 2D você × máquina (mover + arremessar).
+- Gestão: time, estádio (renda diária), técnico, patrocínios e aba de treino.
+- Campeonato online via Supabase (RPC bb_registrar / bb_reportar / tabela bb_team) com stub local se a nuvem ainda não tiver o SQL.`]);
+}catch(e){}
+})();
+
 </script>
 </body></html>
