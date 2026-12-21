@@ -32215,7 +32215,7 @@ try{const _nd=typeof nextDay==="function"?nextDay:null; /* day hook via save day
  if(_check){check=function(){const r=_check.apply(this,arguments);try{l190BbDay()}catch(e){}return r}}
 }catch(e){}
 
-const L190_BB={ov:null,tab:"jogo",raf:0,g:null};
+const L190_BB={ov:null,tab:"jogo",raf:0,g:null,holdClose:0};
 const L190_SP_OFFERS=[
  {id:"hex",n:"HeXeN Energy",pay:4000,fee:25000},
  {id:"crims",n:"Crims Motors",pay:7000,fee:50000},
@@ -32224,6 +32224,7 @@ const L190_SP_OFFERS=[
 ];
 
 function l190BbOpen(tab){
+ L190_BB.holdClose=0;
  L190_BB.tab=tab||"jogo";l190BbDay();
  let ov=document.querySelector(".l190-bb-ov");
  if(!ov){ov=document.createElement("div");ov.className="l190-bb-ov";document.body.appendChild(ov);ov.addEventListener("click",l190BbClick)}
@@ -32247,6 +32248,7 @@ function l190BbHaltLive(){
  }
 }
 function l190BbClose(){
+ L190_BB.holdClose=1;
  try{l190BbHaltLive()}catch(e){console.error("halt",e)}
  try{
   document.querySelectorAll(".l190-bb-ov").forEach(ov=>ov.remove());
@@ -32256,13 +32258,16 @@ function l190BbClose(){
  L190_BB.raf=0;
  try{document.body.classList.remove("l192-bb-lock")}catch(e){}
  try{document.body.style.overflow=""}catch(e){}
- setTimeout(()=>{
-  try{R(1)}catch(e){
-   console.error("R(1) failed",e);
-   try{if(typeof go==="function")go("home")}catch(_){}
-   try{location.reload()}catch(_){}
-  }
- },50);
+ try{if(typeof L141!=="undefined"&&L141.on&&typeof l141Close==="function")l141Close()}catch(e){}
+ try{
+  if(typeof A!=="undefined"&&A.homeGo)A.homeGo("ini");
+  else if(typeof V!=="undefined")V="ini";
+ }catch(e){try{V="ini"}catch(_){}}
+ try{localStorage.crims3_v="ini"}catch(e){}
+ try{R(1)}catch(e){
+  console.error("R(1) failed",e);
+  try{if(typeof go==="function")go("ini")}catch(_){}
+ }
 }
 function l190BbClick(e){
  const b=e.target.closest("[data-l190]");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -32360,7 +32365,7 @@ function l190BbStartMatch(){
   home:sides.home,away:sides.away,benchH:sides.benchH,benchA:sides.benchA,
   keys:{},stick:{x:0,y:0,on:0},ptr:null,paid:0,dead:0,pause:0,shake:0,pow:l190BbPow(),
   aip:58+Math.floor(Math.random()*22),netT:0,netSide:0,
-  help:"PC: WASD, Espaço arremessa (solte na faixa verde), E passa, F rouba, Tab troca, Esc pausa. Celular: analógico e botões."
+  help:"PC: WASD, Espaço arremessa (a agulha não para; solte na faixa verde), E passa, F rouba, Tab troca, Esc pausa. Celular: analógico e botões."
  };
  L190_BB.g=g;cancelAnimationFrame(L190_BB.raf);
  const ov=L190_BB.ov;if(!ov)return;
@@ -32416,7 +32421,7 @@ function l190BbBindLive(){
   const lk=k.toLowerCase();
   if(e.code==="Space"||lk===" "||lk==="j"){e.preventDefault();e.stopImmediatePropagation();try{if(typeof L141!=="undefined"&&L141.keys)L141.keys[" "]=0}catch(_){}
    const shooter=l190BbCtrlP(g);
-   if(!e.repeat&&!g.charging&&shooter&&g.owner===shooter&&(g.phase==="live"||g.phase==="ft")&&!g.pause){g.charging=1;g.charge=0;g.shotWin=l190BbShotWindow(g,shooter)}}
+   if(!e.repeat&&!g.charging&&shooter&&g.owner===shooter&&(g.phase==="live"||g.phase==="ft")&&!g.pause){g.charging=1;g.charge=0;g.chargeDir=1;g.shotWin=l190BbShotWindow(g,shooter)}}
   if(lk==="e"||lk==="k"){e.preventDefault();l190BbUserPass()}
   if(lk==="f"||lk==="shift"){e.preventDefault();l190BbUserSteal()}
   if(lk==="r"){e.preventDefault();l190BbUserReb()}
@@ -32456,7 +32461,7 @@ function l190BbBindLive(){
   const act=btn.dataset.bb;
   const dn=e=>{
    e.preventDefault();const g=L190_BB.g;if(!g||g.pause||g.phase==="end")return;
-   if(act==="shoot"){const p=l190BbCtrlP(g);if(p&&(g.owner===p||g.phase==="ft")){g.charging=1;g.charge=0;g.shotWin=l190BbShotWindow(g,p)}}
+   if(act==="shoot"){const p=l190BbCtrlP(g);if(p&&(g.owner===p||g.phase==="ft")){g.charging=1;g.charge=0;g.chargeDir=1;g.shotWin=l190BbShotWindow(g,p)}}
    if(act==="pass")l190BbUserPass();
    if(act==="steal")l190BbUserSteal();
    if(act==="reb")l190BbUserReb();
@@ -32533,15 +32538,23 @@ function l190BbShotWindow(g,p){
  const hoop=l190BbHoop(p.team);
  const dist=Math.hypot(hoop.x-p.x,hoop.y-p.y);
  let contest=0;l190BbTeam(g,1-p.team).forEach(d=>{const dd=l190BbDist(d,p);if(dd<78)contest=Math.max(contest,1-dd/78)});
- let half=.11;
- if(dist<80)half=.135;
- else if(dist<150)half=.11;
- else if(dist<230)half=.085;
- else half=.068;
- half-=contest*.05;
- if(Math.hypot(p.vx||0,p.vy||0)>46)half-=.015;
- half+=(((p.ovr||70)-70)/1000);
- return {center:.82,half:l190BbClamp(half,.042,.15),contest,dist};
+ let half=.078;
+ if(dist<80)half=.092;
+ else if(dist<150)half=.074;
+ else if(dist<230)half=.058;
+ else half=.046;
+ half-=contest*.04;
+ if(Math.hypot(p.vx||0,p.vy||0)>46)half-=.012;
+ half+=(((p.ovr||70)-70)/1400);
+ return {center:.82,half:l190BbClamp(half,.028,.1),contest,dist};
+}
+function l190BbChargeStep(g,dt){
+ if(!g||!g.charging)return;
+ const max=1.15,spd=1.42;
+ if(g.chargeDir!==-1)g.chargeDir=1;
+ g.charge=(g.charge||0)+g.chargeDir*dt*spd;
+ if(g.charge>=max){g.charge=max;g.chargeDir=-1}
+ else if(g.charge<=0){g.charge=0;g.chargeDir=1}
 }
 function l190BbShotChance(g,sh){
  const p=sh.who;const dist=sh.dist;const three=sh.three;
@@ -32560,13 +32573,13 @@ function l190BbShotChance(g,sh){
   if(dist<110)acc+=.1;
   return l190BbClamp(acc,.08,.9);
  }
- const win=sh.win||{center:.82,half:.09};
+ const win=sh.win||{center:.82,half:.06};
  const err=Math.abs((sh.charge==null?.82:sh.charge)-win.center);
- if(err<=win.half*.4)acc=Math.max(acc,.9-(sh.contest||0)*.22);
- else if(err<=win.half)acc=Math.max(acc,.78-(sh.contest||0)*.28);
- else if(err<=win.half*1.8)acc=Math.min(acc,.38);
- else acc=Math.min(acc,.14);
- return l190BbClamp(acc,.05,.95);
+ if(err<=win.half*.35)acc=Math.max(acc,.68-(sh.contest||0)*.24);
+ else if(err<=win.half)acc=Math.max(acc,.52-(sh.contest||0)*.26);
+ else if(err<=win.half*1.6)acc=Math.min(acc,.24);
+ else acc=Math.min(acc,.08);
+ return l190BbClamp(acc,.04,.82);
 }
 function l190BbShotMake(g,sh){return Math.random()<l190BbShotChance(g,sh)}
 function l190BbReleaseShot(g,p,charge,ai){
@@ -32700,7 +32713,7 @@ function l190BbUserMove(g,dt){
  const spd=168+(p.ovr-60)*1.1;
  if(m>.08)l190BbMoveP(p,p.x+ix*80,p.y+iy*80,dt,spd);
  else{p.vx*=.6;p.vy*=.6;p.stam=l190BbClamp(p.stam+7*dt,18,100)}
- if(g.charging)g.charge=Math.min(1.15,g.charge+dt*.88);
+ if(g.charging)l190BbChargeStep(g,dt);
 }
 function l190BbAi(g,dt){
  const ball=g.ball,owner=g.owner;
@@ -32860,7 +32873,7 @@ function l190BbFtStep(g,dt){
  const who=ft.who;if(who){who.x=who.team===0?980:300;who.y=360;l190BbGive(g,who,0)}
  g.phase="ft";
  if(ft.team===0){
-  if(g.charging)g.charge=Math.min(1.15,g.charge+dt*.88);
+  if(g.charging)l190BbChargeStep(g,dt);
  }else{
   ft.wait=(ft.wait==null?0.9:ft.wait)-dt;
   if(ft.wait<=0){
@@ -33077,7 +33090,7 @@ function l190BbMeterHtml(g){
  const left=Math.round(l190BbClamp((win.center-win.half)/max,0,1)*100);
  const width=Math.max(6,Math.round((win.half*2/max)*100));
  const ok=Math.abs((g.charge||0)-win.center)<=win.half;
- return `<div class="l191-meter${ok?" ok":""}"><i style="width:${pct}%"></i><em style="left:${left}%;width:${width}%"></em><b style="left:${pct}%"></b></div><div class="l191-meter-lab"><span>Cedo</span><span>${ok?"Solte agora":"Espaço · solte na faixa verde"}</span><span>Tarde</span></div>`;
+ return `<div class="l191-meter${ok?" ok":""}"><i style="width:${pct}%"></i><em style="left:${left}%;width:${width}%"></em><b style="left:${pct}%"></b></div><div class="l191-meter-lab"><span>Cedo</span><span>${ok?"Solte agora":"A agulha não para · solte no verde"}</span><span>Tarde</span></div>`;
 }
 function l190BbPaint(){
  const ov=L190_BB.ov;if(!ov)return;if(L190_BB.g&&L190_BB.g.live)return;const b=L190S(),tab=L190_BB.tab;
@@ -33086,7 +33099,7 @@ function l190BbPaint(){
  let body="";
  if(tab==="jogo"){
   body=hero+`<div class="l190-bb-card"><h2>🏟️ Painel do time</h2><div class="l190-kpi"><div><small>Força</small><b>${l190BbPow()}</b></div><div><small>Cartel</small><b>${b.rec.w}V · ${b.rec.d||0}E · ${b.rec.l}D</b></div><div><small>Fãs</small><b>${b.team.fans}</b></div><div><small>Saldo</small><b>${M(S.money)}</b></div></div></div>
-  <div class="l190-bb-card"><h2>🎮 Jogar agora</h2><p>Partida 4x4 em tela cheia. Segure Espaço e solte quando a agulha estiver na faixa verde. Perto da cesta a faixa é maior; de longe e com marcação ela diminui.</p><p>PC: WASD, Espaço, E, F, Tab, Esc. Celular: analógico e botões. 4 quartos · 24s · faltas e lances livres.</p>
+  <div class="l190-bb-card"><h2>🎮 Jogar agora</h2><p>Partida 4x4 em tela cheia. Segure Espaço e solte quando a agulha passar na faixa verde. A agulha não para no verde: ela segue e volta. Perto da cesta a faixa é maior; de longe e com marcação ela diminui.</p><p>PC: WASD, Espaço, E, F, Tab, Esc. Celular: analógico e botões. 4 quartos · 24s · faltas e lances livres.</p>
   <canvas class="l190-bb-court" width="900" height="500"></canvas>
   <div class="club-actions"><button class="y" data-l190="match">▶️ Jogar partida 4x4</button></div></div>`;
  }
@@ -33209,8 +33222,9 @@ try{
  HOME_PARENT.l190bb="laz";
 }catch(e){}
 try{if(!NAV.some(x=>x[0]==="l190bb")){const i=NAV.findIndex(x=>x[0]==="fut");NAV.splice(i>=0?i+1:NAV.length,0,["l190bb","🏀","Basquete"])}}catch(e){}
-VW.l190bb=function(){setTimeout(()=>l190BbOpen(L190_BB.tab||"jogo"),0);return C("🏀 Basquete",`<p class="rpg-hint">Abrindo a Arena de Basquete…</p>${B("Abrir arena","l190BbGo","","y")}`)};
-A.l190BbGo=function(){l190BbOpen("jogo")};
+VW.l190bb=function(){if(!L190_BB.holdClose)setTimeout(()=>{if(!L190_BB.holdClose)l190BbOpen(L190_BB.tab||"jogo")},0);return C("🏀 Basquete",`<p class="rpg-hint">Abrindo a Arena de Basquete…</p>${B("Abrir arena","l190BbGo","","y")}`)};
+A.l190BbGo=function(){L190_BB.holdClose=0;l190BbOpen("jogo")};
+try{const _hg190=A.homeGo;A.homeGo=function(k){if(String(k||"").split(":")[0]==="l190bb")L190_BB.holdClose=0;return _hg190.apply(this,arguments)}}catch(e){}
 A.go190=A.l190BbGo;
 
 /* version label */
@@ -34528,6 +34542,7 @@ BASQUETE
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 195")) L81_LOG.unshift(["Lote 195","21/12/2026","Minimapa por região", "Na cidade o minimapa mostra só a CIDADE. Ao entrar em Ekron, o minimapa passa a mostrar só Ekron. Na Zona Rural continua o mapa da fazenda."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 197")) L81_LOG.unshift(["Lote 197","21/12/2026","Garçom parado no pedido", "Ao clicar em Pedir ao garçom, o garçom da Ekron Night fica parado até o jogador fechar o menu."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 198")) L81_LOG.unshift(["Lote 198","21/12/2026","Basquete organizado e arremesso", "A aba Basquete ficou organizada como a de Futebol, com painel, abas e cartões. O arremesso usa uma barra com agulha e faixa verde: soltar na faixa aumenta a chance de cesta."]); } catch(e) {}
+  try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 199")) L81_LOG.unshift(["Lote 199","21/12/2026","Basquete: saída e arremesso", "O X e a seta da aba Basquete voltam à tela inicial. A agulha do arremesso não para na faixa verde: ela segue e volta, a faixa ficou menor e a cesta exige um tempo mais preciso."]); } catch(e) {}
 })();
 
 /* Aumenta ainda mais o fluxo de NPCs nas calçadas */
