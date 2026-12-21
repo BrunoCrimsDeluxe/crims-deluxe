@@ -30919,93 +30919,214 @@ window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())
  tryR();if(vok()){window.CD3_BOOTED=true;return}
  setTimeout(function(){tryR();if(vok())window.CD3_BOOTED=true;else fail()},2500);
 })();
-
-
-/* ===== Lote 187 · Mapa 2D: Palco na Praça de Lazer (corrigido) ===== */
+</script>
+<!-- VERSAO PC 1920x1080 (2026-11-30, Lote 28): camada de layout para computador. So liga com janela >= 1200 px de largura (body.pc); no celular nada muda. -->
+<style id="pc-style">
+#pcside{display:none}
+body.pc{font-size:15px;padding-bottom:0}
+body.pc #pcside{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:272px;z-index:20;background:linear-gradient(180deg,#0d1118 0%,#0b0f15 100%);border-right:2px solid var(--am);box-shadow:4px 0 22px #0008}
+body.pc #pcside .pch{padding:16px 16px 12px;border-bottom:1px solid var(--l)}
+body.pc #pcside .pch b{display:block;font:700 21px Georgia,serif;color:var(--t)}
+body.pc #pcside .pch b em{font:700 11px system-ui,sans-serif;color:var(--am);letter-spacing:.08em;font-style:normal;vertical-align:middle}
+body.pc #pcside .pcm{display:block;font:700 26px Georgia,serif;color:var(--am);margin-top:6px}
+body.pc #pcside .pcs{display:block;color:var(--m);font-size:12px;margin-top:2px}
+body.pc #pcside nav{flex:1 1 auto;overflow-y:auto;padding:8px 10px 90px;scrollbar-width:thin;scrollbar-color:#34425a transparent}
+body.pc #pcside .pcg{margin:10px 0 4px;padding:0 8px;font:700 12px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--gc,var(--m));display:flex;gap:6px;align-items:center;cursor:pointer}
+body.pc #pcside .pcg:hover{filter:brightness(1.3)}
+body.pc #pcside button.pci{display:flex;align-items:center;gap:10px;width:100%;margin:1px 0;padding:7px 10px;background:none;border-radius:7px;color:#cfd5df;font-weight:500;font-size:14px;text-align:left;border-left:3px solid transparent}
+body.pc #pcside button.pci span{width:22px;text-align:center;flex:0 0 22px}
+body.pc #pcside button.pci em{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;background:var(--rd);color:#fff;border-radius:9px;padding:1px 6px}
+body.pc #pcside button.pci:hover{background:#1d2635;transform:none}
+body.pc #pcside button.pci.on{background:linear-gradient(90deg,#e0a03030,#e0a03008);color:var(--am);border-left-color:var(--am);font-weight:700}
+body.pc #pcside .pcg em{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;background:var(--rd);color:#fff;border-radius:9px;padding:1px 6px;letter-spacing:0}
+body.pc #pcside .pcg.on{filter:brightness(1.35)}
+body.pc #pcside button.pci.pcsubh{font-weight:600}
+body.pc #pcside button.pci.pcsub{padding-left:26px;font-size:13px;color:#b9c0cc}
+body.pc #pcside button.pci.pcsub.on{color:var(--am)}
+body.pc #pcside button.pchome{margin:0 0 4px;font-weight:700}
+body.pc #top{margin-left:272px;padding:10px 24px}
+body.pc #nav{display:none!important}
+body.pc .l28-bar{display:none!important}
+body.pc main#v{max-width:1640px;margin:0 0 0 272px;margin-left:max(272px,calc(272px + (100vw - 272px - 1640px)/2));padding:18px 28px 40px}
+/* duas colunas de cartoes (estilo mural): abas e cabecalhos ocupam a largura toda */
+body.pc main#v.pc2{column-count:2;column-gap:18px}
+body.pc main#v.pc2>*{break-inside:avoid;-webkit-column-break-inside:avoid}
+body.pc main#v.pc2>:not(.card){column-span:all;-webkit-column-span:all}
+body.pc main#v.pc2>.card.pcfull{column-span:all;-webkit-column-span:all}
+body.pc main#v.pc2>.card{display:block;width:100%}
+/* cartao unico muito comprido: a lista interna vira duas colunas */
+body.pc main#v .card.pclist{column-count:2;column-gap:28px}
+body.pc main#v .card.pclist>*{break-inside:avoid}
+body.pc main#v .card.pclist>h2,body.pc main#v .card.pclist>.tab,body.pc main#v .card.pclist>p:first-of-type{column-span:all}
+body.pc main#v .pcgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+body.pc main#v .pcgrid>:not(.pcgi){grid-column:1/-1}
+body.pc main#v .pcgrid>.it.pcgi{border-bottom:1px solid var(--l)}
+body.pc #top .hd>b{visibility:hidden}
+body.pc .backbar{margin-bottom:14px}
+body.pc .backbar b{font-size:18px}
+body.pc canvas{height:220px}
+body.pc #toast{bottom:30px;left:calc(50% + 136px)}
+body.pc #uim>*{max-width:min(720px,92vw)}
+body.pc #l21-fab{right:24px;bottom:24px}
+body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+</style>
+<script>
+/* VERSAO PC 1920x1080: menu lateral fixo + conteudo em duas colunas. Nao mexe no save. */
 (function(){
-  const STAGE = (() => {
-    const n = (typeof L141_P !== "undefined") && L141_P.find(p => p.k === "nit");
-    if (!n) return {x: 420, y: 320, w: 130, d: 70};
-    return {x: n.dx + 175 + 160, y: n.dy + 50, w: 120, d: 65};
-  })();
+ const MIN=1200;let side=null,lastKey="",lastMoney="";
+ function isPC(){return window.innerWidth>=MIN}
+ function cur(){try{if(V==="tem"&&S&&S.rpg)return"tem:"+S.rpg.tab}catch(e){}return V}
+ function grpOf(){try{if(V==="grp")return homeCurGroup().id}catch(e){}return""}
+ function badge(k){try{return typeof homeBadge==="function"?homeBadge(k)||"":""}catch(e){return""}}
+ function build(){
+  if(!side){side=document.createElement("aside");side.id="pcside";document.body.insertBefore(side,document.body.firstChild)}
+  const c=cur(),g=grpOf();
+  const key=c+"|"+g+"|"+(typeof l28Now==="function"?(()=>{try{return l28Now().length}catch(e){return 0}})():0)+"|"+HOME_GROUPS.map(G=>G.cards.map(x=>x[0]+badge(x[0])).join()).join();
+  if(key!==lastKey){
+   lastKey=key;
+   let h=`<div class="pch"><b>🏴 Crims Deluxe 3 <em>PC</em></b><span class="pcm" id="pc-money"></span><span class="pcs" id="pc-sub"></span></div><nav>`;
+   const nb=k=>{try{return typeof l28Badge==="function"?l28Badge(k):0}catch(e){return 0}};
+   const item=(x,cls)=>{const [k,ic,nm]=x,b=badge(k);const on=(k===c)||(k===V&&k.indexOf(":")<0)||(V==="grp"&&k==="grp:"+g);
+    return `<button class="pci${cls||""}${on?" on":""}" data-a="homeGo" data-p="${k}" title="${(x[3]||"").replace(/"/g,"&quot;")}"><span>${ic}</span>${nm}${b?`<em>${b}</em>`:""}</button>`};
+   const sec=(typeof l28Sec==="function")?l28Sec():"";
+   const ib=nb("ini");
+   h+=`<button class="pci pchome${V==="ini"?" on":""}" data-a="homeGo" data-p="ini"><span>🏠</span>Início${ib?`<em>${ib>9?"9+":ib}</em>`:""}</button>`;
+   /* mesma ordem da barra de 5 secoes do celular; grupos que ficam dentro de outro (ex.: Templo RPG em Lazer) aparecem recuados */
+   const bar=(typeof L28_BAR!=="undefined"?L28_BAR.map(b=>b[0]).filter(k=>k!=="ini"):[]);
+   const nested=new Set();HOME_GROUPS.forEach(G=>G.cards.forEach(x=>{if(x[0].indexOf("grp:")===0)nested.add(x[0].slice(4))}));
+   const order=[...bar.map(k=>HOME_GROUPS.find(G=>G.id===k)).filter(Boolean),...HOME_GROUPS.filter(G=>!bar.includes(G.id)&&!nested.has(G.id))];
+   for(const G of order){const n=nb(G.id);
+    h+=`<div class="pcg${sec===G.id||(V==="grp"&&g===G.id)?" on":""}" style="--gc:${G.color}" data-a="homeGo" data-p="grp:${G.id}">${G.ic} ${G.name}${n?`<em>${n>9?"9+":n}</em>`:""}</div>`;
+    for(const x of G.cards){
+     if(x[0].indexOf("grp:")===0){const S2=HOME_GROUPS.find(z=>z.id===x[0].slice(4));h+=item(x," pcsubh");if(S2)for(const y of S2.cards)h+=item(y," pcsub");}
+     else h+=item(x)}
+   }
+   side.innerHTML=h+"</nav>";lastMoney="";
+   const on=side.querySelector(".pci.on");if(on&&on.scrollIntoView){const n=side.querySelector("nav"),r=on.getBoundingClientRect(),nr=n.getBoundingClientRect();if(r.top<nr.top||r.bottom>nr.bottom)on.scrollIntoView({block:"center"})}
+  }
+  try{const m=typeof M==="function"?M(S.money):"";if(m!==lastMoney){lastMoney=m;const e=document.getElementById("pc-money");if(e)e.textContent=m}
+   const sb=document.getElementById("pc-sub");if(sb)sb.textContent="Nível "+S.lv+" · Dia "+(S.day||1)}catch(e){}
+ }
+ function cols(){
+  const v=document.getElementById("v");if(!v)return;
+  const pc=document.body.classList.contains("pc");
+  const cards=[...v.children].filter(e=>e.classList.contains("card"));
+  v.querySelectorAll(".pclist").forEach(e=>e.classList.remove("pclist"));
+  cards.forEach(e=>e.classList.remove("pcfull"));
+  if(!pc){v.classList.remove("pc2");return}
+  const two=cards.length>=2;v.classList.toggle("pc2",two);
+  for(const c of cards){
+   const big=[...c.querySelectorAll("canvas,table,.f3-pitch,.fb2d,svg")].some(e=>e.getBoundingClientRect().width>300);
+   if(big)c.classList.add("pcfull");
+  }
+  /* cartao que ficaria sozinho numa coluna ocupa a largura toda */
+  if(two){let run=[];const flush=()=>{if(run.length===1)run[0].classList.add("pcfull");run=[]};
+   for(const e of v.children){if(e.classList.contains("card")&&!e.classList.contains("pcfull"))run.push(e);else flush()}flush()}
+  v.querySelectorAll(".pcgrid").forEach(e=>e.classList.remove("pcgrid"));
+  for(const c of cards){const r=c.getBoundingClientRect();if(!(r.width>=1000||(r.width>600&&r.height>1500))||c.querySelector("canvas,table"))continue;grid(c,0)}
+ }
+ /* lista empilhada dentro de um cartao largo: vira grade de 2 colunas */
+ function grid(box,d){
+  const kids=[...box.children];const cnt={};
+  for(const k of kids){const cl=k.className&&k.className.baseVal===undefined?k.className:"";if(!cl)continue;cnt[cl]=(cnt[cl]||0)+1}
+  let best="",n=0;for(const cl in cnt)if(cnt[cl]>n){n=cnt[cl];best=cl}
+  if(n>=4){const items=kids.filter(k=>k.className===best);const bw=box.getBoundingClientRect().width;
+   const a=items[0].getBoundingClientRect(),b=items[1].getBoundingClientRect();
+   if(a.width>bw*.8&&b.top>=a.bottom-2){box.classList.add("pcgrid");kids.forEach(k=>k.classList.toggle("pcgi",k.className===best||k.classList.contains("pcgi")));return true}}
+  if(d<2)for(const k of kids){if(k.children.length>=4&&k.getBoundingClientRect().width>600&&grid(k,d+1))return true}
+  return false
+ }
+ function apply(){
+  const pc=isPC();document.body.classList.toggle("pc",pc);
+  if(pc){try{build()}catch(e){console.error(e)}}
+  cols();
+ }
+ const oldR=R;
+ R=function(){const r=oldR.apply(this,arguments);try{apply()}catch(e){console.error(e)}return r};
+ let tmo=0;window.addEventListener("resize",()=>{clearTimeout(tmo);tmo=setTimeout(apply,120)});
+ try{new MutationObserver(()=>{try{cols()}catch(e){}}).observe(document.getElementById("v"),{childList:true})}catch(e){}
+ apply();
+})();
 
-  let playing = false;
-  let interval = null;
+/* ===== Lote 187 · Palco na Praça de Lazer (PC + Mobile) ===== */
+(function(){
+  function getStage() {
+    try {
+      const n = L141_P.find(p => p.k === "nit");
+      if (n) return {x: n.dx + 175 + 150, y: n.dy + 45, w: 120, d: 65};
+    } catch(e) {}
+    return {x: 450, y: 340, w: 120, d: 65};
+  }
+  const STAGE = getStage();
+  let playing = false, interval = null;
 
   function isNear() {
-    if (typeof L141 === "undefined" || !L141.pl) return false;
-    const P = L141.pl;
-    return Math.hypot(P.x - STAGE.x, P.y - STAGE.y) < 100;
+    try { const P = L141.pl; return P && Math.hypot(P.x - STAGE.x, P.y - STAGE.y) < 110; } catch(e) { return false; }
   }
 
   function drawStage(c, night) {
     const x = STAGE.x - STAGE.w/2, y = STAGE.y - STAGE.d/2;
-    // shadow
-    c.fillStyle = "#00000050";
-    c.fillRect(x+8, STAGE.y+4, STAGE.w, 12);
-    // platform
-    c.fillStyle = "#1c1525";
+    c.fillStyle = "#00000060";
+    c.fillRect(x+10, STAGE.y+6, STAGE.w, 14);
+    c.fillStyle = "#1a1224";
     c.fillRect(x, y, STAGE.w, STAGE.d);
     c.strokeStyle = "#e5ad42";
     c.lineWidth = 4;
     c.strokeRect(x, y, STAGE.w, STAGE.d);
-    // floor highlight
-    c.fillStyle = "#2d2038";
-    c.fillRect(x+6, y+6, STAGE.w-12, STAGE.d-12);
-    // guitar
+    c.fillStyle = "#2a1c38";
+    c.fillRect(x+5, y+5, STAGE.w-10, STAGE.d-10);
     c.fillStyle = night ? "#ffd34d" : "#e5ad42";
-    c.font = "bold 28px system-ui";
+    c.font = "bold 26px system-ui";
     c.textAlign = "center";
-    c.fillText("🎸", STAGE.x, y + 32);
-    c.font = "800 13px system-ui";
-    c.fillText("PALCO", STAGE.x, y + 52);
+    c.fillText("🎸", STAGE.x, y + 30);
+    c.font = "800 12px system-ui";
+    c.fillText("PALCO", STAGE.x, y + 48);
   }
 
   function startShow() {
     if (playing) return;
     playing = true;
-    if (typeof l141Msg === "function") l141Msg("🎸 Você sentou no palco e começou a tocar violão...", 2500);
-    if (typeof log === "function") log("🎸 Começou a fazer show no palco da Praça de Lazer.");
+    try { l141Msg("🎸 Você começou a tocar violão no palco!", 2200); } catch(e) {}
+    try { log("🎸 Show iniciado na Praça de Lazer."); } catch(e) {}
     if (interval) clearInterval(interval);
     interval = setInterval(() => {
       if (!playing) { clearInterval(interval); return; }
-      S.money = (S.money || 0) + 1000;
-      S.hu = 100;
-      S.th = 100;
-      S.res = (S.res || 0) + 10;
-      if (typeof l141Msg === "function") l141Msg("🎸 +R$ 1.000 · Fome e sede restauradas · +10 Respeito", 1800);
-      if (typeof log === "function") log("🎸 Show: +R$ 1.000, fome/sede restauradas, +10 respeito.");
-      try { save(); } catch(e) {}
+      try {
+        S.money = (S.money||0) + 1000;
+        S.hu = 100; S.th = 100;
+        S.res = (S.res||0) + 10;
+        l141Msg("🎸 +R$1.000 · Fome/Sede 100 · +10 Respeito", 1600);
+        log("🎸 Show: +1000, fome/sede restauradas, +10 respeito.");
+        save();
+      } catch(e) {}
     }, 10000);
   }
 
   function stopShow() {
-    if (!playing) return;
     playing = false;
     if (interval) clearInterval(interval);
     interval = null;
-    if (typeof l141Msg === "function") l141Msg("🎸 Você parou de tocar.", 1500);
+    try { l141Msg("🎸 Você parou de tocar.", 1400); } catch(e) {}
   }
 
-  // Proper hook using O.push so it renders in the correct order
-  if (typeof L141 !== "undefined") {
-    const oldHook = L141.hookO;
-    L141.hookO = function(c, O, vis, t) {
-      if (oldHook) oldHook(c, O, vis, t);
-      const night = typeof l143Night === "function" && l143Night();
-      O.push({ y: STAGE.y, f: () => drawStage(c, night) });
-    };
-  }
+  // Hook drawing correctly
+  const oldHook = L141.hookO;
+  L141.hookO = function(c, O, vis, t) {
+    if (oldHook) oldHook(c, O, vis, t);
+    try {
+      const night = l143Night();
+      O.push({y: STAGE.y, f: () => drawStage(c, night)});
+    } catch(e) {}
+  };
 
-  // Interaction
-  document.addEventListener("keydown", function(e) {
-    if (e.key.toLowerCase() !== "e") return;
-    if (!isNear()) return;
+  // Key E
+  document.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() !== "e" || !isNear()) return;
     e.preventDefault();
-    if (playing) stopShow(); else startShow();
+    playing ? stopShow() : startShow();
   });
 
-  // Floating button
+  // Button
   setInterval(() => {
     let btn = document.getElementById("hexen-show-btn");
     if (isNear() && !playing) {
@@ -31013,19 +31134,14 @@ window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())
         btn = document.createElement("button");
         btn.id = "hexen-show-btn";
         btn.textContent = "🎸 FAZER SHOW";
-        btn.style.cssText = "position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:99999;background:#e5ad42;color:#111;font-weight:800;padding:12px 18px;border:0;border-radius:10px;box-shadow:0 4px 14px #0008;font-size:15px;";
+        btn.style.cssText = "position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:99999;background:linear-gradient(135deg,#e5ad42,#c89030);color:#111;font-weight:800;padding:12px 20px;border:0;border-radius:12px;box-shadow:0 6px 16px #0008;font-size:16px;cursor:pointer;";
         btn.onclick = () => { startShow(); btn.remove(); };
         document.body.appendChild(btn);
       }
     } else if (btn) btn.remove();
-  }, 400);
+  }, 350);
 
-  try {
-    if (typeof L81_LOG !== "undefined") L81_LOG.unshift(["Lote 187","21/12/2026","Mapa 2D: palco na Praça de Lazer",`PRAÇA DE LAZER
-- Pequeno palco ao lado da barraca de lanches.
-- Aperte E ou clique em FAZER SHOW para sentar e tocar violão.
-- A cada 10 segundos: +R$ 1.000, fome e sede restauradas, +10 de respeito.`]);
-  } catch(e) {}
+  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco na Praça de Lazer", "Palco ao lado dos lanches. FAZER SHOW ou tecla E. A cada 10s: +1000, fome/sede 100, +10 respeito."]); } catch(e) {}
 })();
 </script>
 </body></html>
