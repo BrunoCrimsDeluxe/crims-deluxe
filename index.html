@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v186</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v188</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -7218,9 +7218,9 @@ async adminExtra(){
 },
 async adminResetStats(){if(!await uiConfirm("Zerar somente estatísticas de crimes, trabalho, jogos e negociações? O restante do progresso será preservado."))return;S.st={cr:0,wk:0,bj:0,fw:0,tr:0,rc:0,hn:0};log("🛠️ Estatísticas reiniciadas.")},
 async adm(t){const r=await uiPrompt({m:"Dinheiro (+ ou −):",x:"XP (+ ou −):",l:"Novo nível:",k:"Multiplicador de renda (0 a 100):"}[t]);if(r===null)return;const n=Number(r);if(!isFinite(n))return toast("Valor inválido.");if(t=="m")S.money=Math.max(0,S.money+n);if(t=="x"){S.xp=Math.max(0,S.xp+n);gain(0)}if(t=="l"){S.lv=Math.max(1,Math.floor(n));S.xp=0}if(t=="k")S.mult=Math.min(100,Math.max(0,n));log("🛠️ Ajuste administrativo: "+t)},
-async adminUnlock(){const p=await uiShow({title:"🔒 Modo administrador",msg:"Senha do modo administrador:",input:true,password:true,ok:"Entrar"});if(p===null)return;if(adminHash(p)===adminStoredHash()){adminSet(true);toast("🔓 Modo administrador liberado nesta sessão.")}else toast("Senha incorreta.")},
+async adminUnlock(){const h=adminStoredHash();if(!h){const a=await uiShow({title:"🔐 Configurar administrador",msg:"Nenhuma senha admin neste aparelho. Defina uma senha forte (mín. 8 caracteres). Só vale neste navegador — não há senha padrão no jogo:",input:true,password:true,ok:"Definir"});if(a===null)return;if(a.length<8)return toast("Senha muito curta (mínimo 8).");const b=await uiShow({title:"🔐 Configurar administrador",msg:"Repita a senha:",input:true,password:true,ok:"Confirmar"});if(b!==a)return toast("As senhas não conferem.");try{localStorage.crims3_admin_hash=adminHash(a);adminSet(true);toast("🔐 Senha definida. Modo administrador liberado nesta sessão.")}catch(e){toast("Não foi possível salvar a senha neste navegador.")}return}const p=await uiShow({title:"🔒 Modo administrador",msg:"Senha do modo administrador:",input:true,password:true,ok:"Entrar"});if(p===null)return;if(adminHash(p)===h){adminSet(true);toast("🔓 Modo administrador liberado nesta sessão.")}else toast("Senha incorreta.")},
 adminLock(){adminSet(false);toast("🔒 Modo administrador bloqueado.")},
-async adminPass(){const a=await uiShow({title:"🔐 Nova senha",msg:"Nova senha do modo administrador (mínimo 4 caracteres):",input:true,password:true,ok:"Confirmar"});if(a===null)return;if(a.length<4)return toast("Senha muito curta.");const b=await uiShow({title:"🔐 Nova senha",msg:"Repita a nova senha:",input:true,password:true,ok:"Confirmar"});if(b!==a)return toast("As senhas não conferem.");try{localStorage.crims3_admin_hash=adminHash(a);toast("Senha do administrador alterada.")}catch(e){toast("Não foi possível salvar a senha neste navegador.")}},
+async adminPass(){const a=await uiShow({title:"🔐 Nova senha",msg:"Nova senha do modo administrador (mínimo 8 caracteres):",input:true,password:true,ok:"Confirmar"});if(a===null)return;if(a.length<8)return toast("Senha muito curta (mínimo 8).");const b=await uiShow({title:"🔐 Nova senha",msg:"Repita a nova senha:",input:true,password:true,ok:"Confirmar"});if(b!==a)return toast("As senhas não conferem.");try{localStorage.crims3_admin_hash=adminHash(a);toast("Senha do administrador alterada.")}catch(e){toast("Não foi possível salvar a senha neste navegador.")}},
 need(){S.en=S.hu=S.th=S.hp=100;S.heat=0;S.jail=S.hosp=0},
 exp(){save();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="crims3-save.json";a.click()},
 async reset(){if(await uiConfirm("Apagar o progresso deste slot?")){localStorage.removeItem(K);S=def()}},
@@ -7250,10 +7250,10 @@ function check(){ACH.forEach((a,i)=>{if(!S.ach[i]&&a[1]()){S.ach[i]=1;S.money+=a
 function advanceOffline(seconds){const total=Math.min(Math.max(0,seconds),14400),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++){const dt=Math.min(5,total-i*5);step(dt,.25)}if(total>0)log("💤 Progresso offline: "+Math.floor(total/60)+" min simulados a 25% da renda passiva; dias, CDBs, contratos e produção foram atualizados.")}
 function advanceRealtime(seconds){const total=Math.min(Math.max(0,seconds),30),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++)step(Math.min(5,total-i*5),1)}
 function tick(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();R();save()}
-const ADMIN_DEFAULT_HASH="2chppcqlpp9";
+/* Lote 188: sem senha admin padrão no código. Só desbloqueia se houver hash em localStorage (definido neste aparelho). */
 const ADMIN_ACTIONS=new Set(["adminEdit","adminItem","adminBiz","adminTerr","adminPrice","adminOrg","adminExtra","adminResetStats","adm","need","adminPass","adminLock"]);
 function adminHash(t){let h1=0xdeadbeef^0,h2=0x41c6ce57^0;const str="crims3:"+t;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
-function adminStoredHash(){try{return localStorage.crims3_admin_hash||ADMIN_DEFAULT_HASH}catch(e){return ADMIN_DEFAULT_HASH}}
+function adminStoredHash(){try{const h=localStorage.crims3_admin_hash;return (h&&String(h).length)?String(h):""}catch(e){return ""}}
 let ADMIN_MEM=false;
 function adminOn(){try{return sessionStorage.crims3_admin==="1"}catch(e){return ADMIN_MEM}}
 function adminSet(on){ADMIN_MEM=!!on;try{if(on)sessionStorage.crims3_admin="1";else sessionStorage.removeItem("crims3_admin")}catch(e){}}
@@ -7380,7 +7380,7 @@ bol(){const s=S.stk[S.sel];return C("📈 Bolsa de valores",`<div class="tab">${
 cas(){return VW.cas0()+VW.cas1()+VW.dartsView()},
 cas0(){const g=S.bj,o=g&&!g.done;return C("🃏 Blackjack",`<p>Dealer</p><div>${g?g.d.map((c,i)=>i===0&&!g.done?`<span class="playing-card back">✦</span>`:card(c)).join("")+(g.done?` <b>· ${tot(g.d)}</b>`:""):"<span class='playing-card back'>✦</span><span class='playing-card back'>✦</span>"}</div><p>Você</p><div>${g?g.p.map(card).join("")+(g?" <b>· "+tot(g.p)+" pontos</b>":""):"<span class='playing-card back'>?</span><span class='playing-card back'>?</span>"}</div>${g?`<p><b>${esc(g.m||"Sua vez de jogar.")}</b></p>`:"<p>Chegue a 21 sem passar. Dealer compra até 17. Blackjack natural paga 3 para 2; empate devolve a aposta.</p>"}${o?B("Pedir carta","hit")+B("Parar","stand","","g"):B("Apostar 100","bj",100,"y")+B("500","bj",500,"y")+B("2.000","bj",2000,"y")}<p><small>Cartas com naipes e valores. A carta fechada do dealer é revelada ao encerrar a mão.</small></p>`)},
 met(){return C("🏆 Metas",ACH.map((a,i)=>row((S.ach[i]?"✅ ":"🔒 ")+a[0],a[2]?"Recompensa "+M(a[2]):"Recompensa: respeito","")).join(""))},
-sys(){const saves=C("💾 Saves e segurança",`<p>Slot atual: <b>${localStorage.crims3_slot||1}</b> · Salvamento automático ativo.</p>${B("Slot 1","slot",1,"s2")}${B("Slot 2","slot",2,"s2")}${B("Slot 3","slot",3,"s2")}<hr>${B("Baixar backup completo","adminSave","","g")}${B("Baixar backup compatível","exp","","s2")}<input type="file" id="imp" accept=".json"><small>Importa backup da versão atual e compatibilidade básica com a v2. O backup completo inclui metadados e estado integral.</small><hr>${B("Apagar progresso deste slot","reset","","")}`);if(!adminOn())return C("⚙️ Sistema",`<p>Configurações do jogo e salvamentos.</p>`)+saves+C("🔒 Acesso restrito",`<p><small>Área reservada ao desenvolvedor.</small></p>${B("Entrar no modo administrador","adminUnlock","","s2")}`);return C("🛠️ Central de administração",`<p class="admin-note">Modo administrador ativo nesta sessão. As alterações são aplicadas ao save ativo. O início do jogo permanece em R$ 5.000 para novos saves.</p><div class="admin-grid"><div class="s"><small>Dinheiro em mãos</small><b>${M(S.money)}</b></div><div class="s"><small>Patrimônio</small><b>${M(nw())}</b></div><div class="s"><small>Nível / XP</small><b>${S.lv} · ${f(S.xp)}</b></div><div class="s"><small>Renda diária</small><b>${M(inc())}</b></div></div><h3>Personagem e economia</h3>${["money","bank","loan","xp","lv","res","hp","en","hu","th","heat","mult","pres","day","fp","fs"].map(k=>B(({money:"Dinheiro",bank:"Banco",loan:"Dívida",xp:"XP",lv:"Nível",res:"Respeito",hp:"Vida",en:"Energia",hu:"Fome",th:"Sede",heat:"Procurado",mult:"Multiplicador",pres:"Prestígio",day:"Dia",fp:"Força",fs:"Aposta futebol"})[k],"adminEdit",k,"s2")).join("")}<hr>${B("Restaurar necessidades e limpar procurado","need","","g")}${B("Zerar estatísticas (sem apagar progresso)","adminResetStats","","s2")}`)+
+sys(){const saves=C("💾 Saves e segurança",`<p>Slot atual: <b>${localStorage.crims3_slot||1}</b> · Salvamento automático ativo.</p>${B("Slot 1","slot",1,"s2")}${B("Slot 2","slot",2,"s2")}${B("Slot 3","slot",3,"s2")}<hr>${B("Baixar backup completo","adminSave","","g")}${B("Baixar backup compatível","exp","","s2")}<input type="file" id="imp" accept=".json"><small>Importa backup da versão atual e compatibilidade básica com a v2. O backup completo inclui metadados e estado integral.</small><hr>${B("Apagar progresso deste slot","reset","","")}`);if(!adminOn())return C("⚙️ Sistema",`<p>Configurações do jogo e salvamentos.</p>`)+saves+C("🔒 Acesso restrito",`<p><small>Área reservada ao desenvolvedor.</small></p>${B(adminStoredHash()?"Entrar no modo administrador":"Configurar senha administrador","adminUnlock","","s2")}`);return C("🛠️ Central de administração",`<p class="admin-note">Modo administrador ativo nesta sessão. As alterações são aplicadas ao save ativo. O início do jogo permanece em R$ 5.000 para novos saves.</p><div class="admin-grid"><div class="s"><small>Dinheiro em mãos</small><b>${M(S.money)}</b></div><div class="s"><small>Patrimônio</small><b>${M(nw())}</b></div><div class="s"><small>Nível / XP</small><b>${S.lv} · ${f(S.xp)}</b></div><div class="s"><small>Renda diária</small><b>${M(inc())}</b></div></div><h3>Personagem e economia</h3>${["money","bank","loan","xp","lv","res","hp","en","hu","th","heat","mult","pres","day","fp","fs"].map(k=>B(({money:"Dinheiro",bank:"Banco",loan:"Dívida",xp:"XP",lv:"Nível",res:"Respeito",hp:"Vida",en:"Energia",hu:"Fome",th:"Sede",heat:"Procurado",mult:"Multiplicador",pres:"Prestígio",day:"Dia",fp:"Força",fs:"Aposta futebol"})[k],"adminEdit",k,"s2")).join("")}<hr>${B("Restaurar necessidades e limpar procurado","need","","g")}${B("Zerar estatísticas (sem apagar progresso)","adminResetStats","","s2")}`)+
  C("🏢 Gestão avançada",B("Editar níveis dos negócios","adminBiz","","y")+B("Editar territórios","adminTerr","","y")+B("Editar organização","adminOrg","","y")+B("Adicionar/remover itens e equipamentos","adminItem","","y")+B("Editar preços de produtos","adminPrice","","y")+B("Editar fábricas, boates, bolsa, loteria e progresso","adminExtra","","y"))+C("🔐 Acesso administrativo",`<p><small>O acesso fica liberado até fechar a aba do navegador.</small></p>${B("Bloquear modo administrador","adminLock","","s2")}${B("Alterar senha do administrador","adminPass","","s2")}`)+saves}};
 function chart(){const c=$("#cv");if(!c)return;const x=c.getContext("2d"),a=S.stk[S.sel].h,mx=Math.max(...a),mn=Math.min(...a);x.clearRect(0,0,c.width,c.height);x.strokeStyle="#3c9d8f";x.lineWidth=3;x.beginPath();a.forEach((v,i)=>{const X=i*c.width/Math.max(1,a.length-1),Y=c.height-10-(v-mn)/(mx-mn||1)*(c.height-20);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
 let CD3_LASTV="";function R(force){
@@ -16074,6 +16074,7 @@ VW.esp=function(){const P=L40().sp;
 /* ===== Lote 43 (2026-12-04): Fase 1 da versão online. Conta (e-mail e senha) e save na nuvem (Supabase).
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
+/* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
 const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v43";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
@@ -16094,7 +16095,7 @@ async function l43Fetch(path,o={}){const h={"apikey":L43_KEY,"Content-Type":"app
  let r;try{r=await fetch(L43_URL+path,{method:o.m||"GET",headers:h,body:o.b==null?undefined:JSON.stringify(o.b),keepalive:!!o.keep})}catch(e){const x=new Error("Sem conexão com a nuvem agora. O jogo continua salvando neste aparelho.");x.net=1;throw x}
  let j=null;const t=await r.text().catch(()=>"");try{j=t?JSON.parse(t):null}catch(e){j=null}
  if(!r.ok){const x=new Error(l43Err(j,r.status));x.st=r.status;throw x}return j}
-function l43Keep(j){if(!j||!j.access_token)return null;const s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000,uid:j.user&&j.user.id,em:j.user&&j.user.email};l43Set(L43_SK,s);return s}
+function l43SafeErr(e){try{const m=(e&&e.message)||String(e||"");return m.replace(/eyJ[A-Za-z0-9_-]{10,}/g,"[redacted]").replace(/sb_publishable_[A-Za-z0-9_]+/g,"[redacted]").slice(0,180)}catch(_){return "erro"}}function l43Keep(j){if(!j||!j.access_token)return null;const s={at:j.access_token,rt:j.refresh_token||"",exp:Date.now()+((j.expires_in||3600)-60)*1000,uid:j.user&&j.user.id,em:j.user&&j.user.email};try{l43Set(L43_SK,s)}catch(e){}return s}
 async function l43Tok(){let s=l43Sess();if(!s)return null;if(Date.now()<s.exp)return s;
  try{const j=await l43Fetch("/auth/v1/token?grant_type=refresh_token",{m:"POST",b:{refresh_token:s.rt}});return l43Keep(j)||s}
  catch(e){if(e.st===400||e.st===401){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}}
@@ -16116,7 +16117,7 @@ async function l43Ask(){if(L43.asked)return;L43.asked=1;try{const s=await l43Tok
   const loc={day:S.day,lv:S.lv,money:S.money};
   const ok=await uiShow({title:"☁️ Qual save manter?",msg:"Na nuvem: "+l43Desc(r)+" (salvo em "+l43When(r.updated_at)+").\n\nNeste aparelho: "+l43Desc(loc)+".\n\nO outro fica guardado para recuperar depois.",ok:"☁️ Usar o da nuvem",cancel:"📱 Usar o deste aparelho"});
   if(ok){await l43Pull(s)}else{L43.paused=0;await l43Up(true);toast("☁️ Save deste aparelho enviado para a nuvem.")}}
- catch(e){L43.st=e.net?"net":"err";L43.msg=e.message;toast("⚠️ "+e.message)}finally{L43.asked=0}}
+ catch(e){L43.st=e.net?"net":"err";L43.msg=e.message;toast("⚠️ "+(typeof l43SafeErr==="function"?l43SafeErr(e):(e&&e.message)||e))}finally{L43.asked=0}}
 /* ao abrir o jogo (ou ao entrar na conta) */
 async function l43Boot(){const s0=l43Sess();if(!s0){L43.st="off";return}L43.st="sync";
  try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);const m=l43Meta();
@@ -16133,21 +16134,21 @@ async function l43Cred(novo){const em=await uiShow({title:novo?"☁️ Criar con
  l43Set("crims3_cloud_em",e);return {email:e,password:String(pw)}}
 A.l43New=async function(){const c=await l43Cred(true);if(!c)return;L43.st="sync";try{const j=await l43Fetch("/auth/v1/signup",{m:"POST",b:c});const s=l43Keep(j);
   if(!s){L43.st="off";L43.msg="Conta criada. Abra o e-mail de confirmação, toque no link e depois volte aqui em Entrar.";await uiShow({title:"📧 Confirme seu e-mail",msg:"Enviamos um link para "+c.email+". Toque nele (veja também o spam) e depois volte aqui e toque em Entrar.\n\nSe o link abrir uma página com erro, tudo bem: a conta já fica confirmada.",ok:"Entendi",cancel:"Fechar"});return}
-  toast("✅ Conta criada!");L43.paused=0;await l43Boot()}catch(e){L43.st=l43Sess()?"ok":"off";L43.msg=e.message;toast("⚠️ "+e.message)}R(1)};
+  toast("✅ Conta criada!");L43.paused=0;await l43Boot()}catch(e){L43.st=l43Sess()?"ok":"off";L43.msg=e.message;toast("⚠️ "+(typeof l43SafeErr==="function"?l43SafeErr(e):(e&&e.message)||e))}R(1)};
 A.l43In=async function(){const c=await l43Cred(false);if(!c)return;L43.st="sync";try{const j=await l43Fetch("/auth/v1/token?grant_type=password",{m:"POST",b:c});l43Keep(j);L43.msg="";toast("✅ Conectado como "+c.email);l43Set(L43_MK,null);L43.paused=0;
   /* entrar com jogo já em andamento: pergunta qual manter se houver save na nuvem */
   const s=l43Sess(),r=await l43Remote(s);if(!r){await l43Up(true);toast("☁️ Seu save foi para a nuvem.")}else if((S.day|0)<=1){await l43Pull(s)}else{L43.paused=1;L43.st="conf";await l43Ask()}}
- catch(e){L43.st=l43Sess()?"ok":"off";L43.msg=e.message;toast("⚠️ "+e.message)}R(1)};
+ catch(e){L43.st=l43Sess()?"ok":"off";L43.msg=e.message;toast("⚠️ "+(typeof l43SafeErr==="function"?l43SafeErr(e):(e&&e.message)||e))}R(1)};
 A.l43Out=async function(){if(!await uiConfirm("Sair da conta neste aparelho? O jogo continua aqui, só para de enviar para a nuvem."))return;const s=l43Sess();if(s){try{await l43Fetch("/auth/v1/logout",{m:"POST",tok:s.at})}catch(e){}}l43Set(L43_SK,null);l43Set(L43_MK,null);L43.st="off";L43.msg="";L43.last="";toast("Você saiu da conta.");R(1)};
 A.l43Now=async function(){if(L43.paused)return l43Ask();L43.st="sync";R(1);const ok=await l43Up(true);toast(ok?"☁️ Salvo na nuvem!":"⚠️ "+(L43.msg||"Não foi possível salvar na nuvem."));R(1)};
-A.l43Pull=async function(){try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!r)return toast("Ainda não há save na nuvem.");if(!await uiConfirm("Carregar o save da nuvem ("+l43Desc(r)+", salvo em "+l43When(r.updated_at)+")? O jogo deste aparelho fica guardado em Recuperação."))return;await l43Pull(s)}catch(e){toast("⚠️ "+e.message)}};
+A.l43Pull=async function(){try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!r)return toast("Ainda não há save na nuvem.");if(!await uiConfirm("Carregar o save da nuvem ("+l43Desc(r)+", salvo em "+l43When(r.updated_at)+")? O jogo deste aparelho fica guardado em Recuperação."))return;await l43Pull(s)}catch(e){toast("⚠️ "+(typeof l43SafeErr==="function"?l43SafeErr(e):(e&&e.message)||e))}};
 A.l43Hist=async function(){try{const s=await l43Tok();if(!s)return;const h=await l43Fetch("/rest/v1/saves_hist?select=id,day,lv,money,saved_at&slot=eq."+CD3_SLOT+"&order=saved_at.desc&limit=10",{tok:s.at});
   if(!h||!h.length)return toast("Ainda não há versões anteriores na nuvem (a primeira aparece depois de 10 minutos de jogo).");
   const msg="Toque na versão para carregar:\n"+h.map((v,i)=>(i+1)+" — "+l43When(v.saved_at)+" · "+l43Desc(v)).join("\n");
   const k=await uiShow({title:"🕘 Versões anteriores",msg,input:true,ok:"Carregar"});if(k==null)return;const v=h[(parseInt(k,10)||0)-1];if(!v)return toast("Versão não encontrada.");
   if(!await uiConfirm("Carregar a versão de "+l43When(v.saved_at)+" ("+l43Desc(v)+")?"))return;
   const r=await l43Fetch("/rest/v1/saves_hist?select=data&id=eq."+v.id,{tok:s.at});let n;try{n=fix(l37Sane(JSON.parse(r[0].data)))}catch(e){return toast("Essa versão está danificada.")}
-  l43Set(L43_MK,null);L43.paused=0;l37Apply(n)}catch(e){toast("⚠️ "+e.message)}};
+  l43Set(L43_MK,null);L43.paused=0;l37Apply(n)}catch(e){toast("⚠️ "+(typeof l43SafeErr==="function"?l43SafeErr(e):(e&&e.message)||e))}};
 A.l43Hide=function(){l43Set("crims3_cloud_hide",Date.now())};
 A.l43Go=function(){A.go("sys")};
 /* telas */
@@ -16742,7 +16743,7 @@ A.l49Edit=async function(u){const path=await uiShow({title:"🧩 Editar qualquer
  const o=L49.save&&L49.save.o,cur=o?P.split(".").reduce((t,k)=>t==null?t:t[k],o):undefined;
  const v=await uiShow({title:"🧩 "+P,msg:"Valor novo em JSON (número, \"texto\", true/false, [lista] ou {objeto}). Atual: "+(cur===undefined?"não existe":JSON.stringify(cur).slice(0,160)),input:true,def:cur===undefined?"":JSON.stringify(cur),ok:"Enviar"});if(v==null)return;
  let val;try{val=JSON.parse(String(v))}catch(e){return toast("Valor inválido (precisa ser JSON).")}await l49Send(u,"set",P,val,P)};
-A.l49Cancel=async function(id){if(!l49Adm())return;const s=await l43Tok().catch(()=>null);if(!s)return;try{await l43Fetch("/rest/v1/adm_cmd?id=eq."+(+id),{m:"DELETE",tok:s.at,h:{"Prefer":"return=minimal"}});toast("Ordem cancelada.");if(L49.sel)await l49LoadOne(L49.sel)}catch(e){toast("⚠️ "+e.message)}};
+A.l49Cancel=async function(id){if(!l49Adm())return;const s=await l43Tok().catch(()=>null);if(!s)return;try{await l43Fetch("/rest/v1/adm_cmd?id=eq."+(+id),{m:"DELETE",tok:s.at,h:{"Prefer":"return=minimal"}});toast("Ordem cancelada.");if(L49.sel)await l49LoadOne(L49.sel)}catch(e){toast("⚠️ "+(typeof l43SafeErr==="function"?l43SafeErr(e):(e&&e.message)||e))}};
 ["l49Go","l49Open","l49Ref","l49Find","l49Set","l49Edit","l49Cancel"].forEach(k=>{try{ADMIN_ACTIONS.add(k)}catch(e){}});
 function l49Row(ic,n,v,u,path){return `<div class="l49-r"><span>${ic}</span><b>${n}</b><em>${v}</em>${path?B("✏️","l49Set",u+"|"+path,"s2"):""}</div>`}
 function l49Det(u){const X=L49.save;if(L49.busy&&!X)return C("🛡️ "+esc(l49Name(u)),`<p class="rpg-hint">🔄 Carregando a conta…</p>`);
@@ -30920,6 +30921,19 @@ document.addEventListener("keydown",e=>{if(e.target&&e.target.classList&&e.targe
  try{if(document.querySelector(".l186-sb")){l186Apply();if(foc){const n=document.querySelector(".l186-q");if(n&&document.activeElement!==n){n.focus();try{n.setSelectionRange(s,s)}catch(_){}}}}}catch(e){}return r}}
 try{L81_LOG.unshift(["Lote 186","21/12/2026","HeXeN: pesquisa na Coleção",`HEXEN · COLEÇÃO
 - Barra de pesquisa 🔎 em cima das cartas da Coleção (em Decks e na Coleção em tela cheia). Digite parte do nome da carta ou do poder (ex.: "voar", "dano", "dragão") e só aparecem as cartas que combinam. Acentos e maiúsculas não importam; várias palavras filtram juntas. O ✕ limpa a pesquisa.`])}catch(e){}
+
+/* ===== Lote 188 · Correções de segurança / privacidade =====
+   - Removida senha admin padrão do código (não há mais hash de fábrica).
+   - Admin só com hash definido neste aparelho (primeira configuração local).
+   - Sem Google Fonts em lista.html (fontes do sistema).
+   - Supabase Auth/sync documentado como intencional; sem service_role no cliente. */
+try{L81_LOG.unshift(["Lote 188","21/12/2026","Segurança e privacidade",`ATUALIZAÇÃO
+- Removida a senha padrão de administrador do HTML (não dá mais para descobrir/forçar a senha de fábrica).
+- No primeiro uso neste aparelho, o Bruno define a senha admin localmente; visitantes sem essa senha não entram no modo admin.
+- lista.html deixa de carregar fontes do Google (usa fontes do sistema).
+- Continua usando Supabase (auth + sync de save/ranking/catálogo) de propósito; só chave publishable no cliente; erros de sessão não devem vazar tokens no console.`])}catch(e){}
+
+
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
