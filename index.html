@@ -32117,7 +32117,21 @@ function l190BbHaltLive(){
   try{ov.querySelectorAll("canvas").forEach(cv=>{try{const ctx=cv.getContext("2d");if(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)}}catch(_){}})}catch(_){}
  }
 }
-function l190BbClose(){try{l190BbHaltLive()}catch(e){}if(L190_BB.ov)L190_BB.ov.remove();L190_BB.ov=null;try{R(1)}catch(e){}}
+function l190BbClose(){
+ try{l190BbHaltLive()}catch(e){console.error(e)}
+ try{
+  const ov=L190_BB.ov||document.querySelector(".l190-bb-ov");
+  if(ov)ov.remove();
+ }catch(e){}
+ L190_BB.ov=null;
+ L190_BB.g=null;
+ try{document.body.classList.remove("l192-bb-lock")}catch(e){}
+ try{R(1)}catch(e){
+  console.error("Erro ao voltar do basquete:",e);
+  try{location.hash="";}catch(_){}
+  try{if(typeof go==="function")go("home")}catch(_){}
+ }
+}
 function l190BbClick(e){
  const b=e.target.closest("[data-l190]");if(!b)return;e.preventDefault();e.stopPropagation();
  const k=b.dataset.l190,v=b.dataset.v||"";
