@@ -33266,6 +33266,7 @@ BASQUETE
         y: pos.y + pos.d,
         f: () => {
           const night = isNightNow();
+          const t = Date.now() / 400;
           // Prédio da boate
           c.fillStyle = night ? "#1a1030" : "#2a2040";
           c.fillRect(pos.x, pos.y, pos.w, pos.d);
@@ -33278,20 +33279,57 @@ BASQUETE
           c.textAlign = "center";
           c.fillText(B.nome, pos.x + pos.w/2, pos.y + 28);
           c.font = "bold 12px system-ui";
-          c.fillText("★".repeat(B.estrelas) + "☆".repeat(5 - B.estrelas), pos.x + pos.w/2, pos.y + 48);
+          c.fillText("★".repeat(Math.max(0,B.estrelas)) + "☆".repeat(Math.max(0,5 - B.estrelas)), pos.x + pos.w/2, pos.y + 48);
           // Porta
           c.fillStyle = "#111";
           c.fillRect(pos.x + pos.w/2 - 18, pos.y + pos.d - 36, 36, 36);
           // Seguranças
-          c.fillStyle = "#333";
-          c.fillRect(pos.x + pos.w/2 - 50, pos.y + pos.d - 20, 14, 28);
-          c.fillRect(pos.x + pos.w/2 + 36, pos.y + pos.d - 20, 14, 28);
+          c.fillStyle = "#222";
+          c.fillRect(pos.x + pos.w/2 - 52, pos.y + pos.d - 22, 16, 30);
+          c.fillRect(pos.x + pos.w/2 + 36, pos.y + pos.d - 22, 16, 30);
+          c.fillStyle = "#f1c27d";
+          c.fillRect(pos.x + pos.w/2 - 50, pos.y + pos.d - 36, 12, 12);
+          c.fillRect(pos.x + pos.w/2 + 38, pos.y + pos.d - 36, 12, 12);
+
           if (night) {
-            // Luzes
-            c.fillStyle = "#ff3d9a88";
-            c.beginPath(); c.arc(pos.x + 40, pos.y + 70, 8, 0, 7); c.fill();
-            c.fillStyle = "#3d9aff88";
-            c.beginPath(); c.arc(pos.x + pos.w - 40, pos.y + 70, 8, 0, 7); c.fill();
+            // Luzes piscando
+            c.fillStyle = "#ff3d9a" + (Math.sin(t)>0 ? "cc" : "66");
+            c.beginPath(); c.arc(pos.x + 40, pos.y + 70, 9, 0, 7); c.fill();
+            c.fillStyle = "#3d9aff" + (Math.sin(t+1)>0 ? "cc" : "66");
+            c.beginPath(); c.arc(pos.x + pos.w - 40, pos.y + 70, 9, 0, 7); c.fill();
+
+            // NPCs dançando dentro (visíveis)
+            const danceColors = ["#ff6b9d","#6bc5ff","#ffd93d","#c084fc","#4ade80"];
+            for (let i = 0; i < 8; i++) {
+              const dx = pos.x + 30 + (i % 4) * 40;
+              const dy = pos.y + 70 + Math.floor(i / 4) * 28 + Math.sin(t + i) * 4;
+              c.fillStyle = danceColors[i % danceColors.length];
+              // corpo
+              c.fillRect(dx - 6, dy, 12, 18);
+              // cabeça
+              c.fillStyle = "#f1c27d";
+              c.beginPath(); c.arc(dx, dy - 6, 6, 0, 7); c.fill();
+              // braços balançando
+              c.strokeStyle = danceColors[i % danceColors.length];
+              c.lineWidth = 3;
+              c.beginPath();
+              c.moveTo(dx - 6, dy + 4);
+              c.lineTo(dx - 14, dy + Math.sin(t*2 + i)*8);
+              c.moveTo(dx + 6, dy + 4);
+              c.lineTo(dx + 14, dy + Math.sin(t*2 + i + 1)*8);
+              c.stroke();
+            }
+
+            // Fila na porta (visível só à noite)
+            const fila = Math.min(6, Math.floor((B.clientes || 20) / 12));
+            for (let i = 0; i < fila; i++) {
+              const qx = pos.x + pos.w/2 - 10;
+              const qy = pos.y + pos.d + 10 + i * 18;
+              c.fillStyle = "#555";
+              c.fillRect(qx - 5, qy, 10, 16);
+              c.fillStyle = "#e0ac69";
+              c.beginPath(); c.arc(qx, qy - 5, 5, 0, 7); c.fill();
+            }
           }
         }
       });
