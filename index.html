@@ -34668,5 +34668,63 @@ try{if(typeof L81_LOG!=="undefined"&&!L81_LOG.some(r=>r[0]==="Lote 196"))L81_LOG
 
   try { L81_LOG.unshift(["Lote 192","21/12/2026","Mapa 2.5D só no PC", "Versão PC ganha efeito 2.5D (prédios com altura e profundidade). Versão celular continua 100% 2D."]); } catch(e) {}
 })();
+
+/* ===== Mapa Híbrido estilo exemplo (só PC) ===== */
+(function(){
+  function isPC() {
+    return document.body.classList.contains("pc") || window.innerWidth >= 1100;
+  }
+
+  const oldHook = L141.hookO;
+  L141.hookO = function(c, O, vis, t) {
+    if (oldHook) oldHook(c, O, vis, t);
+    if (!isPC()) return;
+
+    try {
+      // Iluminação suave estilo híbrido
+      c.save();
+      c.globalAlpha = 0.12;
+      c.fillStyle = "#f5f0e6";
+      c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+      c.restore();
+
+      // Prédios com mais volume e sombra (aproximação do exemplo)
+      if (L141_P && Array.isArray(L141_P)) {
+        for (const p of L141_P) {
+          if (!p || !vis(p.x - 20, p.y - 50, (p.w||90)+40, (p.d||70)+60)) continue;
+          O.push({
+            y: (p.y || 0) - 5,
+            f: () => {
+              const w = p.w || 80, d = p.d || 50, h = 28;
+              // sombra no chão
+              c.fillStyle = "#00000022";
+              c.fillRect(p.x + 6, p.y + d - 4, w, 8);
+              // telhado
+              c.fillStyle = "#6a7a8a";
+              c.beginPath();
+              c.moveTo(p.x, p.y);
+              c.lineTo(p.x + w, p.y);
+              c.lineTo(p.x + w + 14, p.y - h);
+              c.lineTo(p.x + 14, p.y - h);
+              c.closePath();
+              c.fill();
+              // lateral
+              c.fillStyle = "#4a5a6a";
+              c.beginPath();
+              c.moveTo(p.x + w, p.y);
+              c.lineTo(p.x + w + 14, p.y - h);
+              c.lineTo(p.x + w + 14, p.y + d - h);
+              c.lineTo(p.x + w, p.y + d);
+              c.closePath();
+              c.fill();
+            }
+          });
+        }
+      }
+    } catch(e) {}
+  };
+
+  try { L81_LOG.unshift(["Lote 193","21/12/2026","Mapa híbrido estilo exemplo (PC)", "Versão PC com iluminação e volume de prédios mais próximos do exemplo híbrido. Celular continua 2D puro. Aproximação leve."]); } catch(e) {}
+})();
 </script>
 </body></html>
