@@ -25904,6 +25904,7 @@ const L141_P=[
  {k:"gym",n:"Academia",ic:"🏋️",b:[1,2],r:[200,420,300,200],st:"gym",h:70},
  {k:"cas",n:"Cassino",ic:"🎰",b:[2,2],r:[60,50,580,250],st:"casino",h:110},
  {k:"nit",n:"Boates",ic:"🪩",b:[2,2],r:[40,410,300,210],st:"club",h:80},
+ {k:"palco",n:"Palco",ic:"🎸",b:[2,2],r:[360,410,140,90],st:"stage",h:40},
  {k:"lot",n:"Loteria",ic:"🎟️",b:[2,2],r:[400,440,250,180],st:"lottery",h:60},
  {k:"hc:mapa",n:"Dojo · Hero Combat",ic:"🥋",b:[3,2],r:[170,170,360,260],st:"dojo",h:90},
  {k:"casa",n:"Minha Casa · Imóveis",ic:"🏠",b:[0,3],r:[220,250,260,200],st:"home",h:90},
@@ -31051,87 +31052,35 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
 
 
 
-/* ===== Lote 187 · Palco de madeira ao lado da Lanchonete ===== */
+
+/* ===== Lote 187 · Palco como local fixo no mapa ===== */
 (function(){
   let playing = false;
   let interval = null;
-  let bench = false;
 
-  function getStagePos() {
-    try {
-      if (typeof L147_STAND !== "undefined") {
-        return { x: L147_STAND.x + 160, y: L147_STAND.y, w: 130, d: 80 };
-      }
-    } catch(e) {}
-    try {
-      const n = L141_P.find(p => p.k === "nit");
-      if (n) return { x: n.dx + 175 + 160, y: n.dy + 40, w: 130, d: 80 };
-    } catch(e) {}
-    return { x: 480, y: 350, w: 130, d: 80 };
+  function getPalco() {
+    try { return L141_P.find(p => p.k === "palco"); } catch(e) { return null; }
   }
 
-  function isNear() {
-    try {
-      const st = getStagePos();
-      const P = L141.pl;
-      return P && Math.hypot(P.x - st.x, P.y - st.y) < 120;
-    } catch(e) { return false; }
-  }
-
-  function drawStage(c) {
-    const st = getStagePos();
-    const x = st.x - st.w/2;
-    const y = st.y - st.d/2;
-
-    // wooden square
-    c.fillStyle = "#6b4226";
-    c.fillRect(x, y, st.w, st.d);
-    c.strokeStyle = "#3e2414";
-    c.lineWidth = 5;
-    c.strokeRect(x, y, st.w, st.d);
-
-    // grain
-    c.strokeStyle = "#8a5a35";
-    c.lineWidth = 1.5;
-    for (let i = 1; i <= 4; i++) {
-      c.beginPath();
-      c.moveTo(x + 6, y + i * (st.d/5));
-      c.lineTo(x + st.w - 6, y + i * (st.d/5));
-      c.stroke();
-    }
-
-    c.fillStyle = "#f5e6c8";
-    c.font = "bold 15px system-ui";
-    c.textAlign = "center";
-    c.fillText("PALCO", st.x, y + 24);
-
-    if (bench) {
-      // bench
-      c.fillStyle = "#4a301c";
-      c.fillRect(st.x - 35, st.y + 10, 70, 10);
-      c.fillRect(st.x - 32, st.y + 20, 6, 12);
-      c.fillRect(st.x + 26, st.y + 20, 6, 12);
-      // guitar
-      c.fillStyle = "#f5e6c8";
-      c.font = "bold 22px system-ui";
-      c.fillText("🎸", st.x, st.y - 8);
-    }
+  function isNearPalco() {
+    const p = getPalco();
+    if (!p || !L141.pl) return false;
+    return Math.hypot(L141.pl.x - p.dx, L141.pl.y - p.dy) < 100;
   }
 
   function startShow() {
     if (playing) return;
     playing = true;
-    bench = true;
-    try { l141Msg("🎸 Sentou no banco e começou a tocar!", 2000); } catch(e) {}
-    try { log("🎸 Show iniciado no palco de madeira."); } catch(e) {}
+    try { l141Msg("🎸 Você sentou no banco e começou a tocar violão!", 2200); } catch(e) {}
+    try { log("🎸 Show iniciado no Palco."); } catch(e) {}
     if (interval) clearInterval(interval);
     interval = setInterval(() => {
       if (!playing) { clearInterval(interval); return; }
       try {
         S.money += 1000;
         S.res = (S.res || 0) + 10;
-        l141Msg("🎸 +R$ 1.000 · +10 Respeito", 1400);
-        log("🎸 +1000 reais e +10 respeito pelo show.");
+        l141Msg("🎸 +R$ 1.000 · +10 Respeito", 1500);
+        log("🎸 Show: +1000 reais e +10 respeito.");
         save();
       } catch(e) {}
     }, 10000);
@@ -31139,48 +31088,54 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
 
   function stopShow() {
     playing = false;
-    bench = false;
     if (interval) clearInterval(interval);
     interval = null;
-    try { l141Msg("Parou de tocar.", 1200); } catch(e) {}
+    try { l141Msg("🎸 Você parou de tocar.", 1400); } catch(e) {}
   }
 
-  // Hook into map drawing (same way as lanchonete)
-  const old = L141.hookO;
-  L141.hookO = function(c, O, vis, t) {
-    if (old) old(c, O, vis, t);
-    try {
-      const st = getStagePos();
-      if (vis(st.x - 80, st.y - 80, 160, 160)) {
-        O.push({ y: st.y, f: () => drawStage(c) });
-      }
-    } catch(e) {}
-  };
-
-  // Button
+  // Button when near
   setInterval(() => {
-    const btnId = "btn-fazer-show";
-    let btn = document.getElementById(btnId);
-    if (isNear() && !playing) {
+    let btn = document.getElementById("btn-palco");
+    if (isNearPalco() && !playing) {
       if (!btn) {
         btn = document.createElement("button");
-        btn.id = btnId;
+        btn.id = "btn-palco";
         btn.textContent = "Fazer Show";
-        btn.style.cssText = "position:fixed;z-index:999999;bottom:70px;left:50%;transform:translateX(-50%);background:#6b4226;color:#fff;font-weight:700;font-size:17px;padding:12px 28px;border:3px solid #3e2414;border-radius:6px;box-shadow:0 4px 10px #0008;";
+        btn.style.cssText = "position:fixed;z-index:999999;bottom:80px;left:50%;transform:translateX(-50%);background:#6b4226;color:#fff;font-weight:700;font-size:16px;padding:12px 24px;border:3px solid #3e2414;border-radius:8px;box-shadow:0 4px 12px #0008;";
         btn.onclick = startShow;
         document.body.appendChild(btn);
       }
     } else if (btn) btn.remove();
-  }, 250);
+  }, 300);
 
   document.addEventListener("keydown", e => {
-    if (e.key.toLowerCase() === "e" && isNear()) {
+    if (e.key.toLowerCase() === "e" && isNearPalco()) {
       e.preventDefault();
       playing ? stopShow() : startShow();
     }
   });
 
-  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco de madeira", "Quadrado de madeira ao lado da lanchonete. Botão Fazer Show. Banco + violão a cada 10s +1000 e +10 respeito."]); } catch(e) {}
+  // Simple wooden drawing override when near or always visible via existing building renderer
+  const oldDraw = l141Bld;
+  window.l141Bld = function(c, p, t, night, door) {
+    if (p.k === "palco") {
+      const x = p.x, y = p.y;
+      c.fillStyle = "#6b4226";
+      c.fillRect(x, y, p.w, p.d);
+      c.strokeStyle = "#3e2414";
+      c.lineWidth = 4;
+      c.strokeRect(x, y, p.w, p.d);
+      c.fillStyle = "#f5e6c8";
+      c.font = "bold 16px system-ui";
+      c.textAlign = "center";
+      c.fillText("PALCO", p.dx, y + 30);
+      c.fillText("🎸", p.dx, y + 55);
+      return;
+    }
+    return oldDraw(c, p, t, night, door);
+  };
+
+  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco como local", "Palco adicionado como local fixo na Praça de Lazer (ao lado das Boates). Botão Fazer Show. A cada 10s +1000 e +10 respeito."]); } catch(e) {}
 })();
 </script>
 </body></html>
