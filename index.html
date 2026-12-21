@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v188</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v189</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -31203,41 +31203,413 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
   try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco: para ao se afastar", "Imagem do palco + cadeira na Praça de Lazer. Botão Fazer Show. Ao se afastar, para de tocar e de receber dinheiro/respeito."]); } catch(e) {}
 })();
 
-
-/* ===== Melhoria Hero Combat: mecânica mais fluida (leve) ===== */
+/* ===== LOTE 189 · Hero Combat OVERHAUL (MK / Tekken / SF) =====
+   Combate 1v1 reformulado: Leve/Médio/Forte, blockstun, juggle com scaling,
+   cenário com profundidade, HUD limpa, controles grandes no celular + teclado no PC.
+   Substitui o ajuste leve do Lote 188 no Hero Combat. */
 (function(){
-  // Buffer de input simples para combos mais responsivos
-  if (typeof window.hcInputBuffer === "undefined") {
-    window.hcInputBuffer = { last: 0, action: null };
+"use strict";
+if(typeof HC==="undefined"||typeof HC_MV==="undefined")return;
+
+/* ---------- CSS: ring limpo, pads grandes, HUD sem clutter ---------- */
+try{
+ const st=document.createElement("style");st.id="hc-l189";
+ st.textContent=`
+.hc-fs.touch .hc-ctl.f{justify-content:space-between;gap:8px}
+.hc-fs.touch .hc-ctl.f .hc-btns{grid-template-columns:repeat(3,minmax(64px,78px));gap:10px}
+.hc-fs.touch .hc-ctl.f .hc-pad{width:74px;height:74px;border-radius:18px;border-width:2px;box-shadow:0 4px 0 #0007}
+.hc-fs.touch .hc-ctl.f .hc-pad span{font-size:20px}
+.hc-fs.touch .hc-ctl.f .hc-pad small{font-size:10px;letter-spacing:.2px}
+.hc-fs.touch .hc-ctl.f .hc-pad.l189-l{background:linear-gradient(180deg,#5ad0ff66,#2a7ae866)}
+.hc-fs.touch .hc-ctl.f .hc-pad.l189-m{background:linear-gradient(180deg,#ffe14a66,#e8a23a66)}
+.hc-fs.touch .hc-ctl.f .hc-pad.l189-h{background:linear-gradient(180deg,#ff8a6a66,#e85a1a66)}
+.hc-fs.touch .hc-joy{width:140px;height:140px}
+@media (orientation:portrait) and (max-width:900px){
+ .hc-fs.touch .hc-s-luta canvas.hc-cv{height:58%!important}
+ .hc-fs.touch .hc-ctl.f{height:42%;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .hc-fs.touch .hc-ctl.f .hc-pad{width:70px;height:70px}
+}
+.hc-combo-help{position:absolute;right:8px;top:54px;z-index:4;font-size:12px;padding:6px 10px;background:#000a;border:1px solid #f3c86a66}
+.hc-combobox{max-height:70vh;overflow:auto;text-align:left}
+.hc-combobox h3{margin:10px 0 4px;color:#f3c86a;font-size:14px}
+.hc-combobox code{background:#fff2;border-radius:4px;padding:1px 5px;font:700 11px monospace}
+.hc-combobox li{margin:4px 0;font-size:12.5px;color:#e8e0f8;line-height:1.35}
+.hc-keyhint{font-size:11.5px!important;max-width:min(96vw,920px);white-space:normal!important;text-align:center;line-height:1.35}
+ `;
+ document.head.appendChild(st);
+}catch(e){}
+
+/* ---------- golpes: timing, stun, juggle e cadeias L→M→H ---------- */
+const L189_MV={
+ p1:{n:"Soco leve",s:.04,a:.06,r:.10,d:.85,rx:78,y0:78,y1:128,kb:110,ky:40,hs:.26,bs:.16,sta:4,ki:0,p:"punch",tier:"l",ch:{p:"p2",k:"k1",l:"p2",m:"k1",h:"p3"}},
+ p2:{n:"Soco médio",s:.06,a:.08,r:.14,d:1.1,rx:84,y0:76,y1:132,kb:150,ky:60,hs:.34,bs:.22,sta:6,p:"punch2",tier:"m",ch:{p:"p3",k:"k1b",l:"p3",m:"k1b",h:"p3"}},
+ p3:{n:"Gancho forte",s:.10,a:.10,r:.28,d:1.55,rx:80,y0:55,y1:165,kb:200,ky:820,hs:.72,bs:.28,sta:10,p:"upper",launch:1,tier:"h",ch:{}},
+ k1:{n:"Chute leve",s:.06,a:.07,r:.14,d:1.0,rx:100,y0:48,y1:112,kb:100,ky:30,hs:.30,bs:.18,sta:5,p:"kick",tier:"l",ch:{k:"k1b",p:"p2",l:"p2",m:"k1b",h:"k2"}},
+ k1b:{n:"Chute médio",s:.07,a:.08,r:.18,d:1.2,rx:110,y0:65,y1:148,kb:130,ky:80,hs:.38,bs:.22,sta:7,p:"kick2",tier:"m",ch:{k:"k2",p:"p3",l:"p3",m:"k2",h:"k2"}},
+ k2:{n:"Chute giratório",s:.11,a:.10,r:.30,d:1.75,rx:114,y0:50,y1:150,kb:1180,ky:360,hs:.78,bs:.30,sta:12,p:"spin",kd:1,far:1,tier:"h",ch:{}},
+ sw:{n:"Rasteira",s:.09,a:.09,r:.26,d:1.05,rx:112,y0:-5,y1:38,kb:140,ky:280,hs:.55,bs:.24,sta:8,p:"sweep",lo:1,kd:1,tier:"m",ch:{}},
+ up:{n:"Gancho voador",s:.07,a:.09,r:.26,d:1.25,rx:72,y0:70,y1:190,kb:130,ky:860,hs:.68,bs:.24,sta:8,p:"upper",launch:1,jumpUp:420,tier:"m",ch:{l:"ap",m:"ap2",h:"ak"}},
+ ap:{n:"Soco aéreo leve",s:.04,a:.07,r:.12,d:.95,rx:86,y0:40,y1:140,kb:160,ky:140,hs:.30,bs:.14,sta:4,p:"apunch",air:1,tier:"l",ch:{p:"ap2",k:"ak",l:"ap2",m:"ap2",h:"ak"}},
+ ap2:{n:"Combo aéreo",s:.05,a:.08,r:.14,d:1.1,rx:88,y0:40,y1:140,kb:220,ky:180,hs:.36,bs:.16,sta:5,p:"punch2",air:1,tier:"m",ch:{k:"ak",h:"ak"}},
+ ak:{n:"Meteoro",s:.09,a:.11,r:.26,d:1.6,rx:96,y0:-10,y1:110,kb:280,ky:-1150,hs:.72,bs:.22,sta:10,p:"meteor",air:1,hi:1,kd:1,tier:"h",ch:{}},
+ rush:{n:"Investida",s:.07,a:.14,r:.26,d:1.65,rx:92,y0:55,y1:140,kb:640,ky:200,hs:.58,bs:.26,sta:13,p:"rush",lunge:920,wall:1,tier:"h",ch:{}},
+ gr:{n:"Arremesso",s:.07,a:.05,r:.42,d:1.85,rx:74,y0:30,y1:140,kb:-560,ky:520,hs:.75,bs:0.2,sta:10,p:"grab",gr:1,kd:1,tier:"h",ch:{}},
+ kb:{n:"Rajada de ki",s:.10,a:.04,r:.16,d:.9,ki:10,sta:2,p:"blast",proj:1,tier:"s",ch:{ki:"kb",l:"kb"}},
+ bm:{n:"Onda de Energia",s:.48,a:1.0,r:.32,d:5.0,ki:50,sta:10,p:"beam",beam:1,tier:"s",ch:{}},
+ fin:{n:"Golpe Final",s:.28,a:1.35,r:.55,d:0,p:"beam",beam:1,fin:1,ch:{}}
+};
+for(const k of Object.keys(L189_MV))Object.assign(HC_MV[k],L189_MV[k]);
+
+/* scaling de dano por hit do combo (chão 30%) */
+const L189_SCALE=[1,.88,.76,.64,.52,.42,.35,.3];
+function l189Scale(n){return L189_SCALE[Math.min(L189_SCALE.length-1,Math.max(0,(n|0)-1))]}
+
+/* ---------- hit apply: blockstun, juggle, scaling, feedback ---------- */
+const _hcApply=hcApply;
+hcApply=function(G,a,d,h){
+ if(d.inv>0||d.st==="ko"||d.st==="dazed")return "miss";
+ const front=Math.sign((a?a.x:h.ax)-d.x)===d.face||Math.abs((a?a.x:h.ax)-d.x)<8;
+ const air=hcAir(d);
+ let canBlock=d.blk&&front&&!h.gr&&d.hs<=0&&!d.down;
+ if(canBlock&&!air){if(h.lo&&!d.cr)canBlock=false;if(h.hi&&d.cr)canBlock=false}
+ const dir=Math.sign(d.x-(a?a.x:h.ax))||(a?a.face:1);
+ const mv=h.mv&&HC_MV[h.mv],bs=h.bs!=null?h.bs:(mv&&mv.bs!=null?mv.bs:.18);
+
+ /* defesa perfeita */
+ if(canBlock&&G.now-(d.blkT||-9)<.16&&!h.beam){
+  d.vx=dir*80;d.bstun=.08;d.ki=Math.min(d.maxKi,d.ki+12);d.sta=Math.min(d.maxSta,d.sta+8);d.blkT=-9;
+  if(a&&!a.remote&&!h.proj){a.act=null;a.buf=null;a.hs=.38;a.st="hurt";a.vx=-dir*150}
+  hcSpark(G,d.x-dir*24,d.y+100,"#ffffff",14,true);hcRing(G,d.x-dir*24,d.y+100,"#bff4ff",1.1);
+  hcText(G,d.x,d.y+200,"DEFESA PERFEITA!","#bff4ff",24);hcSnd("tp");G.hitStop=.09;return "block"
+ }
+ /* blockstun real */
+ if(canBlock){
+  const chip=h.dmg*(h.beam?.25:.12);
+  d.hp=Math.max(1,d.hp-chip);d.sta-=h.dmg*(h.beam?.45:.85);
+  d.vx=dir*Math.abs(h.kb)*.4;d.hs=0;d.bstun=Math.max(d.bstun||0,bs);
+  hcSpark(G,d.x-dir*20,d.y+95,"#9fd8ff",6);if(Math.random()<.55)hcSnd("blk");
+  if(d.sta<=0){d.sta=0;d.hs=1.05;d.st="hurt";d.blk=false;hcText(G,d.x,d.y+190,"DEFESA QUEBRADA!","#ffb03a",24)}
+  return "block"
+ }
+
+ let dmg=h.dmg;const was=d.hs>0||d.down>0||(air&&d.y>8);
+ const dm=d.act&&HC_MV[d.act.k];const counter=!!(dm&&!dm.proj&&d.act.t<dm.s+dm.a&&!h.proj&&!h.beam);
+ if(counter){dmg*=1.22;h=Object.assign({},h,{hs:h.hs*1.3});hcText(G,d.x,d.y+235,"CONTRA-ATAQUE!","#ff7a3a",24)}
+
+ if(a){
+  if(was&&G.now-a.lastHitT<1.7)a.combo++;else a.combo=1;
+  a.lastHitT=G.now;
+  dmg*=l189Scale(a.combo);
+  /* juggle: hits aéreos depois do 1º perdem um pouco de knockback vertical */
+  if(air&&a.combo>1&&h.ky>0)h=Object.assign({},h,{ky:h.ky*Math.max(.45,1-.12*(a.combo-1))});
+  if(a.combo>=2)hcText(G,a.x+a.face*20,a.y+210,a.combo+" HITS · ×"+l189Scale(a.combo).toFixed(2),"#ffe14a",28);
+  G.stats.maxCombo=Math.max(G.stats.maxCombo,a===G.P?a.combo:0);
+  if(a===G.P)G.stats.hits++;
+  a.ki=Math.min(a.maxKi,a.ki+5+(a.combo>3?1:0));
+ }
+
+ d.hp-=dmg;d.ki=Math.min(d.maxKi,d.ki+3);d.act=null;d.buf=null;
+ d.hs=h.hs;d.bstun=0;
+ d.vx=dir*Math.abs(h.kb)*(h.gr&&a?-1*Math.sign(h.kb):1);
+ if(h.gr&&a){d.vx=-a.face*560;d.x=a.x-a.face*10}
+ if(h.ky){d.vy=h.ky;if(h.ky>0){d.fly=false;d.y=Math.max(d.y,2)}else if(air){d.fly=false}}
+ d.kdNext=!!(h.kd||h.ky>300||h.launch);d.wallB=!!h.wall;
+
+ const big=dmg>d.maxHp*.08||h.beam||h.far||counter||(a&&a.combo>=4);
+ hcSpark(G,d.x-dir*10,d.y+100,h.beam?"#bff4ff":"#fff3a0",big?18:10,big);
+ for(let i=0;i<(big?8:4);i++){const ang=Math.random()*6.28,sp=220+Math.random()*380;G.parts.push({x:d.x-dir*8,y:d.y+95+(Math.random()-0.5)*30,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,l:.2+Math.random()*.2,c:big?"#ffd070":"#fff",r:big?4:2.5})}
+ G.shake=Math.max(G.shake,big?16:7);hcSnd(big?"big":"hit");
+ hcRing(G,d.x-dir*10,d.y+100,h.beam?"#bff4ff":"#fff3a0",big?1.15:.6);
+ if(big&&!h.beam){G.speedT=.32;G.zoomK=.09}
+ if(h.far){d.wallB=false;hcText(G,d.x,d.y+260,"LONGE!","#ffe14a",26)}
+ G.hitStop=big?.11:.05;
+ hcText(G,d.x,d.y+160,"-"+Math.round(dmg),"#fff",22);
+ if(d.hp<=0)d.hp=0;
+ return "hit"
+};
+
+/* passar bs/tier no hitbox */
+hcAtkHit=function(G,a,d){
+ const m=a.act&&HC_MV[a.act.k];if(!m||m.proj||m.beam||a.act.hit)return;
+ const ph=a.act.t-m.s;if(ph<0||ph>m.a)return;
+ const hx0=a.face>0?a.x+10:a.x-m.rx,hx1=a.face>0?a.x+m.rx:a.x-10,b=hcBox(d);
+ const y0=a.y+m.y0,y1=a.y+m.y1;
+ if(hx1<b.x0||hx0>b.x1||y1<b.y0||y0>b.y1)return;
+ if(m.gr&&(hcAir(d)!==hcAir(a)||d.hs>0))return;
+ a.act.hit=true;const pw=a.mult*(a.fury>0?1.3:1)*(a.sta<0.1?0.6:1);
+ const h={dmg:a.mel*m.d*pw,kb:m.kb,ky:m.ky,hs:m.hs,bs:m.bs,lo:m.lo,hi:m.hi,gr:m.gr,kd:m.kd,wall:m.wall,far:m.far,launch:m.launch,mv:a.act.k,ax:a.x};
+ if(G.net&&d.remote){G.net.hit(h);a.act.netHit=true;const dir=Math.sign(d.x-a.x)||a.face;hcSpark(G,d.x-dir*10,d.y+100,"#fff3a0",8);G.shake=Math.max(G.shake,6);hcSnd("hit");if(G.now-a.lastHitT<1.4)a.combo++;else a.combo=1;a.lastHitT=G.now;if(a.combo>=2)hcText(G,a.x+a.face*20,a.y+210,a.combo+" HITS","#ffe14a",30);return}
+ const r=hcApply(G,a,d,h);if(r==="miss")a.act.hit=false
+};
+
+/* ---------- input L/M/H + cancelamentos ---------- */
+const _hcUpd=hcUpd;
+hcUpd=function(G,f,o,inp,dt){
+ /* Especial inteligente: R/sp = onda se ki>=50, senão rajada */
+ if(!f.remote&&!f.act&&f.hs<=0&&inp.pr.sp&&!(inp.h.ch||f.st==="charge")){
+  if(f.ki<50&&f.ki>=10){inp=Object.assign({},inp,{pr:Object.assign({},inp.pr,{sp:false,ki:true})})}
+ }
+ /* traduz L/M/H / legado p·k para o buffer de cancelamento */
+ if(f.act){
+  const m=HC_MV[f.act.k];
+  if(m&&!m.proj&&!m.beam&&(inp.pr.l||inp.pr.m||inp.pr.h||inp.pr.p||inp.pr.k||inp.pr.ki||inp.pr.sp)){
+   const tag=inp.pr.l?"l":inp.pr.m?"m":inp.pr.h?"h":inp.pr.p?"p":inp.pr.k?"k":inp.pr.ki?"ki":"sp";
+   if(f.act.t>=m.s)f.buf=tag;
   }
-
-  // Hook leve no sistema de luta se existir
-  const origKey = document.onkeydown;
-  document.addEventListener("keydown", function(e) {
-    const key = e.key.toLowerCase();
-    if (["1","2","3","4","a","d"," "].includes(key)) {
-      window.hcInputBuffer.last = performance.now();
-      window.hcInputBuffer.action = key;
-    }
-  }, true);
-
-  // Feedback visual mais suave nos hits (sem peso)
-  if (typeof hcDrawBody === "function") {
-    const oldDraw = hcDrawBody;
-    window.hcDrawBody = function(c, L, P, x, y, z, face, o) {
-      oldDraw(c, L, P, x, y, z, face, o);
-      // flash leve em hit
-      if (o && o.hit) {
-        c.save();
-        c.globalAlpha = 0.25;
-        c.fillStyle = "#fff";
-        c.fillRect(x-30*z, y-20*z, 60*z, 40*z);
-        c.restore();
-      }
-    };
+ }
+ /* livre: escolhe golpe por tier */
+ if(!f.act&&f.hs<=0&&f.down<=0&&f.st!=="ko"&&f.st!=="dazed"&&f.st!=="win"&&!f.remote){
+  const ang=hcAir(f),fwd=inp.x*f.face;
+  if(inp.pr.l){const k=ang?"ap":f.cr?"up":"p1";if(hcStart(G,f,k)){hcPhys(G,f,dt);return}}
+  if(inp.pr.m){const k=ang?"ap2":f.cr?"sw":"k1";if(hcStart(G,f,k)){hcPhys(G,f,dt);return}}
+  if(inp.pr.h){
+   let k="p3";
+   if(ang)k="ak";
+   else if(G.now-f.lastDash<.35)k="rush";
+   else if((inp.h.bl||fwd<-.4)&&Math.abs(o.x-f.x)<95)k="gr";
+   else if(fwd>.35)k="k2";
+   if(hcStart(G,f,k)){hcPhys(G,f,dt);return}
   }
+ }
+ return _hcUpd(G,f,o,inp,dt)
+};
 
-  try { L81_LOG.unshift(["Lote 188","21/12/2026","Hero Combat mais fluido", "Buffer de input leve, feedback de hit mais suave e mecânica mais responsiva sem aumentar o peso."]); } catch(e) {}
+const _hcStart=hcStart;
+hcStart=function(G,f,k){
+ const ok=_hcStart(G,f,k);
+ if(ok&&f.act){const m=HC_MV[k];if(m&&m.tier)f.act.tier=m.tier}
+ return ok
+};
+{const _step=hcFightStep;
+ hcFightStep=function(G,dt,pin){
+  if(G.phase==="fight"&&G.P&&G.P.act&&!G.P.remote){
+   const f=G.P,m=HC_MV[f.act.k];
+   if(m&&f.buf&&(f.act.hit||f.act.netHit)&&f.act.t>=m.s+m.a*.55){
+    const nk=m.ch&&m.ch[f.buf];
+    if(nk&&!(HC_MV[nk].air&&!hcAir(f))){f.buf=null;hcStart(G,f,nk)}
+   }
+  }
+  return _step(G,dt,pin)
+ }}
+
+/* ---------- cenário com profundidade (camadas) ---------- */
+const _hcBg=hcBg;
+hcBg=function(c,kind,cx,z,W,H,gy,t,pal){
+ _hcBg(c,kind,cx,z,W,H,gy,t,pal);
+ try{
+  const fog=c.createLinearGradient(0,gy-180*z,0,gy);
+  fog.addColorStop(0,"rgba(0,0,0,0)");
+  fog.addColorStop(1,kind==="noite"||kind==="vulcao"||kind==="historia"?"rgba(10,8,20,.35)":"rgba(20,30,50,.18)");
+  c.fillStyle=fog;c.fillRect(0,gy-180*z,W,180*z);
+  c.fillStyle="rgba(255,255,255,.06)";c.fillRect(0,gy-3,W,3);
+  c.strokeStyle="rgba(0,0,0,.25)";c.lineWidth=2;
+  const off=(cx*z*.9)%(90*z);
+  for(let x=-off;x<W+40;x+=90*z){c.beginPath();c.moveTo(x,gy+8);c.lineTo(x-18*z,gy+28);c.stroke()}
+  if(!hcBg._dust||hcBg._dust.k!==kind){hcBg._dust={k:kind,p:[]};const r=hcRng((kind||"a").length*41+9);for(let i=0;i<18;i++)hcBg._dust.p.push({x:r()*W,y:r()*gy*.7,s:1+r()*2,sp:.2+r()*.6})}
+  c.save();c.globalAlpha=.22;c.fillStyle=kind==="vulcao"?"#ffb07a":"#fff";
+  for(const p of hcBg._dust.p){p.x=(p.x+p.sp*(kind==="vulcao"?1.2:.7)+W)%W;c.beginPath();c.arc(p.x,p.y+Math.sin(t*p.sp+p.x)*.8,p.s,0,7);c.fill()}
+  c.restore();
+ }catch(e){}
+};
+
+/* ---------- HUD mais limpa + indicador de combo ---------- */
+const _hcHud=hcHud;
+hcHud=function(c,G,W,H){
+ _hcHud(c,G,W,H);
+ try{
+  const P=G.P;if(P&&P.combo>=2&&G.phase==="fight"){
+   const sm=W<600;c.save();c.textAlign="left";
+   c.font=`900 ${sm?16:22}px system-ui,sans-serif`;
+   c.lineWidth=4;c.strokeStyle="#000";c.fillStyle="#ffe14a";
+   const label=P.combo+" HITS";c.strokeText(label,14,H*(sm?.58:.62));c.fillText(label,14,H*(sm?.58:.62));
+   c.font=`800 ${sm?11:13}px system-ui,sans-serif`;c.fillStyle="#fff8";
+   c.fillText("scaling ×"+l189Scale(P.combo).toFixed(2),14,H*(sm?.58:.62)+18);
+   c.restore();
+  }
+  if(G.phase==="intro"&&G.pt>1.1){
+   c.save();c.textAlign="center";c.font=`800 ${Math.min(18,W/28)}px system-ui,sans-serif`;
+   c.fillStyle="#ffffffcc";c.fillText(HC.touch?"Leve · Médio · Forte · Defesa · Especial":"Q Leve · W Médio · E Forte · Shift Defesa · R Especial",W/2,H*.48);
+   c.restore();
+  }
+ }catch(e){}
+};
+
+/* ---------- controles: teclado + touch L/M/H ---------- */
+const L189_HINT="A/D mover · ↑ pula · Q Leve · W Médio · E Forte · R Especial · S carregar · Shift defesa · Espaço dash · Esc pausa · H combos";
+const L189_KEYS={KeyQ:"l",KeyW:"m",KeyE:"h",KeyR:"sp",KeyS:"ch",ShiftLeft:"bl",ShiftRight:"bl",KeyH:"help",Digit1:"l",Digit2:"m",Digit3:"h"};
+const L189_WALK={KeyW:"up",KeyS:"down",KeyA:"left",KeyD:"right",KeyQ:"p",KeyE:"ki"};
+for(const code of ["KeyQ","KeyW","KeyE","KeyR","KeyS","ShiftLeft","ShiftRight","KeyH","Digit1","Digit2","Digit3"]){
+ const walk=L189_WALK[code];
+ Object.defineProperty(HC_KEYS,code,{configurable:true,enumerable:true,get(){
+  try{if(typeof HC!=="undefined"&&HC.scr==="luta")return L189_KEYS[code]}catch(e){}
+  return walk
+ }})
+}
+
+hcCtlHtml=function(fight){
+ if(!HC.touch){
+  if(fight)return `<div class="hc-keyhint">${L189_HINT}</div>`;
+  const B=(k,ic,t,c)=>`<button class="hc-pad ${c||""}" data-k="${k}"><span>${ic}</span><small>${t}</small></button>`;
+  return `<div class="hc-keyhint">WASD ou setas para andar · W pula · F voa · E entra</div>`;
+ }
+ const B=(k,ic,t,c)=>`<button class="hc-pad ${c||""}" data-k="${k}"><span>${ic}</span><small>${t}</small></button>`;
+ if(!fight)return `<div class="hc-ctl w"><div class="hc-joy"><div class="hc-knob"></div></div><div class="hc-btns">${B("fl","🕊️","Voar")+B("e","🚪","Entrar","a hc-ebtn")}</div></div>`;
+ return `<div class="hc-ctl f"><div class="hc-joy"><div class="hc-knob"></div></div><div class="hc-btns">`+
+  B("l","👊","Leve","l189-l a")+B("m","🦵","Médio","l189-m a")+B("h","💥","Forte","l189-h a")+
+  B("bl","🛡️","Defesa")+B("sp","🌊","Especial","s")+B("da","💨","Dash")+
+  `</div></div>`
+};
+
+const _hcReadIn=hcReadIn;
+hcReadIn=function(){
+ const I=HC.inp;
+ const pending={};for(const k of ["l","m","h","help"]){if(I.c&&I.c[k]>0)pending[k]=true}
+ const r=_hcReadIn();
+ const K=I.kh||{};
+ for(const k of ["l","m","h","help"]){
+  r.h[k]=!!(I.h[k]||K[k]);
+  if(pending[k])r.pr[k]=true;
+ }
+ return r
+};
+
+/* ---------- help de combos + pause limpo ---------- */
+const L189_COMBOS=`<div class="hc-combobox"><h2 style="text-align:center;margin:0 0 8px">🥋 Combos · Hero Combat</h2>
+<p class="hc-hint">PC: teclas · Celular: botões Leve / Médio / Forte. Cancele no impacto para encadear.</p>
+<h3>Básicos</h3>
+<ul>
+<li><b>Combo Reta</b> — <code>Q→W→E</code> / Leve→Médio→Forte (chão)</li>
+<li><b>Launcher</b> — <code>Q→Q→E</code> (soco leve×2 → gancho) ou Leve→Leve→Forte</li>
+<li><b>Baixa</b> — ↓+Médio (rasteira) → Forte</li>
+<li><b>Anti-aéreo</b> — ↓+Leve (gancho voador)</li>
+</ul>
+<h3>Juggle (no ar)</h3>
+<ul>
+<li><b>Aéreo curto</b> — após launcher: ↑ + Leve→Médio→Forte (Meteoro)</li>
+<li><b>Parede</b> — Dash (Espaço) → Forte (Investida) perto da borda</li>
+</ul>
+<h3>Especiais</h3>
+<ul>
+<li><b>Rajada</b> — R com ki &lt; 50 / Especial com ki baixo</li>
+<li><b>Onda</b> — R com ki ≥ 50 · cooldown 5 s</li>
+<li><b>Defesa perfeita</b> — Shift no frame do golpe (flash branco)</li>
+<li><b>Esquiva</b> — Espaço durante hitstun (gasta 25 ki)</li>
+<li><b>Despertar</b> — carregar (S) até ki cheio + Especial</li>
+</ul>
+<h3>Controles</h3>
+<ul>
+<li><b>PC</b> — A/D mover · ↑ pula · Q Leve · W Médio · E Forte · R Especial · S carregar · Shift defesa · Espaço dash · Esc pausa</li>
+<li><b>Celular</b> — joystick + Leve / Médio / Forte / Defesa / Especial / Dash</li>
+</ul>
+<div class="hc-row"><button class="hc-b hc-go" data-h="pause">▶ Voltar</button></div></div>`;
+
+HC_ACT.pause=function(){
+ if(!HCF||HCF.net)return hcAskQuit();
+ if(arguments[0]==="help"||HC._wantHelp){HC._wantHelp=false;HCF.paused=true;
+  const r=HC.el.querySelector(".hc-res");if(r){r.innerHTML=`<div class="hc-resb">${L189_COMBOS}</div>`;r.classList.add("on")}return}
+ HCF.paused=!HCF.paused;const r=HC.el.querySelector(".hc-res");
+ if(HCF.paused&&r){r.innerHTML=`<div class="hc-resb"><h2>⏸ Pausa</h2>
+  <p class="hc-hint">Combos: Q→W→E · no ar Leve→Médio→Forte · Defesa no timing</p>
+  <div class="hc-row"><button class="hc-b hc-go" data-h="pause">▶ Continuar</button>
+  <button class="hc-b" data-h="combos">🥋 Combos</button>
+  <button class="hc-b" data-h="quit">🏳️ Desistir</button></div></div>`;r.classList.add("on")}
+ else if(r){r.classList.remove("on");r.innerHTML=""}
+};
+HC_ACT.combos=function(){HC._wantHelp=true;HC_ACT.pause("help")};
+
+document.addEventListener("keydown",function(e){
+ try{
+  if(!HC.el||HC.scr!=="luta"||!HCF)return;
+  if(e.code==="KeyH"&&!e.repeat){e.preventDefault();HC_ACT.combos()}
+ }catch(err){}
+},true);
+
+HC_VIEW.luta=function(){
+ return `<canvas class="hc-cv"></canvas>${hcCtlHtml(true)}<button class="hc-b hc-pause" data-h="pause" aria-label="Pausa">❚❚</button>
+ <button class="hc-b hc-combo-help" data-h="combos" type="button">🥋</button><div class="hc-res"></div>`
+};
+
+try{
+ const _heroi=HC_VIEW.heroi;
+ HC_VIEW.heroi=function(){
+  let h=_heroi.apply(this,arguments);
+  try{h=h.replace(/<div class="hc-keys">[\s\S]*?<\/div>/,`<div class="hc-keys">
+<span><kbd>A D</kbd> mover · <kbd>↑</kbd> pula · <kbd>F</kbd> voar · <kbd>Espaço</kbd> dash</span>
+<span><kbd>Q</kbd> Leve · <kbd>W</kbd> Médio · <kbd>E</kbd> Forte</span>
+<span><kbd>R</kbd> Especial (rajada/onda) · <kbd>S</kbd> carregar ki · <kbd>Shift</kbd> defesa</span>
+<span><kbd>H</kbd> lista de combos · <kbd>Esc</kbd> pausa</span>
+<span class="hc-mini">Celular: joystick + Leve / Médio / Forte / Defesa / Especial / Dash</span>
+</div>`)}catch(e){}
+  return h
+ }
+}catch(e){}
+
+/* ---------- performance: teto de partículas + DPR no mobile ---------- */
+const _hcFx=hcFx;
+hcFx=function(G,dt){
+ _hcFx(G,dt);
+ if(G.parts&&G.parts.length>280)G.parts.splice(0,G.parts.length-280);
+ if(G.rings&&G.rings.length>14)G.rings.splice(0,G.rings.length-14);
+ if(G.txt&&G.txt.length>24)G.txt.splice(0,G.txt.length-24);
+};
+
+hcFightLoop=function(){
+ const cv=HC.el&&HC.el.querySelector(".hc-cv");if(!cv||!HCF)return;const c=cv.getContext("2d");let last=performance.now();
+ const fr=now=>{if(!HC.el||!HCF||HC.scr!=="luta")return;HC.loop=requestAnimationFrame(fr);
+  const mobile=!!HC.touch,dpr=Math.min(mobile?1.5:2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  let dt=Math.min(.05,(now-last)/1000);last=now;const G=HCF;
+  const pin=hcReadIn();if(!G.paused){const sl=G.slow||1;let rem=dt*sl;while(rem>0){const st=Math.min(rem,1/60);hcFightStep(G,st,pin);pin.pr={};rem-=st}}
+  if(G.boss2!==true&&HC.fo&&HC.fo.boss&&G.round===2&&G.phase==="intro"){G.boss2=true;G.E.fury=999;G.E.mult*=1.1;hcText(G,G.E.x,G.E.y+220,"FORMA FINAL!","#ff5a3a",34)}
+  c.setTransform(dpr,0,0,dpr,0,0);hcFightDraw(c,G,W,H);
+  if(G.paused){c.fillStyle="#0008";c.fillRect(0,0,W,H)}};
+ HC.loop=requestAnimationFrame(fr)
+};
+
+const _hcStop=hcStop;
+hcStop=function(){_hcStop.apply(this,arguments);try{HC.inp.h={};HC.inp.c={};HC.inp.kh={};HC.inp.jx=0;HC.inp.jyv=0;HC.inp.jy=0}catch(e){}};
+
+const _hcAI=hcAI;
+hcAI=function(G,f,o,dt){
+ const inp=_hcAI(G,f,o,dt);
+ if(inp&&!inp.pr.l&&!inp.pr.m&&!inp.pr.h){
+  if(inp.pr.p){inp.pr.l=true;delete inp.pr.p}
+  else if(inp.pr.k){inp.pr.m=true;delete inp.pr.k}
+ }
+ return inp
+};
+
+try{if(typeof L81_LOG!=="undefined"){
+ try{for(let i=L81_LOG.length-1;i>=0;i--){if(L81_LOG[i][0]==="Lote 188"&&/Hero Combat mais fluido/.test(L81_LOG[i][2]||""))L81_LOG.splice(i,1)}}catch(_e){}
+ if(!L81_LOG.some(r=>r[0]==="Lote 189"))L81_LOG.unshift(["Lote 189","21/12/2026","Hero Combat reformulado (1v1)",`HERO COMBAT · OVERHAUL (v189)
+Referência: Mortal Kombat / Tekken / Street Fighter. Combate 1v1 mais legível e espetacular.
+
+MECÂNICA
+- Golpes em 3 tiers: Leve (rápido), Médio (encadeia), Forte (launcher / knockdown / investida).
+- Blockstun real na defesa; defesa perfeita no timing; hitstun e juggle com damage scaling (100%→30%).
+- Cancelamento no impacto: Leve→Médio→Forte e cadeias aéreas até o Meteoro.
+- Especiais: rajada de ki, onda de energia, dash, esquiva com ki, despertar.
+- Win/lose de round (melhor de 3), golpe final, feedback forte (faíscas, shake, hitstop).
+
+CONTROLES
+- PC: A/D mover · ↑ pula · Q Leve · W Médio · E Forte · R Especial · S carregar · Shift defesa · Espaço dash · H combos · Esc pausa.
+- Celular: joystick + botões grandes Leve / Médio / Forte / Defesa / Especial / Dash (overlay próprio do HC, sem tapar o saldo do Crims).
+
+VISUAL
+- Cenário com camadas, névoa, faixa de ring e atmosfera; HUD limpa + contador de combo; faíscas de impacto.
+
+COMBOS (botão 🥋 / tecla H / pausa)
+1) Reta: Q→W→E
+2) Launcher: Q→Q→E depois juggle aéreo Leve→Médio→Forte
+3) Baixa: ↓+Médio → Forte
+4) Parede: Dash → Forte
+5) Defesa perfeita no frame do golpe
+
+PERFORMANCE
+- Teto de partículas, DPR reduzido no touch, pause/exit limpam input e RAF.
+
+O ajuste superficial "Lote 188 Hero Combat mais fluido" foi substituído por este overhaul.`])
+}}catch(e){}
 })();
 </script>
 </body></html>
