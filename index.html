@@ -25907,7 +25907,6 @@ const L141_P=[
  {k:"lot",n:"Loteria",ic:"🎟️",b:[2,2],r:[400,440,250,180],st:"lottery",h:60},
  {k:"hc:mapa",n:"Dojo · Hero Combat",ic:"🥋",b:[3,2],r:[170,170,360,260],st:"dojo",h:90},
  {k:"casa",n:"Minha Casa · Imóveis",ic:"🏠",b:[0,3],r:[220,250,260,200],st:"home",h:90},
- {k:"palco",n:"Palco",ic:"🎸",b:[0,3],r:[80,420,130,80],st:"stage",h:35},
  {k:"loja",n:"Loja",ic:"🛒",b:[1,3],r:[40,70,320,230],st:"shop",h:80},
  {k:"cards",n:"HeXeN",ic:"🪄",b:[1,3],r:[400,70,260,230],st:"cards",h:80},
  {k:"rc",n:"Autódromo",ic:"🏁",b:[2,3],r:[400,560,260,110],st:"pits",h:50},
@@ -31054,29 +31053,39 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
 
 
 
-/* ===== Lote 187 · Palco: sentar na cadeira e tocar violão (sem entrar) ===== */
+
+/* ===== Lote 187 · Palco como imagem + botão Fazer Show (não é prédio) ===== */
 (function(){
   let playing = false;
   let interval = null;
 
-  function getPalco() {
-    try { return L141_P.find(p => p.k === "palco"); } catch(e) { return null; }
+  // Posição fixa na Praça de Lazer (aproximada, ao lado de onde ficam lanches)
+  function getPos() {
+    try {
+      const d = L141_D.find(q => q[2] === "Praça de Lazer");
+      if (d) {
+        const ox = l141O(d[0]), oy = l141O(d[1]);
+        return { x: ox + 180, y: oy + 220 };
+      }
+    } catch(e) {}
+    return { x: 300, y: 400 };
   }
 
-  function isNearPalco() {
-    const p = getPalco();
-    if (!p || !L141.pl) return false;
-    return Math.hypot(L141.pl.x - p.dx, L141.pl.y - p.dy) < 90;
+  function isNear() {
+    try {
+      const pos = getPos();
+      const P = L141.pl;
+      return P && Math.hypot(P.x - pos.x, P.y - pos.y) < 100;
+    } catch(e) { return false; }
   }
 
   function startShow() {
     if (playing) return;
     playing = true;
     try {
-      // vira o personagem de frente
       if (L141.pl) L141.pl.dir = "d";
       l141Msg("🎸 Você sentou na cadeira e começou a tocar violão.", 2000);
-      log("🎸 Começou a tocar violão no palco.");
+      log("🎸 Começou a tocar violão.");
     } catch(e) {}
     if (interval) clearInterval(interval);
     interval = setInterval(() => {
@@ -31085,7 +31094,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
         S.money += 1000;
         S.res = (S.res || 0) + 10;
         l141Msg("🎸 +R$ 1.000 · +10 Respeito", 1400);
-        log("🎸 Tocando: +1000 reais e +10 respeito.");
+        log("🎸 +1000 reais e +10 respeito.");
         save();
       } catch(e) {}
     }, 10000);
@@ -31095,62 +31104,68 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     playing = false;
     if (interval) clearInterval(interval);
     interval = null;
-    try { l141Msg("🎸 Você parou de tocar.", 1200); } catch(e) {}
+    try { l141Msg("🎸 Parou de tocar.", 1200); } catch(e) {}
   }
 
-  // Desenho da cadeira de madeira + palco
-  const oldBld = l141Bld;
-  window.l141Bld = function(c, p, t, night, door) {
-    if (p.k === "palco") {
-      const x = p.x, y = p.y;
-      // palco de madeira
-      c.fillStyle = "#6b4226";
-      c.fillRect(x, y, p.w, p.d);
-      c.strokeStyle = "#3e2414";
-      c.lineWidth = 4;
-      c.strokeRect(x, y, p.w, p.d);
-      // cadeira de madeira
-      c.fillStyle = "#5a341c";
-      c.fillRect(p.dx - 18, p.dy - 28, 36, 8);   // assento
-      c.fillRect(p.dx - 16, p.dy - 20, 6, 16);   // perna esq
-      c.fillRect(p.dx + 10, p.dy - 20, 6, 16);   // perna dir
-      c.fillRect(p.dx - 18, p.dy - 48, 36, 6);   // encosto
-      c.fillStyle = "#f5e6c8";
-      c.font = "bold 14px system-ui";
-      c.textAlign = "center";
-      c.fillText("PALCO", p.dx, y + 22);
-      if (playing) {
-        c.font = "bold 20px system-ui";
-        c.fillText("🎸", p.dx, p.dy - 36);
+  // Desenha apenas a imagem do palco + cadeira (não é prédio)
+  const oldHook = L141.hookO;
+  L141.hookO = function(c, O, vis, t) {
+    if (oldHook) oldHook(c, O, vis, t);
+    try {
+      const pos = getPos();
+      if (vis(pos.x - 70, pos.y - 50, 140, 100)) {
+        O.push({
+          y: pos.y,
+          f: () => {
+            // imagem simples do palco de madeira
+            c.fillStyle = "#6b4226";
+            c.fillRect(pos.x - 55, pos.y - 30, 110, 50);
+            c.strokeStyle = "#3e2414";
+            c.lineWidth = 3;
+            c.strokeRect(pos.x - 55, pos.y - 30, 110, 50);
+            // cadeira
+            c.fillStyle = "#5a341c";
+            c.fillRect(pos.x - 16, pos.y - 8, 32, 7);
+            c.fillRect(pos.x - 14, pos.y - 1, 5, 12);
+            c.fillRect(pos.x + 9, pos.y - 1, 5, 12);
+            c.fillRect(pos.x - 16, pos.y - 22, 32, 5);
+            c.fillStyle = "#f5e6c8";
+            c.font = "bold 13px system-ui";
+            c.textAlign = "center";
+            c.fillText("PALCO", pos.x, pos.y - 12);
+            if (playing) {
+              c.font = "bold 18px system-ui";
+              c.fillText("🎸", pos.x, pos.y - 28);
+            }
+          }
+        });
       }
-      return;
-    }
-    return oldBld(c, p, t, night, door);
+    } catch(e) {}
   };
 
-  // Botão
+  // Botão Fazer Show
   setInterval(() => {
-    let btn = document.getElementById("btn-palco");
-    if (isNearPalco() && !playing) {
+    let btn = document.getElementById("btn-fazer-show");
+    if (isNear() && !playing) {
       if (!btn) {
         btn = document.createElement("button");
-        btn.id = "btn-palco";
+        btn.id = "btn-fazer-show";
         btn.textContent = "Fazer Show";
-        btn.style.cssText = "position:fixed;z-index:999999;bottom:80px;left:50%;transform:translateX(-50%);background:#6b4226;color:#fff;font-weight:700;font-size:16px;padding:12px 24px;border:3px solid #3e2414;border-radius:8px;box-shadow:0 4px 12px #0008;";
+        btn.style.cssText = "position:fixed;z-index:999999;bottom:75px;left:50%;transform:translateX(-50%);background:#6b4226;color:#fff;font-weight:700;font-size:16px;padding:11px 22px;border:3px solid #3e2414;border-radius:8px;box-shadow:0 4px 10px #0008;";
         btn.onclick = startShow;
         document.body.appendChild(btn);
       }
     } else if (btn) btn.remove();
-  }, 300);
+  }, 280);
 
   document.addEventListener("keydown", e => {
-    if (e.key.toLowerCase() === "e" && isNearPalco()) {
+    if (e.key.toLowerCase() === "e" && isNear()) {
       e.preventDefault();
       playing ? stopShow() : startShow();
     }
   });
 
-  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco: cadeira e violão", "Palco na Praça de Lazer. Cadeira de madeira. Personagem vira de frente e toca violão. A cada 10s +1000 e +10 respeito. Sem entrar no palco."]); } catch(e) {}
+  try { L81_LOG.unshift(["Lote 187","21/12/2026","Palco como imagem", "Palco não é mais prédio. Apenas imagem de madeira + cadeira na Praça de Lazer. Botão Fazer Show. Personagem vira de frente e toca. A cada 10s +1000 e +10 respeito."]); } catch(e) {}
 })();
 </script>
 </body></html>
