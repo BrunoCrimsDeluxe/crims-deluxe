@@ -31746,15 +31746,30 @@ try{
 .l190-carcard b{font-size:11px;text-align:center;line-height:1.2}
 .l190-carcard small{font-size:10px;color:#b8c4d4}
 .l190-placa{pointer-events:none}
-.l190-bb-ov{position:fixed;inset:0;z-index:12000;background:#0b1020f2;display:flex;align-items:stretch;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.l190-bb-box{width:min(1100px,100%);height:100%;display:grid;grid-template-rows:auto 1fr;gap:0;color:#e8eef8}
+.l190-bb-ov{position:fixed;inset:0;z-index:12000;background:#0b1018;display:flex;align-items:stretch;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.l190-bb-box{width:min(1100px,100%);height:100%;display:grid;grid-template-rows:auto auto 1fr;gap:0;color:#e8eef8;background:#0e1520}
 .l190-bb-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#12182a;border-bottom:1px solid #ffffff22;flex-wrap:wrap}
 .l190-bb-hd b{font-size:16px}.l190-bb-hd .sp{flex:1}
-.l190-bb-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#0f1524;border-bottom:1px solid #ffffff14}
-.l190-bb-tabs button{border:0;border-radius:999px;padding:7px 12px;background:#ffffff14;color:#dfe7f5;font-weight:700;cursor:pointer}
-.l190-bb-tabs button.on{background:#e5ad42;color:#1a1206}
-.l190-bb-body{overflow:auto;padding:12px}
+.l190-bb-tabs{display:flex;gap:7px;overflow-x:auto;padding:8px 12px 10px;background:#101824;border-bottom:1px solid #ffffff14;scrollbar-width:thin}
+.l190-bb-tabs button{white-space:nowrap;flex:0 0 auto;border:1px solid #40536d;border-radius:10px;padding:8px 12px;background:#1a2738;color:#dfe7f5;font-weight:700;cursor:pointer}
+.l190-bb-tabs button.on{background:linear-gradient(135deg,#e5ad42,#b87a20);color:#17120a;border-color:#f0c56b;box-shadow:0 3px 12px #e5ad4230}
+.l190-bb-body{overflow:auto;padding:14px 14px 22px}
+.l190-bb-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;margin-bottom:12px;border:1px solid #52637a;border-radius:12px;background:radial-gradient(circle at 85% 20%,#d69a3633,transparent 38%),linear-gradient(120deg,#26384e,#111b29)}
+.l190-bb-hero small{color:#e5ad42;font-weight:800;letter-spacing:.04em}
+.l190-bb-hero h3{font-size:24px;margin:4px 0 8px;color:#f4e8ce}
+.l190-bb-hero .club-badge{margin-right:6px}
+.l190-bb-ball{font-size:54px;filter:drop-shadow(0 4px 10px #0008)}
+.l190-bb-card{padding:14px;margin:0 0 12px;border:1px solid #3a4d65;border-radius:12px;background:linear-gradient(145deg,#1b2a3c,#121c2a)}
+.l190-bb-card h2{margin:0 0 8px;font-size:18px;color:#f4e8ce}
+.l190-bb-card p{color:#c4ccd8;margin:6px 0}
+.l190-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.l190-kpi>div{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:10px;padding:10px}
+.l190-list{display:grid;gap:8px}
+.l190-it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1a}
+.l190-it b,.l190-it small{display:block}
+@media(max-width:720px){.l190-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.l190-bb-hero h3{font-size:20px}.l190-bb-ball{font-size:42px}}
 .l190-bb-court{width:100%;max-width:920px;margin:0 auto;display:block;background:#1b3a28;border-radius:14px;touch-action:none}
+.l190-bb-ov:not(.l191-live) .l190-bb-court{height:220px!important;max-height:220px}
 .l190-bb-ov.l191-live{padding:0;background:linear-gradient(180deg,#8B5A2B 0%,#6B4226 40%,#5A341C 100%)}
 .l190-bb-ov.l191-live .l190-bb-box{display:block;width:100%;max-width:none;height:100%}
 .l190-bb-ov.l191-live .l190-bb-hd,.l190-bb-ov.l191-live .l190-bb-tabs{display:none}
@@ -31765,9 +31780,14 @@ try{
 .l191-sc{display:flex;justify-content:center;align-items:center;gap:16px;font-size:28px;font-weight:900}
 .l191-sc span{font-size:16px;opacity:.9}
 .l191-meta,.l191-msg{text-align:center;font-size:13px;font-weight:700;margin-top:2px}
-.l191-meter{position:relative;width:min(280px,70%);height:12px;margin:8px auto 0;background:#0008;border-radius:99px;overflow:hidden}
-.l191-meter i{display:block;height:100%;background:linear-gradient(90deg,#e74c3c,#f1c40f,#2ecc71)}
-.l191-meter em{position:absolute;left:72%;top:0;bottom:0;width:16%;background:#ffffff55}
+.l191-meter{position:relative;width:min(360px,78%);height:22px;margin:10px auto 0;background:#0b1220;border:1px solid #ffffff33;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px #0006}
+.l191-meter i{display:none}
+.l191-meter em{position:absolute;top:0;bottom:0;background:#27c46a;border-left:2px solid #eafff1;border-right:2px solid #eafff1;z-index:1}
+.l191-meter:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8e2a24,#c0392b 42%,#d68910 62%,#c0392b)}
+.l191-meter b{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff}
+.l191-meter.ok{box-shadow:0 0 0 2px #2ecc71, inset 0 0 0 1px #0006}
+.l191-meter-lab{display:flex;justify-content:space-between;gap:8px;width:min(360px,78%);margin:4px auto 0;font-size:11px;font-weight:800;color:#f4e8ce}
+.l191-meter-lab span:nth-child(2){color:#9dffc0}
 .l191-pz{pointer-events:auto;position:absolute;right:12px;top:10px;border:0;border-radius:10px;padding:8px 12px;font-weight:800;background:#ffffff22;color:#fff}
 .l191-touch{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:12px 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
 .l191-stick{pointer-events:auto;width:118px;height:118px;border-radius:50%;background:#0006;border:2px solid #ffffff44;position:relative;touch-action:none}
@@ -31789,7 +31809,7 @@ try{
 .l191-board .tm small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .l191-board .clk{min-width:92px;background:#111a2dcc;border-radius:12px;padding:6px 8px;text-align:center;font-weight:900}
 .l191-board .clk span{display:block;font-size:12px;opacity:.85}
-.l191-meter em{left:74%;width:16%}
+.l191-meter-lab{font-size:11px}
 .l191-stage.l192-hold .l191-touch{display:none!important;pointer-events:none!important}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.l191-touch{display:none}}
 body.pc .l191-live .l191-touch{display:none}
@@ -32396,7 +32416,7 @@ function l190BbBindLive(){
   const lk=k.toLowerCase();
   if(e.code==="Space"||lk===" "||lk==="j"){e.preventDefault();e.stopImmediatePropagation();try{if(typeof L141!=="undefined"&&L141.keys)L141.keys[" "]=0}catch(_){}
    const shooter=l190BbCtrlP(g);
-   if(!e.repeat&&!g.charging&&shooter&&g.owner===shooter&&g.phase==="live"&&!g.pause){g.charging=1;g.charge=0}}
+   if(!e.repeat&&!g.charging&&shooter&&g.owner===shooter&&(g.phase==="live"||g.phase==="ft")&&!g.pause){g.charging=1;g.charge=0;g.shotWin=l190BbShotWindow(g,shooter)}}
   if(lk==="e"||lk==="k"){e.preventDefault();l190BbUserPass()}
   if(lk==="f"||lk==="shift"){e.preventDefault();l190BbUserSteal()}
   if(lk==="r"){e.preventDefault();l190BbUserReb()}
@@ -32436,7 +32456,7 @@ function l190BbBindLive(){
   const act=btn.dataset.bb;
   const dn=e=>{
    e.preventDefault();const g=L190_BB.g;if(!g||g.pause||g.phase==="end")return;
-   if(act==="shoot"){g.charging=1;g.charge=0}
+   if(act==="shoot"){const p=l190BbCtrlP(g);if(p&&(g.owner===p||g.phase==="ft")){g.charging=1;g.charge=0;g.shotWin=l190BbShotWindow(g,p)}}
    if(act==="pass")l190BbUserPass();
    if(act==="steal")l190BbUserSteal();
    if(act==="reb")l190BbUserReb();
@@ -32509,32 +32529,44 @@ function l190BbMiss(g){
  g.phase="live";g.netT=.35;g.netSide=h.x>L191_CW/2?1:0;g.shake=.12;
  l190BbFlash(g,sh&&sh.why?sh.why:"Aro! Rebote!",1);
 }
+function l190BbShotWindow(g,p){
+ const hoop=l190BbHoop(p.team);
+ const dist=Math.hypot(hoop.x-p.x,hoop.y-p.y);
+ let contest=0;l190BbTeam(g,1-p.team).forEach(d=>{const dd=l190BbDist(d,p);if(dd<78)contest=Math.max(contest,1-dd/78)});
+ let half=.11;
+ if(dist<80)half=.135;
+ else if(dist<150)half=.11;
+ else if(dist<230)half=.085;
+ else half=.068;
+ half-=contest*.05;
+ if(Math.hypot(p.vx||0,p.vy||0)>46)half-=.015;
+ half+=(((p.ovr||70)-70)/1000);
+ return {center:.82,half:l190BbClamp(half,.042,.15),contest,dist};
+}
 function l190BbShotChance(g,sh){
  const p=sh.who;const dist=sh.dist;const three=sh.three;
- let acc=.58+((p.ovr||70)-68)/220;
- acc+=(g.pow-70)/560;
- if(dist<70)acc+=.22;
- else if(dist<120)acc+=.12;
+ let acc=.62+((p.ovr||70)-68)/240;
+ acc+=(g.pow-70)/600;
+ if(dist<70)acc+=.18;
+ else if(dist<120)acc+=.1;
  else if(dist<190)acc+=.02;
- else acc-=Math.min(.24,(dist-190)/700);
- if(three)acc-=.16;
- acc-=(sh.contest||0)*.3;
- acc-=(1-((p.stam==null?100:p.stam)/100))*.12;
- if(sh.moving)acc-=.08;
- const c=sh.charge==null?.82:sh.charge;
- const err=Math.abs(c-.82);
- let timing=1;
- if(err<.06)timing=1.16;
- else if(err<.12)timing=1;
- else if(err<.2)timing=.72;
- else if(err<.32)timing=.42;
- else timing=.18;
- acc*=timing;
+ else acc-=Math.min(.22,(dist-190)/720);
+ if(three)acc-=.14;
+ acc-=(sh.contest||0)*.28;
+ acc-=(1-((p.stam==null?100:p.stam)/100))*.1;
+ if(sh.moving)acc-=.07;
  if(sh.ai){
   acc=.34+(g.aip||60)/300-(three?.08:0)-(sh.contest||0)*.12;
   if(dist<110)acc+=.1;
+  return l190BbClamp(acc,.08,.9);
  }
- return l190BbClamp(acc,.08,.92);
+ const win=sh.win||{center:.82,half:.09};
+ const err=Math.abs((sh.charge==null?.82:sh.charge)-win.center);
+ if(err<=win.half*.4)acc=Math.max(acc,.9-(sh.contest||0)*.22);
+ else if(err<=win.half)acc=Math.max(acc,.78-(sh.contest||0)*.28);
+ else if(err<=win.half*1.8)acc=Math.min(acc,.38);
+ else acc=Math.min(acc,.14);
+ return l190BbClamp(acc,.05,.95);
 }
 function l190BbShotMake(g,sh){return Math.random()<l190BbShotChance(g,sh)}
 function l190BbReleaseShot(g,p,charge,ai){
@@ -32549,8 +32581,10 @@ function l190BbReleaseShot(g,p,charge,ai){
  const dur=l190BbClamp(.48+dist/1500,.52,.95);
  const peak=108+dist*.22;
  g.ball.x=p.x;g.ball.y=p.y;g.ball.z=38;g.ball.vx=0;g.ball.vy=0;g.ball.vz=0;
- const shot={who:p,team:p.team,hoop,dist,three,contest,charge:ch,ai:!!ai,foul,t:0,dur,peak,x0:p.x,y0:p.y,z0:38,moving,made:0,why:""};
+ const win=ai?null:(g.shotWin||l190BbShotWindow(g,p));
+ const shot={who:p,team:p.team,hoop,dist,three,contest,charge:ch,ai:!!ai,foul,t:0,dur,peak,x0:p.x,y0:p.y,z0:38,moving,made:0,why:"",win};
  shot.made=l190BbShotMake(g,shot)?1:0;
+ if(!ai&&shot.win&&Math.abs(ch-shot.win.center)>shot.win.half*1.8)shot.made=0;
  if(!shot.made){
   if(Math.abs(ch-.82)>.24)shot.why=ch<.82?"Cedo demais · rebote":"Tarde demais · rebote";
   else if(contest>.45)shot.why="Contestado · rebote";
@@ -32559,7 +32593,8 @@ function l190BbReleaseShot(g,p,charge,ai){
  }
  g.ball.shot=shot;g.ball.last=p.team;g.phase="live";
  if(!ai&&p.team===0){
-  if(Math.abs(ch-.82)<=.08)l190BbFlash(g,three?"Boa soltura · três":"Boa soltura",.55);
+  const half=(win&&win.half)||.09;
+  if(Math.abs(ch-.82)<=half)l190BbFlash(g,three?"Boa soltura · três":"Boa soltura",.55);
   else if(ch<.82)l190BbFlash(g,"Soltou cedo",.5);
   else l190BbFlash(g,"Soltou tarde",.5);
  }
@@ -32665,7 +32700,7 @@ function l190BbUserMove(g,dt){
  const spd=168+(p.ovr-60)*1.1;
  if(m>.08)l190BbMoveP(p,p.x+ix*80,p.y+iy*80,dt,spd);
  else{p.vx*=.6;p.vy*=.6;p.stam=l190BbClamp(p.stam+7*dt,18,100)}
- if(g.charging)g.charge=Math.min(1.15,g.charge+dt*1.05);
+ if(g.charging)g.charge=Math.min(1.15,g.charge+dt*.88);
 }
 function l190BbAi(g,dt){
  const ball=g.ball,owner=g.owner;
@@ -32825,7 +32860,7 @@ function l190BbFtStep(g,dt){
  const who=ft.who;if(who){who.x=who.team===0?980:300;who.y=360;l190BbGive(g,who,0)}
  g.phase="ft";
  if(ft.team===0){
-  if(g.charging)g.charge=Math.min(1.15,g.charge+dt*1.05);
+  if(g.charging)g.charge=Math.min(1.15,g.charge+dt*.88);
  }else{
   ft.wait=(ft.wait==null?0.9:ft.wait)-dt;
   if(ft.wait<=0){
@@ -32839,8 +32874,10 @@ function l190BbFtStep(g,dt){
 }
 function l190BbFtShootUser(){
  const g=L190_BB.g;if(!g||g.phase!=="ft"||!g.ft||g.ft.team!==0)return;
- const ft=g.ft,who=ft.who;const sweet=1-Math.abs(g.charge-.82)*1.7;
- const ok=Math.random()<l190BbClamp(.78*sweet+((who&&who.ovr)||70)/500,.28,.94);
+ const ft=g.ft,who=ft.who;const win=g.shotWin||{center:.82,half:.1};
+ const err=Math.abs(g.charge-win.center);
+ const sweet=err<=win.half?1:err<=win.half*1.8?.45:.15;
+ const ok=Math.random()<l190BbClamp(.8*sweet+((who&&who.ovr)||70)/500,.12,.96);
  g.charge=0;g.charging=0;
  if(ok){g.score[0]++;ft.made++;l190BbFlash(g,"Lance convertido!",.8)}else l190BbFlash(g,"Lance fora",.8);
  ft.left--;
@@ -33021,7 +33058,7 @@ function l190BbDraw(){
  const hudHtml=`<div class="l191-board"><div class="tm"><small>${esc(team)}</small><b>${g.score[0]}</b></div><div class="clk">${qn}<span>${mm}:${ss}</span></div><div class="tm"><small>Máquina</small><b>${g.score[1]}</b></div></div>
   <div class="l191-meta">Posse ${Math.ceil(g.shot)}s · Faltas ${g.teamF[0]}-${g.teamF[1]} · ${esc((l190BbCtrlP(g)||{}).n||"")}</div>
   <div class="l191-msg">${esc(g.flashT>0?g.flash:g.msg)}</div>
-  ${g.charging?`<div class="l191-meter"><i style="width:${Math.round(l190BbClamp(g.charge,0,1)*100)}%"></i><em></em></div><div class="l191-msg">Espaço · solte na faixa verde</div>`:""}`;
+  ${g.charging?l190BbMeterHtml(g):""}`;
  if(hud && hud.dataset.sig!==hudHtml){hud.dataset.sig=hudHtml;hud.innerHTML=hudHtml}
  const pz=ov.querySelector(".l191-pz");if(pz&&!pz._on){pz._on=1;pz.onclick=()=>l190BbPauseToggle()}
  const ex=ov.querySelector(".l191-exit");if(ex&&!ex._on){ex._on=1;ex.onclick=()=>l190BbLeaveMatch()}
@@ -33034,48 +33071,57 @@ const _l190UserShoot=l190BbUserShoot;
 l190BbUserShoot=function(){const g=L190_BB.g;if(g&&g.phase==="ft")return l190BbFtShootUser();return _l190UserShoot()};
 function l190BbShoot(){l190BbUserShoot()}
 
+function l190BbMeterHtml(g){
+ const max=1.15,pct=Math.round(l190BbClamp((g.charge||0)/max,0,1)*100);
+ const win=g.shotWin||{center:.82,half:.09};
+ const left=Math.round(l190BbClamp((win.center-win.half)/max,0,1)*100);
+ const width=Math.max(6,Math.round((win.half*2/max)*100));
+ const ok=Math.abs((g.charge||0)-win.center)<=win.half;
+ return `<div class="l191-meter${ok?" ok":""}"><i style="width:${pct}%"></i><em style="left:${left}%;width:${width}%"></em><b style="left:${pct}%"></b></div><div class="l191-meter-lab"><span>Cedo</span><span>${ok?"Solte agora":"Espaço · solte na faixa verde"}</span><span>Tarde</span></div>`;
+}
 function l190BbPaint(){
  const ov=L190_BB.ov;if(!ov)return;if(L190_BB.g&&L190_BB.g.live)return;const b=L190S(),tab=L190_BB.tab;
  const tabs=[["jogo","🏀","Partida"],["time","👥","Time"],["estadio","🏟️","Estádio"],["tec","👔","Técnico"],["treino","🏋️","Treino"],["champ","🌐","Campeonato"]].map(([k,ic,n])=>`<button class="${tab===k?"on":""}" data-l190="tab" data-v="${k}">${ic} ${n}</button>`).join("");
+ const hero=`<div class="l190-bb-hero"><div><small>BASQUETE · CENTRAL DO TIME</small><h3>${esc(b.team.name)}</h3><span class="club-badge">FORÇA ${l190BbPow()}</span><span class="club-badge">${b.rec.w}V · ${b.rec.l}D</span></div><div class="l190-bb-ball">🏀</div></div>`;
  let body="";
  if(tab==="jogo"){
-  body=`<div class="l190-kpi"><div><small>Força</small><b>${l190BbPow()}</b></div><div><small>Cartel</small><b>${b.rec.w}V · ${b.rec.d||0}E · ${b.rec.l}D</b></div><div><small>Fãs</small><b>${b.team.fans}</b></div><div><small>Saldo</small><b>${M(S.money)}</b></div></div>
-  <p class="rpg-hint">Partida 4x4 em tela cheia. Solte o arremesso na faixa verde da barra: perto da cesta entra mais, de longe e com marcação fica mais difícil. PC: WASD, Espaço, E, F, Tab, Esc. Celular: analógico + botões. Sair, fim de partida e Esc limpam a quadra e voltam ao menu. 4 quartos · 24s · faltas e lances livres.</p>
+  body=hero+`<div class="l190-bb-card"><h2>🏟️ Painel do time</h2><div class="l190-kpi"><div><small>Força</small><b>${l190BbPow()}</b></div><div><small>Cartel</small><b>${b.rec.w}V · ${b.rec.d||0}E · ${b.rec.l}D</b></div><div><small>Fãs</small><b>${b.team.fans}</b></div><div><small>Saldo</small><b>${M(S.money)}</b></div></div></div>
+  <div class="l190-bb-card"><h2>🎮 Jogar agora</h2><p>Partida 4x4 em tela cheia. Segure Espaço e solte quando a agulha estiver na faixa verde. Perto da cesta a faixa é maior; de longe e com marcação ela diminui.</p><p>PC: WASD, Espaço, E, F, Tab, Esc. Celular: analógico e botões. 4 quartos · 24s · faltas e lances livres.</p>
   <canvas class="l190-bb-court" width="900" height="500"></canvas>
-  <div class="l7-row" style="margin-top:10px"><button class="y" data-l190="match">▶️ Jogar partida 4x4</button></div>`;
+  <div class="club-actions"><button class="y" data-l190="match">▶️ Jogar partida 4x4</button></div></div>`;
  }
  else if(tab==="time"){
-  body=`<div class="l190-kpi"><div><small>Time</small><b>${esc(b.team.name)}</b></div><div><small>Química</small><b>${b.team.chem}</b></div><div><small>Caixa do clube</small><b>${M(b.team.cash||0)}</b></div></div>
-  <div class="l7-row"><button class="s2" data-l190="rename">✏️ Renomear time</button></div>
-  <p class="rpg-hint">4 titulares em quadra + banco. Toque em Titular/Banco para trocar quem começa.</p>
-  <div class="l190-list">${b.roster.map((p,i)=>{const st=b.lineup.includes(i);return `<div class="l190-it"><span>🏀</span><div><b>${esc(p.n)}</b><small>${st?"Titular":"Banco"} · ${p.pos} · OVR ${p.ovr} · stamina ${Math.round(p.stam)}</small></div><button class="${st?"y":"s2"}" data-l190="lineup" data-v="${i}">${st?"Titular":"Banco"}</button></div>`}).join("")}</div>`;
+  body=hero+`<div class="l190-bb-card"><h2>👥 Elenco</h2><div class="l190-kpi"><div><small>Time</small><b>${esc(b.team.name)}</b></div><div><small>Química</small><b>${b.team.chem}</b></div><div><small>Caixa do clube</small><b>${M(b.team.cash||0)}</b></div><div><small>Titulares</small><b>${b.lineup.length}/4</b></div></div>
+  <div class="club-actions"><button class="s2" data-l190="rename">✏️ Renomear time</button></div>
+  <p>4 titulares em quadra e o restante no banco. Toque em Titular ou Banco para trocar quem começa.</p>
+  <div class="l190-list">${b.roster.map((p,i)=>{const st=b.lineup.includes(i);return `<div class="l190-it"><span class="pos-chip">${esc(p.pos)}</span><div><b>${esc(p.n)}</b><small>${st?"Titular":"Banco"} · OVR ${p.ovr} · stamina ${Math.round(p.stam)}</small></div><button class="${st?"y":"s2"}" data-l190="lineup" data-v="${i}">${st?"Titular":"Banco"}</button></div>`}).join("")}</div></div>`;
  }
  else if(tab==="estadio"){
   const cost=Math.round(40000*Math.pow(1.55,(b.stad.up||0)));
   const day=Math.round(b.stad.income*(1+.12*(b.stad.up||0))*(1+.05*b.sponsors.length));
-  body=`<div class="l190-kpi"><div><small>Ginásio</small><b>${esc(b.stad.name)}</b></div><div><small>Nível</small><b>${b.stad.up||0}/5</b></div><div><small>Capacidade</small><b>${b.stad.cap.toLocaleString("pt-BR")}</b></div><div><small>Renda diária</small><b>${M(day)}</b></div></div>
-  <p class="rpg-hint">A renda do estádio cai todo dia (com o jogo aberto / ao passar o dia). Patrocínios somam à renda.</p>
-  <button class="y" data-l190="stadup" ${(b.stad.up||0)>=5||S.money<cost?"disabled":""}>Ampliar ginásio · ${M(cost)}</button>
-  <h3>📢 Patrocínios</h3>
-  <div class="l190-list">${L190_SP_OFFERS.map(sp=>{const on=b.sponsors.some(s=>s.id===sp.id);return `<div class="l190-it"><span>💼</span><div><b>${esc(sp.n)}</b><small>${M(sp.pay)}/dia · taxa ${M(sp.fee)}</small></div><button class="${on?"":"y"}" data-l190="sponsor" data-v="${sp.id}" ${on||S.money<sp.fee?"disabled":""}>${on?"Ativo":"Assinar"}</button></div>`}).join("")}</div>`;
+  body=hero+`<div class="l190-bb-card"><h2>🏟️ Ginásio</h2><div class="l190-kpi"><div><small>Ginásio</small><b>${esc(b.stad.name)}</b></div><div><small>Nível</small><b>${b.stad.up||0}/5</b></div><div><small>Capacidade</small><b>${b.stad.cap.toLocaleString("pt-BR")}</b></div><div><small>Renda diária</small><b>${M(day)}</b></div></div>
+  <p>A renda do estádio entra todo dia. Patrocínios somam a essa renda.</p>
+  <div class="club-actions"><button class="y" data-l190="stadup" ${(b.stad.up||0)>=5||S.money<cost?"disabled":""}>Ampliar ginásio · ${M(cost)}</button></div></div>
+  <div class="l190-bb-card"><h2>📢 Patrocínios</h2>
+  <div class="l190-list">${L190_SP_OFFERS.map(sp=>{const on=b.sponsors.some(s=>s.id===sp.id);return `<div class="l190-it"><span>💼</span><div><b>${esc(sp.n)}</b><small>${M(sp.pay)}/dia · taxa ${M(sp.fee)}</small></div><button class="${on?"":"y"}" data-l190="sponsor" data-v="${sp.id}" ${on||S.money<sp.fee?"disabled":""}>${on?"Ativo":"Assinar"}</button></div>`}).join("")}</div></div>`;
  }
  else if(tab==="tec"){
   const fee=80000+(b.coach.b||1)*25000;
-  body=`<div class="l190-kpi"><div><small>Técnico</small><b>${esc(b.coach.n)}</b></div><div><small>Bônus</small><b>+${b.coach.b}</b></div><div><small>Salário/dia</small><b>${M(b.coach.sal||0)}</b></div></div>
-  <p class="rpg-hint">Contratar um técnico melhor aumenta a força do time nas partidas.</p>
-  <button class="y" data-l190="coach" ${S.money<fee?"disabled":""}>👔 Contratar técnico melhor · ${M(fee)}</button>`;
+  body=hero+`<div class="l190-bb-card"><h2>👔 Comissão técnica</h2><div class="l190-kpi"><div><small>Técnico</small><b>${esc(b.coach.n)}</b></div><div><small>Bônus</small><b>+${b.coach.b}</b></div><div><small>Salário/dia</small><b>${M(b.coach.sal||0)}</b></div><div><small>Força</small><b>${l190BbPow()}</b></div></div>
+  <p>Um técnico melhor aumenta a força do time nas partidas.</p>
+  <div class="club-actions"><button class="y" data-l190="coach" ${S.money<fee?"disabled":""}>Contratar técnico melhor · ${M(fee)}</button></div></div>`;
  }
  else if(tab==="treino"){
-  body=`<div class="l190-kpi"><div><small>Treinos</small><b>${b.train.xp||0}</b></div><div><small>Hoje</small><b>${b.train.last===S.day?"feito":"disponível"}</b></div><div><small>Energia</small><b>${Math.round(S.en||0)}</b></div></div>
-  <p class="rpg-hint">Treino diário: −12 de energia, sobe química e pode evoluir OVRs. Aba do estádio/clube.</p>
-  <button class="y" data-l190="train" ${b.train.last===S.day||(S.en||0)<12?"disabled":""}>🏋️ Treinar elenco</button>`;
+  body=hero+`<div class="l190-bb-card"><h2>🏋️ Treino</h2><div class="l190-kpi"><div><small>Treinos</small><b>${b.train.xp||0}</b></div><div><small>Hoje</small><b>${b.train.last===S.day?"feito":"disponível"}</b></div><div><small>Energia</small><b>${Math.round(S.en||0)}</b></div><div><small>Química</small><b>${b.team.chem}</b></div></div>
+  <p>Treino diário: gasta 12 de energia, sobe a química e pode evoluir o overall.</p>
+  <div class="club-actions"><button class="y" data-l190="train" ${b.train.last===S.day||(S.en||0)<12?"disabled":""}>Treinar elenco</button></div></div>`;
  }
  else{
-  body=l190BbChampView();
+  body=hero+`<div class="l190-bb-card"><h2>🌐 Campeonato</h2>${l190BbChampView()}</div>`;
  }
  ov.innerHTML=`<div class="l190-bb-box"><div class="l190-bb-hd"><button class="l141-b" data-l190="x">⬅</button><div><small>LAZER</small><b>🏀 Basquete</b></div><span class="sp"></span><span>${M(S.money)}</span><button class="l141-b" data-l190="x">✕</button></div>
  <div class="l190-bb-tabs">${tabs}</div><div class="l190-bb-body">${body}</div></div>`;
- if(tab==="jogo"&&!L190_BB.g){const cv=ov.querySelector(".l190-bb-court");if(cv){const ctx=cv.getContext("2d");ctx.fillStyle="#c9843a";ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.strokeRect(40,40,cv.width-80,cv.height-80);ctx.beginPath();ctx.moveTo(cv.width/2,40);ctx.lineTo(cv.width/2,cv.height-40);ctx.stroke();ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,60,0,7);ctx.stroke();ctx.fillStyle="#fff";ctx.font="800 22px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText("4x4 · 8 jogadores · tela cheia",cv.width/2,cv.height/2);}}
+ if(tab==="jogo"&&!L190_BB.g){const cv=ov.querySelector(".l190-bb-court");if(cv){const ctx=cv.getContext("2d");ctx.setTransform(cv.width/1280,0,0,cv.height/720,0,0);try{l190BbDrawCourt(ctx,{t:0,netT:0})}catch(e){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#c9843a";ctx.fillRect(0,0,cv.width,cv.height)}ctx.setTransform(1,0,0,1,0,0);}}
 }
 
 /* campeonato online: tenta RPC Supabase; senão stub local documentado */
@@ -34481,6 +34527,7 @@ BASQUETE
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 194")) L81_LOG.unshift(["Lote 194","21/12/2026","Perseguição, show, garçom e minimapa", "A perseguição policial acontece a cada 3 minutos e o bandido aparece longe, para o policial atravessar o mapa. O Fazer Show paga R$ 2.000. Na Ekron Night o garçom vende comida e bebida. Ekron aparece no minimapa, com moldura dourada e os rótulos EKRON, CIDADE e N."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 195")) L81_LOG.unshift(["Lote 195","21/12/2026","Minimapa por região", "Na cidade o minimapa mostra só a CIDADE. Ao entrar em Ekron, o minimapa passa a mostrar só Ekron. Na Zona Rural continua o mapa da fazenda."]); } catch(e) {}
   try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 197")) L81_LOG.unshift(["Lote 197","21/12/2026","Garçom parado no pedido", "Ao clicar em Pedir ao garçom, o garçom da Ekron Night fica parado até o jogador fechar o menu."]); } catch(e) {}
+  try { if (typeof L81_LOG !== "undefined" && !L81_LOG.some(r => r[0] === "Lote 198")) L81_LOG.unshift(["Lote 198","21/12/2026","Basquete organizado e arremesso", "A aba Basquete ficou organizada como a de Futebol, com painel, abas e cartões. O arremesso usa uma barra com agulha e faixa verde: soltar na faixa aumenta a chance de cesta."]); } catch(e) {}
 })();
 
 /* Aumenta ainda mais o fluxo de NPCs nas calçadas */
