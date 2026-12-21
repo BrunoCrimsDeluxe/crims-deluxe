@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v185</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v186</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6544,6 +6544,12 @@ body:not(.pc) .l70-deck{border-left:0;border-top:1px solid #ffffff26;max-height:
 .l183-tr{display:grid;grid-template-columns:14px 52px;gap:1px 3px;align-items:center}.l183-tr u{text-decoration:none;font-size:10px}
 .l183-tr i{display:block;height:5px;border-radius:3px;background:#ffd34d;box-shadow:0 0 0 1px #ffffff33}
 @media (max-width:400px){.l183-ring{width:300px;height:300px}.l183-rb{width:74px;height:74px;margin:-37px 0 0 -37px}.l183-rb span{font-size:20px}.l183-rb small{font-size:9.5px}}
+
+/* ===== Lote 186 · pesquisa na Coleção do HeXeN ===== */
+.l186-sb{display:flex;align-items:center;gap:8px;margin:6px 0 10px;padding:6px 10px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff2a}
+.l186-sb span{font-size:16px}.l186-q{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;font-size:15px;padding:6px 0}
+.l186-q::placeholder{color:#ffffff80}.l186-n{opacity:.75;white-space:nowrap;font-size:12px}.l186-x{padding:4px 9px;min-height:0}
+.l70-fs .l186-sb{margin:8px 12px}
 </style></head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -30875,6 +30881,29 @@ function l185CdbFix(){try{(S.cdb||[]).forEach(q=>{const c=Number(q.createdDay),d
 setTimeout(()=>{try{if(typeof S!=="undefined"&&S)l185CdbFix()}catch(e){}},0);
 try{L81_LOG.unshift(["Lote 185","20/12/2026","Banco: CDB que nunca vencia",`BANCO · CDB
 - Corrigido: o CDB contratado pelo botão do prazo ganhava um vencimento errado (ex.: dia 309 + 60 dias virava dia 30.960) e o dinheiro ficava preso para sempre. Agora o vencimento é o dia da aplicação + o prazo, e os CDBs que já estavam presos foram consertados: os vencidos são pagos na virada do próximo dia.`])}catch(e){}
+
+/* ===== Lote 186 · HeXeN › Coleção: barra de pesquisa por nome e poder =====
+   Filtra as cartas da Coleção (normal e em tela cheia) enquanto você digita: nome da carta ou texto do poder. */
+function l186N(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function l186Q(){try{return String(MAS().l186q||"")}catch(e){return ""}}
+function l186Match(id,ws){const c=typeof MA_ID!=="undefined"&&MA_ID[id];if(!c)return true;let pw="";try{if(typeof MA_PW!=="undefined"&&MA_PW[c[7]])pw=JSON.stringify(MA_PW[c[7]])}catch(e){}
+ const t=l186N(c[1]+" "+(c[9]||"")+" "+pw);return ws.every(w=>t.includes(w))}
+function l186Apply(){const box=document.querySelector(".l186-sb");if(!box)return;const ws=l186N(l186Q()).split(/\s+/).filter(Boolean);let n=0,tot=0;
+ const col=box.nextElementSibling&&box.nextElementSibling.classList.contains("mc-col")?box.nextElementSibling:document.querySelector(".mc-col");if(!col)return;
+ col.querySelectorAll(".mc-cc").forEach(cc=>{const b=cc.querySelector("[data-cid]");if(!b)return;tot++;const ok=!ws.length||l186Match(b.dataset.cid,ws);cc.style.display=ok?"":"none";if(ok)n++});
+ const s=box.querySelector(".l186-n");if(s)s.textContent=ws.length?`${n} de ${tot}`:`${tot} cartas`;let e=col.querySelector(".l186-none");
+ if(ws.length&&!n&&tot){if(!e){e=document.createElement("p");e.className="rpg-hint l186-none";col.appendChild(e)}e.textContent="Nenhuma carta com esse nome ou poder."}else if(e)e.remove()}
+function l186Bar(){const q=l186Q();return `<div class="l186-sb"><span>🔎</span><input class="l186-q" type="text" placeholder="Pesquisar por nome ou poder" value="${esc(q)}" autocomplete="off" enterkeyhint="search"><small class="l186-n"></small>${q?`<button class="s2 l186-x" type="button" aria-label="Limpar pesquisa">✕</button>`:""}</div>`}
+{const _v=VW.cards;VW.cards=function(){let h=_v.apply(this,arguments);try{const G=MAS();if(!G.g&&(G.tab||"jog")==="dk"){const i=h.indexOf('<div class="mc-col');if(i>=0)h=h.slice(0,i)+l186Bar()+h.slice(i)}}catch(e){console.error("L186",e)}return h}}
+document.addEventListener("input",e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains("l186-q"))return;try{MAS().l186q=t.value.slice(0,60)}catch(_){}l186Apply();
+ const b=t.parentNode,x=b&&b.querySelector(".l186-x");if(t.value&&!x)t.insertAdjacentHTML("afterend",'<button class="s2 l186-x" type="button" aria-label="Limpar pesquisa">✕</button>');if(!t.value&&x)x.remove()});
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest(".l186-x");if(!x)return;e.stopPropagation();try{MAS().l186q=""}catch(_){}const i=document.querySelector(".l186-q");if(i){i.value="";i.focus()}x.remove();l186Apply()},true);
+document.addEventListener("keydown",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("l186-q")){e.stopPropagation();if(e.key==="Enter")e.target.blur()}},true);
+/* o jogo redesenha a tela: mantém o foco e o cursor na pesquisa e reaplica o filtro */
+{const _r=R;R=function(){const a=document.activeElement,foc=a&&a.classList&&a.classList.contains("l186-q"),s=foc?a.selectionStart:0;const r=_r.apply(this,arguments);
+ try{if(document.querySelector(".l186-sb")){l186Apply();if(foc){const n=document.querySelector(".l186-q");if(n&&document.activeElement!==n){n.focus();try{n.setSelectionRange(s,s)}catch(_){}}}}}catch(e){}return r}}
+try{L81_LOG.unshift(["Lote 186","21/12/2026","HeXeN: pesquisa na Coleção",`HEXEN · COLEÇÃO
+- Barra de pesquisa 🔎 em cima das cartas da Coleção (em Decks e na Coleção em tela cheia). Digite parte do nome da carta ou do poder (ex.: "voar", "dano", "dragão") e só aparecem as cartas que combinam. Acentos e maiúsculas não importam; várias palavras filtram juntas. O ✕ limpa a pesquisa.`])}catch(e){}
 
 window.addEventListener("beforeunload",save);setInterval(()=>{if(!uiModalOpen())tick()},1000);try{R(1)}catch(e){}setTimeout(()=>{try{tick()}catch(e){}},80);
 </script><!-- Atualizacao automobilismo: gestao de equipe, patrocinadores, pilotos contratados, mecanicos e centro tecnico. 2026-11-26 -->
