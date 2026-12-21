@@ -33845,30 +33845,57 @@ BASQUETE
   };
 
   
-  // Entrar/sair do carro policial com E
+  // Sistema de dirigir o carro policial (baseado no carro pessoal)
   document.addEventListener("keydown", function(e) {
     if (e.key.toLowerCase() !== "e" || !P.ronda || !P.carroPolicial) return;
     const cp = P.carroPolicial;
     if (!L141.pl) return;
-    const near = Math.hypot(L141.pl.x - cp.x, L141.pl.y - cp.y) < 55;
+    const near = Math.hypot(L141.pl.x - cp.x, L141.pl.y - cp.y) < 70;
     if (near && !P.dirigindo) {
       e.preventDefault();
       P.dirigindo = true;
-      // Usa o sistema de dirigir existente se possível
+      // Integra com o sistema l144
       try {
-        if (typeof l144Take === "function") {
-          // Simula entrar
-          L141.pl.x = cp.x;
-          L141.pl.y = cp.y;
-        }
-      } catch(err) {}
-      toast("🚔 Entrou no carro policial. Use WASD para dirigir.");
+        const st = l144St();
+        st.car = { x: cp.x, y: cp.y, a: 0, v: 0, nm: "Viatura Policial", policial: true };
+        st.drv = 1;
+        L141.pl.x = cp.x;
+        L141.pl.y = cp.y;
+      } catch(err) { console.error(err); }
+      toast("🚔 Entrou na viatura. WASD para dirigir, F para sair.");
     } else if (P.dirigindo) {
       e.preventDefault();
       P.dirigindo = false;
-      toast("🚔 Saiu do carro policial.");
+      try {
+        const st = l144St();
+        if (st.car && st.car.policial) {
+          P.carroPolicial.x = st.car.x;
+          P.carroPolicial.y = st.car.y;
+          st.drv = 0;
+          st.car = null;
+        }
+      } catch(err) {}
+      toast("🚔 Saiu da viatura.");
     }
   });
+
+  // Atualiza posição do carro policial enquanto dirige
+  const oldDrive = l144Drive;
+  if (oldDrive) {
+    window.l144Drive = function(dt) {
+      oldDrive(dt);
+      try {
+        if (P.dirigindo && P.carroPolicial) {
+          const st = l144St();
+          if (st.car && st.car.policial) {
+            P.carroPolicial.x = st.car.x;
+            P.carroPolicial.y = st.car.y;
+          }
+        }
+      } catch(e) {}
+    };
+  }
+
 
   // Recrutar NPCs policiais durante a ronda
   if (!P.recrutados) P.recrutados = [];
