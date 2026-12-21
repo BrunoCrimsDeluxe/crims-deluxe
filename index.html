@@ -33375,12 +33375,14 @@ BASQUETE
     c.lineWidth = 5;
     c.strokeRect(pos.x, pos.y, pos.w, pos.d);
 
-    /* fachada sul */
+    /* fachada sul aberta: vão largo para o jogador entrar andando */
     c.fillStyle = night ? "#1a1024" : "#24182c";
-    c.fillRect(pos.x + 4, pos.y + pos.d - 92, pos.w - 8, 88);
+    const gap = 78;
+    c.fillRect(pos.x + 4, pos.y + pos.d - 92, pos.doorX - gap - (pos.x + 4), 88);
+    c.fillRect(pos.doorX + gap, pos.y + pos.d - 92, pos.x + pos.w - 4 - (pos.doorX + gap), 88);
     for (let w = 0; w < 6; w++) {
       const wx = pos.x + 80 + w * ((pos.w - 160) / 5);
-      if (Math.abs(wx - pos.doorX) < 78) continue;
+      if (Math.abs(wx - pos.doorX) < 96) continue;
       c.fillStyle = night ? "#ffd27a" : "#1c1424";
       c.globalAlpha = night ? 0.72 : 1;
       c.fillRect(wx - 18, pos.y + pos.d - 78, 36, 46);
@@ -33407,14 +33409,12 @@ BASQUETE
     c.fillStyle = "#e5ad42";
     c.fillText("★".repeat(o.estrelas) + "☆".repeat(5 - o.estrelas) + "  ·  QUARTEIRÃO 19", pos.x + pos.w/2, pos.y + 58);
 
-    /* porta */
-    c.fillStyle = "#07070c";
-    c.fillRect(pos.doorX - 28, pos.y + pos.d - 86, 56, 82);
-    c.fillStyle = night ? "#c42378" : "#3a3044";
-    c.fillRect(pos.doorX - 20, pos.y + pos.d - 76, 40, 68);
+    /* entrada aberta, sem porta que leve às Boates */
+    c.fillStyle = night ? "#2a1a3a" : "#3a2a4a";
+    c.fillRect(pos.doorX - gap, pos.y + pos.d - 92, gap * 2, 92);
     c.fillStyle = "#e5ad42";
-    c.fillRect(pos.doorX + 10, pos.y + pos.d - 46, 4, 4);
-    c.fillRect(pos.doorX - 36, pos.y + pos.d - 6, 72, 6);
+    c.fillRect(pos.doorX - gap, pos.y + pos.d - 8, 8, 8);
+    c.fillRect(pos.doorX + gap - 8, pos.y + pos.d - 8, 8, 8);
 
     if (night) {
       for (let i = 0; i < 6; i++) {
@@ -33427,14 +33427,17 @@ BASQUETE
         c.fillRect(lx - 54, pos.y + 40, 108, 108);
       }
       const n = queueN();
-      const rows = Math.max(1, Math.ceil(n / 2));
-      c.strokeStyle = "#d4af55"; c.lineWidth = 2.4;
-      c.beginPath(); c.moveTo(pos.doorX - 78, pos.doorY + 40); c.lineTo(pos.doorX - 78, pos.doorY + 56 + rows * 50); c.stroke();
-      c.beginPath(); c.moveTo(pos.doorX + 78, pos.doorY + 40); c.lineTo(pos.doorX + 78, pos.doorY + 56 + rows * 50); c.stroke();
+      const qx = pos.ox - 20;
+      const q0 = pos.oy + L141_B - 36;
+      const q1 = q0 - Math.max(0, n - 1) * 36;
+      c.strokeStyle = "#d4af55"; c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(qx - 16, q1 - 16); c.lineTo(qx - 16, q0 + 16); c.stroke();
+      c.beginPath(); c.moveTo(qx + 16, q1 - 16); c.lineTo(qx + 16, q0 + 16); c.stroke();
       c.fillStyle = "#e5ad42";
-      for (let r = 0; r <= rows; r++) {
-        c.beginPath(); c.arc(pos.doorX - 78, pos.doorY + 56 + r * 50, 3.2, 0, 7); c.fill();
-        c.beginPath(); c.arc(pos.doorX + 78, pos.doorY + 56 + r * 50, 3.2, 0, 7); c.fill();
+      for (let i = 0; i < n; i++) {
+        const qy = q0 - i * 36;
+        c.beginPath(); c.arc(qx - 16, qy, 2.6, 0, 7); c.fill();
+        c.beginPath(); c.arc(qx + 16, qy, 2.6, 0, 7); c.fill();
       }
     } else {
       c.fillStyle = "rgba(0,0,0,.72)";
@@ -33457,7 +33460,7 @@ BASQUETE
     if (oldHook) oldHook(c, O, vis, t);
     try {
       const pos = getBoatePos();
-      if (!vis(pos.x - 30, pos.y - 30, pos.w + 60, pos.d + 420)) return;
+      if (!vis(pos.ox - 50, pos.y - 30, pos.w + 80, pos.d + 80)) return;
       const night = isNightNow();
       if (night) {
         const nDance = 24;
@@ -33482,18 +33485,19 @@ BASQUETE
         }});
         const n = queueN();
         club().clientes = n;
+        const qx = pos.ox - 20;
+        const q0 = pos.oy + L141_B - 36;
         for (let i = 0; i < n; i++) {
-          const qx = pos.doorX + ((i % 2) ? 28 : -28);
-          const qy = pos.doorY + 74 + Math.floor(i / 2) * 50;
+          const qy = q0 - i * 36;
           const look = LOOKS[(i + 3) % LOOKS.length];
           O.push({ y: qy, f: () => drawPerson(c, qx, qy, t, i, look, "queue") });
         }
-        O.push({ y: pos.doorY + 900, f: () => {
+        O.push({ y: pos.doorY + 8, f: () => {
           const txt = "Fila: " + n + " · " + (typeof M === "function" ? M(club().ingresso) : ("R$ " + club().ingresso));
           c.fillStyle = "rgba(0,0,0,.78)";
-          rr(c, pos.doorX + 98, pos.doorY - 6, 196, 24, 8); c.fill();
+          rr(c, pos.x + 18, pos.y + pos.d - 118, 196, 24, 8); c.fill();
           c.fillStyle = "#ffe27a"; c.font = "800 13px system-ui"; c.textAlign = "center"; c.textBaseline = "middle";
-          c.fillText(txt, pos.doorX + 196, pos.doorY + 6);
+          c.fillText(txt, pos.x + 116, pos.y + pos.d - 106);
         }});
       } else {
         club().clientes = 0;
@@ -33517,15 +33521,7 @@ BASQUETE
   };
 
   function ensureDoor(){
-    try {
-      if (typeof L141_P === "undefined" || L141_P.some(p => p.k === "nitq19")) return;
-      const pos = getBoatePos();
-      L141_P.push({
-        k: "nitq19", n: "Boate · " + club().nome, ic: "🪩", b: [0, 4],
-        r: [0, 0, 0, 0], st: "l193club", h: 40, c: "#2a1d3d",
-        w: pos.w, d: pos.d, x: pos.x, y: pos.y, dx: pos.doorX, dy: pos.doorY, dist: "Quarteirão 19"
-      });
-    } catch(e) {}
+    /* prédio aberto: sem porta e sem colisão. Não entra em L141_P, então o mapa não bloqueia a entrada. */
   }
   ensureDoor();
 
@@ -33539,16 +33535,7 @@ BASQUETE
   try {
     const _ent = l141Enter;
     l141Enter = function(p){
-      if (p && p.k === "nitq19") {
-        l141Close();
-        const st = l141St();
-        st.x = Math.round(p.dx); st.y = Math.round(p.dy + 34); st.in = "nit";
-        try { A.homeGo("nit"); } catch(e) {}
-        try { check(); } catch(e) {}
-        try { R(1); } catch(e) {}
-        try { save(); } catch(e) {}
-        return;
-      }
+      if (p && p.k === "nitq19") return;
       return _ent.apply(this, arguments);
     };
   } catch(e) {}
@@ -33639,7 +33626,7 @@ BASQUETE
     document.head.appendChild(st);
   } catch(e) {}
 
-  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa todo o quarteirão. NPCs com corpo dançando, dois seguranças de terno na porta, garçom devagar dentro da casa e fila à noite conforme ingresso, valores e estoque de comida e bebida."]); } catch(e) {}
+  try { L81_LOG.unshift(["Lote 190","21/12/2026","Boate enorme Quarteirão 19", "Boate ocupa o quarteirão e fica aberta: o jogador entra andando, sem abrir as Boates. Fila à noite na calçada lateral esquerda, conforme ingresso, valores e estoque."]); } catch(e) {}
 })();
 
 </script>
