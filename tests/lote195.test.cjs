@@ -1,0 +1,47 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+function dom(){return {head:{appendChild(){}},body:{appendChild(){}},createElement(){return{style:{},dataset:{},remove(){this.removed=true},setAttribute(){},addEventListener(){}}},addEventListener(){}}}
+const c={console,document:dom(),Math,Date,setInterval(){},toast(){},log(){},save(){},S:{money:10000,hp:100,policia:{ronda:true,patente:50}},L141:{on:true,pl:{x:700,y:205},cars:[],npcs:[],hookO(){}},L141_ST:1650,L141_RW:450,L141_NX:5,L141_NY:5,L141_WX:8700,L141_WY:8700,L146:{},L142:{},l141Night:()=>false,l162Sig:()=>({h:'g',v:'g'}),l144St:()=>({car:{x:700,y:200,policial:true},drv:false}),l141Step(){},l141Close(){},l149WorldStep(){},l167Apply(){},l141Hit:()=>false,l141Msg(){},l142Fx(){},l142Faint(){},L81_LOG:[]};
+vm.createContext(c);
+const trafficStart=html.lastIndexOf('L141.carStep=function(dt)');
+const trafficEnd=html.indexOf('/* um semáforo',trafficStart);
+vm.runInContext(html.slice(trafficStart,trafficEnd)+fs.readFileSync(__dirname+'/../dev/blitz195.js','utf8'),c);
+const run=x=>vm.runInContext(x,c);
+run('L141.cars=[{hz:true,l:0,dir:1,p:400,v:160,x:400,y:315},{hz:true,l:0,dir:1,p:245,v:160,x:245,y:315},{hz:true,l:0,dir:-1,p:1100,v:160,x:1100,y:135}];l195BlitzStart()');
+assert(run('!!L195_BL.run'));
+assert.equal(run('L195_BL.run.p'),745);
+run('for(let i=0;i<300;i++)L141.carStep(.04)');
+assert(run('L141.cars[0].p<=745 && L141.cars[0].cv<6'),'head must stop');
+assert(run('L141.cars[1].p<L141.cars[0].p-65 && L141.cars[1].cv<6'),'tail must stay separated');
+assert(run('L141.cars[2].p<100 || L141.cars[2].p>1100'),'opposite direction unaffected');
+assert.equal(run('L195_BL.run.queue.size'),2);
+run('L141.pl={x:715,y:225};l195BlitzUI=()=>{};globalThis.q=l195BlitzHead();q.kind="irregular";L195_BL.menu={remove(){globalThis.closed=true}};l195BlitzAction(q,"documento")');
+assert(run('closed&&L195_BL.menu===null&&q.checked'));
+assert.equal(run('L195_BL.run.queue.size'),2);
+assert.equal(run('S.money'),10000);
+run('l195BlitzAction(q,"deixar");l195BlitzAction(q,"deixar")');
+assert.equal(run('L195_BL.run.done'),1);
+assert.equal(run('L195_BL.run.queue.size'),1);
+run('L141.pl={x:700,y:200};for(let i=0;i<250;i++)L141.carStep(.04)');
+assert(run('L141.cars[0].p>745'),'released car continues');
+assert(run('L141.cars[1].p<=745&&L141.cars[1].cv<6'),'next car stops');
+run('l195BlitzEnd(true);for(let i=0;i<250;i++)L141.carStep(.04)');
+assert(run('L141.cars[1].p>745'),'all traffic released on close');
+console.log('PASS: vehicle queue, spacing, unaffected opposing lane, action closes, idempotent release, next vehicle, shutdown');
+// Vertical, reverse direction
+run('l144St=()=>({car:{x:200,y:700,policial:true},drv:false});L141.pl={x:200,y:700};L141.cars=[{hz:false,l:0,dir:-1,p:1000,v:150,x:315,y:1000},{hz:false,l:0,dir:-1,p:1150,v:150,x:315,y:1150}];l195BlitzStart();for(let i=0;i<300;i++)L141.carStep(.04)');
+assert.equal(run('L195_BL.run.p'),655);
+assert(run('L141.cars[0].p>=655&&L141.cars[0].cv<6&&L141.cars[1].p>L141.cars[0].p+65'));
+console.log('PASS: vertical reverse-direction traffic');
+const calls=[],responses=[];
+const b={console,document:dom(),setInterval(){},Date,Math,confirm:()=>true,l43Sess:()=>({uid:'alice'}),l43Tok:async()=>({uid:'alice',at:'test-token'}),l43Fetch:async(path,o)=>{calls.push([path,o.b]);return responses.shift()},l43SafeErr:e=>e.message,L190S:()=>({team:{name:'Alice'}}),L190_BB:{ov:null,tab:'champ'},L81_LOG:[],l190BbClick(){},l190BbPaint(){},esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),toast(){}};
+vm.createContext(b);vm.runInContext(fs.readFileSync(__dirname+'/../dev/basquete195.js','utf8'),b);
+(async()=>{
+ responses.push({phase:'waiting',room:'TEST',team:'Alice'});await vm.runInContext('l195BbCall("join",{p_team:"Alice",p_room:"TEST"})',b);assert.equal(calls[0][1].p_op,'join');
+ responses.push({phase:'playing',id:'match1',turn:1,total:12,team:'Alice',opponent:'<img src=x>',score:0,against:0,attack:true,submitted:false,last:'Bola ao alto!',seconds:90});await vm.runInContext('l195BbCall("status")',b);
+ const arena=vm.runInContext('l190BbChampView()',b);assert(arena.includes('Infiltração'));assert(!arena.includes('<img src=x>'));assert(arena.includes('&lt;img'));
+ responses.push({phase:'playing',id:'match1',turn:1,total:12,team:'Alice',opponent:'Bob',score:0,against:0,attack:true,submitted:true,last:'Bola ao alto!',seconds:70});await vm.runInContext('l195BbCall("move",{p_match:"match1",p_turn:1,p_move:"drive"})',b);assert(vm.runInContext('l190BbChampView()',b).includes('Jogada enviada'));
+ const prev=calls.length;await vm.runInContext('l190BbChampReport(200,0,true)',b);assert.equal(calls.length,prev);
+ responses.push({phase:'abandoned',id:'match1',turn:1,total:12,team:'Alice',opponent:'Bob',score:0,against:0,last:'cancelada'});await vm.runInContext('l195BbCall("leave")',b);assert(vm.runInContext('l190BbChampView()',b).includes('Nenhum ponto'));
+ console.log('PASS: authenticated RPC contract, queue, real match UI, escaped opponent, move receipt, no local result report, cancel');
+})().catch(e=>{console.error(e);process.exitCode=1});
