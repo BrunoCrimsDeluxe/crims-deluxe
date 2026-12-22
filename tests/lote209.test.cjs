@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync(__dirname+'/../dev/conta209.js','utf8');
 const index=fs.readFileSync(__dirname+'/../index.html','utf8');
-assert(index.includes(source.trim()));assert(index.includes('v209</title>'));assert(index.includes('p.get("type")==="recovery"'));
+assert(index.includes(source.trim()));assert(Number(index.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)?.[1])>=209);assert(index.includes('p.get("type")==="recovery"'));
 const C={A:{},VW:{sys:()=>'<div class="l35-sb l128-sb t-opt"></div>'},L35:()=>({sys:'opt'}),B:(t,a)=>'<button data-a="'+a+'">'+t+'</button>',L81_LOG:[],l43Get:()=>null,l43Sess:()=>C.session,l207SameSession:s=>C.session?.uid===s.uid,l43Keep:j=>C.kept=j,toast:s=>C.messages.push(s),uiShow:async()=>C.answers.shift(),session:{uid:'u1',em:'test@example.invalid'},calls:[],messages:[],answers:[],l43Fetch:async(p,o)=>{C.calls.push([p,o]);if(p.includes('grant_type=password'))return {access_token:'test-only-token',refresh_token:'test-only-refresh',user:{id:'u1',email:'test@example.invalid'}};if(p==='/auth/v1/user')return {id:'u1',email:'test@example.invalid'};return {};},l24DivEnd:()=>-1};
 vm.createContext(C);vm.runInContext(source,C);
 (async()=>{

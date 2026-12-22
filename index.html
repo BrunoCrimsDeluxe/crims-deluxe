@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v209</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v210</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -12365,17 +12365,18 @@ const L24_COP_SAL=.65,L24_COP_PAY=.7;
 {const _p=l23MPay;l23MPay=function(job){let v=_p.apply(this,arguments);if(job==="cop"){v*=L24_COP_PAY;try{if(POL().laws.tol)v*=1.1}catch(e){}}return Math.round(v)}}
 {const _d=VW.del;VW.del=function(){let h=_d.apply(this,arguments);try{const P=L23().pen;h=h.split(`Salário definido pelo Pentágono (${M(P.sal)} base`).join(`Salário definido pelo Pentágono (${M(Math.round(P.sal*L24_COP_SAL))} base`)}catch(e){}return h}}
 
-/* ---------- 3. Minha casa: dormir avança 1 dia (custa 0,0000003% do patrimônio) ---------- */
-const L24_SLEEP=.000000003;
-function l24SleepCost(){let v=0;try{v=nw()}catch(e){}return Math.max(1,Math.round(v*L24_SLEEP))}
+/* ---------- 3. Minha casa: dormir avança 1 dia (Lote 210: preço fixo) ---------- */
+const L24_SLEEP=1000;
+function l24SleepCost(){return L24_SLEEP}
 {const _sl=A.sleep;A.sleep=async function(){const L=L24();if(S.jail>0)return toast("Você está preso.");if(S.hosp>0)return toast("Você está internado.");if(L.slp&&Date.now()<L.slp)return toast("Você acabou de acordar. Espere alguns segundos.");
- const c=l24SleepCost();if(S.money<c)return toast("Dormir custa "+M(c)+" (0,0000003% do patrimônio). Faltam "+M(c-S.money)+".");
- if(!await uiConfirm(`Dormir até amanhã?\n\nO jogo avança para o dia ${S.day+1}.\nCusto: ${M(c)} (0,0000003% do seu patrimônio).\nVocê recupera energia, vida e estresse.`))return;
+ const c=l24SleepCost();if(S.money<c)return toast("Dormir custa "+M(c)+" (valor fixo). Faltam "+M(c-S.money)+".");
+ if(!await uiConfirm(`Dormir até amanhã?\n\nO jogo avança para o dia ${S.day+1}.\nCusto fixo: ${M(c)}.\nVocê recupera energia, vida e estresse.`))return;
+ if(S.jail>0||S.hosp>0)return toast("Você não pode dormir agora.");if(L.slp&&Date.now()<L.slp)return toast("Você acabou de acordar. Espere alguns segundos.");if(typeof l139Barrou==="function"&&l139Barrou())return;
  if(!pay(c))return;try{L7().last.sleep=-1}catch(e){}try{_sl.apply(this,arguments)}catch(e){console.error(e)}L.slp=Date.now()+8000;L.slept=(L.slept||0)+1;
  let rd=0;try{rd=typeof l91Renda==="function"?l91Renda():0}catch(e){}S.tn=0;newDay();log(`😴 Você dormiu e acordou no dia ${S.day} (custo ${M(c)}${rd>0?", renda do dia pulado +"+M(rd):""}).`);l19Pop("😴","Bom dia! Dia "+S.day,"Você dormiu e o jogo avançou 1 dia. Custo: "+M(c)+"."+(rd>0?" Renda do resto do dia: +"+M(rd)+".":""),"win")}}
 {const _c=VW.casa;VW.casa=function(){let h=_c.apply(this,arguments);try{const c=l24SleepCost();
- h=h.replace("Dormir recupera energia, vida e estresse 1 vez por dia.",`Dormir recupera energia, vida e estresse e <b>avança 1 dia do jogo</b>. Custa 0,0000003% do patrimônio (${M(c)}).`);
- h=h.replace("Dormir em casa recupera energia, saúde e estresse (1 vez por dia).",`Dormir recupera energia, saúde e estresse e avança 1 dia do jogo. Custa 0,0000003% do patrimônio (${M(c)}).`);
+ h=h.replace("Dormir recupera energia, vida e estresse 1 vez por dia.",`Dormir recupera energia, vida e estresse e <b>avança 1 dia do jogo</b>. Custo fixo: ${M(c)}.`);
+ h=h.replace("Dormir em casa recupera energia, saúde e estresse (1 vez por dia).",`Dormir recupera energia, saúde e estresse e avança 1 dia do jogo. Custo fixo: ${M(c)}.`);
  h=h.replace(/<button class="([^"]*)" data-a="sleep" data-p=""( disabled)?>[^<]*<\/button>/g,(m,cls)=>B("😴 Dormir até amanhã · "+M(c),"sleep","",cls,S.money<c))}catch(e){}return h}}
 
 /* ---------- 4. Bairros › Restaurantes ---------- */
@@ -16097,7 +16098,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v209";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v210";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -19420,7 +19421,7 @@ function l88Casa(k){const C=L88_CASA[k],Z=L88S(),hold=l88Holder(k),room=Z.room[k
  const gv=((typeof l45Gov==="function"&&l45Gov())||{}).m||[],who=gv.filter(x=>x.k===C[3]).map(x=>esc(x.n)).join(", ");
  const rooms=[["quarto","🛏️","Quarto",slept?"😴 Já dormiu hoje":"Dormir: 100%"],["gela","🧊","Geladeira","🍔 "+Math.round(S.hu)+" · 💧 "+Math.round(S.th)],["mov","🛋️","Móveis","Mobília oficial"],[C[4],C[5],C[6],k==="pla"?"Radares":k==="cam"?"Criar leis":"Votar leis"]];
  let body="";
- if(room==="quarto")body=`<div class="card l88-room"><h2>🛏️ Quarto oficial</h2><p class="rpg-hint">Dormir aqui deixa o personagem 100% recuperado de tudo: vida, energia, fôlego, fome, sede, diversão, estresse e ferimentos. Uma vez por dia do jogo.</p>${B(slept?"😴 Já dormiu hoje":"😴 Dormir no "+C[1],"l88Dorme",k,"y",!hold||slept)}${hold?"":`<p class="rpg-hint">🔒 Só ${C[2].replace("Casa do ","o ")} dorme aqui.</p>`}</div>`;
+ if(room==="quarto")body=`<div class="card l88-room"><h2>🛏️ Quarto oficial</h2><p class="rpg-hint">Dormir aqui deixa o personagem 100% recuperado de tudo: vida, energia, fôlego, fome, sede, diversão, estresse e ferimentos. Uma vez por dia do jogo. Custo fixo: ${M(l24SleepCost())}.</p>${B(slept?"😴 Já dormiu hoje":"😴 Dormir no "+C[1]+" · "+M(l24SleepCost()),"l88Dorme",k,"y",!hold||slept||S.money<l24SleepCost())}${hold?"":`<p class="rpg-hint">🔒 Só ${C[2].replace("Casa do ","o ")} dorme aqui.</p>`}</div>`;
  else if(room==="gela")body=`<div class="card l88-room"><h2>🧊 Geladeira oficial</h2><p class="rpg-hint">Abastecida pelo governo: come e bebe de graça.</p><div class="l88-bars"><span>🍔 Fome ${Math.round(S.hu)}%</span><span>💧 Sede ${Math.round(S.th)}%</span></div>${B("🍽️ Refeição completa (grátis)","l88Come",k,"g",!hold)}</div>`;
  else if(room==="mov")body=`<div class="card l88-room"><h2>🛋️ Mobília oficial</h2><div class="l88-mov">${L88_MOV[k].map(m=>`<div><span>${m[0]}</span><b>${m[1]}</b><small>Incluída</small></div>`).join("")}</div></div>`;
  else if(room==="cia")body=hold?l74CiaView():`<div class="card"><p class="rpg-hint">🔒 A C.I.A. do Planalto é só do Presidente.</p></div>`;
@@ -20680,11 +20681,13 @@ CRIAR BANCO
 {const _d=A.l88Dorme;A.l88Dorme=function(k){
  if(S.jail>0)return toast("Você está preso.");if(S.hosp>0)return toast("Você está internado.");
  const L24_=L24();if(L24_.slp&&Date.now()<L24_.slp)return toast("Você acabou de acordar. Espere alguns segundos.");
+ if(!L88_CASA[k])return;if(!l88Holder(k))return toast("Só "+L88_CASA[k][2].replace("Casa do ","o ")+" dorme aqui.");
+ const c=l24SleepCost();if(!pay(c))return;
  const L=L7(),d0=S.day;try{if(L.last.sleep===S.day)L.last.sleep=-1}catch(e){}
  const r=_d.apply(this,arguments);
  try{if(L.last.sleep===d0){let rd=0;try{rd=typeof l91Renda==="function"?l91Renda():0}catch(e){}S.tn=0;newDay();L24_.slp=Date.now()+8000;L24_.slept=(L24_.slept||0)+1;
-  const nm=(L88_CASA[k]||[])[1]||"palácio";log(`😴 Você dormiu no ${nm} e acordou no dia ${S.day}${rd>0?" (renda do dia pulado +"+M(rd)+")":""}.`);
-  l19Pop("😴","Bom dia! Dia "+S.day,"Noite no "+nm+": 100% recuperado e o jogo avançou 1 dia."+(rd>0?" Renda do resto do dia: +"+M(rd)+".":""),"win");try{R(1)}catch(e){}}}catch(e){console.error("L99 dorme",e)}
+  const nm=(L88_CASA[k]||[])[1]||"palácio";log(`😴 Você dormiu no ${nm} e acordou no dia ${S.day} (custo ${M(c)}${rd>0?", renda do dia pulado +"+M(rd):""}).`);
+  l19Pop("😴","Bom dia! Dia "+S.day,"Noite no "+nm+": 100% recuperado e o jogo avançou 1 dia. Custo: "+M(c)+"."+(rd>0?" Renda do resto do dia: +"+M(rd)+".":""),"win");try{R(1)}catch(e){}}}catch(e){console.error("L99 dorme",e)}
  return r}}
 {const _v=VW.casa;if(_v)VW.casa=function(){let h=_v.apply(this,arguments);try{h=h.replace(/Uma vez por dia[^<.]*\.?/,"Dormir aqui avança 1 dia do jogo.").replace("😴 Já dormiu hoje","😴 Dormir: 100%")}catch(e){}return h}}
 
@@ -25668,27 +25671,28 @@ function hcCasaTem(ci){return !!hcCasas()[ci]}
 HC_VIEW.casa=()=>{const s=hcS(),h=hcH(),ci=s.city,C=HC_CITIES[ci],own=hcCasaTem(ci),p=HC_CASA_P[ci]||HC_CASA_P[0];
  const rem=Math.max(0,(s.slp||0)+HC_SLP_MS-Date.now()),lista=Object.keys(hcCasas()).map(i=>HC_CITIES[+i]).filter(Boolean);
  if(!own)return `<div class="hc-pan hc-casa"><div class="hc-casaimg"><span>🏠</span><em>À VENDA</em></div><h2>Casa em ${C.n}</h2>
-  <p class="hc-hint">Com casa própria você dorme quando quiser (a cada 1 minuto). Dormir recupera 100% do herói e do personagem e passa 1 dia do jogo.</p>
+  <p class="hc-hint">Com casa própria você dorme quando quiser (a cada 1 minuto). Dormir recupera 100% do herói e do personagem e passa 1 dia do jogo. Custo fixo: ${M(l24SleepCost())} por descanso.</p>
   <button class="hc-b hc-go" data-h="casabuy" ${s.ouro<p?"disabled":""}>🔑 Comprar por 🪙 ${hcFmt(p)}</button>${s.ouro<p?`<p class="hc-mini">Faltam 🪙 ${hcFmt(p-s.ouro)}.</p>`:""}
   ${lista.length?`<p class="hc-mini">Suas casas: ${lista.map(x=>x.ic+" "+x.n).join(" · ")}</p>`:""}</div>`;
  return `<div class="hc-pan hc-casa"><div class="hc-casaimg own"><span>🛏️</span><em>SUA CASA</em></div><h2>Sua casa em ${C.n}</h2>
   <div class="hc-bars"><div>🍗 Fome <i><em style="width:${h.fome}%"></em></i><b>${Math.round(h.fome)}</b></div><div>💧 Sede <i class="w"><em style="width:${h.sede}%"></em></i><b>${Math.round(h.sede)}</b></div></div>
-  <button class="hc-b hc-go hc-sleep" data-h="casadorme" ${rem>0?"disabled":""}>😴 Dormir${rem>0?` · espere ${Math.ceil(rem/1000)} s`:" · recupera 100% e passa 1 dia"}</button>
+  <button class="hc-b hc-go hc-sleep" data-h="casadorme" ${rem>0||S.money<l24SleepCost()?"disabled":""}>😴 Dormir · ${M(l24SleepCost())}${rem>0?` · espere ${Math.ceil(rem/1000)} s`:" · recupera 100% e passa 1 dia"}</button>
   <div style="margin-top:12px;text-align:left;padding:0 8px"><b>🎯 Missões</b>
   <div id="hc-missoes-list"></div>
   </div>
-  <p class="hc-hint">Dormir recupera fome e sede do herói, recupera 100% do seu personagem (vida, energia, fome, sede, estamina) e o jogo avança 1 dia, com a renda do resto do dia. Pode dormir a cada 1 minuto.</p>
+  <p class="hc-hint">Dormir recupera fome e sede do herói, recupera 100% do seu personagem (vida, energia, fome, sede, estamina) e o jogo avança 1 dia, com a renda do resto do dia. Pode dormir a cada 1 minuto. Custo fixo: ${M(l24SleepCost())} por descanso.</p>
   ${lista.length>1?`<p class="hc-mini">Suas casas: ${lista.map(x=>x.ic+" "+x.n).join(" · ")}</p>`:""}</div>`};
-HC_INIT.casa=()=>{const s=hcS(),rem=(s.slp||0)+HC_SLP_MS-Date.now();clearTimeout(HC.slpT);if(rem>0&&hcCasaTem(s.city)){const tick=()=>{if(!HC.el||HC.scr!=="casa")return;const b=HC.el.querySelector(".hc-sleep"),r=(s.slp||0)+HC_SLP_MS-Date.now();if(!b)return;if(r<=0){hcRender();return}b.textContent=`😴 Dormir · espere ${Math.ceil(r/1000)} s`;HC.slpT=setTimeout(tick,1000)};HC.slpT=setTimeout(tick,1000)}};
+HC_INIT.casa=()=>{const s=hcS(),rem=(s.slp||0)+HC_SLP_MS-Date.now();clearTimeout(HC.slpT);if(rem>0&&hcCasaTem(s.city)){const tick=()=>{if(!HC.el||HC.scr!=="casa")return;const b=HC.el.querySelector(".hc-sleep"),r=(s.slp||0)+HC_SLP_MS-Date.now();if(!b)return;if(r<=0){hcRender();return}b.textContent=`😴 Dormir · ${M(l24SleepCost())} · espere ${Math.ceil(r/1000)} s`;HC.slpT=setTimeout(tick,1000)};HC.slpT=setTimeout(tick,1000)}};
 HC_ACT.casabuy=async function(){const s=hcS(),ci=s.city,p=HC_CASA_P[ci];if(hcCasaTem(ci)||s.ouro<p)return;
  let ok=true;try{ok=await uiConfirm(`Comprar a casa em ${HC_CITIES[ci].n} por ${hcFmt(p)} de ouro?`)}catch(e){}if(!ok)return;
  s.ouro-=p;hcCasas()[ci]=Date.now();hcSaveSoon();hcRender();hcToast("🔑 Casa comprada! Agora você pode dormir nela.")};
 HC_ACT.casadorme=function(){const s=hcS(),h=hcH();if(!hcCasaTem(s.city)||!h)return;const rem=(s.slp||0)+HC_SLP_MS-Date.now();if(rem>0)return hcToast(`Espere ${Math.ceil(rem/1000)} s para dormir de novo.`);
+ const c=l24SleepCost();if(S.money<c)return hcToast("Dormir custa "+M(c)+". Faltam "+M(c-S.money)+".");if(!pay(c))return;
  s.slp=Date.now();h.fome=100;h.sede=100;s.t=Date.now();
  try{l104Restore()}catch(e){S.hu=S.th=S.en=S.hp=100}
  let rd=0;try{rd=typeof l91Renda==="function"?l91Renda():0}catch(e){}try{S.tn=0;newDay()}catch(e){console.error("HC dorme",e)}
- try{log(`😴 Você dormiu na casa do Hero Combat e acordou no dia ${S.day}${rd>0?" (renda do dia pulado +"+M(rd)+")":""}.`)}catch(e){}
- hcSaveSoon();try{save()}catch(e){}hcRender();hcToast(`😴 Bom dia! Dia ${S.day}. Herói e personagem 100% recuperados.`)};
+ try{log(`😴 Você dormiu na casa do Hero Combat e acordou no dia ${S.day} (custo ${M(c)}${rd>0?", renda do dia pulado +"+M(rd):""}).`)}catch(e){}
+ hcSaveSoon();try{save()}catch(e){}hcRender();hcToast(`😴 Bom dia! Dia ${S.day}. Herói e personagem 100% recuperados. Custo: ${M(c)}.`)};
 {const _r=hcRender;hcRender=function(){const r=_r.apply(this,arguments);try{if(HC.el&&HC.scr==="casa"){const t=HC.el.querySelector(".hc-tt");if(t)t.textContent="🏠 Casa"}}catch(e){}return r}}
 
 /* ---------- Dev Log ---------- */
@@ -35863,5 +35867,6 @@ function l209PasswordCard(){return '<div class="card l209-auth"><h2>🔐 Senha d
  return h
 }}
 try{L81_LOG.unshift(["Lote 209","22/12/2026","Segurança da conta","Sistema › Opções e Nuvem: redefina a senha com a senha atual ou recupere por e-mail. O fluxo de recuperação não altera o save."])}catch(e){}
+try{L81_LOG.unshift(["Lote 210","22/12/2026","Preço fixo para dormir","Dormir custa R$ 1.000 por vez, na casa, residência oficial ou Hero Combat. Recuperação, renda do dia pulado e limites existentes preservados."]) }catch(e){}
 </script>
 </body></html>
