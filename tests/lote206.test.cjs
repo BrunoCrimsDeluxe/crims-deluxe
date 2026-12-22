@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const h=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/praca206.js','utf8').trim();assert(h.includes(src));assert(h.includes('v208</title>'));
+const h=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/praca206.js','utf8').trim();assert(h.includes(src));assert(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)?.[1])>=208);
 function cut(a,b){const i=h.indexOf(a),j=h.indexOf(b,i+1);assert(i>=0&&j>i);return h.slice(i,j)}
 let now=1000000,fail=false,uid='own',calls=[],msgs=[];class Clock extends Date{static now(){return now}}
 const last={id:8,fim:true,rodada:18,total:18,campeao:'Campeão A',campeao_b:'Campeão B',campeao_c:'Campeão C'},current={id:9,fim:false,rodada:3,total:18,proxima:'2026-12-22T12:00:00Z'};
