@@ -1,0 +1,120 @@
+/* Lote 208 - Sinuca Clube Deluxe: física determinística de nove bolas, interface e rede por tacada. */
+const L208P={w:1000,h:500,r:11.5,step:1/90,max:540,holes:[[0,0],[500,0],[1000,0],[0,500],[500,500],[1000,500]],colors:["#f9f8ef","#e7b923","#2464c6","#cf3436","#7935ae","#ef8126","#2c8659","#8c273a","#151921","#e6be2d"]};
+function l208Rack(){const balls=[[0,250,250,1]],rows=[[1],[2,3],[4,9,5],[6,7],[8]];rows.forEach((row,i)=>row.forEach((id,j)=>balls.push([id,700+20.2*i,250+(j-(row.length-1)/2)*23.3,1])));return {balls:balls.sort((a,b)=>a[0]-b[0]),turn:0,winner:null,seq:0,msg:"Abertura · acerte primeiro a bola 1."}}
+function l208Low(st){return st.balls.find(b=>b[0]>0&&b[3])?.[0]||9}
+function l208Respawn(balls,id,x,y){const b=balls[id];for(let i=0;i<40;i++){const qx=i===0?x:50+(i%10)*95,qy=i===0?y:65+Math.floor(i/10)*120;if(balls.every(o=>!o[3]||o[0]===id||Math.hypot(o[1]-qx,o[2]-qy)>24)){b[1]=qx;b[2]=qy;b[3]=1;return}}b[1]=x;b[2]=y;b[3]=1}
+function l208Begin(st,angle,power){const b=st.balls.map(x=>[...x]),vx=Array(10).fill(0),vy=Array(10).fill(0),v=180+Math.max(0,Math.min(1,power))*1260;vx[0]=Math.cos(angle)*v;vy[0]=Math.sin(angle)*v;return {start:st,balls:b,vx,vy,ticks:0,first:0,potted:[],done:false,result:null}}
+function l208Physics(g){
+ if(g.done)return true;const b=g.balls,vx=g.vx,vy=g.vy,r=L208P.r;
+ for(let i=0;i<10;i++){const q=b[i];if(!q[3])continue;q[1]+=vx[i]/90;q[2]+=vy[i]/90;vx[i]*=.985;vy[i]*=.985;
+  if(Math.hypot(vx[i],vy[i])<7){vx[i]=vy[i]=0}
+  if((q[1]<22||q[1]>978||Math.abs(q[1]-500)<22)&&(q[2]<22||q[2]>478)){q[3]=0;vx[i]=vy[i]=0;g.potted.push(i);continue}
+  if(q[1]<r){q[1]=r;vx[i]=Math.abs(vx[i])*.83}else if(q[1]>1000-r){q[1]=1000-r;vx[i]=-Math.abs(vx[i])*.83}
+  if(q[2]<r){q[2]=r;vy[i]=Math.abs(vy[i])*.83}else if(q[2]>500-r){q[2]=500-r;vy[i]=-Math.abs(vy[i])*.83}
+ }
+ for(let i=0;i<9;i++){if(!b[i][3])continue;for(let j=i+1;j<10;j++){if(!b[j][3])continue;
+  const dx=b[j][1]-b[i][1],dy=b[j][2]-b[i][2],d=Math.hypot(dx,dy);if(d>=23)continue;const nx=d>.00001?dx/d:1,ny=d>.00001?dy/d:0,over=(23-d)/2+.005;
+  b[i][1]-=nx*over;b[i][2]-=ny*over;b[j][1]+=nx*over;b[j][2]+=ny*over;
+  const closing=(vx[i]-vx[j])*nx+(vy[i]-vy[j])*ny;if(closing>0){const imp=closing*.97;vx[i]-=nx*imp;vy[i]-=ny*imp;vx[j]+=nx*imp;vy[j]+=ny*imp;if(i===0&&!g.first)g.first=j}
+ }}
+ g.ticks++;if(g.ticks<L208P.max&&vx.some((v,i)=>Math.abs(v)+Math.abs(vy[i])>0))return false;
+ const st=g.start,low=l208Low(st),foul=g.first!==low||g.potted.includes(0),potted=g.potted.filter(i=>i>0),win=!foul&&potted.includes(9);
+ if(foul&&potted.includes(9))l208Respawn(b,9,750,250);if(!b[0][3])l208Respawn(b,0,250,250);
+ const turn=!foul&&potted.length?st.turn:1-st.turn;g.result={balls:b,turn,winner:win?st.turn:null,seq:st.seq+1,msg:win?"Bola 9 encaçapada!":foul?"Falta · próxima vez do adversário.":potted.length?"Boa tacada · continue.":"Tacada sem encaçapar · troque a vez."};g.done=true;return true
+}
+function l208Solve(st,angle,power){const g=l208Begin(st,angle,power);while(!l208Physics(g)){}return g.result}
+function l208Ai(st){const ball=st.balls[l208Low(st)],cue=st.balls[0];let best=null;
+ for(const h of L208P.holes){const dx=h[0]-ball[1],dy=h[1]-ball[2],d=Math.hypot(dx,dy)||1,gx=ball[1]-dx/d*23,gy=ball[2]-dy/d*23;if(gx<12||gx>988||gy<12||gy>488)continue;
+  const ex=gx-cue[1],ey=gy-cue[2],dist=Math.hypot(ex,ey)||1,ang=Math.atan2(ey,ex),dot=(ex*dx+ey*dy)/(dist*d);if(dot<.2)continue;
+  let blocked=false;for(const q of st.balls){if(!q[3]||q[0]===0||q[0]===ball[0])continue;const t=((q[1]-cue[1])*ex+(q[2]-cue[2])*ey)/(dist*dist);if(t>0&&t<1&&Math.hypot(q[1]-cue[1]-ex*t,q[2]-cue[2]-ey*t)<24){blocked=true;break}}
+  if(blocked)continue;const s=dist+d+(1-dot)*350;if(!best||s<best.s)best={s,angle:ang,power:Math.max(.39,Math.min(1,(dist+d)/820+.22))}}
+ if(!best)best={angle:Math.atan2(ball[2]-cue[2],ball[1]-cue[1]),power:.76};best.angle+=(Math.random()-.5)*.035;return best
+}
+const L208UI={el:null,mode:"solo",st:null,anim:null,angle:0,power:0,hold:null,raf:0,last:0,acc:0,map:false,busy:false,next:0,net:null,owner:null,err:"",rank:null,rankAt:0,aiAt:0,shotPending:false,key:"",rankBusy:false};
+function l208Local(){if(!S.l208Pool||typeof S.l208Pool!=="object")S.l208Pool={};return S.l208Pool}
+function l208Uid(){return l43Sess()?.uid||null}
+function l208Solo(){return l208Local().game||null}
+function l208Settle(g){if(!g||!g.on||g.state.winner===null)return;g.on=false;g.res=g.state.winner===0?"win":"lose";if(g.res==="win"){const p=Math.round(g.bet*1.9);S.money+=p;log("🎱 Sinuca: vitória · "+M(p))}else log("🎱 Sinuca: fim da partida.");try{l22CampRes("sin",g.res,0)}catch(e){}}
+function l208New(){const old=l208Solo();if(old?.on)return;const b=l15Bet();if(!pay(b)){toast("Saldo insuficiente.");return}l208Local().game={on:true,bet:b,state:l208Rack(),res:""};L208UI.st=l208Solo().state;L208UI.anim=null;L208UI.angle=0;L208UI.aiAt=0;save();l208Hud(true)}
+function l208SoloShot(angle,power,cpu=false){const g=l208Solo();if(!g?.on||g.state.turn!==(cpu?1:0)||L208UI.anim)return false;const start=g.state;const anim=l208Begin(start,angle,power),final=l208Solve(start,angle,power);g.state=final;L208UI.anim=anim;L208UI.st=start;L208UI.acc=0;L208UI.aiAt=0;l208Settle(g);save();return true}
+function l208Escape(s){return esc(String(s??""))}
+function l208ApplyNet(n,animate=true){const u=L208UI,prev=u.net;
+ u.net=n;if(n.phase!=="playing"&&n.phase!=="finished"){if(n.phase!=="waiting")u.st=null;return}
+ if(!n.state)return;
+ if(u.anim&&u.anim.start.seq+1===n.state.seq){u.anim.final=n.state;return}
+ if(prev?.id===n.id&&u.st?.seq===n.state.seq)return;
+ if(animate&&prev?.id===n.id&&n.last&&u.st&&n.state.seq===u.st.seq+1&&n.last.prev?.seq===u.st.seq){u.anim=l208Begin(n.last.prev,n.last.angle,n.last.power);u.anim.final=n.state;u.acc=0}else{u.st=n.state;u.anim=null}
+}
+async function l208Rpc(op,args={}){const u=L208UI;if(u.busy){if(u.op==="status"&&op!=="status")u.deferred={op,args,el:u.el,mode:u.mode};return}if(!l208Uid()){u.err="Entre na conta pelo Sistema para disputar online.";l208Hud(true);return}
+ const uid=l208Uid(),el=u.el,mode=u.mode;u.busy=true;u.op=op;let start=performance.now();
+ try{const s=await l43Tok();if(!s||s.uid!==uid)throw new Error("Sessão expirada.");const n=await l43Fetch("/rest/v1/rpc/pool208_command",{m:"POST",tok:s.at,timeoutMs:8000,b:{p_op:op,...args}});if(l208Uid()!==uid||u.owner!==uid||u.el!==el||u.mode!==mode)return;
+  if(!n||!n.phase)throw new Error("Resposta indisponível.");u.err="";u.rtt=Math.round(performance.now()-start);
+  if(op==="rank"){u.rank=n.rows||[];u.rankAt=Date.now()}else l208ApplyNet(n,true)
+ }catch(e){if(l208Uid()===uid&&u.el===el&&u.mode===mode)u.err=l43SafeErr(e)||"Falha de conexão. Aguarde a reconexão."}finally{u.busy=false;u.op=null;u.shotPending=false;u.next=Date.now()+950;const d=u.deferred;u.deferred=null;const q=u.queued;u.queued=null;if(d&&u.el===d.el&&u.mode===d.mode)void l208Rpc(d.op,d.args);else if(q&&u.el===el&&u.mode==="online"&&u.net?.id===q.id&&u.net?.state?.seq===q.seq)l208OnlineShot(q.angle,q.power);else if(u.el&&u.mode==="rank"&&mode!=="rank")void l208Rpc("rank");l208Hud(true)}}
+function l208OnlineShot(angle,power){const u=L208UI,n=u.net;if(u.anim||!n||n.phase!=="playing"||n.state.turn!==n.side||!u.st||u.st.seq!==n.state.seq)return;if(u.busy){if(u.op==="status")u.queued={id:n.id,seq:n.state.seq,angle,power};return}u.shotPending=true;
+ // Simulação começa no navegador; a posição oficial chega do servidor. Não reenvia tacadas após timeout.
+ u.anim=l208Begin(u.st,angle,power);u.anim.pending=true;u.acc=0;l208Rpc("shot",{p_match:n.id,p_seq:n.state.seq,p_angle:angle,p_power:power})}
+function l208CanShot(){const u=L208UI;if(!u.st||u.anim||u.hold||u.st.winner!==null)return false;if(u.mode==="solo")return !!l208Solo()?.on&&u.st.turn===0;
+ return !!(u.mode==="online"&&(!u.busy||u.op==="status")&&!u.queued&&u.net?.phase==="playing"&&u.net.state.seq===u.st.seq&&u.st.turn===u.net.side)}
+function l208Press(e){const u=L208UI;if(!l208CanShot())return false;u.hold=performance.now();u.power=.05;if(e?.pointerId!=null){try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}}return true}
+function l208Release(cancel=false){const u=L208UI;if(u.hold===null)return;const p=Math.max(.08,Math.min(1,(performance.now()-u.hold)/1300));u.hold=null;u.power=0;u.drawKey="";if(cancel||!l208CanShot())return;if(u.mode==="solo")l208SoloShot(u.angle,p);else l208OnlineShot(u.angle,p)}
+function l208Mode(mode){const u=L208UI;if(u.anim||u.hold!==null||u.queued||(u.busy&&u.op!=="status"))return;u.mode=mode;u.err="";u.st=mode==="solo"?(l208Solo()?.state||l208Rack()):mode==="online"?u.net?.state||null:null;u.angle=0;u.aiAt=0;u.next=0;if(mode==="online"&&l208Uid())void l208Rpc("status");if(mode==="rank"&&l208Uid())void l208Rpc("rank");l208Hud(true)}
+function l208Hud(force=false){const u=L208UI,el=u.el;if(!el)return;const solo=l208Solo(),n=u.net;let label="",detail="",actions="";
+ if(u.mode==="solo"){label=solo?.on?(u.st?.turn===0?"Sua vez":"Banca joga"):solo?.res==="win"?"Você venceu!":solo?.res==="lose"?"Partida finalizada":"Treino contra a banca";detail=solo?.on?("Aposta "+M(solo.bet)):("Vitória paga 1,9× · aposta "+M(l15Bet()));if(!solo?.on&&!u.anim)actions='<button data-p208="new">Nova partida</button>';else if(!u.anim)actions='<button data-p208="quit">Desistir</button>'}
+ else if(u.mode==="online"){label=!l208Uid()?"Entre na sua conta":n?.phase==="waiting"?"Procurando adversário…":n?.phase==="playing"?(u.st?.turn===n.side?"Sua vez":"Vez do adversário"):n?.phase==="finished"?(n.state.winner===n.side?"Você venceu!":"Adversário venceu"):n?.phase==="abandoned"?"Partida abandonada":"Campeonato online";detail=n?.names?l208Escape(n.names.join(" × "))+" · "+(u.rtt||0)+" ms":"9 bolas · Liga semanal gratuita";
+  if(!n||!["waiting","playing"].includes(n.phase))actions='<label>Código de sala (opcional)<input data-p208-room maxlength="24" placeholder="AMIGOS"></label><button data-p208="join">Buscar partida</button>';
+  else actions='<button data-p208="leave">'+(n.phase==="waiting"?"Cancelar busca":"Abandonar partida")+'</button>'}
+ else {label="Classificação semanal";detail="3 pontos por vitória · uma partida pontuada por dupla/dia · sem prêmio em dinheiro.";actions='<button data-p208="rank">Atualizar</button>'}
+ if(u.anim)label="Bolas em movimento";const low=u.st?l208Low(u.st):1;
+ const key=[u.mode,label,detail,actions,u.err,u.rankAt,low,u.st?.seq,u.busy].join("|");if(!force&&key===u.key)return;u.key=key;
+ el.querySelector("[data-p208-title]").textContent=label;el.querySelector("[data-p208-detail]").innerHTML=detail;el.querySelector("[data-p208-target]").textContent="Bola alvo: "+low;el.querySelector("[data-p208-result]").textContent=u.st?.msg||"";
+ const a=el.querySelector("[data-p208-actions]");if(a.dataset.html!==actions){a.innerHTML=actions;a.dataset.html=actions}el.querySelector("[data-p208-error]").textContent=u.err;
+ for(const b of el.querySelectorAll("[data-p208-tab]"))b.classList.toggle("active",b.dataset.p208Tab===u.mode);
+ el.querySelector(".p208-stage").hidden=u.mode==="rank";const rank=el.querySelector(".p208-rank");rank.hidden=u.mode!=="rank";if(!rank.hidden){const rows=u.rank||[];rank.innerHTML=rows.length?'<table><thead><tr><th>Pos.</th><th>Jogador</th><th>Vitórias</th><th>Pts</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+l208Escape(r.nick)+'</td><td>'+Number(r.wins||0)+'</td><td>'+Number(r.points||0)+'</td></tr>').join("")+'</tbody></table>':'<p>Nenhuma partida pontuada nesta semana.</p>'}
+}
+function l208MakeTable(){const cv=document.createElement("canvas");cv.width=1120;cv.height=620;const c=cv.getContext("2d");c.clearRect(0,0,1120,620);
+ const frame=c.createLinearGradient(0,0,1120,620);frame.addColorStop(0,"#8b5c32");frame.addColorStop(.32,"#2e1b14");frame.addColorStop(.75,"#5c3524");frame.addColorStop(1,"#201515");c.fillStyle="#080c12";c.beginPath();c.roundRect(12,16,1096,596,34);c.fill();c.fillStyle=frame;c.beginPath();c.roundRect(20,18,1080,580,30);c.fill();
+ c.strokeStyle="#bca682";c.lineWidth=2;c.beginPath();c.roundRect(28,26,1064,564,23);c.stroke();
+ c.save();c.translate(60,60);const f=c.createLinearGradient(0,0,1000,500);f.addColorStop(0,"#14594b");f.addColorStop(.5,"#17725b");f.addColorStop(1,"#0d443a");c.fillStyle=f;c.fillRect(-5,-5,1010,510);
+ c.fillStyle="#ffffff07";for(let i=0;i<500;i+=4)c.fillRect(0,i,1000,1);c.strokeStyle="#0b3c32";c.lineWidth=16;c.strokeRect(-9,-9,1018,518);c.strokeStyle="#4e9877";c.lineWidth=3;c.strokeRect(-1,-1,1002,502);
+ c.strokeStyle="#d7e9cd40";c.lineWidth=1;c.setLineDash([8,10]);c.beginPath();c.moveTo(250,0);c.lineTo(250,500);c.stroke();c.setLineDash([]);c.fillStyle="#dce7da88";for(const x of [250,700]){c.beginPath();c.arc(x,250,2.6,0,7);c.fill()}
+ for(const [x,y] of L208P.holes){c.fillStyle="#10171b";c.beginPath();c.arc(x,y,26,0,Math.PI*2);c.fill();const p=c.createRadialGradient(x-5,y-6,3,x,y,24);p.addColorStop(0,"#020405");p.addColorStop(1,"#263135");c.fillStyle=p;c.beginPath();c.arc(x,y,21,0,7);c.fill()}
+ c.fillStyle="#e6ddd0";for(let i=1;i<8;i++){if(i===4)continue;for(const y of [-31,531]){c.beginPath();c.moveTo(i*125,y-4);c.lineTo(i*125+5,y);c.lineTo(i*125,y+4);c.lineTo(i*125-5,y);c.closePath();c.fill()}}for(let i=1;i<4;i++)for(const x of [-31,1031]){c.beginPath();c.arc(x,i*125,3,0,7);c.fill()}c.restore();return cv
+}
+let L208TableCache=null;
+function l208Ball(c,b){const [id,x,y,on]=b;if(!on)return;const r=L208P.r;c.fillStyle="#0007";c.beginPath();c.ellipse(x+3,y+4,r,r*.8,0,0,7);c.fill();let f=c.createRadialGradient(x-4,y-5,1,x,y,r);f.addColorStop(0,id===0?"#fff":id===9?"#fff8d2":L208P.colors[id]);f.addColorStop(.52,L208P.colors[id]);f.addColorStop(1,id===0?"#b9c6c8":"#12181c");c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill();if(id){c.fillStyle="#f7f5e8";c.beginPath();c.arc(x+1,y,5.9,0,7);c.fill();c.font="bold 8px system-ui";c.fillStyle="#14171b";c.textAlign="center";c.textBaseline="middle";c.fillText(id,x+1,y+.5)}c.fillStyle="#ffffff80";c.beginPath();c.ellipse(x-4,y-5,3.7,2,Math.PI/4,0,7);c.fill()}
+function l208Guide(c,st,a,p){if(!st||!st.balls[0][3])return;const b=st.balls[0],x=b[1],y=b[2],dx=Math.cos(a),dy=Math.sin(a);let len=300,hit=null;
+ for(const q of st.balls){if(!q[3]||!q[0])continue;const ox=q[1]-x,oy=q[2]-y,t=ox*dx+oy*dy,d2=ox*ox+oy*oy-t*t;if(t>0&&d2<23*23){const ql=t-Math.sqrt(23*23-d2);if(ql>=0&&ql<len){len=ql;hit=q}}}
+ // rails clipped below
+ if(dx>0)len=Math.min(len,(988.5-x)/dx);else if(dx<0)len=Math.min(len,(11.5-x)/dx);if(dy>0)len=Math.min(len,(488.5-y)/dy);else if(dy<0)len=Math.min(len,(11.5-y)/dy);
+ c.strokeStyle="#fff9";c.lineWidth=1.8;c.setLineDash([7,7]);c.beginPath();c.moveTo(x,y);c.lineTo(x+dx*len,y+dy*len);c.stroke();c.setLineDash([]);c.beginPath();c.arc(x+dx*len,y+dy*len,11.5,0,7);c.stroke();if(hit&&Math.hypot(hit[1]-x-dx*len,hit[2]-y-dy*len)<25){const ax=hit[1]-x-dx*len,ay=hit[2]-y-dy*len,d=Math.hypot(ax,ay)||1;c.strokeStyle="#f1d494cc";c.beginPath();c.moveTo(hit[1],hit[2]);c.lineTo(hit[1]+ax/d*80,hit[2]+ay/d*80);c.stroke()}
+ c.save();c.translate(x,y);c.rotate(a);const pull=18+p*48;const gr=c.createLinearGradient(-210,0,-pull,0);gr.addColorStop(0,"#38221a");gr.addColorStop(.38,"#ad6b3c");gr.addColorStop(.43,"#f3d7a2");gr.addColorStop(1,"#dbbf8a");c.strokeStyle="#131b1a88";c.lineWidth=9;c.beginPath();c.moveTo(-pull-195,5);c.lineTo(-pull,5);c.stroke();c.strokeStyle=gr;c.lineWidth=6;c.beginPath();c.moveTo(-pull-195,0);c.lineTo(-pull,0);c.stroke();c.fillStyle="#82bcd2";c.fillRect(-pull-4,-3,5,6);c.restore()
+}
+function l208Draw(){const u=L208UI,cv=u.el?.querySelector("canvas");if(!cv||u.mode==="rank")return;const c=cv.getContext("2d");if(!L208TableCache)L208TableCache=l208MakeTable();c.drawImage(L208TableCache,0,0);c.save();c.translate(60,60);c.beginPath();c.rect(-27,-27,1054,554);c.clip();const st=u.anim?{balls:u.anim.balls}:u.st||l208Rack();if(!u.anim&&(l208CanShot()||u.hold!==null))l208Guide(c,st,u.angle,u.power);for(const b of st.balls)l208Ball(c,b);c.restore();u.el.querySelector("[data-p208-power]").style.width=Math.round(100*u.power)+"%";u.el.querySelector("[data-p208-shoot]").disabled=!(l208CanShot()||u.hold!==null)}
+function l208Frame(now){const u=L208UI;if(!u.el)return;u.raf=requestAnimationFrame(l208Frame);const dt=Math.min(.10,Math.max(0,(now-u.last)/1000));u.last=now;
+ if(u.owner!==l208Uid()){u.owner=l208Uid();u.queued=null;u.deferred=null;u.net=null;u.st=u.mode==="solo"?(l208Solo()?.state||l208Rack()):null;u.anim=null;u.hold=null;u.rank=null;u.next=0;u.err="";l208Hud(true)}
+ if(u.hold!==null)u.power=Math.max(.05,Math.min(1,(now-u.hold)/1300));
+ if(u.anim){u.acc+=dt;let steps=0;while(!u.anim.done&&u.acc>=L208P.step&&steps++<12){u.acc-=L208P.step;l208Physics(u.anim)}
+  if(u.anim.done){const g=u.anim;if(g.pending&&!g.final&&u.busy){}else{u.st=g.final||(u.mode==="solo"?l208Solo()?.state:g.pending?u.net?.state:g.result)||g.result;u.anim=null;u.drawKey="";u.aiAt=now+650;l208Hud(true)}}}
+ if(u.mode==="solo"&&!u.anim&&l208Solo()?.on&&u.st?.turn===1){if(!u.aiAt)u.aiAt=now+750;if(now>=u.aiAt){const a=l208Ai(u.st);l208SoloShot(a.angle,a.power,true)}}
+ if(u.mode==="online"&&l208Uid()&&!u.busy&&!u.queued&&u.hold===null&&Date.now()>=u.next&&!document.hidden){u.next=Date.now()+1300;void l208Rpc("status")}
+ const dk=[u.mode,u.st?.seq,u.st?.winner,u.angle,u.net?.id,u.net?.phase,l208CanShot(),u.st?.turn].join("|");if(u.anim||u.hold!==null||dk!==u.drawKey){l208Draw();u.drawKey=dk}if(!u.lastHud||now-u.lastHud>180){l208Hud();u.lastHud=now}
+}
+function l208Close(){const u=L208UI;if(!u.el)return;cancelAnimationFrame(u.raf);u.hold=null;u.queued=null;u.deferred=null;u.anim=null;u.el.remove();u.el=null;if(u.map&&!L141.on){u.map=false;L159.back=true;l141Open()}u.map=false}
+function l208Open(fromMap=false){const u=L208UI;if(u.el)return;u.map=fromMap;u.owner=l208Uid();u.queued=null;u.deferred=null;u.net=null;u.rank=null;u.err="";u.mode="solo";u.st=l208Solo()?.state||l208Rack();u.anim=null;u.angle=0;u.aiAt=0;u.hold=null;u.power=0;u.key="";u.drawKey="";u.lastHud=0;
+ const el=document.createElement("div");el.className="p208";el.setAttribute("role","dialog");el.setAttribute("aria-label","Sinuca Clube Deluxe");
+ el.innerHTML='<div class="p208-wrap"><header><div><small>CLUBE DELUXE · SINUCA</small><h2>Mesa de 9 bolas</h2></div><button type="button" data-p208="close" aria-label="Fechar sinuca">✕</button></header><nav><button data-p208-tab="solo">Solo</button><button data-p208-tab="online">Campeonato online</button><button data-p208-tab="rank">Classificação</button></nav><div class="p208-score"><div><b data-p208-title></b><small data-p208-detail></small></div><b data-p208-target></b></div><div class="p208-stage"><canvas width="1120" height="620" aria-label="Mesa de sinuca. Clique ou toque para mirar."></canvas><div class="p208-controls"><div class="p208-force"><label>Força da tacada</label><div><i data-p208-power></i></div><small>Ajuste a mira na mesa. Segure e solte para tacar.</small></div><button data-p208-shoot type="button">SEGURE PARA TACAR</button></div></div><div class="p208-rank" hidden></div><p class="p208-result" data-p208-result></p><div class="p208-actions" data-p208-actions></div><p class="p208-error" role="status" data-p208-error></p><details><summary>Regras de 9 bolas · modo simplificado</summary>Acerte primeiro a menor bola ainda na mesa. Encaçapou legalmente? Continue. A bola 9 legalmente encaçapada vence, mesmo em combinação. Falta ou bola branca encaçapada passa a vez; branca volta ao ponto livre. Sem efeito, salto ou bola na mão livre.</details></div>';
+ document.body.appendChild(el);u.el=el;const cv=el.querySelector("canvas"),shot=el.querySelector("[data-p208-shoot]");
+ const aim=e=>{if(!l208CanShot()||!u.st)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*1120/r.width-60,y=(e.clientY-r.top)*620/r.height-60,b=u.st.balls[0];if(Math.hypot(x-b[1],y-b[2])>5)u.angle=Math.atan2(y-b[2],x-b[1])};
+ cv.addEventListener("pointerdown",aim);cv.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)aim(e)});shot.addEventListener("pointerdown",e=>{e.preventDefault();l208Press(e)});shot.addEventListener("pointerup",e=>{e.preventDefault();l208Release()});shot.addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();if(!e.repeat)l208Press()}});shot.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();l208Release()}});shot.addEventListener("pointercancel",()=>l208Release(true));shot.addEventListener("lostpointercapture",()=>l208Release(true));
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-p208],[data-p208-tab]");if(!b)return;e.stopPropagation();const k=b.dataset.p208;if(b.dataset.p208Tab)return l208Mode(b.dataset.p208Tab);
+  if(k==="close")return l208Close();if(k==="new")return l208New();if(k==="quit"&&confirm("Desistir e perder a aposta desta partida?")){const g=l208Solo();if(g?.on&&!u.anim){g.on=false;g.res="lose";try{l22CampRes("sin","lose",0)}catch(_){}save();l208Hud(true)}}
+  if(k==="rank")void l208Rpc("rank");if(k==="join"){const room=(el.querySelector("[data-p208-room]")?.value||"").trim().toUpperCase();if(!/^[A-Z0-9-]{0,24}$/.test(room)){u.err="Código inválido.";return l208Hud(true)}void l208Rpc("join",{p_room:room})}if(k==="leave"&&confirm("Sair da partida ou da fila?"))void l208Rpc("leave",{p_match:u.net?.id||null})});
+ u.last=performance.now();u.raf=requestAnimationFrame(l208Frame);l208Hud(true)
+}
+document.addEventListener("keydown",e=>{if(!L208UI.el)return;if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)l208Press()}else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();l208Close()}},true);
+document.addEventListener("keyup",e=>{if(L208UI.el&&e.code==="Space"&&L208UI.hold!==null){e.preventDefault();e.stopImmediatePropagation();l208Release()}},true);
+window.addEventListener("blur",()=>l208Release(true));
+A.l208PoolOpen=()=>l208Open(false);
+try{L85_TB.sin=["🎱","Sinuca","Mesa de 9 bolas · solo e campeonato online"]}catch(e){}
+{const legacy=sinView;sinView=function(){if(sinG()?.on)return legacy.apply(this,arguments);return '<div class="card l15-game"><h2>🎱 Clube Deluxe · Sinuca</h2><p>Mesa de 9 bolas com física, mira e força da tacada. Solo e campeonato entre jogadores reais.</p>'+B("🎱 Abrir mesa de sinuca","l208PoolOpen","","y")+'</div>'}}

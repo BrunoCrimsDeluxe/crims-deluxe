@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/cidadaos200.js','utf8');
-assert(html.includes(src.trim()));assert(html.includes('<title>Crims Deluxe 3 · v207</title>'));
+assert(html.includes(src.trim()));assert(html.includes('<title>Crims Deluxe 3 · v208</title>'));
 const M=Object.create(Math);let random=.99;M.random=()=>random;
 let uid='alpha',p={ronda:true,patente:50,presos:0},state={car:{x:1200,y:550,policial:true},drv:false},hits=0;
 const n={x:480,y:550,hz:true,dir:1,ai:{i:1,nm:'Cidadão Teste',cr:.8,me:.8,lei:.2,fu:0,st:'andar',ctl:0}},other={x:490,y:550,hz:true,dir:1,ai:{i:2,nm:'Honesto',cr:.2,me:.2,lei:.8,fu:0,st:'andar',ctl:0}};
