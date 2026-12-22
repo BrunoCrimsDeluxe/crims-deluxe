@@ -22,3 +22,5 @@ Migration `20261222_208_sinuca.sql` introduz somente objetos novos. Base anterio
 
 ### Ajuste visual de publicação
 A inspeção do site identificou uma regra anterior body.pc canvas que fixava a altura em 220px; a proporção da mesa foi restaurada com altura responsiva prioritária, área de jogo adaptada à altura da tela e rótulo atualizado de Bola 8 para 9 bolas.
+
+Solicitação adicional: a mesa abre em modo imersivo, em toda a área do navegador, com solicitação de fullscreen nativo quando autorizada pelo navegador e botão para alternar; fallback de viewport integral. Canvas dimensionado pela altura e largura disponíveis preservando a proporção original, controles fora da área de jogo.
