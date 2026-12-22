@@ -3,7 +3,7 @@ const html=fs.readFileSync(__dirname+'/../index.html','utf8');
 let count=0;
 for(const file of ['index.html','lista.html'])for(const m of fs.readFileSync(__dirname+'/../'+file,'utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)){if(m[1].trim()){new vm.Script(m[1],{filename:file});count++}}
 for(const f of fs.readdirSync(__dirname+'/../dev').filter(x=>x.endsWith('.js'))){new vm.Script(fs.readFileSync(__dirname+'/../dev/'+f,'utf8'),{filename:f});count++}
-assert(html.includes('v207</title>'));assert(html.includes('L81_LOG.unshift(["Lote 207"'));console.log('PASS: '+count+' scripts HTML/JS valid syntax (index, lista, dev)');
+assert(html.includes('v208</title>'));assert(html.includes('L81_LOG.unshift(["Lote 207"'));console.log('PASS: '+count+' scripts HTML/JS valid syntax (index, lista, dev)');
 const take=(a,b)=>{let i=html.indexOf(a);assert(i>=0,a);let j=html.indexOf(b,i);assert(j>i,b);return html.slice(i,j)};
 let calls=[],sess=null,meta={},handler=()=>Promise.resolve({ok:true,status:200,text:async()=>'[]'}),saved=0,release;
 const ctx={AbortController,setTimeout,clearTimeout,Date,console,fetch:(...a)=>{calls.push(a);return handler(...a)},L43_KEY:'mock',L43_URL:'https://mock.invalid',L43_SK:'s',L43_MK:'m',L43:{busy:0,last:'',paused:0},l43Sess:()=>sess,l43Set:(k,v)=>{if(k==='s')sess=v;else meta=v},l43Meta:()=>meta,l43Err:(_,n)=>'HTTP '+n,L43_VER:'v207',CD3_SLOT:1,l43Json:()=>JSON.stringify({day:2,lv:1,money:20}),l43Strip:s=>s,l43Remote:async()=>null,l37Apply:()=>saved++,fix:x=>x,l37Sane:x=>x,l43Ask(){},L148:{},L141:{on:true,pl:{x:1,y:2}},l148Me:()=>sess,l148Data:()=>({dir:'d'})};
