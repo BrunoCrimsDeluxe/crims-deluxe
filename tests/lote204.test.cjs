@@ -1,0 +1,46 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/basquete204.js','utf8').trim();
+assert(html.includes(src));assert(html.includes('<title>Crims Deluxe 3 · v204</title>'));
+for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi))if(m[1].trim())new vm.Script(m[1]);
+const begin=html.indexOf('/* ===== Lote 190 · CIDADE'),end=html.indexOf('/* ===== Lote 189 · Hero Combat',begin),scope=html.slice(begin,end);
+assert(scope.includes(src),'arcade must be inside original private lexical scope');
+function el(){const m=new Map();return {style:{},dataset:{},hidden:false,disabled:false,remove(){},setAttribute(){},addEventListener(){},querySelector(k){if(!m.has(k))m.set(k,el());return m.get(k)}}}
+const warnings=[],c={console:{log(){},error(...x){warnings.push(x)},warn(...x){warnings.push(x)}},document:{title:'Crims Deluxe 3 · v204',head:{appendChild(){}},body:{appendChild(){}},createElement:el,addEventListener(){},querySelector(){return null}},window:null,l141O:i=>i*1650+450,L141_B:1200,L141_ST:1650,L141_RW:450,L141_NX:5,L141_NY:5,L141_WX:8700,L141_WY:8700,L81_LOG:[],S:{money:10000},A:{},VW:{sys(){return 'versão 204'}},NAV:[],HOME_GROUPS:[],HOME_PARENT:{},Math,Date,setInterval(){},setTimeout(){},toast(){},l43Sess:()=>({uid:'tester'}),l43Tok:async()=>({uid:'tester',at:'test'}),l43Fetch:async()=>({phase:'waiting'}),esc:String};
+c.window=c;vm.createContext(c);
+const anchor='try{window.l190BbClose=l190BbClose;window.l190BbPauseToggle=';
+assert(scope.includes(anchor));
+const harness=`window.test204={start(){
+ const roster=Array.from({length:6},(_,i)=>({n:"Teste "+i,pos:"PG",ovr:70,stam:100,idx:i}));
+ const home=l190BbSpots(0).map((s,i)=>l190BbMkPlayer(0,i,roster[i],s.x,s.y)),away=l190BbSpots(1).map((s,i)=>l190BbMkPlayer(1,i,roster[i],s.x,s.y));
+ const g={live:1,phase:"live",t:0,q:1,ot:0,clock:50,shot:24,score:[0,0],teamF:[0,0],poss:1,owner:away[0],ctrl:0,ctrlAway:0,charge:0,charging:0,flash:"",flashT:0,shake:0,ball:{x:away[0].x,y:away[0].y,z:28,mode:"held",last:1},home,away,benchH:roster.slice(4),benchA:roster.slice(4),keys:{},stick:{x:0,y:0,on:0},pow:70,aip:70,dead:0,online:{id:"match",side:0,names:["Azul","Vermelho"],charge:{charging:0,charge:0,chargeDir:1},actions:[],actionSeq:0,lastAction:0,input:{keys:{l:1},actions:[]},ready:true,netAt:Date.now(),received:Date.now(),peerAge:0}};
+ L190_BB.g=g;return g},remote:l204BbRemoteStep,sim:l190BbSim,ai:l190BbAi,pack:l204BbPack,frame:l204BbFrame,call:l204BbCall,finish:l190BbEnd,net:L204_BB,render:l190BbChampView};\n`;
+vm.runInContext(scope.replace(anchor,harness+anchor),c);
+assert(!warnings.some(a=>String(a[0]).includes('Lote 204 basquete')),JSON.stringify(warnings));assert(c.test204);
+let g=c.test204.start(),p=g.away[0],x=p.x;
+c.test204.remote(g,.05);assert(p.x<x,'visitor moves real away player');
+const px=p.x,py=p.y;c.test204.ai(g,.05);assert.equal(p.x,px);assert.equal(p.y,py,'AI cannot override remote-controlled player');
+g.online.input={keys:{},actions:[[1,'pass']]};c.test204.remote(g,.05);assert.equal(g.ball.mode,'pass');assert.equal(g.online.lastAction,1);c.test204.remote(g,.05);assert.equal(g.online.lastAction,1);
+g.owner=p;g.phase='live';g.ball.mode='held';g.online.input.actions=[[2,'down']];c.test204.remote(g,.05);assert(g.online.charge.charging);for(let i=0;i<11;i++)c.test204.remote(g,.05);g.online.input.actions=[[3,'up']];c.test204.remote(g,.05);assert.equal(g.ball.mode,'shot');assert.equal(g.ball.shot.team,1);assert(!g.online.charge.charging);
+g.score=[4,7];const frame=c.test204.pack(g);assert.equal(frame.home.length,4);assert.equal(frame.away.length,4);
+let guest=c.test204.start();guest.online.side=1;guest.online.actions=[[1,'pass'],[4,'sw']];assert(c.test204.frame(guest,JSON.parse(JSON.stringify(frame))));assert.equal(guest.score[1],7);assert.equal(guest.online.actions.length,1);assert.equal(guest.online.actions[0][0],4);
+c.test204.finish(guest);assert.equal(guest.phase,'end');assert.equal(c.S.money,10000,'host/guest arcade never pays the local prize');
+assert(c.test204.render().includes('4×4'));assert(!c.test204.render().includes('12 posses'));
+console.log('PASS: actual private 4x4 engine, remote movement, no AI overwrite, pass, charge/release, guest frame/ack, final score, no economic reward');
+const beginSync=html.indexOf('function l167Apply(){'),endSync=html.indexOf('/* antes do passo local',beginSync);
+const n=[{x:10,y:10,ai:{l203Selected:1}},{x:20,y:20,ai:{l200Hold:1}},{x:30,y:30,ai:{}}];
+const cars=[{x:-9999,y:-9999,l204ImpoundUntil:Date.now()+30000},{x:20,y:20,hz:true,l:0,dir:1},{x:30,y:30,hz:false}];
+const w={n:[[100,100,'d'],[200,200,'d'],[300,300,'d']],c:[[100,100],[200,200],[300,300]],z:[]};
+const net={L167:{},L149:{host:false},L141:{cars,npcs:n},L146:{},L162PZ:{l:[]},L167_F:{d:[1,1]},L195_BL:{run:{hz:true,l:0,dir:1}},l195Same:(a,b)=>a.hz===b.hz&&a.l===b.l&&a.dir===b.dir,l167Others:()=>true,l167Grab(){},l167Pair:()=>({a:w,b:w,k:1}),l167L:(a,b,k)=>a+(b-a)*k,Date,Math};
+vm.createContext(net);vm.runInContext(html.slice(beginSync,endSync)+'\nl167Apply()',net);
+assert.deepEqual(n.map(a=>a.x),[10,20,300]);assert.deepEqual(cars.map(a=>a.x),[-9999,20,300]);
+console.log('PASS: real online map interpolation cannot move selected/held NPCs, impounded or locally stopped vehicles');
+const M=Object.create(Math);M.random=()=>0;let now=100000;
+class Clock extends Date{static now(){return now}}
+const tc={console,document:{head:{appendChild(){}},body:{appendChild(){}},createElement:el,addEventListener(){}},Math:M,Date:Clock,setInterval(){},toast(){},log(){},save(){},S:{money:10000,hp:100,policia:{ronda:true,patente:50}},L141:{on:true,pl:{x:700,y:300,dir:"r"},cars:[],npcs:[],hookO(){}},L141_ST:1650,L141_RW:450,L141_NX:5,L141_NY:5,L141_WX:8700,L141_WY:8700,L146:{},L142:{},l141Night:()=>false,l162Sig:()=>({h:'g',v:'g'}),l144St:()=>({car:{x:700,y:400,policial:true},drv:false}),l141Step(){},l141Close(){},l149WorldStep(){},l167Apply(){},l141Hit:()=>false,l141Msg(){},l142Fx(){},l142Faint(){},L81_LOG:[]};
+vm.createContext(tc);const trafficStart=html.lastIndexOf('L141.carStep=function(dt)'),trafficEnd=html.indexOf('/* um semáforo',trafficStart);
+vm.runInContext(html.slice(trafficStart,trafficEnd)+fs.readFileSync(__dirname+'/../dev/blitz195.js','utf8'),tc);
+const t=s=>vm.runInContext(s,tc);
+t('L141.cars=[{hz:true,l:0,dir:1,p:400,v:160,x:400,y:315}];l195BlitzStart();for(let i=0;i<300;i++)L141.carStep(.04);L141.pl={x:715,y:335};l195BlitzUI=()=>{};globalThis.q=l195BlitzHead();q.kind="irregular";q.checked=true;l195BlitzAction(q,"apreender")');
+assert(t('q.car.off&&q.car.x===-9999&&q.car.l204ImpoundUntil===130000'));assert.equal(tc.S.money,11500);assert(t('L195_BL.run.queue.size===0'));
+now=129999;t('L141.carStep(.05)');assert(t('q.car.off&&q.car.x===-9999'));now=130001;t('L141.carStep(.05)');assert(t('!q.car.off&&!q.car.l204ImpoundUntil&&q.car.x>-100'));
+console.log('PASS: actual final traffic motor, successful impound disappears, 29.999s absent, returns after 30s and queue clears');

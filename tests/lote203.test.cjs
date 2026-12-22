@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/cidadaos200.js','utf8');
-assert(html.includes(src.trim()));assert(html.includes('<title>Crims Deluxe 3 · v203</title>'));
+assert(html.includes(src.trim()));assert(html.includes('<title>Crims Deluxe 3 · v204</title>'));
 const M=Object.create(Math);let random=.99;M.random=()=>random;
 let uid='alpha',p={ronda:true,patente:50,presos:0},state={car:{x:1200,y:550,policial:true},drv:false},hits=0;
 const n={x:480,y:550,hz:true,dir:1,ai:{i:1,nm:'Cidadão Teste',cr:.8,me:.8,lei:.2,fu:0,st:'andar',ctl:0}},other={x:490,y:550,hz:true,dir:1,ai:{i:2,nm:'Honesto',cr:.2,me:.2,lei:.8,fu:0,st:'andar',ctl:0}};
@@ -15,7 +15,7 @@ vm.createContext(ctx);vm.runInContext(src,ctx);const run=s=>vm.runInContext(s,ct
 run('l200Rebind();l200Rad(L141.npcs[0])');assert(n.ai.l203Selected&&n.ai.ctl);assert.equal(ctx.L195_BL.ui.style.visibility,'hidden');
 const menu=run('L200_C.menu');assert(menu.innerHTML.includes('data-cid="prender"'));assert(!/data-cid="prender" disabled/.test(menu.innerHTML));
 const action={dataset:{cid:'prender'},disabled:false};let stopped=false;
-menu.handlers.click({target:{closest:()=>action},preventDefault(){},stopImmediatePropagation(){stopped=true}});
+menu.handlers.click({target:{closest:()=>action},preventDefault(){},stopPropagation(){},stopImmediatePropagation(){stopped=true}});
 assert(stopped&&menu.removed);assert(!n.ai.l203Selected);assert.equal(ctx.L195_BL.ui.style.visibility,'');assert.equal(run('L200_C.case.phase'),'escort');assert.equal(run('L200_C.case.n'),n);
 assert.equal(p.bandidoNoCarro??false,false);assert(n.x>=0);
 console.log('PASS: real registered radial click starts arrest, releases modal, selects NPC, restores Blitz controls');
