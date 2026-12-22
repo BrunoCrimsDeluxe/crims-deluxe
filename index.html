@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v202</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v203</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30786,7 +30786,7 @@ function l183Buy(n){let on=false;try{on=l164MkOn()&&l164Night()&&!(l164MkS().rai
 /* ---------- passo ---------- */
 function l183Step(dt){if(!L141.on||!L183.on)return;const N=l183Minds(),P=L141.pl,now=Date.now();
  L183.cntT-=dt;if(L183.cntT<=0){L183.cntT=1;l183Count()}
- for(const n of N){const a=n.ai;if(a.l200Hold)continue;
+ for(const n of N){const a=n.ai;if(a.l200Hold||a.l203Selected)continue;
   /* conselho pendente */
   if(a.adv&&now>=a.adv.at&&!a.ctl&&n.cr!=null)a.adv.at+=1500;
   if(a.adv&&now>=a.adv.at){const v=a.adv;a.adv=null;n.l183think=0;
@@ -34217,7 +34217,7 @@ BASQUETE
   }
   function seguirUm(n, dt, slot){
     const pl = L141.pl;
-    if (!n || !n.recrutado || !pl || n.noCarro) return;
+    if (!n || !n.recrutado || !pl || n.noCarro || n.ai?.l203Selected || n.ai?.l200Hold) return;
     if (n.x < 0) { n.x = pl.x - 28; n.y = pl.y + 18; }
     const ox = ((slot % 5) - 2) * 30, oy = 48;
     const tx = pl.x + ox, ty = pl.y + oy;
@@ -34946,7 +34946,7 @@ function l195BlitzUI(){
 /* Lote 195 Basquete integrado no escopo original do Lote 190. */
 
 /* Lote 200 — Cidadãos, abordagem policial e reação à Blitz. */
-const L200_C={case:null,menu:null,warning:null,zone:null,alerted:new Set(),nextAlert:0,owner:null};
+const L200_C={case:null,menu:null,warning:null,zone:null,alerted:new Set(),nextAlert:0,owner:null,selection:null,status:null};
 const L200_ARREST=.55,L201_REWARD=5000,L201_FINE=2500;
 function l201Citizen(n){
  if(!n||!L141.npcs.includes(n))return false;
@@ -34963,7 +34963,24 @@ function l200Illegal(a){return Math.max(l200Clamp(a?.cr),l200Clamp(a?.me))}
 // Elegibilidade para RECOMPENSA, não para o botão de prisão.
 function l200Eligible(n){const a=n?.ai;return !!(a&&l200Clamp(a.cr)>=L200_ARREST&&l200Clamp(a.me)>=L200_ARREST)}
 function l200Car(){const st=l144St();return st?.car?.policial?st.car:null}
-function l200Officer(){const p=l195Pol();return !!(L141.on&&L141.pl&&p.ronda&&l200Car()&&!L146.ride)}
+function l200Officer(){const p=l195Pol();return !!(L141.on&&L141.pl&&p.ronda&&!L146.ride)}
+function l203Account(){return typeof l195Account==="function"?l195Account():"local"}
+// Restaura a viatura da ronda quando o save a perdeu; não substitui um veículo em movimento.
+function l203EnsureCruiser(){
+ const v=l200Car();if(v)return v;
+ const p=l195Pol(),st=l144St();if(!l200Officer()||st.drv)return null;
+ const d=L141_P.find(q=>q.k==="del"),saved=p.carroPolicial;
+ const candidates=[saved,...(d?[[78,46],[-78,46],[0,70],[110,20],[-110,20]].map(([x,y])=>({x:d.dx+x,y:d.dy+y})):[])];
+ const q=candidates.find(o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.y>=0&&!l141Hit(o.x,o.y,22));
+ if(!q)return null;
+ if(st.car&&!st.car.policial){if(p.carroGuardado&&p.carroGuardado.nm!==st.car.nm)return null;p.carroGuardado={...st.car,v:0}}
+ st.car={x:q.x,y:q.y,a:0,v:0,nm:"Viatura Policial",policial:true,col:"#f4f7fb"};st.drv=0;
+ p.carroPolicial={x:q.x,y:q.y,ativo:true};
+ l200Save("Viatura da ronda recuperada.");return st.car;
+}
+function l203Select(n){L200_C.selection={n,ctl:n.ai.ctl};n.ai.l203Selected=1;n.ai.ctl=1;n.mv=false}
+function l203Unselect(){const sel=L200_C.selection;L200_C.selection=null;if(!sel?.n?.ai)return;const a=sel.n.ai;delete a.l203Selected;if(!a.l200Hold)a.ctl=sel.ctl}
+
 function l200Dist(a,b){return a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity}
 function l200Near(n,limit=145){return !!(l201Citizen(n)&&l200Dist(n,L141.pl)<=limit)}
 function l200Save(msg){try{if(msg)log("👮 Cidadão: "+msg);save()}catch(e){console.error("Lote 200 save",e)}}
@@ -34978,7 +34995,7 @@ function l200Point(n){const a=n.ai,pl=L141.pl,base=l183Proj(n.x,n.y);const choic
 function l200Walk(n,point,dt,speed){
  if(!point)return false;const dx=point.x-n.x,dy=point.y-n.y,d=Math.hypot(dx,dy);if(d<4)return true;
  const step=Math.min(d,speed*Math.max(0,Math.min(.06,dt))),vx=dx/d*step,vy=dy/d*step;
- if(!l141Hit(n.x+vx,n.y+vy,12)){n.x+=vx;n.y+=vy}else{let moved=false;if(!l141Hit(n.x+vx,n.y,12)&&Math.abs(vx)>.01){n.x+=vx;moved=true}if(!l141Hit(n.x,n.y+vy,12)&&Math.abs(vy)>.01){n.y+=vy;moved=true}if(!moved)return true}
+ if(!l141Hit(n.x+vx,n.y+vy,12)){n.x+=vx;n.y+=vy}else{let moved=false;if(!l141Hit(n.x+vx,n.y,12)&&Math.abs(vx)>.01){n.x+=vx;moved=true}if(!l141Hit(n.x,n.y+vy,12)&&Math.abs(vy)>.01){n.y+=vy;moved=true}if(!moved)return false}
  n.hz=Math.abs(dx)>=Math.abs(dy);n.dir=(n.hz?dx:dy)>=0?1:-1;n.t=(n.t||0)+dt*3;n.mv=true;
  const x=n.x%L141_ST,y=n.y%L141_ST,sw=l183SW();n.cr=(n.hz&&x>sw&&x<L141_RW-sw&&y<L141_RW)||(!n.hz&&y>sw&&y<L141_RW-sw&&x<L141_RW)?1:null;return l200Dist(n,point)<5;
 }
@@ -34997,33 +35014,37 @@ function l200Restore(n,spot){
 function l200Cancel(reason,silent=false){
  const c=L200_C.case;if(!c)return;L200_C.case=null;
  if(c.phase!=="custody")l200Restore(c.n,c.last);
+ l203Status();
  if(!silent&&reason)l200Notice(reason);
 }
 function l200Hold(n,st){const a=n.ai;l183Take(n);a.l200Hold=1;a.ctl=1;a.st=st;a.path=null;a.then=null;a.wait=0;a.adv=null;n.l183think=0;n.stop=0;n.cr=null}
 function l200PutInCar(c){
- const p=l195Pol(),v=l200Car();if(!v||p.bandidoNoCarro)return l200Cancel("Viatura indisponível ou já ocupada.");
+ const p=l195Pol(),v=l200Car();if(!v){l200Notice("Viatura indisponível. O Cidadão continua sob escolta.");return false}
+ if(p.bandidoNoCarro){l200Notice("A viatura está ocupada. O Cidadão continua sob escolta.");return false}
  const n=c.n;l200Hold(n,"custodia");c.phase="custody";c.last={x:v.x,y:v.y};n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;
  p.cidadaoDetido={i:n.ai.i,nm:n.ai.nm,justa:c.justa,penalty:c.penalty||0};p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;p.bandidoT=180;
- l200Notice("🚔 Cidadão na viatura. "+(c.justa?"Entrega: +R$ 5.000.":"Prisão indevida: −R$ "+(c.penalty||0)+".")+" Leve-o à Delegacia.");l200Save("Cidadão detido: "+n.ai.nm);
+ l200Notice("🚔 Cidadão na viatura. "+(c.justa?"Entrega: +R$ 5.000.":"Prisão indevida: −R$ "+(c.penalty||0)+".")+" Leve-o à Delegacia.");l200Save("Cidadão detido: "+n.ai.nm);l203Status();return true;
 }
 function l200Capture(c){
- if(!c||c!==L200_C.case)return;const n=c.n,v=l200Car();if(!v)return l200Cancel("A viatura não está disponível.");
- c.phase="escort";c.elapsed=0;c.last={x:n.x,y:n.y};l200Hold(n,"detido");
+ if(!c||c!==L200_C.case)return;const n=c.n,v=l200Car();
+ c.phase="escort";c.elapsed=0;c.last={x:n.x,y:n.y};c.trail=[];c.route=[];c.replan=0;c.stuck=0;c.lastPlayer={x:L141.pl.x,y:L141.pl.y};l200Hold(n,"detido");
  // A prisão indevida é penalizada no momento da captura, mesmo se abandonar a escolta.
  if(!c.justa&&!c.penalized){c.penalized=true;const balance=Math.max(0,Number(S.money)||0);c.penalty=Math.min(balance,L201_FINE);S.money=balance-c.penalty;const p=l195Pol();p.patente=Math.max(0,p.patente-3);l200Notice("⚠ Prisão indevida: −R$ "+c.penalty);l200Save("Prisão indevida: -"+c.penalty)}
  l183Say(n,"Estou rendido.",3);
- if(l200Dist(v,n)<=220)l200PutInCar(c);else l200Notice("Cidadão rendido! Conduza-o a pé até sua viatura.");
+ if(v&&l200Dist(v,n)<=130&&l200Dist(L141.pl,v)<=160)l200PutInCar(c);else l200Notice("Cidadão rendido! Ele seguirá você até a viatura.");l203Status();
 }
 function l200Start(n){
- if(!l200Officer()||l144St().drv||!l200Near(n))return l200Notice("Em ronda, saia da viatura e aproxime-se do Cidadão.");
+ l200Rebind();
+ if(!l200Officer()||l144St().drv||!l200Near(n,185))return l200Notice("Em ronda, saia da viatura e aproxime-se do Cidadão.");
+ if(!l200Car()&&!l203EnsureCruiser())return l200Notice("Viatura indisponível. Volte à Delegacia para recuperar a viatura da ronda.");
  if(n.ai.l200Hold||n.ai.st==="ferido")return l200Notice("Este Cidadão não está disponível agora.");
  const p=l195Pol();if(L200_C.case||p.bandidoNoCarro)return l200Notice("Conclua a abordagem ou entregue o detido atual.");
  // Avalia os medidores no momento da abordagem e congela o resultado.
  const justa=l200Eligible(n);l201DetachRecruit(n,p);
  const flee=Math.max(.16,Math.min(.78,.24+l200Illegal(n.ai)*.43-(p.patente||0)*.002));
- const c={n,justa,penalized:false,penalty:0,phase:"chase",elapsed:0,last:{x:n.x,y:n.y},point:null,choose:0,speed:175+60*l200Illegal(n.ai)};L200_C.case=c;l200Hold(n,"fugindo");
+ const c={n,justa,penalized:false,penalty:0,phase:"chase",elapsed:0,last:{x:n.x,y:n.y},point:null,choose:0,speed:175+60*l200Illegal(n.ai)};L200_C.owner=l203Account();L200_C.case=c;l200Hold(n,"fugindo");
  if(Math.random()<flee){l183Say(n,"Não vou ser preso!",2.5);l200Notice("🏃 O Cidadão está fugindo! Corra atrás e aproxime-se.")}
- else l200Capture(c);
+ else l200Capture(c);l203Status();return true;
 }
 function l200Delivery(){
  const p=l195Pol(),v=l200Car(),st=l144St(),del=L141_P.find(x=>x.k==="del");if(!p.ronda||!p.bandidoNoCarro||!p.marcacao||!v||!st.drv||!del||l200Dist(v,{x:del.dx,y:del.dy})>=85)return false;
@@ -35037,36 +35058,88 @@ function l200Delivery(){
  }
  const recompensa=citizen?(justa?L201_REWARD:0):2500+Math.floor(Math.random()*2000);
  S.money=(Number(S.money)||0)+recompensa;
- l200Notice(citizen&&!justa?"👮 Cidadão entregue. Prisão indevida; sem recompensa.":"👮 "+(citizen?"Cidadão":"Detido")+" entregue! +R$ "+recompensa);l200Save("Entrega registrada: +"+recompensa);return true;
+ l200Notice(citizen&&!justa?"👮 Cidadão entregue. Prisão indevida; sem recompensa.":"👮 "+(citizen?"Cidadão":"Detido")+" entregue! +R$ "+recompensa);l200Save("Entrega registrada: +"+recompensa);l203Status();return true;
 }
 function l200Rebind(){
- const p=l195Pol();if(L200_C.owner!==p){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}L200_C.owner=p}
- if(p.cidadaoDetido&&(!p.bandidoNoCarro||!p.ronda||!l200Car())){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false;}
- if(p.cidadaoDetido&&p.bandidoNoCarro&&!L200_C.case){l183Minds();const n=L141.npcs.find(n=>n.ai?.i===p.cidadaoDetido.i),v=l200Car();if(n&&v){l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L200_C.case={n,justa:p.cidadaoDetido.justa!==false,penalized:true,penalty:p.cidadaoDetido.penalty||0,phase:"custody",last:{x:v.x,y:v.y}}}}
+ const p=l195Pol(),uid=l203Account();
+ if(L200_C.owner!==uid){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}l203Unselect();L200_C.owner=uid}
+ const v=l200Car();
+ // A escolta continua na mesma conta; a custódia embarcada respeita o registro salvo,
+ // para jamais ressuscitar uma entrega concluída em outra sessão.
+ if(p.cidadaoDetido&&(!p.bandidoNoCarro||!p.ronda)){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}
+ if(p.cidadaoDetido&&p.bandidoNoCarro&&!L200_C.case&&v){l183Minds();const n=L141.npcs.find(n=>n.ai?.i===p.cidadaoDetido.i);if(n){l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L200_C.case={n,justa:p.cidadaoDetido.justa!==false,penalized:true,penalty:p.cidadaoDetido.penalty||0,phase:"custody",last:{x:v.x,y:v.y}}}}
+}
+function l203Escort(c,dt,v,driver){
+ const n=c.n,pl=L141.pl,d=l200Dist(n,pl);
+ if(!v){n.mv=false;return}
+ if(l200Dist(n,v)<=130&&l200Dist(pl,v)<=160&&(!driver||Math.abs(v.v||0)<40)){l200PutInCar(c);return}
+ if(driver){n.mv=false;return}
+ const point={x:pl.x,y:pl.y};c.trail=c.trail||[];c.route=c.route||[];
+ const prev=c.lastPlayer||point;
+ // Táxi ou mudança instantânea não deve criar uma reta atravessando o mapa.
+ if(l200Dist(prev,point)>500){c.trail=[];c.route=[];c.replan=0}
+ c.lastPlayer=point;
+ const tail=c.trail[c.trail.length-1];
+ if(!tail||l200Dist(tail,point)>=24)c.trail.push(point);
+ // Evita acumular memória durante esperas longas.
+ if(c.trail.length>180)c.trail.splice(0,c.trail.length-180);
+ if(d<=40){while(c.trail.length>1)c.trail.shift();c.route=[];n.mv=false;return}
+ // Se há linha livre, siga diretamente; caso contrário, reproduza as curvas do jogador.
+ let target=null;
+ if(d<=1000&&l183Clear(n.x,n.y,pl.x,pl.y)){target=point;c.route=[];c.trail=[point]}
+ else {
+  for(let i=c.trail.length-1;i>=0;i--){const q=c.trail[i];if(l200Dist(n,q)<=380&&l183Clear(n.x,n.y,q.x,q.y)){c.trail.splice(0,i);target=q;break}}
+  if(!target){
+   c.replan=(c.replan||0)-dt;
+   if((!c.route.length||c.stuck>1)&&c.replan<=0){
+    c.replan=1.2;
+    const dest=c.trail[0]||point;
+    const route=typeof l183Route==="function"?l183Route(n.x,n.y,dest.x,dest.y).map(([x,y])=>({x,y})):[];
+    let from=n; c.route=[];
+    for(const q of route){if(!l183Clear(from.x,from.y,q.x,q.y))break;if(l200Dist(from,q)>3)c.route.push(q);from=q}
+   }
+   target=c.route[0]||null;
+  }
+ }
+ if(!target){n.mv=false;return}
+ const before={x:n.x,y:n.y};
+ // Recupera o atraso sem perder a escolta ao correr ou contornar esquinas.
+ const speed=Math.min(510,Math.max(165,150+d*1.35));
+ if(l200Walk(n,target,dt,speed)){if(c.route[0]===target)c.route.shift();if(c.trail[0]===target&&c.trail.length>1)c.trail.shift()}
+ c.stuck=l200Dist(n,before)<.1?(c.stuck||0)+dt:0;c.last={x:n.x,y:n.y};
+}
+function l203Status(){
+ const c=L200_C.case,p=l195Pol(),v=l200Car(),pl=L141.pl;
+ if(!L141.on||!p.ronda||(!c&&!p.bandidoNoCarro)||!L141.el){L200_C.status?.remove();L200_C.status=null;return}
+ let el=L200_C.status;
+ if(!el){el=document.createElement("div");el.className="l203-custody";el.setAttribute("role","status");el.innerHTML='<b data-custody-title></b><small data-custody-text></small><button type="button" data-custody-cancel>Abandonar abordagem</button>';
+ el.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(e.target.closest?.("[data-custody-cancel]")&&L200_C.case?.phase!=="custody"){l200Cancel("Abordagem encerrada.");l203Status()}});
+ L141.el.appendChild(el);L200_C.status=el}
+ const title=el.querySelector?.("[data-custody-title]"),body=el.querySelector?.("[data-custody-text]"),btn=el.querySelector?.("[data-custody-cancel]");
+ if(!title||!body||!btn)return;
+ if(c?.phase==="chase"){title.textContent="🏃 Cidadão em fuga";body.textContent="Aproxime-se para capturar · "+Math.round(l200Dist(c.n,pl))+" m";btn.hidden=false}
+ else if(c?.phase==="escort"){title.textContent="👮 Cidadão detido · escolta";body.textContent=!v?"Viatura indisponível · volte à Delegacia.":l144St().drv?"Pare e saia da viatura; aguarde o detido.":"Conduza-o à viatura · "+Math.round(l200Dist(pl,v))+" m · detido a "+Math.round(l200Dist(c.n,pl))+" m";btn.hidden=false}
+ else {title.textContent="🚔 Detido na viatura";body.textContent="Leve-o à Delegacia para concluir a prisão.";btn.hidden=true}
 }
 function l200CaseStep(dt){
  if(!L141.on)return;l200Rebind();const p=l195Pol(),c=L200_C.case;
  if(c){
   const n=c.n,v=l200Car(),driver=l144St().drv;
-  if(!l200Officer()||!p.ronda||!v){L200_C.case=null;l200Restore(n,c.last);if(p.cidadaoDetido){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}l200Save("Abordagem encerrada.");return}
-  if(c.phase==="custody"){if(!p.bandidoNoCarro||!p.cidadaoDetido){L200_C.case=null;l200Restore(n,c.last)}else{c.last={x:v.x,y:v.y};n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
+  if(!p.ronda){L200_C.case=null;l200Restore(n,c.last);if(p.cidadaoDetido){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}l203Status();return}
+  if(c.phase==="custody"){if(p.cidadaoDetido?.i!==n.ai.i||!p.bandidoNoCarro){L200_C.case=null;l200Restore(n,c.last)}else if(v){c.last={x:v.x,y:v.y};n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
   else if(p.bandidoNoCarro){l200Cancel("A viatura já possui outro detido.");return}
   else{c.elapsed+=dt;const d=l200Dist(n,L141.pl);
    if(c.phase==="chase"){
     if(c.elapsed>35||d>1050||driver){l200Cancel("O Cidadão escapou da abordagem.")}
     else if(c.elapsed>.85&&d<65){l200Capture(c)}
     else{c.choose-=dt;if(!c.point||c.choose<=0){c.point=l200Point(n);c.choose=1.3}if(l200Walk(n,c.point,dt,c.speed))c.point=null;c.last={x:n.x,y:n.y}}
-   }else if(c.phase==="escort"){
-    if(c.elapsed>65||d>420||driver&&l200Dist(n,v)>220){l200Cancel("A custódia foi perdida. Retorne à ronda.")}
-    else if(l200Dist(n,v)<=130&&l200Dist(L141.pl,v)<=160)l200PutInCar(c);
-    else if(d>38&&!driver){l200Walk(n,L141.pl,dt,Math.min(300,Math.max(90,d*2)));c.last={x:n.x,y:n.y}}
-   }
+   }else if(c.phase==="escort"){l203Escort(c,dt,v,driver)}
   }
  }
- l200Delivery();
+ l200Delivery();l203Status();
 }
 function l200Action(n,k){
- l183RadClose();if(!l200Officer()||l144St().drv||!l200Near(n))return l200Notice("Aproxime-se do Cidadão a pé.");
+ l183RadClose();if(!l200Officer()||l144St().drv||!l200Near(n,185))return l200Notice("Aproxime-se do Cidadão a pé.");
  if(n.ai.l200Hold)return l200Notice("Este Cidadão já está em abordagem.");
  const p=l195Pol(),a=n.ai,eligible=l200Eligible(n);
  if(k==="prender")return l200Start(n);
@@ -35085,16 +35158,18 @@ function l200Bar(label,v,kind){const value=Math.round(l200Clamp(v)*100);return '
 function l200Rad(n){
  if(!l200Officer())return false;
  if(!l201Citizen(n)||!L141.el)return true;
- if(l144St().drv||!l200Near(n)){l200Notice("Saia da viatura e aproxime-se do Cidadão.");return true}
+ if(l144St().drv||!l200Near(n,185)){l200Notice("Saia da viatura e aproxime-se do Cidadão.");return true}
  if(n.ai.l200Hold){l200Notice("Este Cidadão já está em abordagem.");return true}
- try{l147RadClose()}catch(_){}l183RadClose();const a=n.ai,eligible=l200Eligible(n),busy=!!(L200_C.case||l195Pol().bandidoNoCarro);
- L183.rad={n};const el=document.createElement("div");el.className="l183-rad l200-rad";el.setAttribute("role","dialog");el.setAttribute("aria-label","Abordagem do Cidadão");
- const acts=[["prender","🚔","Prender",busy||a.st==="ferido"],["revistar","🔎","Revistar"],["documento","🪪","Pegar documento"],["ameacar","⚠️","Ameaçar"],["liberar","✓","Liberar cidadão"],["matar","⚠","Matar cidadão",a.cop||n.recrutado]];
+ try{l147RadClose()}catch(_){}l183RadClose();const a=n.ai,eligible=l200Eligible(n);
+ L183.rad={n};l203Select(n);const el=document.createElement("div");el.className="l183-rad l200-rad";el.setAttribute("role","dialog");el.setAttribute("aria-label","Abordagem do Cidadão");
+ const acts=[["prender","🚔","Prender",a.st==="ferido"],["revistar","🔎","Revistar"],["documento","🪪","Pegar documento"],["ameacar","⚠️","Ameaçar"],["liberar","✓","Liberar cidadão"],["matar","⚠","Matar cidadão",a.cop||n.recrutado]];
  const width=Math.min(window.innerWidth||400,window.innerHeight||400),radius=Math.max(96,Math.min(137,(width-88)/2)),size=Math.min(78,Math.max(55,radius*.60));
  el.innerHTML='<div class="l183-ring l200-ring" style="--r:'+radius+'px;--button:'+size+'px">'+acts.map(([k,ic,label,disabled],i)=>{const ang=-Math.PI/2+i*Math.PI/3;return '<button type="button" class="l183-rb l200-rb '+k+'" data-cid="'+k+'" '+(disabled?"disabled":"")+' style="left:calc(50% + '+Math.round(Math.cos(ang)*radius)+'px);top:calc(50% + '+Math.round(Math.sin(ang)*radius)+'px)"><span>'+ic+'</span><small>'+label+'</small></button>'}).join("")+
  '<section class="l200-center"><b>Cidadão · '+esc(a.nm)+'</b><small class="'+(eligible?"suspect":"honest")+'">'+(eligible?"Prisão válida: +R$ 5.000":"Prisão indevida: −R$ 2.500")+'</small>'+l200Bar("Roubo",a.cr,"crime")+l200Bar("Mercado",a.me,"crime")+l200Bar("Lei",a.lei,"law")+l200Bar("Fumo",a.fu,"neutral")+'<button type="button" data-cid="close" aria-label="Fechar abordagem">✕ Fechar</button></section></div>';
- el.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-cid]");if(!b||b.disabled)return;const k=b.dataset.cid;if(k==="close")l183RadClose();else l200Action(n,k)});
- L141.el.appendChild(el);L200_C.menu=el;return true;
+ // Clique real (mouse, toque ou teclado), isolado de outros manipuladores do mapa.
+ for(const type of ["pointerdown","pointerup","touchstart","touchend"])el.addEventListener(type,e=>e.stopPropagation());
+ el.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();const b=e.target.closest?.("[data-cid]");if(!b||b.disabled)return;const k=b.dataset.cid;if(k==="close")l183RadClose();else{try{l200Action(n,k)}catch(err){console.error("[Lote 203 ação]",err);l183RadClose();l200Notice("Não foi possível concluir a ação. Tente novamente.")}}},true);
+ L141.el.appendChild(el);L200_C.menu=el;if(L195_BL.ui)L195_BL.ui.style.visibility="hidden";return true;
 }
 function l200Danger(b){
  if(!b)return null;let best=null,dist=Infinity;
@@ -35113,15 +35188,17 @@ function l200ThreatStep(dt){
  const f=candidates[0];if(f){L200_C.alerted.add(f);f.st="chase";f.cd=Math.max(1,f.cd||0);l142Say(f,"A blitz chamou atenção!");l200Notice("⚠ Bandido da região reagiu à Blitz.")}
 }
 (function(){
- const closeRad=l183RadClose;l183RadClose=function(){L200_C.menu?.remove();L200_C.menu=null;return closeRad.apply(this,arguments)};
+ const closeRad=l183RadClose;l183RadClose=function(){l203Unselect();L200_C.menu?.remove();L200_C.menu=null;if(L195_BL.ui)L195_BL.ui.style.visibility="";return closeRad.apply(this,arguments)};
  const openRad=l183RadOpen;l183RadOpen=function(n){if(l200Rad(n))return;const r=openRad.apply(this,arguments);const label=L141.el?.querySelector(".l183-rc b");if(label)label.textContent="Cidadão · "+n.ai.nm;return r};
- const step=l141Step;l141Step=function(dt){if(L141.on)l200ThreatStep(dt);const r=step.apply(this,arguments);if(L141.on){try{l200CaseStep(dt);if(L200_C.menu&&(!l200Officer()||!l200Near(L183.rad?.n,180)))l183RadClose()}catch(e){console.error("[Lote 200 cidadãos]",e)}}return r};
- const close=l141Close;l141Close=function(){l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);L200_C.alerted.clear();L200_C.zone=null;L200_C.warning?.remove();L200_C.warning=null;return close.apply(this,arguments)};
+ const step=l141Step;l141Step=function(dt){if(L141.on){try{l200ThreatStep(dt)}catch(e){console.error("[Lote 203 Blitz]",e)}}const r=step.apply(this,arguments);if(L141.on){try{l200CaseStep(dt);if(L200_C.menu&&(!l200Officer()||!l200Near(L183.rad?.n,210)))l183RadClose()}catch(e){console.error("[Lote 200 cidadãos]",e)}}return r};
+ const close=l141Close;l141Close=function(){l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);L200_C.status?.remove();L200_C.status=null;L200_C.alerted.clear();L200_C.zone=null;L200_C.warning?.remove();L200_C.warning=null;return close.apply(this,arguments)};
  const faint=l142Faint;l142Faint=function(){l195BlitzEnd(true);l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);return faint.apply(this,arguments)};
  const top=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(top)top.apply(this,arguments);if(!L141.pl)return;c.save();try{c.textAlign="center";c.font="bold "+Math.max(11,10/(z||1))+"px system-ui";for(const n of L141.npcs){if(!n.ai||n.ai.hid||!vis(n.x-45,n.y-85,90,95))continue;const p=L200_C.case;if(p?.n!==n&&l200Dist(n,L141.pl)>150)continue;const label=p?.n===n?(p.phase==="chase"?"🏃 FUGINDO":p.phase==="escort"?"👮 DETIDO":"Cidadão"):"Cidadão · "+n.ai.nm;c.strokeStyle="#111b";c.lineWidth=4;c.strokeText(label,n.x,n.y-83);c.fillStyle=p?.n===n?"#ffdb73":"#f0f5ff";c.fillText(label,n.x,n.y-83)}}finally{c.restore()}};
  const oldOpen=L141.hookOpen;L141.hookOpen=function(el){if(oldOpen)oldOpen.apply(this,arguments);l200Rebind();const h=el.querySelector(".l141-help");if(h)h.textContent=h.textContent.replace(/pedestre/g,"Cidadão");};
  const st=document.createElement("style");st.textContent=`
- .l200-rad{z-index:12;background:radial-gradient(circle,#0a142bc9 0,#0000 68%);pointer-events:none}
+ .l200-rad{z-index:100;background:radial-gradient(circle,#0a142bc9 0,#0005 68%);pointer-events:auto;touch-action:manipulation}
+ body:has(.l200-rad) .l195-bl-panel,body:has(.l200-rad) #btn-ronda,body:has(.l200-rad) #btn-recrutar-pol{visibility:hidden;pointer-events:none}
+ .l203-custody{position:absolute;top:clamp(160px,24vh,220px);left:50%;transform:translateX(-50%);z-index:9;width:min(88vw,370px);display:grid;gap:4px;padding:9px 12px;background:#132437f2;color:#f1f6fb;border:1px solid #e0bb55;border-radius:10px;text-align:center;pointer-events:none}.l203-custody small{color:#c6d8eb}.l203-custody button{pointer-events:auto;margin:auto;padding:4px 8px;border:1px solid #9eafbf;border-radius:6px;color:#e5eef9;background:#253b51;font-size:11px}.l203-custody [hidden]{display:none!important}
  .l200-ring{width:calc(var(--r)*2 + var(--button));height:calc(var(--r)*2 + var(--button));pointer-events:auto}
  .l200-rb{width:var(--button);height:var(--button);margin:calc(var(--button)*-.5) 0 0 calc(var(--button)*-.5);background:#243f59;border-color:#86aac9}
  .l200-rb small{font-size:clamp(9px,2.6vw,11px)}.l200-rb span{font-size:19px}.l200-rb.prender{background:#24547b}.l200-rb.liberar{background:#1b6b51}.l200-rb.matar,.l200-rb.ameacar{background:#70393d}.l200-rb:disabled{background:#27303b;border-color:#68727d;opacity:.48;cursor:not-allowed;transform:none}
@@ -35132,6 +35209,8 @@ function l200ThreatStep(dt){
 })();
 
 try{L81_LOG.unshift(["Lote 202","22/12/2026","Blitz desbloqueada e inicialização corrigida","Corrigido o escopo do basquete que interrompia os Lotes 200/201. Blitz em ronda a pé, sem exigir viatura próxima; fila preservada após sincronização da mesma conta; painel estável e versão única v202."]) }catch(e){}
+
+try{L81_LOG.unshift(["Lote 203","22/12/2026","Prisão de Cidadãos e escolta corrigidas","Seleção estável, botão Prender isolado do mapa, captura preservada na sincronização, detido segue a trilha do policial até embarcar; painel de custódia com distância e orientação."]) }catch(e){}
 
 </script>
 </body></html>
