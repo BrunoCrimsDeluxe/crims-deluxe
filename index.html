@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v206</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v207</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -7387,7 +7387,7 @@ let CD3_LASTV="";function R(force){
  $("#top").innerHTML=homeTopHtml();
  if(typeof VW[V]!=="function"){V="ini";try{localStorage.crims3_v="ini"}catch(e){}}if(V!="sys"||force){const h=homeWrap(VW[V]());if(h!==LH||force){const vv=$("#v");if(typeof cd3Morph==="function"&&vv.firstChild&&V===CD3_LASTV)cd3Morph(vv,h);else vv.innerHTML=h;CD3_LASTV=V;LH=h}}
  const nh=homeNav();if(nh!==NH){$("#nav").innerHTML=nh;NH=nh};if(V=="bol")chart()}
-document.addEventListener("click",e=>{if(uiModalOpen())return;const b=e.target.closest("[data-a]");if(!b)return;if(ADMIN_ACTIONS.has(b.dataset.a)&&!adminOn()){toast("🔒 Área administrativa bloqueada.");R(1);return}const r=A[b.dataset.a](b.dataset.p);const fin=()=>{check();R(1);save()};fin();if(r&&typeof r.then==="function")r.then(fin,err=>{console.error(err);toast("Erro na ação.");fin()})});
+document.addEventListener("click",e=>{if(uiModalOpen())return;const b=e.target.closest("[data-a]");if(!b)return;if(ADMIN_ACTIONS.has(b.dataset.a)&&!adminOn()){toast("🔒 Área administrativa bloqueada.");R(1);return}const fn=A[b.dataset.a];if(typeof fn!=="function"||!Object.prototype.hasOwnProperty.call(A,b.dataset.a)){console.warn("Ação indisponível:",b.dataset.a);toast("Esta ação está indisponível.");return}const fin=()=>{check();R(1);save()};const fail=err=>{console.error("Erro na ação:",b.dataset.a,err);toast("Erro na ação. Tente novamente.")};try{const r=fn.call(A,b.dataset.p);fin();if(r&&typeof r.then==="function")r.then(fin).catch(fail)}catch(err){fail(err)}});
 document.addEventListener("change",e=>{if(e.target.id!="imp")return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),v=o.state||o;if(!v||!Number.isFinite(Number(v.money)))throw 0;localStorage[K]=JSON.stringify(v.stk?fix(v):fromOld(v));location.reload()}catch(_){toast("Backup inválido.")}};r.readAsText(e.target.files[0])});
 /* ===== Templo / Relíquias / Oásis: ações ===== */
 let RPG_ANIM_SEQ=0;
@@ -16075,7 +16075,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v43";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v207";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16091,26 +16091,40 @@ function l43Err(j,st){const m=String(j&&(j.msg||j.error_description||j.message||
  if(st===429||/rate limit|too many/i.test(m))return "Muitas tentativas. Espere alguns minutos.";
  if(/relation .* does not exist|schema cache|PGRST20/i.test(m))return "A nuvem ainda não foi preparada (falta rodar o SQL no Supabase).";
  return m?("Erro da nuvem: "+m.slice(0,140)):"Erro da nuvem ("+st+").";}
-async function l43Fetch(path,o={}){const h={"apikey":L43_KEY,"Content-Type":"application/json"};if(o.tok)h.Authorization="Bearer "+o.tok;Object.assign(h,o.h||{});
- let r;try{r=await fetch(L43_URL+path,{method:o.m||"GET",headers:h,body:o.b==null?undefined:JSON.stringify(o.b),keepalive:!!o.keep,signal:o.signal})}catch(e){const x=new Error("Sem conexão com a nuvem agora. O jogo continua salvando neste aparelho.");x.net=1;throw x}
- let j=null;const t=await r.text().catch(()=>"");try{j=t?JSON.parse(t):null}catch(e){j=null}
+/* Lote 207: limite cobre cabeçalhos E corpo, preserva cancelamento do chamador. */
+async function l43Fetch(path,o={}){
+ const h={"apikey":L43_KEY,"Content-Type":"application/json"};if(o.tok)h.Authorization="Bearer "+o.tok;Object.assign(h,o.h||{});
+ const ac=new AbortController(),ext=o.signal,abort=()=>ac.abort(),ms=Math.max(100,Math.min(60000,Number(o.timeoutMs)||20000));
+ if(ext){if(ext.aborted)abort();else ext.addEventListener("abort",abort,{once:true})}
+ const timer=setTimeout(abort,ms);let r,t;
+ try{r=await fetch(L43_URL+path,{method:o.m||"GET",headers:h,body:o.b==null?undefined:JSON.stringify(o.b),keepalive:!!o.keep,signal:ac.signal});t=await r.text()}
+ catch(e){const x=new Error(ext?.aborted?"Requisição cancelada.":ac.signal.aborted?"A nuvem demorou para responder. Tente novamente.":"Sem conexão com a nuvem agora. O jogo continua salvando neste aparelho.");x.net=1;x.cancelled=!!ext?.aborted;throw x}
+ finally{clearTimeout(timer);if(ext)ext.removeEventListener("abort",abort)}
+ let j=null;try{j=t.trim()?JSON.parse(t):null}catch(e){if(r.ok){const x=new Error("Resposta inválida da nuvem.");x.net=1;throw x}}
  if(!r.ok){const x=new Error(l43Err(j,r.status));x.st=r.status;throw x}return j}
 function l43SafeErr(e){try{const m=(e&&e.message)||String(e||"");return m.replace(/eyJ[A-Za-z0-9_-]{10,}/g,"[redacted]").replace(/sb_publishable_[A-Za-z0-9_]+/g,"[redacted]").slice(0,180)}catch(_){return "erro"}}function l43Keep(j){if(!j||!j.access_token)return null;const s={at:j.access_token,rt:j.refresh_token||"",exp:Date.now()+((j.expires_in||3600)-60)*1000,uid:j.user&&j.user.id,em:j.user&&j.user.email};try{l43Set(L43_SK,s)}catch(e){}return s}
-async function l43Tok(){let s=l43Sess();if(!s)return null;if(Date.now()<s.exp)return s;
- try{const j=await l43Fetch("/auth/v1/token?grant_type=refresh_token",{m:"POST",b:{refresh_token:s.rt}});return l43Keep(j)||s}
- catch(e){if(e.st===400||e.st===401){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}}
+let L207_refresh=null;
+function l207SameSession(s){const n=l43Sess();return !!(s&&n&&n.uid===s.uid)}
+async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)return s;
+ if(L207_refresh&&L207_refresh.uid===s.uid&&L207_refresh.rt===s.rt)return L207_refresh.promise;
+ const same=()=>{const n=l43Sess();return !!(n&&n.uid===s.uid&&n.rt===s.rt)};
+ const task={uid:s.uid,rt:s.rt,promise:null};L207_refresh=task;
+ task.promise=(async()=>{try{const j=await l43Fetch("/auth/v1/token?grant_type=refresh_token",{m:"POST",b:{refresh_token:s.rt}});
+  if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
+ catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
+ finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
 function l43Json(){try{save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
-async function l43Up(force){if(L43.busy)return false;const s=await l43Tok();if(!s)return false;L43.busy=1;
- try{const j=l43Json();if(!force&&l43Strip(j)===L43.last){L43.st="ok";return true}
-  const m=l43Meta();if(!force&&m.at){const r=await l43Remote(s,"updated_at");if(r&&r.updated_at!==m.at){L43.paused=1;L43.st="conf";L43.msg="Outro aparelho salvou na nuvem.";setTimeout(()=>l43Ask(),50);return false}}
-  const o=JSON.parse(j);const res=await l43Fetch("/rest/v1/saves?on_conflict=user_id,slot&select=updated_at",{m:"POST",tok:s.at,h:{"Prefer":"resolution=merge-duplicates,return=representation"},b:{user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER}});
-  const at=res&&res[0]&&res[0].updated_at;l43Set(L43_MK,{at,day:o.day,t:Date.now()});L43.last=l43Strip(j);L43.st="ok";L43.msg="";return true}
+async function l43Up(force){if(L43.busy)return false;L43.busy=1;
+ try{const s=await l43Tok();if(!s||!l207SameSession(s))return false;const j=l43Json();if(!force&&l43Strip(j)===L43.last){L43.st="ok";return true}
+  const m=l43Meta();if(!force&&m.at){const r=await l43Remote(s,"updated_at");if(!l207SameSession(s))return false;if(r&&r.updated_at!==m.at){L43.paused=1;L43.st="conf";L43.msg="Outro aparelho salvou na nuvem.";setTimeout(()=>l43Ask(),50);return false}}
+  if(!l207SameSession(s))return false;const o=JSON.parse(j);const res=await l43Fetch("/rest/v1/saves?on_conflict=user_id,slot&select=updated_at",{m:"POST",tok:s.at,h:{"Prefer":"resolution=merge-duplicates,return=representation"},b:{user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER}});
+  if(!l207SameSession(s))return false;const at=res&&res[0]&&res[0].updated_at;if(!at)throw new Error("A nuvem não confirmou o salvamento.");l43Set(L43_MK,{at,day:o.day,t:Date.now()});L43.last=l43Strip(j);L43.st="ok";L43.msg="";return true}
  catch(e){L43.st=e.net?"net":"err";L43.msg=e.message;return false}finally{L43.busy=0}}
 function l43Desc(o){return "dia "+(o.day|0)+", nível "+(o.lv|0)+", "+M(Number(o.money)||0)}
 function l43When(iso){try{const d=new Date(iso);return d.toLocaleDateString("pt-BR")+" às "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}catch(e){return ""}}
-async function l43Pull(s){const r=await l43Remote(s,"data,updated_at");if(!r)throw new Error("Não há save na nuvem.");let n;try{n=fix(l37Sane(JSON.parse(r.data)))}catch(e){throw new Error("O save da nuvem está danificado. Use Versões anteriores.")}
+async function l43Pull(s){const r=await l43Remote(s,"data,updated_at");if(!l207SameSession(s))throw new Error("A conta mudou durante a sincronização.");if(!r)throw new Error("Não há save na nuvem.");let n;try{n=fix(l37Sane(JSON.parse(r.data)))}catch(e){throw new Error("O save da nuvem está danificado. Use Versões anteriores.")}
  l43Set(L43_MK,{at:r.updated_at,day:n.day,t:Date.now()});L43.last="";l37Apply(n)}
 /* decide entre o save da nuvem e o deste aparelho */
 async function l43Ask(){if(L43.asked)return;L43.asked=1;try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!r){L43.paused=0;return l43Up(true)}
@@ -16164,8 +16178,10 @@ function l43Home(){if(l43Sess())return "";const h=l43Get("crims3_cloud_hide");if
 {const _i=VW.ini;VW.ini=function(){return l43Home()+_i.apply(this,arguments)}}
 /* envio automático: a cada minuto se mudou; ao esconder/fechar, envio rápido sem esperar resposta */
 setInterval(()=>{try{if(l43Sess()&&!L43.paused&&L43.st!=="conf"&&!document.hidden)l43Up(false)}catch(e){}},60000);
-function l43Flush(){try{const s=l43Sess();if(!s||L43.paused||Date.now()>=s.exp)return;const j=l43Json();if(l43Strip(j)===L43.last||j.length>60000)return;const o=JSON.parse(j);L43.last=l43Strip(j);
- l43Fetch("/rest/v1/saves?on_conflict=user_id,slot",{m:"POST",tok:s.at,keep:1,h:{"Prefer":"resolution=merge-duplicates,return=minimal"},b:{user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER}}).then(()=>{l43Set(L43_MK,Object.assign(l43Meta(),{at:null,day:o.day,t:Date.now(),flush:1}))}).catch(()=>{L43.last=""})}catch(e){}}
+function l43Flush(){try{const s=l43Sess();if(!s||L43.busy||L43.paused||Date.now()>=s.exp)return;const j=l43Json(),stripped=l43Strip(j);if(stripped===L43.last||j.length>60000)return;const o=JSON.parse(j);
+ const body={user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER};
+ L43.busy=1;
+ l43Fetch("/rest/v1/saves?on_conflict=user_id,slot&select=updated_at",{m:"POST",tok:s.at,keep:1,h:{"Prefer":"resolution=merge-duplicates,return=representation"},b:body}).then(res=>{if(!l207SameSession(s))return;const at=res?.[0]?.updated_at;if(!at)return;L43.last=stripped;l43Set(L43_MK,{at,day:o.day,t:Date.now(),flush:1})}).catch(()=>{}).finally(()=>{L43.busy=0})}catch(e){L43.busy=0}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)l43Flush()});window.addEventListener("pagehide",l43Flush);
 setTimeout(()=>{try{l43Boot()}catch(e){}},1200);
 
@@ -16185,7 +16201,7 @@ async function l44Prof(){const s=await l43Tok();if(!s){L44.prof=null;return null
  const r=await l43Fetch("/rest/v1/profiles?select=nick,hidden&user_id=eq."+s.uid,{tok:s.at});L44.prof=r&&r[0]||null;return L44.prof}
 async function l44Load(force){if(L44.busy)return;const needP=!!l43Sess()&&L44.prof===undefined;if(!force&&!needP&&L44.rows&&L44.cat0===L44.cat&&Date.now()-L44.t<60000)return;L44.busy=1;L44.err="";
  try{const c=L44.cat,ord=c==="lv"?"lv.desc,nw.desc":c+".desc";
-  L44.rows=await l43Fetch("/rest/v1/ranking?select=user_id,nick,lv,day,nw,res,pw,pres&order="+ord+"&limit=50")||[];L44.cat0=c;L44.t=Date.now();
+  const rows=await l43Fetch("/rest/v1/ranking?select=user_id,nick,lv,day,nw,res,pw,pres"+(c==="gp"?",gp,gang":"")+"&order="+ord+"&limit=50"+(c==="gp"?"&gp=gt.0":""));if(c!==L44.cat)return;L44.rows=rows||[];L44.cat0=c;L44.t=Date.now();
   const s=l43Sess();L44.pos=null;if(s){try{if(L44.prof===undefined)await l44Prof();L44.pos=await l43Fetch("/rest/v1/rpc/ranking_pos",{m:"POST",b:{cat:c,uid:s.uid}})}catch(e){}}}
  catch(e){L44.err=e.net?"Sem conexão com a internet agora. Tente de novo daqui a pouco.":l44Err(e)}
  finally{L44.busy=0;try{if(V==="rko")R(1)}catch(e){}}}
@@ -16245,7 +16261,7 @@ function l45When(d){try{return d.toLocaleDateString("pt-BR",{weekday:"short",day
 function l45Gov(){const g=l43Get(L45_DK);return g&&g.c===l45C()?g:null}
 function l45L(){if(!S.l45)S.l45={prev:null,seen:-1};return S.l45}
 /* o envio do save marca a versão nova do jogo */
-{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver="v117"}catch(e){}return _f.apply(this,arguments)}}
+{const _f=l43Fetch;l43Fetch=function(path,o){try{if(o&&o.b&&o.b.data&&/^\/rest\/v1\/saves\?/.test(path))o.b.client_ver=L43_VER}catch(e){}return _f.apply(this,arguments)}}
 /* decreto do Presidente online: vale para quem tem conta, enquanto durar o mandato */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{const g=l45Gov();const d=g&&g.dec&&L45_DEC[g.dec];if(d&&d[2]===k)v*=d[3]}catch(e){}return v}}
 /* cadeira online no Congresso do jogo (cargo único: substitui o escolhido do presidente; o Presidente do jogo não acumula) */
@@ -16350,7 +16366,7 @@ function l46L(){if(!S.l46)S.l46={ap:[],news:[]};if(!Array.isArray(S.l46.ap))S.l4
 /* aba Gangues no Ranking online */
 try{if(!L44_CATS.some(x=>x[0]==="gp"))L44_CATS.push(["gp","☠️","Gangues"])}catch(e){}
 {const _v=l44Val;l44Val=function(c,r){if(c==="gp")return "⚡ "+f(Number(r.gp)||0);return _v.apply(this,arguments)}}
-{const _l=l44Load;l44Load=async function(force){if(L44.cat==="gp"){const o=l43Fetch;l43Fetch=function(path){if(/^\/rest\/v1\/ranking\?/.test(path))path=path.replace("select=user_id,nick,","select=user_id,nick,gp,gang,").replace(/&order=[^&]*/,"&order=gp.desc")+"&gp=gt.0";return o.apply(this,[path].concat([].slice.call(arguments,1)))};try{return await _l.apply(this,arguments)}finally{l43Fetch=o}}return _l.apply(this,arguments)}}
+/* Lote 207: consulta de gangues configurada dentro de l44Load, sem trocar l43Fetch global. */
 /* ataques sofridos: aplica a perda uma vez só e marca como visto */
 async function l46Def(){const s=await l43Tok().catch(()=>null);if(!s)return;const E=l46L();
  const L=await l43Fetch("/rest/v1/gg_ataque?select=id,nick_a,gang_a,venceu,saque,at&defensor=eq."+s.uid+"&visto=eq.false&order=at",{tok:s.at})||[];
@@ -17138,11 +17154,11 @@ function l55Casa(){const C_=L16().casa,h=hsCur(),L=L7(),tab=C_.tab||"gestao",sle
 
 /* ---------- 2. Nuvem: tempo limite, nova tentativa e sessão renovada sozinha ---------- */
 {const _wf=window.fetch;window.fetch=function(u,o){try{if(String(u).indexOf(L43_URL)===0&&!(o&&(o.signal||o.keepalive))&&typeof AbortController==="function"){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);return _wf.call(this,u,Object.assign({},o||{},{signal:ac.signal})).finally(()=>clearTimeout(t))}}catch(e){}return _wf.apply(this,arguments)}}
-{const _f=l43Fetch;l43Fetch=async function(path,o){o=o||{};try{return await _f.call(this,path,o)}catch(e){
- /* sem rede: tenta de novo uma vez (só leituras) */
- if(e&&e.net&&!o._r55&&(!o.m||o.m==="GET")){await new Promise(r=>setTimeout(r,1200));return _f.call(this,path,Object.assign({},o,{_r55:1}))}
- /* sessão vencida no servidor: renova o token e repete uma vez */
- if(e&&e.st===401&&o.tok&&!o._a55&&!/^\/auth\//.test(path)){try{const s=l43Sess();if(s){s.exp=0;l43Set(L43_SK,s);const n=await l43Tok();if(n&&n.at&&n.at!==o.tok)return _f.call(this,path,Object.assign({},o,{tok:n.at,_a55:1}))}}catch(x){}}
+{const _f=l43Fetch;l43Fetch=async function(path,o){o=o||{};const original=l43Sess(),owner=original&&original.at===o.tok?original.uid:null;try{return await _f.call(this,path,o)}catch(e){
+ /* Repetir leitura somente se não cancelada e a conta continua a mesma. */
+ if(e&&e.net&&!e.cancelled&&!o.signal?.aborted&&!o.keep&&!o._r55&&(!o.m||o.m==="GET")&&(!o.tok||(owner&&l43Sess()?.uid===owner))){await new Promise(r=>setTimeout(r,1200));if(!o.signal?.aborted&&(!o.tok||l43Sess()?.uid===owner))return _f.call(this,path,Object.assign({},o,{_r55:1}))}
+ /* 401: renovar exclusivamente a sessão que originou o pedido. Nunca reexecutar com a conta de outro jogador. */
+ if(e&&e.st===401&&owner&&!o._a55&&!o.signal?.aborted&&!o.keep&&!/^\/auth\//.test(path)){try{const s=l43Sess();if(s&&s.uid===owner){if(s.at===o.tok){s.exp=0;l43Set(L43_SK,s)}const n=await l43Tok();if(n&&n.uid===owner&&l43Sess()?.uid===owner&&n.at&&n.at!==o.tok&&!o.signal?.aborted)return _f.call(this,path,Object.assign({},o,{tok:n.at,_a55:1}))}}catch(x){}}
  throw e}}}
 /* depois de uma alteração do admin (feita no servidor), o envio seguinte não trava como "outro aparelho salvou" */
 {const _u=l43Up;l43Up=async function(force){try{if(!force&&!L43.busy&&!L43.paused){const s=l43Sess();const m=l43Meta();if(s&&m&&m.at&&l43Strip(l43Json())!==L43.last){const t=await l43Tok();if(t){const r=await l43Remote(t,"updated_at,day");if(r&&r.updated_at!==m.at&&(r.day|0)<=(S.day|0)){try{await l49Cmds()}catch(e){}return _u.call(this,true)}}}}}catch(e){}return _u.apply(this,arguments)}}
@@ -17531,8 +17547,8 @@ document.addEventListener("click",e=>{try{if(Date.now()-(window.L60_LP||0)<500){
    Causa real da troca de saves: a conta de administrador pode ler os saves de todos (painel Todas as contas).
    O jogo pedia "o save do slot 1" sem dizer de qual conta, e o servidor devolvia o primeiro da lista, que podia
    ser o de outro jogador (Vitin). Agora toda leitura do próprio save pede user_id = a sua conta. */
-l43Remote=async function(s,cols){if(!s||!s.uid)return null;const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT+"&user_id=eq."+s.uid,{tok:s.at});
- const row=(r||[]).find(x=>!x.user_id||x.user_id===s.uid)||(r&&r[0])||null;return row};
+l43Remote=async function(s,cols){if(!s||!s.uid)return null;const selection=cols||"day,lv,money,updated_at",fields=selection.split(",").includes("user_id")?selection:selection+",user_id";const r=await l43Fetch("/rest/v1/saves?select="+fields+"&slot=eq."+CD3_SLOT+"&user_id=eq."+encodeURIComponent(s.uid),{tok:s.at});
+ if(!l207SameSession(s))throw new Error("A conta mudou durante a sincronização.");return Array.isArray(r)?r.find(x=>x&&x.user_id===s.uid)||null:null};
 /* saves deste aparelho marcados pelas versões 59/60 podem ter recebido a marca errada: uma vez só, apaga a marca
    e a ordem "manter o deste aparelho"; vale o save mais avançado da sua conta */
 try{if(!localStorage.getItem("crims3_l61_mig_"+CD3_SLOT)){localStorage.setItem("crims3_l61_mig_"+CD3_SLOT,"1");try{localStorage.removeItem(L46_FK)}catch(e){}
@@ -27162,9 +27178,9 @@ function l148DrawLot(c,L,h,t,night){
 /* ================= MAPA ONLINE ================= */
 function l148Data(){const st=l144St(),P=L141.pl,car=st.car&&st.drv?st.car:null,L=l141Look();
  return{dir:P.dir,mv:P.mv?1:0,car:car?[Math.round(car.a*100)/100,String(car.nm||"").slice(0,30)]:0,bus:L146.ride?1:0,sk:L.sk,sh:L.sh,hr:L.hr,gf:st.gf&&L146.g&&!L146.g.hid?[String(st.gf.nm).slice(0,20),st.gf.lk]:0,em:L148.em&&Date.now()<L148.em[1]?String(L148.em[0]).slice(0,80):"",hp:Math.round(S.hp||0)}}
-async function l148Ping(){const s=l148Me();if(!s)return;try{await l43Fetch("/rest/v1/rpc/mapa_ping",{m:"POST",tok:s.at,b:{px:Math.round(L141.pl.x),py:Math.round(L141.pl.y),p:l148Data()}})}catch(e){}}
-async function l148Load(){const s=l148Me();if(!s||L148.busy)return;L148.busy=1;try{const r=await l43Fetch("/rest/v1/mapa_on?select=user_id,nick,at,x,y,d&limit=60",{tok:s.at});
- if(Array.isArray(r)){const old={};for(const o of L148.on)old[o.user_id]=o;L148.on=r.filter(x=>x&&x.user_id&&x.user_id!==s.uid).map(x=>{const o=old[x.user_id];const n={user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),x:+x.x||0,y:+x.y||0,d:x.d||{},rx:o?o.rx:+x.x,ry:o?o.ry:+x.y,t:o?o.t:Math.random()*9,at:x.at,seen:o&&o.at===x.at?o.seen:Date.now(),g:o?o.g:null,pv:o?o.pv:null};return n});if(typeof l149OnLoad==="function")l149OnLoad()}}catch(e){}finally{L148.busy=0}}
+async function l148Ping(){const s=l148Me();if(!s||L148.pingBusy||!L141.on||!L141.pl)return;L148.pingBusy=1;try{await l43Fetch("/rest/v1/rpc/mapa_ping",{m:"POST",tok:s.at,timeoutMs:5000,b:{px:Math.round(L141.pl.x),py:Math.round(L141.pl.y),p:l148Data()}})}catch(e){}finally{L148.pingBusy=0}}
+async function l148Load(){const s=l148Me();if(!s||L148.busy)return;L148.busy=1;try{const r=await l43Fetch("/rest/v1/mapa_on?select=user_id,nick,at,x,y,d&limit=60",{tok:s.at,timeoutMs:5000});
+ if(L141.on&&l148Me()?.uid===s.uid&&Array.isArray(r)){const old={};for(const o of L148.on)old[o.user_id]=o;L148.on=r.filter(x=>x&&x.user_id&&x.user_id!==s.uid).map(x=>{const o=old[x.user_id];const n={user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),x:+x.x||0,y:+x.y||0,d:x.d||{},rx:o?o.rx:+x.x,ry:o?o.ry:+x.y,t:o?o.t:Math.random()*9,at:x.at,seen:o&&o.at===x.at?o.seen:Date.now(),g:o?o.g:null,pv:o?o.pv:null};return n});if(typeof l149OnLoad==="function")l149OnLoad()}}catch(e){}finally{L148.busy=0}}
 async function l148Casas(){const s=l148Me();if(!s)return;try{let t=-1;try{t=L16().casa.own}catch(e){}if(L148.sent!==t){await l43Fetch("/rest/v1/rpc/mapa_casa_set",{m:"POST",tok:s.at,b:{t}});L148.sent=t}
  const r=await l43Fetch("/rest/v1/mapa_casa?select=user_id,nick,tipo&order=tipo.desc,at.desc&limit=40",{tok:s.at});if(Array.isArray(r))L148.casas=r.map(x=>({user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),tipo:+x.tipo}))}catch(e){}}
 function l148NetStep(dt){if(!L141.on||document.hidden)return;L148.pingT-=dt;L148.loadT-=dt;L148.casaT-=dt;
@@ -28755,13 +28771,13 @@ l148LotData=function(){const me=l148Me(),my=l159My(),out=new Array(L148_LOTS.len
  if(h&&!(h.tipo>=0)){c.strokeStyle="#8a6a3a";c.lineWidth=4;c.strokeRect(L.x,L.y+40,L.w,L.d-40);c.fillStyle="#a07a4a";c.fillRect(L.dx-50,L.y+L.d-62,100,38);c.fillStyle="#fff";c.font="800 12px system-ui,sans-serif";c.textAlign="center";c.fillText("TERRENO",L.dx,L.y+L.d-46);c.font="700 11px system-ui,sans-serif";c.fillText(String(h.nick||"").slice(0,14),L.dx,L.y+L.d-31);return}
  _d.apply(this,arguments);if(!h){c.fillStyle="#ffd34d";c.font="800 12px system-ui,sans-serif";c.textAlign="center";c.fillText(`Nº ${L.i+1} · R$ 5 mi`,L.dx,L.y+L.d-12)}}}
 /* servidor: lê casas com o número do lote e acerta o meu */
-l148Casas=async function(){const s=l148Me();if(!s)return;try{let t=-1;try{t=L16().casa.own}catch(e){}if(L148.sent!==t){await l43Fetch("/rest/v1/rpc/mapa_casa_set",{m:"POST",tok:s.at,b:{t}});L148.sent=t}
- const r=await l43Fetch("/rest/v1/mapa_casa?select=user_id,nick,tipo,lote&lote=not.is.null&limit=60",{tok:s.at});if(!Array.isArray(r))return;
+l148Casas=async function(){const s=l148Me();if(!s||L148.casaBusy)return;L148.casaBusy=1;try{let t=-1;try{t=L16().casa.own}catch(e){}if(L148.sent!==t||L148.sentUid!==s.uid){await l43Fetch("/rest/v1/rpc/mapa_casa_set",{m:"POST",tok:s.at,b:{t}});if(l148Me()?.uid!==s.uid)return;L148.sent=t;L148.sentUid=s.uid}
+ const r=await l43Fetch("/rest/v1/mapa_casa?select=user_id,nick,tipo,lote&lote=not.is.null&limit=60",{tok:s.at});if(l148Me()?.uid!==s.uid||!Array.isArray(r))return;
  L148.casas=r.map(x=>({user_id:x.user_id,nick:String(x.nick||"Jogador").slice(0,24),tipo:+x.tipo,lote:Number.isInteger(+x.lote)?+x.lote:null}));
  const mine=r.find(x=>x.user_id===s.uid),st=l159S(),srv=mine&&mine.lote!=null?+mine.lote:-1;
  if(srv>=0&&srv!==st.lote){st.lote=srv;l159Place()}
- else if(srv<0&&st.lote>=0&&!L159.sync){L159.sync=1;const ok=await l43Fetch("/rest/v1/rpc/mapa_lote",{m:"POST",tok:s.at,b:{l:st.lote}});if(ok!=="ok"){l141Msg&&l141Msg("⚠️ Seu lote foi ocupado por outro jogador. Escolha outro no Condomínio (sem pagar de novo).",4200);st.credit=1;st.lote=-1;l159Place()}}
- }catch(e){}};
+ else if(srv<0&&st.lote>=0&&!L159.sync){L159.sync=1;const ok=await l43Fetch("/rest/v1/rpc/mapa_lote",{m:"POST",tok:s.at,b:{l:st.lote}});if(l148Me()?.uid!==s.uid)return;if(ok!=="ok"){l141Msg&&l141Msg("⚠️ Seu lote foi ocupado por outro jogador. Escolha outro no Condomínio (sem pagar de novo).",4200);st.credit=1;st.lote=-1;l159Place()}}
+ }catch(e){}finally{L148.casaBusy=0}};
 /* perto de um lote livre: comprar ou mudar */
 function l159NearFree(){const P=L141.pl;if(!P||l147Drv()||L146.ride||(typeof L149!=="undefined"&&(L149.sit||L149.pas)))return -1;const hs=l148LotData(),my=l159My();
  for(const L of L148_LOTS){if(L.i===my||hs[L.i])continue;if(Math.hypot(L.dx-P.x,L.dy+10-P.y)<85)return L.i}return -1}
@@ -29684,7 +29700,7 @@ pkCard=function(c){const s=Math.floor(c/13),i=c%13;return l118Card(s*13+(i===12?
  const f=big?15:Math.max(8,Math.round(cv.width/16));c.font=f+"px sans-serif";
  if(!big)for(const p of L141_P){if(p.hid||p.x<0)continue;c.fillText(p.ic,X(p.dx),Y(p.y+p.d/2))}
  const pz=l164PzSpot();if(pz)c.fillText("🌳",X(pz.x),Y(pz.y-200));
- if(l164MkOn()){const K=l164MkRect();c.fillText("🕶️",X(K.x+K.w/2),Y(K.y+K.d/2))}
+ {const K=l164MkRect();c.fillText("🕶️",X(K.x+K.w/2),Y(K.y+K.d/2))}
  c.textBaseline="alphabetic";
  const P=L141.pl;if(P){c.fillStyle="#ff3b3b";c.strokeStyle="#fff";c.lineWidth=big?2:1.5;c.beginPath();c.arc(X(P.x),Y(P.y),big?6:4,0,7);c.fill();c.stroke()}}catch(e){}}}
 function l164PzSpot(){try{const Z=L149_PZ;return{x:Z.ox+700,y:Z.oy+420}}catch(e){return null}}
