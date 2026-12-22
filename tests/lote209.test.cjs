@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(__dirname+'/../dev/conta209.js','utf8');
+const index=fs.readFileSync(__dirname+'/../index.html','utf8');
+assert(index.includes(source.trim()));assert(index.includes('v209</title>'));assert(index.includes('p.get("type")==="recovery"'));
+const C={A:{},VW:{sys:()=>'<div class="l35-sb l128-sb t-opt"></div>'},L35:()=>({sys:'opt'}),B:(t,a)=>'<button data-a="'+a+'">'+t+'</button>',L81_LOG:[],l43Get:()=>null,l43Sess:()=>C.session,l207SameSession:s=>C.session?.uid===s.uid,l43Keep:j=>C.kept=j,toast:s=>C.messages.push(s),uiShow:async()=>C.answers.shift(),session:{uid:'u1',em:'test@example.invalid'},calls:[],messages:[],answers:[],l43Fetch:async(p,o)=>{C.calls.push([p,o]);if(p.includes('grant_type=password'))return {access_token:'test-only-token',refresh_token:'test-only-refresh',user:{id:'u1',email:'test@example.invalid'}};if(p==='/auth/v1/user')return {id:'u1',email:'test@example.invalid'};return {};},l24DivEnd:()=>-1};
+vm.createContext(C);vm.runInContext(source,C);
+(async()=>{
+ assert.match(C.VW.sys(),/Redefinir senha da conta/);assert.match(C.VW.sys(),/Esqueci minha senha/);
+ C.answers=['old-password','new-password','new-password'];await C.A.l209Change();assert.equal(C.calls.length,2);assert.equal(C.calls[1][0],'/auth/v1/user');assert.equal(C.calls[1][1].m,'PUT');assert.equal(C.calls[1][1].b.password,'new-password');assert(C.kept);assert.match(C.messages.at(-1),/sucesso/);
+ C.calls=[];C.answers=['old-password','new-password','different'];await C.A.l209Change();assert.equal(C.calls.length,0);assert.match(C.messages.at(-1),/não conferem/);
+ C.answers=['old-password','short'];await C.A.l209Change();assert.equal(C.calls.length,0);
+ C.answers=[null];await C.A.l209Change();assert.equal(C.calls.length,0);
+ C.session=null;await C.A.l209Change();assert.match(C.messages.at(-1),/Entre/);assert.equal(C.calls.length,0);
+ C.answers=['test@example.invalid',true];await C.A.l209Forgot();assert.match(C.calls[0][0],/^\/auth\/v1\/recover\?redirect_to=/);assert.equal(C.calls[0][1].b.email,'test@example.invalid');
+ C.calls=[];C.answers=['bad'];await C.A.l209Forgot();assert.equal(C.calls.length,0);
+ const page=fs.readFileSync(__dirname+'/../redefinir-senha.html','utf8'),script=page.split('<script>')[1].split('</script>')[0];
+ assert(!script.includes('localStorage'));assert(!script.includes('/rest/v1/saves'));assert(!source.includes('l43Up('));assert(!source.includes('l43Boot('));assert(page.includes('autocomplete="new-password"'));
+ const elements={};for(const k of ['reset','request','status','password','confirm','save','send','email'])elements[k]={hidden:true,disabled:false,value:'',textContent:'',addEventListener(n,f){this.handler=f},reset(){this.value=''}};
+ const requests=[];const location={hash:'#type=recovery&access_token=test-recovery-only',pathname:'/redefinir-senha.html'};
+ let cleared=false;
+ const scope={document:{getElementById:id=>elements[id]},URLSearchParams,location,history:{replaceState(){cleared=true}},AbortController,setTimeout,clearTimeout,fetch:async(url,o)=>{requests.push([url,o]);return {ok:true,json:async()=>({id:'u1'})}}};
+ vm.createContext(scope);vm.runInContext(script,scope);await new Promise(r=>setImmediate(r));
+ assert(cleared);assert.equal(elements.reset.hidden,false);assert.equal(requests[0][1].headers.Authorization,'Bearer test-recovery-only');
+ elements.password.value='new-password';elements.confirm.value='different';await elements.reset.handler({preventDefault(){}});assert.equal(requests.length,1);
+ elements.confirm.value='new-password';await elements.reset.handler({preventDefault(){}});assert.equal(requests[1][1].method,'PUT');assert.equal(elements.reset.hidden,true);assert.match(elements.status.textContent,/sucesso/);assert.match(requests[2][0],/scope=local/);
+ console.log('PASS: options, password change, mismatch, minimum, cancel, signed-out, recovery request, callback, token cleanup and save isolation');
+})().catch(e=>{console.error(e);process.exit(1)});

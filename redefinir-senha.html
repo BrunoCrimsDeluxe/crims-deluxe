@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#11151d">
+<title>Redefinir senha · Crims Deluxe 3</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;color:#e9eef6;background:#11151d}*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;padding:20px}main{width:min(100%,460px);background:#1d2430;border:1px solid #3d4658;border-radius:18px;padding:24px;box-shadow:0 12px 48px #0005}h1{font-size:1.5rem;margin:8px 0 16px}p{line-height:1.5;color:#c2cbd9;margin:12px 0}label{display:block;margin:16px 0 6px}input,button{width:100%;font:inherit;border-radius:9px;padding:13px;border:1px solid #526177}input{background:#101620;color:#fff}button{margin-top:18px;background:#f8cc6d;color:#171b22;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}a{color:#f8cc6d;display:inline-block;margin-top:20px}#status{min-height:24px}.error{color:#ffc3c3}.success{color:#9ee8bc}small{color:#aab6c8}
+</style></head><body><main>
+<small>CRIMS DELUXE 3</small>
+<h1>🔐 Redefinir senha da conta</h1>
+<p id="status" role="status" aria-live="polite">Verificando o link de recuperação…</p>
+<form id="reset" hidden>
+ <label for="password">Nova senha (mínimo 8 caracteres)</label><input id="password" type="password" autocomplete="new-password" minlength="8" required>
+ <label for="confirm">Confirmar nova senha</label><input id="confirm" type="password" autocomplete="new-password" minlength="8" required>
+ <button id="save" type="submit">Salvar nova senha</button>
+</form>
+<form id="request" hidden>
+ <label for="email">E-mail cadastrado</label><input id="email" type="email" autocomplete="email" required>
+ <button id="send" type="submit">Enviar link de recuperação</button>
+</form>
+<a href="./">Voltar ao jogo</a>
+</main><script>
+"use strict";
+const BASE="https://lvbenlctouzsntfrzquc.supabase.co",KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",REDIRECT="https://brunocrimsdeluxe.github.io/crims-deluxe/";
+const $=id=>document.getElementById(id),reset=$("reset"),request=$("request"),status=$("status");
+const params=new URLSearchParams(location.hash.slice(1));
+let token=params.get("type")==="recovery"?params.get("access_token"):null;
+const hadLink=params.has("access_token")||params.has("error")||params.has("error_code");
+history.replaceState(null,"",location.pathname); // Never keep recovery credentials in URL/history or browser storage.
+function msg(s,c=""){status.textContent=s;status.className=c}
+async function auth(path,method,body,at){
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),20000);
+ try{
+  const h={apikey:KEY,"Content-Type":"application/json"};if(at)h.Authorization="Bearer "+at;
+  const r=await fetch(BASE+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),signal:ac.signal,cache:"no-store",referrerPolicy:"no-referrer"});
+  let data=null;try{data=await r.json()}catch(_){}
+  if(!r.ok){const e=new Error("Auth request failed");e.status=r.status;throw e}return data
+ }finally{clearTimeout(timer)}
+}
+function failure(e){if(e.status===429)return "Muitas tentativas. Aguarde alguns minutos.";if(e.status===400||e.status===422)return "A senha foi recusada. Escolha outra senha forte e diferente da atual.";return "Não foi possível concluir. Confira sua conexão e tente novamente."}
+function showRequest(s){token=null;reset.hidden=true;request.hidden=false;msg(s,"error")}
+(async()=>{
+ if(!token){showRequest(hadLink?"Link inválido ou expirado. Solicite um novo link.":"Informe seu e-mail para receber um link de recuperação.");return}
+ try{const user=await auth("/auth/v1/user","GET",undefined,token);if(!user?.id)throw new Error("Invalid session");msg("Conta verificada. Escolha uma nova senha. Seu progresso será preservado.");reset.hidden=false}
+ catch(_){showRequest("Link inválido, expirado ou conexão indisponível. Solicite um novo link.")}
+})();
+reset.addEventListener("submit",async e=>{
+ e.preventDefault();if(!token||$("save").disabled)return;
+ const pw=$("password").value;if(pw.length<8||pw!==$("confirm").value){msg("Digite no mínimo 8 caracteres e confirme a mesma senha.","error");return}
+ $("save").disabled=true;
+ try{
+  const user=await auth("/auth/v1/user","PUT",{password:pw},token);if(!user?.id)throw new Error("Password update not confirmed");
+  const used=token;token=null;reset.reset();reset.hidden=true;
+  msg("Senha alterada com sucesso! Volte ao jogo e entre com a nova senha.","success");
+  try{await auth("/auth/v1/logout?scope=local","POST",undefined,used)}catch(_){}
+ }catch(err){
+  if(err.status===401||err.status===403){reset.reset();showRequest("O link expirou. Solicite outro link de recuperação.")}
+  else msg(failure(err),"error");
+ }finally{$("save").disabled=false}
+});
+request.addEventListener("submit",async e=>{
+ e.preventDefault();if($("send").disabled)return;
+ const email=$("email").value.trim().toLowerCase();if(!email)return;
+ $("send").disabled=true;
+ try{await auth("/auth/v1/recover?redirect_to="+encodeURIComponent(REDIRECT),"POST",{email});msg("Se houver uma conta com esse e-mail, você receberá um link. Verifique sua caixa de entrada e spam.","success")}
+ catch(err){msg(err.status===429?"Muitas tentativas. Aguarde alguns minutos.":"Não foi possível solicitar o link. Confira sua conexão e tente novamente.","error")}
+ finally{$("send").disabled=false}
+});
+</script></body></html>
