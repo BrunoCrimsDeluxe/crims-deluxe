@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v201</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v202</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -31734,7 +31734,7 @@ O ajuste superficial "Lote 188 Hero Combat mais fluido" foi substituído por est
    4) Lazer › Basquete: partida 2D, gestão (time/estádio/técnico/renda/patrocínio/treino) e campeonato online (Supabase RPC ou stub). */
 (function(){
 "use strict";
-try{document.title="Crims Deluxe 3 · v191"}catch(e){}
+/* Versão única: título HTML (Lote 202). */
 
 /* ---------- CSS ---------- */
 try{
@@ -33229,7 +33229,7 @@ try{const _hg190=A.homeGo;A.homeGo=function(k){if(String(k||"").split(":")[0]===
 A.go190=A.l190BbGo;
 
 /* version label */
-try{const _s=VW.sys;VW.sys=function(){return _s.apply(this,arguments).replace(/versão \d+/g,"versão 191").replace(/v189/g,"v191").replace(/v190/g,"v191")}}catch(e){}
+/* Versão única: VW.sys usa o título HTML. */
 
 /* Dev Log */
 try{
@@ -33255,6 +33255,85 @@ BASQUETE (LAZER)
 - Gestão: time, estádio (renda diária), técnico, patrocínios e aba de treino.
 - Campeonato online via Supabase (RPC bb_registrar / bb_reportar / tabela bb_team) com stub local se a nuvem ainda não tiver o SQL.`]);
 }catch(e){}
+try{
+/* Lote 195 — Basquete: lobby, partida tática PvP, ranking verdadeiro e visual. */
+const L195_BB={state:null,rank:null,busy:false,err:"",uid:null,room:"",poll:0,rankAt:0};
+function l195BbAccount(){
+ const uid=l43Sess()?.uid||null;
+ if(uid!==L195_BB.uid){Object.assign(L195_BB,{uid,state:null,rank:null,err:"",room:"",rankAt:0})}
+ return uid;
+}
+function l195BbVisible(){return !!(L190_BB.ov&&L190_BB.tab==="champ"&&!L190_BB.g?.live)}
+function l195BbRefresh(){if(l195BbVisible())l190BbPaint()}
+async function l195BbCall(op,args={}){
+ if(L195_BB.busy)return;
+ const uid=l195BbAccount();if(!uid){L195_BB.err="Entre na sua conta na nuvem para jogar online.";l195BbRefresh();return}
+ const oldPhase=L195_BB.state?.phase;L195_BB.busy=true;L195_BB.err="";
+ try{
+  const s=await l43Tok();if(!s||s.uid!==uid)throw new Error("Sessão expirada. Entre novamente.");
+  const r=await l43Fetch("/rest/v1/rpc/bb195_command",{m:"POST",tok:s.at,b:{p_op:op,...args}});
+  if(l195BbAccount()!==uid)return;
+  if(op==="rank"){if(!Array.isArray(r))throw new Error("Ranking indisponível.");L195_BB.rank=r;L195_BB.rankAt=Date.now()}
+  else{if(!r||!["idle","waiting","playing","finished","abandoned"].includes(r.phase))throw new Error("Resposta inválida do servidor.");L195_BB.state=r}
+ }catch(e){if(l195BbAccount()===uid)L195_BB.err=e.st===404?"Servidor PvP ainda não configurado. A partida local continua disponível.":l43SafeErr(e)}
+ finally{L195_BB.busy=false;l195BbRefresh()}
+ if(!L195_BB.err&&L195_BB.state?.phase==="finished"&&oldPhase!=="finished"&&op!=="rank")void l195BbCall("rank");
+}
+function l195BbArena(s){
+ const attack=s.attack,actions=attack?[["drive","Infiltração","2 pts · segura contra defesa externa"],["mid","Média distância","2 pts · opção equilibrada"],["three","Bola de três","3 pts · maior risco"]]:[["paint","Fechar garrafão","Contém infiltrações"],["midguard","Marcar média distância","Contesta arremessos de dois"],["arc","Proteger perímetro","Contesta bolas de três"]];
+ const court='<div class="l195-court" role="img" aria-label="Quadra de basquete com destaque para a posse"><div class="l195-half"><i></i><b>●</b><span></span></div><div class="l195-center"></div><div class="l195-half away"><i></i><b>●</b><span></span></div><div class="l195-possession '+(attack?'mine':'theirs')+'">🏀</div></div>';
+ const done=s.phase==="finished",abandoned=s.phase==="abandoned";
+ const title=done?(s.score>s.against?"Vitória!":s.score<s.against?"Derrota":"Empate"):abandoned?"Partida encerrada":attack?"Sua posse · ataque":"Posse adversária · defesa";
+ return '<article class="l195-arena"><div class="l195-arena-top"><span>PARTIDA ONLINE · 4×4 TÁTICO</span><span>'+((done||abandoned)?"FINAL":"POSSE "+s.turn+" / "+s.total)+'</span></div><div class="l195-score"><div><small>'+esc(s.team)+'</small><strong>'+s.score+'</strong></div><div class="l195-vs">VS</div><div><small>'+esc(s.opponent)+'</small><strong>'+s.against+'</strong></div></div><div class="l195-progress"><i style="width:'+Math.min(100,(done?s.total:s.turn-1)/s.total*100)+'%"></i></div>'+court+'<h3>'+title+'</h3><p class="l195-last">'+esc(s.last||"")+'</p>'+((done||abandoned)?'<p>'+(done?"Resultado registrado no ranking online.":"Nenhum ponto foi registrado.")+'</p>':s.submitted?'<div class="l195-wait">✓ Jogada enviada. Aguardando a escolha do adversário…</div>':'<p>Escolha sua jogada. As duas decisões são reveladas juntas.</p><div class="l195-choices">'+actions.map(([k,n,d])=>'<button data-l190="pvp_move" data-v="'+k+'" '+(L195_BB.busy?"disabled":"")+'><b>'+n+'</b><small>'+d+'</small></button>').join("")+'</div>')+(!done&&!abandoned?'<div class="l195-arena-foot"><small>Prazo da posse: '+s.seconds+' s · volta ao entrar novamente</small><button data-l190="pvp_end" class="l195-secondary">Sair da partida</button></div>':'')+'</article>';
+}
+function l195BbRank(){const rows=L195_BB.rank;return '<div class="l195-rank"><div class="l195-rank-h"><h3>Ranking PvP</h3><button data-l190="pvp_rank" class="l195-secondary">Atualizar</button></div>'+(!rows?'<p>Atualize para consultar os resultados confirmados.</p>':!rows.length?'<p>Ainda não há partidas concluídas.</p>':'<div class="l195-rank-scroll"><table><thead><tr><th>#</th><th>Equipe</th><th>V</th><th>E</th><th>D</th><th>Pts</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.team)+'</td><td>'+r.wins+'</td><td>'+r.draws+'</td><td>'+r.losses+'</td><td><b>'+r.points+'</b></td></tr>').join("")+'</tbody></table></div>')+'</div>'}
+l190BbChampView=function(){
+ const uid=l195BbAccount(),s=L195_BB.state||{phase:"idle"},active=s.phase==="playing",wait=s.phase==="waiting",result=["finished","abandoned"].includes(s.phase);
+ return '<div class="l195-pvp"><div class="l195-online-h"><div><h3>Liga online</h3><p>Enfrente uma conta real. 12 posses alternadas, escolhas simultâneas, placar calculado no servidor.</p></div><span class="l195-tag">'+(uid?"CONTA CONECTADA":"SEM SESSÃO")+'</span></div>'+(!uid?'<p class="l195-alert">Entre na sua conta Supabase pela opção Nuvem do jogo.</p>':L195_BB.err?'<p class="l195-alert" role="status">'+esc(L195_BB.err)+'</p>':'')+
+ (active||result?l195BbArena(s):"")+
+ (wait?'<section class="l195-lobby"><h3>Buscando adversário…</h3><p>'+(s.room?"Sala privada "+esc(s.room):"Fila pública")+' · Não feche esta aba enquanto aguarda.</p><button data-l190="pvp_end" class="l195-secondary">Cancelar busca</button></section>':!active?'<section class="l195-lobby"><h3>'+((result)?"Nova partida":"Encontrar partida")+'</h3><p>Fila pública ou código combinado entre amigos. Os dois devem usar o mesmo código.</p><label>Código de sala (opcional)<input class="l195-room" maxlength="24" autocomplete="off" placeholder="Ex.: BRUNO-123" value="'+esc(L195_BB.room)+'" '+(!uid?"disabled":"")+'></label><div class="l195-choices"><button data-l190="pvp_join" '+(!uid||L195_BB.busy?"disabled":"")+'>Procurar jogador</button><button data-l190="pvp_status" class="l195-secondary" '+(!uid?"disabled":"")+'>Reconectar / atualizar</button></div></section>':'')+l195BbRank()+'</div>';
+};
+l190BbChampReg=function(){return l195BbCall("join",{p_team:L190S().team.name,p_room:L195_BB.room})};
+l190BbChampSync=function(){return l195BbCall("status")};
+// O placar local contra IA jamais é enviado à classificação PvP.
+l190BbChampReport=async function(){};
+(function(){
+ const oldClick=l190BbClick;l190BbClick=function(e){
+  const btn=e.target.closest("[data-l190]"),k=btn?.dataset.l190;
+  if(k&&k.startsWith("pvp_")){
+   e.preventDefault();e.stopPropagation();if(btn.disabled)return;
+   if(k==="pvp_join"){const input=L190_BB.ov?.querySelector(".l195-room");L195_BB.room=(input?.value||"").trim().toUpperCase();if(!/^[A-Z0-9-]{0,24}$/.test(L195_BB.room))return toast("Use letras, números ou hífen no código.");return l190BbChampReg()}
+   if(k==="pvp_move"){const s=L195_BB.state;if(s?.phase==="playing"&&!s.submitted)return l195BbCall("move",{p_match:s.id,p_turn:s.turn,p_move:btn.dataset.v})}
+   if(k==="pvp_end"){if(L195_BB.state?.phase==="playing"&&!confirm("Cancelar a partida? Nenhum ponto será registrado."))return;return l195BbCall("leave")}
+   if(k==="pvp_rank")return l195BbCall("rank");
+   if(k==="pvp_status")return l195BbCall("status");return;
+  }
+  const r=oldClick.apply(this,arguments);
+  if(k==="tab"&&btn.dataset.v==="champ"){if(!L195_BB.busy)void l195BbCall("status")}
+  return r;
+ };
+ const oldPaint=l190BbPaint;l190BbPaint=function(){
+  // Preserve o código digitado quando a atualização do servidor repinta a tela.
+  const oldInput=L190_BB.ov?.querySelector(".l195-room");
+  if(oldInput){L195_BB.room=oldInput.value; if(document.activeElement===oldInput&&l195BbVisible()&&!L195_BB.state?.id&&!L195_BB.err)return}
+  const r=oldPaint.apply(this,arguments),ov=L190_BB.ov;if(!ov||L190_BB.g?.live)return r;
+  const tab=ov.querySelector('[data-l190="tab"][data-v="champ"]');if(tab)tab.textContent="🌐 Liga online";
+  if(L190_BB.tab==="jogo"){const body=ov.querySelector(".l190-bb-body"),hero=body?.querySelector(".l190-bb-hero");if(hero){const mode=document.createElement("div");mode.className="l195-mode";mode.innerHTML='<button data-l190="match"><small>PARTIDA LOCAL</small><b>4×4 arcade</b><span>Jogue em tempo real contra a IA.</span></button><button data-l190="tab" data-v="champ"><small>MULTIPLAYER</small><b>Liga online</b><span>Dispute contra jogadores reais.</span></button>';hero.after(mode)}}
+  return r;
+ };
+ setInterval(()=>{if(!l195BbVisible()||L195_BB.busy||!l195BbAccount()||document.hidden)return;const s=L195_BB.state;if(!s||s.phase==="waiting"||s.phase==="playing"){void l195BbCall("status")}else if(Date.now()-L195_BB.rankAt>60000&&!L195_BB.err){void l195BbCall("rank")}},3000);
+ const css=document.createElement("style");css.textContent=`
+ .l190-bb-ov:not(.l191-live){--bb-bg:#101722;--bb-panel:#1a2534;--bb-line:#314257;--bb-orange:#fbad53;background:radial-gradient(ellipse at top,#293444,#101722 60%);font-family:system-ui,sans-serif}
+ .l190-bb-ov:not(.l191-live) .l190-bb-box{width:min(1240px,100%);background:var(--bb-bg);border-inline:1px solid #354252}
+ .l190-bb-hd{padding:15px 18px;background:#141d29}.l190-bb-tabs{padding:12px 16px;gap:8px;background:#192230}.l190-bb-tabs button{border-color:#34485e;border-radius:8px;padding:10px 15px}.l190-bb-tabs button.on{background:#fbad53;color:#18140f;border-color:#fbad53;box-shadow:none}
+ .l190-bb-body{padding:20px 22px 30px;scrollbar-color:#556c81 #151e29}.l190-bb-hero{border-radius:16px;background:linear-gradient(110deg,#1e344c,#2a2634 72%,#73481f);border-color:#4e5365;padding:23px}.l190-bb-hero h3{font-size:clamp(22px,4vw,34px);letter-spacing:-.025em}.l190-bb-hero small{color:#ffc177}.l190-bb-card{background:#1a2534;border-color:#344558;border-radius:14px;padding:20px;margin-bottom:15px}.l190-bb-card h2{color:#f4f6fb}.l190-kpi>div{border:1px solid #35495d;border-radius:10px;background:#101b28;padding:13px}.l190-kpi small{color:#a7bbcf}.l190-kpi b{display:block;color:#f4f7fb;font-size:clamp(15px,2.3vw,23px);overflow-wrap:anywhere}.l190-it{border-color:#334458;background:#14202d;padding:13px}.l190-it small{color:#afc0d2}.l190-bb-card button.y,.l195-mode button,.l195-choices button,.l195-secondary{border:1px solid #5b6875;border-radius:10px;padding:12px;background:#26374b;color:#f4f6fa;font-weight:700;cursor:pointer}.l190-bb-card button.y,.l195-choices button:not(.l195-secondary){background:#fbad53;color:#211b14;border-color:#fbad53}.l190-bb-card button:disabled{opacity:.5;cursor:not-allowed}
+ .l195-mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px}.l195-mode button{text-align:left;display:grid;gap:7px;padding:20px;min-height:116px;background:linear-gradient(145deg,#233a51,#162433);border-color:#3b526a}.l195-mode button:last-child{background:linear-gradient(145deg,#614227,#2c2429);border-color:#b57b42}.l195-mode b{font-size:21px}.l195-mode small{color:#ffc177;letter-spacing:.07em}.l195-mode span{font-size:13px;color:#c5d1dc;font-weight:400}
+ .l195-online-h,.l195-arena-top,.l195-arena-foot,.l195-rank-h{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.l195-online-h h3,.l195-pvp h3{margin:0;color:#f7f8fa}.l195-online-h p{max-width:620px}.l195-tag{font-size:11px;color:#b0e0b9;background:#233b35;border:1px solid #467360;padding:7px 10px;border-radius:20px;font-weight:800}.l195-alert{border:1px solid #a97844;background:#493623;padding:12px;border-radius:9px}.l195-lobby,.l195-rank,.l195-arena{margin-top:16px;background:#111c29;border:1px solid #3a4d61;border-radius:14px;padding:16px}.l195-lobby label{display:grid;gap:6px;color:#bdcce0;margin-top:12px}.l195-room{width:100%;max-width:300px;padding:12px;border:1px solid #506579;border-radius:9px;background:#0b141f;color:white;font:inherit;box-sizing:border-box}.l195-arena-top{font-size:11px;font-weight:800;letter-spacing:.07em;color:#ffbc76}.l195-score{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:16px 0}.l195-score small{display:block;overflow-wrap:anywhere;color:#d0ddea;font-weight:700}.l195-score strong{display:block;font-size:clamp(36px,9vw,68px);font-variant-numeric:tabular-nums;line-height:1.1;color:#fff1d6}.l195-vs{color:#869aab;font-weight:800}.l195-progress{height:5px;background:#263649;border-radius:8px;overflow:hidden}.l195-progress i{display:block;background:#f5ac55;height:100%}.l195-court{height:clamp(110px,23vw,210px);max-width:660px;margin:15px auto;display:flex;position:relative;overflow:hidden;border:2px solid #f7e3ba;border-radius:8px;background:repeating-linear-gradient(90deg,#a96d38 0 30px,#b77d42 30px 60px)}.l195-half{position:relative;flex:1;border:1px solid #f5e5c7;overflow:hidden}.l195-half i{position:absolute;top:20%;left:-25%;width:75%;height:60%;border:2px solid #fff1d8;border-radius:50%}.l195-half span{position:absolute;left:0;top:35%;height:30%;width:25%;border:2px solid #fff0d5;background:#244a6d66}.l195-half.away{transform:scaleX(-1)}.l195-half b{position:absolute;left:4%;top:42%;color:#ffd4a1;z-index:2}.l195-center{position:absolute;top:34%;left:50%;transform:translateX(-50%);width:16%;height:32%;border:2px solid #fff0d5;border-radius:50%;z-index:2}.l195-possession{position:absolute;top:45%;font-size:24px;z-index:3;filter:drop-shadow(0 3px 3px #0008)}.l195-possession.mine{left:65%}.l195-possession.theirs{left:31%}.l195-last{padding:10px;background:#223449;border-radius:8px}.l195-choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.l195-choices button{flex:1 1 145px;text-align:left}.l195-choices button small{display:block;font-size:12px;font-weight:500;margin-top:5px}.l195-choices button:disabled{opacity:.5}.l195-wait{padding:14px;background:#1e4339;border-radius:10px;color:#bce9c7}.l195-arena-foot{margin-top:12px;color:#b2c2d3}.l195-rank-scroll{overflow:auto}.l195-rank table{width:100%;border-collapse:collapse;margin-top:10px;text-align:center;min-width:300px}.l195-rank th,.l195-rank td{padding:10px 6px;border-bottom:1px solid #334457}.l195-rank th{color:#a9b9cb;font-size:12px}.l195-rank td:nth-child(2),.l195-rank th:nth-child(2){text-align:left}.l195-rank td:last-child{color:#fbc27d}
+ @media(max-width:600px){.l190-bb-body{padding:10px 10px 24px}.l190-bb-hero,.l190-bb-card{padding:14px}.l195-mode{gap:8px}.l195-mode button{padding:12px;min-height:100px}.l195-mode b{font-size:16px}.l195-rank th,.l195-rank td{padding:8px 4px}.l190-it{gap:6px;padding:9px}.l195-lobby,.l195-arena,.l195-rank{padding:12px}}
+ `;document.head.appendChild(css);
+ try{L81_LOG.unshift(["Lote 195","21/12/2026","Basquete — Liga PvP","Partidas reais 4×4 táticas em 12 posses; busca pública e por código, placar servidor, ranking exclusivo de partidas concluídas; visual renovado. Requer a migração SQL do Lote 195."])}catch(e){}
+})();
+}catch(e){console.error("[Lote 195 basquete]",e)}
 try{window.l190BbClose=l190BbClose;window.l190BbPauseToggle=l190BbPauseToggle;window.l190BbOpen=l190BbOpen;window.l190BbStartMatch=l190BbStartMatch;window.l190BbLeaveMatch=l190BbLeaveMatch;window.l190BbHaltLive=l190BbHaltLive;window.l190BbEscLive=l190BbEscLive;window.L190_BB=L190_BB}catch(e){}
 })();
 
@@ -33346,7 +33425,7 @@ try{window.l190BbClose=l190BbClose;window.l190BbPauseToggle=l190BbPauseToggle;wi
 /* ===== Lote 191 · Basquete tela cheia 4x4 (v191) ===== */
 (function(){
 "use strict";
-try{document.title="Crims Deluxe 3 · v191"}catch(e){}
+/* Versão única: título HTML (Lote 202). */
 try{
  const _f=l139Fun;
  l139Fun=function(){
@@ -33382,8 +33461,8 @@ BASQUETE
 /* ===== Lote 192 · Basquete visual, cesta e saída segura (v192) ===== */
 (function(){
 "use strict";
-try{document.title="Crims Deluxe 3 · v192"}catch(e){}
-try{const _s=VW.sys;VW.sys=function(){return _s.apply(this,arguments).replace(/versão \d+/g,"versão 192").replace(/v189/g,"v192").replace(/v190/g,"v192").replace(/v191/g,"v192")}}catch(e){}
+/* Versão única: título HTML (Lote 202). */
+/* Versão única: VW.sys usa o título HTML. */
 try{if(typeof window.l190BbLeaveMatch!=="function"&&typeof l190BbLeaveMatch==="function")window.l190BbLeaveMatch=l190BbLeaveMatch}catch(e){}
 try{
  setInterval(()=>{
@@ -34494,7 +34573,7 @@ BASQUETE
           P.recrutas = P.recrutas.filter(n => n && n.recrutado && n.x != null);
           seguirRecruta(dt);
           defender(dt);
-          if (!P.bandidoCarro && !P.bandidoNoCarro && !L200_C.case) {
+          if (!P.bandidoCarro && !P.bandidoNoCarro && !l200CurrentCase()) {
             P.bandidoT = (P.bandidoT == null ? 180 : P.bandidoT) - dt;
             if (P.bandidoT <= 0) { P.bandidoT = 180; spawnBandido(); }
           }
@@ -34726,7 +34805,13 @@ function l195Pol(){if(!S.policia||typeof S.policia!=="object")S.policia={};const
 function l195Viatura(){const s=l144St();return L141.on&&l195Pol().ronda&&s.car&&s.car.policial&&!s.drv?s.car:null}
 // Lote 201: a Blitz depende da posição do policial, não da distância à viatura.
 function l195City(p){return !!(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<=L141_WX&&p.y<=L141_WY)}
-function l195Near(){return !!(l195Viatura()&&!L146.ride&&l195City(L141.pl))}
+// A ronda, e não a existência da viatura, habilita a Blitz a pé.
+function l195Account(){try{return typeof l43Sess==="function"?(l43Sess()?.uid||"local"):"local"}catch(e){return "local"}}
+function l195Duty(){return !!(L141.on&&l195Pol().ronda)}
+function l195Near(){return !!(l195Duty()&&!l144St().drv&&!L146.ride&&l195City(L141.pl))}
+function l195RunValid(b){const pl=L141.pl;return !!(b&&l195Duty()&&b.uid===l195Account()&&l195City(pl)&&Math.hypot(pl.x-b.x,pl.y-b.y)<=(b.reach||520))}
+function l195SyncRun(){const b=L195_BL.run;if(!b)return;if(!l195RunValid(b)){l195BlitzEnd(true);return}const p=l195Pol();if(!p.blitz||p.blitz.x!==b.x||p.blitz.y!==b.y||!p.blitz.ativo)p.blitz={ativo:true,x:b.x,y:b.y,hz:b.hz,l:b.l,dir:b.dir}}
+function l195StartHint(){if(!l195Duty())return "Inicie a ronda policial.";if(L146.ride)return "Desça do transporte antes de iniciar.";if(!l195City(L141.pl))return "Volte às ruas da Cidade.";if(l144St().drv)return "Pare a viatura e saia para montar a Blitz.";return ""}
 function l195Lane(c){return c.l*L141_ST+(c.hz?(c.dir>0?L141_RW*.7:L141_RW*.3):(c.dir>0?L141_RW*.3:L141_RW*.7))}
 function l195Same(c,b){return c.hz===b.hz&&c.l===b.l&&c.dir===b.dir}
 function l195XY(b,p){return b.hz?[p,b.lane]:[b.lane,p]}
@@ -34755,23 +34840,27 @@ function l195Place(pos,v){
 }
 function l195Direction(b){return b.hz?(b.dir>0?"→ Leste":"← Oeste"):(b.dir>0?"↓ Sul":"↑ Norte")}
 function l195BlitzStart(){
- if(!l195Near())return toast("Inicie a ronda, saia da viatura e fique na cidade.");
- if(L195_BL.run)return toast("Encerre a Blitz atual antes de montar outra.");
+ l195SyncRun();
+ if(L195_BL.run){toast("Encerre a Blitz atual antes de montar outra.");return false}
+ const hint=l195StartHint();if(hint){toast(hint);return false}
  const p=l195Pol(),v=l195Viatura(),b=l195Place(L141.pl,v);if(!b)return toast("Não encontrei uma faixa de circulação nesta região.");
  // Reconciliar a posição visual do anfitrião com a simulação local antes de iniciar a fila.
  if(typeof L167!=="undefined"&&L167.on)for(const c of L141.cars){
   if(!l195Same(c,b)||c.off||c.l167off||!Number.isFinite(c.x)||!Number.isFinite(c.y))continue;
   const axis=b.hz?c.x:c.y;if(axis>=-80&&axis<=(b.hz?L141_WX:L141_WY)+80){c.p=axis;c.cv=Number.isFinite(c.cv)?c.cv:c.v}
  }
- L195_BL.run={...b,reach:Math.max(520,b.dist+230),owner:p,queue:new Map(),released:new Set(),done:0};
+ L195_BL.run={...b,reach:Math.max(520,b.dist+230),uid:l195Account(),queue:new Map(),released:new Set(),done:0};
  p.blitz={ativo:true,x:b.x,y:b.y,hz:b.hz,l:b.l,dir:b.dir};
- toast("🚨 Blitz ativa · "+l195Direction(b)+". Vá até a marcação e aborde a fila.");
+ toast("🚨 Blitz ativa · "+l195Direction(b)+". Vá até a marcação e aborde a fila.");l195BlitzUI();return true;
 }
 function l195BlitzCloseMenu(){if(L195_BL.menu)L195_BL.menu.remove();L195_BL.menu=null}
 function l195BlitzEnd(silent=false){
- if(!L195_BL.run)return;
- L195_BL.run=null;l195Pol().blitz=null;l195BlitzCloseMenu();
- if(!silent)toast("🚨 Blitz encerrada. Trânsito liberado.");
+ const b=L195_BL.run;
+ L195_BL.run=null;
+ // Uma troca real de conta não pode apagar os dados do novo usuário.
+ if(!b||b.uid===l195Account())l195Pol().blitz=null;
+ l195BlitzCloseMenu();
+ if(!silent&&b)toast("🚨 Blitz encerrada. Trânsito liberado.");
 }
 function l195BlitzHead(b=L195_BL.run){if(!b)return null;return [...b.queue.values()].filter(q=>!q.car.off&&L141.cars.includes(q.car)).sort((a,c)=>(c.car.p-a.car.p)*b.dir)[0]||null}
 function l195BlitzStop(c,lane){
@@ -34787,7 +34876,8 @@ function l195BlitzStop(c,lane){
  return null;
 }
 function l195BlitzRelease(q){const b=L195_BL.run;if(!b||!b.queue.has(q.car))return;b.queue.delete(q.car);b.released.add(q.car);b.done++}
-function l195Ready(q){const pl=L141.pl,b=L195_BL.run;return !!(b&&q&&pl&&l195Viatura()&&q===l195BlitzHead(b)&&Math.abs(q.car.cv)<6&&Math.hypot(pl.x-q.car.x,pl.y-q.car.y)<195)}
+function l195Ready(q){const pl=L141.pl,b=L195_BL.run;return !!(b&&q&&pl&&l195Near()&&q===l195BlitzHead(b)&&Math.abs(q.car.cv)<6&&Math.hypot(pl.x-q.car.x,pl.y-q.car.y)<195)}
+function l200CurrentCase(){try{return typeof L200_C!=="undefined"&&L200_C.case}catch(e){return null}}
 function l195BlitzAction(q,k){
  // Fecha antes de qualquer validação, aviso ou gravação. Uma ação por abertura.
  l195BlitzCloseMenu();if(!l195Ready(q))return toast("Aproxime-se do primeiro carro parado.");
@@ -34798,7 +34888,7 @@ function l195BlitzAction(q,k){
  case "deixar":rank=q.checked&&!ir?1:0;msg="Veículo liberado.";break;
  case "multar":if(!q.checked)return toast("Confira os documentos primeiro.");if(!ir){rank=-2;msg="Multa indevida; veículo liberado."}else{rank=ok?2:-1;cash=ok?400+Math.floor(Math.random()*600):0;msg=ok?"Multa aplicada.":"Multa contestada."}break;
  case "apreender":if(!q.checked||!ir)return toast("É necessário confirmar uma irregularidade.");rank=ok?3:-2;cash=ok?1500:0;msg=ok?"Veículo apreendido.":"Apreensão não concluída; via liberada.";break;
- case "prender":if(p.bandidoNoCarro||(typeof L200_C!=="undefined"&&L200_C.case))return toast("Conclua primeiro a abordagem ou entregue o detido na delegacia.");if(!q.checked||!ir)return toast("Confira se há irregularidade antes de prender.");if(ok){p.presos++;p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;rank=3;msg="Detido na viatura. Leve-o à delegacia."}else{rank=-3;msg="Não foi possível prender; veículo liberado."}break;
+ case "prender":if(!l195Viatura())return toast("É necessária uma viatura disponível para transportar o detido.");if(p.bandidoNoCarro||(typeof l200CaseStep==="function"&&l200CurrentCase()))return toast("Conclua primeiro a abordagem ou entregue o detido na delegacia.");if(!q.checked||!ir)return toast("Confira se há irregularidade antes de prender.");if(ok){p.presos++;p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;rank=3;msg="Detido na viatura. Leve-o à delegacia."}else{rank=-3;msg="Não foi possível prender; veículo liberado."}break;
  case "matar":rank=-15;cash=-1000;msg="Ação extrema. Patente reduzida.";break;
  default:return;
  }
@@ -34814,21 +34904,32 @@ function l195BlitzMenu(){
  document.body.appendChild(menu);L195_BL.menu=menu;
 }
 function l195BlitzUI(){
- const b=L195_BL.run,near=l195Near();
- if(!L141.on||(!near&&!b)){L195_BL.ui?.remove();L195_BL.ui=null;return}
- if(!L195_BL.ui){const el=document.createElement("div");el.className="l195-bl-panel";el.addEventListener("click",e=>{e.stopPropagation();const k=e.target.closest("[data-bl]")?.dataset.bl;if(k==="start")l195BlitzStart();if(k==="approach")l195BlitzMenu();if(k==="end"){l195BlitzEnd();l195BlitzUI()}});document.body.appendChild(el);L195_BL.ui=el}
- const q=l195BlitzHead(b),ready=l195Ready(q),n=b?b.queue.size:0;
+ const b=L195_BL.run, duty=l195Duty();
+ if(!duty){L195_BL.ui?.remove();L195_BL.ui=null;return}
+ if(!L195_BL.ui){
+  const el=document.createElement("div");el.className="l195-bl-panel";
+  el.innerHTML='<b data-bl-title></b><small data-bl-status></small><div><button data-bl="start">Fazer Blitz aqui</button><button data-bl="approach">Abordar próximo</button><button data-bl="end">Encerrar</button></div>';
+  el.addEventListener("click",e=>{e.stopPropagation();const k=e.target.closest("[data-bl]")?.dataset.bl;if(k==="start")l195BlitzStart();if(k==="approach")l195BlitzMenu();if(k==="end")l195BlitzEnd();l195BlitzUI()});
+  document.body.appendChild(el);L195_BL.ui=el;
+ }
+ const el=L195_BL.ui,q=l195BlitzHead(b),ready=l195Ready(q);
+ const title=el.querySelector?.("[data-bl-title]"),status=el.querySelector?.("[data-bl-status]");
+ if(!title||!status)return;
+ const hint=l195StartHint();
+ title.textContent=b?"🚨 Blitz ativa · "+l195Direction(b):"🚔 Ronda policial";
  const dist=b&&L141.pl?Math.round(Math.hypot(b.x-L141.pl.x,b.y-L141.pl.y)):0;
- const html=b?'<b>🚨 Blitz ativa · '+l195Direction(b)+'</b><small>'+n+' na fila · '+b.done+' abordados · '+dist+' m da marcação</small><div><button data-bl="approach" '+(ready?"":"disabled")+'>Abordar próximo</button><button data-bl="end">Encerrar</button></div>':'<b>🚔 Ronda policial</b><button data-bl="start">Fazer Blitz aqui</button>';
- if(L195_BL.ui.dataset.html!==html){L195_BL.ui.dataset.html=html;L195_BL.ui.innerHTML=html}
+ status.textContent=b?b.queue.size+" na fila · "+b.done+" abordados · "+dist+" m da marcação"+(l144St().drv?" · Saia da viatura para abordar":""):(hint||"Posicione-se onde deseja montar a Blitz.");
+ const start=el.querySelector('[data-bl="start"]'),approach=el.querySelector('[data-bl="approach"]'),end=el.querySelector('[data-bl="end"]');
+ start.hidden=!!b;start.disabled=!!hint;approach.hidden=!b;approach.disabled=!ready;end.hidden=!b;
 }
+
 (function(){
  const old=L141.hookO;L141.hookO=function(c,O,vis,t){if(old)old.apply(this,arguments);const b=L195_BL.run;if(!b||!vis(b.x-100,b.y-100,200,200))return;
  O.push({y:b.y,f:()=>{c.save();c.translate(b.x,b.y);if(!b.hz)c.rotate(Math.PI/2);if(b.dir<0)c.rotate(Math.PI);c.strokeStyle="#ffcf43";c.lineWidth=6;c.setLineDash([12,6]);c.beginPath();c.moveTo(37,-65);c.lineTo(37,65);c.stroke();c.setLineDash([]);for(const y of [-70,70]){c.fillStyle="#ff8b21";c.beginPath();c.moveTo(37,y-13);c.lineTo(25,y+12);c.lineTo(49,y+12);c.fill()}c.restore();c.save();c.font="bold 16px system-ui";c.textAlign="center";c.fillStyle="#ffdf6d";c.fillText("🚨 BLITZ "+l195Direction(b),b.x,b.y-85);c.restore()}})
  };
  if(typeof l141Mini==="function"){const oldMini=l141Mini;l141Mini=function(cv,big){const r=oldMini.apply(this,arguments),b=L195_BL.run;if(!b||!cv||!l195City(L141.pl))return r;try{const c=cv.getContext("2d"),m=l141MiniMap(cv);c.save();c.fillStyle="#ffcc36";c.strokeStyle="#101723";c.lineWidth=1.5;c.beginPath();c.arc(m.ox+b.x*m.s,m.oy+b.y*m.s,4,0,Math.PI*2);c.fill();c.stroke();c.restore()}catch(e){}return r}}
- const oldStep=l141Step;l141Step=function(dt){const b=L195_BL.run,v=l195Viatura();if(b&&(!v||b.owner!==l195Pol()||!l195Near()||Math.hypot(L141.pl.x-b.x,L141.pl.y-b.y)>(b.reach||520)))l195BlitzEnd(true);
-  const r=oldStep.apply(this,arguments),a=L195_BL.run;
+ const oldStep=l141Step;l141Step=function(dt){l195SyncRun();
+  const r=oldStep.apply(this,arguments);l195SyncRun();const a=L195_BL.run;
   if(a){for(const [c] of a.queue){const d=(a.p-c.p)*c.dir;if(c.off||!L141.cars.includes(c)||d<-2||d>900)a.queue.delete(c)}}
   return r;
  };
@@ -34837,88 +34938,12 @@ function l195BlitzUI(){
  const oldApply=l167Apply;l167Apply=function(){const b=L195_BL.run;if(!b)return oldApply.apply(this,arguments);const local=L141.cars.filter(c=>l195Same(c,b)).map(c=>[c,c.x,c.y]);const r=oldApply.apply(this,arguments);for(const [c,x,y] of local){c.x=x;c.y=y;c.l167off=c.off?1:0}return r};
  const close=l141Close;l141Close=function(){l195BlitzEnd(true);L195_BL.ui?.remove();L195_BL.ui=null;return close.apply(this,arguments)};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L195_BL.menu){e.preventDefault();e.stopImmediatePropagation();l195BlitzCloseMenu()}},true);
- setInterval(()=>{try{const p=l195Pol();if(!L195_BL.run&&p.blitz)p.blitz=null;if(!L141.on||L195_BL.run&&(!l195Near()||L195_BL.run.owner!==p))l195BlitzEnd(true);l195BlitzUI()}catch(e){console.error("Blitz UI",e)}},300);
- const st=document.createElement("style");st.textContent='.l195-bl-panel{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:99999;background:#101e2c;color:#f2f6fa;border:1px solid #51728b;border-radius:14px;padding:12px 16px;box-shadow:0 8px 25px #0009;display:grid;gap:7px;min-width:200px;text-align:center}.l195-bl-panel small{color:#a9c0d0}.l195-bl-panel button,.l195-bl-modal button{border:1px solid #536b80;border-radius:9px;padding:10px 13px;background:#243a50;color:#fff;font-weight:700;cursor:pointer}.l195-bl-panel button+button{margin-left:6px}.l195-bl-panel button:disabled{opacity:.45;cursor:not-allowed}.l195-bl-modal{position:fixed;inset:0;z-index:1000001;background:#0009;display:grid;place-items:center;padding:16px}.l195-bl-modal section{width:min(420px,100%);background:#12202f;color:#fff;border:1px solid #65829a;border-radius:16px;padding:18px;box-shadow:0 16px 48px #0009}.l195-bl-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px}.l195-bl-modal p{color:#b9cbd9}.l195-bl-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.l195-bl-actions .good{background:#1c6550}.l195-bl-actions .danger{background:#64313b}';document.head.appendChild(st);
+ setInterval(()=>{try{const p=l195Pol();if(!L195_BL.run&&p.blitz)p.blitz=null;l195SyncRun();l195BlitzUI()}catch(e){console.error("Blitz UI",e)}},300);
+ const st=document.createElement("style");st.textContent='.l195-bl-panel{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:1000000;max-width:min(92vw,400px);background:#101e2c;color:#f2f6fa;border:1px solid #51728b;border-radius:14px;padding:12px 16px;box-shadow:0 8px 25px #0009;display:grid;gap:7px;min-width:200px;text-align:center}.l195-bl-panel [hidden]{display:none!important}.l195-bl-panel small{color:#a9c0d0}.l195-bl-panel button,.l195-bl-modal button{border:1px solid #536b80;border-radius:9px;padding:10px 13px;background:#243a50;color:#fff;font-weight:700;cursor:pointer}.l195-bl-panel button+button{margin-left:6px}.l195-bl-panel button:disabled{opacity:.45;cursor:not-allowed}.l195-bl-modal{position:fixed;inset:0;z-index:1000001;background:#0009;display:grid;place-items:center;padding:16px}.l195-bl-modal section{width:min(420px,100%);background:#12202f;color:#fff;border:1px solid #65829a;border-radius:16px;padding:18px;box-shadow:0 16px 48px #0009}.l195-bl-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px}.l195-bl-modal p{color:#b9cbd9}.l195-bl-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.l195-bl-actions .good{background:#1c6550}.l195-bl-actions .danger{background:#64313b}';document.head.appendChild(st);
  try{L81_LOG.unshift(["Lote 195","21/12/2026","Blitz policial — tráfego real","Abordagem de veículos em circulação, fila física, liberação individual, menu único e documentos sem recompensas repetidas."])}catch(e){}
 })();
 
-/* Lote 195 — Basquete: lobby, partida tática PvP, ranking verdadeiro e visual. */
-const L195_BB={state:null,rank:null,busy:false,err:"",uid:null,room:"",poll:0,rankAt:0};
-function l195BbAccount(){
- const uid=l43Sess()?.uid||null;
- if(uid!==L195_BB.uid){Object.assign(L195_BB,{uid,state:null,rank:null,err:"",room:"",rankAt:0})}
- return uid;
-}
-function l195BbVisible(){return !!(L190_BB.ov&&L190_BB.tab==="champ"&&!L190_BB.g?.live)}
-function l195BbRefresh(){if(l195BbVisible())l190BbPaint()}
-async function l195BbCall(op,args={}){
- if(L195_BB.busy)return;
- const uid=l195BbAccount();if(!uid){L195_BB.err="Entre na sua conta na nuvem para jogar online.";l195BbRefresh();return}
- const oldPhase=L195_BB.state?.phase;L195_BB.busy=true;L195_BB.err="";
- try{
-  const s=await l43Tok();if(!s||s.uid!==uid)throw new Error("Sessão expirada. Entre novamente.");
-  const r=await l43Fetch("/rest/v1/rpc/bb195_command",{m:"POST",tok:s.at,b:{p_op:op,...args}});
-  if(l195BbAccount()!==uid)return;
-  if(op==="rank"){if(!Array.isArray(r))throw new Error("Ranking indisponível.");L195_BB.rank=r;L195_BB.rankAt=Date.now()}
-  else{if(!r||!["idle","waiting","playing","finished","abandoned"].includes(r.phase))throw new Error("Resposta inválida do servidor.");L195_BB.state=r}
- }catch(e){if(l195BbAccount()===uid)L195_BB.err=e.st===404?"Servidor PvP ainda não configurado. A partida local continua disponível.":l43SafeErr(e)}
- finally{L195_BB.busy=false;l195BbRefresh()}
- if(!L195_BB.err&&L195_BB.state?.phase==="finished"&&oldPhase!=="finished"&&op!=="rank")void l195BbCall("rank");
-}
-function l195BbArena(s){
- const attack=s.attack,actions=attack?[["drive","Infiltração","2 pts · segura contra defesa externa"],["mid","Média distância","2 pts · opção equilibrada"],["three","Bola de três","3 pts · maior risco"]]:[["paint","Fechar garrafão","Contém infiltrações"],["midguard","Marcar média distância","Contesta arremessos de dois"],["arc","Proteger perímetro","Contesta bolas de três"]];
- const court='<div class="l195-court" role="img" aria-label="Quadra de basquete com destaque para a posse"><div class="l195-half"><i></i><b>●</b><span></span></div><div class="l195-center"></div><div class="l195-half away"><i></i><b>●</b><span></span></div><div class="l195-possession '+(attack?'mine':'theirs')+'">🏀</div></div>';
- const done=s.phase==="finished",abandoned=s.phase==="abandoned";
- const title=done?(s.score>s.against?"Vitória!":s.score<s.against?"Derrota":"Empate"):abandoned?"Partida encerrada":attack?"Sua posse · ataque":"Posse adversária · defesa";
- return '<article class="l195-arena"><div class="l195-arena-top"><span>PARTIDA ONLINE · 4×4 TÁTICO</span><span>'+((done||abandoned)?"FINAL":"POSSE "+s.turn+" / "+s.total)+'</span></div><div class="l195-score"><div><small>'+esc(s.team)+'</small><strong>'+s.score+'</strong></div><div class="l195-vs">VS</div><div><small>'+esc(s.opponent)+'</small><strong>'+s.against+'</strong></div></div><div class="l195-progress"><i style="width:'+Math.min(100,(done?s.total:s.turn-1)/s.total*100)+'%"></i></div>'+court+'<h3>'+title+'</h3><p class="l195-last">'+esc(s.last||"")+'</p>'+((done||abandoned)?'<p>'+(done?"Resultado registrado no ranking online.":"Nenhum ponto foi registrado.")+'</p>':s.submitted?'<div class="l195-wait">✓ Jogada enviada. Aguardando a escolha do adversário…</div>':'<p>Escolha sua jogada. As duas decisões são reveladas juntas.</p><div class="l195-choices">'+actions.map(([k,n,d])=>'<button data-l190="pvp_move" data-v="'+k+'" '+(L195_BB.busy?"disabled":"")+'><b>'+n+'</b><small>'+d+'</small></button>').join("")+'</div>')+(!done&&!abandoned?'<div class="l195-arena-foot"><small>Prazo da posse: '+s.seconds+' s · volta ao entrar novamente</small><button data-l190="pvp_end" class="l195-secondary">Sair da partida</button></div>':'')+'</article>';
-}
-function l195BbRank(){const rows=L195_BB.rank;return '<div class="l195-rank"><div class="l195-rank-h"><h3>Ranking PvP</h3><button data-l190="pvp_rank" class="l195-secondary">Atualizar</button></div>'+(!rows?'<p>Atualize para consultar os resultados confirmados.</p>':!rows.length?'<p>Ainda não há partidas concluídas.</p>':'<div class="l195-rank-scroll"><table><thead><tr><th>#</th><th>Equipe</th><th>V</th><th>E</th><th>D</th><th>Pts</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.team)+'</td><td>'+r.wins+'</td><td>'+r.draws+'</td><td>'+r.losses+'</td><td><b>'+r.points+'</b></td></tr>').join("")+'</tbody></table></div>')+'</div>'}
-l190BbChampView=function(){
- const uid=l195BbAccount(),s=L195_BB.state||{phase:"idle"},active=s.phase==="playing",wait=s.phase==="waiting",result=["finished","abandoned"].includes(s.phase);
- return '<div class="l195-pvp"><div class="l195-online-h"><div><h3>Liga online</h3><p>Enfrente uma conta real. 12 posses alternadas, escolhas simultâneas, placar calculado no servidor.</p></div><span class="l195-tag">'+(uid?"CONTA CONECTADA":"SEM SESSÃO")+'</span></div>'+(!uid?'<p class="l195-alert">Entre na sua conta Supabase pela opção Nuvem do jogo.</p>':L195_BB.err?'<p class="l195-alert" role="status">'+esc(L195_BB.err)+'</p>':'')+
- (active||result?l195BbArena(s):"")+
- (wait?'<section class="l195-lobby"><h3>Buscando adversário…</h3><p>'+(s.room?"Sala privada "+esc(s.room):"Fila pública")+' · Não feche esta aba enquanto aguarda.</p><button data-l190="pvp_end" class="l195-secondary">Cancelar busca</button></section>':!active?'<section class="l195-lobby"><h3>'+((result)?"Nova partida":"Encontrar partida")+'</h3><p>Fila pública ou código combinado entre amigos. Os dois devem usar o mesmo código.</p><label>Código de sala (opcional)<input class="l195-room" maxlength="24" autocomplete="off" placeholder="Ex.: BRUNO-123" value="'+esc(L195_BB.room)+'" '+(!uid?"disabled":"")+'></label><div class="l195-choices"><button data-l190="pvp_join" '+(!uid||L195_BB.busy?"disabled":"")+'>Procurar jogador</button><button data-l190="pvp_status" class="l195-secondary" '+(!uid?"disabled":"")+'>Reconectar / atualizar</button></div></section>':'')+l195BbRank()+'</div>';
-};
-l190BbChampReg=function(){return l195BbCall("join",{p_team:L190S().team.name,p_room:L195_BB.room})};
-l190BbChampSync=function(){return l195BbCall("status")};
-// O placar local contra IA jamais é enviado à classificação PvP.
-l190BbChampReport=async function(){};
-(function(){
- const oldClick=l190BbClick;l190BbClick=function(e){
-  const btn=e.target.closest("[data-l190]"),k=btn?.dataset.l190;
-  if(k&&k.startsWith("pvp_")){
-   e.preventDefault();e.stopPropagation();if(btn.disabled)return;
-   if(k==="pvp_join"){const input=L190_BB.ov?.querySelector(".l195-room");L195_BB.room=(input?.value||"").trim().toUpperCase();if(!/^[A-Z0-9-]{0,24}$/.test(L195_BB.room))return toast("Use letras, números ou hífen no código.");return l190BbChampReg()}
-   if(k==="pvp_move"){const s=L195_BB.state;if(s?.phase==="playing"&&!s.submitted)return l195BbCall("move",{p_match:s.id,p_turn:s.turn,p_move:btn.dataset.v})}
-   if(k==="pvp_end"){if(L195_BB.state?.phase==="playing"&&!confirm("Cancelar a partida? Nenhum ponto será registrado."))return;return l195BbCall("leave")}
-   if(k==="pvp_rank")return l195BbCall("rank");
-   if(k==="pvp_status")return l195BbCall("status");return;
-  }
-  const r=oldClick.apply(this,arguments);
-  if(k==="tab"&&btn.dataset.v==="champ"){if(!L195_BB.busy)void l195BbCall("status")}
-  return r;
- };
- const oldPaint=l190BbPaint;l190BbPaint=function(){
-  // Preserve o código digitado quando a atualização do servidor repinta a tela.
-  const oldInput=L190_BB.ov?.querySelector(".l195-room");
-  if(oldInput){L195_BB.room=oldInput.value; if(document.activeElement===oldInput&&l195BbVisible()&&!L195_BB.state?.id&&!L195_BB.err)return}
-  const r=oldPaint.apply(this,arguments),ov=L190_BB.ov;if(!ov||L190_BB.g?.live)return r;
-  const tab=ov.querySelector('[data-l190="tab"][data-v="champ"]');if(tab)tab.textContent="🌐 Liga online";
-  if(L190_BB.tab==="jogo"){const body=ov.querySelector(".l190-bb-body"),hero=body?.querySelector(".l190-bb-hero");if(hero){const mode=document.createElement("div");mode.className="l195-mode";mode.innerHTML='<button data-l190="match"><small>PARTIDA LOCAL</small><b>4×4 arcade</b><span>Jogue em tempo real contra a IA.</span></button><button data-l190="tab" data-v="champ"><small>MULTIPLAYER</small><b>Liga online</b><span>Dispute contra jogadores reais.</span></button>';hero.after(mode)}}
-  return r;
- };
- setInterval(()=>{if(!l195BbVisible()||L195_BB.busy||!l195BbAccount()||document.hidden)return;const s=L195_BB.state;if(!s||s.phase==="waiting"||s.phase==="playing"){void l195BbCall("status")}else if(Date.now()-L195_BB.rankAt>60000&&!L195_BB.err){void l195BbCall("rank")}},3000);
- const css=document.createElement("style");css.textContent=`
- .l190-bb-ov:not(.l191-live){--bb-bg:#101722;--bb-panel:#1a2534;--bb-line:#314257;--bb-orange:#fbad53;background:radial-gradient(ellipse at top,#293444,#101722 60%);font-family:system-ui,sans-serif}
- .l190-bb-ov:not(.l191-live) .l190-bb-box{width:min(1240px,100%);background:var(--bb-bg);border-inline:1px solid #354252}
- .l190-bb-hd{padding:15px 18px;background:#141d29}.l190-bb-tabs{padding:12px 16px;gap:8px;background:#192230}.l190-bb-tabs button{border-color:#34485e;border-radius:8px;padding:10px 15px}.l190-bb-tabs button.on{background:#fbad53;color:#18140f;border-color:#fbad53;box-shadow:none}
- .l190-bb-body{padding:20px 22px 30px;scrollbar-color:#556c81 #151e29}.l190-bb-hero{border-radius:16px;background:linear-gradient(110deg,#1e344c,#2a2634 72%,#73481f);border-color:#4e5365;padding:23px}.l190-bb-hero h3{font-size:clamp(22px,4vw,34px);letter-spacing:-.025em}.l190-bb-hero small{color:#ffc177}.l190-bb-card{background:#1a2534;border-color:#344558;border-radius:14px;padding:20px;margin-bottom:15px}.l190-bb-card h2{color:#f4f6fb}.l190-kpi>div{border:1px solid #35495d;border-radius:10px;background:#101b28;padding:13px}.l190-kpi small{color:#a7bbcf}.l190-kpi b{display:block;color:#f4f7fb;font-size:clamp(15px,2.3vw,23px);overflow-wrap:anywhere}.l190-it{border-color:#334458;background:#14202d;padding:13px}.l190-it small{color:#afc0d2}.l190-bb-card button.y,.l195-mode button,.l195-choices button,.l195-secondary{border:1px solid #5b6875;border-radius:10px;padding:12px;background:#26374b;color:#f4f6fa;font-weight:700;cursor:pointer}.l190-bb-card button.y,.l195-choices button:not(.l195-secondary){background:#fbad53;color:#211b14;border-color:#fbad53}.l190-bb-card button:disabled{opacity:.5;cursor:not-allowed}
- .l195-mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px}.l195-mode button{text-align:left;display:grid;gap:7px;padding:20px;min-height:116px;background:linear-gradient(145deg,#233a51,#162433);border-color:#3b526a}.l195-mode button:last-child{background:linear-gradient(145deg,#614227,#2c2429);border-color:#b57b42}.l195-mode b{font-size:21px}.l195-mode small{color:#ffc177;letter-spacing:.07em}.l195-mode span{font-size:13px;color:#c5d1dc;font-weight:400}
- .l195-online-h,.l195-arena-top,.l195-arena-foot,.l195-rank-h{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.l195-online-h h3,.l195-pvp h3{margin:0;color:#f7f8fa}.l195-online-h p{max-width:620px}.l195-tag{font-size:11px;color:#b0e0b9;background:#233b35;border:1px solid #467360;padding:7px 10px;border-radius:20px;font-weight:800}.l195-alert{border:1px solid #a97844;background:#493623;padding:12px;border-radius:9px}.l195-lobby,.l195-rank,.l195-arena{margin-top:16px;background:#111c29;border:1px solid #3a4d61;border-radius:14px;padding:16px}.l195-lobby label{display:grid;gap:6px;color:#bdcce0;margin-top:12px}.l195-room{width:100%;max-width:300px;padding:12px;border:1px solid #506579;border-radius:9px;background:#0b141f;color:white;font:inherit;box-sizing:border-box}.l195-arena-top{font-size:11px;font-weight:800;letter-spacing:.07em;color:#ffbc76}.l195-score{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:16px 0}.l195-score small{display:block;overflow-wrap:anywhere;color:#d0ddea;font-weight:700}.l195-score strong{display:block;font-size:clamp(36px,9vw,68px);font-variant-numeric:tabular-nums;line-height:1.1;color:#fff1d6}.l195-vs{color:#869aab;font-weight:800}.l195-progress{height:5px;background:#263649;border-radius:8px;overflow:hidden}.l195-progress i{display:block;background:#f5ac55;height:100%}.l195-court{height:clamp(110px,23vw,210px);max-width:660px;margin:15px auto;display:flex;position:relative;overflow:hidden;border:2px solid #f7e3ba;border-radius:8px;background:repeating-linear-gradient(90deg,#a96d38 0 30px,#b77d42 30px 60px)}.l195-half{position:relative;flex:1;border:1px solid #f5e5c7;overflow:hidden}.l195-half i{position:absolute;top:20%;left:-25%;width:75%;height:60%;border:2px solid #fff1d8;border-radius:50%}.l195-half span{position:absolute;left:0;top:35%;height:30%;width:25%;border:2px solid #fff0d5;background:#244a6d66}.l195-half.away{transform:scaleX(-1)}.l195-half b{position:absolute;left:4%;top:42%;color:#ffd4a1;z-index:2}.l195-center{position:absolute;top:34%;left:50%;transform:translateX(-50%);width:16%;height:32%;border:2px solid #fff0d5;border-radius:50%;z-index:2}.l195-possession{position:absolute;top:45%;font-size:24px;z-index:3;filter:drop-shadow(0 3px 3px #0008)}.l195-possession.mine{left:65%}.l195-possession.theirs{left:31%}.l195-last{padding:10px;background:#223449;border-radius:8px}.l195-choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.l195-choices button{flex:1 1 145px;text-align:left}.l195-choices button small{display:block;font-size:12px;font-weight:500;margin-top:5px}.l195-choices button:disabled{opacity:.5}.l195-wait{padding:14px;background:#1e4339;border-radius:10px;color:#bce9c7}.l195-arena-foot{margin-top:12px;color:#b2c2d3}.l195-rank-scroll{overflow:auto}.l195-rank table{width:100%;border-collapse:collapse;margin-top:10px;text-align:center;min-width:300px}.l195-rank th,.l195-rank td{padding:10px 6px;border-bottom:1px solid #334457}.l195-rank th{color:#a9b9cb;font-size:12px}.l195-rank td:nth-child(2),.l195-rank th:nth-child(2){text-align:left}.l195-rank td:last-child{color:#fbc27d}
- @media(max-width:600px){.l190-bb-body{padding:10px 10px 24px}.l190-bb-hero,.l190-bb-card{padding:14px}.l195-mode{gap:8px}.l195-mode button{padding:12px;min-height:100px}.l195-mode b{font-size:16px}.l195-rank th,.l195-rank td{padding:8px 4px}.l190-it{gap:6px;padding:9px}.l195-lobby,.l195-arena,.l195-rank{padding:12px}}
- `;document.head.appendChild(css);
- try{L81_LOG.unshift(["Lote 195","21/12/2026","Basquete — Liga PvP","Partidas reais 4×4 táticas em 12 posses; busca pública e por código, placar servidor, ranking exclusivo de partidas concluídas; visual renovado. Requer a migração SQL do Lote 195."])}catch(e){}
-})();
+/* Lote 195 Basquete integrado no escopo original do Lote 190. */
 
 /* Lote 200 — Cidadãos, abordagem policial e reação à Blitz. */
 const L200_C={case:null,menu:null,warning:null,zone:null,alerted:new Set(),nextAlert:0,owner:null};
@@ -35105,6 +35130,8 @@ function l200ThreatStep(dt){
  `;document.head.appendChild(st);
  try{L81_LOG.unshift(["Lote 200","21/12/2026","Cidadãos e profissão policial","NPCs de calçada são Cidadãos. Prisão só com roubo ou mercado ilegal ≥55% e superior à lei; menu radial, revista, documento, perseguição, rendição, escolta, viatura e entrega. Blitz perto do Morro ou Zona Industrial atrai bandidos existentes. Correções de entrega, estados e colisões da abordagem."]);L81_LOG.unshift(["Lote 201","21/12/2026","Blitz em qualquer rua e prisão de cidadãos","A Blitz detecta a faixa mais próxima da posição do policial, ajusta o sentido e desloca a marcação para fora da faixa de pedestres. Qualquer Cidadão visível pode ser preso; roubo e mercado ilegal ≥55% dão R$ 5.000 na entrega. Demais prisões têm multa de até R$ 2.500 na captura."])}catch(e){}
 })();
+
+try{L81_LOG.unshift(["Lote 202","22/12/2026","Blitz desbloqueada e inicialização corrigida","Corrigido o escopo do basquete que interrompia os Lotes 200/201. Blitz em ronda a pé, sem exigir viatura próxima; fila preservada após sincronização da mesma conta; painel estável e versão única v202."]) }catch(e){}
 
 </script>
 </body></html>
