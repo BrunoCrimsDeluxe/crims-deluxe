@@ -2,24 +2,48 @@
 const L195_BL={run:null,menu:null,ui:null,seen:null};
 function l195Pol(){if(!S.policia||typeof S.policia!=="object")S.policia={};const p=S.policia;if(!Number.isFinite(p.patente))p.patente=50;if(!Number.isFinite(p.presos))p.presos=0;return p}
 function l195Viatura(){const s=l144St();return L141.on&&l195Pol().ronda&&s.car&&s.car.policial&&!s.drv?s.car:null}
-function l195Near(){const c=l195Viatura(),p=L141.pl;return !!(c&&p&&Math.hypot(c.x-p.x,c.y-p.y)<110)}
+// Lote 201: a Blitz depende da posição do policial, não da distância à viatura.
+function l195City(p){return !!(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<=L141_WX&&p.y<=L141_WY)}
+function l195Near(){return !!(l195Viatura()&&!L146.ride&&l195City(L141.pl))}
 function l195Lane(c){return c.l*L141_ST+(c.hz?(c.dir>0?L141_RW*.7:L141_RW*.3):(c.dir>0?L141_RW*.3:L141_RW*.7))}
 function l195Same(c,b){return c.hz===b.hz&&c.l===b.l&&c.dir===b.dir}
 function l195XY(b,p){return b.hz?[p,b.lane]:[b.lane,p]}
-function l195Place(v){
- const picks=[],seen=new Set();
- for(const c of L141.cars){const k=[c.hz,c.l,c.dir].join(":");if(seen.has(k))continue;seen.add(k);
-  const lane=l195Lane(c),per=Math.abs((c.hz?v.y:v.x)-lane),axis=c.hz?v.x:v.y,seg=Math.floor(axis/L141_ST);
-  // Não coloque a viatura no corredor de circulação nem junto a cruzamentos.
-  if(per<78||per>210||axis-seg*L141_ST<L141_RW+115||axis-seg*L141_ST>L141_ST-115)continue;
-  const p=axis+c.dir*45,xy=c.hz?[p,lane]:[lane,p];
-  picks.push({hz:c.hz,l:c.l,dir:c.dir,lane,p,x:xy[0],y:xy[1],vx:v.x,vy:v.y,dist:per});
- }return picks.sort((a,b)=>a.dist-b.dist)[0]||null;
+function l195Place(pos,v){
+ // Geometria real: 6 ruas horizontais/verticais, duas faixas por rua, mesmo sem carro visível.
+ if(!l195City(pos))return null;
+ const picks=[],margin=100,face=pos.dir;
+ for(const hz of [true,false])for(let l=0;l<=(hz?L141_NY:L141_NX);l++)for(const dir of [1,-1]){
+  const lane=l195Lane({hz,l,dir}),per=Math.abs((hz?pos.y:pos.x)-lane),axis=hz?pos.x:pos.y;
+  const sameDir=face===(hz?(dir>0?"r":"l"):(dir>0?"d":"u"));
+  for(let seg=0;seg<(hz?L141_NX:L141_NY);seg++){
+   const lo=seg*L141_ST+L141_RW+margin,hi=(seg+1)*L141_ST-margin;
+   if(lo>hi)continue;
+   let p=Math.max(lo,Math.min(hi,axis+dir*45));
+   // Se a viatura está na mesma faixa, posicione a barreira antes dela para não bloquear o primeiro carro.
+   if(v&&Math.abs((hz?v.y:v.x)-lane)<56&&Math.abs((hz?v.x:v.y)-p)<145){
+    const avoid=(hz?v.x:v.y)-dir*115;
+    if(avoid>=lo&&avoid<=hi)p=avoid;else continue;
+   }
+   const [x,y]=l195XY({hz,lane},p),dist=Math.hypot(x-pos.x,y-pos.y);
+   // A direção de caminhada desempata somente quando as faixas ficam quase equidistantes.
+   picks.push({hz,l,dir,lane,p,x,y,dist,vx:v?.x,vy:v?.y,score:dist+per*.6+(sameDir?0:12)});
+  }
+ }
+ return picks.sort((a,b)=>a.score-b.score)[0]||null;
 }
+function l195Direction(b){return b.hz?(b.dir>0?"→ Leste":"← Oeste"):(b.dir>0?"↓ Sul":"↑ Norte")}
 function l195BlitzStart(){
- if(!l195Near())return toast("Estacione a viatura e fique ao lado dela.");
- const p=l195Pol(),b=l195Place(l195Viatura());if(!b)return toast("Estacione na lateral de uma rua reta, longe do cruzamento.");
- L195_BL.run={...b,queue:new Map(),released:new Set(),done:0};p.blitz={ativo:true,x:b.x,y:b.y};toast("🚨 Blitz ativa. Aproxime-se da fila para abordar.");
+ if(!l195Near())return toast("Inicie a ronda, saia da viatura e fique na cidade.");
+ if(L195_BL.run)return toast("Encerre a Blitz atual antes de montar outra.");
+ const p=l195Pol(),v=l195Viatura(),b=l195Place(L141.pl,v);if(!b)return toast("Não encontrei uma faixa de circulação nesta região.");
+ // Reconciliar a posição visual do anfitrião com a simulação local antes de iniciar a fila.
+ if(typeof L167!=="undefined"&&L167.on)for(const c of L141.cars){
+  if(!l195Same(c,b)||c.off||c.l167off||!Number.isFinite(c.x)||!Number.isFinite(c.y))continue;
+  const axis=b.hz?c.x:c.y;if(axis>=-80&&axis<=(b.hz?L141_WX:L141_WY)+80){c.p=axis;c.cv=Number.isFinite(c.cv)?c.cv:c.v}
+ }
+ L195_BL.run={...b,reach:Math.max(520,b.dist+230),owner:p,queue:new Map(),released:new Set(),done:0};
+ p.blitz={ativo:true,x:b.x,y:b.y,hz:b.hz,l:b.l,dir:b.dir};
+ toast("🚨 Blitz ativa · "+l195Direction(b)+". Vá até a marcação e aborde a fila.");
 }
 function l195BlitzCloseMenu(){if(L195_BL.menu)L195_BL.menu.remove();L195_BL.menu=null}
 function l195BlitzEnd(silent=false){
@@ -35,7 +59,7 @@ function l195BlitzStop(c,lane){
  if(d<-1||d>850)return null;
  // O carro à frente já foi processado pelo motor de tráfego.
  if(d<=Math.max(220,c.cv*.8+95)||b.queue.has(c)){
-  if(!b.queue.has(c))b.queue.set(c,{car:c,kind:Math.random()<.28?"irregular":"regular",checked:false,threat:false});
+  if(!b.queue.has(c))b.queue.set(c,{car:c,kind:Math.random()<.28?"irregular":"regular",checked:false,threat:false});c.gh=0;
   return b.p;
  }
  return null;
@@ -72,24 +96,27 @@ function l195BlitzUI(){
  if(!L141.on||(!near&&!b)){L195_BL.ui?.remove();L195_BL.ui=null;return}
  if(!L195_BL.ui){const el=document.createElement("div");el.className="l195-bl-panel";el.addEventListener("click",e=>{e.stopPropagation();const k=e.target.closest("[data-bl]")?.dataset.bl;if(k==="start")l195BlitzStart();if(k==="approach")l195BlitzMenu();if(k==="end"){l195BlitzEnd();l195BlitzUI()}});document.body.appendChild(el);L195_BL.ui=el}
  const q=l195BlitzHead(b),ready=l195Ready(q),n=b?b.queue.size:0;
- const html=b?'<b>🚨 Blitz ativa</b><small>'+n+' na fila · '+b.done+' abordados</small><div><button data-bl="approach" '+(ready?"":"disabled")+'>Abordar próximo</button><button data-bl="end">Encerrar</button></div>':'<b>🚔 Ronda policial</b><button data-bl="start">Fazer Blitz</button>';
+ const dist=b&&L141.pl?Math.round(Math.hypot(b.x-L141.pl.x,b.y-L141.pl.y)):0;
+ const html=b?'<b>🚨 Blitz ativa · '+l195Direction(b)+'</b><small>'+n+' na fila · '+b.done+' abordados · '+dist+' m da marcação</small><div><button data-bl="approach" '+(ready?"":"disabled")+'>Abordar próximo</button><button data-bl="end">Encerrar</button></div>':'<b>🚔 Ronda policial</b><button data-bl="start">Fazer Blitz aqui</button>';
  if(L195_BL.ui.dataset.html!==html){L195_BL.ui.dataset.html=html;L195_BL.ui.innerHTML=html}
 }
 (function(){
  const old=L141.hookO;L141.hookO=function(c,O,vis,t){if(old)old.apply(this,arguments);const b=L195_BL.run;if(!b||!vis(b.x-100,b.y-100,200,200))return;
- O.push({y:b.y,f:()=>{c.save();c.translate(b.x,b.y);if(!b.hz)c.rotate(Math.PI/2);if(b.dir<0)c.rotate(Math.PI);c.strokeStyle="#ffcf43";c.lineWidth=6;c.setLineDash([12,6]);c.beginPath();c.moveTo(37,-65);c.lineTo(37,65);c.stroke();c.setLineDash([]);for(const y of [-70,70]){c.fillStyle="#ff8b21";c.beginPath();c.moveTo(37,y-13);c.lineTo(25,y+12);c.lineTo(49,y+12);c.fill()}c.restore();c.save();c.font="bold 16px system-ui";c.textAlign="center";c.fillStyle="#ffdf6d";c.fillText("🚨 BLITZ",b.x,b.y-42);c.restore()}})
+ O.push({y:b.y,f:()=>{c.save();c.translate(b.x,b.y);if(!b.hz)c.rotate(Math.PI/2);if(b.dir<0)c.rotate(Math.PI);c.strokeStyle="#ffcf43";c.lineWidth=6;c.setLineDash([12,6]);c.beginPath();c.moveTo(37,-65);c.lineTo(37,65);c.stroke();c.setLineDash([]);for(const y of [-70,70]){c.fillStyle="#ff8b21";c.beginPath();c.moveTo(37,y-13);c.lineTo(25,y+12);c.lineTo(49,y+12);c.fill()}c.restore();c.save();c.font="bold 16px system-ui";c.textAlign="center";c.fillStyle="#ffdf6d";c.fillText("🚨 BLITZ "+l195Direction(b),b.x,b.y-85);c.restore()}})
  };
- const oldStep=l141Step;l141Step=function(dt){const b=L195_BL.run,v=l195Viatura();if(b&&(!v||Math.hypot(v.x-b.vx,v.y-b.vy)>50||!L141.pl||Math.hypot(L141.pl.x-b.x,L141.pl.y-b.y)>520))l195BlitzEnd(true);
+ if(typeof l141Mini==="function"){const oldMini=l141Mini;l141Mini=function(cv,big){const r=oldMini.apply(this,arguments),b=L195_BL.run;if(!b||!cv||!l195City(L141.pl))return r;try{const c=cv.getContext("2d"),m=l141MiniMap(cv);c.save();c.fillStyle="#ffcc36";c.strokeStyle="#101723";c.lineWidth=1.5;c.beginPath();c.arc(m.ox+b.x*m.s,m.oy+b.y*m.s,4,0,Math.PI*2);c.fill();c.stroke();c.restore()}catch(e){}return r}}
+ const oldStep=l141Step;l141Step=function(dt){const b=L195_BL.run,v=l195Viatura();if(b&&(!v||b.owner!==l195Pol()||!l195Near()||Math.hypot(L141.pl.x-b.x,L141.pl.y-b.y)>(b.reach||520)))l195BlitzEnd(true);
   const r=oldStep.apply(this,arguments),a=L195_BL.run;
   if(a){for(const [c] of a.queue){const d=(a.p-c.p)*c.dir;if(c.off||!L141.cars.includes(c)||d<-2||d>900)a.queue.delete(c)}}
   return r;
  };
  // Sincronização de NPCs do anfitrião: a faixa sob abordagem usa simulação local.
- const oldWorld=l149WorldStep;l149WorldStep=function(){const b=L195_BL.run;if(!b)return oldWorld.apply(this,arguments);const local=L141.cars.filter(c=>l195Same(c,b)&&((b.p-c.p)*c.dir>=-650&&(b.p-c.p)*c.dir<=1300)).map(c=>[c,c.p,c.cv]);const r=oldWorld.apply(this,arguments);for(const [c,p,cv] of local){c.p=p;c.cv=cv}return r};
- const oldApply=l167Apply;l167Apply=function(){const b=L195_BL.run;if(!b)return oldApply.apply(this,arguments);const local=L141.cars.filter(c=>l195Same(c,b)&&((b.p-c.p)*c.dir>=-430&&(b.p-c.p)*c.dir<=900)).map(c=>[c,c.x,c.y]);const r=oldApply.apply(this,arguments);for(const [c,x,y] of local){c.x=x;c.y=y;c.l167off=c.off?1:0}return r};
+ const oldWorld=l149WorldStep;l149WorldStep=function(){const b=L195_BL.run;if(!b)return oldWorld.apply(this,arguments);const local=L141.cars.filter(c=>l195Same(c,b)).map(c=>[c,c.p,c.cv]);const r=oldWorld.apply(this,arguments);for(const [c,p,cv] of local){c.p=p;c.cv=cv}return r};
+ const oldApply=l167Apply;l167Apply=function(){const b=L195_BL.run;if(!b)return oldApply.apply(this,arguments);const local=L141.cars.filter(c=>l195Same(c,b)).map(c=>[c,c.x,c.y]);const r=oldApply.apply(this,arguments);for(const [c,x,y] of local){c.x=x;c.y=y;c.l167off=c.off?1:0}return r};
  const close=l141Close;l141Close=function(){l195BlitzEnd(true);L195_BL.ui?.remove();L195_BL.ui=null;return close.apply(this,arguments)};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L195_BL.menu){e.preventDefault();e.stopImmediatePropagation();l195BlitzCloseMenu()}},true);
- setInterval(()=>{try{const p=l195Pol();if(!L195_BL.run&&p.blitz)p.blitz=null;if(!L141.on)l195BlitzEnd(true);l195BlitzUI()}catch(e){console.error("Blitz UI",e)}},300);
+ setInterval(()=>{try{const p=l195Pol();if(!L195_BL.run&&p.blitz)p.blitz=null;if(!L141.on||L195_BL.run&&(!l195Near()||L195_BL.run.owner!==p))l195BlitzEnd(true);l195BlitzUI()}catch(e){console.error("Blitz UI",e)}},300);
  const st=document.createElement("style");st.textContent='.l195-bl-panel{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:99999;background:#101e2c;color:#f2f6fa;border:1px solid #51728b;border-radius:14px;padding:12px 16px;box-shadow:0 8px 25px #0009;display:grid;gap:7px;min-width:200px;text-align:center}.l195-bl-panel small{color:#a9c0d0}.l195-bl-panel button,.l195-bl-modal button{border:1px solid #536b80;border-radius:9px;padding:10px 13px;background:#243a50;color:#fff;font-weight:700;cursor:pointer}.l195-bl-panel button+button{margin-left:6px}.l195-bl-panel button:disabled{opacity:.45;cursor:not-allowed}.l195-bl-modal{position:fixed;inset:0;z-index:1000001;background:#0009;display:grid;place-items:center;padding:16px}.l195-bl-modal section{width:min(420px,100%);background:#12202f;color:#fff;border:1px solid #65829a;border-radius:16px;padding:18px;box-shadow:0 16px 48px #0009}.l195-bl-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px}.l195-bl-modal p{color:#b9cbd9}.l195-bl-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.l195-bl-actions .good{background:#1c6550}.l195-bl-actions .danger{background:#64313b}';document.head.appendChild(st);
  try{L81_LOG.unshift(["Lote 195","21/12/2026","Blitz policial — tráfego real","Abordagem de veículos em circulação, fila física, liberação individual, menu único e documentos sem recompensas repetidas."])}catch(e){}
 })();
+
