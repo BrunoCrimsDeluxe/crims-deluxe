@@ -19,3 +19,6 @@ Migration `20261222_208_sinuca.sql` introduz somente objetos novos. Base anterio
 - Supabase: teste transacional revertido com usuários sintéticos, turno, duplicidade, acesso indevido, sincronização, cancelamento e ranking; autenticados podem chamar RPC, anon e escrita/leitura direta de tabela bloqueadas.
 - Paridade de 5 tacadas entre navegador/JS e PostgreSQL: mesmos turnos, caçapas e ganhador, diferença máxima de coordenada < 7e-13.
 - Sem teste com duas contas humanas reais ou medição de FPS em hardware do jogador. Navegador local indisponível por executável Chromium ausente; validar visual no site após publicação.
+
+### Ajuste visual de publicação
+A inspeção do site identificou uma regra anterior body.pc canvas que fixava a altura em 220px; a proporção da mesa foi restaurada com altura responsiva prioritária, área de jogo adaptada à altura da tela e rótulo atualizado de Bola 8 para 9 bolas.
