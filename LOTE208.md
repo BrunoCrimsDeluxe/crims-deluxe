@@ -19,3 +19,10 @@ Migration `20261222_208_sinuca.sql` introduz somente objetos novos. Base anterio
 - Supabase: teste transacional revertido com usuários sintéticos, turno, duplicidade, acesso indevido, sincronização, cancelamento e ranking; autenticados podem chamar RPC, anon e escrita/leitura direta de tabela bloqueadas.
 - Paridade de 5 tacadas entre navegador/JS e PostgreSQL: mesmos turnos, caçapas e ganhador, diferença máxima de coordenada < 7e-13.
 - Sem teste com duas contas humanas reais ou medição de FPS em hardware do jogador. Navegador local indisponível por executável Chromium ausente; validar visual no site após publicação.
+
+### Ajuste visual de publicação
+A inspeção do site identificou uma regra anterior body.pc canvas que fixava a altura em 220px; a proporção da mesa foi restaurada com altura responsiva prioritária, área de jogo adaptada à altura da tela e rótulo atualizado de Bola 8 para 9 bolas.
+
+Solicitação adicional: a mesa abre em modo imersivo, em toda a área do navegador, com solicitação de fullscreen nativo quando autorizada pelo navegador e botão para alternar; fallback de viewport integral. Canvas dimensionado pela altura e largura disponíveis preservando a proporção original, controles fora da área de jogo.
+
+Solicitação adicional: o modo principal de tacada é agora clicar na mesa, segurar, arrastar contra a direção da mira para definir a força e soltar. A força é a projeção do recuo ao longo do eixo do taco (0 a 150 unidades); arrasto insuficiente ou para a frente não dispara. O gesto funciona também com toque; botão/teclado permanecem alternativa acessível.
