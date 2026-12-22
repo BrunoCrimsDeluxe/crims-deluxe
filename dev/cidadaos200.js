@@ -1,0 +1,168 @@
+/* Lote 200 — Cidadãos, abordagem policial e reação à Blitz. */
+const L200_C={case:null,menu:null,warning:null,zone:null,alerted:new Set(),nextAlert:0,owner:null};
+const L200_ARREST=.55;
+function l200Clamp(v){return Math.max(0,Math.min(1,Number(v)||0))}
+function l200Illegal(a){return Math.max(l200Clamp(a?.cr),l200Clamp(a?.me))}
+function l200Eligible(n){const a=n?.ai;return !!(a&&!a.cop&&!n.recrutado&&!a.hid&&!a.l200Hold&&a.st!=="ferido"&&l200Illegal(a)>=L200_ARREST&&l200Illegal(a)>l200Clamp(a.lei))}
+function l200Car(){const st=l144St();return st?.car?.policial?st.car:null}
+function l200Officer(){const p=l195Pol();return !!(L141.on&&L141.pl&&p.ronda&&l200Car()&&!L146.ride)}
+function l200Dist(a,b){return a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity}
+function l200Near(n,limit=145){return !!(n&&L141.npcs.includes(n)&&!n.ai?.hid&&l200Dist(n,L141.pl)<=limit)}
+function l200Save(msg){try{if(msg)log("👮 Cidadão: "+msg);save()}catch(e){console.error("Lote 200 save",e)}}
+function l200Notice(msg){toast(msg);try{l141Msg(msg,3200)}catch(_){}}
+function l200Point(n){const a=n.ai,pl=L141.pl,base=l183Proj(n.x,n.y);const choices=[];
+ // Rotas curtas e válidas: usa as calçadas e evita cruzar sólidos.
+ for(const [x,y] of [[base.x,base.y],[base.x+240,base.y],[base.x-240,base.y],[base.x,base.y+240],[base.x,base.y-240],[base.x+110,base.y],[base.x-110,base.y],[base.x,base.y+110],[base.x,base.y-110]]){
+  if(x<20||y<20||x>L141_WX-20||y>L141_WY-20||Math.hypot(x-n.x,y-n.y)<14||l141Hit(x,y,12)||!l183Clear(n.x,n.y,x,y))continue;
+  const score=l200Dist({x,y},pl)+Math.random()*30;choices.push({x,y,score});
+ }choices.sort((a,b)=>b.score-a.score);return choices[0]||null;
+}
+function l200Walk(n,point,dt,speed){
+ if(!point)return false;const dx=point.x-n.x,dy=point.y-n.y,d=Math.hypot(dx,dy);if(d<4)return true;
+ const step=Math.min(d,speed*Math.max(0,Math.min(.06,dt))),vx=dx/d*step,vy=dy/d*step;
+ if(!l141Hit(n.x+vx,n.y+vy,12)){n.x+=vx;n.y+=vy}else{let moved=false;if(!l141Hit(n.x+vx,n.y,12)&&Math.abs(vx)>.01){n.x+=vx;moved=true}if(!l141Hit(n.x,n.y+vy,12)&&Math.abs(vy)>.01){n.y+=vy;moved=true}if(!moved)return true}
+ n.hz=Math.abs(dx)>=Math.abs(dy);n.dir=(n.hz?dx:dy)>=0?1:-1;n.t=(n.t||0)+dt*3;n.mv=true;
+ const x=n.x%L141_ST,y=n.y%L141_ST,sw=l183SW();n.cr=(n.hz&&x>sw&&x<L141_RW-sw&&y<L141_RW)||(!n.hz&&y>sw&&y<L141_RW-sw&&x<L141_RW)?1:null;return l200Dist(n,point)<5;
+}
+function l200Restore(n,spot){
+ if(!n?.ai)return;const a=n.ai;if(spot&&Number.isFinite(spot.x)&&Number.isFinite(spot.y)){n.x=spot.x;n.y=spot.y}
+ if(!Number.isFinite(n.x)||!Number.isFinite(n.y)||n.x<0||n.y<0){const c=l200Car()||L141.pl||{x:100,y:100};n.x=c.x;n.y=c.y}
+ delete a.l200Hold;a.hid=0;a.path=null;a.adv=null;a.then=null;n.l183think=0;n.mv=false;n.stop=0;n.cr=null;
+ // Retorna à calçada pelo sistema original; evita reativação dentro de prédio.
+ const q=l183Proj(n.x,n.y);
+ if(!l141Hit(q.x,q.y,12)&&l183Clear(n.x,n.y,q.x,q.y)){l183Release(n);return}
+ const candidates=[{x:l183LX(n.x),y:n.y},{x:n.x,y:l183LY(n.y)},...[-120,120,-240,240].flatMap(d=>[{x:l183LX(n.x),y:n.y+d},{x:n.x+d,y:l183LY(n.y)}])];
+ const safe=candidates.find(o=>!l141Hit(o.x,o.y,12)&&l183Clear(n.x,n.y,o.x,o.y));
+ if(safe){a.ctl=1;a.st="vai";a.path=[[safe.x,safe.y]];a.then=null}
+ else {const del=L141_P.find(p=>p.k==="del");a.ctl=1;a.st="ferido";a.hid=1;a.hx=del?.dx||100;a.hy=(del?.dy||100)+34;a.wait=30;n.x=-9999;n.y=-9999}
+}
+function l200Cancel(reason,silent=false){
+ const c=L200_C.case;if(!c)return;L200_C.case=null;
+ if(c.phase!=="custody")l200Restore(c.n,c.last);
+ if(!silent&&reason)l200Notice(reason);
+}
+function l200Hold(n,st){const a=n.ai;l183Take(n);a.l200Hold=1;a.ctl=1;a.st=st;a.path=null;a.then=null;a.wait=0;a.adv=null;n.l183think=0;n.stop=0;n.cr=null}
+function l200PutInCar(c){
+ const p=l195Pol(),v=l200Car();if(!v||p.bandidoNoCarro)return l200Cancel("Viatura indisponível ou já ocupada.");
+ const n=c.n;l200Hold(n,"custodia");c.phase="custody";c.last={x:v.x,y:v.y};n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;
+ p.cidadaoDetido={i:n.ai.i,nm:n.ai.nm};p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;p.bandidoT=180;
+ l200Notice("🚔 Cidadão na viatura. Conduza-a até a marcação da Delegacia.");l200Save("Cidadão detido: "+n.ai.nm);
+}
+function l200Capture(c){
+ if(!c||c!==L200_C.case)return;const n=c.n,v=l200Car();if(!v)return l200Cancel("A viatura não está disponível.");
+ c.phase="escort";c.elapsed=0;c.last={x:n.x,y:n.y};l200Hold(n,"detido");
+ l183Say(n,"Estou rendido.",3);
+ if(l200Dist(v,n)<=220)l200PutInCar(c);else l200Notice("Cidadão rendido! Conduza-o a pé até sua viatura.");
+}
+function l200Start(n){
+ if(!l200Officer()||l144St().drv||!l200Near(n))return l200Notice("Em ronda, saia da viatura e aproxime-se do Cidadão.");
+ if(!l200Eligible(n))return l200Notice("Prisão bloqueada: não há indicador ilegal dominante.");
+ const p=l195Pol();if(L200_C.case||p.bandidoNoCarro)return l200Notice("Conclua a abordagem ou entregue o detido atual.");
+ // Regra vigiada de novo no clique, independentemente do estado visual do botão.
+  const flee=Math.max(.16,Math.min(.78,.24+l200Illegal(n.ai)*.43-(p.patente||0)*.002));
+ const c={n,phase:"chase",elapsed:0,last:{x:n.x,y:n.y},point:null,choose:0,speed:175+60*l200Illegal(n.ai)};L200_C.case=c;l200Hold(n,"fugindo");
+ if(Math.random()<flee){l183Say(n,"Não vou ser preso!",2.5);l200Notice("🏃 O Cidadão está fugindo! Corra atrás e aproxime-se.")}
+ else l200Capture(c);
+}
+function l200Delivery(){
+ const p=l195Pol(),v=l200Car(),st=l144St(),del=L141_P.find(x=>x.k==="del");if(!p.ronda||!p.bandidoNoCarro||!p.marcacao||!v||!st.drv||!del||l200Dist(v,{x:del.dx,y:del.dy})>=85)return false;
+ const citizen=p.cidadaoDetido, c=L200_C.case;
+ // Revoga o estado ANTES do pagamento: renderizar ou repetir o loop não paga duas vezes.
+ p.bandidoNoCarro=false;p.marcacao=false;p.bandidoT=180;delete p.cidadaoDetido;
+ if(citizen){p.presos=(p.presos||0)+1;p.patente=Math.min(100,(p.patente||0)+3);
+  if(c?.phase==="custody"){const n=c.n;L200_C.case=null;delete n.ai.l200Hold;n.ai.hid=1;n.ai.hx=del.dx;n.ai.hy=del.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+ }
+ const recompensa=citizen?1500+Math.floor(Math.random()*1001):2500+Math.floor(Math.random()*2000);
+ S.money=(Number(S.money)||0)+recompensa;l200Notice("👮 "+(citizen?"Cidadão":"Detido")+" entregue! +R$ "+recompensa);l200Save("Entrega registrada: +"+recompensa);return true;
+}
+function l200Rebind(){
+ const p=l195Pol();if(L200_C.owner!==p){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}L200_C.owner=p}
+ if(p.cidadaoDetido&&(!p.bandidoNoCarro||!p.ronda||!l200Car())){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false;}
+ if(p.cidadaoDetido&&p.bandidoNoCarro&&!L200_C.case){l183Minds();const n=L141.npcs.find(n=>n.ai?.i===p.cidadaoDetido.i),v=l200Car();if(n&&v){l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L200_C.case={n,phase:"custody",last:{x:v.x,y:v.y}}}}
+}
+function l200CaseStep(dt){
+ if(!L141.on)return;l200Rebind();const p=l195Pol(),c=L200_C.case;
+ if(c){
+  const n=c.n,v=l200Car(),driver=l144St().drv;
+  if(!l200Officer()||!p.ronda||!v){L200_C.case=null;l200Restore(n,c.last);if(p.cidadaoDetido){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}l200Save("Abordagem encerrada.");return}
+  if(c.phase==="custody"){if(!p.bandidoNoCarro||!p.cidadaoDetido){L200_C.case=null;l200Restore(n,c.last)}else{c.last={x:v.x,y:v.y};n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
+  else if(p.bandidoNoCarro){l200Cancel("A viatura já possui outro detido.");return}
+  else{c.elapsed+=dt;const d=l200Dist(n,L141.pl);
+   if(c.phase==="chase"){
+    if(c.elapsed>35||d>1050||driver){l200Cancel("O Cidadão escapou da abordagem.")}
+    else if(c.elapsed>.85&&d<65){l200Capture(c)}
+    else{c.choose-=dt;if(!c.point||c.choose<=0){c.point=l200Point(n);c.choose=1.3}if(l200Walk(n,c.point,dt,c.speed))c.point=null;c.last={x:n.x,y:n.y}}
+   }else if(c.phase==="escort"){
+    if(c.elapsed>65||d>420||driver&&l200Dist(n,v)>220){l200Cancel("A custódia foi perdida. Retorne à ronda.")}
+    else if(l200Dist(n,v)<=130&&l200Dist(L141.pl,v)<=160)l200PutInCar(c);
+    else if(d>38&&!driver){l200Walk(n,L141.pl,dt,Math.min(300,Math.max(90,d*2)));c.last={x:n.x,y:n.y}}
+   }
+  }
+ }
+ l200Delivery();
+}
+function l200Action(n,k){
+ l183RadClose();if(!l200Officer()||l144St().drv||!l200Near(n))return l200Notice("Aproxime-se do Cidadão a pé.");
+ if(n.ai.l200Hold)return l200Notice("Este Cidadão já está em abordagem.");
+ const p=l195Pol(),a=n.ai,eligible=l200Eligible(n);
+ if(k==="prender")return l200Start(n);
+ if(k==="documento"){l200Notice("Documento: "+a.nm+" · "+(a.cop?"Policial":eligible?"Indicador ilegal dominante":"Sem motivo para prisão"));l183Say(n,"Aqui está meu documento.");return}
+ if(k==="revistar"){l200Notice(eligible?"Revista: atividade suspeita confirmada pelo medidor.":"Revista: nenhum indicador que justifique uma prisão.");l183Say(n,eligible?"Tudo bem...":"Não devo nada.");return}
+ if(k==="liberar"){l183Say(n,"Obrigado, oficial.");l200Notice("Cidadão liberado.");return}
+ if(k==="ameacar"){if(!a.l200Threatened||Date.now()-a.l200Threatened>60000){a.l200Threatened=Date.now();p.patente=Math.max(0,p.patente-2);l200Save("Advertência abusiva: -2 patente.")}l183Say(n,"Vou embora!");l200Notice("Ameaça: atitude abusiva reduz a patente.");return}
+ if(k==="matar"){
+  // Ação fictícia com penalidade; nenhum dinheiro ou progresso por agressão.
+  if(a.cop||n.recrutado)return l200Notice("Ação bloqueada contra policial em serviço.");
+  p.patente=Math.max(0,p.patente-20);S.heat=Math.min(100,(Number(S.heat)||0)+15);
+  l183Take(n);a.adv=null;a.then=null;a.path=null;a.st="ferido";a.wait=90;a.hid=1;a.hx=n.x;a.hy=n.y;n.x=-9999;n.y=-9999;n.cr=null;l200Notice("Ação extrema: patente e reputação penalizadas.");l200Save("Ação extrema contra cidadão.");return;
+ }
+}
+function l200Bar(label,v,kind){const value=Math.round(l200Clamp(v)*100);return '<div class="l200-meter '+kind+'"><span>'+label+'</span><b>'+value+'%</b><i><em style="width:'+value+'%"></em></i></div>'}
+function l200Rad(n){
+ if(!l200Officer())return false;
+ if(!n?.ai||!L141.el)return true;
+ if(l144St().drv||!l200Near(n)){l200Notice("Saia da viatura e aproxime-se do Cidadão.");return true}
+ if(n.ai.l200Hold){l200Notice("Este Cidadão já está em abordagem.");return true}
+ try{l147RadClose()}catch(_){}l183RadClose();const a=n.ai,eligible=l200Eligible(n),busy=!!(L200_C.case||l195Pol().bandidoNoCarro);
+ L183.rad={n};const el=document.createElement("div");el.className="l183-rad l200-rad";el.setAttribute("role","dialog");el.setAttribute("aria-label","Abordagem do Cidadão");
+ const acts=[["prender","🚔","Prender",!eligible||busy],["revistar","🔎","Revistar"],["documento","🪪","Pegar documento"],["ameacar","⚠️","Ameaçar"],["liberar","✓","Liberar cidadão"],["matar","⚠","Matar cidadão",a.cop||n.recrutado]];
+ const width=Math.min(window.innerWidth||400,window.innerHeight||400),radius=Math.max(96,Math.min(137,(width-88)/2)),size=Math.min(78,Math.max(55,radius*.60));
+ el.innerHTML='<div class="l183-ring l200-ring" style="--r:'+radius+'px;--button:'+size+'px">'+acts.map(([k,ic,label,disabled],i)=>{const ang=-Math.PI/2+i*Math.PI/3;return '<button type="button" class="l183-rb l200-rb '+k+'" data-cid="'+k+'" '+(disabled?"disabled":"")+' style="left:calc(50% + '+Math.round(Math.cos(ang)*radius)+'px);top:calc(50% + '+Math.round(Math.sin(ang)*radius)+'px)"><span>'+ic+'</span><small>'+label+'</small></button>'}).join("")+
+ '<section class="l200-center"><b>Cidadão · '+esc(a.nm)+'</b><small class="'+(eligible?"suspect":"honest")+'">'+(a.cop?"Policial":eligible?"Prisão permitida":"Prisão proibida")+'</small>'+l200Bar("Roubo",a.cr,"crime")+l200Bar("Mercado",a.me,"crime")+l200Bar("Lei",a.lei,"law")+l200Bar("Fumo",a.fu,"neutral")+'<button type="button" data-cid="close" aria-label="Fechar abordagem">✕ Fechar</button></section></div>';
+ el.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-cid]");if(!b||b.disabled)return;const k=b.dataset.cid;if(k==="close")l183RadClose();else l200Action(n,k)});
+ L141.el.appendChild(el);L200_C.menu=el;return true;
+}
+function l200Danger(b){
+ if(!b)return null;let best=null,dist=Infinity;
+ for(const d of L141_D){if(!/Morro|Zona Industrial|Beco/i.test(d[2]))continue;const x=l141O(d[0]),y=l141O(d[1]),dx=Math.max(x-b.x,0,b.x-(x+L141_B)),dy=Math.max(y-b.y,0,b.y-(y+L141_B)),dd=Math.hypot(dx,dy);if(dd<320&&dd<dist){best=d;dist=dd}}
+ return best;
+}
+function l200BlitzThreat(f){return !!(L195_BL.run&&L200_C.zone&&L200_C.alerted.has(f)&&!f.dead&&!f.ally&&!f.cop&&!f.T?.[2])}
+function l200ThreatStep(dt){
+ const b=L195_BL.run,d=l200Danger(b);
+ if(!b||!d){if(L200_C.zone){for(const f of L200_C.alerted)if(f.st==="chase")f.st="back";L200_C.alerted.clear();L200_C.zone=null;L200_C.nextAlert=0}return}
+ const zone=d[2];if(L200_C.zone!==zone){L200_C.zone=zone;L200_C.alerted.clear();L200_C.nextAlert=2;l200Notice("⚠ Blitz em área perigosa: bandidos da região podem reagir!")}
+ L200_C.nextAlert-=dt;if(L200_C.nextAlert>0)return;L200_C.nextAlert=9;
+ if(L200_C.alerted.size>=3)return;
+ // Reutiliza os inimigos existentes, sem gerar ondas infinitas ou recompensas novas.
+ const candidates=L142.foes.filter(f=>!f.dead&&!f.ally&&!f.cop&&!f.T?.[2]&&["trafic","ladrao","capanga","chefe","assalt"].includes(f.ty)&&!L200_C.alerted.has(f)&&l200Dist(f,b)<1550&&(!f.night||l141Night())&&(typeof l149IsPup!=="function"||!l149IsPup(f))).sort((a,c)=>l200Dist(a,b)-l200Dist(c,b));
+ const f=candidates[0];if(f){L200_C.alerted.add(f);f.st="chase";f.cd=Math.max(1,f.cd||0);l142Say(f,"A blitz chamou atenção!");l200Notice("⚠ Bandido da região reagiu à Blitz.")}
+}
+(function(){
+ const closeRad=l183RadClose;l183RadClose=function(){L200_C.menu?.remove();L200_C.menu=null;return closeRad.apply(this,arguments)};
+ const openRad=l183RadOpen;l183RadOpen=function(n){if(l200Rad(n))return;const r=openRad.apply(this,arguments);const label=L141.el?.querySelector(".l183-rc b");if(label)label.textContent="Cidadão · "+n.ai.nm;return r};
+ const step=l141Step;l141Step=function(dt){if(L141.on)l200ThreatStep(dt);const r=step.apply(this,arguments);if(L141.on){try{l200CaseStep(dt);if(L200_C.menu&&(!l200Officer()||!l200Near(L183.rad?.n,180)))l183RadClose()}catch(e){console.error("[Lote 200 cidadãos]",e)}}return r};
+ const close=l141Close;l141Close=function(){l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);L200_C.alerted.clear();L200_C.zone=null;L200_C.warning?.remove();L200_C.warning=null;return close.apply(this,arguments)};
+ const faint=l142Faint;l142Faint=function(){l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);return faint.apply(this,arguments)};
+ const top=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(top)top.apply(this,arguments);if(!L141.pl)return;c.save();try{c.textAlign="center";c.font="bold "+Math.max(11,10/(z||1))+"px system-ui";for(const n of L141.npcs){if(!n.ai||n.ai.hid||!vis(n.x-45,n.y-85,90,95))continue;const p=L200_C.case;if(p?.n!==n&&l200Dist(n,L141.pl)>150)continue;const label=p?.n===n?(p.phase==="chase"?"🏃 FUGINDO":p.phase==="escort"?"👮 DETIDO":"Cidadão"):"Cidadão · "+n.ai.nm;c.strokeStyle="#111b";c.lineWidth=4;c.strokeText(label,n.x,n.y-83);c.fillStyle=p?.n===n?"#ffdb73":"#f0f5ff";c.fillText(label,n.x,n.y-83)}}finally{c.restore()}};
+ const oldOpen=L141.hookOpen;L141.hookOpen=function(el){if(oldOpen)oldOpen.apply(this,arguments);l200Rebind();const h=el.querySelector(".l141-help");if(h)h.textContent=h.textContent.replace(/pedestre/g,"Cidadão");};
+ const st=document.createElement("style");st.textContent=`
+ .l200-rad{z-index:12;background:radial-gradient(circle,#0a142bc9 0,#0000 68%);pointer-events:none}
+ .l200-ring{width:calc(var(--r)*2 + var(--button));height:calc(var(--r)*2 + var(--button));pointer-events:auto}
+ .l200-rb{width:var(--button);height:var(--button);margin:calc(var(--button)*-.5) 0 0 calc(var(--button)*-.5);background:#243f59;border-color:#86aac9}
+ .l200-rb small{font-size:clamp(9px,2.6vw,11px)}.l200-rb span{font-size:19px}.l200-rb.prender{background:#24547b}.l200-rb.liberar{background:#1b6b51}.l200-rb.matar,.l200-rb.ameacar{background:#70393d}.l200-rb:disabled{background:#27303b;border-color:#68727d;opacity:.48;cursor:not-allowed;transform:none}
+ .l200-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(154px,calc(var(--r)*2 - var(--button) - 8px));background:#111d2c;border:2px solid #8dacc9;border-radius:17px;color:#fff;padding:8px;display:grid;gap:3px;text-align:center;box-shadow:0 3px 18px #000b}.l200-center>b{font-size:11px;overflow-wrap:anywhere}.l200-center>small{font-size:9px;font-weight:800}.l200-center .suspect{color:#ffc06c}.l200-center .honest{color:#aeeac4}
+ .l200-meter{display:grid;grid-template-columns:1fr auto;gap:1px;color:#cbd9e5;font-size:9px;text-align:left}.l200-meter i{grid-column:1/-1;height:4px;border-radius:5px;background:#324357;overflow:hidden}.l200-meter em{display:block;height:100%;background:#f19459}.l200-meter.law em{background:#62c8e6}.l200-meter.neutral em{background:#9ea6b8}.l200-center button{background:#24374a;border:1px solid #647e95;border-radius:7px;color:#fff;font-size:10px;padding:4px}
+ `;document.head.appendChild(st);
+ try{L81_LOG.unshift(["Lote 200","21/12/2026","Cidadãos e profissão policial","NPCs de calçada são Cidadãos. Prisão só com roubo ou mercado ilegal ≥55% e superior à lei; menu radial, revista, documento, perseguição, rendição, escolta, viatura e entrega. Blitz perto do Morro ou Zona Industrial atrai bandidos existentes. Correções de entrega, estados e colisões da abordagem."])}catch(e){}
+})();
