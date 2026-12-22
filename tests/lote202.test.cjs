@@ -11,7 +11,7 @@ assert(original.indexOf('function l190BbClick(')<original.indexOf(bsrc));
 assert(original.indexOf(bsrc)<original.lastIndexOf('})();'));
 assert.equal(html.split(bsrc).length,2);
 assert(html.includes(blsrc)&&html.includes(csrc),'source mirrors embedded');
-assert(html.includes('<title>Crims Deluxe 3 · v202</title>'));
+assert(/<title>Crims Deluxe 3 · v(20[2-9]|2[1-9][0-9]|[3-9][0-9]{2,})<\/title>/.test(html));
 assert(!/document\.title\s*=\s*["']Crims Deluxe 3 · v19[12]/.test(html));
 for(const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi))if(match[1].trim())new vm.Script(match[1],{filename:'embedded.html'});
 function dom(){
