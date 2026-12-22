@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v211</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v212</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -7212,7 +7212,9 @@ day(x){x=+x;if(!pay(x))return;if(Math.random()<.47){const gn=x*rnd(.4,1.1);S.mon
 bj(b){if(S.bj&&!S.bj.done)return;b=+b;if(!pay(b))return;S.bj={b,p:[ri(1,13),ri(1,13)],d:[ri(1,13),ri(1,13)],done:0,m:""};if(tot(S.bj.p)==21)A.stand()},
 hit(){const g=S.bj;if(!g||g.done)return;g.p.push(ri(1,13));if(tot(g.p)>21)end(0)},
 stand(){const g=S.bj;if(!g||g.done)return;while(tot(g.d)<17)g.d.push(ri(1,13));const p=tot(g.p),d=tot(g.d);end(d>21||p>d?(p==21&&g.p.length==2?2.5:2):p==d?1:0)},
-async pres(){if(nw()<1e6)return toast("Patrimônio mínimo: R$ 1.000.000");if(!await uiConfirm("Prestígio reinicia o jogo e dá +25% de renda para sempre. Continuar?"))return;const p=S.pres+1,m=S.mult,a=S.ach,ch=S.ch,fp=S.fp;S=def();S.ch=ch;S.fp=fp;S.pres=p;S.mult=m;S.ach=a;log("🌟 Prestígio "+p+" alcançado.")},
+async pres(){const before=S,session=l43Sess();if(nw()<1e6)return toast("Patrimônio mínimo: R$ 1.000.000");if(!await uiConfirm("Prestígio reinicia o jogo e dá +25% de renda para sempre. Continuar?"))return;
+ if(S!==before||((l43Sess()||{}).uid!==(session||{}).uid)||nw()<1e6)return toast("O jogo mudou durante a confirmação. Tente novamente.");
+ const p=S.pres+1,m=S.mult,a=S.ach,ch=S.ch,fp=S.fp;S=def();S.ch=ch;S.fp=fp;S.pres=p;S.mult=m;S.ach=a;l212KeepPrestige(before,S);log("🌟 Prestígio "+p+" alcançado.")},
 async adminEdit(field){
  const fields={money:["Dinheiro em mãos",S.money],bank:["Saldo bancário",S.bank],loan:["Dívida",S.loan],xp:["Experiência",S.xp],lv:["Nível",S.lv],res:["Respeito",S.res],hp:["Vida (0–100)",S.hp],en:["Energia (0–100)",S.en],hu:["Fome (0–100)",S.hu],th:["Sede (0–100)",S.th],heat:["Procurado (0–100)",S.heat],mult:["Multiplicador de renda (0–100)",S.mult],pres:["Prestígio",S.pres],day:["Dia do jogo",S.day],fp:["Pontos de força",S.fp],fs:["Aposta padrão do futebol",S.fs]};
  const q=fields[field];if(!q)return;const raw=await uiPrompt(q[0]+" — valor atual: "+q[1],String(q[1]));if(raw===null)return;const n=Number(raw);if(!Number.isFinite(n))return toast("Valor inválido.");
@@ -16099,7 +16101,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v211";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v212";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16573,30 +16575,48 @@ function l48Pts(){if(!l43Sess()||!L48.casa)return 0;const a=Math.min(5,(L48.list
 function l48Err(e){const m=String(e&&e.message||"");if(e&&e.net)return "Sem conexão com a internet agora.";if(e&&(e.st===401||e.st===403)||/row-level security|42501/i.test(m))return "O servidor recusou.";return m||"Erro nos vizinhos."}
 /* carrega a minha casa, a rua, a associação e o que aconteceu comigo */
 async function l48Load(force){const s0=l43Sess();if(L48.busy||!s0)return;if(!force&&L48.casa!==undefined&&Date.now()-L48.t<60000)return;L48.busy=1;L48.err="";
- try{const s=await l43Tok();try{if(L44.prof===undefined)await l44Prof()}catch(e){}const r=await l43Fetch("/rest/v1/viz_casa?select=user_id,cidade,casa,ref,desde,muda_at&user_id=eq."+s.uid,{tok:s.at})||[];L48.casa=r[0]||null;
+ try{const s=await l43Tok();if(!s||s.uid!==s0.uid||!l207SameSession(s))return;try{if(L44.prof===undefined)await l44Prof()}catch(e){}const r=await l43Fetch("/rest/v1/viz_casa?select=user_id,cidade,casa,ref,desde,muda_at&user_id=eq."+s.uid,{tok:s.at})||[];if(!l207SameSession(s))return;L48.casa=r[0]||null;
   if(L48.casa){const c=L48.casa.cidade;const [lista,as,ac]=await Promise.all([
     l43Fetch("/rest/v1/viz_lista?select=user_id,cidade,casa,ref,nick,lv,day,pw,nw,ativo_at&cidade=eq."+c+"&order=ativo_at.desc&limit=40"),
     l43Fetch("/rest/v1/viz_assoc?select=cidade,fundo,nivel&cidade=eq."+c),
     l43Fetch("/rest/v1/viz_acao?select=id,de,para,tipo,item,valor,pago,venceu,chance,nick_de,nick_para,at,visto&or=(de.eq."+s.uid+",para.eq."+s.uid+")&order=at.desc&limit=80",{tok:s.at})]);
-   L48.lista=lista||[];L48.assoc=as&&as[0]||{cidade:c,fundo:0,nivel:0};L48.acoes=ac||[];await l48Apply(s);l48SyncCasa()}
+   if(!l207SameSession(s))return;L48.lista=lista||[];L48.assoc=as&&as[0]||{cidade:c,fundo:0,nivel:0};L48.acoes=ac||[];await l48Apply(s);if(l207SameSession(s))l48SyncCasa()}
   else{L48.lista=[];L48.assoc=null;L48.acoes=[]}
   L48.t=Date.now()}
  catch(e){L48.err=l48Err(e)}finally{L48.busy=0;try{if(V==="viz"||V==="casa")R(1)}catch(e){}}}
 /* o que os vizinhos fizeram comigo vale uma vez só */
-async function l48Apply(s){const E=l48L(),novos=(L48.acoes||[]).filter(a=>a.para===s.uid&&!E.ap.includes(a.id)).reverse();if(!novos.length)return;
+/* Lote 212: recibos do servidor e do save são cumulativos; histórico não é pagamento. */
+async function l48Apply(s){
+ if(!s||!l207SameSession(s)||l59Foreign()||L43.paused||S.l59u!==s.uid)return;
+ const owner=S,E=l48L(),seen=new Set(E.ap.map(String)),incoming=(L48.acoes||[]).filter(a=>a&&a.para===s.uid&&Number.isSafeInteger(Number(a.id))&&Number(a.id)>0);
+ let dirty=false;
+ // Os recibos vistos já foram liquidados: jamais voltam a ser renda, mesmo após reset.
+ for(const a of incoming)if(a.visto===true&&!seen.has(String(a.id))){seen.add(String(a.id));E.ap.push(a.id);dirty=true}
+ const novos=incoming.filter(a=>a.visto===false&&!seen.has(String(a.id))&&(!["emprestimo","devolver","roubo"].includes(a.tipo)||(Number.isFinite(Number(a.valor))&&Number(a.valor)>=0))).reverse();
  const G=k=>(GIFTS.find(g=>g[0]===k)||["","🎁","presente"]);
- novos.forEach(a=>{E.ap.push(a.id);let t="";const n=a.nick_de||"Um vizinho";
+ novos.forEach(a=>{if(seen.has(String(a.id)))return;seen.add(String(a.id));E.ap.push(a.id);let t="";const n=a.nick_de||"Um vizinho";
   try{switch(a.tipo){
    case"visita":L7().stress=clamp(L7().stress-3,0,100);t="🏠 "+n+" visitou sua casa.";break;
    case"presente":S.res=(S.res||0)+2;t="🎁 "+n+" te deu "+G(a.item)[1]+" "+G(a.item)[2]+" (+2 respeito).";break;
-   case"emprestimo":S.money+=a.valor;t="💸 "+n+" te emprestou "+M(a.valor)+". Devolva em Vizinhos.";break;
-   case"devolver":S.money+=a.valor;t="🤝 "+n+" devolveu "+M(a.valor)+" do empréstimo.";break;
+   case"emprestimo":S.money+=Number(a.valor);t="💸 "+n+" te emprestou "+M(a.valor)+". Devolva em Vizinhos.";break;
+   case"devolver":S.money+=Number(a.valor);t="🤝 "+n+" devolveu "+M(a.valor)+" do empréstimo.";break;
    case"briga":if(a.venceu){hurt(ri(8,18));S.res=Math.max(0,(S.res||0)-2);t="🤕 "+n+" brigou com você e levou a melhor.";}else{S.res=(S.res||0)+3;t="💪 "+n+" tentou brigar e você venceu (+3 respeito).";}break;
    case"roubo":if(a.venceu){const v=Math.min(a.valor,Math.max(0,S.money));S.money-=v;t="🦹 "+n+" roubou "+M(v)+" da sua casa.";}else{S.res=(S.res||0)+3;t="🛡️ "+n+" tentou te roubar e falhou (+3 respeito).";}break}}catch(e){}
   if(t){E.news.unshift({t,at:a.at});try{log(t)}catch(e){}}});
- E.news=E.news.slice(0,12);E.unseen=(E.unseen||0)+novos.length;if(E.ap.length>400)E.ap=E.ap.slice(-300);
- try{save()}catch(e){}
- try{await l43Fetch("/rest/v1/viz_acao?id=in.("+novos.map(a=>a.id).join(",")+")",{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{visto:true}})}catch(e){}}
+ E.news=E.news.slice(0,12);E.unseen=(E.unseen||0)+novos.length;
+ // Nunca descartar um recibo local antes da confirmação do servidor; preservar inclusive
+ // recibos importados pelo horário de reset, e repetir apenas a confirmação se ela falhar.
+ const ack=[...new Set(incoming.filter(a=>a.visto===false&&seen.has(String(a.id))).map(a=>Number(a.id)))];
+ if(dirty||novos.length||ack.length){try{save()}catch(e){}}
+ if(!ack.length||S!==owner||!l207SameSession(s))return;
+ try{
+  // Persistir os efeitos e os recibos juntos ANTES de confirmar os eventos vistos.
+  // Não forçar o envio se outro dispositivo tiver salvo durante a operação.
+  if(!await l43Up(false)||S!==owner||!l207SameSession(s))return;
+  await l43Fetch("/rest/v1/viz_acao?para=eq."+s.uid+"&visto=eq.false&id=in.("+ack.join(",")+")",{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{visto:true}});
+  for(const a of incoming)if(ack.includes(Number(a.id)))a.visto=true;
+ }catch(e){console.warn("L212 recibos pendentes",e)}
+}
 /* a casa do servidor acompanha a casa do jogo */
 function l48SyncCasa(){try{const C_=L16().casa,c=L48.casa;if(!c||!l43Sess()||!(C_.own>=0))return;const ref=Math.min(10,C_.ref||0);if(c.casa===C_.own&&c.ref===ref)return;
  c.casa=C_.own;c.ref=ref;l43Tok().then(s=>s&&l43Fetch("/rest/v1/viz_casa?user_id=eq."+s.uid,{m:"PATCH",tok:s.at,h:{"Prefer":"return=minimal"},b:{casa:C_.own,ref}})).catch(()=>{})}catch(e){}}
@@ -19215,7 +19235,7 @@ const l86Old=at=>{const z=l86Z(),t=Date.parse(at);return !!(z&&t>0&&t<z)};
   else if(/^\/rest\/v1\/viz_acao\?select=id,de,para,/.test(path)&&path.indexOf("ref_id")<0)path=path.replace("select=id,de,para,","select=id,de,para,ref_id,")}}catch(e){}
  return _f.apply(this,[path].concat([].slice.call(arguments,1)))}}
 /* Vizinhos: o que aconteceu antes do reset fica só no histórico, sem pagar de novo */
-{const _a=l48Apply;l48Apply=async function(s){try{if(l86Z()&&s){const E=l48L(),L=L48.acoes||[];
+{const _a=l48Apply;l48Apply=async function(s){if(!s||!l207SameSession(s)||l59Foreign()||L43.paused||S.l59u!==s.uid)return;try{if(l86Z()&&s){const E=l48L(),L=L48.acoes||[];
   L.forEach(a=>{if(a.para!==s.uid||E.ap.includes(a.id))return;let old=l86Old(a.at);
    if(!old&&a.tipo==="devolver"&&a.ref_id!=null){const ln=L.find(x=>x.id===a.ref_id);if(ln&&l86Old(ln.at))old=true}
    if(old)E.ap.push(a.id)})}}catch(e){}return _a.apply(this,arguments)}}
@@ -35916,5 +35936,21 @@ try{L81_LOG.unshift(["Lote 210","22/12/2026","Preço fixo para dormir","Dormir c
 }}
 try{l211Ensure()}catch(e){console.error("L211 init",e)}
 try{L81_LOG.unshift(["Lote 211","22/12/2026","Economia: proteção do saldo ao dormir","O IGF mantém todas as faixas; a alíquota efetiva incide apenas sobre a variação positiva do patrimônio financeiro líquido no dia, até 16%. Sem ganho, sem IGF. FII e CDB nunca são resgatados pelo imposto; só saldo disponível. Imposto patrimonial antigo de 0,15% retirado. Extrato do FII corrigido para 0,6% ao dia. Custo fixo de dormir permanece R$ 1.000. A primeira apuração após a atualização começa no saldo atual."])}catch(e){}
+
+/* ===== LOTE 212 · recibos permanentes de prestígio ===== */
+function l212KeepPrestige(before,after){
+ for(const k of ["l53a","l51r","l86z","l59u","l168c"])if(Object.prototype.hasOwnProperty.call(before,k))after[k]=before[k];
+ const old=before.l48;
+ if(old&&Array.isArray(old.ap))after.l48={ap:[...new Set(old.ap)],news:[],unseen:0};
+ const arc=before.l39&&before.l39.ma&&before.l39.ma.l71;
+ if(arc&&after===S){try{const g=l71G();g.got={...(arc.got||{})};g.paid={...(arc.paid||{})}}catch(e){console.warn("L212 arcano",e)}}
+}
+let L212_PRESTIGE_BUSY=false;
+{const _p=A.pres;A.pres=async function(){
+ if(L212_PRESTIGE_BUSY)return toast("O prestígio já está sendo processado.");
+ L212_PRESTIGE_BUSY=true;
+ try{return await _p.apply(this,arguments)}finally{L212_PRESTIGE_BUSY=false}
+}}
+try{L81_LOG.unshift(["Lote 212","22/12/2026","Prestígio: fim dos pagamentos repetidos de Vizinhos","Devoluções de empréstimos, empréstimos, visitas, presentes e ataques já recebidos são apenas histórico. O prestígio conserva os recibos de Vizinhos, prêmios arcanos, marcações de reset e ordens administrativas. As ações pendentes só são confirmadas depois de salvar os efeitos e recibos na nuvem. Nenhum saldo existente foi retirado. Atualize a página para aplicar a proteção."])}catch(e){}
 </script>
 </body></html>
