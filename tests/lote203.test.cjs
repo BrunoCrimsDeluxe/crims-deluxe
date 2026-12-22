@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/cidadaos200.js','utf8');
-assert(html.includes(src.trim()));assert(html.includes('<title>Crims Deluxe 3 · v204</title>'));
+assert(html.includes(src.trim()));assert(html.includes('<title>Crims Deluxe 3 · v205</title>'));
 const M=Object.create(Math);let random=.99;M.random=()=>random;
 let uid='alpha',p={ronda:true,patente:50,presos:0},state={car:{x:1200,y:550,policial:true},drv:false},hits=0;
 const n={x:480,y:550,hz:true,dir:1,ai:{i:1,nm:'Cidadão Teste',cr:.8,me:.8,lei:.2,fu:0,st:'andar',ctl:0}},other={x:490,y:550,hz:true,dir:1,ai:{i:2,nm:'Honesto',cr:.2,me:.2,lei:.8,fu:0,st:'andar',ctl:0}};
@@ -23,8 +23,8 @@ const original=run('L200_C.case');p={...p};run('l200CaseStep(.05)');assert.equal
 console.log('PASS: same account / replaced cloud object keeps escort');
 function walk(x,y){let p0=ctx.L141.pl;let dx=x-p0.x,dy=y-p0.y;let count=Math.ceil(Math.hypot(dx,dy)/8);for(let i=1;i<=count;i++){ctx.L141.pl={x:p0.x+dx*i/count,y:p0.y+dy*i/count};run('l200CaseStep(.05)');if(n.x>=0)assert(!hit(n.x,n.y,12),'escort must not walk through obstacle')}}
 walk(650,550);walk(650,365);walk(880,365);walk(880,550);walk(1100,550);walk(1200,550);
-for(let i=0;i<50&&run('L200_C.case.phase')!=='custody';i++)run('l200CaseStep(.05)');
-assert.equal(run('L200_C.case.phase'),'custody');assert(p.bandidoNoCarro);assert.equal(n.x,-9999);assert.equal(ctx.S.money,10000);
+for(let i=0;i<50&&run('l205Custody(l195Pol()).length')===0;i++)run('l200CaseStep(.05)');
+assert.equal(run('L200_C.case'),null);assert.equal(p.l205Custody.length,1);assert(p.bandidoNoCarro);assert.equal(n.x,-9999);assert.equal(ctx.S.money,10000);
 state.car.x=1250;state.car.y=550;state.drv=true;run('l200CaseStep(.05)');assert.equal(ctx.S.money,15000);assert.equal(p.presos,1);run('l200CaseStep(.05)');assert.equal(ctx.S.money,15000);
 console.log('PASS: escort follows player around collision, boards cruiser, delivers once for R$5000');
 state.drv=false;state.car={x:1200,y:550,policial:true};ctx.L141.pl={x:500,y:550};other.x=490;other.y=550;run('l200Start(L141.npcs[1])');assert.equal(run('L200_C.case.phase'),'escort');assert.equal(ctx.S.money,12500);
