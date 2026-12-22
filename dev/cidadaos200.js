@@ -1,5 +1,5 @@
 /* Lote 200 — Cidadãos, abordagem policial e reação à Blitz. */
-const L200_C={case:null,menu:null,warning:null,zone:null,alerted:new Set(),nextAlert:0,owner:null,selection:null,status:null};
+const L200_C={case:null,menu:null,warning:null,zone:null,alerted:new Set(),nextAlert:0,owner:null,selection:null,status:null,feedback:null,nearButton:null,nearTarget:null,nextUI:0};
 const L200_ARREST=.55,L201_REWARD=5000,L201_FINE=2500;
 function l201Citizen(n){
  if(!n||!L141.npcs.includes(n))return false;
@@ -37,7 +37,15 @@ function l203Unselect(){const sel=L200_C.selection;L200_C.selection=null;if(!sel
 function l200Dist(a,b){return a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity}
 function l200Near(n,limit=145){return !!(l201Citizen(n)&&l200Dist(n,L141.pl)<=limit)}
 function l200Save(msg){try{if(msg)log("👮 Cidadão: "+msg);save()}catch(e){console.error("Lote 200 save",e)}}
-function l200Notice(msg){toast(msg);try{l141Msg(msg,3200)}catch(_){}}
+function l200Notice(msg){
+ try{toast(msg)}catch(_){}try{l141Msg(msg,4500)}catch(_){}
+ // Retorno independente do toast, que pode ficar atrás do mapa.
+ if(!L141.on||!document.body)return;
+ let el=L200_C.feedback;if(!el){el=document.createElement("div");el.className="l204-feedback";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el);L200_C.feedback=el}
+ el.textContent=msg;
+ if(typeof clearTimeout==="function")clearTimeout(L200_C.feedbackT);
+ if(typeof setTimeout==="function")L200_C.feedbackT=setTimeout(()=>{if(L200_C.feedback===el){el.remove();L200_C.feedback=null}},6500);
+}
 function l200Point(n){const a=n.ai,pl=L141.pl,base=l183Proj(n.x,n.y);const choices=[];
  // Rotas curtas e válidas: usa as calçadas e evita cruzar sólidos.
  for(const [x,y] of [[base.x,base.y],[base.x+240,base.y],[base.x-240,base.y],[base.x,base.y+240],[base.x,base.y-240],[base.x+110,base.y],[base.x-110,base.y],[base.x,base.y+110],[base.x,base.y-110]]){
@@ -192,7 +200,7 @@ function l200CaseStep(dt){
  l200Delivery();l203Status();
 }
 function l200Action(n,k){
- l183RadClose();if(!l200Officer()||l144St().drv||!l200Near(n,185))return l200Notice("Aproxime-se do Cidadão a pé.");
+ l183RadClose();if(!l200Officer()||l144St().drv||!l200Near(n,220))return l200Notice("Aproxime-se do Cidadão a pé.");
  if(n.ai.l200Hold)return l200Notice("Este Cidadão já está em abordagem.");
  const p=l195Pol(),a=n.ai,eligible=l200Eligible(n);
  if(k==="prender")return l200Start(n);
@@ -213,16 +221,44 @@ function l200Rad(n){
  if(!l201Citizen(n)||!L141.el)return true;
  if(l144St().drv||!l200Near(n,185)){l200Notice("Saia da viatura e aproxime-se do Cidadão.");return true}
  if(n.ai.l200Hold){l200Notice("Este Cidadão já está em abordagem.");return true}
- try{l147RadClose()}catch(_){}l183RadClose();const a=n.ai,eligible=l200Eligible(n);
- L183.rad={n};l203Select(n);const el=document.createElement("div");el.className="l183-rad l200-rad";el.setAttribute("role","dialog");el.setAttribute("aria-label","Abordagem do Cidadão");
+ try{l147RadClose();l195BlitzCloseMenu()}catch(_){}l183RadClose();L141.keys={};L141.joy=null;const a=n.ai,eligible=l200Eligible(n);
+ L183.rad={n};l203Select(n);const el=document.createElement("div");el.className="l183-rad l200-rad";el.setAttribute("role","dialog");el.setAttribute("aria-label","Abordagem do Cidadão");el.setAttribute("aria-modal","true");
  const acts=[["prender","🚔","Prender",a.st==="ferido"],["revistar","🔎","Revistar"],["documento","🪪","Pegar documento"],["ameacar","⚠️","Ameaçar"],["liberar","✓","Liberar cidadão"],["matar","⚠","Matar cidadão",a.cop||n.recrutado]];
  const width=Math.min(window.innerWidth||400,window.innerHeight||400),radius=Math.max(96,Math.min(137,(width-88)/2)),size=Math.min(78,Math.max(55,radius*.60));
- el.innerHTML='<div class="l183-ring l200-ring" style="--r:'+radius+'px;--button:'+size+'px">'+acts.map(([k,ic,label,disabled],i)=>{const ang=-Math.PI/2+i*Math.PI/3;return '<button type="button" class="l183-rb l200-rb '+k+'" data-cid="'+k+'" '+(disabled?"disabled":"")+' style="left:calc(50% + '+Math.round(Math.cos(ang)*radius)+'px);top:calc(50% + '+Math.round(Math.sin(ang)*radius)+'px)"><span>'+ic+'</span><small>'+label+'</small></button>'}).join("")+
+ el.innerHTML='<div class="l183-ring l200-ring" style="--r:'+radius+'px;--button:'+size+'px">'+acts.map(([k,ic,label,disabled],i)=>{const ang=-Math.PI/2+i*Math.PI/3;return '<button type="button" class="l183-rb l200-rb '+k+'" data-m="l204cid" data-k="'+k+'" data-cid="'+k+'" '+(disabled?"disabled":"")+' style="left:calc(50% + '+Math.round(Math.cos(ang)*radius)+'px);top:calc(50% + '+Math.round(Math.sin(ang)*radius)+'px)"><span>'+ic+'</span><small>'+label+'</small></button>'}).join("")+
  '<section class="l200-center"><b>Cidadão · '+esc(a.nm)+'</b><small class="'+(eligible?"suspect":"honest")+'">'+(eligible?"Prisão válida: +R$ 5.000":"Prisão indevida: −R$ 2.500")+'</small>'+l200Bar("Roubo",a.cr,"crime")+l200Bar("Mercado",a.me,"crime")+l200Bar("Lei",a.lei,"law")+l200Bar("Fumo",a.fu,"neutral")+'<button type="button" data-cid="close" aria-label="Fechar abordagem">✕ Fechar</button></section></div>';
- // Clique real (mouse, toque ou teclado), isolado de outros manipuladores do mapa.
- for(const type of ["pointerdown","pointerup","touchstart","touchend"])el.addEventListener(type,e=>e.stopPropagation());
- el.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();const b=e.target.closest?.("[data-cid]");if(!b||b.disabled)return;const k=b.dataset.cid;if(k==="close")l183RadClose();else{try{l200Action(n,k)}catch(err){console.error("[Lote 203 ação]",err);l183RadClose();l200Notice("Não foi possível concluir a ação. Tente novamente.")}}},true);
- L141.el.appendChild(el);L200_C.menu=el;if(L195_BL.ui)L195_BL.ui.style.visibility="hidden";return true;
+ // Menu está fora do stacking context do mapa. Captura apenas eventos dos seus botões.
+ let armed=null,done=false,timer;
+ const action=(e,b)=>{
+  if(done||L200_C.menu!==el||!b||b.disabled)return;
+  done=true;if(typeof clearTimeout==="function")clearTimeout(timer);
+  e?.preventDefault?.();e?.stopImmediatePropagation?.();
+  const k=b.dataset.cid;
+  if(k==="close")return l183RadClose();
+  try{l200Action(n,k)}catch(err){console.error("[Lote 204 ação]",err);l183RadClose();l200Notice("Falha ao executar "+k+". Tente novamente.")}
+ };
+ el.addEventListener("pointerdown",e=>{const b=e.target.closest?.("[data-cid]");armed=b&&!b.disabled?{b,id:e.pointerId,x:e.clientX,y:e.clientY}:null;e.stopPropagation()});
+ el.addEventListener("pointercancel",()=>{armed=null});
+ el.addEventListener("pointerup",e=>{e.stopPropagation();const b=e.target.closest?.("[data-cid]"),a=armed;armed=null;
+  // Clique sem movimento: redundância se algum manipulador externo consumir o click.
+  if(a&&a.b===b&&a.id===e.pointerId&&Math.hypot(a.x-e.clientX,a.y-e.clientY)<18&&typeof setTimeout==="function")timer=setTimeout(()=>action(null,b),90);
+ });
+ el.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest?.("[data-cid]");if(b)action(e,b)},true);
+ (document.body||L141.el).appendChild(el);L200_C.menu=el;if(L195_BL.ui)L195_BL.ui.style.visibility="hidden";return true;
+}
+// O botão de proximidade também funciona quando o NPC é pequeno ou o canvas está em 2.5D.
+function l204Nearby(){
+ if(!l200Officer()||l144St().drv||L200_C.menu||L195_BL.menu||L141.el?.querySelector?.(".l141-pan")?.hidden===false)return null;
+ let best=null,d=185;
+ for(const n of L141.npcs){if(!l201Citizen(n)||n.ai.l200Hold||n.ai.st==="ferido")continue;const dist=l200Dist(n,L141.pl);if(dist<d){best=n;d=dist}}
+ return best;
+}
+function l204NearbyUI(){
+ if(!document.body)return;
+ const n=l204Nearby();L200_C.nearTarget=n;
+ if(!n){L200_C.nearButton?.remove();L200_C.nearButton=null;return}
+ let b=L200_C.nearButton;if(!b){b=document.createElement("button");b.type="button";b.className="l204-near";b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const t=l204Nearby();if(t)l200Rad(t);else l200Notice("Aproxime-se de um Cidadão.")});document.body.appendChild(b);L200_C.nearButton=b}
+ b.textContent="👮 Abordar Cidadão · "+n.ai.nm+" · "+Math.round(l200Dist(n,L141.pl))+" m";
 }
 function l200Danger(b){
  if(!b)return null;let best=null,dist=Infinity;
@@ -243,18 +279,21 @@ function l200ThreatStep(dt){
 (function(){
  const closeRad=l183RadClose;l183RadClose=function(){l203Unselect();L200_C.menu?.remove();L200_C.menu=null;if(L195_BL.ui)L195_BL.ui.style.visibility="";return closeRad.apply(this,arguments)};
  const openRad=l183RadOpen;l183RadOpen=function(n){if(l200Rad(n))return;const r=openRad.apply(this,arguments);const label=L141.el?.querySelector(".l183-rc b");if(label)label.textContent="Cidadão · "+n.ai.nm;return r};
- const step=l141Step;l141Step=function(dt){if(L141.on){try{l200ThreatStep(dt)}catch(e){console.error("[Lote 203 Blitz]",e)}}const r=step.apply(this,arguments);if(L141.on){try{l200CaseStep(dt);if(L200_C.menu&&(!l200Officer()||!l200Near(L183.rad?.n,210)))l183RadClose()}catch(e){console.error("[Lote 200 cidadãos]",e)}}return r};
- const close=l141Close;l141Close=function(){l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);L200_C.status?.remove();L200_C.status=null;L200_C.alerted.clear();L200_C.zone=null;L200_C.warning?.remove();L200_C.warning=null;return close.apply(this,arguments)};
+ const step=l141Step;l141Step=function(dt){if(L141.on){try{l200ThreatStep(dt)}catch(e){console.error("[Lote 203 Blitz]",e)}}let r;try{r=step.apply(this,arguments)}catch(e){console.error("[Lote 204 passo do mapa]",e)}if(L141.on){try{l200CaseStep(dt);if(L200_C.menu&&!l200Officer()){l183RadClose();l200Notice("Abordagem encerrada: ronda indisponível.")}L200_C.nextUI-=dt;if(L200_C.nextUI<=0){L200_C.nextUI=.2;l204NearbyUI()}}catch(e){console.error("[Lote 200 cidadãos]",e)}}return r};
+ const close=l141Close;l141Close=function(){l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);L200_C.status?.remove();L200_C.status=null;L200_C.nearButton?.remove();L200_C.nearButton=null;L200_C.feedback?.remove();L200_C.feedback=null;L200_C.alerted.clear();L200_C.zone=null;L200_C.warning?.remove();L200_C.warning=null;return close.apply(this,arguments)};
  const faint=l142Faint;l142Faint=function(){l195BlitzEnd(true);l183RadClose();if(L200_C.case?.phase!=="custody")l200Cancel(null,true);return faint.apply(this,arguments)};
  const top=L141.hookTop;L141.hookTop=function(c,vis,t,z){if(top)top.apply(this,arguments);if(!L141.pl)return;c.save();try{c.textAlign="center";c.font="bold "+Math.max(11,10/(z||1))+"px system-ui";for(const n of L141.npcs){if(!n.ai||n.ai.hid||!vis(n.x-45,n.y-85,90,95))continue;const p=L200_C.case;if(p?.n!==n&&l200Dist(n,L141.pl)>150)continue;const label=p?.n===n?(p.phase==="chase"?"🏃 FUGINDO":p.phase==="escort"?"👮 DETIDO":"Cidadão"):"Cidadão · "+n.ai.nm;c.strokeStyle="#111b";c.lineWidth=4;c.strokeText(label,n.x,n.y-83);c.fillStyle=p?.n===n?"#ffdb73":"#f0f5ff";c.fillText(label,n.x,n.y-83)}}finally{c.restore()}};
  const oldOpen=L141.hookOpen;L141.hookOpen=function(el){if(oldOpen)oldOpen.apply(this,arguments);l200Rebind();const h=el.querySelector(".l141-help");if(h)h.textContent=h.textContent.replace(/pedestre/g,"Cidadão");};
  const st=document.createElement("style");st.textContent=`
- .l200-rad{z-index:100;background:radial-gradient(circle,#0a142bc9 0,#0005 68%);pointer-events:auto;touch-action:manipulation}
+ .l200-rad{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0a142bc9 0,#0005 68%);pointer-events:auto;touch-action:manipulation}
  body:has(.l200-rad) .l195-bl-panel,body:has(.l200-rad) #btn-ronda,body:has(.l200-rad) #btn-recrutar-pol{visibility:hidden;pointer-events:none}
  .l203-custody{position:absolute;top:clamp(160px,24vh,220px);left:50%;transform:translateX(-50%);z-index:9;width:min(88vw,370px);display:grid;gap:4px;padding:9px 12px;background:#132437f2;color:#f1f6fb;border:1px solid #e0bb55;border-radius:10px;text-align:center;pointer-events:none}.l203-custody small{color:#c6d8eb}.l203-custody button{pointer-events:auto;margin:auto;padding:4px 8px;border:1px solid #9eafbf;border-radius:6px;color:#e5eef9;background:#253b51;font-size:11px}.l203-custody [hidden]{display:none!important}
+ .l204-feedback{position:fixed;z-index:2147483001;top:clamp(76px,12vh,120px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(88vw,510px);padding:13px 18px;background:#13283e;color:#f8fafc;border:1px solid #edc46f;border-radius:12px;box-shadow:0 5px 22px #0009;text-align:center;font:700 14px/1.45 system-ui;pointer-events:none}
+ .l204-near{position:fixed;z-index:1000001;bottom:calc(215px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90vw;padding:10px 14px;background:#1c4770;color:white;border:1px solid #91b9db;border-radius:9px;font:700 13px system-ui;box-shadow:0 3px 12px #0008}
+ body:has(.l200-rad) .l204-near{visibility:hidden;pointer-events:none}
  .l200-ring{width:calc(var(--r)*2 + var(--button));height:calc(var(--r)*2 + var(--button));pointer-events:auto}
  .l200-rb{width:var(--button);height:var(--button);margin:calc(var(--button)*-.5) 0 0 calc(var(--button)*-.5);background:#243f59;border-color:#86aac9}
- .l200-rb small{font-size:clamp(9px,2.6vw,11px)}.l200-rb span{font-size:19px}.l200-rb.prender{background:#24547b}.l200-rb.liberar{background:#1b6b51}.l200-rb.matar,.l200-rb.ameacar{background:#70393d}.l200-rb:disabled{background:#27303b;border-color:#68727d;opacity:.48;cursor:not-allowed;transform:none}
+ .l200-rad button{pointer-events:auto!important;touch-action:manipulation;cursor:pointer}.l200-rb small{font-size:clamp(9px,2.6vw,11px)}.l200-rb span{font-size:19px}.l200-rb.prender{background:#24547b}.l200-rb.liberar{background:#1b6b51}.l200-rb.matar,.l200-rb.ameacar{background:#70393d}.l200-rb:disabled{background:#27303b;border-color:#68727d;opacity:.48;cursor:not-allowed;transform:none}
  .l200-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(154px,calc(var(--r)*2 - var(--button) - 8px));background:#111d2c;border:2px solid #8dacc9;border-radius:17px;color:#fff;padding:8px;display:grid;gap:3px;text-align:center;box-shadow:0 3px 18px #000b}.l200-center>b{font-size:11px;overflow-wrap:anywhere}.l200-center>small{font-size:9px;font-weight:800}.l200-center .suspect{color:#ffc06c}.l200-center .honest{color:#aeeac4}
  .l200-meter{display:grid;grid-template-columns:1fr auto;gap:1px;color:#cbd9e5;font-size:9px;text-align:left}.l200-meter i{grid-column:1/-1;height:4px;border-radius:5px;background:#324357;overflow:hidden}.l200-meter em{display:block;height:100%;background:#f19459}.l200-meter.law em{background:#62c8e6}.l200-meter.neutral em{background:#9ea6b8}.l200-center button{background:#24374a;border:1px solid #647e95;border-radius:7px;color:#fff;font-size:10px;padding:4px}
  `;document.head.appendChild(st);

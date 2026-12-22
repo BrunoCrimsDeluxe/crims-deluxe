@@ -5,7 +5,7 @@ function l195BbAccount(){
  if(uid!==L195_BB.uid){Object.assign(L195_BB,{uid,state:null,rank:null,err:"",room:"",rankAt:0})}
  return uid;
 }
-function l195BbVisible(){return !!(L190_BB.ov&&L190_BB.tab==="champ"&&!L190_BB.g?.live)}
+function l195BbVisible(){return !!(L190_BB.ov&&L190_BB.tab==="champ"&&!L190_BB.g?.live&&!L190_BB.arcade204)}
 function l195BbRefresh(){if(l195BbVisible())l190BbPaint()}
 async function l195BbCall(op,args={}){
  if(L195_BB.busy)return;
@@ -51,7 +51,7 @@ l190BbChampReport=async function(){};
    if(k==="pvp_status")return l195BbCall("status");return;
   }
   const r=oldClick.apply(this,arguments);
-  if(k==="tab"&&btn.dataset.v==="champ"){if(!L195_BB.busy)void l195BbCall("status")}
+  if(k==="tab"&&btn.dataset.v==="champ"){if(l195BbVisible()&&!L195_BB.busy)void l195BbCall("status")}
   return r;
  };
  const oldPaint=l190BbPaint;l190BbPaint=function(){

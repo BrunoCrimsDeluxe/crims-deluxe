@@ -86,7 +86,7 @@ function l195BlitzAction(q,k){
  case "ameacar":release=false;if(q.threat)return toast("Esta abordagem já foi realizada.");q.threat=true;rank=-2;msg="Advertência aplicada; patente reduzida.";break;
  case "deixar":rank=q.checked&&!ir?1:0;msg="Veículo liberado.";break;
  case "multar":if(!q.checked)return toast("Confira os documentos primeiro.");if(!ir){rank=-2;msg="Multa indevida; veículo liberado."}else{rank=ok?2:-1;cash=ok?400+Math.floor(Math.random()*600):0;msg=ok?"Multa aplicada.":"Multa contestada."}break;
- case "apreender":if(!q.checked||!ir)return toast("É necessário confirmar uma irregularidade.");rank=ok?3:-2;cash=ok?1500:0;msg=ok?"Veículo apreendido.":"Apreensão não concluída; via liberada.";break;
+ case "apreender":if(!q.checked||!ir)return toast("É necessário confirmar uma irregularidade.");rank=ok?3:-2;cash=ok?1500:0;if(ok){q.car.l204ImpoundUntil=Date.now()+30000;q.car.off=true;q.car.x=-9999;q.car.y=-9999;q.car.cv=0}msg=ok?"Veículo apreendido por 30 segundos.":"Apreensão não concluída; via liberada.";break;
  case "prender":if(!l195Viatura())return toast("É necessária uma viatura disponível para transportar o detido.");if(p.bandidoNoCarro||(typeof l200CaseStep==="function"&&l200CurrentCase()))return toast("Conclua primeiro a abordagem ou entregue o detido na delegacia.");if(!q.checked||!ir)return toast("Confira se há irregularidade antes de prender.");if(ok){p.presos++;p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;rank=3;msg="Detido na viatura. Leve-o à delegacia."}else{rank=-3;msg="Não foi possível prender; veículo liberado."}break;
  case "matar":rank=-15;cash=-1000;msg="Ação extrema. Patente reduzida.";break;
  default:return;
