@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v205</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v206</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -29058,6 +29058,133 @@ const L162_PZN=["Dona Cida","Seu Jorge","Marcinho","Paulinha","Tião","Rafa","Bi
 const L162_TALK=["Viu o jogo ontem? Que golaço!","O preço do pastel subiu de novo...","Dizem que o Cassino tá pagando bem hoje.","Meu primo foi pro Morro e nunca mais voltou.","Esse sinal novo melhorou o trânsito, hein?","Vai ter campeonato de truco aqui mais tarde!","Abriu um Shopping no Quarteirão 18, já foi?","Cuidado com a polícia, tá cheio de viatura.","A praça hoje tá bombando!","Hoje eu tô de folga, só curtindo."];
 const L162_ACT={eat:"Comendo um pastel",drink:"Tomando um refrigerante",chat:"Conversando com os amigos",smoke:"Fumando um cigarro",walk:"Passeando pela praça"};
 const L162PZ={l:null,res:0,talk:{}};
+/* ===== Lote 206 · Futebol na Praça de Lazer =====
+ * O trio em pé conversa com os dados da Liga Nacional (servidor)
+ * e da Copa do Mundo (save ativo). Nada é simulado por este diálogo.
+ */
+const L206_PZ={league:null,busy:false,fetchAt:0,wait:0,turn:0,cursor:0,near:false};
+const l206Name=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,80):"";
+function l206LeagueNews(D,uid,now=Date.now()){
+ const out=[],minor=[],drops=[],last=D?.last;
+ if(last){
+  for(const [serie,k] of [["A","campeao"],["B","campeao_b"],["C","campeao_c"]]){
+   const n=l206Name(last[k]);if(n)(serie==="A"?out:minor).push("Liga Nacional, Série "+serie+": "+n+" foi campeão da temporada "+last.id+"!");
+  }
+  // A classificação final é a mesma exibida em Futebol > Tabelas.
+  // A Série C não tem descenso. Não inferir queda de tabelas incompletas.
+  for(const [serie,dest] of [["A","B"],["B","C"]]){
+   const rows=l155Rank((D.past||[]).filter(x=>Number(x.temporada)===Number(last.id)&&l155Ser(x.slot)===serie&&l206Name(x.nome)));
+   if(rows.length!==10||new Set(rows.map(x=>x.slot)).size!==10||rows.some(x=>Number(x.j)!==Number(last.total)))continue;
+   const lost=rows.slice(-2),n=lost.map(x=>l206Name(x.nome)).join(" e ");
+   const a=rows[7],b=rows[8],tie=a.pts===b.pts&&(a.gp-a.gc)===(b.gp-b.gc)&&a.gp===b.gp;
+   drops.push(tie?"Na tabela final da Série "+serie+", "+n+" ficaram na zona de queda para a "+dest+".":n+" foram rebaixados da Série "+serie+" para a "+dest+".");
+  }
+ }
+ if(drops.length)out.push(drops.shift());
+ const T=D?.current;
+ if(T&&now-(D.at||0)<=120000&&Number(T.rodada)<Number(T.total)){
+  const by=new Map((D.teams||[]).filter(x=>Number(x.temporada)===Number(T.id)).map(x=>[Number(x.slot),x]));
+  const rd=Number(T.rodada)+1,games=(D.games||[]).filter(g=>Number(g.rodada)===rd&&g.gc==null&&g.gf==null&&l206Name(by.get(Number(g.casa))?.nome)&&l206Name(by.get(Number(g.fora))?.nome)).sort((a,b)=>a.casa-b.casa||a.fora-b.fora);
+  const mine=uid&&games.find(g=>[by.get(Number(g.casa)),by.get(Number(g.fora))].some(t=>t?.user_id===uid));
+  const g=mine||games.find(g=>l155Ser(g.casa)==="A")||games[0];
+  if(g){
+   const when=Number.isFinite(Date.parse(T.proxima))?" · "+l56Min(T.proxima):"";
+   out.push("Próximo jogo da Liga, Série "+l155Ser(g.casa)+": "+l206Name(by.get(Number(g.casa)).nome)+" × "+l206Name(by.get(Number(g.fora)).nome)+" · rodada "+rd+when+".");
+  }else out.push("A próxima rodada da Liga Nacional ainda aguarda a tabela de jogos.");
+ }else if(!D)out.push("Estou esperando as notícias da Liga Nacional chegarem.");
+ else out.push("Aguardando a atualização da próxima rodada da Liga Nacional.");
+ return [...out,...drops,...minor];
+}
+function l206WorldNews(state){
+ const F=state?.football||{},W=F.worldCup,t=state?.clubTeam,day=Number(state?.day)||1,out=[];
+ const h=(Array.isArray(F.worldCupHistory)?F.worldCupHistory:[]).filter(x=>l206Name(x?.champion)).slice().sort((a,b)=>Number(b.finishedDay||b.day)-Number(a.finishedDay||a.day))[0];
+ const champ=W?.status==="finished"?l206Name(W.champion)||l206Name(h?.champion):l206Name(h?.champion);
+ if(champ)out.push("Você viu? "+champ+" foi o último campeão da Copa do Mundo!");
+ if(W?.status==="active"){
+  const stage=Number(W.stage)||0,n=W.nextMatch,ns=Number(n?.stage);
+  if(W.registered&&!W.eliminated&&stage<4&&l206Name(t?.name)&&l206Name(n?.opponent)&&Number.isInteger(ns)&&ns===stage&&WC_ROUNDS[ns]){
+   const d=Number(W.startDay)+ns+1;
+   out.push("Na Copa do Mundo, "+l206Name(t.name)+" × "+l206Name(n.opponent)+" · "+WC_ROUNDS[ns]+(Number.isFinite(d)&&d>=day?" no dia "+d:"")+".");
+  }else if(stage<4){
+   const phase=WC_ROUNDS[stage],d=Number(W.startDay)+stage+1;
+   out.push("Copa do Mundo: próxima fase é "+phase+(Number.isFinite(d)&&d>=day?", dia "+d:"")+". O confronto ainda não está definido para seu clube.");
+  }else out.push("A Copa do Mundo está chegando ao fim; aguardando o resultado oficial.");
+ }else{
+  const next=W?.status==="signup"&&Number(W.startDay)>=day?Number(W.startDay):wcNextStart(day);
+  out.push("A próxima Copa do Mundo começa no dia "+next+". Os confrontos saem após a abertura.");
+ }
+ return out;
+}
+function l206News(){const L=l206LeagueNews(L206_PZ.league,l155Uid()),W=l206WorldNews(S);return [...L.slice(0,2),...W.slice(0,1),...L.slice(2,3),...W.slice(1),...L.slice(3)]}
+async function l206LoadLeague(){
+ const Q=L206_PZ,now=Date.now();
+ if(Q.busy||(Q.fetchAt&&now-Q.fetchAt<60000))return;
+ Q.fetchAt=now;Q.busy=true;
+ // Reaproveita um carregamento recente e válido da aba Futebol.
+ if(L155.d&&!L155.err&&now-L155.at<60000){
+  const d=L155.d,last=d.ts.find(x=>x.fim);
+  const past=last?d.times.filter(x=>Number(x.temporada)===Number(last.id)):[];
+  // L155 pode limitar o histórico; consultar a temporada final se incompleto.
+  if(!last||past.length>=30||past.length===10&&!last.campeao_b&&!last.campeao_c){
+   Q.league={at:L155.at,last,current:d.T,past,teams:d.T?d.times.filter(x=>Number(x.temporada)===Number(d.T.id)):[],games:d.jogos};Q.busy=false;return
+  }
+ }
+ const controller=typeof AbortController==="function"?new AbortController():null,timeout=controller?setTimeout(()=>controller.abort(),12000):null;
+ try{
+  // Dados públicos que já alimentam a aba Futebol. Apenas SELECT, sem tokens privados.
+  const o=controller?{signal:controller.signal}:{};
+  const ts=await l43Fetch("/rest/v1/liga_temp?select=id,rodada,total,proxima,fim,campeao,campeao_b,campeao_c&order=id.desc&limit=4",o);
+  if(!Array.isArray(ts))throw Error("Temporadas indisponíveis");
+  const last=ts.find(x=>x.fim),current=ts.find(x=>!x.fim);
+  const ids=[last?.id,current?.id].map(Number).filter(x=>Number.isSafeInteger(x)&&x>0);
+  const cached=last&&Q.league?.last?.id===last.id&&Q.league.past?.length>=(last.campeao_b||last.campeao_c?30:10);
+  const queryIds=cached?ids.filter(x=>x!==Number(last.id)):ids;
+  const rd=Number(current?.rodada)+1;
+  const [teams,games]=await Promise.all([
+   queryIds.length?l43Fetch("/rest/v1/liga_time?select=temporada,slot,user_id,nome,pts,j,gp,gc&temporada=in.("+queryIds.join(",")+")&order=temporada.desc,slot.asc&limit=60",o):[],
+   current&&Number.isSafeInteger(Number(current.id))&&Number.isSafeInteger(rd)&&rd<=Number(current.total)?l43Fetch("/rest/v1/liga_jogo?select=rodada,casa,fora,gc,gf&temporada=eq."+Number(current.id)+"&rodada=eq."+rd+"&order=casa.asc,fora.asc&limit=30",o):[]]);
+  if(!Array.isArray(teams)||!Array.isArray(games))throw Error("Jogos indisponíveis");
+  Q.league={at:Date.now(),last,current,past:cached?Q.league.past:teams.filter(x=>Number(x.temporada)===Number(last?.id)),teams:teams.filter(x=>Number(x.temporada)===Number(current?.id)),games};
+ }catch(e){/* Mantém os resultados confirmados; partidas antigas deixam de ser anunciadas depois de 2 min. */}
+ finally{if(timeout!=null)clearTimeout(timeout);Q.busy=false}
+}
+function l206Group(){return l162PzBuild().filter(n=>n.g===2&&!n.seat&&!n.walk)}
+function l206Speak(n,text,duration=Math.max(4.8,Math.min(10,text.length/18))){
+ for(const other of l206Group())if(other!==n)other.sayT=0;
+ n.say=text;n.sayT=duration;L206_PZ.wait=duration+.6;
+}
+function l206PzStep(dt,L){
+ const Q=L206_PZ,group=L.filter(n=>n.g===2&&!n.seat&&!n.walk),p=L141.pl;
+ if(!p||group.length!==3||!group.some(n=>Math.hypot(n.x-p.x,n.y-p.y)<650)){Q.near=false;return}
+ if(!Q.near){Q.near=true;Q.wait=.35}
+ if(!Q.fetchAt||Date.now()-Q.fetchAt>=60000)void l206LoadLeague();
+ Q.wait-=Math.min(.15,Math.max(0,dt));
+ if(Q.wait>0||group.some(n=>n.sayT>0))return;
+ const lines=l206News();if(!lines.length)return;
+ const n=group[Q.turn++%group.length],line=lines[Q.cursor++%lines.length];l206Speak(n,line);
+}
+function l206TalkTo(n){
+ if(!L206_PZ.fetchAt||Date.now()-L206_PZ.fetchAt>=60000)void l206LoadLeague();
+ const lines=l206News(),text=lines[L206_PZ.cursor++%lines.length]||"Estou aguardando notícias do futebol.";
+ l206Speak(n,text,Math.max(6,Math.min(10,text.length/18)));return text
+}
+// Balão próprio do trio: texto completo, largura limitada, várias linhas.
+function l206Wrap(c,text,width){
+ const lines=[];let line="";
+ for(const word of String(text).split(/\s+/)){
+  if(!word)continue;
+  if(c.measureText(word).width>width){if(line){lines.push(line);line=""}for(const ch of word){if(line&&c.measureText(line+ch).width>width){lines.push(line);line=""}line+=ch}continue}
+  const combined=line?line+" "+word:word;
+  if(line&&c.measureText(combined).width>width){lines.push(line);line=word}else line=combined;
+ }
+ if(line)lines.push(line);return lines
+}
+function l206Bubble(c,x,y,text){
+ c.save();c.font="700 13px system-ui,sans-serif";const lines=l206Wrap(c,text,245),w=Math.min(265,Math.max(80,...lines.map(s=>c.measureText(s).width+20))),h=lines.length*17+14,top=y-h;
+ c.fillStyle="#f5f7f9f5";c.strokeStyle="#1f3553";c.lineWidth=1.5;l141RR(c,x-w/2,top,w,h,9);c.fill();c.stroke();
+ c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y);c.lineTo(x,y+7);c.closePath();c.fill();
+ c.fillStyle="#172638";c.textAlign="center";c.textBaseline="middle";lines.forEach((s,i)=>c.fillText(s,x,top+10+i*17+5));c.restore()
+}
 function l162PzBuild(){if(L162PZ.l)return L162PZ.l;const Z=L149_PZ,ox=Z.ox,oy=Z.oy,K=Z.kiosk,r=l141Rng(1620),sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#c0392b","#2e86de","#f39c12","#16a085","#8e44ad","#d35400","#34495e","#e84393","#27ae60","#7f8c8d"],hr=["#222","#5a3a1a","#111","#c9a15a","#8a6a3a"];
  const L=[];let i=0;const mk=(o)=>{const k=i++;L.push(Object.assign({id:k,nm:L162_PZN[k%L162_PZN.length],L:{sk:sk[k%5],sh:sh[k%10],hr:hr[k%5]},t:r()*9,say:"",sayT:0,ph:r()*6},o))};
  mk({x:K.x-55,y:K.y+48,dir:"u",act:"drink"});mk({x:K.x+50,y:K.y+50,dir:"u",act:"eat"});
@@ -29070,7 +29197,7 @@ function l162PzBuild(){if(L162PZ.l)return L162PZ.l;const Z=L149_PZ,ox=Z.ox,oy=Z.
 function l162PzStep(dt){const L=l162PzBuild();for(const n of L){n.t+=dt;if(n.sayT>0)n.sayT-=dt;
  if(n.walk&&!(n.stop>0)){const q=n.path[(n.pi+1)%4],dx=q[0]-n.x,dy=q[1]-n.y,d=Math.hypot(dx,dy),v=38*dt;if(d<v){n.x=q[0];n.y=q[1];n.pi=(n.pi+1)%4}else{n.x+=dx/d*v;n.y+=dy/d*v}n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u")}
  if(n.stop>0)n.stop-=dt;
- if(n.act==="chat"&&n.sayT<=0&&Math.random()<dt*.18){n.say=Math.random()<.5?"...":L162_TALK[Math.floor(Math.random()*L162_TALK.length)].slice(0,34);n.sayT=2.4}}}
+ if(n.g!==2&&n.act==="chat"&&n.sayT<=0&&Math.random()<dt*.18){n.say=Math.random()<.5?"...":L162_TALK[Math.floor(Math.random()*L162_TALK.length)].slice(0,34);n.sayT=2.4}}l206PzStep(dt,L)}
 function l162PzNear(){const P=L141.pl;if(!P||l147Drv()||L146.ride)return null;let b=null,bd=72;for(const n of l162PzBuild()){const d=Math.hypot(n.x-P.x,n.y-P.y);if(d<bd){bd=d;b=n}}return b}
 function l162Prop(c,n,t){const side=n.dir==="l"?-1:n.dir==="r"?1:0,hx=n.x+(side?side*11:11),hy=n.y-(n.seat?22:28);
  if(n.act==="eat"){c.fillStyle="#d9a441";c.beginPath();c.ellipse(hx,hy,6,4,0,0,7);c.fill();c.fillStyle="#b5651d";c.fillRect(hx-6,hy,12,2)}
@@ -29080,7 +29207,7 @@ function l162Prop(c,n,t){const side=n.dir==="l"?-1:n.dir==="r"?1:0,hx=n.x+(side?
 function l162Bubble(c,x,y,s){c.font="700 12px system-ui,sans-serif";const w=Math.min(230,c.measureText(s).width+16);c.fillStyle="#fffffff0";l141RR(c,x-w/2,y-22,w,22,8);c.fill();c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.lineTo(x,y+7);c.fill();c.fillStyle="#222";c.textAlign="center";c.fillText(s,x,y-7,w-10)}
 {const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h.apply(this,arguments);try{for(const n of l162PzBuild()){if(!vis(n.x-40,n.y-120,80,140))continue;
   O.push({y:n.y+(n.seat?6:0),f:()=>{if(n.seat)l149DrawSeat(c,n.x,n.y,n.dir,n.L,n.act==="smoke",t+n.ph);else l141Person(c,n.x,n.y,n.dir,n.walk?n.t*7:0,n.L,!!n.walk&&!(n.stop>0));l162Prop(c,n,t);
-   if(n.sayT>0)l162Bubble(c,n.x,n.y-66,n.say)}})}}catch(e){}}}
+   if(n.sayT>0){if(n.g===2)l206Bubble(c,n.x,n.y-66,n.say);else l162Bubble(c,n.x,n.y-66,n.say)}}})}}catch(e){}}}
 {const _t=l149SeatTaken;l149SeatTaken=function(s){try{if(l162PzBuild().some(n=>n.seat&&n.seat.x===s.x&&n.seat.y===s.y))return true}catch(e){}return _t.apply(this,arguments)}}
 {const _s=l141Step;l141Step=function(dt){_s.apply(this,arguments);try{if(L141.on)l162PzStep(dt)}catch(e){console.error("[L162 pz]",e)}}}
 {const _b=l149Btns;l149Btns=function(){let h=_b.apply(this,arguments);try{if(!h&&!L149.sit&&!L149.pas){const n=l162PzNear();if(n)h+=`<button class="l141-b l141-y" data-m="l162pz">💬 Falar com ${n.nm}${L141.touch?"":" <kbd>E</kbd>"}</button>`}}catch(e){}return h}}
@@ -29090,11 +29217,11 @@ function l162PzPanel(n){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(
  const B_=(k,ic,t,s)=>`<button class="l147-fi" data-m="l162pa" data-k="${k}"><span>${ic}</span><b>${t}</b><small>${s}</small></button>`;
  pn.innerHTML=`<div class="l141-pbox"><div class="l141-ph"><b>💬 ${esc(n.nm)}</b><button class="l141-b" data-m="fechar">✕</button></div>
  <p class="l146-gfs">${L162_ACT[n.act]||""} na Praça de Lazer.</p><div class="l149-cg">
- ${B_("conv","💬","Conversar","bater um papo")}${B_("beb","🥤","Pagar um refri","R$ 50 · ganha respeito")}${B_("lan","🍔","Pagar um pastel","R$ 80 · ganha respeito")}
+ ${B_("conv","💬","Conversar",n.g===2?"Notícias do futebol":"bater um papo")}${B_("beb","🥤","Pagar um refri","R$ 50 · ganha respeito")}${B_("lan","🍔","Pagar um pastel","R$ 80 · ganha respeito")}
  ${n.act==="smoke"?B_("fum","🚬","Fumar junto","R$ 15 · −1 de vida"):""}${B_("tru","🃏","Chamar para um truco","contra o computador")}</div></div>`;pn.hidden=false}
 function l162PzAct(k){const n=l162PzBuild().find(x=>x.id===L162PZ.cur);if(!n)return;const say=(s)=>{n.say=s;n.sayT=3;n.stop=3};
  const rep=()=>{if(Date.now()-L162PZ.res>120000){L162PZ.res=Date.now();S.res=(S.res||0)+1;return " · +1 respeito"}return ""};
- if(k==="conv"){l141Panel(false);const s=L162_TALK[Math.floor(Math.random()*L162_TALK.length)];say(s.slice(0,34));let ex="";if(!L162PZ.talk[n.id]||Date.now()-L162PZ.talk[n.id]>180000){L162PZ.talk[n.id]=Date.now();ex=rep()}l141Msg(`💬 ${n.nm}: "${s}"${ex}`,3200);return}
+ if(k==="conv"){l141Panel(false);const s=n.g===2?l206TalkTo(n):L162_TALK[Math.floor(Math.random()*L162_TALK.length)];if(n.g!==2)say(s.slice(0,34));else n.stop=6;let ex="";if(!L162PZ.talk[n.id]||Date.now()-L162PZ.talk[n.id]>180000){L162PZ.talk[n.id]=Date.now();ex=rep()}l141Msg(`💬 ${n.nm}: "${s}"${ex}`,n.g===2?6000:3200);return}
  if(k==="beb"||k==="lan"){const v=k==="beb"?50:80;if((S.money||0)<v){l141Msg(`💸 Você precisa de ${M(v)}.`,1600);return}S.money-=v;n.act=k==="beb"?"drink":"eat";l141Panel(false);say("Valeu, parceiro! 🙌");l141Msg(`${k==="beb"?"🥤":"🍔"} Você pagou ${k==="beb"?"um refri":"um pastel"} para ${n.nm}${rep()}.`,2600);try{save()}catch(e){}return}
  if(k==="fum"){if((S.money||0)<15){l141Msg("💸 Um cigarro custa R$ 15.",1500);return}S.money-=15;S.hp=Math.max(1,(S.hp||0)-1);l141Panel(false);say("Fuma aí, tá tranquilo.");l141Msg(`🚬 Você fumou um cigarro com ${n.nm}${rep()}.`,2400);try{save()}catch(e){}return}
  if(k==="tru"){l141Panel(false);say("Bora! Vou te ensinar a perder 😎");try{l118Open("tru")}catch(e){console.error(e)}}}
@@ -35488,5 +35615,6 @@ try{L81_LOG.unshift(["Lote 204","22/12/2026","Prisão, tráfego e basquete onlin
 
 try{const _r205=R;R=function(){if(document.body.classList.contains("l192-bb-lock"))return;return _r205.apply(this,arguments)}}catch(e){}
 try{L81_LOG.unshift(["Lote 205","22/12/2026","Ekron, mercado público, viatura e desempenho do basquete","Mercado Ilegal visível a todos; gestão/caixa do dono do Morro. Policiais recrutados patrulham perto do jogador. Ekron ganha Delegacia, Hospital, Cassino e Bairro Residencial. Viatura transporta múltiplos detidos e entrega coletiva. Músico diplomado recebe R$ 10.000 por 10 s no palco. Basquete: quadra em cache, resolução adaptativa, menos dados, controles mais rápidos e indicador de latência/FPS."]) }catch(e){}
+try{L81_LOG.unshift(["Lote 206","22/12/2026","Futebol na Praça de Lazer","Os três Cidadãos em pé conversam em sequência sobre campeões, rebaixados e próximos confrontos da Liga Nacional e Copa do Mundo, usando os dados da aba Futebol. Balões de texto completos e atualização automática perto da praça."]) }catch(e){}
 </script>
 </body></html>

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/basquete204.js','utf8').trim();
-assert(html.includes(src));assert(html.includes('<title>Crims Deluxe 3 · v205</title>'));
+assert(html.includes(src));assert(html.includes('<title>Crims Deluxe 3 · v206</title>'));
 for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi))if(m[1].trim())new vm.Script(m[1]);
 const begin=html.indexOf('/* ===== Lote 190 · CIDADE'),end=html.indexOf('/* ===== Lote 189 · Hero Combat',begin),scope=html.slice(begin,end);
 assert(scope.includes(src),'arcade must be inside original private lexical scope');
