@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/basquete204.js','utf8').trim();
-assert(html.includes(src));assert(html.includes('<title>Crims Deluxe 3 · v204</title>'));
+assert(html.includes(src));assert(html.includes('<title>Crims Deluxe 3 · v205</title>'));
 for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi))if(m[1].trim())new vm.Script(m[1]);
 const begin=html.indexOf('/* ===== Lote 190 · CIDADE'),end=html.indexOf('/* ===== Lote 189 · Hero Combat',begin),scope=html.slice(begin,end);
 assert(scope.includes(src),'arcade must be inside original private lexical scope');
@@ -21,7 +21,7 @@ c.test204.remote(g,.05);assert(p.x<x,'visitor moves real away player');
 const px=p.x,py=p.y;c.test204.ai(g,.05);assert.equal(p.x,px);assert.equal(p.y,py,'AI cannot override remote-controlled player');
 g.online.input={keys:{},actions:[[1,'pass']]};c.test204.remote(g,.05);assert.equal(g.ball.mode,'pass');assert.equal(g.online.lastAction,1);c.test204.remote(g,.05);assert.equal(g.online.lastAction,1);
 g.owner=p;g.phase='live';g.ball.mode='held';g.online.input.actions=[[2,'down']];c.test204.remote(g,.05);assert(g.online.charge.charging);for(let i=0;i<11;i++)c.test204.remote(g,.05);g.online.input.actions=[[3,'up']];c.test204.remote(g,.05);assert.equal(g.ball.mode,'shot');assert.equal(g.ball.shot.team,1);assert(!g.online.charge.charging);
-g.score=[4,7];const frame=c.test204.pack(g);assert.equal(frame.home.length,4);assert.equal(frame.away.length,4);
+g.score=[4,7];const frame=c.test204.pack(g);assert.equal(frame.home.length,4);assert.equal(frame.away.length,4);const full={...frame,home:g.home,away:g.away,ball:g.ball};assert(JSON.stringify(frame).length<JSON.stringify(full).length);console.log("PASS: compact frame "+JSON.stringify(frame).length+" versus full "+JSON.stringify(full).length+" chars");
 let guest=c.test204.start();guest.online.side=1;guest.online.actions=[[1,'pass'],[4,'sw']];assert(c.test204.frame(guest,JSON.parse(JSON.stringify(frame))));assert.equal(guest.score[1],7);assert.equal(guest.online.actions.length,1);assert.equal(guest.online.actions[0][0],4);
 c.test204.finish(guest);assert.equal(guest.phase,'end');assert.equal(c.S.money,10000,'host/guest arcade never pays the local prize');
 assert(c.test204.render().includes('4×4'));assert(!c.test204.render().includes('12 posses'));

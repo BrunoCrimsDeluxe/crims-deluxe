@@ -4,7 +4,7 @@ const L200_ARREST=.55,L201_REWARD=5000,L201_FINE=2500;
 function l201Citizen(n){
  if(!n||!L141.npcs.includes(n))return false;
  if(!n.ai&&typeof l183Mind==="function")l183Mind(n,L141.npcs.indexOf(n));
- return !!(n.ai&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&n.x>=0&&n.y>=0&&!n.ai.hid&&!n.noCarro);
+ return !!(n.ai&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&n.x>=0&&n.y!==-9999&&!n.ai.hid&&!n.noCarro);
 }
 function l201DetachRecruit(n,p){
  if(!n.recrutado)return;n.recrutado=false;n.defende=false;n.noCarro=false;
@@ -22,9 +22,9 @@ function l203Account(){return typeof l195Account==="function"?l195Account():"loc
 function l203EnsureCruiser(){
  const v=l200Car();if(v)return v;
  const p=l195Pol(),st=l144St();if(!l200Officer()||st.drv)return null;
- const d=L141_P.find(q=>q.k==="del"),saved=p.carroPolicial;
+ const d=l205NearestDel(L141.pl),saved=p.carroPolicial;
  const candidates=[saved,...(d?[[78,46],[-78,46],[0,70],[110,20],[-110,20]].map(([x,y])=>({x:d.dx+x,y:d.dy+y})):[])];
- const q=candidates.find(o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.y>=0&&!l141Hit(o.x,o.y,22));
+ const q=candidates.find(o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.y!==-9999&&!l141Hit(o.x,o.y,22));
  if(!q)return null;
  if(st.car&&!st.car.policial){if(p.carroGuardado&&p.carroGuardado.nm!==st.car.nm)return null;p.carroGuardado={...st.car,v:0}}
  st.car={x:q.x,y:q.y,a:0,v:0,nm:"Viatura Policial",policial:true,col:"#f4f7fb"};st.drv=0;
@@ -62,9 +62,10 @@ function l200Walk(n,point,dt,speed){
 }
 function l200Restore(n,spot){
  if(!n?.ai)return;const a=n.ai;if(spot&&Number.isFinite(spot.x)&&Number.isFinite(spot.y)){n.x=spot.x;n.y=spot.y}
- if(!Number.isFinite(n.x)||!Number.isFinite(n.y)||n.x<0||n.y<0){const c=l200Car()||L141.pl||{x:100,y:100};n.x=c.x;n.y=c.y}
+ if(!Number.isFinite(n.x)||!Number.isFinite(n.y)||n.x<0||n.y===-9999){const c=l200Car()||L141.pl||{x:100,y:100};n.x=c.x;n.y=c.y}
  delete a.l200Hold;a.hid=0;a.path=null;a.adv=null;a.then=null;n.l183think=0;n.mv=false;n.stop=0;n.cr=null;
  // Retorna à calçada pelo sistema original; evita reativação dentro de prédio.
+ if(n.y<0){const d=L141_P.find(p=>p.k==="del");if(d){n.x=d.dx;n.y=d.dy+35}}
  const q=l183Proj(n.x,n.y);
  if(!l141Hit(q.x,q.y,12)&&l183Clear(n.x,n.y,q.x,q.y)){l183Release(n);return}
  const candidates=[{x:l183LX(n.x),y:n.y},{x:n.x,y:l183LY(n.y)},...[-120,120,-240,240].flatMap(d=>[{x:l183LX(n.x),y:n.y+d},{x:n.x+d,y:l183LY(n.y)}])];
@@ -79,12 +80,28 @@ function l200Cancel(reason,silent=false){
  if(!silent&&reason)l200Notice(reason);
 }
 function l200Hold(n,st){const a=n.ai;l183Take(n);a.l200Hold=1;a.ctl=1;a.st=st;a.path=null;a.then=null;a.wait=0;a.adv=null;n.l183think=0;n.stop=0;n.cr=null}
+const L205_DETAINED=new Map();
+function l205NearestDel(pos){return typeof l205Delegacia==="function"?l205Delegacia(pos):L141_P.find(p=>p.k==="del")}
+function l205Custody(p){
+ if(!Array.isArray(p.l205Custody)){p.l205Custody=[];if(p.bandidoNoCarro){if(p.cidadaoDetido)p.l205Custody.push({kind:"cidadao",...p.cidadaoDetido});else p.l205Custody.push({kind:"legado",counted:true})}}
+ return p.l205Custody
+}
+function l205Flags(p){const a=l205Custody(p);p.bandidoNoCarro=a.length>0;p.marcacao=a.length>0;const c=a.find(q=>q.kind==="cidadao");if(c)p.cidadaoDetido={i:c.i,nm:c.nm,justa:c.justa,penalty:c.penalty};else delete p.cidadaoDetido}
+function l205AddPrisoner(p,c){const a=l205Custody(p);if(c.kind==="cidadao"&&a.some(q=>q.kind==="cidadao"&&q.i===c.i))return false;a.push(c);l205Flags(p);return true}
+function l205ReleaseCustody(p){for(const n of L205_DETAINED.values())if(n?.ai?.l200Hold)l200Restore(n,l200Car()||L141.pl);L205_DETAINED.clear();l205Custody(p);p.l205Custody=[];l205Flags(p)}
+function l205BindCustody(p){
+ const a=l205Custody(p),v=l200Car();
+ if(!p.ronda){if(a.length||L205_DETAINED.size)l205ReleaseCustody(p);return}
+ const ids=new Set(a.filter(q=>q.kind==="cidadao").map(q=>q.i));
+ for(const [i,n] of L205_DETAINED)if(!ids.has(i)){L205_DETAINED.delete(i);if(n.ai?.l200Hold)l200Restore(n,n.ai.hid?{x:n.ai.hx,y:n.ai.hy}:n)}
+ if(v&&ids.size){l183Minds();for(const n of L141.npcs)if(ids.has(n.ai?.i)){if(!n.ai.l200Hold||n.ai.st!=="custodia")l200Hold(n,"custodia");L205_DETAINED.set(n.ai.i,n);n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
+ l205Flags(p)
+}
 function l200PutInCar(c){
  const p=l195Pol(),v=l200Car();if(!v){l200Notice("Viatura indisponível. O Cidadão continua sob escolta.");return false}
- if(p.bandidoNoCarro){l200Notice("A viatura está ocupada. O Cidadão continua sob escolta.");return false}
- const n=c.n;l200Hold(n,"custodia");c.phase="custody";c.last={x:v.x,y:v.y};n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;
- p.cidadaoDetido={i:n.ai.i,nm:n.ai.nm,justa:c.justa,penalty:c.penalty||0};p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;p.bandidoT=180;
- l200Notice("🚔 Cidadão na viatura. "+(c.justa?"Entrega: +R$ 5.000.":"Prisão indevida: −R$ "+(c.penalty||0)+".")+" Leve-o à Delegacia.");l200Save("Cidadão detido: "+n.ai.nm);l203Status();return true;
+ const n=c.n;if(!l205AddPrisoner(p,{kind:"cidadao",i:n.ai.i,nm:n.ai.nm,justa:c.justa,penalty:c.penalty||0}))return false;
+ l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L205_DETAINED.set(n.ai.i,n);L200_C.case=null;
+ l200Notice("🚔 Cidadão na viatura · "+l205Custody(p).length+" detido(s). "+(c.justa?"Entrega: +R$ 5.000.":"Prisão indevida já penalizada."));l200Save("Cidadão detido: "+n.ai.nm);l203Status();return true;
 }
 function l200Capture(c){
  if(!c||c!==L200_C.case)return;const n=c.n,v=l200Car();
@@ -99,7 +116,7 @@ function l200Start(n){
  if(!l200Officer()||l144St().drv||!l200Near(n,185))return l200Notice("Em ronda, saia da viatura e aproxime-se do Cidadão.");
  if(!l200Car()&&!l203EnsureCruiser())return l200Notice("Viatura indisponível. Volte à Delegacia para recuperar a viatura da ronda.");
  if(n.ai.l200Hold||n.ai.st==="ferido")return l200Notice("Este Cidadão não está disponível agora.");
- const p=l195Pol();if(L200_C.case||p.bandidoNoCarro)return l200Notice("Conclua a abordagem ou entregue o detido atual.");
+ const p=l195Pol();if(L200_C.case)return l200Notice("Conclua a escolta ou a perseguição em andamento.");
  // Avalia os medidores no momento da abordagem e congela o resultado.
  const justa=l200Eligible(n);l201DetachRecruit(n,p);
  const flee=Math.max(.16,Math.min(.78,.24+l200Illegal(n.ai)*.43-(p.patente||0)*.002));
@@ -108,27 +125,24 @@ function l200Start(n){
  else l200Capture(c);l203Status();return true;
 }
 function l200Delivery(){
- const p=l195Pol(),v=l200Car(),st=l144St(),del=L141_P.find(x=>x.k==="del");if(!p.ronda||!p.bandidoNoCarro||!p.marcacao||!v||!st.drv||!del||l200Dist(v,{x:del.dx,y:del.dy})>=85)return false;
- const citizen=p.cidadaoDetido, c=L200_C.case;
- // Revoga o estado ANTES do pagamento: renderizar ou repetir o loop não paga duas vezes.
- p.bandidoNoCarro=false;p.marcacao=false;p.bandidoT=180;delete p.cidadaoDetido;
- // Detidos do Lote 200 já eram considerados válidos: não aplicar multa retroativa.
- const justa=citizen?citizen.justa!==false:true;
- if(citizen){p.presos=(p.presos||0)+1;if(justa)p.patente=Math.min(100,(p.patente||0)+3);
-  if(c?.phase==="custody"){const n=c.n;L200_C.case=null;delete n.ai.l200Hold;n.ai.hid=1;n.ai.hx=del.dx;n.ai.hy=del.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+ const p=l195Pol(),v=l200Car(),st=l144St(),del=l205NearestDel(v),records=l205Custody(p);
+ if(!p.ronda||!records.length||!v||!st.drv||!del||l200Dist(v,{x:del.dx,y:del.dy})>=100)return false;
+ // Esgota todos antes de creditar, evitando pagamento duplicado.
+ p.l205Custody=[];l205Flags(p);p.bandidoT=180;let reward=0,valid=0;
+ for(const q of records){if(q.kind==="cidadao"){
+   const n=L205_DETAINED.get(q.i)||L141.npcs.find(n=>n.ai?.i===q.i);
+   L205_DETAINED.delete(q.i);if(n?.ai){delete n.ai.l200Hold;n.ai.hid=1;const ret=del.dy<0?L141_P.find(p=>p.k==="del")||del:del;n.ai.hx=ret.dx;n.ai.hy=ret.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+   if(q.justa!==false){reward+=L201_REWARD;valid++}
+  }else{reward+=2500+Math.floor(Math.random()*2000)}
+  if(!q.counted)p.presos=(p.presos||0)+1
  }
- const recompensa=citizen?(justa?L201_REWARD:0):2500+Math.floor(Math.random()*2000);
- S.money=(Number(S.money)||0)+recompensa;
- l200Notice(citizen&&!justa?"👮 Cidadão entregue. Prisão indevida; sem recompensa.":"👮 "+(citizen?"Cidadão":"Detido")+" entregue! +R$ "+recompensa);l200Save("Entrega registrada: +"+recompensa);l203Status();return true;
+ p.patente=Math.min(100,(p.patente||0)+valid*3);S.money=(Number(S.money)||0)+reward;
+ l200Notice("👮 "+records.length+" detido(s) entregue(s) · +R$ "+reward);l200Save("Entrega coletiva: "+records.length+" · +"+reward);l203Status();return true;
 }
 function l200Rebind(){
  const p=l195Pol(),uid=l203Account();
- if(L200_C.owner!==uid){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}l203Unselect();L200_C.owner=uid}
- const v=l200Car();
- // A escolta continua na mesma conta; a custódia embarcada respeita o registro salvo,
- // para jamais ressuscitar uma entrega concluída em outra sessão.
- if(p.cidadaoDetido&&(!p.bandidoNoCarro||!p.ronda)){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}
- if(p.cidadaoDetido&&p.bandidoNoCarro&&!L200_C.case&&v){l183Minds();const n=L141.npcs.find(n=>n.ai?.i===p.cidadaoDetido.i);if(n){l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L200_C.case={n,justa:p.cidadaoDetido.justa!==false,penalized:true,penalty:p.cidadaoDetido.penalty||0,phase:"custody",last:{x:v.x,y:v.y}}}}
+ if(L200_C.owner!==uid){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}for(const n of L205_DETAINED.values())if(n.ai?.l200Hold)l200Restore(n,{x:n.ai.hx,y:n.ai.hy});L205_DETAINED.clear();l203Unselect();L200_C.owner=uid}
+ l205BindCustody(p)
 }
 function l203Escort(c,dt,v,driver){
  const n=c.n,pl=L141.pl,d=l200Dist(n,pl);
@@ -180,16 +194,14 @@ function l203Status(){
  if(!title||!body||!btn)return;
  if(c?.phase==="chase"){title.textContent="🏃 Cidadão em fuga";body.textContent="Aproxime-se para capturar · "+Math.round(l200Dist(c.n,pl))+" m";btn.hidden=false}
  else if(c?.phase==="escort"){title.textContent="👮 Cidadão detido · escolta";body.textContent=!v?"Viatura indisponível · volte à Delegacia.":l144St().drv?"Pare e saia da viatura; aguarde o detido.":"Conduza-o à viatura · "+Math.round(l200Dist(pl,v))+" m · detido a "+Math.round(l200Dist(c.n,pl))+" m";btn.hidden=false}
- else {title.textContent="🚔 Detido na viatura";body.textContent="Leve-o à Delegacia para concluir a prisão.";btn.hidden=true}
+ else {const total=l205Custody(p).length;title.textContent="🚔 "+total+" detido(s) na viatura";body.textContent="Leve todos à Delegacia mais próxima para concluir as prisões.";btn.hidden=true}
 }
 function l200CaseStep(dt){
  if(!L141.on)return;l200Rebind();const p=l195Pol(),c=L200_C.case;
  if(c){
   const n=c.n,v=l200Car(),driver=l144St().drv;
-  if(!p.ronda){L200_C.case=null;l200Restore(n,c.last);if(p.cidadaoDetido){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}l203Status();return}
-  if(c.phase==="custody"){if(p.cidadaoDetido?.i!==n.ai.i||!p.bandidoNoCarro){L200_C.case=null;l200Restore(n,c.last)}else if(v){c.last={x:v.x,y:v.y};n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
-  else if(p.bandidoNoCarro){l200Cancel("A viatura já possui outro detido.");return}
-  else{c.elapsed+=dt;const d=l200Dist(n,L141.pl);
+  if(!p.ronda){L200_C.case=null;l200Restore(n,c.last);l203Status();return}
+  {c.elapsed+=dt;const d=l200Dist(n,L141.pl);
    if(c.phase==="chase"){
     if(c.elapsed>35||d>1050||driver){l200Cancel("O Cidadão escapou da abordagem.")}
     else if(c.elapsed>.85&&d<65){l200Capture(c)}

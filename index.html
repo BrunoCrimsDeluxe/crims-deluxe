@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v204</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v205</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -16092,7 +16092,7 @@ function l43Err(j,st){const m=String(j&&(j.msg||j.error_description||j.message||
  if(/relation .* does not exist|schema cache|PGRST20/i.test(m))return "A nuvem ainda não foi preparada (falta rodar o SQL no Supabase).";
  return m?("Erro da nuvem: "+m.slice(0,140)):"Erro da nuvem ("+st+").";}
 async function l43Fetch(path,o={}){const h={"apikey":L43_KEY,"Content-Type":"application/json"};if(o.tok)h.Authorization="Bearer "+o.tok;Object.assign(h,o.h||{});
- let r;try{r=await fetch(L43_URL+path,{method:o.m||"GET",headers:h,body:o.b==null?undefined:JSON.stringify(o.b),keepalive:!!o.keep})}catch(e){const x=new Error("Sem conexão com a nuvem agora. O jogo continua salvando neste aparelho.");x.net=1;throw x}
+ let r;try{r=await fetch(L43_URL+path,{method:o.m||"GET",headers:h,body:o.b==null?undefined:JSON.stringify(o.b),keepalive:!!o.keep,signal:o.signal})}catch(e){const x=new Error("Sem conexão com a nuvem agora. O jogo continua salvando neste aparelho.");x.net=1;throw x}
  let j=null;const t=await r.text().catch(()=>"");try{j=t?JSON.parse(t):null}catch(e){j=null}
  if(!r.ok){const x=new Error(l43Err(j,r.status));x.st=r.status;throw x}return j}
 function l43SafeErr(e){try{const m=(e&&e.message)||String(e||"");return m.replace(/eyJ[A-Za-z0-9_-]{10,}/g,"[redacted]").replace(/sb_publishable_[A-Za-z0-9_]+/g,"[redacted]").slice(0,180)}catch(_){return "erro"}}function l43Keep(j){if(!j||!j.access_token)return null;const s={at:j.access_token,rt:j.refresh_token||"",exp:Date.now()+((j.expires_in||3600)-60)*1000,uid:j.user&&j.user.id,em:j.user&&j.user.email};try{l43Set(L43_SK,s)}catch(e){}return s}
@@ -29662,8 +29662,10 @@ function l164MkTick(dt){if(!S||!l164MkOn())return;const K=l164MkS();
  /* fila alta há mais de 2 dias: a polícia invade */
  if(K.hd>=2&&K.hi&&!K.raid){K.raid=1;K.hd=0;try{log("🚨 A polícia descobriu o Mercado Ilegal e vai invadir!")}catch(e){}if(L141.on)l141Msg("🚨 A fila do Mercado Ilegal chamou atenção: a POLÍCIA VAI INVADIR e atirar para matar!",4200)}}
 setInterval(()=>{try{l164MkTick(1)}catch(e){}},1000);
-function l164MkNear(){const P=L141.pl;if(!P||!l164MkOn())return false;const K=l164MkRect();return Math.hypot(P.x-K.dx,P.y-(K.dy+20))<90}
-function l164MkPanel(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;const K=l164MkS(),night=l164Night(),q=Math.round(L164M.q);
+function l164MkNear(){const P=L141.pl;if(!P)return false;const K=l164MkRect();return Math.hypot(P.x-K.dx,P.y-(K.dy+20))<90}
+function l164MkPanel(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn)return;
+ if(!l164MkOn()){pn.innerHTML='<div class="l141-pbox l164-mk"><div class="l141-ph"><b>🕶️ Mercado Ilegal</b><button class="l141-b" data-m="fechar">✕</button></div><p>Local visível para todos. '+(l164Night()?'🌙 Funcionamento noturno.':'🌞 Fechado durante o dia.')+'</p><p>🔒 Somente o dono do Morro administra produtos, preços e resgata o caixa.</p></div>';pn.hidden=false;return}
+ const K=l164MkS(),night=l164Night(),q=Math.round(L164M.q);
  const rows=K.it.map((it,i)=>{const ref=l164MkRef(i),r=it.p/ref,fx=r<.6?["🔥","Barato demais: fila enorme","hot"]:r<.95?["😃","Barato: muita gente","ok"]:r<=1.25?["👍","Preço justo","ok"]:r<1.6?["😐","Caro: pouca gente","mid"]:["🚫","Caro demais: ninguém compra","bad"];
   return `<div class="l164-pr"><input class="l164-nm" data-i="${i}" maxlength="28" value="${esc(it.n)}" aria-label="Nome do produto ${i+1}"><div class="l164-pp"><button class="l141-b" data-m="l164pr" data-k="${i}|0.8">−</button><input class="l164-pv" data-i="${i}" inputmode="numeric" value="${Math.round(it.p)}" aria-label="Preço"><button class="l141-b" data-m="l164pr" data-k="${i}|1.25">+</button></div><small>Mercado paga ≈ ${M(ref)} · <em class="${fx[2]}">${fx[0]} ${fx[1]}</em></small></div>`}).join("");
  const warn=K.raid?`<p class="l164-alert">🚨 A polícia está invadindo! Defenda o mercado: seus bandidos do Morro e sua namorada ajudam.</p>`:K.hd>=1||K.hi?`<p class="l164-alert y">⚠️ Fila alta chama a polícia: ${K.hd} dia(s) seguido(s) com fila alta${K.hi?" (hoje também)":""}. Com mais de 2 dias, ela invade.</p>`:"";
@@ -29672,9 +29674,9 @@ function l164MkPanel(){const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!
  ${warn}<div class="l164-qb"><i style="width:${Math.min(100,q/30*100)}%"></i><span style="left:${L164_HIGH/30*100}%"></span></div><small class="l141-tip">Você só muda o nome e o preço. As vendas são automáticas à noite: preço baixo aumenta a fila, preço alto diminui. Fila acima da marca por mais de 2 dias traz a polícia.</small>
  <div class="l164-prs">${rows}</div>
  <div class="l164-bt"><button class="l141-b l141-y" data-m="l164res"${K.cash>0?"":" disabled"}>💰 Resgatar ${M(K.cash)}</button><small>Total vendido: ${M(K.tot)}</small></div></div>`;pn.hidden=false;
- pn.querySelectorAll(".l164-nm").forEach(inp=>inp.addEventListener("change",()=>{const t=String(inp.value||"").trim().slice(0,28);if(t){K.it[+inp.dataset.i].n=t;try{save()}catch(e){}}}));
- pn.querySelectorAll(".l164-pv").forEach(inp=>inp.addEventListener("change",()=>{const v=Math.round(+String(inp.value).replace(/\D/g,""));if(v>0){K.it[+inp.dataset.i].p=Math.min(1e30,v);try{save()}catch(e){}}l164MkPanel()}))}
-function l164MkRes(){const K=l164MkS();if(!(K.cash>0))return;const v=K.cash;S.money=(S.money||0)+v;K.cash=0;try{log(`🕶️ Resgatou ${M(v)} do Mercado Ilegal.`)}catch(e){}try{save()}catch(e){}l141Msg(`💰 +${M(v)} do Mercado Ilegal.`,2200);l164MkPanel()}
+ pn.querySelectorAll(".l164-nm").forEach(inp=>inp.addEventListener("change",()=>{if(!l164MkOn())return l164MkPanel();const t=String(inp.value||"").trim().slice(0,28);if(t){K.it[+inp.dataset.i].n=t;try{save()}catch(e){}}}));
+ pn.querySelectorAll(".l164-pv").forEach(inp=>inp.addEventListener("change",()=>{if(!l164MkOn())return l164MkPanel();const v=Math.round(+String(inp.value).replace(/\D/g,""));if(v>0){K.it[+inp.dataset.i].p=Math.min(1e30,v);try{save()}catch(e){}}l164MkPanel()}))}
+function l164MkRes(){if(!l164MkOn())return l164MkPanel();const K=l164MkS();if(!(K.cash>0))return;const v=K.cash;S.money=(S.money||0)+v;K.cash=0;try{log(`🕶️ Resgatou ${M(v)} do Mercado Ilegal.`)}catch(e){}try{save()}catch(e){}l141Msg(`💰 +${M(v)} do Mercado Ilegal.`,2200);l164MkPanel()}
 /* prédio, fila e enfeites */
 function l164MkDraw(c,t,night){const R=l164MkRect(),x=R.x,y=R.y,w=R.w,d=R.d,H=70,wy=y+d-H;
  c.fillStyle="#00000055";c.fillRect(x+8,y+d-4,w,14);
@@ -29686,7 +29688,7 @@ function l164MkDraw(c,t,night){const R=l164MkRect(),x=R.x,y=R.y,w=R.w,d=R.d,H=70
  /* toldo listrado */
  for(let k=0;k<10;k++){c.fillStyle=k%2?"#7b1f2e":"#1c1c1c";c.fillRect(x+10+k*19,wy-12,19,14)}c.fillStyle="#00000044";c.fillRect(x+10,wy+2,190,4);
  /* balcão com grade */
- const bx=x+w/2-40,by=wy+16;c.fillStyle="#111";c.fillRect(bx,by,80,34);const lit=night&&!(l164MkS().raid);c.fillStyle=lit?"#ffd27a":"#4a4f57";c.fillRect(bx+4,by+4,72,26);
+ const bx=x+w/2-40,by=wy+16;c.fillStyle="#111";c.fillRect(bx,by,80,34);const lit=night&&(!l164MkOn()||!l164MkS().raid);c.fillStyle=lit?"#ffd27a":"#4a4f57";c.fillRect(bx+4,by+4,72,26);
  c.strokeStyle="#8d939a";c.lineWidth=2;for(let k=1;k<8;k++){c.beginPath();c.moveTo(bx+k*10,by+2);c.lineTo(bx+k*10,by+32);c.stroke()}
  c.fillStyle="#6b4f2a";c.fillRect(bx-6,by+32,92,8);
  /* caixotes */
@@ -29702,11 +29704,11 @@ function l164QStep(dt){const n=Math.min(28,Math.round(L164M.q)),Q=L164M.qv,r=l14
  if(Q.length>n){const g=Q.shift();g.leave=1}
  Q.forEach((m,k)=>{const p=l164QPos(k),dx=p.x-m.x,dy=p.y-m.y,dd=Math.hypot(dx,dy);if(dd>2){const v=Math.min(dd,70*dt);m.x+=dx/dd*v;m.y+=dy/dd*v;m.mv=1;m.t+=dt;m.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u")}else{m.mv=0;m.dir=k===0?"u":"l"}if(m.buy>0)m.buy-=dt})}
 /* sólido do prédio só para o dono */
-function l164MkSolid(){const on=l164MkOn(),R=l164MkRect(),i=L141.solids.findIndex(s=>s.l164);if(on&&i<0)L141.solids.push({t:"r",x:R.x,y:R.y,w:R.w,h:R.d,l164:1});else if(!on&&i>=0)L141.solids.splice(i,1)}
+function l164MkSolid(){const R=l164MkRect(),i=L141.solids.findIndex(s=>s.l164);if(i<0)L141.solids.push({t:"r",x:R.x,y:R.y,w:R.w,h:R.d,l164:1})}
 {const _b=l141Build;l141Build=function(){const was=L141.built;_b.apply(this,arguments);if(was)return;try{const R=l164MkRect(),inR=(x,y)=>x>R.x-40&&x<R.x+R.w+40&&y>R.y-40&&y<R.y+R.d+60;
- L141.trees=L141.trees.filter(t=>!inR(t.x,t.y));L141.solids=L141.solids.filter(q=>!(q.t==="c"&&inR(q.x,q.y)));L141.deco=L141.deco.filter(o=>!inR(o.x+(o.w||0)/2,o.y+(o.d||0)/2))}catch(e){}}}
-{const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h.apply(this,arguments);try{if(!l164MkOn())return;const R=l164MkRect(),night=l164Night();if(vis(R.x-30,R.y-90,R.w+60,R.d+140))O.push({y:R.y+R.d,f:()=>l164MkDraw(c,t,night)});
- for(const m of L164M.qv){if(!vis(m.x-30,m.y-80,60,90))continue;O.push({y:m.y,f:()=>{l141Person(c,m.x,m.y,m.dir,m.t*7,m.L,!!m.mv);if(m.buy>0){c.font="16px sans-serif";c.textAlign="center";c.fillText("💵",m.x,m.y-64)}}})}
+ L141.trees=L141.trees.filter(t=>!inR(t.x,t.y));L141.solids=L141.solids.filter(q=>!(q.t==="c"&&inR(q.x,q.y)));L141.deco=L141.deco.filter(o=>!inR(o.x+(o.w||0)/2,o.y+(o.d||0)/2));l164MkSolid()}catch(e){}}}
+{const _h=L141.hookO;L141.hookO=function(c,O,vis,t){if(_h)_h.apply(this,arguments);try{const R=l164MkRect(),night=l164Night();if(vis(R.x-30,R.y-90,R.w+60,R.d+140))O.push({y:R.y+R.d,f:()=>l164MkDraw(c,t,night)});
+ for(const m of (l164MkOn()?L164M.qv:[])){if(!vis(m.x-30,m.y-80,60,90))continue;O.push({y:m.y,f:()=>{l141Person(c,m.x,m.y,m.dir,m.t*7,m.L,!!m.mv);if(m.buy>0){c.font="16px sans-serif";c.textAlign="center";c.fillText("💵",m.x,m.y-64)}}})}
  /* porta: seta e nome */
  if(vis(R.dx-80,R.dy-20,160,80)){const b=Math.sin(t*4)*4;c.fillStyle=l164MkNear()?"#ffd34d":"#ffffffaa";c.beginPath();c.moveTo(R.dx-9,R.dy+26+b);c.lineTo(R.dx+9,R.dy+26+b);c.lineTo(R.dx,R.dy+14+b);c.fill()}}catch(e){}}}
 /* polícia que vem para matar */
@@ -29724,14 +29726,14 @@ function l164RaidStep(){if(!L164M.raidCops.length)return;L164M.raidCops=L164M.ra
 /* bandidos não atacam perto do mercado */
 function l164Safe(){if(!l164MkOn())return;const P=L141.pl,R=l164MkRect();if(!P||Math.hypot(P.x-R.dx,P.y-R.dy)>420)return;
  for(const f of L142.foes){if(f.dead||f.ally||f.cop||l200BlitzThreat(f))continue;if(f.st==="chase"){f.st="back";f.cd=Math.max(f.cd||0,1.5);if(!f.sayT||f.sayT<=0)l142Say(f,"Aí não, é área do patrão...")}}}
-{const _s=l141Step;l141Step=function(dt){_s.apply(this,arguments);try{if(!L141.on)return;l164MkSolid();if(l164MkOn()){l164QStep(dt);l164Raid();l164Safe()}l164RaidStep();l164ChLocalRecv()}catch(e){console.error("[L164 step]",e)}}}
+{const _s=l141Step;l141Step=function(dt){_s.apply(this,arguments);try{if(!L141.on)return;l164MkSolid();if(l164MkOn()){l164QStep(dt);l164Raid();l164Safe();l164RaidStep()}else{const pn=L141.el?.querySelector(".l141-pan");if(pn&&!pn.hidden&&pn.querySelector(".l164-prs"))l164MkPanel();L164M.q=0;L164M.qv.length=0;L164M.pulse=0;for(const f of L164M.raidCops){const i=L142.foes.indexOf(f);if(i>=0)L142.foes.splice(i,1)}L164M.raidCops=[]}l164ChLocalRecv()}catch(e){console.error("[L164 step]",e)}}}
 /* botões e tecla E */
 {const _b=l149Btns;l149Btns=function(){let h=_b.apply(this,arguments);try{if(!L149.sit&&!L149.pas&&l164MkNear())h+=`<button class="l141-b l141-y" data-m="l164mk">🕶️ Mercado Ilegal${L141.touch?"":" <kbd>E</kbd>"}</button>`}catch(e){}return h}}
 {const _onE=L141.onE;L141.onE=function(){try{const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!(pn&&!pn.hidden)&&l164MkNear()){l164MkPanel();return true}}catch(e){}return _onE?_onE.apply(this,arguments):false}}
 {const _c=l141Click;l141Click=function(e){const b=e.target.closest("[data-m]");if(b){const m=b.dataset.m,k=b.dataset.k||"";
   if(m==="l164mk"){e.stopPropagation();l164MkPanel();return}
   if(m==="l164res"){e.stopPropagation();l164MkRes();return}
-  if(m==="l164pr"){e.stopPropagation();const [i,f]=k.split("|"),K=l164MkS(),it=K.it[+i];if(it){it.p=Math.max(1,Math.round(it.p*(+f)));try{save()}catch(_){}}l164MkPanel();return}
+  if(m==="l164pr"){e.stopPropagation();if(!l164MkOn())return l164MkPanel();const [i,f]=k.split("|"),K=l164MkS(),it=K.it[+i];if(it){it.p=Math.max(1,Math.round(it.p*(+f)));try{save()}catch(_){}}l164MkPanel();return}
   if(m==="l164gen"){e.stopPropagation();l164SetGen(k);return}
   if(m==="l164ch"){e.stopPropagation();if(L164C.open)l164ChClose();else l164ChOpen();return}
   if(m==="l164chx"){e.stopPropagation();l164ChClose();return}
@@ -30788,7 +30790,7 @@ function l183Buy(n){let on=false;try{on=l164MkOn()&&l164Night()&&!(l164MkS().rai
 /* ---------- passo ---------- */
 function l183Step(dt){if(!L141.on||!L183.on)return;const N=l183Minds(),P=L141.pl,now=Date.now();
  L183.cntT-=dt;if(L183.cntT<=0){L183.cntT=1;l183Count()}
- for(const n of N){const a=n.ai;if(a.l200Hold||a.l203Selected)continue;
+ for(const n of N){const a=n.ai;if(a.l200Hold||a.l203Selected||n.recrutado)continue;
   /* conselho pendente */
   if(a.adv&&now>=a.adv.at&&!a.ctl&&n.cr!=null)a.adv.at+=1500;
   if(a.adv&&now>=a.adv.at){const v=a.adv;a.adv=null;n.l183think=0;
@@ -31143,6 +31145,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
     } catch(e) { return false; }
   }
 
+  function showPay(){return l26Dip("mus")?10000:2000}
   function hud() {
     let el = document.getElementById("show-ganho");
     if (!playing || !L141.on) { if (el) el.remove(); return; }
@@ -31153,7 +31156,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
       document.body.appendChild(el);
     }
     const left = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
-    el.textContent = "Próximo ganho em " + left + "s · R$ 2.000";
+    const txt="Próximo ganho em " + left + "s · " + M(showPay());if(el.textContent!==txt)el.textContent=txt;
   }
 
   function limparPlateia() { plateia.length = 0; audT = 0; }
@@ -31174,11 +31177,11 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
   }
 
   function pagar() {
-    S.money += 2000;
+    const valor=showPay();S.money += valor;
     S.res = (S.res || 0) + 10;
     nextAt = Date.now() + 10000;
-    try { l141Msg("🎸 +R$ 2.000 · +10 Respeito", 1400); } catch(e) {}
-    try { log("🎸 +2000 reais e +10 respeito."); save(); } catch(e) {}
+    try { l141Msg("🎸 +"+M(valor)+" · +10 Respeito", 1400); } catch(e) {}
+    try { log("🎸 +"+valor+" reais e +10 respeito."); save(); } catch(e) {}
   }
 
   function startShow() {
@@ -31304,7 +31307,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
         btn.style.cssText = "position:fixed;z-index:999999;bottom:75px;left:50%;transform:translateX(-50%);background:#6b4226;color:#fff;font-weight:700;font-size:16px;padding:11px 22px;border:3px solid #3e2414;border-radius:8px;box-shadow:0 4px 10px #0008;";
         document.body.appendChild(btn);
       }
-      btn.textContent = playing ? "Parar Show" : "Fazer Show";
+      btn.textContent = playing ? "Parar Show" : "Fazer Show · "+M(showPay())+"/10s";
       btn.onclick = () => { playing ? stopShow() : startShow(); };
     } else if (btn) btn.remove();
     if (playing && !near) stopShow("longe");
@@ -32026,20 +32029,32 @@ const L190={ekNear:null,ekBuilt:0};
 const L190_EK_D=[];
 (function(){
  const names=[
-  [0,0,"Ekron · Q1"],[1,0,"Ekron · Q2"],[2,0,"Ekron · Q3"],[3,0,"Ekron · Q4"],[4,0,"Ekron · Q5"],
+  [0,0,"Ekron · Bairro Residencial"],[1,0,"Ekron · Delegacia"],[2,0,"Ekron · Hospital"],[3,0,"Ekron · Cassino"],[4,0,"Ekron · Q5"],
   [0,1,"Ekron · Q6"],[1,1,"Ekron · Q7"],[2,1,"Ekron · Galeria"],[3,1,"Ekron · Q9"],[4,1,"Ekron · Q10"]
  ];
  const cols=["#7a6f5c","#6e7a68","#6a7080","#7a6870","#687a76","#756a68","#68756a","#5c6068","#6f687a","#68706f"];
  names.forEach(([i,j,n],k)=>L190_EK_D.push([i,j,n,cols[k%cols.length]]));
 })();
 function l190EkO(i,j){return {x:L190_EK_OX+i*L141_ST,y:L190_EK_OY+j*L141_ST}}
+const L205_EK_BUILD=[];
+function l205EkAdd(i,j,k,n,ic,st,x,y,w,d,h,service){
+ const o=l190EkO(i,j),p={k,n,ic,st,h,b:[-1,-1],r:[0,0,0,0],x:o.x+x,y:o.y+y,w,d,dx:o.x+x+w/2,dy:o.y+y+d,dist:"Ekron",l205:1,service};
+ L205_EK_BUILD.push(p);if(k&&typeof L141_P!=="undefined")L141_P.push(p);return p
+}
+l205EkAdd(1,0,"ek_del","Delegacia de Ekron","🚔","police",280,280,640,300,90,"del");
+l205EkAdd(2,0,"ek_hos","Hospital de Ekron","🏥","hospital",230,280,740,300,105,"hos");
+l205EkAdd(3,0,"ek_cas","Cassino de Ekron","🎰","casino",220,280,760,300,110,"cas");
+l205EkAdd(0,0,"ek_res","Bairro Residencial de Ekron","🏘️","home",120,200,210,180,65,"res");
+for(let j=0;j<2;j++)for(let i=0;i<3;i++){if(i===0&&j===0)continue;l205EkAdd(0,0,null,"Casa","🏠","home",120+i*345,200+j*570,210,180,65,null)}
 function l190EkIn(x,y,rad){rad=rad||0; /* estrada + floresta + cidade Ekron */
  if(x>L190_EK_ROAD_X+rad&&x<L190_EK_ROAD_X+L141_RW-rad&&y>L190_EK_OY+rad&&y<L141_RW)return true;
- if(x>L190_EK_OX-L141_RW+rad&&x<L190_EK_WX+L141_RW-rad&&y>L190_EK_OY+rad&&y<L190_EK_Y0+L141_RW)return true;
+ if(x>L190_EK_OX-L141_RW+rad&&x<L190_EK_WX+L141_RW-rad&&y>L190_EK_OY-L141_RW+rad&&y<L190_EK_Y0+L141_RW)return true;
  return false;
 }
 function l190EkSolid(x,y,rad){
+ for(const p of L205_EK_BUILD){if(x>p.x-rad&&x<p.x+p.w+rad&&y>p.y-rad&&y<p.y+p.d+rad)return true}
  for(const d of L190_EK_D){
+  if(d[1]===0&&d[0]<4)continue;
   const o=l190EkO(d[0],d[1]),bx=o.x+16,by=o.y+16,bw=L141_B-32,bh=L141_B-32;
   /* deixar passagem nas calçadas externas dos quarteirões */
   if(x>bx+40-rad&&x<bx+bw-40+rad&&y>by+40-rad&&y<by+bh-40+rad){
@@ -32089,13 +32104,19 @@ function l190EkDraw(c,vis,t,night){
   const o=l190EkO(d[0],d[1]);if(!vis(o.x-20,o.y-20,L141_B+40,L141_B+40))continue;
   c.fillStyle="#b9b4a8";c.fillRect(o.x-12,o.y-12,L141_B+24,L141_B+24);
   c.fillStyle=d[3];c.fillRect(o.x+16,o.y+16,L141_B-32,L141_B-32);
+  if(d[1]===0&&d[0]<4){
+   c.fillStyle=d[0]===0?"#557a43":"#77867c";c.fillRect(o.x+42,o.y+42,L141_B-84,L141_B-84);
+   c.fillStyle="#bbb7ad";c.fillRect(o.x+42,o.y+610,L141_B-84,130);
+   c.fillRect(o.x+L141_B/2-70,o.y+42,140,L141_B-84);
+   if(d[0]===0){for(let j=0;j<2;j++)for(let i=0;i<3;i++){c.fillStyle="#739657";c.fillRect(o.x+90+i*345,o.y+150+j*570,275,275);c.fillStyle="#cbb89b";c.fillRect(o.x+190+i*345,o.y+380+j*570,75,100)}}
+  }
   /* placa pequena na entrada (sul do quarteirão) */
   const sx=o.x+L141_B/2,sy=o.y+L141_B-36;
   c.fillStyle="#2a1c10";c.fillRect(sx-4,sy,8,28);
   c.fillStyle="#1b1b1b";c.fillRect(sx-78,sy-34,156,34);
   c.fillStyle="#f2c230";c.fillRect(sx-74,sy-30,148,26);
   c.fillStyle="#1b1b1b";c.font="900 14px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
-  const num=(d[0]+d[1]*5)+1;c.fillText("EKRON · Q"+num,sx,sy-17);
+  const num=(d[0]+d[1]*5)+1;c.font="900 "+(d[1]===0&&d[0]<4?12:14)+"px system-ui";c.fillText(d[1]===0&&d[0]<4?d[2].replace("Ekron · ","").toUpperCase():"EKRON · Q"+num,sx,sy-17);
   /* Galeria: 5 lojas em breve */
   if(d[0]===2&&d[1]===1){
    c.fillStyle="#4c5057";c.fillRect(o.x+80,o.y+120,L141_B-160,420);
@@ -32158,6 +32179,12 @@ try{
  };
 }catch(e){console.error("L190 ek panel",e)}
 
+// As novas unidades reutilizam os serviços e saves da Cidade; bairro é área de passeio.
+try{
+ const prev=l141Enter;l141Enter=function(p){if(p?.l205){if(p.service==="res"){l141Taxi(p.k);l141Msg("🏘️ Bairro Residencial de Ekron · explore as ruas e jardins.");return}return prev.call(this,{...p,k:p.service})}return prev.apply(this,arguments)};
+ const oldObj=L141.hookO;L141.hookO=function(c,O,vis,t){if(oldObj)oldObj.apply(this,arguments);for(const p of L205_EK_BUILD){if(p.k||!vis(p.x-20,p.y-80,p.w+40,p.d+100))continue;O.push({y:p.y+p.d,f:()=>l141Bld(c,p,t,l141Night(),false)})}};
+ const oldMini=l141Mini;l141Mini=function(cv,big){oldMini.apply(this,arguments);if(!cv)return;const m=l141MiniMap(cv);if(m.reg!=="ekron")return;const c=cv.getContext("2d");c.save();c.font="10px sans-serif";c.textAlign="center";for(const p of L205_EK_BUILD)if(p.k){c.fillStyle="#fff";c.fillText(p.ic,m.ox+p.dx*m.s,m.oy+(p.y+p.d/2)*m.s)}c.restore()};
+}catch(e){console.error("Ekron 205",e)}
 function l190EkShop(){
  const pn=L141.el&&L141.el.querySelector(".l141-pan");if(!pn){ /* abrir overlay simples */ }
  const soon=Array.from({length:5},(_,i)=>`<div class="l190-soon"><span>🔒</span><b>Loja ${i+1}</b><small>em breve serão abertas</small></div>`).join("");
@@ -32228,6 +32255,7 @@ const L190_SP_OFFERS=[
 
 function l190BbOpen(tab){
  L190_BB.holdClose=0;
+ if(typeof L141!=="undefined"&&L141.on&&typeof l141Close==="function")l141Close();
  L190_BB.tab=tab||"jogo";l190BbDay();
  let ov=document.querySelector(".l190-bb-ov");
  if(!ov){ov=document.createElement("div");ov.className="l190-bb-ov";document.body.appendChild(ov);ov.addEventListener("click",l190BbClick)}
@@ -32392,13 +32420,14 @@ function l190BbStartMatch(){
  const pz0=ov.querySelector(".l191-pz");if(pz0)pz0.onclick=()=>l190BbPauseToggle();
  const ex0=ov.querySelector(".l191-exit");if(ex0)ex0.onclick=()=>l190BbLeaveMatch();
  l190BbTip(g);
- let last=performance.now();
+ let last=performance.now(),fpsStart=last,frames=0;
  const token=g;
  const fr=now=>{
   if(!L190_BB.g||L190_BB.g!==token||!token.live)return;
   L190_BB.raf=requestAnimationFrame(fr);
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  try{l190BbSim(dt)}catch(e){console.error("BB sim",e)}
+  const elapsed=Math.min(.12,Math.max(0,(now-last)/1000));last=now;
+  if(token.online&&++frames&&now-fpsStart>=1000){token.online.fps=Math.round(frames*1000/(now-fpsStart));if(token.online.fps<40)token.online.lowRes=true;else if(token.online.fps>53)token.online.lowRes=false;frames=0;fpsStart=now}
+  try{const steps=Math.max(1,Math.ceil(elapsed/.033));for(let i=0;i<steps;i++)l190BbSim(elapsed/steps)}catch(e){console.error("BB sim",e)}
   try{l190BbDraw()}catch(e){console.error("BB draw",e)}
  };
  L190_BB.raf=requestAnimationFrame(fr);
@@ -32967,6 +32996,12 @@ function l190BbLeaveMatch(){
  try{l190BbSwallowClick()}catch(e){}
  L190_BB._leaving=0;
 }
+let L205_COURT_CACHE=null;
+function l205DrawStaticCourt(ctx,g){
+ if(!L205_COURT_CACHE){const cv=document.createElement("canvas");cv.width=L191_CW;cv.height=L191_CH;const c=cv.getContext("2d");if(c){l190BbDrawCourt(c,{t:0,netT:0});L205_COURT_CACHE=cv}}
+ if(L205_COURT_CACHE){ctx.drawImage(L205_COURT_CACHE,0,0);if(g.netT>0){ctx.save();ctx.strokeStyle="rgba(255,222,122,"+Math.min(.8,g.netT*2)+")";ctx.lineWidth=3;ctx.beginPath();ctx.arc(g.netSide?L191_HX1:L191_HX0,L191_HY,22+8*Math.sin(g.t*14),0,7);ctx.stroke();ctx.restore()}}
+ else l190BbDrawCourt(ctx,g)
+}
 function l190BbDrawCourt(ctx,g){
  ctx.fillStyle="#0c1016";ctx.fillRect(0,0,L191_CW,L191_CH);
  const floor=ctx.createLinearGradient(0,0,0,L191_CH);
@@ -33044,8 +33079,9 @@ function l190BbDrawGuy(ctx,g,p,col){
 function l190BbDraw(){
  const ov=L190_BB.ov,g=L190_BB.g;if(!ov||!g)return;
  const cv=ov.querySelector(".l190-bb-court");if(!cv)return;
- const dpr=Math.min(2,window.devicePixelRatio||1);
  const W=cv.clientWidth||ov.clientWidth,H=cv.clientHeight||ov.clientHeight;
+ if(W<1||H<1)return;
+ const dpr=Math.min(g.online?(g.online.lowRes?1:1.25):1.5,window.devicePixelRatio||1,Math.sqrt(1800000/(W*H)));
  if(cv.width!==Math.floor(W*dpr)||cv.height!==Math.floor(H*dpr)){cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr)}
  const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.fillStyle="#0b1018";ctx.fillRect(0,0,W,H);
@@ -33054,7 +33090,7 @@ function l190BbDraw(){
  const sc=Math.min(W/L191_CW,H/L191_CH),ox=(W-L191_CW*sc)/2,oy=(H-L191_CH*sc)/2;
  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
  if(g.shake>0)ctx.translate((Math.random()-.5)*7,(Math.random()-.5)*7);
- l190BbDrawCourt(ctx,g);
+ l205DrawStaticCourt(ctx,g);
  const order=g.away.concat(g.home).slice().sort((a,b)=>a.y-b.y);
  order.forEach(p=>l190BbDrawGuy(ctx,g,p,p.team?"#c0392b":"#2e86de"));
  const bz=g.ball.z||0;
@@ -33075,8 +33111,11 @@ function l190BbDraw(){
  const hudHtml=`<div class="l191-board"><div class="tm"><small>${esc(team)}</small><b>${g.score[0]}</b></div><div class="clk">${qn}<span>${mm}:${ss}</span></div><div class="tm"><small>${esc(awayName)}</small><b>${g.score[1]}</b></div></div>
   <div class="l191-meta">Posse ${Math.ceil(g.shot)}s · Faltas ${g.teamF[0]}-${g.teamF[1]} · ${esc((g.online?.side===1?g.away.find(p=>p.slot===g.ctrlAway):l190BbCtrlP(g))?.n||"")}</div>
   <div class="l191-msg">${esc(g.flashT>0?g.flash:g.msg)}</div>
-  ${g.charging?l190BbMeterHtml(g):""}`;
+  ${g.charging?'<div class="l205-meter-slot"></div>':""}`;
  if(hud && hud.dataset.sig!==hudHtml){hud.dataset.sig=hudHtml;hud.innerHTML=hudHtml}
+ if(g.charging&&hud){const slot=hud.querySelector(".l205-meter-slot"),win=g.shotWin||{center:.82,half:.09},pct=Math.round(l190BbClamp((g.charge||0)/1.15,0,1)*100),ok=Math.abs((g.charge||0)-win.center)<=win.half;
+  if(slot){const sig=String(win.center)+":"+String(win.half);if(slot.dataset.sig!==sig){slot.dataset.sig=sig;slot.innerHTML=l190BbMeterHtml(g)}
+  const bar=slot.querySelector(".l191-meter");if(bar){bar.classList.toggle("ok",ok);bar.querySelector("i").style.width=pct+"%";bar.querySelector("b").style.left=pct+"%"}const label=slot.querySelector(".l191-meter-lab span:nth-child(2)");if(label){const txt=ok?"Solte agora":"A agulha não para · solte no verde";if(label.textContent!==txt)label.textContent=txt}}}
  const pz=ov.querySelector(".l191-pz");if(pz&&!pz._on){pz._on=1;pz.onclick=()=>l190BbPauseToggle()}
  const ex=ov.querySelector(".l191-exit");if(ex&&!ex._on){ex._on=1;ex.onclick=()=>l190BbLeaveMatch()}
  const stage=ov.querySelector(".l191-stage");
@@ -33355,7 +33394,9 @@ function l204BbPack(g){
  // O visitante recebe somente os dados de desenho e os estados do mesmo motor.
  const keys=["phase","t","q","ot","clock","shot","score","teamF","poss","ctrl","ctrlAway","msg","flash","flashT","shake","netT","netSide","dead"];
  const f={};for(const k of keys)f[k]=g[k]??0;
- f.home=g.home.map(p=>({...p}));f.away=g.away.map(p=>({...p}));f.ball={...g.ball};f.owner=g.owner?[g.owner.team,g.owner.slot]:null;
+ const round=n=>Math.round((Number(n)||0)*10)/10,player=p=>({slot:p.slot,idx:p.idx,n:p.n,ovr:p.ovr,x:round(p.x),y:round(p.y),vx:round(p.vx),vy:round(p.vy),stam:round(p.stam),out:p.out||0,fouls:p.fouls||0});
+ f.home=g.home.map(player);f.away=g.away.map(player);f.ball={x:round(g.ball.x),y:round(g.ball.y),z:round(g.ball.z),vx:round(g.ball.vx),vy:round(g.ball.vy),vz:round(g.ball.vz),mode:g.ball.mode,last:g.ball.last};f.owner=g.owner?[g.owner.team,g.owner.slot]:null;
+ for(const k of ["t","clock","shot","flashT","shake","netT","dead"])f[k]=Math.round((Number(f[k])||0)*100)/100;
  f.ack=g.online.lastAction||0;f.remoteCharge={...g.online.charge};f.ft=g.ft?{team:g.ft.team,left:g.ft.left}:null;return f;
 }
 function l204BbFrame(g,f){
@@ -33369,25 +33410,43 @@ function l204BbFrame(g,f){
  g.owner=Array.isArray(f.owner)?(f.owner[0]===0?g.home:g.away)[f.owner[1]]||null:null;
  on.target=[...g.home,...g.away].map(p=>[p.x,p.y]);on.targetBall=[g.ball.x,g.ball.y,g.ball.z||0];
  if(on.hasFrame){[...g.home,...g.away].forEach((p,i)=>{if(Math.hypot(p.x-previous[i][0],p.y-previous[i][1])<240)[p.x,p.y]=previous[i]});if(Math.hypot(g.ball.x-ball[0],g.ball.y-ball[1])<350)[g.ball.x,g.ball.y,g.ball.z]=ball}
- on.hasFrame=true;on.actions=on.actions.filter(x=>x[0]>(f.ack||0));
+ on.hasFrame=true;on.frameAt=Date.now();on.actions=on.actions.filter(x=>x[0]>(f.ack||0));
+ // Local charge visualization responds immediately while unacknowledged, server still decides outcome.
+ if(on.actions.some(a=>a[1]==="down"||a[1]==="up"))return true;
  g.charging=!!f.remoteCharge?.charging;g.charge=Number(f.remoteCharge?.charge)||0;g.chargeDir=f.remoteCharge?.chargeDir||1;g.shotWin=f.remoteCharge?.shotWin||null;
  return true;
 }
 function l204BbAnimateGuest(g,dt){
- const o=g.online,k=1-Math.exp(-dt*15);
- if(o.target)[...g.home,...g.away].forEach((p,i)=>{p.x+=(o.target[i][0]-p.x)*k;p.y+=(o.target[i][1]-p.y)*k});
- if(o.targetBall){g.ball.x+=(o.targetBall[0]-g.ball.x)*k;g.ball.y+=(o.targetBall[1]-g.ball.y)*k;g.ball.z+=(o.targetBall[2]-(g.ball.z||0))*k}
- if(g.charging)l190BbChargeStep(g,dt);g.t+=dt;g.flashT=Math.max(0,g.flashT-dt);
+ const o=g.online,k=1-Math.exp(-dt*19),age=Math.max(0,Date.now()-(o.frameAt||0)),lead=Math.min(.12,age/1000);
+ if(o.target)[...g.home,...g.away].forEach((p,i)=>{
+  let x=o.target[i][0]+(p.vx||0)*lead,y=o.target[i][1]+(p.vy||0)*lead;
+  if(p.team===1&&p.slot===g.ctrlAway&&g.phase==="live"&&age<400){
+   const ks=g.keys||{},st=g.stick||{};let ix=(ks.r?1:0)-(ks.l?1:0)+(st.on?st.x:0),iy=(ks.d?1:0)-(ks.u?1:0)+(st.on?st.y:0),m=Math.max(1,Math.hypot(ix,iy));
+   const sp=(168+(p.ovr-60)*1.1)*(.62+.38*(p.stam||100)/100);
+   const h=Math.min(.20,.06+age/1000);x=o.target[i][0]+ix/m*sp*h;y=o.target[i][1]+iy/m*sp*h;
+   if(Math.abs(ix)+Math.abs(iy)>.08){p.x+=ix/m*sp*dt;p.y+=iy/m*sp*dt}
+  }
+  p.x=l190BbClamp(p.x+(x-p.x)*k,36,L191_CW-36);p.y=l190BbClamp(p.y+(y-p.y)*k,36,L191_CH-36)
+ });
+ if(o.targetBall){if(g.ball.mode==="held"&&g.owner){g.ball.x=g.owner.x;g.ball.y=g.owner.y}else{g.ball.x+=(o.targetBall[0]+(g.ball.vx||0)*lead-g.ball.x)*k;g.ball.y+=(o.targetBall[1]+(g.ball.vy||0)*lead-g.ball.y)*k}g.ball.z+=(o.targetBall[2]-(g.ball.z||0))*k}
+ if(g.charging)l190BbChargeStep(g,dt);g.t+=dt;g.flashT=Math.max(0,g.flashT-dt);g.netT=Math.max(0,(g.netT||0)-dt);
 }
 function l204BbInputs(g){const o=g.online;return {keys:g.keys,stick:g.stick,actions:o.actions.slice(0,24)}}
-function l204BbCmd(g,k,v){const o=g.online;if(o.actions.length>=24)return;o.actions.push([++o.actionSeq,k,v??null])}
+function l204BbCmd(g,k,v){
+ const o=g.online;if(o.actions.length>=24)return;
+ if(k==="down"){if(o.localShotAt)return;o.localShotAt=Date.now();const p=g.away.find(p=>p.slot===g.ctrlAway);if(p&&g.owner===p&&["live","ft"].includes(g.phase)){g.charging=1;g.charge=0;g.chargeDir=1;g.shotWin=l190BbShotWindow(g,p)}}
+ if(k==="up"){if(!o.localShotAt)return;v=l190BbClamp((Date.now()-o.localShotAt)/1000,0,5);o.localShotAt=0;g.charging=0}
+ o.actions.push([++o.actionSeq,k,v??null]);l205BbUrgent()
+}
+function l205BbUrgent(){L204_BB.next=Math.min(L204_BB.next,Date.now()+15)}
+function l205BbChargeAt(sec){const p=Math.max(0,Math.min(5,sec))*1.42%(2*1.15);return p<=1.15?p:2*1.15-p}
 function l204BbRemoteAction(g,k,v){
  const o=g.online,rc=o.charge,team=l190BbTeam(g,1),p=team.find(p=>p.slot===g.ctrlAway)||team[0];
  if(!p||g.phase==="end")return;
  if(k==="select"&&team.some(p=>p.slot===v)){g.ctrlAway=v;return}
  if(k==="sw"){g.ctrlAway=team[(team.findIndex(x=>x===p)+1)%team.length].slot;return}
  if(k==="down"&&!rc.charging&&g.owner===p&&["live","ft"].includes(g.phase)){Object.assign(rc,{charging:1,charge:0,chargeDir:1,shotWin:l190BbShotWindow(g,p)});return}
- if(k==="up"&&rc.charging){rc.charging=0;
+ if(k==="up"&&rc.charging){rc.charging=0;if(typeof v==="number"&&Number.isFinite(v))rc.charge=l205BbChargeAt(v);
   if(g.owner===p&&g.phase==="ft"&&g.ft?.team===1){const ft=g.ft,win=rc.shotWin||{center:.82,half:.09},err=Math.abs(rc.charge-win.center),sweet=err<=win.half?1:err<=win.half*1.8?.45:.15;
    if(Math.random()<l190BbClamp(.8*sweet+p.ovr/500,.12,.96)){g.score[1]++;ft.made++;l190BbFlash(g,"Lance convertido!",.8)}else l190BbFlash(g,"Lance fora",.8);
    if(--ft.left<=0){g.ft=null;g.phase="dead";g.dead=.85;g._after={k:"in",team:0,why:"Após lances livres"}}
@@ -33401,7 +33460,7 @@ function l204BbRemoteAction(g,k,v){
 function l204BbRemoteStep(g,dt){
  const o=g.online,inp=o.input||{},age=Date.now()-(o.received||0),p=g.away.find(p=>p.slot===g.ctrlAway&&!p.out)||g.away.find(p=>!p.out);
  if(!p)return;
- if(age>1000){o.charge.charging=0;return}
+ if(age>1800){o.charge.charging=0;return}
  for(const a of Array.isArray(inp.actions)?inp.actions.slice(0,24):[]){if(!Array.isArray(a)||!Number.isSafeInteger(a[0])||a[0]<=o.lastAction)continue;o.lastAction=a[0];l204BbRemoteAction(g,a[1],a[2])}
  if(o.charge.charging)l190BbChargeStep(o.charge,dt);
  if(g.phase!=="live")return;
@@ -33412,15 +33471,15 @@ function l204BbRemoteStep(g,dt){
 }
 function l204BbBindGuest(g){
  l190BbUnbindLive();const ov=L190_BB.ov,ptrs=[],map={w:"u",arrowup:"u",s:"d",arrowdown:"d",a:"l",arrowleft:"l",d:"r",arrowright:"r"};
- const kd=e=>{const k=e.key.toLowerCase();if(k==="escape"){e.preventDefault();e.stopImmediatePropagation();l190BbLeaveMatch();return}if(map[k]){e.preventDefault();g.keys[map[k]]=1;return}if(e.repeat)return;const a=({" ":"down",j:"down",e:"pass",k:"pass",f:"steal",shift:"steal",r:"reb",tab:"sw",q:"sw"})[k];if(a){e.preventDefault();e.stopImmediatePropagation();l204BbCmd(g,a)}};
- const ku=e=>{const k=e.key.toLowerCase();if(map[k])g.keys[map[k]]=0;if(k===" "||k==="j"){e.preventDefault();l204BbCmd(g,"up")}};
- const bl=()=>{g.keys={};g.stick={x:0,y:0,on:0};l204BbCmd(g,"up")},rs=()=>{};
+ const kd=e=>{const k=e.key.toLowerCase();if(k==="escape"){e.preventDefault();e.stopImmediatePropagation();l190BbLeaveMatch();return}if(map[k]){e.preventDefault();if(!g.keys[map[k]]){g.keys[map[k]]=1;l205BbUrgent()}return}if(e.repeat)return;const a=({" ":"down",j:"down",e:"pass",k:"pass",f:"steal",shift:"steal",r:"reb",tab:"sw",q:"sw"})[k];if(a){e.preventDefault();e.stopImmediatePropagation();l204BbCmd(g,a)}};
+ const ku=e=>{const k=e.key.toLowerCase();if(map[k]){g.keys[map[k]]=0;l205BbUrgent()}if(k===" "||k==="j"){e.preventDefault();l204BbCmd(g,"up")}};
+ const bl=()=>{g.keys={};g.stick={x:0,y:0,on:0};l204BbCmd(g,"up");l205BbUrgent()},rs=()=>{};
  window.addEventListener("keydown",kd,true);window.addEventListener("keyup",ku,true);window.addEventListener("blur",bl);window.addEventListener("resize",rs);L190_BB._live={kd,ku,bl,rs,ptrs};
  const add=(el,event,fn)=>{if(el){el.addEventListener(event,fn);ptrs.push(()=>el.removeEventListener(event,fn))}};
  const stick=ov.querySelector(".l191-stick");
  const mov=e=>{const r=stick.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.max(1,Math.hypot(x,y));g.stick={x:x/m,y:y/m,on:1};const i=stick.querySelector("i");if(i)i.style.transform="translate("+x/m*28+"px,"+y/m*28+"px)"};
- add(stick,"pointerdown",e=>{e.preventDefault();try{stick.setPointerCapture(e.pointerId)}catch(_){}mov(e)});add(stick,"pointermove",e=>{if(g.stick.on)mov(e)});
- for(const ev of ["pointerup","pointercancel","lostpointercapture"])add(stick,ev,()=>{g.stick={x:0,y:0,on:0};const i=stick.querySelector("i");if(i)i.style.transform=""});
+ add(stick,"pointerdown",e=>{e.preventDefault();try{stick.setPointerCapture(e.pointerId)}catch(_){}mov(e);l205BbUrgent()});add(stick,"pointermove",e=>{if(g.stick.on)mov(e)});
+ for(const ev of ["pointerup","pointercancel","lostpointercapture"])add(stick,ev,()=>{g.stick={x:0,y:0,on:0};l205BbUrgent();const i=stick.querySelector("i");if(i)i.style.transform=""});
  for(const b of ov.querySelectorAll("[data-bb]")){const a=b.dataset.bb;add(b,"pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}l204BbCmd(g,a==="shoot"?"down":a)});if(a==="shoot")for(const ev of ["pointerup","pointercancel"])add(b,ev,e=>{e.preventDefault();l204BbCmd(g,"up")})}
  const cv=ov.querySelector(".l190-bb-court");add(cv,"pointerdown",e=>{const q=l190BbScreenToCourt(cv,e.clientX,e.clientY);if(!q)return;const p=g.away.filter(p=>!p.out).sort((a,b)=>l190BbDist(a,q)-l190BbDist(b,q))[0];if(p&&l190BbDist(p,q)<48)l204BbCmd(g,"select",p.slot)});
 }
@@ -33438,20 +33497,21 @@ function l204BbStart(s){
 }
 async function l204BbCall(op,args={}){
  if(L204_BB.busy)return;const uid=l204BbUid();if(!uid){L204_BB.err="Entre na sua conta na nuvem para jogar online.";l204BbRender();return}
- L204_BB.busy=true;const game=L190_BB.g,online=game?.online;if(op==="host"||op==="guest"){if(!online){L204_BB.busy=false;return}args={p_match:online.id,p_seq:++L204_BB.seq,p_payload:op==="host"?l204BbPack(game):l204BbInputs(game)}}
+ L204_BB.busy=true;const sent=Date.now(),game=L190_BB.g,online=game?.online;if(op==="host"||op==="guest"){if(!online){L204_BB.busy=false;return}args={p_match:online.id,p_seq:++L204_BB.seq,p_payload:op==="host"?l204BbPack(game):l204BbInputs(game)}}
  try{
   const tok=await l43Tok();if(!tok||tok.uid!==uid)throw new Error("Sessão expirada");
-  const r=await l43Fetch("/rest/v1/rpc/bb204_command",{m:"POST",tok:tok.at,b:{p_op:op,...args}});
+  const ac=typeof AbortController!=="undefined"?new AbortController():null,timeout=ac?setTimeout(()=>ac.abort(),4000):null;
+  let r;try{r=await l43Fetch("/rest/v1/rpc/bb204_command",{m:"POST",tok:tok.at,b:{p_op:op,...args},signal:ac?.signal})}finally{if(timeout)clearTimeout(timeout)}
   if(l204BbUid()!==uid)return;if(!r||!["idle","waiting","playing","abandoned","finished"].includes(r.phase))throw new Error("Resposta inválida");
   L204_BB.err="";L204_BB.state=r;
   if(r.phase==="playing"&&l204BbLobby()&&!L204_BB.leave&&Number(r.own_seq)===0)l204BbStart(r);
-  const g=L190_BB.g,o=g?.online;if(o&&o.id===r.id){o.netAt=Date.now();o.peerAge=Number(r.peer_age)||0;
+  const g=L190_BB.g,o=g?.online;if(o&&o.id===r.id){o.netAt=Date.now();o.peerAge=Number(r.peer_age)||0;const rtt=Math.max(1,Date.now()-sent);o.rtt=o.rtt?o.rtt*.8+rtt*.2:rtt;o.fail=0;
    if(o.side===0&&r.payload){if(o.remoteSeq!==r.seq){o.remoteSeq=r.seq;o.input=r.payload;o.received=Date.now()}o.ready=true}
    if(o.side===1&&r.payload&&o.frameSeq!==r.seq){o.frameSeq=r.seq;l204BbFrame(g,r.payload)}
    if(r.phase==="abandoned"){g.phase="end";g.msg="Conexão encerrada · partida sem resultado";g.charging=0}
    if(r.phase==="finished"&&o.side===1&&r.payload){l204BbFrame(g,r.payload);g.phase="end"}
   }
- }catch(e){if(l204BbUid()===uid)L204_BB.err=e.st===404?"Servidor arcade ainda não disponível.":(typeof l43SafeErr==="function"?l43SafeErr(e):"Falha na conexão.")}
+ }catch(e){if(online){online.fail=(online.fail||0)+1;L204_BB.next=Date.now()+Math.min(1200,150*online.fail)}if(l204BbUid()===uid)L204_BB.err=e.st===404?"Servidor arcade ainda não disponível.":(typeof l43SafeErr==="function"?l43SafeErr(e):"Falha na conexão.")}
  finally{L204_BB.busy=false;if(L204_BB.leave&&op!=="leave"){void l204BbCall("leave");return}if(op==="leave")L204_BB.leave=false;if(op!=="host"&&op!=="guest")l204BbRender()}
 }
 function l204BbLeave(){L204_BB.leave=true;if(!L204_BB.busy)void l204BbCall("leave")}
@@ -33467,12 +33527,12 @@ function l204BbLeave(){L204_BB.leave=true;if(!L204_BB.busy)void l204BbCall("leav
  const click=l190BbClick;l190BbClick=function(e){const b=e.target.closest("[data-l190]"),k=b?.dataset.l190;if(k==="arc_join"||k==="arc_leave"){e.preventDefault();e.stopPropagation();if(b.disabled)return;if(k==="arc_leave")return l204BbLeave();const inp=L190_BB.ov?.querySelector(".l204-room");L204_BB.room=(inp?.value||"").trim().toUpperCase();if(!/^[A-Z0-9-]{0,24}$/.test(L204_BB.room))return toast("Use letras, números ou hífen.");return l204BbCall("join",{p_room:L204_BB.room,p_team:String(L190S().team.name||"Equipe").slice(0,24),p_payload:l204BbRoster()})}if(k==="tab"&&b.dataset.v!=="champ"&&L204_BB.state?.phase==="waiting")l204BbLeave();const r=click.apply(this,arguments);if(k==="tab"&&b.dataset.v==="champ"){L204_BB.next=0;void l204BbCall("status")}return r};
  const paint=l190BbPaint;l190BbPaint=function(){if(l204BbLobby()){const inp=L190_BB.ov.querySelector(".l204-room");if(inp)L204_BB.room=inp.value}const r=paint.apply(this,arguments);const ov=L190_BB.ov;if(ov&&!L190_BB.g?.live){const b=ov.querySelector('[data-l190="tab"][data-v="champ"]');if(b)b.textContent="🌐 Online";const h=ov.querySelector(".l190-bb-card h2");if(L190_BB.tab==="champ"&&h)h.textContent="🌐 Partida online";const m=ov.querySelector(".l195-mode button:last-child span");if(m)m.textContent="Jogue o mesmo 4×4 com outro jogador real."}return r};
  const sim=l190BbSim;l190BbSim=function(dt){const g=L190_BB.g,o=g?.online;if(!o)return sim.apply(this,arguments);if(o.side===1){if(g.phase!=="end"&&Date.now()-o.netAt<2500)l204BbAnimateGuest(g,dt);return}if(g.phase==="end"||!o.ready||Date.now()-o.netAt>2500||o.peerAge>2.5)return;return sim.apply(this,arguments)};
- const draw=l190BbDraw;l190BbDraw=function(){const r=draw.apply(this,arguments),g=L190_BB.g,o=g?.online;if(o){const n=L190_BB.ov?.querySelector(".l204-bb-net");if(n)n.textContent=g.phase==="end"?"Partida encerrada":Date.now()-o.netAt>2500||o.peerAge>2.5?"Conexão lenta · aguardando":o.side===0&&!o.ready||o.side===1&&!o.hasFrame?"Aguardando adversário…":"● Online · "+(o.side===0?"Equipe azul":"Equipe vermelha")}return r};
+ const draw=l190BbDraw;l190BbDraw=function(){const r=draw.apply(this,arguments),g=L190_BB.g,o=g?.online;if(o&&Date.now()>=(o.nextHud||0)){o.nextHud=Date.now()+500;const n=L190_BB.ov?.querySelector(".l204-bb-net");if(n){const txt=g.phase==="end"?"Partida encerrada":Date.now()-o.netAt>2500||o.peerAge>2.5?"Conexão lenta · aguardando":o.side===0&&!o.ready||o.side===1&&!o.hasFrame?"Aguardando adversário…":"● "+(o.side===0?"Azul":"Vermelho")+" · "+(o.rtt?Math.round(o.rtt)+" ms · ":"")+(o.fps?o.fps+" FPS":"");if(n.textContent!==txt)n.textContent=txt}}return r};
  const pause=l190BbPaintPause;l190BbPaintPause=function(){const g=L190_BB.g;if(!g?.online)return pause.apply(this,arguments);const box=L190_BB.ov?.querySelector(".l191-pause");if(!box)return;if(g.phase!=="end"){box.hidden=true;return}box.hidden=false;box.dataset.mode="end";box.innerHTML='<div class="l191-pcard"><b>'+esc(g.msg||"Fim da partida")+'</b><p>'+esc(g.online.names[0])+' '+g.score[0]+' × '+g.score[1]+' '+esc(g.online.names[1])+'</p><button type="button" data-arc-back>Voltar ao lobby</button></div>';box.querySelector("[data-arc-back]").onclick=()=>l190BbLeaveMatch()};
  const leave=l190BbLeaveMatch;l190BbLeaveMatch=function(){const g=L190_BB.g;if(!g?.online)return leave.apply(this,arguments);if(g.phase==="end"&&L204_BB.state?.phase==="playing"&&Date.now()-g.online.netAt<5000){toast("Aguarde a confirmação do placar.");return}if(g.phase!=="end"&&!confirm("Sair da partida online?"))return;if(g.phase!=="end")l204BbLeave();l190BbHaltLive();L190_BB.tab="champ";l190BbPaint()};
  const escLive=l190BbEscLive;l190BbEscLive=function(){if(L190_BB.g?.online)return l190BbLeaveMatch();return escLive.apply(this,arguments)};
  const close=l190BbClose;l190BbClose=function(){if(L190_BB.g?.online||L204_BB.state?.phase==="waiting")l204BbLeave();return close.apply(this,arguments)};
- setInterval(()=>{if(L204_BB.busy||!L190_BB.ov||!l204BbUid()||L204_BB.leave)return;const g=L190_BB.g,o=g?.online,t=Date.now();if(t<L204_BB.next)return;L204_BB.next=t+(o?150:1200);if(o){if(g.phase==="end"&&["finished","abandoned"].includes(L204_BB.state?.phase))return;void l204BbCall(o.side===0?"host":"guest")}else if(l204BbLobby()&&((!L204_BB.state&&!L204_BB.err)||L204_BB.state?.phase==="waiting"))void l204BbCall("status")},100);
+ setInterval(()=>{if(L204_BB.busy||!L190_BB.ov||!l204BbUid()||L204_BB.leave)return;const g=L190_BB.g,o=g?.online,t=Date.now();if(t<L204_BB.next)return;L204_BB.next=t+(o?(o.fail?Math.min(1200,150*o.fail):Math.max(85,Math.min(160,(o.rtt||85)*.75))):1200);if(o){if(g.phase==="end"&&["finished","abandoned"].includes(L204_BB.state?.phase))return;void l204BbCall(o.side===0?"host":"guest")}else if(l204BbLobby()&&((!L204_BB.state&&!L204_BB.err)||L204_BB.state?.phase==="waiting"))void l204BbCall("status")},25);
  const st=document.createElement("style");st.textContent=`
  .l190-bb-ov:not(.l191-live) .l190-bb-box{width:min(1200px,100%);min-width:0;max-height:100dvh;display:flex;flex-direction:column}
  .l190-bb-ov:not(.l191-live) .l190-bb-body{flex:1;min-height:0;overflow:auto;padding:clamp(12px,2vw,25px);box-sizing:border-box}
@@ -34159,7 +34219,26 @@ BASQUETE
 })();
 
 
-/* ===== Profissão Policial no Mapa 2D ===== */
+/* ===== Lote 205 · delegacia mais próxima ===== */
+function l205Delegacia(pos){const ds=L141_P.filter(p=>p.k==="del"||p.k==="ek_del");return ds.reduce((best,p)=>!best||pos&&Math.hypot(pos.x-p.dx,pos.y-p.dy)<Math.hypot(pos.x-best.dx,pos.y-best.dy)?p:best,null)}
+function l205EscortRecruit(n,pl,dt,slot,driving){
+ const d=Math.hypot(n.x-pl.x,n.y-pl.y),valid=q=>!l141Hit(q.x,q.y,13);
+ const spots=()=>Array.from({length:12},(_,i)=>{const a=(i+slot*.85)*Math.PI/6;return{x:pl.x+Math.cos(a)*105,y:pl.y+Math.sin(a)*105}});
+ if(d>1000||!Number.isFinite(d)||n.x===-9999){const q=spots().find(valid);if(q){n.x=q.x;n.y=q.y;n.l205Roam=null}}
+ const gap=Math.hypot(n.x-pl.x,n.y-pl.y);let a=n.l205Roam||(n.l205Roam={t:0,q:null});a.t-=dt;
+ if(driving){a.q={x:pl.x,y:pl.y};a.t=0}
+ else if(a.t<=0||(gap>175&&!a.far)||(a.q&&Math.hypot(a.q.x-pl.x,a.q.y-pl.y)>220&&a.t>.5)){
+  a.far=gap>175;
+  const angle=Math.random()*Math.PI*2+slot,r=55+Math.random()*80;
+  const candidates=[{x:pl.x+Math.cos(angle)*r,y:pl.y+Math.sin(angle)*r},...spots(),{x:pl.x,y:pl.y}].filter(valid);
+  a.q=candidates.find(q=>l183Clear(n.x,n.y,q.x,q.y))||null;a.t=gap>175?.4:1.3+Math.random()*2.4;if(!a.q&&gap>300){const q=spots().find(valid);if(q&&gap>500){n.x=q.x;n.y=q.y}}
+ }
+ if(!a.q){n.mv=false;return}
+ if(Math.hypot(n.x-a.q.x,n.y-a.q.y)<8){n.mv=false;return}
+ l200Walk(n,a.q,dt,driving?430:gap>175?Math.min(510,180+gap):95+slot*7);
+ n.face=n.hz?(n.dir>0?"r":"l"):(n.dir>0?"d":"u")
+}
+ /* ===== Profissão Policial no Mapa 2D ===== */
 (function(){
   function pol(){
     if (!S.policia || typeof S.policia !== "object") S.policia = {};
@@ -34176,7 +34255,7 @@ BASQUETE
     try { return typeof l26Dip === "function" && l26Dip("pol"); } catch(e) { return false; }
   }
   function delPos(){
-    const del = L141_P.find(p => p.k === "del");
+    const del = l205Delegacia(L141.pl);
     return del ? { x: del.dx, y: del.dy, del } : { x: 2991, y: 4179, del: null };
   }
   function isNearDelegacia(){
@@ -34204,6 +34283,11 @@ BASQUETE
   function lista(){
     const P = pol();
     P.recrutas = P.recrutas.filter(n => n && n.recrutado && n.hp > 0);
+    if(L141.on&&P.recrutas.length&&L141.npcs.length){l183Minds();P.recrutas=P.recrutas.map(saved=>{
+      if(L141.npcs.includes(saved))return saved;const n=L141.npcs.find(n=>n.ai?.i===saved.ai?.i);if(!n)return saved;
+      Object.assign(n,{recrutado:true,defende:true,noCarro:!!saved.noCarro,hp:saved.hp,mx:saved.mx||70,x:saved.x,y:saved.y,sh:"#1f3f8f",l183cop:1});
+      n.ai.ctl=1;n.ai.cop=1;n.ai.hid=n.noCarro?1:0;n.ai.st="segue";n.ai.path=null;n.ai.adv=null;return n
+    });P.recrutaNpc=P.recrutas[0]||null}
     return P.recrutas;
   }
   function vivos(){ return lista().filter(n => n.hp > 0); }
@@ -34371,23 +34455,8 @@ BASQUETE
     }
   }
   function seguirUm(n, dt, slot){
-    const pl = L141.pl;
-    if (!n || !n.recrutado || !pl || n.noCarro || n.ai?.l203Selected || n.ai?.l200Hold) return;
-    if (n.x < 0) { n.x = pl.x - 28; n.y = pl.y + 18; }
-    const ox = ((slot % 5) - 2) * 30, oy = 48;
-    const tx = pl.x + ox, ty = pl.y + oy;
-    const dx = tx - n.x, dy = ty - n.y, dist = Math.hypot(dx, dy);
-    if (dist > 16) {
-      const sp = Math.min(dist > 220 ? 420 : 210, dist / Math.max(dt, 0.001));
-      const vx = dx / dist * sp * dt, vy = dy / dist * sp * dt;
-      if (!l141Hit(n.x + vx, n.y, 12)) n.x += vx;
-      if (!l141Hit(n.x, n.y + vy, 12)) n.y += vy;
-      n.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : -1) : n.dir;
-      n.hz = Math.abs(dx) > Math.abs(dy);
-      n.mv = true;
-      n.t = (n.t || 0) + dt;
-    } else n.mv = false;
-    n.face = Math.abs(pl.x - n.x) > Math.abs(pl.y - n.y) ? (pl.x > n.x ? "r" : "l") : (pl.y > n.y ? "d" : "u");
+    const pl=L141.pl;if(!n||!n.recrutado||!pl||n.noCarro||n.ai?.l203Selected||n.ai?.l200Hold)return;
+    l205EscortRecruit(n,pl,dt,slot,!!l144St().drv);
   }
   function seguirRecruta(dt){
     const P = pol(), pl = L141.pl;
@@ -34475,9 +34544,8 @@ BASQUETE
     if (b.x < 40 || b.y < 40 || b.x > W - 40 || b.y > H - 40) b.a += Math.PI;
     b.x = Math.max(40, Math.min(W - 40, b.x));
     b.y = Math.max(40, Math.min(H - 40, b.y));
-    if (chasing && Math.hypot(pl.x - b.x, pl.y - b.y) < 72 && !P.bandidoNoCarro) {
-      P.bandidoNoCarro = true;
-      P.marcacao = true;
+    if (chasing && Math.hypot(pl.x - b.x, pl.y - b.y) < 72) {
+      l205AddPrisoner(P,{kind:"perseguicao"});
       P.bandidoCarro = null;
       toast("👮 Bandido alcançado. Leve a viatura até a marcação na Delegacia.");
       return;
@@ -34497,8 +34565,7 @@ BASQUETE
     if (!L141.on || !L141.pl) return toast("Abra o mapa para iniciar a ronda.");
     P.ronda = true;
     P.bandidoCarro = null;
-    P.bandidoNoCarro = false;
-    P.marcacao = false;
+    l205ReleaseCustody(P);
     P.bandidoT = 180;
     spawnViatura();
     toast("👮 Ronda iniciada. A viatura está na frente da Delegacia.");
@@ -34510,8 +34577,7 @@ BASQUETE
     tirarViatura();
     P.ronda = false;
     P.bandidoCarro = null;
-    P.bandidoNoCarro = false;
-    P.marcacao = false;
+    l205ReleaseCustody(P);
     toast("👮 Ronda finalizada.");
     try { log("👮 Finalizou ronda policial."); save(); } catch(e) {}
   }
@@ -34635,7 +34701,7 @@ BASQUETE
           c.lineWidth = 3;
           c.strokeStyle = "#000";
           c.fillStyle = "#d6e6ff";
-          const lab = (pol().bandidoNoCarro ? "PRESO · " : "") + (n ? "👮 " + n : "🚔");
+          const lab = (pol().bandidoNoCarro ? "PRESOS: "+l205Custody(pol()).length+" · " : "") + (n ? "👮 " + n : "🚔");
           c.strokeText(lab, car.x, car.y - 36);
           c.fillText(lab, car.x, car.y - 36);
         } else {
@@ -34728,7 +34794,7 @@ BASQUETE
           P.recrutas = P.recrutas.filter(n => n && n.recrutado && n.x != null);
           seguirRecruta(dt);
           defender(dt);
-          if (!P.bandidoCarro && !P.bandidoNoCarro && !l200CurrentCase()) {
+          if (!P.bandidoCarro && !l200CurrentCase()) {
             P.bandidoT = (P.bandidoT == null ? 180 : P.bandidoT) - dt;
             if (P.bandidoT <= 0) { P.bandidoT = 180; spawnBandido(); }
           }
@@ -35043,7 +35109,7 @@ function l195BlitzAction(q,k){
  case "deixar":rank=q.checked&&!ir?1:0;msg="Veículo liberado.";break;
  case "multar":if(!q.checked)return toast("Confira os documentos primeiro.");if(!ir){rank=-2;msg="Multa indevida; veículo liberado."}else{rank=ok?2:-1;cash=ok?400+Math.floor(Math.random()*600):0;msg=ok?"Multa aplicada.":"Multa contestada."}break;
  case "apreender":if(!q.checked||!ir)return toast("É necessário confirmar uma irregularidade.");rank=ok?3:-2;cash=ok?1500:0;if(ok){q.car.l204ImpoundUntil=Date.now()+30000;q.car.off=true;q.car.x=-9999;q.car.y=-9999;q.car.cv=0}msg=ok?"Veículo apreendido por 30 segundos.":"Apreensão não concluída; via liberada.";break;
- case "prender":if(!l195Viatura())return toast("É necessária uma viatura disponível para transportar o detido.");if(p.bandidoNoCarro||(typeof l200CaseStep==="function"&&l200CurrentCase()))return toast("Conclua primeiro a abordagem ou entregue o detido na delegacia.");if(!q.checked||!ir)return toast("Confira se há irregularidade antes de prender.");if(ok){p.presos++;p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;rank=3;msg="Detido na viatura. Leve-o à delegacia."}else{rank=-3;msg="Não foi possível prender; veículo liberado."}break;
+ case "prender":if(!l195Viatura())return toast("É necessária uma viatura disponível para transportar o detido.");if(!q.checked||!ir)return toast("Confira se há irregularidade antes de prender.");if(ok){l205AddPrisoner(p,{kind:"blitz"});rank=3;msg="Detido na viatura · "+l205Custody(p).length+" preso(s). Leve-os à delegacia."}else{rank=-3;msg="Não foi possível prender; veículo liberado."}break;
  case "matar":rank=-15;cash=-1000;msg="Ação extrema. Patente reduzida.";break;
  default:return;
  }
@@ -35106,7 +35172,7 @@ const L200_ARREST=.55,L201_REWARD=5000,L201_FINE=2500;
 function l201Citizen(n){
  if(!n||!L141.npcs.includes(n))return false;
  if(!n.ai&&typeof l183Mind==="function")l183Mind(n,L141.npcs.indexOf(n));
- return !!(n.ai&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&n.x>=0&&n.y>=0&&!n.ai.hid&&!n.noCarro);
+ return !!(n.ai&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&n.x>=0&&n.y!==-9999&&!n.ai.hid&&!n.noCarro);
 }
 function l201DetachRecruit(n,p){
  if(!n.recrutado)return;n.recrutado=false;n.defende=false;n.noCarro=false;
@@ -35124,9 +35190,9 @@ function l203Account(){return typeof l195Account==="function"?l195Account():"loc
 function l203EnsureCruiser(){
  const v=l200Car();if(v)return v;
  const p=l195Pol(),st=l144St();if(!l200Officer()||st.drv)return null;
- const d=L141_P.find(q=>q.k==="del"),saved=p.carroPolicial;
+ const d=l205NearestDel(L141.pl),saved=p.carroPolicial;
  const candidates=[saved,...(d?[[78,46],[-78,46],[0,70],[110,20],[-110,20]].map(([x,y])=>({x:d.dx+x,y:d.dy+y})):[])];
- const q=candidates.find(o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.y>=0&&!l141Hit(o.x,o.y,22));
+ const q=candidates.find(o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.y!==-9999&&!l141Hit(o.x,o.y,22));
  if(!q)return null;
  if(st.car&&!st.car.policial){if(p.carroGuardado&&p.carroGuardado.nm!==st.car.nm)return null;p.carroGuardado={...st.car,v:0}}
  st.car={x:q.x,y:q.y,a:0,v:0,nm:"Viatura Policial",policial:true,col:"#f4f7fb"};st.drv=0;
@@ -35164,9 +35230,10 @@ function l200Walk(n,point,dt,speed){
 }
 function l200Restore(n,spot){
  if(!n?.ai)return;const a=n.ai;if(spot&&Number.isFinite(spot.x)&&Number.isFinite(spot.y)){n.x=spot.x;n.y=spot.y}
- if(!Number.isFinite(n.x)||!Number.isFinite(n.y)||n.x<0||n.y<0){const c=l200Car()||L141.pl||{x:100,y:100};n.x=c.x;n.y=c.y}
+ if(!Number.isFinite(n.x)||!Number.isFinite(n.y)||n.x<0||n.y===-9999){const c=l200Car()||L141.pl||{x:100,y:100};n.x=c.x;n.y=c.y}
  delete a.l200Hold;a.hid=0;a.path=null;a.adv=null;a.then=null;n.l183think=0;n.mv=false;n.stop=0;n.cr=null;
  // Retorna à calçada pelo sistema original; evita reativação dentro de prédio.
+ if(n.y<0){const d=L141_P.find(p=>p.k==="del");if(d){n.x=d.dx;n.y=d.dy+35}}
  const q=l183Proj(n.x,n.y);
  if(!l141Hit(q.x,q.y,12)&&l183Clear(n.x,n.y,q.x,q.y)){l183Release(n);return}
  const candidates=[{x:l183LX(n.x),y:n.y},{x:n.x,y:l183LY(n.y)},...[-120,120,-240,240].flatMap(d=>[{x:l183LX(n.x),y:n.y+d},{x:n.x+d,y:l183LY(n.y)}])];
@@ -35181,12 +35248,28 @@ function l200Cancel(reason,silent=false){
  if(!silent&&reason)l200Notice(reason);
 }
 function l200Hold(n,st){const a=n.ai;l183Take(n);a.l200Hold=1;a.ctl=1;a.st=st;a.path=null;a.then=null;a.wait=0;a.adv=null;n.l183think=0;n.stop=0;n.cr=null}
+const L205_DETAINED=new Map();
+function l205NearestDel(pos){return typeof l205Delegacia==="function"?l205Delegacia(pos):L141_P.find(p=>p.k==="del")}
+function l205Custody(p){
+ if(!Array.isArray(p.l205Custody)){p.l205Custody=[];if(p.bandidoNoCarro){if(p.cidadaoDetido)p.l205Custody.push({kind:"cidadao",...p.cidadaoDetido});else p.l205Custody.push({kind:"legado",counted:true})}}
+ return p.l205Custody
+}
+function l205Flags(p){const a=l205Custody(p);p.bandidoNoCarro=a.length>0;p.marcacao=a.length>0;const c=a.find(q=>q.kind==="cidadao");if(c)p.cidadaoDetido={i:c.i,nm:c.nm,justa:c.justa,penalty:c.penalty};else delete p.cidadaoDetido}
+function l205AddPrisoner(p,c){const a=l205Custody(p);if(c.kind==="cidadao"&&a.some(q=>q.kind==="cidadao"&&q.i===c.i))return false;a.push(c);l205Flags(p);return true}
+function l205ReleaseCustody(p){for(const n of L205_DETAINED.values())if(n?.ai?.l200Hold)l200Restore(n,l200Car()||L141.pl);L205_DETAINED.clear();l205Custody(p);p.l205Custody=[];l205Flags(p)}
+function l205BindCustody(p){
+ const a=l205Custody(p),v=l200Car();
+ if(!p.ronda){if(a.length||L205_DETAINED.size)l205ReleaseCustody(p);return}
+ const ids=new Set(a.filter(q=>q.kind==="cidadao").map(q=>q.i));
+ for(const [i,n] of L205_DETAINED)if(!ids.has(i)){L205_DETAINED.delete(i);if(n.ai?.l200Hold)l200Restore(n,n.ai.hid?{x:n.ai.hx,y:n.ai.hy}:n)}
+ if(v&&ids.size){l183Minds();for(const n of L141.npcs)if(ids.has(n.ai?.i)){if(!n.ai.l200Hold||n.ai.st!=="custodia")l200Hold(n,"custodia");L205_DETAINED.set(n.ai.i,n);n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
+ l205Flags(p)
+}
 function l200PutInCar(c){
  const p=l195Pol(),v=l200Car();if(!v){l200Notice("Viatura indisponível. O Cidadão continua sob escolta.");return false}
- if(p.bandidoNoCarro){l200Notice("A viatura está ocupada. O Cidadão continua sob escolta.");return false}
- const n=c.n;l200Hold(n,"custodia");c.phase="custody";c.last={x:v.x,y:v.y};n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;
- p.cidadaoDetido={i:n.ai.i,nm:n.ai.nm,justa:c.justa,penalty:c.penalty||0};p.bandidoNoCarro=true;p.marcacao=true;p.bandidoCarro=null;p.bandidoT=180;
- l200Notice("🚔 Cidadão na viatura. "+(c.justa?"Entrega: +R$ 5.000.":"Prisão indevida: −R$ "+(c.penalty||0)+".")+" Leve-o à Delegacia.");l200Save("Cidadão detido: "+n.ai.nm);l203Status();return true;
+ const n=c.n;if(!l205AddPrisoner(p,{kind:"cidadao",i:n.ai.i,nm:n.ai.nm,justa:c.justa,penalty:c.penalty||0}))return false;
+ l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L205_DETAINED.set(n.ai.i,n);L200_C.case=null;
+ l200Notice("🚔 Cidadão na viatura · "+l205Custody(p).length+" detido(s). "+(c.justa?"Entrega: +R$ 5.000.":"Prisão indevida já penalizada."));l200Save("Cidadão detido: "+n.ai.nm);l203Status();return true;
 }
 function l200Capture(c){
  if(!c||c!==L200_C.case)return;const n=c.n,v=l200Car();
@@ -35201,7 +35284,7 @@ function l200Start(n){
  if(!l200Officer()||l144St().drv||!l200Near(n,185))return l200Notice("Em ronda, saia da viatura e aproxime-se do Cidadão.");
  if(!l200Car()&&!l203EnsureCruiser())return l200Notice("Viatura indisponível. Volte à Delegacia para recuperar a viatura da ronda.");
  if(n.ai.l200Hold||n.ai.st==="ferido")return l200Notice("Este Cidadão não está disponível agora.");
- const p=l195Pol();if(L200_C.case||p.bandidoNoCarro)return l200Notice("Conclua a abordagem ou entregue o detido atual.");
+ const p=l195Pol();if(L200_C.case)return l200Notice("Conclua a escolta ou a perseguição em andamento.");
  // Avalia os medidores no momento da abordagem e congela o resultado.
  const justa=l200Eligible(n);l201DetachRecruit(n,p);
  const flee=Math.max(.16,Math.min(.78,.24+l200Illegal(n.ai)*.43-(p.patente||0)*.002));
@@ -35210,27 +35293,24 @@ function l200Start(n){
  else l200Capture(c);l203Status();return true;
 }
 function l200Delivery(){
- const p=l195Pol(),v=l200Car(),st=l144St(),del=L141_P.find(x=>x.k==="del");if(!p.ronda||!p.bandidoNoCarro||!p.marcacao||!v||!st.drv||!del||l200Dist(v,{x:del.dx,y:del.dy})>=85)return false;
- const citizen=p.cidadaoDetido, c=L200_C.case;
- // Revoga o estado ANTES do pagamento: renderizar ou repetir o loop não paga duas vezes.
- p.bandidoNoCarro=false;p.marcacao=false;p.bandidoT=180;delete p.cidadaoDetido;
- // Detidos do Lote 200 já eram considerados válidos: não aplicar multa retroativa.
- const justa=citizen?citizen.justa!==false:true;
- if(citizen){p.presos=(p.presos||0)+1;if(justa)p.patente=Math.min(100,(p.patente||0)+3);
-  if(c?.phase==="custody"){const n=c.n;L200_C.case=null;delete n.ai.l200Hold;n.ai.hid=1;n.ai.hx=del.dx;n.ai.hy=del.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+ const p=l195Pol(),v=l200Car(),st=l144St(),del=l205NearestDel(v),records=l205Custody(p);
+ if(!p.ronda||!records.length||!v||!st.drv||!del||l200Dist(v,{x:del.dx,y:del.dy})>=100)return false;
+ // Esgota todos antes de creditar, evitando pagamento duplicado.
+ p.l205Custody=[];l205Flags(p);p.bandidoT=180;let reward=0,valid=0;
+ for(const q of records){if(q.kind==="cidadao"){
+   const n=L205_DETAINED.get(q.i)||L141.npcs.find(n=>n.ai?.i===q.i);
+   L205_DETAINED.delete(q.i);if(n?.ai){delete n.ai.l200Hold;n.ai.hid=1;const ret=del.dy<0?L141_P.find(p=>p.k==="del")||del:del;n.ai.hx=ret.dx;n.ai.hy=ret.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+   if(q.justa!==false){reward+=L201_REWARD;valid++}
+  }else{reward+=2500+Math.floor(Math.random()*2000)}
+  if(!q.counted)p.presos=(p.presos||0)+1
  }
- const recompensa=citizen?(justa?L201_REWARD:0):2500+Math.floor(Math.random()*2000);
- S.money=(Number(S.money)||0)+recompensa;
- l200Notice(citizen&&!justa?"👮 Cidadão entregue. Prisão indevida; sem recompensa.":"👮 "+(citizen?"Cidadão":"Detido")+" entregue! +R$ "+recompensa);l200Save("Entrega registrada: +"+recompensa);l203Status();return true;
+ p.patente=Math.min(100,(p.patente||0)+valid*3);S.money=(Number(S.money)||0)+reward;
+ l200Notice("👮 "+records.length+" detido(s) entregue(s) · +R$ "+reward);l200Save("Entrega coletiva: "+records.length+" · +"+reward);l203Status();return true;
 }
 function l200Rebind(){
  const p=l195Pol(),uid=l203Account();
- if(L200_C.owner!==uid){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}l203Unselect();L200_C.owner=uid}
- const v=l200Car();
- // A escolta continua na mesma conta; a custódia embarcada respeita o registro salvo,
- // para jamais ressuscitar uma entrega concluída em outra sessão.
- if(p.cidadaoDetido&&(!p.bandidoNoCarro||!p.ronda)){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}
- if(p.cidadaoDetido&&p.bandidoNoCarro&&!L200_C.case&&v){l183Minds();const n=L141.npcs.find(n=>n.ai?.i===p.cidadaoDetido.i);if(n){l200Hold(n,"custodia");n.ai.hid=1;n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999;L200_C.case={n,justa:p.cidadaoDetido.justa!==false,penalized:true,penalty:p.cidadaoDetido.penalty||0,phase:"custody",last:{x:v.x,y:v.y}}}}
+ if(L200_C.owner!==uid){if(L200_C.case){const c=L200_C.case;L200_C.case=null;l200Restore(c.n,c.last)}for(const n of L205_DETAINED.values())if(n.ai?.l200Hold)l200Restore(n,{x:n.ai.hx,y:n.ai.hy});L205_DETAINED.clear();l203Unselect();L200_C.owner=uid}
+ l205BindCustody(p)
 }
 function l203Escort(c,dt,v,driver){
  const n=c.n,pl=L141.pl,d=l200Dist(n,pl);
@@ -35282,16 +35362,14 @@ function l203Status(){
  if(!title||!body||!btn)return;
  if(c?.phase==="chase"){title.textContent="🏃 Cidadão em fuga";body.textContent="Aproxime-se para capturar · "+Math.round(l200Dist(c.n,pl))+" m";btn.hidden=false}
  else if(c?.phase==="escort"){title.textContent="👮 Cidadão detido · escolta";body.textContent=!v?"Viatura indisponível · volte à Delegacia.":l144St().drv?"Pare e saia da viatura; aguarde o detido.":"Conduza-o à viatura · "+Math.round(l200Dist(pl,v))+" m · detido a "+Math.round(l200Dist(c.n,pl))+" m";btn.hidden=false}
- else {title.textContent="🚔 Detido na viatura";body.textContent="Leve-o à Delegacia para concluir a prisão.";btn.hidden=true}
+ else {const total=l205Custody(p).length;title.textContent="🚔 "+total+" detido(s) na viatura";body.textContent="Leve todos à Delegacia mais próxima para concluir as prisões.";btn.hidden=true}
 }
 function l200CaseStep(dt){
  if(!L141.on)return;l200Rebind();const p=l195Pol(),c=L200_C.case;
  if(c){
   const n=c.n,v=l200Car(),driver=l144St().drv;
-  if(!p.ronda){L200_C.case=null;l200Restore(n,c.last);if(p.cidadaoDetido){delete p.cidadaoDetido;p.bandidoNoCarro=false;p.marcacao=false}l203Status();return}
-  if(c.phase==="custody"){if(p.cidadaoDetido?.i!==n.ai.i||!p.bandidoNoCarro){L200_C.case=null;l200Restore(n,c.last)}else if(v){c.last={x:v.x,y:v.y};n.ai.hx=v.x;n.ai.hy=v.y;n.x=-9999;n.y=-9999}}
-  else if(p.bandidoNoCarro){l200Cancel("A viatura já possui outro detido.");return}
-  else{c.elapsed+=dt;const d=l200Dist(n,L141.pl);
+  if(!p.ronda){L200_C.case=null;l200Restore(n,c.last);l203Status();return}
+  {c.elapsed+=dt;const d=l200Dist(n,L141.pl);
    if(c.phase==="chase"){
     if(c.elapsed>35||d>1050||driver){l200Cancel("O Cidadão escapou da abordagem.")}
     else if(c.elapsed>.85&&d<65){l200Capture(c)}
@@ -35408,5 +35486,7 @@ try{L81_LOG.unshift(["Lote 203","22/12/2026","Prisão de Cidadãos e escolta cor
 
 try{L81_LOG.unshift(["Lote 204","22/12/2026","Prisão, tráfego e basquete online 4×4","CORREÇÕES: menu policial com clique e toque redundantes, NPC selecionado e preso protegido contra sincronização online, feedback de cada ação. NOVIDADES: botão Abordar Cidadão próximo; 24 veículos adicionais (36→60), apreensão bem-sucedida remove o veículo por 30 s; basquete online usa a mesma quadra 4×4, equipes reais e controles do solo, amistosos sem prêmio ou ranking; layout responsivo."]) }catch(e){}
 
+try{const _r205=R;R=function(){if(document.body.classList.contains("l192-bb-lock"))return;return _r205.apply(this,arguments)}}catch(e){}
+try{L81_LOG.unshift(["Lote 205","22/12/2026","Ekron, mercado público, viatura e desempenho do basquete","Mercado Ilegal visível a todos; gestão/caixa do dono do Morro. Policiais recrutados patrulham perto do jogador. Ekron ganha Delegacia, Hospital, Cassino e Bairro Residencial. Viatura transporta múltiplos detidos e entrega coletiva. Músico diplomado recebe R$ 10.000 por 10 s no palco. Basquete: quadra em cache, resolução adaptativa, menos dados, controles mais rápidos e indicador de latência/FPS."]) }catch(e){}
 </script>
 </body></html>
