@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v212</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v213</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -30554,7 +30554,7 @@ const L174={in:0};
 {const _g=A.homeGo;A.homeGo=function(k){const v=String(k||"").split(":")[0];if(v!=="cards"||V!=="cards")L174.in=0;return _g.apply(this,arguments)}}
 {const _v=VW.cards;VW.cards=function(){if(L174.in)return _v.apply(this,arguments);
  return `<div class="card l174-hub"><small>LAZER · JOGOS DE CARTAS</small><b>🪄 Escolha o jogo</b><em>Toque no jogo que você quer jogar.</em></div>
- <a class="l174-ls" href="https://brunocrimsdeluxe.github.io/crims-deluxe/lista.html" target="_blank" rel="noopener">📋 Lista de cartas do HeXeN · ver, editar e ENVIAR PARA O JOGO</a>
+ <a class="l174-ls" href="https://brunocrimsdeluxe.github.io/crims-deluxe/lista.html" target="_blank" rel="noopener">📋 Lista de Cartas</a>
  <div class="l174-gr">
   <button class="l174-g l174-hx" data-a="l174Hex"><span class="l174-ic">🪄</span><b>HeXeN</b><small>Duelos de magos, coleções, loja e campeonato</small></button>
   <button class="l174-g l174-sn" data-a="l174Soon"><span class="l174-ic">🔒</span><b>Em breve</b><small>Novo jogo de cartas chegando</small></button>
@@ -35952,5 +35952,10 @@ let L212_PRESTIGE_BUSY=false;
  try{return await _p.apply(this,arguments)}finally{L212_PRESTIGE_BUSY=false}
 }}
 try{L81_LOG.unshift(["Lote 212","22/12/2026","Prestígio: fim dos pagamentos repetidos de Vizinhos","Devoluções de empréstimos, empréstimos, visitas, presentes e ataques já recebidos são apenas histórico. O prestígio conserva os recibos de Vizinhos, prêmios arcanos, marcações de reset e ordens administrativas. As ações pendentes só são confirmadas depois de salvar os efeitos e recibos na nuvem. Nenhum saldo existente foi retirado. Atualize a página para aplicar a proteção."])}catch(e){}
+</script>
+<script>/* Lote 213: mais gente andando nas calçadas do mapa 2D (60 a mais, mesma semente em todos os aparelhos) */
+{const _b=l141Build;l141Build=function(){const was=L141.built;_b.apply(this,arguments);if(was)return;try{const r=l141Rng(213),sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#5d6d7e","#7b241c","#1f618d","#117a65","#b9770e","#6c3483","#2e4053","#a04000","#1e8449","#922b21"];
+ for(let k=0;k<60;k++){const hz=r()<.5,l=Math.floor(r()*((hz?L141_NY:L141_NX)+1));L141.npcs.push({hz,l,side:r()<.5?14:L141_RW-14,p:r()*(hz?L141_WX:L141_WY),dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[k%10],hr:["#222","#5a3a1a","#c9a15a","#111","#8a6a3a"][k%5]})}}catch(e){console.error("L213 peds",e)}}}
+try{L81_LOG.unshift(["Lote 213","23/12/2026","Mapa 2D com mais gente e Lista de Cartas","O mapa 2D tem 60 pessoas a mais andando nas calçadas (de 140 para 200), todas com livre-arbítrio e conselhos. No HeXeN, o link agora se chama Lista de Cartas. Na lista, quem não tem permissão vê só a aba Cartas, sem editar nem excluir, e as cartas da aba Criação aparecem do tamanho de carta, em grade."])}catch(e){}
 </script>
 </body></html>
