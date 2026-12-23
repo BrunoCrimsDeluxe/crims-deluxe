@@ -25,38 +25,7 @@ begin
         if jsonb_typeof(d->'l82') is distinct from 'object' then
           d := jsonb_set(d, '{l82}', '{}'::jsonb, true);
         end if;
-        if (d #>> '{l82,ccu}') ~ '^[0-9]{1,160}
-        d := jsonb_set(d, arr, to_jsonb(cur + (c.v #>> '{}')::numeric), true);
-      else
-        d := jsonb_set(d, arr, c.v, true);
-      end if;
-      af := null; begin af := coalesce((d #>> arr)::numeric, 0); exception when others then af := null; end;
-      if c.path in ('money', 'bank', 'fii.principal') and b4 is not null and af is not null then dnw := dnw + (af - b4);
-      elsif c.path = 'loan' and b4 is not null and af is not null then dnw := dnw - (af - b4);
-      else stale := true; end if;
-    exception when others then null; end;
-    mx := greatest(mx, c.id);
-    update public.adm_cmd set srv_at = coalesce(srv_at, now()) where id = c.id;
-  end loop;
-  if mx = base and had and (d->>'l53a')::bigint = mx then return new; end if;
-  d := jsonb_set(d, '{l53a}', to_jsonb(mx));
-  new.data := d::text;
-  begin
-    new.money := coalesce((d->>'money')::double precision, new.money);
-    new.lv := coalesce(floor((d->>'lv')::numeric)::integer, new.lv);
-    new.day := coalesce(floor((d->>'day')::numeric)::integer, new.day);
-  exception when others then null; end;
-  begin
-    st := coalesce(new.stats, '{}'::jsonb);
-    if jsonb_typeof(st) = 'object' then
-      if st ? 'nw' and dnw <> 0 then st := jsonb_set(st, '{nw}', to_jsonb(round(coalesce((st->>'nw')::numeric, 0) + dnw))); end if;
-      if stale then st := jsonb_set(st, '{nwx}', 'true'::jsonb); end if;
-      new.stats := st;
-    end if;
-  exception when others then null; end;
-  return new;
-end $function$
-
+        if (d #>> '{l82,ccu}') ~ '^[0-9]{1,160}$'
            and ((d #>> '{l82,ccu}')::numeric / 1000000000000)::double precision =
                coalesce((d #>> '{l82,cc}')::double precision, 0) then
           cur := (d #>> '{l82,ccu}')::numeric / 1000000000000;
