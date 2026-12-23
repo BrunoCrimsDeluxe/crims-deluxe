@@ -5,6 +5,7 @@ const section=(a,b)=>{let i=h.indexOf(a);assert(i>=0,a);let j=h.indexOf(b,i);ass
 const S={day:65,money:10_000_000,bank:0,fii:{principal:9_500_000_000},cdb:[],stk:{},loan:0,l168:{d:65,t:0,tot:0}};
 const logs=[];const C={S,log:x=>logs.push(x),M:x=>String(x),console,step(){},l91Renda(){},newDay(){S.day++}};
 vm.createContext(C);
+vm.runInContext(section('function l214Units(','function hurt('),C);
 vm.runInContext(section('const L168_TAX=','/* --- 1. escalas --- */'),C);
 vm.runInContext(section('function l168Base(){','/* --- 4. conversão única'),C);
 vm.runInContext(section('function collectWealthTax(){','function newDay(){'),C);

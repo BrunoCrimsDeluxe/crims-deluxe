@@ -1,0 +1,34 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const h=fs.readFileSync(__dirname+'/../index.html','utf8');
+const section=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b,i);assert(i>=0&&j>i,a);return h.slice(i,j)};
+const messages=[],C={console, M:String,toast:x=>messages.push(x),log:x=>messages.push(x), S:{bank:100,money:200,day:20,l18:{pol:{treas:20}},l30:{dit:{on:1}},l36:{},l82:{cc:9_999_999_999_821.27}},l43Sess:()=>null,l47G:()=>null,save(){},uiConfirm:async()=>true};
+C.POL=()=>C.S.l18.pol;C.L30=()=>C.S.l30;C.L36=()=>C.S.l36;
+vm.createContext(C);
+function run(x){return vm.runInContext(x,C)}
+run(section('function l214Units(','function hurt('));
+run(section('function l214SeparateTreasury(){','function l36DitSync(){'));
+run(section('function l214CCRead(G){','function l82F(').replace('function L82(){','function L82(){'));
+C.L82_RT=[['sci']];
+run(section('function l82F(','function l82Has('));
+run(section('function l82Pay(cc,what){','function l82IsVip'));
+run(section('function l85Has(cc){','L82_VIP.ferrari'));
+run(section('async function l214Vip(','/* upgrades de carro:'));
+assert.equal(run('l36TreasOn();S.bank'),100);assert.equal(C.S.l18.pol.treas,20);
+for(let i=0;i<4;i++){C.S=JSON.parse(JSON.stringify(C.S));run('l36TreasOn()');assert.equal(C.S.bank,100)}
+C.S.l18.pol={treas:C.S.bank};C.S.l36.ditWas=1;run('l36TreasOn()');assert.equal(C.S.l18.pol.treas,0);assert.equal(C.S.bank,100);
+C.l43Sess=()=>({uid:'u'});C.l47G=()=>({tesouro:9000});run('l36TreasOn()');assert.equal(C.S.l18.pol.treas,9000);assert.equal(C.S.bank,100);run('l36TreasOff()');assert.equal(C.S.bank,100);
+assert.equal(run('l214Move(S,"money",S,"bank",50)'),true);assert.equal(C.S.money,150);assert.equal(C.S.bank,150);
+C.S.bank=824037654915686000;C.S.money=200;
+const big=C.S.bank;assert.equal(run('l214Move(S,"money",S,"bank",1)'),false);assert.equal(C.S.bank,big);assert.equal(C.S.money,200);
+C.S.money=big;assert.equal(run('pay(1)'),0);assert.equal(C.S.money,big);
+const original=run('l214Units(S.bank,2)');run('l214BankAccrue(1)');assert.equal(run('l214Units(S.bank,2)+l214BankCarry()'),original+100n);C.S.bank=0;run('l214BankAccrue(0)');assert.equal(C.S.bank,1);assert.equal(run('l214BankCarry()'),0n);
+const cc=run('l214CCRead(L82())');assert.equal(run('l82Pay(.0001,"teste")'),true);assert.equal(run('l214CCRead(L82())'),cc-100000000n);C.S=JSON.parse(JSON.stringify(C.S));assert.equal(run('l214CCRead(L82())'),cc-100000000n);run('l214CCAdj(L82(),.0001)');assert.equal(run('l214CCRead(L82())'),cc);assert.equal(run('l82Pay(-1,"inválido")'),false);
+assert.equal(run('l214Units("1.23e-6")'),1230000n);assert.equal(run('l214Units("0.000000000001")'),1n);
+(async()=>{const money=C.S.money,old=run('l214CCRead(L82())');assert.equal(await run('l214Vip(7,"upgrade",()=>pay(1e16))'),true);assert.equal(C.S.money,money);assert.equal(run('l214CCRead(L82())'),old-7000000000000n);
+assert.equal(await run('l214Vip(7,"cancelado",()=>false)'),false);assert.equal(run('l214CCRead(L82())'),old-7000000000000n);
+assert.match(h,/Math\.min\(20,Math\.max\(0,Number\(S\.biz/);
+assert.match(h,/L43_VER="v214"/);assert.match(h,/S\.l214ver=214/);assert.match(h,/after\.l82=JSON\.parse/);
+assert(!h.includes('S.bank=(S.bank||0)+v;log("👑 Ditadura:'));
+assert(!h.includes('S.money=m0+BIG'));
+console.log('PASS: tesouro separado após recarga, recuperação de cópia antiga, transferência atômica, proteção de centavos, carry, CCoin exato, compra VIP sem saldo fictício, prestígio e ranking');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v213</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v214</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -7045,10 +7045,44 @@ function storageCapacity(){return 500+(S.warehouseLevel||0)*250}
 function factoryStaff(id){return clamp(Math.floor(Number(S.staff?.[id])||0),0,5)}
 function rawNeeded(units){return Math.ceil(units/10)}
 function inc(){let a=0;BIZ.forEach(b=>a+=(typeof bizInc==="function"?bizInc(b):b[3]*S.biz[b[0]]));DIS.forEach(d=>{if(S.ter[d[0]])a+=d[3]});if(S.org)a+=S.org.m*350+S.org.l*500;S.oc.forEach(c=>a+=c.p*(.012+.003*(Number(c.level)||0))*(1+(c.dj?c.dj.s*.1:0))*(1+.05*((c.dancers||[]).length)));return a*S.mult*(1+.25*S.pres)}
-function nw(){let a=S.money+S.bank-S.loan;BIZ.forEach(b=>{for(let i=0;i<S.biz[b[0]];i++)a+=b[2]*Math.pow(1.7,i)*.65});S.w.forEach(i=>a+=g3(WEP,i)[2]);S.v.forEach(i=>a+=g3(VEH,i)[2]);for(const k in S.stk)a+=S.stk[k].sh*S.stk[k].p;(S.cdb||[]).forEach(q=>a+=q.principal);a+=(S.fii?.principal||0);S.oc.forEach(c=>a+=c.p);a+=(S.raw||0)*50;try{a+=imvPortfolio()}catch(e){}return a}
+function nw(){let a=S.money+S.bank-S.loan+Number(l214BankCarry())/100;BIZ.forEach(b=>{for(let i=0;i<Math.min(20,Math.max(0,Number(S.biz[b[0]])||0));i++)a+=b[2]*Math.pow(1.7,i)*.65});S.w.forEach(i=>a+=g3(WEP,i)[2]);S.v.forEach(i=>a+=g3(VEH,i)[2]);for(const k in S.stk)a+=S.stk[k].sh*S.stk[k].p;(S.cdb||[]).forEach(q=>a+=q.principal);a+=(S.fii?.principal||0);S.oc.forEach(c=>a+=c.p);a+=(S.raw||0)*50;try{a+=imvPortfolio()}catch(e){}return a}
 function can(e){if(S.jail>0)return toast("Você está preso. Pague a fiança ou espere."),0;if(S.hosp>0)return toast("Você está no hospital."),0;if(S.en<e)return toast("Energia insuficiente."),0;if(S.hu<=0||S.th<=0)return toast("Fome ou sede zerada."),0;S.en-=e;return 1}
 function gain(x){S.xp+=x;while(S.xp>=S.lv*100){S.xp-=S.lv*100;S.lv++;S.res+=10;log("⭐ Você chegou ao nível "+S.lv+".")}}
-function pay(c){if(S.money<c){toast("Faltam "+M(c-S.money)+".");return 0}S.money-=c;return 1}
+function l214Units(v,places=12){
+ const m=/^([+-]?)(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(String(v).trim());
+ if(!m)return null;const exp=Number(m[4]||0),frac=m[3]||"";if(!Number.isInteger(exp)||Math.abs(exp)>100||m[2].length+frac.length>160)return null;
+ let n=BigInt(m[2]+frac),p=places+exp-frac.length;
+ if(p>=0)n*=10n**BigInt(p);else{const d=10n**BigInt(-p);n=(n+d/2n)/d}
+ return m[1]==="-"?-n:n;
+}
+function l214Decimal(n,places=12){const neg=n<0n;n=neg?-n:n;const t=n.toString().padStart(places+1,"0");return (neg?"-":"")+(places?t.slice(0,-places)+"."+t.slice(-places):t)}
+function l214MoneyNext(v,delta){
+ if(!Number.isFinite(v)||!Number.isFinite(delta))return null;
+ const a=l214Units(v,2),b=l214Units(delta,2),out=v+delta;
+ if(a===null||b===null||!Number.isFinite(out)||out<0)return null;
+ if(delta!==0&&(out===v||l214Units(out,2)!==a+b))return null;
+ return out;
+}
+function l214BankCarry(){
+ const raw=typeof S.l214BankCarry==="string"&&/^\d{1,160}$/.test(S.l214BankCarry)?BigInt(S.l214BankCarry):0n;return raw
+}
+function l214BankAccrue(amount){
+ const n=l214Units(amount,2),base=l214Units(S.bank,2);if(n===null||n<0n||base===null||base<0n)return false;
+ const due=l214BankCarry()+n;if(due===0n)return true;const target=base+due;let out=Number(l214Decimal(target,2)),got=l214Units(out,2);
+ if(got===null||!Number.isFinite(out)){S.l214BankCarry=due.toString();return true}
+ if(got>target){out-=Math.max(.01,Math.abs(out)*Number.EPSILON);got=l214Units(out,2)}
+ if(got!==null&&got>base&&got<=target){S.bank=out;S.l214BankCarry=(target-got).toString()}else S.l214BankCarry=due.toString();
+ return true
+}
+function l214MoneyFail(){toast("⚠️ Valor não representável com precisão neste saldo. Nenhum dinheiro movimentado. Use um valor compatível ou solicite revisão administrativa.");return false}
+function l214Move(a,ak,b,bk,n){
+ if(!Number.isFinite(n)||!(n>0)||Number(a[ak])<n)return false;
+ const x=l214MoneyNext(Number(a[ak]),-n),y=l214MoneyNext(Number(b[bk]),n);
+ if(x===null||y===null)return l214MoneyFail();a[ak]=x;b[bk]=y;return true
+}
+function l214Debit(a,k,n){if(!Number.isFinite(n)||n<0||Number(a[k])<n)return false;if(!n)return true;const x=l214MoneyNext(Number(a[k]),-n);if(x===null)return l214MoneyFail();a[k]=x;return true}
+function l214Credit(a,k,n){if(!Number.isFinite(n)||n<0)return false;if(!n)return true;const x=l214MoneyNext(Number(a[k]),n);if(x===null)return l214MoneyFail();a[k]=x;return true}
+function pay(c){if(!Number.isFinite(c)||c<0)return 0;if(S.money<c){toast("Faltam "+M(c-S.money)+".");return 0}return l214Debit(S,"money",c)?1:0}
 function hurt(n){S.hp-=n;if(S.hp<=0){S.hp=50;S.hosp=25;const x=Math.min(S.money,1500);S.money-=x;log("🏥 Hospitalizado. Conta: "+M(x))}}
 const tot=h=>{let t=0,a=0;h.forEach(r=>{t+=r===1?11:Math.min(r,10);if(r===1)a++});while(t>21&&a>0){t-=10;a--}return t};
 const bjNatural=h=>h.length===2&&tot(h)===21;
@@ -7194,16 +7228,16 @@ buy(id){const n=S.inv[id]||0;if(n>=100)return toast("Estoque cheio (100 unidades
 sell(id){const n=S.inv[id]||0;if(n<1)return toast("Sem estoque.");const price=Math.max(1,Math.round(S.pr[id]*(.82+Math.min(.10,S.lv*.002))));S.inv[id]=n-1;S.money+=price;S.heat=Math.min(100,S.heat+1.5);S.res+=1;log("🕶️ Vendeu "+g3(GOODS,id)[1]+" por "+M(price)+".")},
 sellAll(id){const n=S.inv[id]||0;if(n<1)return toast("Sem estoque para vender.");const unit=Math.max(1,Math.round(S.pr[id]*(.82+Math.min(.10,S.lv*.002)))),total=unit*n;S.inv[id]=0;S.money+=total;S.heat=Math.min(100,S.heat+Math.min(20,n*.5));S.res+=Math.min(20,n);log("🕶️ Venda em lote: "+n+" × "+g3(GOODS,id)[1]+" por "+M(total)+".");toast("Venda concluída: "+M(total))},
 gear(p){const[t,id]=p.split(":"),L=t=="w"?WEP:VEH,o=g3(L,id),own=t=="w"?S.w:S.v;if(!own.includes(id)){if(!pay(o[2]))return;own.push(id);log("Comprou "+o[1]+".")}if(t=="w")S.ew=id;else S.ev=id},
-async cdbApply(days){const terms={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},rate=terms[days];if(!rate)return;const raw=await uiPrompt("Quanto deseja aplicar no CDB?\nSaldo disponível na conta: "+M(S.bank),String(Math.min(10000,Math.floor(S.bank))));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>=100)||amount>S.bank)return toast("Informe pelo menos R$ 100 e não ultrapasse o saldo da conta.");S.bank-=amount;S.cdb.push({id:Date.now()+Math.random(),principal:amount,days,rate,createdDay:S.day,maturityDay:S.day+days});const estimate=Math.round(amount*Math.pow(1+rate,days));log("🏦 CDB contratado: "+M(amount)+" por "+days+" dias, taxa fixa de "+(rate*100).toFixed(2).replace(".",",")+"% ao dia. Retorno estimado: "+M(estimate)+".");toast("Aplicação CDB realizada.")},
-async cdbBreak(id){const i=S.cdb.findIndex(q=>String(q.id)===String(id));if(i<0)return;const q=S.cdb[i];if(!await uiConfirm("Resgatar antes do vencimento? Você recebe somente o principal, sem rendimento."))return;S.bank+=q.principal;S.cdb.splice(i,1);log("🏦 CDB resgatado antecipadamente: principal de "+M(q.principal)+" devolvido sem juros.")},
+async cdbApply(days){const terms={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},rate=terms[days];if(!rate)return;const raw=await uiPrompt("Quanto deseja aplicar no CDB?\nSaldo disponível na conta: "+M(S.bank),String(Math.min(10000,Math.floor(S.bank))));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>=100)||amount>S.bank)return toast("Informe pelo menos R$ 100 e não ultrapasse o saldo da conta.");if(!l214Debit(S,"bank",amount))return;S.cdb.push({id:Date.now()+Math.random(),principal:amount,days,rate,createdDay:S.day,maturityDay:S.day+days});const estimate=Math.round(amount*Math.pow(1+rate,days));log("🏦 CDB contratado: "+M(amount)+" por "+days+" dias, taxa fixa de "+(rate*100).toFixed(2).replace(".",",")+"% ao dia. Retorno estimado: "+M(estimate)+".");toast("Aplicação CDB realizada.")},
+async cdbBreak(id){const i=S.cdb.findIndex(q=>String(q.id)===String(id));if(i<0)return;const q=S.cdb[i];if(!await uiConfirm("Resgatar antes do vencimento? Você recebe somente o principal, sem rendimento."))return;if(!S.cdb.includes(q)||!l214Credit(S,"bank",Number(q.principal)))return;S.cdb.splice(S.cdb.indexOf(q),1);log("🏦 CDB resgatado antecipadamente: principal de "+M(q.principal)+" devolvido sem juros.")},
 async depCustom(){const raw=await uiPrompt("Quanto deseja depositar?\nDinheiro disponível: "+M(S.money),String(Math.floor(S.money)));if(raw===null)return;const amount=Number(raw)===0?Math.floor(S.money):Math.floor(Number(raw));if(!(amount>0&&amount<=S.money))return toast("Informe um valor válido dentro do dinheiro disponível ou 0 para tudo.");this.dep(amount)},
 async wdCustom(){const raw=await uiPrompt("Quanto deseja sacar?\nSaldo disponível: "+M(S.bank),String(Math.floor(S.bank)));if(raw===null)return;const amount=Number(raw)===0?Math.floor(S.bank):Math.floor(Number(raw));if(!(amount>0&&amount<=S.bank))return toast("Informe um valor válido dentro do saldo bancário ou 0 para tudo.");this.wd(amount)},
 async fiiApply(){const raw=await uiPrompt("Quanto deseja investir no Fundo Imobiliário?\nSaldo disponível: "+M(S.bank),String(Math.min(10000,Math.floor(S.bank))));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>=100)||amount>S.bank)return toast("A aplicação mínima é R$ 100 e não pode superar seu saldo bancário.");S.bank-=amount;S.fii.principal+=amount;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+". Rendimento de 0,6% por dia de jogo. Carência de 3 dias para resgatar.");toast("Aplicação imobiliária realizada.")},
-async fiiRedeem(){const principal=S.fii?.principal||0;if(principal<=0)return toast("Você não possui cotas para resgatar.");const raw=await uiPrompt("Quanto do capital deseja resgatar?\nCapital investido: "+M(principal)+"\nOs rendimentos já pagos não são descontados.",String(Math.floor(principal)));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>0&&amount<=principal))return toast("Informe um valor válido até o capital investido.");if(S.day<(Number(S.fii.lock)||0))return toast("Carência: o resgate libera no dia "+S.fii.lock+".");S.fii.principal-=amount;S.bank+=amount;log("🏢 Resgate do fundo imobiliário: "+M(amount)+" devolvidos à conta. Rendimentos anteriores preservados.");toast("Capital resgatado para sua conta.")},
+async fiiRedeem(){const principal=S.fii?.principal||0;if(principal<=0)return toast("Você não possui cotas para resgatar.");const raw=await uiPrompt("Quanto do capital deseja resgatar?\nCapital investido: "+M(principal)+"\nOs rendimentos já pagos não são descontados.",String(Math.floor(principal)));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>0&&amount<=principal))return toast("Informe um valor válido até o capital investido.");if(S.day<(Number(S.fii.lock)||0))return toast("Carência: o resgate libera no dia "+S.fii.lock+".");if(!l214Move(S.fii,"principal",S,"bank",amount))return;log("🏢 Resgate do fundo imobiliário: "+M(amount)+" devolvidos à conta. Rendimentos anteriores preservados.");toast("Capital resgatado para sua conta.")},
 
-dep(p){const a=p=="all"||Number(p)===0?Math.floor(S.money):+p;if(!(a>0&&a<=S.money))return toast("Valor indisponível.");S.money-=a;S.bank+=a;log("Depósito: "+M(a))},
+dep(p){const a=p=="all"||Number(p)===0?Math.floor(S.money):+p;if(!(a>0&&a<=S.money))return toast("Valor indisponível.");if(!l214Move(S,"money",S,"bank",a))return;l214BankAccrue(0);log("Depósito: "+M(a))},
 
-wd(p){const a=p=="all"||Number(p)===0?Math.floor(S.bank):+p;if(!(a>0&&a<=S.bank))return toast("Saldo bancário insuficiente.");S.bank-=a;S.money+=a;log("Saque: "+M(a))},
+wd(p){const a=p=="all"||Number(p)===0?Math.floor(S.bank):+p;if(!(a>0&&a<=S.bank))return toast("Saldo bancário insuficiente.");if(!l214Move(S,"bank",S,"money",a))return;l214BankAccrue(0);log("Saque: "+M(a))},
 loan(){if(S.loan+10000>S.lv*20000)return toast("Limite de crédito: "+M(S.lv*20000));S.loan+=10000;S.money+=10000;log("Empréstimo de R$ 10.000 (juros compostos de 0,8% ao dia).")},
 repay(){const a=Math.min(S.money,S.loan);if(a<=0)return;S.money-=a;S.loan-=a;log("Dívida paga: "+M(a))},
 sel(n){S.sel=n},
@@ -7250,8 +7284,18 @@ exp(){save();const a=document.createElement("a");a.href=URL.createObjectURL(new 
 async reset(){if(await uiConfirm("Apagar o progresso deste slot?")){localStorage.removeItem(K);S=def()}},
 slot(n){save();localStorage.crims3_slot=n;location.reload()}};
 function news(){const k=STK[ri(0,2)][0],u=Math.random()<.5;S.stk[k].tr+=u?.015:-.015;S.news=(u?"📈 ":"📉 ")+k+(u?" sobe após boa notícia.":" cai após escândalo.");log(S.news)}
-function settleCDB(){let matured=0;S.cdb=(S.cdb||[]).filter(q=>{if(q.maturityDay<=S.day){const total=Math.round(q.principal*Math.pow(1+q.rate,q.days));const gain=total-q.principal;S.bank+=total;matured++;log("🏦 CDB vencido: "+M(q.principal)+" + rendimento de "+M(gain)+". Total creditado: "+M(total)+".");return false}return true});if(matured)toast(matured+" aplicação(ões) CDB vencida(s) e creditada(s) no banco.")}
-function settleFII(){const f=S.fii||(S.fii={principal:0,earned:0,lastPaidDay:S.day});if(f.principal<=0||f.lastPaidDay>=S.day)return;const gain=Math.round(f.principal*FII_RATE);f.earned=(f.earned||0)+gain;f.lastPaidDay=S.day;S.bank+=gain;log("🏢 Fundo imobiliário: rendimento diário de 0,6% · "+M(gain)+" creditados na conta. Capital investido: "+M(f.principal)+".");toast("Fundo imobiliário rendeu "+M(gain)+" hoje.")}
+function settleCDB(){let matured=0;S.cdb=(S.cdb||[]).filter(q=>{if(q.maturityDay<=S.day){const total=Math.round(q.principal*Math.pow(1+q.rate,q.days));const gain=total-q.principal;if(!l214BankAccrue(total))return true;matured++;log("🏦 CDB vencido: "+M(q.principal)+" + rendimento de "+M(gain)+". Total creditado: "+M(total)+".");return false}return true});if(matured)toast(matured+" aplicação(ões) CDB vencida(s) e creditada(s) no banco.")}
+function settleFII(){
+ const f=S.fii||(S.fii={principal:0,earned:0,lastPaidDay:S.day});if(f.principal<=0||f.lastPaidDay>=S.day)return;
+ let gain=Math.round(f.principal*FII_RATE),war=0,pen=0,bonus=0;
+ try{if(l23War()){war=Math.round(gain*.35);gain-=war}}catch(e){}
+ try{if(l30PenOn("bank")){pen=Math.round(gain*.55);gain-=pen}}catch(e){}
+ try{const n=prkN("fii");if(n){bonus=Math.round(gain*.2*n);gain+=bonus}}catch(e){}
+ if(!l214BankAccrue(gain))return;
+ f.earned=(f.earned||0)+gain;f.lastPaidDay=S.day;
+ log("🏢 Fundo imobiliário: rendimento diário de 0,6% (base) · "+M(gain)+" · capital "+M(f.principal)+(war?" · guerra −"+M(war):"")+(pen?" · impeachment −"+M(pen):"")+(bonus?" · prestígio +"+M(bonus):"")+".");
+ toast("Fundo imobiliário rendeu "+M(gain)+" hoje.")
+}
 function settleIndustry(){let wages=0;for(const id of Object.keys(S.staff||{}))wages+=factoryStaff(id)*150;if(wages){const paid=Math.min(S.money,wages);S.money-=paid;log("👷 Folha industrial: −"+M(paid)+(paid<wages?" (pagamento parcial)":"")+".")}(S.contracts||[]).forEach(c=>{if(c.days<=0)return;const have=S.di[c.product]||0;if(have>=c.qty){S.di[c.product]-=c.qty;const paid=c.qty*c.price;S.money+=paid;log("📄 Contrato cumprido: "+c.qty+" × "+c.name+" · +"+M(paid)+".")}else log("📄 Contrato não atendido: faltaram "+(c.qty-have)+" unidades de "+c.name+".");c.days--});S.contracts=(S.contracts||[]).filter(c=>c.days>0)}
 /* Lote 211: imposto patrimonial antigo desativado, inclusive pela lei antiga. */
 function collectWealthTax(){return 0}
@@ -9605,7 +9649,7 @@ function carUpgSpent(c,u){let s=0;["engine","tires","brakes"].forEach(k=>{for(le
 function carRepairCost(name,cond){const c=CARS.find(x=>x[0]===name)||CARS[0];return Math.round((100-clamp(Number(cond)||0,0,100))*Math.max(900,carPrice(c)*.006))}
 try{const mg=S.raceMgmt;if(mg&&Array.isArray(mg.usedCars)&&mg.usedCars.some(o=>o.condition>70))refreshUsedCarMarket()}catch(e){}
 /* ---------- Fundo imobiliário: investir tudo, metade ou um valor (do dinheiro em mãos) ---------- */
-function fiiInvest(amount){amount=Math.floor(Number(amount));if(!(amount>=100))return toast("A aplicação mínima é R$ 100.");if(amount>S.money)return toast("Você não tem esse valor em mãos.");S.money-=amount;S.fii=S.fii||{principal:0,earned:0,lastPaidDay:S.day};S.fii.principal+=amount;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+" do dinheiro em mãos. Rendimento de 0,6% por dia. Carência de 3 dias para resgatar.");toast("Aplicado "+M(amount)+" no fundo.")}
+function fiiInvest(amount){amount=Math.floor(Number(amount));if(!(amount>=100))return toast("A aplicação mínima é R$ 100.");if(amount>S.money)return toast("Você não tem esse valor em mãos.");S.fii=S.fii||{principal:0,earned:0,lastPaidDay:S.day};if(!l214Move(S,"money",S.fii,"principal",amount))return;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+" do dinheiro em mãos. Rendimento de 0,6% por dia. Carência de 3 dias para resgatar.");toast("Aplicado "+M(amount)+" no fundo.")}
 Object.assign(A,{
  fiiAll(){fiiInvest(Math.floor(S.money))},
  fiiHalf(){fiiInvest(Math.floor(S.money/2))},
@@ -11969,7 +12013,7 @@ function l23AutoSell(){const L=L23(),AU=L.auto;let q=0,v=0;
   const res=(S.contracts||[]).filter(c=>c.product===id&&c.days>0).reduce((a,c)=>a+(Number(c.qty)||0),0),n=have-res;if(n<1)return;
   const m0=S.money,neg=S.l7&&S.l7.sk?S.l7.sk.neg:null;S.di[id]=n;try{A.dsellall(id)}catch(e){console.error(e)}S.di[id]=(Number(S.di[id])||0)+res;
   if(neg!=null&&S.l7&&S.l7.sk)S.l7.sk.neg=neg;if(S.log&&typeof S.log[0]==="string"&&S.log[0].startsWith("Vendeu "))S.log.shift();
-  const got=S.money-m0;if(got>0){S.money-=got;S.bank+=got;q+=n;v+=got}})}
+  const got=S.money-m0;if(got>0){S.money-=got;l214BankAccrue(got);q+=n;v+=got}})}
  if(q){AU.q+=q;AU.v+=v}return v}
 setInterval(()=>{try{if(typeof S!=="object"||!S||!S.l23)return;const AU=S.l23.auto;if(!AU||!(AU.bev||AU.food))return;l23AutoSell()}catch(e){console.error(e)}},15000);
 A.l23Auto=function(g){if(!L23_GRP[g])return;const AU=L23().auto;AU[g]=AU[g]?0:1;if(AU[g]){const v=l23AutoSell();toast("🤖 Venda automática de "+L23_GRP[g][1]+" LIGADA"+(v?" · +"+M(v)+" no banco":""))}else toast("Venda automática de "+L23_GRP[g][1]+" desligada.")};
@@ -12186,7 +12230,7 @@ function l23WarBattle(){const L=L23(),W=L.war;if(S.day<=W.start)return;const our
  W.rep={day:W.day,rows,tgt:W.tgt,spied:W.spy,head,best:best[0],worst:worst[0],avg:Math.round(avg)};W.log.unshift(`📻 Dia ${W.day}/${L23_WAR_DAYS}: ${head} (domínio ${Math.round(avg)}%)`);W.log=W.log.slice(0,14);
  W.es=+(W.es+rnd(.5,2)).toFixed(1);W.tgt=L23_FR[ri(0,3)][0];W.spy=0}
 function l23WarEnd(){const L=L23(),W=L.war,avg=l23Avg(),win=avg>50||(avg===50&&Math.random()<.5),en=L23_EN[W.en];W.on=0;let txt;
- if(win){S.money+=L23_WAR_WIN;const b=Math.round((W.bonds||0)*2);S.bank+=b;L.war.wins++;txt=`VITÓRIA contra ${en[0]}! Você recebeu ${M(L23_WAR_WIN)}${b?" e os títulos de guerra pagaram "+M(b)+" no banco":""}.`;try{polShock(rnd(.08,.12),"🕊️ Vitória na guerra: a Bolsa dispara.")}catch(e){}
+ if(win){S.money+=L23_WAR_WIN;const b=Math.round((W.bonds||0)*2);l214BankAccrue(b);L.war.wins++;txt=`VITÓRIA contra ${en[0]}! Você recebeu ${M(L23_WAR_WIN)}${b?" e os títulos de guerra pagaram "+M(b)+" no banco":""}.`;try{polShock(rnd(.08,.12),"🕊️ Vitória na guerra: a Bolsa dispara.")}catch(e){}
   if((W.eff||0)>=20){L.mil.med=(L.mil.med||0)+1;txt+=" 🎖️ Medalha de honra pela sua participação."}}
  else{const lossV=Math.min(L23_WAR_LOSS,Math.round(.1*Math.max(0,(S.money||0)+(S.bank||0))));let due=lossV;const a=Math.min(Math.max(0,S.money),due);S.money-=a;due-=a;const b=Math.min(Math.max(0,S.bank),due);S.bank-=b;L.war.losses++;txt=`DERROTA para ${en[0]}. Você perdeu ${M(lossV)}${lossV<L23_WAR_LOSS?" (10% do seu dinheiro)":""}${W.bonds?" e os títulos de guerra viraram pó":""}.`;try{polShock(-rnd(.03,.06),"🏳️ Derrota na guerra: mercado em pânico.")}catch(e){}}
  const line=`${win?"🏆":"🏳️"} Fim da guerra (dia ${S.day}): ${txt}`;log(line);W.hist.unshift(`${win?"🏆":"🏳️"} Dia ${W.start}–${S.day} · ${en[1]} ${en[0]} · domínio ${Math.round(avg)}% · ${win?"vitória":"derrota"}`);W.hist=W.hist.slice(0,8);W.log.unshift(line);W.bonds=0;
@@ -12215,7 +12259,7 @@ A.l23Op=function(k){if(!l23War())return;const W=l23Ops(),o=L23_OPS.find(x=>x[0]=
 A.l23Doc=function(d){if(!l23Ctrl())return toast("Só o Presidente ou um Major+ escolhe a doutrina.");if(!["atk","bal","def"].includes(d))return;L23().war.doc=d;toast("🧭 Doutrina: "+{atk:"Ofensiva",bal:"Equilibrada",def:"Defensiva"}[d])};
 A.l23Bond=function(v){if(!l23War())return;v=+v;if(!(v>0))return;if(L23().war.day>=L23_WAR_DAYS-1)return toast("Os títulos fecham na véspera do fim da guerra.");if(!pay(v))return;L23().war.bonds=(L23().war.bonds||0)+v;toast("📜 Títulos de guerra: "+M(L23().war.bonds)+" (pagam o dobro na vitória).")};
 /* efeitos da guerra na economia */
-{const _f=settleFII;settleFII=function(){const b0=S.bank;const r=_f.apply(this,arguments);try{if(l23War()){const g=S.bank-b0;if(g>0){const x=Math.round(g*.35);S.bank-=x;if(S.fii)S.fii.earned=Math.max(0,(S.fii.earned||0)-x);log("⚔️ Guerra: o fundo imobiliário rendeu 35% menos (−"+M(x)+").")}}}catch(e){}return r}}
+/* L214: FII ajustado antes do crédito único. */
 {const _bd=bvDaily;bvDaily=function(){const r=_bd.apply(this,arguments);try{if(l23War()){const B_=bvState();BV.forEach(c=>{const q=B_.m[c[0]];if(q)q.fair*=.975})}}catch(e){}return r}}
 function l23WrapGain(name,label){const o=A[name];if(typeof o!=="function")return;A[name]=function(){const m0=S.money;const fin=()=>{try{if(!l23War())return;const g=S.money-m0;if(g>0){const x=Math.round(g*.5);S.money+=x;log("⚔️ Guerra: "+label+" rendeu +50% (+"+M(x)+").")}}catch(e){}};const r=o.apply(this,arguments);if(r&&typeof r.then==="function")return r.then(v=>{fin();return v});fin();return r}}
 l23WrapGain("ggRaid","a invasão da gangue");l23WrapGain("ggHeist","o grande assalto da gangue");
@@ -12669,8 +12713,8 @@ A.l24Ali=function(){if(!l23War())return;if(!polIsMe())return toast("Só o Presid
 A.l24Peace=async function(){if(!l23War())return;if(!polIsMe())return toast("Só o Presidente negocia a paz.");const W=l24W(),avg=l23Avg(),en=L23_EN[W.en],kind=avg>=55?"win":avg>=45?"draw":"lose";
  const txt={win:`Acordo vantajoso: você recebe ${M(L23_WAR_WIN*.6)} (60% do prêmio) e conta como vitória.`,draw:"Armistício: ninguém ganha nem perde dinheiro. Os títulos de guerra são devolvidos.",lose:`Rendição: você paga ${M(Math.min(L23_WAR_LOSS*.5,Math.round(.05*Math.max(0,(S.money||0)+(S.bank||0)))))} (metade da derrota).`}[kind];
  if(!await uiConfirm(`Negociar a paz com ${en[0]}?\n\nDomínio atual: ${Math.round(avg)}%.\n${txt}`))return;if(!l23War())return;
- W.on=0;W.end=S.day;const L=L23();if(kind==="win"){S.money+=Math.round(L23_WAR_WIN*.6);S.bank+=Math.round((W.bonds||0)*1.5);L.war.wins++}
- else if(kind==="lose"){let due=Math.min(L23_WAR_LOSS*.5,Math.round(.05*Math.max(0,(S.money||0)+(S.bank||0))));const a=Math.min(Math.max(0,S.money),due);S.money-=a;due-=a;S.bank-=Math.min(Math.max(0,S.bank),due);L.war.losses++}else S.bank+=W.bonds||0;
+ W.on=0;W.end=S.day;const L=L23();if(kind==="win"){S.money+=Math.round(L23_WAR_WIN*.6);l214BankAccrue(Math.round((W.bonds||0)*1.5));L.war.wins++}
+ else if(kind==="lose"){let due=Math.min(L23_WAR_LOSS*.5,Math.round(.05*Math.max(0,(S.money||0)+(S.bank||0))));const a=Math.min(Math.max(0,S.money),due);S.money-=a;due-=a;S.bank-=Math.min(Math.max(0,S.bank),due);L.war.losses++}else l214BankAccrue(W.bonds||0);
  W.bonds=0;const nm=kind==="win"?"paz vitoriosa":kind==="draw"?"armistício":"rendição",line=`🕊️ Paz negociada no dia ${S.day} com ${en[0]}: ${nm}.`;log(line);W.log.unshift(line);W.hist.unshift(`🕊️ Dia ${W.start}–${S.day} · ${en[1]} ${en[0]} · domínio ${Math.round(avg)}% · ${nm}`);W.hist=W.hist.slice(0,8);
  W.rep=null;W.final={win:kind==="win",txt,avg:Math.round(avg)};l23FoodSync();l24WarAfter(kind==="win",true);l24Adj(kind==="lose"?-4:3,-8);try{polShock(rnd(.03,.06),"🕊️ Paz assinada: a Bolsa respira.")}catch(e){}};
 
@@ -13141,7 +13185,7 @@ function l30Impeach(admin){const L=L30(),D=L.dit,P=POL(),PM=L24().pm;D.on=0;D.la
 {const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{const L=L30(),R_=L.pen.rep;if(R_&&typeof R_==="object"){const p=l24Pop();if(S.day<R_.e){const cap=50*(S.day-R_.s)/20;p.rep=Math.min(p.rep,cap)}else{p.rep=Math.max(p.rep,50);delete L.pen.rep;log("👍 Sua reputação voltou ao normal depois do impeachment.")}}}catch(e){console.error("L30 rep",e)}return r}}
 /* banco: −55% nos rendimentos por 5 dias */
 {const _c=settleCDB;settleCDB=function(){let g=0;try{if(l30PenOn("bank"))(S.cdb||[]).forEach(q=>{if(q.maturityDay<=S.day)g+=Math.round(q.principal*Math.pow(1+q.rate,q.days))-q.principal})}catch(e){}const r=_c.apply(this,arguments);if(g>0){const x=Math.round(g*.55);S.bank-=x;log("⚖️ Impeachment: o CDB rendeu 55% menos (−"+M(x)+").")}return r}}
-{const _f=settleFII;settleFII=function(){const b0=S.bank;const r=_f.apply(this,arguments);try{const d=S.bank-b0;if(d>0&&l30PenOn("bank")){const x=Math.round(d*.55);S.bank-=x;log("⚖️ Impeachment: o fundo imobiliário rendeu 55% menos (−"+M(x)+").")}}catch(e){}return r}}
+/* L214: FII ajustado antes do crédito único. */
 /* fábricas −40% por 2 dias */
 {const _pm=polMul;polMul=function(k){let v=_pm.apply(this,arguments);try{if(k==="fab"&&l30PenOn("fab"))v*=.6}catch(e){}return v}}
 
@@ -13880,7 +13924,7 @@ function cgRegBody(){return `<div class="card cg-reg"><h2>📖 Como jogar</h2><u
 (function(old){VW.cards=function(){cgInit();const G=CGS();if(!G.g32){G.g32=1;["e1","e2","e3","e4"].forEach(id=>cgAdd(id,2));log("🃏 HeXeN: presente do Lote 32, 8 cartas novas de armadilha e emboscada (veja na coleção).")}return old()}})(VW.cards);
 
 /* ===== Lote 33 (2026-12-01): Imóveis + Imobiliária, Rivais compactos, Negócios, Boates, aula noturna, Política, FII 1%, Radar, prestígio, correções ===== */
-function l33Bank(c){c=Math.round(c);if(!(c>0))return true;if((S.bank||0)<c)return false;S.bank-=c;return true}
+function l33Bank(c){c=Math.round(c);if(!(c>0))return true;if((S.bank||0)<c)return false;return l214Debit(S,"bank",c)}
 const l33S=v=>l20Short(Math.round(v));
 
 /* =================== 1. IMÓVEIS =================== */
@@ -14201,8 +14245,8 @@ A.prkPick=function(k){const L=L8();if(!L.prkPend||!L.prkPend.includes(k))return;
 {const _r=imvRentOf;imvRentOf=function(p){return Math.round(_r.apply(this,arguments)*(1+.2*prkN("imv")))}}
 {const _m=bizMulOf;bizMulOf=function(k){return _m.apply(this,arguments)*(1+.2*prkN("biz"))}}
 {const _i=inc;inc=function(){let a=_i.apply(this,arguments);try{const n=prkN("club");if(n&&S.oc.length)a+=l24ClubInc()*.2*n}catch(e){}return a}}
-{const _f=settleFII;settleFII=function(){const b0=S.bank;const r=_f.apply(this,arguments);try{const n=prkN("fii"),g=S.bank-b0;if(n&&g>0){const x=Math.round(g*.2*n);S.bank+=x;if(S.fii)S.fii.earned=(S.fii.earned||0)+x}}catch(e){}return r}}
-{const _a=l23AutoSell;l23AutoSell=function(){const b0=S.bank,m0=S.money;const r=_a.apply(this,arguments);try{const n=prkN("fab"),g=S.bank-b0;if(n&&g>0)S.bank+=Math.round(g*.15*n)}catch(e){}return r}}
+/* L214: FII ajustado antes do crédito único. */
+{const _a=l23AutoSell;l23AutoSell=function(){const b0=S.bank,m0=S.money;const r=_a.apply(this,arguments);try{const n=prkN("fab"),g=S.bank-b0;if(n&&g>0)l214BankAccrue(Math.round(g*.15*n))}catch(e){}return r}}
 prkCard=function(){const L=L8();if(!L.prkPend){if(!(S.prk||[]).length)return "";const cnt={};S.prk.forEach(k=>cnt[k]=(cnt[k]||0)+1);
   return `<div class="card l8"><h2>🌟 Bônus de prestígio</h2><div class="l33-pk">${Object.entries(cnt).map(([k,n])=>{const x=PRK.find(y=>y[0]===k);return x?`<span>${x[1]} ${x[2]}${n>1?` <b>×${n}</b>`:""}</span>`:""}).join("")}</div><small class="rpg-hint">Prestígio ${S.pres}: +${S.pres*25}% em toda a renda. Bônus repetidos somam.</small></div>`}
  return `<div class="card l8 l8-alert"><h2>🌟 Escolha 1 bônus permanente</h2><p class="rpg-hint">Fica para sempre, mesmo nos próximos prestígios. Escolher o mesmo de novo soma.</p><div class="l7-grid3">${L.prkPend.map(k=>{const x=PRK.find(y=>y[0]===k);if(!x)return "";const n=prkN(k);return `<button class="y" data-a="prkPick" data-p="${k}"><b>${x[1]}</b><small>${x[2]}${n?` (já tem ×${n})`:""}</small></button>`}).join("")}</div></div>`};
@@ -14410,12 +14454,22 @@ function l36DitBlock(){const D=l36Dit();if((D.n||0)>=L36_DIT_MAX)return `Você j
 /* +100 mil de poder enquanto for Ditador */
 {const _gp=ggPower;ggPower=function(O){let p=_gp.apply(this,arguments);try{if(O&&O===S.org&&l30DitOn())p+=100000}catch(e){}return p}}
 /* Tesouro ligado ao banco do Ditador */
-function l36TreasOn(){const P=POL();const d=Object.getOwnPropertyDescriptor(P,"treas");if(d&&d.get)return;const v=Number(P.treas)||0;if(v>0){S.bank=(S.bank||0)+v;log("👑 Ditadura: o Tesouro ("+M(v)+") foi para a sua conta no banco.")}
- Object.defineProperty(P,"treas",{configurable:true,enumerable:true,get(){return S.bank||0},set(x){S.bank=Math.max(0,Number(x)||0)}})}
-function l36TreasOff(){try{const P=POL(),d=Object.getOwnPropertyDescriptor(P,"treas");if(d&&d.get){delete P.treas;P.treas=0}}catch(e){}}
+function l214SeparateTreasury(){
+ const P=POL(),d=Object.getOwnPropertyDescriptor(P,"treas"),D=L30().dit;
+ const legacy=!P.l214Separated;
+ // A serialized getter from the previous version is only a copy of the private bank.
+ if(d&&d.get){delete P.treas;P.treas=0}
+ if(legacy&&(D.on||L36().ditWas)&&Number(P.treas)===Number(S.bank))P.treas=0;
+ P.l214Separated=1;
+ // The online treasury is a mirror of the public server Treasury, never the bank.
+ try{const g=l43Sess()&&l47G();if(g&&Number.isFinite(Number(g.tesouro)))P.treas=Math.max(0,Number(g.tesouro))}catch(e){}
+ return P;
+}
+function l36TreasOn(){return l214SeparateTreasury()}
+function l36TreasOff(){return l214SeparateTreasury()}
 function l36DitSync(){try{const D=l36Dit();if(D.on)l36TreasOn();else{if(L36().ditWas){L36().ditWas=0;if(!L36().ditEnd)L36().ditEnd=Date.now()}l36TreasOff()}}catch(e){}}
 setInterval(l36DitSync,1500);setTimeout(l36DitSync,200);
-{const _c=l30DitCard;l30DitCard=function(){let h=_c.apply(this,arguments);try{const D=l36Dit();const extra=D.on?`<p class="rpg-hint">🏦 O Tesouro está ligado ao seu banco: o que o governo gasta sai da sua conta. ⚡ +100 mil de poder na gangue enquanto durar.</p>`:`<p class="rpg-hint">👑 Ditaduras: ${D.n||0}/${L36_DIT_MAX}.${l36DitBlock()?" "+l36DitBlock():""}</p>`;const e=h.lastIndexOf("</div>");if(e>0)h=h.slice(0,e)+extra+h.slice(e)}catch(e){}return h}}
+{const _c=l30DitCard;l30DitCard=function(){let h=_c.apply(this,arguments);try{const D=l36Dit();const extra=D.on?`<p class="rpg-hint">🏛️ Tesouro público separado da conta pessoal. Nenhuma transferência automática para o banco. ⚡ +100 mil de poder na gangue enquanto durar.</p>`:`<p class="rpg-hint">👑 Ditaduras: ${D.n||0}/${L36_DIT_MAX}.${l36DitBlock()?" "+l36DitBlock():""}</p>`;const e=h.lastIndexOf("</div>");if(e>0)h=h.slice(0,e)+extra+h.slice(e)}catch(e){}return h}}
 
 /* ---------- 4. Corações caem a cada 2 dias sem contato (Cidades e Moradores) ---------- */
 function l36Decay(){if(S.day%2)return;let n=0;
@@ -16101,7 +16155,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v212";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v214";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16109,6 +16163,7 @@ function l43Set(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage
 function l43Sess(){return l43Get(L43_SK)}
 function l43Meta(){return l43Get(L43_MK)||{}}
 function l43Err(j,st){const m=String(j&&(j.msg||j.error_description||j.message||j.error)||"");
+ if(/CD3_UPDATE_REQUIRED/i.test(m))return "Atualização obrigatória: recarregue a página do Crims Deluxe antes de salvar. Seu save na nuvem foi preservado.";
  if(/invalid login/i.test(m))return "E-mail ou senha errados.";
  if(/already registered|already exists/i.test(m))return "Esse e-mail já tem conta. Use Entrar.";
  if(/not confirmed/i.test(m))return "Confirme o e-mail primeiro (veja sua caixa de entrada e o spam).";
@@ -16139,7 +16194,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
+function l43Json(){try{S.l214ver=214;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(L43.busy)return false;L43.busy=1;
@@ -16465,7 +16520,7 @@ function l47Sync(){if(!l47On())return;try{const g=l47G(),P=POL();
  const nl={};(g.laws||[]).forEach(k=>{if(l47Law(k))nl[k]=1});P.laws=nl;
  POL_PROJ.forEach(p=>{if(l47ProjOn(g,p[0]))P.proj[p[0]]=Math.max(S.day+1,P.proj[p[0]]||0);else delete P.proj[p[0]]});
  let dit=false;try{dit=l30DitOn()}catch(e){}
- if(!dit){try{P.treas=Math.round(+g.tesouro||0)}catch(e){}}
+ try{l214SeparateTreasury();P.treas=Math.max(0,Number(g.tesouro)||0)}catch(e){}
  if(P.pres==="me"||P.pres==null)P.pres=0;
  P.me=false;P.cam={};P.next=S.day+POL_CYCLE;
  try{const L=L36();if(L.seat&&L.seat.on==null)L.seat=null;L.run={}}catch(e){}}catch(e){console.error("L47 sync",e)}}
@@ -16755,7 +16810,7 @@ try{HOME_GROUPS.forEach(G=>{G.cards=G.cards.filter(c=>c[0]!=="ppl"&&c[0]!=="viz"
 
 /* 2. ordens do administrador: todo jogo com conta confere e aplica uma vez */
 const L49_BAD=/(^|\.)(__proto__|prototype|constructor)(\.|$)/;
-function l49SetPath(o,path,op,v){if(!path||L49_BAD.test(path)||!/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+){0,5}$/.test(path))return false;const ks=path.split(".");let t=o;
+function l49SetPath(o,path,op,v){if(path==="l82.cc"){const G=o.l82||(o.l82={});if(op==="add")return l214CCAdj(G,v,true);const n=l214Units(v);if(n===null||n<0n)return false;l214CCSet(G,n);return true}if(!path||L49_BAD.test(path)||!/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+){0,5}$/.test(path))return false;const ks=path.split(".");let t=o;
  for(let i=0;i<ks.length-1;i++){if(t[ks[i]]==null||typeof t[ks[i]]!=="object")t[ks[i]]={};t=t[ks[i]]}const k=ks[ks.length-1];
  if(op==="add"){const n=Number(v);if(!Number.isFinite(n))return false;t[k]=(Number(t[k])||0)+n}else t[k]=v;return true}
 let L49_BUSY=0;
@@ -18807,20 +18862,34 @@ const L82_RT=[["sci","Ciência","🔬",10000,1],["fe","Ferro","⚙️",100,0.000
 const L82_LOTS=[1,10,100];
 /* itens VIP: só se compram com CCoin. Quando o Bruno disser que um item é VIP, ele entra aqui (id → preço em CCoin). */
 const L82_VIP={};
-function L82(){if(!S.l82||typeof S.l82!=="object")S.l82={};const G=S.l82;G.cc=+G.cc||0;if(!(G.cc>=0))G.cc=0;G.h=Array.isArray(G.h)?G.h.slice(0,12):[];if(!L82_RT.some(r=>r[0]===G.sel))G.sel="sci";G.tot=+G.tot||0;return G}
+function l214CCRead(G){
+ const mirror=Number(G.cc||0),raw=typeof G.ccu==="string"&&/^\d{1,160}$/.test(G.ccu)?BigInt(G.ccu):null;
+ if(raw!==null&&Number(l214Decimal(raw))===mirror)return raw;
+ const n=l214Units(Number.isFinite(mirror)&&mirror>=0?mirror:0);
+ return l214CCSet(G,n===null||n<0n?0n:n)
+}
+function l214CCSet(G,n){n=n<0n?0n:n;G.ccu=n.toString();G.cc=Number(l214Decimal(n));return n}
+function l214CCAdj(G,delta,clamp=false){const d=l214Units(delta),a=l214CCRead(G);if(d===null||a+d<0n&&!clamp)return false;l214CCSet(G,a+d);return true}
+function l214CCHas(G,amount){const n=l214Units(amount);return n!==null&&n>=0n&&l214CCRead(G)>=n}
+function l214CCText(G=L82()){const s=l214Decimal(l214CCRead(G)),[a,b]=s.split(".");return "₵ "+a.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(b.replace(/0+$/,"")?","+b.replace(/0+$/,""):"")}
+function L82(){if(!S.l82||typeof S.l82!=="object")S.l82={};const G=S.l82;l214CCRead(G);G.h=Array.isArray(G.h)?G.h.slice(0,12):[];if(!L82_RT.some(r=>r[0]===G.sel))G.sel="sci";G.tot=+G.tot||0;return G}
 function l82F(x){x=+x||0;if(x===0)return "0";const a=Math.abs(x);return x.toLocaleString("pt-BR",{minimumFractionDigits:a>=1?2:0,maximumFractionDigits:a>=1?4:8})}
 function l82C(x){return "₵ "+l82F(x)}
 function l82Has(k){try{if(k==="sci"){const P=L40().sp;return P&&P.on?Math.floor(+P.sci||0):0}return Math.floor(+L75().wh[k]||0)}catch(e){return 0}}
 function l82Take(k,n){if(k==="sci"){const P=L40().sp;P.sci=Math.max(0,(+P.sci||0)-n)}else{const W=L75().wh;W[k]=Math.max(0,(+W[k]||0)-n)}}
 function l82Rt(k){return L82_RT.find(r=>r[0]===k)}
 /* pagar em CCoin (para os itens VIP) */
-function l82Pay(cc,what){const G=L82();cc=+cc||0;if(G.cc+1e-12<cc){toast(`💱 Saldo insuficiente: precisa de ${l82C(cc)} (você tem ${l82C(G.cc)}).`);return false}G.cc=Math.max(0,G.cc-cc);G.h.unshift({t:S.day,k:"vip",q:0,cc:-cc,n:what||"Compra VIP"});G.h=G.h.slice(0,12);return true}
+function l82Pay(cc,what){
+ const G=L82(),n=l214Units(cc);
+ if(n===null||n<0n||!l214CCHas(G,cc)){toast("💱 Saldo CCoin insuficiente ou valor inválido.");return false}
+ l214CCSet(G,l214CCRead(G)-n);G.h.unshift({t:S.day,k:"vip",q:0,cc:-Number(cc),n:what||"Compra VIP"});G.h=G.h.slice(0,12);return true
+}
 function l82IsVip(id){return Object.prototype.hasOwnProperty.call(L82_VIP,id)}
 A.l82Sel=function(k){if(l82Rt(k))L82().sel=k};
 A.l82Cv=async function(p){const [k,ns]=String(p).split("|"),r=l82Rt(k);if(!r)return;const has=l82Has(k),max=Math.floor(has/r[3]);if(max<1)return toast(`Você precisa de pelo menos ${r[3].toLocaleString("pt-BR")} de ${r[1]} para trocar.`);
  const lots=ns==="max"?max:Math.min(max,Math.max(1,parseInt(ns)||1));const q=lots*r[3],cc=lots*r[4];
  if(!await uiConfirm(`💱 Câmbio\n\nEntregar ${q.toLocaleString("pt-BR")} de ${r[1]}\nReceber ${l82C(cc)}\n\nCotação: ${r[3].toLocaleString("pt-BR")} ${r[1]} = ${l82C(r[4])}`))return;
- if(l82Has(k)<q)return toast("Seu estoque mudou. Tente de novo.");l82Take(k,q);const G=L82();G.cc+=cc;G.tot+=cc;G.h.unshift({t:S.day,k,q,cc,n:r[1]});G.h=G.h.slice(0,12);G.last={k,q,cc,t:S.day};
+ if(l82Has(k)<q)return toast("Seu estoque mudou. Tente de novo.");l82Take(k,q);const G=L82();l214CCAdj(G,cc);G.tot+=cc;G.h.unshift({t:S.day,k,q,cc,n:r[1]});G.h=G.h.slice(0,12);G.last={k,q,cc,t:S.day};
  log(`💱 Câmbio: ${q.toLocaleString("pt-BR")} de ${r[1]} → ${l82C(cc)}.`);toast(`💱 +${l82C(cc)}`)};
 function l82Board(){return L82_RT.map(r=>`<span>${r[2]} ${r[1].toUpperCase()} <b>${r[3].toLocaleString("pt-BR")} = ${l82C(r[4])}</b></span>`).join("")}
 VW.cam=function(){const G=L82(),sel=l82Rt(G.sel),has=l82Has(sel[0]),max=Math.floor(has/sel[3]);let sp=false;try{sp=!!L40().sp.on}catch(e){}
@@ -18830,7 +18899,7 @@ VW.cam=function(){const G=L82(),sel=l82Rt(G.sel),has=l82Has(sel[0]),max=Math.flo
  const ext=G.h.length?G.h.map(x=>`<div class="l82-ex"><span>Dia ${x.t}</span><b>${x.k==="vip"?"🛍️ "+esc(x.n):(x.q||0).toLocaleString("pt-BR")+" "+esc(x.n)}</b><em class="${x.cc<0?"neg":""}">${x.cc<0?"−":"+"}${l82C(Math.abs(x.cc))}</em></div>`).join(""):`<p class="rpg-hint">Nenhuma operação ainda.</p>`;
  return `<div class="card l82-hd"><div class="l82-sign"><i>💱</i><div><small>CASA DE CÂMBIO · BANCO</small><b>CCoin Exchange</b></div><em>ABERTO</em></div>
   <div class="l82-tk"><div>${l82Board()}${l82Board()}</div></div>
-  <div class="l82-bal"><div><small>Seu saldo</small><b>${l82C(G.cc)}</b></div><div><small>Já trocado</small><b>${l82C(G.tot)}</b></div></div>
+  <div class="l82-bal"><div><small>Seu saldo</small><b>${l214CCText(G)}</b></div><div><small>Já trocado</small><b>${l82C(G.tot)}</b></div></div>
   <p class="rpg-hint">A CCoin compra os itens <b>VIP</b>: eles só podem ser pagos com CCoin.</p></div>
  <div class="l82-wrap pcfull"><div class="card l82-brd"><div class="l82-bh"><b>📟 Cotações do dia</b><small>cotação fixa</small></div><div class="l82-th"><span></span><span>Recurso</span><span>Lote</span><span>₵ por lote</span></div>${rows}</div>
  <div class="card l82-gui"><div class="l82-bh"><b>🪟 Guichê 1</b><small>boleta de troca</small></div>
@@ -18841,7 +18910,7 @@ try{L78_TABS.push(["bco","🏦","Banco","cam","💱","Câmbio"]);HOME_TITLES.cam
 {const _b=l78Bar;l78Bar=function(v){if(!["bco","bol","cam"].includes(v))return _b.apply(this,arguments);const t=[["bco","🏦","Banco"],["bol","📈","Bolsa de Valores"],["cam","💱","Câmbio"]];
  return `<div class="l78-tabs l82-tabs pcfull">${t.map(x=>B(`<span>${x[1]}</span>${x[2]}`,"homeGo",x[0],v===x[0]?"y":"s2")).join("")}</div>`}}
 {const _v=VW.cam;VW.cam=function(){return l78Bar("cam")+_v.apply(this,arguments)}}
-{const _v=VW.bco;if(_v)VW.bco=function(){let h=_v.apply(this,arguments);try{h=h.replace(/(<div class="l78-tabs[^"]*">[\s\S]*?<\/div>)/,`$1<button class="l82-chip" data-a="homeGo" data-p="cam">💱 Saldo CCoin <b>${l82C(L82().cc)}</b> · Câmbio ›</button>`)}catch(e){}return h}}
+{const _v=VW.bco;if(_v)VW.bco=function(){let h=_v.apply(this,arguments);try{h=h.replace(/(<div class="l78-tabs[^"]*">[\s\S]*?<\/div>)/,`$1<button class="l82-chip" data-a="homeGo" data-p="cam">💱 Saldo CCoin <b>${l214CCText()}</b> · Câmbio ›</button>`)}catch(e){}return h}}
 
 /* ---------- 2. HeXeN: comprar 1, 10 ou 100 pacotes ---------- */
 A.l82Pack=async function(p){const [k,ns]=String(p).split("|"),n=parseInt(ns)||1,pk=MA_PACKS.find(x=>x[0]===k);if(!pk||![1,10,100].includes(n))return;if(n===1)return A.maPack(k);
@@ -18944,18 +19013,27 @@ function l85R4(x){return Math.max(0.0001,Math.round((+x||0)*1e4)/1e4)}
 const L85_FERRARI=0.25,L85_WC=0.02;
 function l85ClubCC(p){return l85R4((+p||0)/1e8)}
 function l85UpgCC(car,kind,lv){const i=Math.max(0,CARS.findIndex(c=>c[0]===car)),f={engine:1.35,tires:1,brakes:1.1}[kind]||1;return l85R4(0.0005*(1+i*.5)*((+lv||0)+1)*f)}
-function l85Has(cc){return L82().cc+1e-12>=cc}
+function l85Has(cc){return l214CCHas(L82(),cc)}
 L82_VIP.ferrari=L85_FERRARI;L82_VIP.copa=L85_WC;L82_VIP.upg="por nível";L82_VIP.boate="por boate";
 /* paga em CCoin usando a ação original (que cobraria em reais): o valor em reais é devolvido e a CCoin é descontada */
-async function l85ViaCC(cc,what,brl,fn){if(!l85Has(cc)){toast(`💱 Item VIP: custa ${l82C(cc)} e você tem ${l82C(L82().cc)}. Troque minério ou ciência no Banco › Câmbio.`);return false}
- if(!await uiConfirm(`💎 Item VIP (só CCoin)\n\n${what}\nPreço: ${l82C(cc)}\nSeu saldo: ${l82C(L82().cc)}`))return false;
- const m0=S.money,c0=window.uiConfirm;S.money=m0+brl;window.uiConfirm=async()=>true;let r;try{r=await fn()}finally{window.uiConfirm=c0}
- const done=S.money<=m0+brl*.5;S.money=m0;if(done){l82Pay(cc,what);toast(`💎 ${what} · −${l82C(cc)}`)}return done}
+async function l214Vip(cc,what,fn){
+ const before=S,session=l43Sess();if(!l85Has(cc))return toast("💱 Saldo CCoin insuficiente.");
+ if(!await uiConfirm("💎 Pago com CCoin\n\n"+what+"\nPreço: "+l82C(cc)+"\nSeu saldo: "+l214CCText()))return false;
+ if(S!==before||l43Sess()?.uid!==session?.uid||!l85Has(cc))return false;
+ const oldPay=pay;let paid=false;
+ // All the original upgrade/car/club callbacks charge synchronously using pay.
+ pay=function(cost){if(paid||!Number.isFinite(cost)||cost<0)return 0;paid=l82Pay(cc,what);return paid?1:0};
+ let result;try{result=fn()}finally{pay=oldPay}
+ // restore immediately, before any await/timer can run unrelated actions.
+ await result;
+ if(paid){toast("💎 "+what+" · −"+l82C(cc));save()}return paid
+}
+async function l85ViaCC(cc,what,brl,fn){return l214Vip(cc,what,fn)}
 /* upgrades de carro: só CCoin */
 A.garageUpgrade=async function(kind){const g=S.raceGarage,n=g.active;if(!["engine","tires","brakes"].includes(kind))return;g.upgrades=g.upgrades||{};const u=g.upgrades[n]||(g.upgrades[n]={engine:0,tires:0,brakes:0}),lv=clamp(Number(u[kind])||0,0,5);
  if(lv>=5)return toast("Esta melhoria já está no nível máximo.");const cc=l85UpgCC(n,kind,lv),nm={engine:"Motor",tires:"Pneus",brakes:"Freios"}[kind];
- if(!l85Has(cc))return toast(`💱 Upgrade de carro é VIP: ${l82C(cc)} (você tem ${l82C(L82().cc)}).`);
- if(!await uiConfirm(`💎 Upgrade VIP\n\n${nm} do ${n}: nível ${lv} → ${lv+1}\nPreço: ${l82C(cc)}\nSeu saldo: ${l82C(L82().cc)}`))return;
+ if(!l85Has(cc))return toast(`💱 Upgrade de carro é VIP: ${l82C(cc)} (você tem ${l214CCText()}).`);
+ if(!await uiConfirm(`💎 Upgrade VIP\n\n${nm} do ${n}: nível ${lv} → ${lv+1}\nPreço: ${l82C(cc)}\nSeu saldo: ${l214CCText()}`))return;
  if(!l82Pay(cc,`${nm} ${lv+1} · ${n}`))return;u[kind]=lv+1;log(`🔧 ${nm} do ${n} no nível ${lv+1} por ${l82C(cc)}.`);toast(`🔧 ${nm} nível ${lv+1}!`);try{if(S.race&&!S.race.res)newRace()}catch(e){}};
 /* Ferrari: só CCoin (nova ou usada) */
 {const _b=A.garageBuy;A.garageBuy=function(name){if(name!=="Ferrari")return _b.apply(this,arguments);if(S.raceGarage.owned.includes(name))return toast("Você já possui este carro.");
@@ -18966,8 +19044,8 @@ A.garageUpgrade=async function(kind){const g=S.raceGarage,n=g.active;if(!["engin
 {const _b=A.ncbuy;A.ncbuy=function(i){const c=S.nc&&S.nc[+i];if(!c||c.p<L26_LUX)return _b.apply(this,arguments);return l85ViaCC(l85ClubCC(c.p),"Boate de luxo "+c.n,c.p,()=>_b.call(A,i))}}
 /* Copa do Mundo: inscrição só com CCoin */
 A.wcRegister=async function(){const W=S.football.worldCup;if(!S.clubTeam)return toast("Crie seu time antes de se inscrever.");if(!W||W.status!=="signup"||S.day>=W.startDay)return toast("As inscrições não estão abertas.");if(W.registered)return toast("Seu time já está inscrito.");
- if(!l85Has(L85_WC))return toast(`💱 A Copa do Mundo é VIP: inscrição de ${l82C(L85_WC)} (você tem ${l82C(L82().cc)}).`);
- if(!await uiConfirm(`💎 Copa do Mundo (VIP)\n\nInscrever ${S.clubTeam.name}\nPreço: ${l82C(L85_WC)}\nSeu saldo: ${l82C(L82().cc)}`))return;if(!l82Pay(L85_WC,"Copa do Mundo"))return;
+ if(!l85Has(L85_WC))return toast(`💱 A Copa do Mundo é VIP: inscrição de ${l82C(L85_WC)} (você tem ${l214CCText()}).`);
+ if(!await uiConfirm(`💎 Copa do Mundo (VIP)\n\nInscrever ${S.clubTeam.name}\nPreço: ${l82C(L85_WC)}\nSeu saldo: ${l214CCText()}`))return;if(!l82Pay(L85_WC,"Copa do Mundo"))return;
  W.registered=true;W.entryPaid=0;W.entryCC=L85_WC;log(`🌍 ${S.clubTeam.name} inscrito na Copa do Mundo por ${l82C(L85_WC)}.`);toast("🌍 Inscrito na Copa do Mundo!")};
 /* rótulos dos botões (depois de cada desenho da tela) */
 function l85Vip(b,txt,cc){if(b.dataset.l85==="1"&&b.dataset.cc===String(cc))return;b.dataset.l85="1";b.dataset.cc=String(cc);b.classList.add("l85-vip");b.innerHTML=`${txt} · <b>${l82C(cc)}</b> <i>VIP</i>`;b.disabled=!l85Has(cc)}
@@ -20356,14 +20434,14 @@ A.l95Q=async function(p){if(p==="x"){const v=await uiPrompt(`Quantas cotas? (1 a
  const n=+p;if(L95_QS.includes(n))L95B.q=n};
 A.l95Trade=async function(lado){if(L95B.busy)return;const k=L95B.sel,a=l95BA(k),n=L95B.q;if(!a)return toast("A Bolsa ainda está carregando.");
  if(!l43Sess())return toast("Entre na sua conta da nuvem (Sistema) para negociar na Bolsa.");const G=L82();
- if(lado==="c"){const qt=l95Buy(a,n);if(!qt)return toast("Pouca liquidez nesse ativo: negocie menos cotas.");const mx=qt.tot*(1+L95_SLIP);if(G.cc+1e-12<mx)return toast(`💱 CCoin insuficiente: precisa de até ${l82C(mx)} (você tem ${l82C(G.cc)}).`);
+ if(lado==="c"){const qt=l95Buy(a,n);if(!qt)return toast("Pouca liquidez nesse ativo: negocie menos cotas.");const mx=qt.tot*(1+L95_SLIP);if(!l214CCHas(G,mx))return toast(`💱 CCoin insuficiente: precisa de até ${l82C(mx)} (você tem ${l214CCText(G)}).`);
   L95B.busy=1;try{R(1)}catch(e){}try{const tk=await l43Tok();if(!tk)throw new Error("login");const res=await l43Fetch("/rest/v1/rpc/bolsa_comprar",{m:"POST",tok:tk.at,b:{p_k:k,p_qtd:n,p_max:+mx.toPrecision(12)}});
-   const tot=Math.max(0,+(res&&res.total)||0);G.cc=Math.max(0,G.cc-tot);G.h.unshift({t:S.day,k:"bol",q:n,cc:-tot,n:"cotas de "+a.nome+" (Bolsa)"});G.h=G.h.slice(0,12);
+   const tot=Math.max(0,+(res&&res.total)||0);l214CCAdj(G,-tot,true);G.h.unshift({t:S.day,k:"bol",q:n,cc:-tot,n:"cotas de "+a.nome+" (Bolsa)"});G.h=G.h.slice(0,12);
    toast(`📈 Comprou ${n.toLocaleString("pt-BR")} cota${n>1?"s":""} de ${a.nome} por ${l82C(tot)}`);try{log(`📈 Bolsa: comprou ${n} cotas de ${a.nome} por ${l82C(tot)}.`)}catch(e){}}
   catch(e){toast("⚠️ "+l95Why(e))}finally{L95B.busy=0}}
  else{const own=(L95B.pos[k]||{}).qtd||0;if(own<n)return toast(`Você tem ${own.toLocaleString("pt-BR")} cota${own===1?"":"s"} de ${a.nome}.`);const qt=l95Sell(a,n);if(!qt)return;const mn=qt.tot*(1-L95_SLIP);
   L95B.busy=1;try{R(1)}catch(e){}try{const tk=await l43Tok();if(!tk)throw new Error("login");const res=await l43Fetch("/rest/v1/rpc/bolsa_vender",{m:"POST",tok:tk.at,b:{p_k:k,p_qtd:n,p_min:+mn.toPrecision(12)}});
-   const tot=Math.max(0,+(res&&res.total)||0);G.cc+=tot;G.h.unshift({t:S.day,k:"bol",q:n,cc:tot,n:"cotas de "+a.nome+" (Bolsa)"});G.h=G.h.slice(0,12);
+   const tot=Math.max(0,+(res&&res.total)||0);l214CCAdj(G,tot);G.h.unshift({t:S.day,k:"bol",q:n,cc:tot,n:"cotas de "+a.nome+" (Bolsa)"});G.h=G.h.slice(0,12);
    toast(`📉 Vendeu ${n.toLocaleString("pt-BR")} cota${n>1?"s":""} de ${a.nome} por ${l82C(tot)}`);try{log(`📉 Bolsa: vendeu ${n} cotas de ${a.nome} por ${l82C(tot)}.`)}catch(e){}}
   catch(e){toast("⚠️ "+l95Why(e))}finally{L95B.busy=0}}
  await l95BLoad(true)};
@@ -20392,7 +20470,7 @@ VW.bol=function(){const G=L82(),a=l95BA(L95B.sel),sess=!!l43Sess();
  const port=L95B.a.reduce((s,x)=>{const p=L95B.pos[x.k];return s+(p&&p.qtd>0?p.qtd*l95P(x):0)},0),cost=L95B.a.reduce((s,x)=>{const p=L95B.pos[x.k];return s+(p&&p.qtd>0?p.custo:0)},0),pl=port-cost;
  const hd=`<div class="card l95-bh"><div class="l95-bs"><i>📈</i><div><small>BOLSA DE MINÉRIOS · ONLINE</small><b>Crims Exchange</b></div><em class="${L95B.err?"off":""}">${L95B.err?"OFFLINE":"AO VIVO"}</em></div>
   <div class="l95-tk"><div>${(L95B.a.concat(L95B.a)).map(x=>{const c=l95Chg(x);return `<span>${x.ic} ${esc(x.nome).toUpperCase()} <b>${l82C(l95P(x))}</b> <em class="${c>=0?"up":"dn"}">${c>=0?"▲":"▼"} ${l95Pc(c)}</em></span>`}).join("")}</div></div>
-  <div class="l95-kp"><div><small>Seu saldo</small><b>${l82C(G.cc)}</b></div><div><small>Carteira</small><b>${l82C(port)}</b></div><div><small>Lucro / prejuízo</small><b class="${pl>=0?"up":"dn"}">${pl>=0?"+":"−"}${l82C(Math.abs(pl))}</b></div></div>
+  <div class="l95-kp"><div><small>Seu saldo</small><b>${l214CCText(G)}</b></div><div><small>Carteira</small><b>${l82C(port)}</b></div><div><small>Lucro / prejuízo</small><b class="${pl>=0?"up":"dn"}">${pl>=0?"+":"−"}${l82C(Math.abs(pl))}</b></div></div>
   ${L95B.err?`<p class="l95-err">⚠️ ${esc(L95B.err)} ${B("Tentar de novo","l95Ref","","s2")}</p>`:""}</div>`;
  if(!L95B.a.length)return hd+`<div class="card"><p class="rpg-hint">${L95B.err?"A Bolsa está fora do ar agora.":"Carregando as cotações da Bolsa…"}</p>${B("🔄 Atualizar","l95Ref","","y")}</div>`;
  const list=`<div class="card l95-ls"><div class="l95-lh"><b>📟 Ativos</b><small>preço por cota · variação desde a abertura</small></div>${L95B.a.map(x=>{const c=l95Chg(x),p=L95B.pos[x.k];return `<button class="l95-row${x.k===L95B.sel?" on":""}" data-a="l95Sel" data-p="${x.k}"><span class="l95-ic">${x.ic}</span><span class="l95-nm"><b>${esc(x.nome)}</b><small>${p&&p.qtd>0?"você tem "+p.qtd.toLocaleString("pt-BR"):x.n?(+x.n).toLocaleString("pt-BR")+" negócios":"sem negócios"}</small></span>${l95Spark(x)}<span class="l95-px"><b>${l82F(l95P(x))}</b><em class="${c>=0?"up":"dn"}">${l95Pc(c)}</em></span></button>`}).join("")}</div>`;
@@ -20512,7 +20590,7 @@ l85UpgCC=function(car,kind,lv){const n=CARS.length,i=Math.max(0,CARS.findIndex(c
 /* imóveis acima de R$ 10 mi → ₵ 10 a 100 */
 function l97ImvCC(v){return Math.round(10+Math.max(0,Math.min(1,(v-L97_IMV_MIN)/20e6))*90)}
 /* chama a compra antiga sem cobrar a CCoin de novo (a ação do Lote 85 também passa por l85ViaCC) */
-async function l97Pass(fn){const o=l85ViaCC;l85ViaCC=async function(cc,w,brl,f){await f();return true};try{return await fn()}finally{l85ViaCC=o}}
+function l97Pass(fn){const o=l85ViaCC;l85ViaCC=function(cc,w,brl,f){return f()};try{return fn()}finally{l85ViaCC=o}}
 L82_VIP.ferrari=L97_FERRARI;L82_VIP.imovel="₵ 10 a 100";L82_VIP.casa="₵ 50 / 100 / 250";L82_VIP.estadio="₵ 10 a 50";
 /* Ferrari */
 {const _b=A.garageBuy;A.garageBuy=function(name){if(name!=="Ferrari")return _b.apply(this,arguments);if(S.raceGarage.owned.includes(name))return toast("Você já possui este carro.");
@@ -20715,7 +20793,7 @@ CRIAR BANCO
 /* ---------- 2. CCoin no topo ---------- */
 function l99Ab(x){x=+x||0;const a=Math.abs(x),f=(v,d)=>v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:d});
  if(a>=1e9)return f(x/1e9,1)+" bi";if(a>=1e6)return f(x/1e6,1)+" mi";if(a>=1e4)return f(x/1e3,1)+" mil";if(a>=100)return f(Math.floor(x),0);if(a>=10)return f(Math.floor(x*10)/10,1);if(a>=.01)return f(Math.floor(x*100)/100,2);return a>0?"0,01":"0"}
-function l99CcHtml(){let c=0;try{c=L82().cc}catch(e){}return `<em class="l99-cc" title="CCoin: ${l82C(c)}">₵ ${l99Ab(c)}</em>`}
+function l99CcHtml(){let c=0;try{c=L82().cc}catch(e){}return `<em class="l99-cc" title="CCoin: ${l214CCText()}">₵ ${l99Ab(c)}</em>`}
 {const _h=homeTopHtml;homeTopHtml=function(){let h=_h.apply(this,arguments);try{h=h.replace(/(<div class="hd"><b>[\s\S]*?<\/b>)(<span[^>]*>[\s\S]*?<\/span>)(<\/div>)/,(m,a,b,c)=>a+`<span class="l99-w">${l99CcHtml()}${b}</span>`+c)}catch(e){}return h}}
 {const _R=R;R=function(){const r=_R.apply(this,arguments);try{document.querySelectorAll('.hd').forEach(hd=>{if(hd.querySelector('.l99-cc'))return;const s=hd.querySelector(':scope > span');if(!s)return;const w=document.createElement('span');w.className='l99-w';s.replaceWith(w);w.innerHTML=l99CcHtml();w.appendChild(s)});
  const c=l99Ab(L82().cc);document.querySelectorAll('.l99-cc').forEach(e=>{const t="₵ "+c;if(e.textContent!==t)e.textContent=t})}catch(e){}return r}}
@@ -21017,12 +21095,7 @@ try{L81_LOG.unshift(["Lote 102","11/12/2026","Adicionar Ciência corrigido",`ADM
    ============================================================================ */
 
 /* ---------- helper: pagar uma ação em CCoin (o dinheiro em R$ fica intacto) ---------- */
-async function l103Cc(cc,what,fn){if(!l85Has(cc)){toast(`💱 Item VIP: custa ${l82C(cc)} e você tem ${l82C(L82().cc)}. Troque minério ou ciência no Banco › Câmbio.`);return false}
- if(!await uiConfirm(`💎 Pago com CCoin\n\n${what}\nPreço: ${l82C(cc)}\nSeu saldo: ${l82C(L82().cc)}`))return false;
- const BIG=1e15,m0=S.money,b0=S.bank,c0=window.uiConfirm;S.money=m0+BIG;window.uiConfirm=async()=>true;let ok=false;
- try{await fn()}finally{window.uiConfirm=c0;ok=S.money<m0+BIG-.5;S.money=m0;S.bank=b0}
- if(ok){l82Pay(cc,what);toast(`💎 ${what} · −${l82C(cc)}`)}return ok}
-
+async function l103Cc(cc,what,fn){return l214Vip(cc,what,fn)}
 /* =================== 1. BOLSA DE VALORES =================== */
 /* a) Bolsa fechada pelo Presidente vale também para a Bolsa de Minérios
    b) negócio com impacto grande no preço pede confirmação
@@ -21033,12 +21106,12 @@ async function l103Cc(cc,what,fn){if(!l85Has(cc)){toast(`💱 Item VIP: custa ${
  const qt=lado==="c"?l95Buy(a,n):l95Sell(a,n);
  if(qt&&l43Sess()){const p=l95P(a),avg=qt.tot/n,imp=Math.abs(avg/p-1);
   if(imp>=.03&&!await uiConfirm(`${lado==="c"?"📈 Comprar":"📉 Vender"} ${n.toLocaleString("pt-BR")} cotas de ${a.nome}\n\n${lado==="c"?"Você paga":"Você recebe"} cerca de ${l82C(qt.tot)}\nPreço médio ${l82C(avg)} (cotação ${l82C(p)})\nImpacto no preço: ${l95Pc(lado==="c"?imp:-imp)}\n\nNegócios grandes mexem muito no preço. Continuar?`))return}
- const G=L82(),c0=G.cc,q0=(L95B.pos[k]||{}).qtd||0;
+ const G=L82(),c0=l214CCRead(G),q0=(L95B.pos[k]||{}).qtd||0;
  const r=await _t.apply(this,arguments);
  try{const q1=(L95B.pos[k]||{}).qtd||0;
-  if(qt&&G.cc===c0){if(lado==="c"&&q1>=q0+n){G.cc=Math.max(0,G.cc-qt.tot);G.h.unshift({t:S.day,k:"bol",q:n,cc:-qt.tot,n:"cotas de "+a.nome+" (acerto)"});log("📈 Bolsa: a conexão caiu, mas a compra entrou. Saldo acertado.")}
-   else if(lado==="v"&&q1<=q0-n){G.cc+=qt.tot;G.h.unshift({t:S.day,k:"bol",q:n,cc:qt.tot,n:"cotas de "+a.nome+" (acerto)"});log("📉 Bolsa: a conexão caiu, mas a venda entrou. Saldo acertado.")}}
-  if(G.cc!==c0){try{save()}catch(e){}try{l43Up(true)}catch(e){}}}catch(e){}
+  if(qt&&L82()===G&&l214CCRead(G)===c0){if(lado==="c"&&q1>=q0+n){l214CCAdj(G,-qt.tot,true);G.h.unshift({t:S.day,k:"bol",q:n,cc:-qt.tot,n:"cotas de "+a.nome+" (acerto)"});log("📈 Bolsa: a conexão caiu, mas a compra entrou. Saldo acertado.")}
+   else if(lado==="v"&&q1<=q0-n){l214CCAdj(G,qt.tot);G.h.unshift({t:S.day,k:"bol",q:n,cc:qt.tot,n:"cotas de "+a.nome+" (acerto)"});log("📉 Bolsa: a conexão caiu, mas a venda entrou. Saldo acertado.")}}
+  if(l214CCRead(G)!==c0){try{save()}catch(e){}try{l43Up(true)}catch(e){}}}catch(e){}
  return r}}
 {const _v=VW.bol;VW.bol=function(){let h=_v.apply(this,arguments);try{if(polMktClosed())h=h.replace(/(<div class="card)/,`<div class="card l103-fech">⛔ A Bolsa está fechada pelo Presidente: compras e vendas suspensas.</div>$1`)}catch(e){}return h}}
 
@@ -21057,7 +21130,7 @@ function l103Lot(){const L=S.lot;if(!Array.isArray(L.t))L.t=[];if(!Array.isArray
 draw=function(){};/* o sorteio de 5 em 5 minutos acabou */
 function l103LotDraw(){const L=S.lot;if(!L.cc)L.cc=l103LotPz();const n=ri(1,2000);let cc=0,brl=0;
  L.t.forEach(x=>{if(+x===n)cc+=L.cc;else if(Math.abs(x-n)<=10)brl+=10000});
- if(brl)S.money+=brl;if(cc){const G=L82();G.cc+=cc;G.tot+=cc;G.h.unshift({t:S.day,k:"lot",q:1,cc,n:"Prêmio da Loteria"});G.h=G.h.slice(0,12)}
+ if(brl)S.money+=brl;if(cc){const G=L82();l214CCAdj(G,cc);G.tot+=cc;G.h.unshift({t:S.day,k:"lot",q:1,cc,n:"Prêmio da Loteria"});G.h=G.h.slice(0,12)}
  const txt=`🎟️ Sorteio da Loteria (dia ${S.day}): número ${n}. `+(cc?`Você ganhou ${l103Cc0(cc)}!`:brl?`Quase! Você ganhou ${M(brl)}.`:L.t.length?"Sem prêmio desta vez.":"Você não tinha bilhete.");
  log(txt);if(L.t.length){try{l19Pop(cc?"🎉":"🎟️",cc?"GANHOU A LOTERIA!":"Sorteio da Loteria",txt,cc?"win":brl?"win":"lose")}catch(e){}}
  L.h.unshift(`Dia ${S.day} · nº ${n}`+(cc?" · "+l103Cc0(cc):brl?" · "+M(brl):""));L.h=L.h.slice(0,6);L.t=[];L.nd=S.day+L103_LOT_DIAS;L.cc=l103LotPz()}
@@ -21285,22 +21358,13 @@ function l104DivEnd(h,i){let d=0;const re=/<div\b|<\/div>/g;re.lastIndex=i;let m
 try{ADMIN_ACTIONS.add("l104Cc")}catch(e){}
 function l104CcNow(){try{return +L82().cc||0}catch(e){return 0}}
 A.l104Cc=async function(){
- const raw=await uiPrompt(`Quanto CCoin adicionar? (atual: ${l82C(l104CcNow())})\nUse número negativo para remover.`,"100");if(raw==null)return;
- let n=NaN;try{n=typeof l93Num==="function"?l93Num(raw):Number(String(raw).replace(/\./g,"").replace(",","."))}catch(e){n=Number(raw)}
- if(!Number.isFinite(n)||n===0)return toast("Valor inválido.");if(Math.abs(n)>1e12)return toast("Valor grande demais (máximo 1 trilhão).");
- n=Math.round(n*100)/100;if(n<0)n=-Math.min(-n,l104CcNow());if(!n)return toast("Você não tem CCoin para remover.");
- const before=l104CcNow(),s=l43Sess();let srv=false;
- if(s&&s.uid&&typeof l49Send==="function"){
-  try{const r0=+S.l53a||0;await l49Send(s.uid,"add","l82.cc",n,"CCoin "+(n>0?"+":"−")+Math.abs(n));
-   for(let i=0;i<20&&(+S.l53a||0)===r0;i++){await new Promise(r=>setTimeout(r,250));if(!L53_BUSY){L53_T=0;await l49Cmds()}}
-   srv=(+S.l53a||0)>r0}catch(e){srv=false}
-  if(srv&&Math.abs(l104CcNow()-(before+n))>.001&&Math.abs(l104CcNow()-before)<.001){const G=L82();G.cc=Math.max(0,before+n)}}
- if(!srv){const G=L82();G.cc=Math.max(0,(+G.cc||0)+n)}
- {const G=L82();if(!(G.cc>=0))G.cc=0}
- try{log(`🛠️ Administração: CCoin ${n>0?"+":"−"}${l82C(Math.abs(n))} (agora ${l82C(l104CcNow())})${srv?" · gravado no servidor":""}.`)}catch(e){}
- try{save()}catch(e){}
- if(s){try{L43.paused=0;await l43Up(true)}catch(e){}}
- toast(`🪙 CCoin: ${l82C(before)} → ${l82C(l104CcNow())}${srv?" (salvo na nuvem)":""}`);try{R(1)}catch(e){}};
+ const before=S,session=l43Sess(),raw=await uiPrompt("Quanto CCoin adicionar ou remover? Saldo: "+l214CCText(),"100");if(raw==null||S!==before||(l43Sess()?.uid)!==(session?.uid))return;
+ const n=typeof l93Num==="function"?l93Num(raw):Number(raw);
+ if(!Number.isFinite(n)||n===0||Math.abs(n)>1e12)return toast("Valor inválido (máximo 1 trilhão).");
+ if(n<0&&!l214CCHas(L82(),-n))return toast("Saldo insuficiente.");
+ if(session){await l49Send(session.uid,"add","l82.cc",n,"CCoin "+n);return}
+ if(!l214CCAdj(L82(),n))return toast("Saldo insuficiente.");save();toast("CCoin local: "+l214CCText())
+};
 {const _v=VW.sys;VW.sys=function(){let h=_v.apply(this,arguments);try{if(h.indexOf('data-a="l104Cc"')<0)h=h.replace(/(<button[^>]*data-a="l97Sci"[^>]*>[^<]*<\/button>)/,`$1${B(`🪙 Adicionar/remover CCoin (atual: ${l82C(l104CcNow())})`,"l104Cc","","s2 l104-ccb")}`)}catch(e){}return h}}
 
 /* =================== 5. LOJA: armas e coletes VIP (só CCoin) =================== */
@@ -21311,7 +21375,7 @@ l103ArmCard=function(){return `<div class="card l103-arm"><h2>🔫 Arsenal</h2><
 l103ColCard=function(){const c=l103Col();return `<div class="card l103-col"><h2>🛡️ Proteção</h2><p class="rpg-hint">Coletes aumentam o seu poder e o poder da sua gangue. Só um colete vale por vez. Os 3 mais fortes são VIP: só com CCoin.${c?` Usando: <b>${c[1]}</b>.`:""}</p><div class="l103-sg">${L103_COL.map(x=>{const own=S.v.includes(x[0]),on=S.ev===x[0],cc=L104_VIP[x[0]];return `<div class="l103-it${on?" on":""}${cc?" l104-vip":""}"><span>${L103_CIC[x[0]]||"🦺"}</span><b>${x[1]}${on?" ✓":""}</b><small>Poder <em>+${x[3]}</em> · gangue <em>+${Math.round(x[4]*100)}%</em></small>${cc?l104VipBtn(x[0],cc,on,own,x[1],"v"):B(own?(on?"Vestido":"Vestir"):M(x[2]),"gear","v:"+x[0],own?"g":"y",on||(!own&&S.money<x[2]))}</div>`}).join("")}</div></div>`};
 A.l104Gear=async function(p){const [t,id]=String(p).split(":"),cc=L104_VIP[id];if(!cc)return A.gear(p);const L=t==="w"?WEP:VEH,o=L.find(x=>x[0]===id),own=t==="w"?S.w:S.v;if(!o)return;
  if(!own.includes(id)){if(!l85Has(cc))return toast(`Precisa de ${l82C(cc)} (você tem ${l82C(l104CcNow())}).`);if(!(await uiConfirm(`Comprar ${o[1]} por ${l82C(cc)}? Itens VIP não são devolvidos em CCoin.`)))return;
-  const G=L82();if(G.cc<cc)return;G.cc=Math.round((G.cc-cc)*100)/100;own.push(id);log(`💎 Comprou ${o[1]} (VIP) por ${l82C(cc)}.`);toast(`💎 ${o[1]} é seu!`)}
+  const G=L82();if(!l214CCAdj(G,-cc))return;own.push(id);log(`💎 Comprou ${o[1]} (VIP) por ${l82C(cc)}.`);toast(`💎 ${o[1]} é seu!`)}
  if(t==="w")S.ew=id;else S.ev=id;try{save()}catch(e){}try{R(1)}catch(e){}};
 {const _g=A.gear;A.gear=function(p){try{const [t,id]=String(p).split(":"),own=t==="w"?S.w:S.v;if(L104_VIP[id]&&!own.includes(id))return A.l104Gear(p)}catch(e){}return _g.apply(this,arguments)}}
 
@@ -21547,7 +21611,7 @@ l90Receber=async function(){if(!l90Uid()||Date.now()-L90.rt<30000)return;L90.rt=
  try{const r=await l90Rpc("cg_receber_cc",{});if(!Array.isArray(r)||!r.length)return;const z=l86Z();let cc=0,brl=0;
   r.forEach(x=>{if(z&&Date.parse(x.criada_at)<=z)return;const v=+x.preco||0,c=MA_ID[x.carta],who=l90Clean(x.comprador_nick,16)||"um jogador";
    if(x.moeda==="cc"){cc+=v;log(`🏪 Sua loja vendeu ${c?c[1]:"uma carta"} para ${who}: +${l107C(v)}.`)}else{brl+=v;log(`🏪 Sua loja vendeu ${c?c[1]:"uma carta"} para ${who}: +${M(v)}.`)}});
-  if(cc>0){const G=L82();G.cc=Math.round(((+G.cc||0)+cc)*100)/100}if(brl>0)S.money+=brl;
+  if(cc>0){const G=L82();l214CCAdj(G,cc)}if(brl>0)S.money+=brl;
   if(cc>0||brl>0){toast(`🏪 Vendas da sua loja: ${cc>0?"+"+l107C(cc):""}${cc>0&&brl>0?" e ":""}${brl>0?"+"+M(brl):""}`);try{save()}catch(e){}if(V==="cards")R(1)}}catch(e){}};
 A.l90Pick=function(id){const X=l90S();X.sel=X.sel===id?"":id;if(X.sel&&!(+X.prc>0))X.prc=1};
 A.l90Pr=function(k){const X=l90S();if(!X.sel)return;X.prc=Math.max(.01,+k||1)};
@@ -21559,7 +21623,7 @@ A.l90Comprar=async function(aid){const a=L90.anu.find(x=>String(x.id)===String(a
  if(a.moeda!=="cc")return toast("Anúncio antigo: não está mais à venda.");
  if(!l90Uid())return toast("Entre na sua conta da nuvem (Sistema) para comprar.");if(a.vendedor===l90Uid())return toast("Essa carta é da sua loja.");const p=+a.preco;const W=L82();if((+W.cc||0)<p)return toast(`Faltam ${l107C(p-(+W.cc||0))} (você tem ${l107C(W.cc)}).`);
  if(!await uiConfirm(`Comprar ${c[1]} (${MA_RAR[c[10]][0]}) da loja "${l90Clean(a.loja,28)}" por ${l107C(p)}?`))return;
- try{await l90Rpc("cg_comprar",{p_id:+aid});W.cc=Math.max(0,Math.round(((+W.cc||0)-p)*100)/100);const G=MAS();G.col[a.carta]=(G.col[a.carta]||0)+1;log(`🃏 Você comprou ${c[1]} na loja "${l90Clean(a.loja,28)}" por ${l107C(p)}.`);toast(`🃏 ${c[1]} entrou na sua coleção.`);try{save()}catch(e){}}catch(e){toast("⚠️ "+l90Err(e))}await l90Load(true)};
+ try{await l90Rpc("cg_comprar",{p_id:+aid});l214CCAdj(W,-p,true);const G=MAS();G.col[a.carta]=(G.col[a.carta]||0)+1;log(`🃏 Você comprou ${c[1]} na loja "${l90Clean(a.loja,28)}" por ${l107C(p)}.`);toast(`🃏 ${c[1]} entrou na sua coleção.`);try{save()}catch(e){}}catch(e){toast("⚠️ "+l90Err(e))}await l90Load(true)};
 l90VitView=function(){const X=l90S(),f=X.f,o=X.o,cc=+L82().cc||0;
  const street=L90.lojas.length?`<div class="l90-street">${L90.lojas.map(lj=>{const cs=L90.anu.filter(a=>a.vendedor===lj.user_id).map(a=>a.carta);return `<div role="button" tabindex="0" class="l90-shop${X.lj===lj.user_id?" on":""}" data-a="l90Lj" data-p="${lj.user_id}">${l90Facade(lj,cs)}<small>${cs.length} à venda · ${lj.vendas|0} vendas</small></div>`}).join("")}</div>`:`<p class="rpg-hint">Nenhuma loja aberta ainda. Seja o primeiro: abra a sua em 🏪 Minha loja.</p>`;
  const fl=[["all","Todas"],["c","Comuns"],["u","Incomuns"],["r","Raras"],["l","Lendárias"],["aut","✒️ Autorais"]];
@@ -23430,13 +23494,13 @@ A.l122Ins=async function(){const G=l122G(),t=L122.next;if(!l71Uid())return toast
  if(!await uiConfirm(`Entrar na Copa ao vivo do Cassino?\n\nJogo: ${jg[1]}, um contra um, ao vivo contra jogadores reais.\nInscrição: ${l82C(fee)}. Começa ${l71Hora(t.starts_at)} (Brasília).\nCampeão leva 70% das inscrições em CCoin + ${l20Short(t.bonus||L122_BON)}. Vice leva 30% em CCoin.`))return;
  if(fee&&!l82Pay(fee,"Copa ao vivo do Cassino"))return;
  try{await l71Rpc("cv_inscrever");if(fee)G.paid[t.id]=fee;toast("✅ Inscrição feita na Copa ao vivo do Cassino!");log("🌐 Copa ao vivo do Cassino: inscrição feita ("+l82C(fee)+").");save()}
- catch(e){if(fee)L82().cc+=fee;toast("⚠️ "+l71Err(e))}await l122Load(true)};
-A.l122Sair=async function(){const G=l122G(),t=L122.next;if(!t)return;if(!await uiConfirm("Sair da copa? A inscrição em CCoin volta para você."))return;try{await l71Rpc("cv_sair");const f=G.paid[t.id]||0;if(f){L82().cc+=f;delete G.paid[t.id]}toast("Você saiu da copa.");save()}catch(e){toast("⚠️ "+l71Err(e))}await l122Load(true)};
+ catch(e){if(fee)l214CCAdj(L82(),fee);toast("⚠️ "+l71Err(e))}await l122Load(true)};
+A.l122Sair=async function(){const G=l122G(),t=L122.next;if(!t)return;if(!await uiConfirm("Sair da copa? A inscrição em CCoin volta para você."))return;try{await l71Rpc("cv_sair");const f=G.paid[t.id]||0;if(f){l214CCAdj(L82(),f);delete G.paid[t.id]}toast("Você saiu da copa.");save()}catch(e){toast("⚠️ "+l71Err(e))}await l122Load(true)};
 A.l122Go=async function(){if(!adminOn())return toast("🔒 Só o administrador.");if(!await uiConfirm("Começar a copa agora com os inscritos atuais?"))return;try{await l71Rpc("cv_comecar");toast("🏁 A copa começou!")}catch(e){toast("⚠️ "+l71Err(e))}await l122Load(true)};
 try{ADMIN_ACTIONS.add("l122Go")}catch(e){}
 A.l122Ref=function(){l122Load(true)};
 A.l122Prem=function(id){const G=l122G(),t=L122.hist.find(x=>String(x.id)===String(id)),u=l71Uid();if(!t||!u||G.got[t.id])return;const w=t.campeao===u?1:t.vice===u?2:0;if(!w)return;
- const cc=Math.round(l122Pool(t)*(w===1?.7:.3)*1e4)/1e4,mo=w===1?(t.bonus||L122_BON):0;L82().cc+=cc;if(mo)S.money+=mo;G.got[t.id]={cc,mo};
+ const cc=Math.round(l122Pool(t)*(w===1?.7:.3)*1e4)/1e4,mo=w===1?(t.bonus||L122_BON):0;l214CCAdj(L82(),cc);if(mo)S.money+=mo;G.got[t.id]={cc,mo};
  toast(`${w===1?"🏆":"🥈"} Prêmio da Copa ao vivo: ${l82C(cc)}${mo?" + "+M(mo):""}`);log(`${w===1?"🏆 Campeão":"🥈 Vice"} da Copa ao vivo do Cassino: ${l82C(cc)}${mo?" + "+M(mo):""}.`);save()};
 function l122Mine(){const u=l71Uid();return u?L122.ms.find(m=>(m.p1===u||m.p2===u)&&m.status!=="fim"&&m.p2):null}
 function l122View(){const u=l71Uid(),G=l122G(),n=L122.next,cur=L122.cur;l122Load();let on="";
@@ -24328,7 +24392,7 @@ function cqoSeatUid(C,k){const p=C.pl[k];return p&&p.uid||null}
 async function cqoSend(C,force){if(CQO.sending)return false;CQO.sending=1;const nver=CQO.ver+1;try{await l71Rpc("cq_jogar",{p_mesa:CQO.mid,p_est:C,p_nver:nver,p_turno:C.turn,p_fim:C.win!=null,p_venc:C.win!=null?C.win:null});CQO.C=C;CQO.ver=nver;
   if(CQO.m){CQO.m.turno=C.turn;CQO.m.turno_at=new Date().toISOString();if(C.win!=null)CQO.m.status="fim"}cqoFin();return true}catch(e){toast("⚠️ "+(e.message||e));CQO.ver=-1;return false}finally{CQO.sending=0;cqoRender()}}
 function cqoFin(){const m=CQO.m,C=CQO.C;if(!m||!C||C.win==null||CQO.me<0)return;const L=L129();if(L.got[m.id])return;L.got[m.id]=1;
- if(C.win===CQO.me){const pot=C.pl.filter(p=>!p.ai).length*CQO_FEE;L82().cc+=pot;S.money+=CQO_BONUS;toast(`🏆 Você venceu a mesa ${m.id}: +₵${pot} e ${M(CQO_BONUS)}!`);try{log(`🗺️ Conquista online: venceu a mesa ${m.id} (+₵${pot} e ${M(CQO_BONUS)}).`)}catch(e){}}try{save()}catch(e){}}
+ if(C.win===CQO.me){const pot=C.pl.filter(p=>!p.ai).length*CQO_FEE;l214CCAdj(L82(),pot);S.money+=CQO_BONUS;toast(`🏆 Você venceu a mesa ${m.id}: +₵${pot} e ${M(CQO_BONUS)}!`);try{log(`🗺️ Conquista online: venceu a mesa ${m.id} (+₵${pot} e ${M(CQO_BONUS)}).`)}catch(e){}}try{save()}catch(e){}}
 function cqoRender(){const b=l118Body();if(!b||L118.g!=="cqo")return;const m=CQO.m,u=l71Uid();
  if(!m){b.innerHTML=`<div class="cqo-wait"><p>${CQO.err?"⚠️ "+esc(CQO.err):"Carregando a mesa…"}</p></div>`;return}
  if(m.status==="insc"||!CQO.C){const host=CQO.lug[0]&&CQO.lug[0].user_id===u,n=CQO.lug.length;
@@ -24341,7 +24405,7 @@ function cqoRender(){const b=l118Body();if(!b||L118.g!=="cqo")return;const m=CQO
  cwScreen(b,C,me,{my,extra:` <small class="cqo-clk">⏱ ${left}s</small>`,end,msg:my?null:(me<0?"Você está assistindo.":null)})}
 L118_G.cqo={ic:"🗺️",nm:"Conquista online",sub:"CAMPEONATO ONLINE",render:()=>cqoRender(),close(){clearInterval(CQO.poll);CQO.poll=null;CQO.mid=null},
  async click(k,p){if(k==="cwz"){CW.z=p;return cqoRender()}
-  if(k==="cqosai"){const id=CQO.mid;try{await l71Rpc("cq_sair",{p_mesa:id});const L=L129();if(L.paid[id]&&CQO.m&&CQO.m.status==="insc"){delete L.paid[id];L82().cc+=CQO_FEE;save()}}catch(e){toast("⚠️ "+(e.message||e))}l118CloseNow();cqoList();return}
+  if(k==="cqosai"){const id=CQO.mid;try{await l71Rpc("cq_sair",{p_mesa:id});const L=L129();if(L.paid[id]&&CQO.m&&CQO.m.status==="insc"){delete L.paid[id];l214CCAdj(L82(),CQO_FEE);save()}}catch(e){toast("⚠️ "+(e.message||e))}l118CloseNow();cqoList();return}
   if(k==="cqogo"){const lg=CQO.lug;if(lg.length<2)return;const pl=lg.map(x=>({nm:x.nick||"Jogador",ic:"🧑",ai:0,uid:x.user_id}));if(pl.length===3)pl.push({nm:CW_NPC[3][0],ic:CW_NPC[3][1],ai:1});
    const C=cwNew(pl,{goal:CQO_G[pl.length]||CQO_GOAL,maxr:CQO_MAXR});try{await l71Rpc("cq_comecar",{p_mesa:CQO.mid,p_est:C,p_turno:C.turn});CQO.C=C;CQO.ver=1;CQO.m.status="live";CQO.m.turno_at=new Date().toISOString();cqoRender()}catch(e){toast("⚠️ "+(e.message||e))}return}
   const C0=CQO.C;if(!C0||CQO.sending||CQO.me<0)return;const C=JSON.parse(JSON.stringify(C0)),r=cwHuman(C,CQO.me,k,p);if(!r)return;
@@ -28871,9 +28935,9 @@ try{L139_FUN.tem="RPG";L139_FUN.bes="RPG"}catch(e){}
    carro mais lento, CCoin acima do nível 20, Capítulo 12 da História destravado, Hero Combat (personalizar, mais adversários), Zeca cansa ===== */
 
 /* ---------- 1. Prestígio: o saldo de CCoin continua ---------- */
-{const _p=A.pres;A.pres=async function(){let keep=null;const p0=S.pres|0;try{const G=L82();keep={cc:G.cc,h:G.h.slice(),tot:G.tot}}catch(e){}
+{const _p=A.pres;A.pres=async function(){let keep=null;const p0=S.pres|0;try{const G=L82();keep={cc:G.cc,ccu:G.ccu,h:G.h.slice(),tot:G.tot}}catch(e){}
  const r=await _p.apply(this,arguments);
- try{if(keep&&(S.pres|0)>p0){const G=L82();G.cc=keep.cc;G.h=keep.h;G.tot=keep.tot;try{log("💱 Prestígio: seu saldo de "+l82C(keep.cc)+" CCoin foi mantido.")}catch(e){}
+ try{if(keep&&(S.pres|0)>p0){const G=L82();G.cc=keep.cc;G.ccu=keep.ccu;l214CCRead(G);G.h=keep.h;G.tot=keep.tot;try{log("💱 Prestígio: seu saldo de "+l82C(keep.cc)+" CCoin foi mantido.")}catch(e){}
    try{if(typeof l43Sess==="function"&&l43Sess()&&typeof l43Up==="function")await l43Up(true)}catch(e){}try{save()}catch(e){}}}catch(e){console.error("L161 pres",e)}
  return r}}
 
@@ -28960,7 +29024,7 @@ function l161Draft(){return HC.l161d}
 HC_ACT.l161vis=function(){const h=hcH();if(!h)return;HC.l161d=Object.assign(JSON.parse(JSON.stringify(h.look||{})),{n:h.n});if(!HC.l161d.awk)HC.l161d.awk="";hcGo("l161vis")};
 HC_VIEW.l161vis=()=>{const d=l161Draft();if(!d)return "";const L=Object.assign({},d);delete L.n;if(!L.awk)delete L.awk;
  const sw=(key,arr)=>`<div class="l161-hsw">${arr.map(c=>`<button class="l161-hc${(d[key]||"")===c?" on":""}" data-h="l161set" data-p="${key}|${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>`;
- const cc=(()=>{try{return l82C(L82().cc)}catch(e){return "?"}})();
+ const cc=(()=>{try{return l214CCText()}catch(e){return "?"}})();
  return `<div class="hc-pan l161-vis"><div class="l161-prev"><img class="hc-front" src="${hcFrontImg(L)}" alt="Prévia do herói"><img class="hc-port big" src="${hcPortrait(L)}" alt="Prévia de lado"></div>
  <p class="hc-hint">Mude tudo o que quiser e veja a prévia. Só paga ao salvar: <b>₵ 10</b> (seu saldo: ${cc}).</p>
  <label class="l161-lb">✏️ Nome<input id="l161-nome" maxlength="16" value="${esc(d.n||"")}"></label>
@@ -29565,7 +29629,7 @@ HC_VIEW.arena=()=>{const s=hcS(),h=hcH(),foes=hcArenaFoes(s.city),mp=hcPow(h.lv,
 /* =================== 2. HERO COMBAT · PERSONALIZAR (herói à esquerda, opções à direita) =================== */
 HC_VIEW.l161vis=()=>{const d=l161Draft();if(!d)return "";const L=Object.assign({},d);delete L.n;if(!L.awk)delete L.awk;
  const sw=(key,arr)=>`<div class="l163-sw">${arr.map(c=>`<button class="l163-c${(d[key]||"")===c?" on":""}" data-h="l161set" data-p="${key}|${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>`;
- const cc=(()=>{try{return l82C(L82().cc)}catch(e){return "?"}})();
+ const cc=(()=>{try{return l214CCText()}catch(e){return "?"}})();
  let fr="",po="";try{fr=hcFrontImg(L)}catch(e){}try{po=hcPortrait(L)}catch(e){}
  const sec=(ic,t,body)=>`<section class="l163-sec"><h4>${ic} ${t}</h4>${body}</section>`;
  const sub=(t,body)=>`<div class="l163-sub"><small>${t}</small>${body}</div>`;
@@ -29612,7 +29676,7 @@ A.l163Bulk=async function(arg){const [t,p,nS]=String(arg).split("~");const n=nS=
  finally{toast=t0}
  let upc=0,cc=0;
  if(pl.kc&&l163Lv(t,p)>=L103_LV&&up===pl.k){const l=l163Lv(t,p);let tot=0;for(let g=0;g<pl.kc;g++)tot+=l103UpCC(l+g);
-  if(await uiConfirm(`💎 Pago com CCoin\n\nSubir ${pl.kc} nível(is): ${l} → ${l+pl.kc}\nPreço total: ${l82C(tot)}\nSeu saldo: ${l82C(L82().cc)}`)){
+  if(await uiConfirm(`💎 Pago com CCoin\n\nSubir ${pl.kc} nível(is): ${l} → ${l+pl.kc}\nPreço total: ${l82C(tot)}\nSeu saldo: ${l214CCText()}`)){
    const c0=window.uiConfirm;window.uiConfirm=async()=>true;toast=function(){};
    try{for(let g=0;g<pl.kc;g++){const lv=l163Lv(t,p),c=l103UpCC(lv);if(!l85Has(c))break;const ok=await l163Do(t,p);if(l163Lv(t,p)<=lv)break;upc++;cc+=c}}finally{window.uiConfirm=c0;toast=t0}}}
  const tot=up+upc;if(!tot)return;
@@ -30075,7 +30139,7 @@ if(typeof l30RR==="function"){const _r=l30RR;l30RR=function(){const R=_r.apply(t
 /* --- 2. negócios sem crescimento exponencial --- */
 if(typeof bizBase==="function"){bizBase=function(b){const l=S.biz[b[0]]||0;if(!l)return 0;const L=Math.min(l,20);return b[3]*BIZ_BASE*L*Math.pow(1.12,L)*(1+.03*Math.max(0,l-20))}}
 /* --- 3. Imposto sobre Grandes Fortunas --- */
-function l168Base(){let v=Math.max(0,S.money||0)+Math.max(0,S.bank||0);try{v+=Math.max(0,(S.fii&&S.fii.principal)||0)}catch(e){}try{(S.cdb||[]).forEach(q=>v+=Math.max(0,q.principal||0))}catch(e){}return v}
+function l168Base(){let v=Math.max(0,S.money||0)+Math.max(0,S.bank||0)+Number(l214BankCarry())/100;try{v+=Math.max(0,(S.fii&&S.fii.principal)||0)}catch(e){}try{(S.cdb||[]).forEach(q=>v+=Math.max(0,q.principal||0))}catch(e){}return v}
 function l168Tax(w){w=w==null?l168Base():w;let t=0,lo=0;for(const [hi,r] of L168_TAX){if(w>lo)t+=(Math.min(w,hi)-lo)*r;lo=hi;if(w<=hi)break}return Math.round(t)}
 /* Lote 211: a cobrança só pode usar saldo disponível; nunca resgata aplicações. */
 function l168Pay(due){
@@ -35940,6 +36004,7 @@ try{L81_LOG.unshift(["Lote 211","22/12/2026","Economia: proteção do saldo ao d
 /* ===== LOTE 212 · recibos permanentes de prestígio ===== */
 function l212KeepPrestige(before,after){
  for(const k of ["l53a","l51r","l86z","l59u","l168c"])if(Object.prototype.hasOwnProperty.call(before,k))after[k]=before[k];
+ if(before.l82&&typeof before.l82==="object")after.l82=JSON.parse(JSON.stringify(before.l82));
  const old=before.l48;
  if(old&&Array.isArray(old.ap))after.l48={ap:[...new Set(old.ap)],news:[],unseen:0};
  const arc=before.l39&&before.l39.ma&&before.l39.ma.l71;
@@ -35957,5 +36022,11 @@ try{L81_LOG.unshift(["Lote 212","22/12/2026","Prestígio: fim dos pagamentos rep
 {const _b=l141Build;l141Build=function(){const was=L141.built;_b.apply(this,arguments);if(was)return;try{const r=l141Rng(213),sk=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],sh=["#5d6d7e","#7b241c","#1f618d","#117a65","#b9770e","#6c3483","#2e4053","#a04000","#1e8449","#922b21"];
  for(let k=0;k<60;k++){const hz=r()<.5,l=Math.floor(r()*((hz?L141_NY:L141_NX)+1));L141.npcs.push({hz,l,side:r()<.5?14:L141_RW-14,p:r()*(hz?L141_WX:L141_WY),dir:r()<.5?-1:1,v:30+r()*30,t:r()*9,sk:sk[k%5],sh:sh[k%10],hr:["#222","#5a3a1a","#c9a15a","#111","#8a6a3a"][k%5]})}}catch(e){console.error("L213 peds",e)}}}
 try{L81_LOG.unshift(["Lote 213","23/12/2026","Mapa 2D com mais gente e Lista de Cartas","O mapa 2D tem 60 pessoas a mais andando nas calçadas (de 140 para 200), todas com livre-arbítrio e conselhos. No HeXeN, o link agora se chama Lista de Cartas. Na lista, quem não tem permissão vê só a aba Cartas, sem editar nem excluir, e as cartas da aba Criação aparecem do tamanho de carta, em grade."])}catch(e){}
+</script>
+<script>
+/* Lote 214 · economia */
+try{l214SeparateTreasury();L82()}catch(e){console.warn("L214 início",e)}
+try{const old=VW.bank;if(old)VW.bank=function(){let h=old.apply(this,arguments);const c=l214BankCarry();if(c>0n)h+=`<div class="card"><h3>Créditos bancários pendentes de precisão</h3><p>R$ ${l214Decimal(c,2).replace(".",",")} reservados; o saldo será atualizado quando puder representar o valor sem arredondamento indevido.</p></div>`;return h}}catch(e){}
+try{L81_LOG.unshift(["Lote 214","23/12/2026","Economia: Tesouro separado, CCoin preciso e auditoria","Fim do vínculo entre Tesouro público e banco privado. CCoin usa 12 casas decimais exatas nos créditos e pagamentos; a carteira/banco legado rejeita operações de débito e transferência que perderiam centavos. Níveis de negócio pagos com CCoin deixam de inflar o patrimônio em reais. A nuvem registra a movimentação financeira e exige cliente atualizado. Nenhum saldo antigo foi removido."])}catch(e){}
 </script>
 </body></html>
