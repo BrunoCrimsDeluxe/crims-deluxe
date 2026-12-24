@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v214</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v215</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6927,7 +6927,16 @@ function fix(o){
 function fromOld(v){const x=Object.assign(def(),v||{});x.money=Number(v.money)||0;x.bank=Number(v.bank)||0;x.xp=Number(v.xp)||0;x.lv=Number(v.level||v.lv)||1;x.day=Number(v.day)||1;x.res=Number(v.respect||v.res)||0;return fix(x)}
 const CD3_SLOT=(()=>{try{return localStorage.crims3_slot||1}catch(e){return 1}})();
 function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof o==="object"&&("money" in o))return fix(o);return null}
+/* Lote 215: versões antigas do jogo (até a v167) pagam a renda pela fórmula antiga e criavam trilhões ao abrir o save.
+   Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
+const L215_OK="crims3_l215_"+CD3_SLOT;
+function l215Old(o){return !!(o&&o.l215s&&Number(o.l214ver)>=215&&o.l215s!==o.last)}/* a v214 grava l214ver=214 ao enviar para a nuvem e continua valendo */
+function l215Mark(o){o.l215s=o.last;o.l214ver=215;return o}
+function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
+ try{const r=cd3Parse(localStorage.getItem(L215_OK));if(!r||l215Old(r))return null;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
+  const L=window.CD3_LOAD;L.ok=false;L.msg="Uma versão antiga do jogo mexeu neste save. O jogo voltou para a última cópia da versão atual (dia "+r.day+"). Feche as abas e cópias antigas do jogo.";return r}catch(e){return null}}
 function load(){const L=window.CD3_LOAD={ok:true,msg:""};let raw=null;try{raw=localStorage[K]}catch(e){}
+ if(raw){const r=l215Load(raw);if(r)return r}
  if(raw){try{const r=cd3Parse(raw);if(r)return r}catch(e){console.error("[CD3] load:",e)}
   try{localStorage.setItem("crims3_bad_"+CD3_SLOT,raw)}catch(e){}
   const tries=[["crims3_bk_"+CD3_SLOT,"a cópia automática"],["crims3_prev_"+CD3_SLOT,"o jogo anterior"]];for(let i=0;i<4;i++)tries.push(["crims3_qs_"+CD3_SLOT+"_"+i,i?"o Save "+i:"o Save rápido",1]);
@@ -6935,7 +6944,7 @@ function load(){const L=window.CD3_LOAD={ok:true,msg:""};let raw=null;try{raw=lo
   L.ok=false;L.lost=true;L.msg="O save estava danificado e não havia cópia boa. Uma cópia dele foi guardada para tentar recuperar depois."}
  try{const v=JSON.parse(localStorage.crims_deluxe_offline_v2||"null");if(v&&isFinite(v.money))return fromOld(v)}catch(e){}return def()}
 let S=load(),V=localStorage.crims3_v||"ini",LH="",NH="";try{ensureRpgSystems(S)}catch(e){console.error("RPG:",e)}
-let CD3_BKT=0,CD3_SWARN=0;const save=()=>{if(window.CD3_NOSAVE)return;try{S.last=Date.now();const j=JSON.stringify(S);localStorage[K]=j;const n=Date.now();if(n-CD3_BKT>60000&&S.day>0){CD3_BKT=n;try{localStorage.setItem("crims3_bk_"+CD3_SLOT,j)}catch(e){}}}catch(e){console.error("[CD3] save:",e);if(Date.now()-CD3_SWARN>60000){CD3_SWARN=Date.now();try{toast("⚠️ Não foi possível salvar agora (espaço do navegador cheio?).")}catch(_){}}}};
+let CD3_BKT=0,CD3_SWARN=0,L215_T=0;const save=()=>{if(window.CD3_NOSAVE)return;try{S.last=Date.now();l215Mark(S);const j=JSON.stringify(S);localStorage[K]=j;const n=Date.now();if(n-L215_T>15000||document.hidden){L215_T=n;try{localStorage.setItem(L215_OK,j)}catch(e){}}if(n-CD3_BKT>60000&&S.day>0){CD3_BKT=n;try{localStorage.setItem("crims3_bk_"+CD3_SLOT,j)}catch(e){}}}catch(e){console.error("[CD3] save:",e);if(Date.now()-CD3_SWARN>60000){CD3_SWARN=Date.now();try{toast("⚠️ Não foi possível salvar agora (espaço do navegador cheio?).")}catch(_){}}}};
 const log=m=>{S.log.unshift(m);S.log.length=Math.min(S.log.length,80)};
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display="none",2200)}
 const g3=(L,id)=>L.find(x=>x[0]==id)||[0,0,0,0];
@@ -7318,7 +7327,7 @@ function step(dt,incomeFactor=1){try{stepRpgSystems(dt)}catch(e){console.error("
 function check(){ACH.forEach((a,i)=>{if(!S.ach[i]&&a[1]()){S.ach[i]=1;S.money+=a[2];S.res+=20;log("🏆 Meta: "+a[0]+(a[2]?" (+"+M(a[2])+")":""))}})}
 function advanceOffline(seconds){const total=Math.min(Math.max(0,seconds),14400),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++){const dt=Math.min(5,total-i*5);step(dt,.25)}if(total>0)log("💤 Progresso offline: "+Math.floor(total/60)+" min simulados a 25% da renda passiva; dias, CDBs, contratos e produção foram atualizados.")}
 function advanceRealtime(seconds){const total=Math.min(Math.max(0,seconds),30),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++)step(Math.min(5,total-i*5),1)}
-function tick(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();R();save()}
+function tick(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;l215Mark(S);if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();R();save()}
 /* Lote 188: sem senha admin padrão no código. Só desbloqueia se houver hash em localStorage (definido neste aparelho). */
 const ADMIN_ACTIONS=new Set(["adminEdit","adminItem","adminBiz","adminTerr","adminPrice","adminOrg","adminExtra","adminResetStats","adm","need","adminPass","adminLock"]);
 function adminHash(t){let h1=0xdeadbeef^0,h2=0x41c6ce57^0;const str="crims3:"+t;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
@@ -10384,7 +10393,7 @@ function l8Sky(){try{const bd=document.body;bd.classList.toggle("l8-night",isNig
 
 /* ---------- 13. Mais leve: não desenha com a tela escondida e salva a cada 5 s ---------- */
 let L8_SAVE_T=0;
-tick=function(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();if(!document.hidden)R();if(n-L8_SAVE_T>5000){L8_SAVE_T=n;save()}};
+tick=function(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;l215Mark(S);if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();if(!document.hidden)R();if(n-L8_SAVE_T>5000){L8_SAVE_T=n;save()}};
 document.addEventListener("visibilitychange",()=>{try{if(document.hidden)save();else R(1)}catch(e){}});
 window.addEventListener("pagehide",()=>{try{save()}catch(e){}});
 {const _R=R;R=function(force){_R.apply(this,arguments);try{const v=document.getElementById("v");if(v)l8Poor(v);l8Sky()}catch(e){}}}
@@ -11640,7 +11649,7 @@ A.l21Quick=function(){if(Date.now()-L21_T<600)return;L21_T=Date.now();if(l21Snap
 A.l21Save=async function(i){i=+i;if(!(i>=1&&i<=L21_N))return;const inf=l21Info(i);if(inf&&!await uiConfirm(`Salvar por cima do Save ${i} (dia ${inf.day}, nível ${inf.lv})?`))return;if(l21Snap(i))l21Flash("Save "+i+" gravado!","Dia "+S.day+" · nível "+S.lv)};
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o;try{o=JSON.parse(raw);JSON.parse(o.st)}catch(e){return toast("Save danificado.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
- localStorage[K]=o.st;S=JSON.parse(o.st);S.last=Date.now();localStorage[K]=JSON.stringify(S);location.reload()};
+ localStorage[K]=o.st;S=JSON.parse(o.st);S.last=Date.now();l215Mark(S);localStorage[K]=JSON.stringify(S);location.reload()};
 A.l21Del=async function(i){i=+i;if(!localStorage.getItem(l21Key(i)))return;if(!await uiConfirm("Apagar "+(i?"o Save "+i:"o Save rápido")+"? O jogo atual continua igual."))return;localStorage.removeItem(l21Key(i));toast("🗑️ Save apagado.")};
 function l21Card(i){const inf=l21Info(i),q=i===0;return `<div class="l21-sv${inf?"":" emp"}${q?" q":""}"><div class="l21-svh"><span>${q?"⚡":"💾"}</span><div><b>${q?"Save rápido":"Save "+i}</b><small>${inf?l21Quando(inf.t):q?"Toque no botão 💾 para criar":"Vazio"}</small></div>${inf?`<button class="l21-x" data-a="l21Del" data-p="${i}" title="Apagar">🗑️</button>`:""}</div>
  ${inf?`<div class="l21-svs"><span>📅 Dia <b>${inf.day}</b></span><span>⭐ Nível <b>${inf.lv}</b></span><span>💰 <b>${M(inf.money)}</b></span>${inf.org?`<span>☠️ ${esc(inf.org)}</span>`:""}</div>`:""}
@@ -14726,7 +14735,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n){try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur)}catch(e){}n.last=Date.now();S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. Apague um Save antigo e tente de novo.")}cd3Reload()}
+function l37Apply(n){if(l215Old(n))return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur)}catch(e){}n.last=Date.now();l215Mark(n);S=n;try{localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. Apague um Save antigo e tente de novo.")}cd3Reload()}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16155,7 +16164,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v214";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v215";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16194,7 +16203,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{S.l214ver=214;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
+function l43Json(){try{S.l214ver=215;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(L43.busy)return false;L43.busy=1;
@@ -16913,7 +16922,7 @@ setInterval(l50Heal,5000);
 const L51={t:0,busy:0};
 const l51Mk=u=>"crims3_l51_"+u+"_"+CD3_SLOT;
 function l51Wipe(r,uid){const n=fix({});n.l51r=r;n.last=Date.now();
- try{localStorage.removeItem("crims3_prev_"+CD3_SLOT);localStorage.removeItem("crims3_bk_"+CD3_SLOT);localStorage.setItem(l51Mk(uid),r);localStorage.setItem("crims3_l51_msg","1");localStorage.removeItem(L46_FK)}catch(e){}
+ try{localStorage.removeItem("crims3_prev_"+CD3_SLOT);localStorage.removeItem("crims3_bk_"+CD3_SLOT);localStorage.removeItem(L215_OK);localStorage.setItem(l51Mk(uid),r);localStorage.setItem("crims3_l51_msg","1");localStorage.removeItem(L46_FK)}catch(e){}
  S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){}L43.last="";try{l43Set(L43_MK,null)}catch(e){}cd3Reload()}
 /* devolve "wipe" quando zerou este aparelho */
 async function l51Check(force){if(L51.busy)return "";if(!force&&Date.now()-L51.t<20000)return "";if(!l43Sess())return "";L51.busy=1;L51.t=Date.now();
@@ -17682,7 +17691,7 @@ A.l63New=async function(){const s=l43Sess();if(!s)return toast("Entre na sua con
  if(!await uiConfirm("Começar um JOGO NOVO nesta conta?\n\nO jogo atual (dia "+(S.day|0)+") sai da nuvem. Ele continua guardado em Versões anteriores e em Recuperação, se quiser voltar."))return;
  if(!await uiConfirm("Tem certeza? O jogo novo começa no dia 1 e substitui o atual na nuvem."))return;
  try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur)}catch(e){}
- const old=S;const n=fix({});n.last=Date.now();if(old&&old.l51r)n.l51r=old.l51r;n.l59u=s.uid;
+ const old=S;const n=fix({});n.last=Date.now();try{localStorage.removeItem(L215_OK)}catch(e){}if(old&&old.l51r)n.l51r=old.l51r;n.l59u=s.uid;
  S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){}L43.last="";L43.paused=0;try{l43Set(L43_MK,null)}catch(e){}try{localStorage.removeItem(L46_FK)}catch(e){}
  let ok=false;try{ok=await l43Up(true)}catch(e){}
  toast(ok?"🆕 Jogo novo começou e já está salvo na nuvem.":"🆕 Jogo novo começou. Ele vai para a nuvem no próximo envio.");try{cd3Reload()}catch(e){try{R(1)}catch(_){}}};
@@ -32521,8 +32530,10 @@ function L190S(){if(!S.l190||typeof S.l190!=="object")S.l190={};const o=S.l190;
  return typeof l190BbRosterPad==="function"?l190BbRosterPad(b):b;
 }
 function l190BbPow(){const b=L190S();const avg=b.roster.reduce((a,p)=>a+p.ovr,0)/b.roster.length;return Math.round(avg+(b.coach.b||0)+(b.stad.up||0)*.5+(b.team.chem||0)*.05)}
+/* Lote 215: o ginásio só rende (e só cobra o técnico) de quem já gastou nele: ampliação, patrocínio ou técnico contratado */
+function l215BbInv(b){return (b.stad.up||0)>0||b.sponsors.length>0||(b.coach&&(b.coach.b||1)>1)}
 function l190BbDay(){
- const b=L190S();if(b.dayInc===S.day)return;b.dayInc=S.day;
+ const b=L190S();if(b.dayInc===S.day)return;b.dayInc=S.day;if(!l215BbInv(b))return;
  const inc=Math.round(b.stad.income*(1+.12*(b.stad.up||0))*(1+.05*b.sponsors.length));
  S.money+=inc;b.team.cash=(b.team.cash||0)+inc;
  b.sponsors.forEach(sp=>{const pay=sp.pay||0;if(pay){S.money+=pay;b.team.cash+=pay}});
@@ -33444,8 +33455,8 @@ function l190BbPaint(){
  else if(tab==="estadio"){
   const cost=Math.round(40000*Math.pow(1.55,(b.stad.up||0)));
   const day=Math.round(b.stad.income*(1+.12*(b.stad.up||0))*(1+.05*b.sponsors.length));
-  body=hero+`<div class="l190-bb-card"><h2>🏟️ Ginásio</h2><div class="l190-kpi"><div><small>Ginásio</small><b>${esc(b.stad.name)}</b></div><div><small>Nível</small><b>${b.stad.up||0}/5</b></div><div><small>Capacidade</small><b>${b.stad.cap.toLocaleString("pt-BR")}</b></div><div><small>Renda diária</small><b>${M(day)}</b></div></div>
-  <p>A renda do estádio entra todo dia. Patrocínios somam a essa renda.</p>
+  body=hero+`<div class="l190-bb-card"><h2>🏟️ Ginásio</h2><div class="l190-kpi"><div><small>Ginásio</small><b>${esc(b.stad.name)}</b></div><div><small>Nível</small><b>${b.stad.up||0}/5</b></div><div><small>Capacidade</small><b>${b.stad.cap.toLocaleString("pt-BR")}</b></div><div><small>Renda diária</small><b>${M(l215BbInv(b)?day:0)}</b></div></div>
+  <p>${l215BbInv(b)?"A renda do ginásio entra todo dia. Patrocínios somam a essa renda.":"O ginásio ainda não rende. Amplie, assine um patrocínio ou contrate um técnico para começar a receber "+M(day)+" ou mais por dia."}</p>
   <div class="club-actions"><button class="y" data-l190="stadup" ${(b.stad.up||0)>=5||S.money<cost?"disabled":""}>Ampliar ginásio · ${M(cost)}</button></div></div>
   <div class="l190-bb-card"><h2>📢 Patrocínios</h2>
   <div class="l190-list">${L190_SP_OFFERS.map(sp=>{const on=b.sponsors.some(s=>s.id===sp.id);return `<div class="l190-it"><span>💼</span><div><b>${esc(sp.n)}</b><small>${M(sp.pay)}/dia · taxa ${M(sp.fee)}</small></div><button class="${on?"":"y"}" data-l190="sponsor" data-v="${sp.id}" ${on||S.money<sp.fee?"disabled":""}>${on?"Ativo":"Assinar"}</button></div>`}).join("")}</div></div>`;
@@ -36028,5 +36039,6 @@ try{L81_LOG.unshift(["Lote 213","23/12/2026","Mapa 2D com mais gente e Lista de 
 try{l214SeparateTreasury();L82()}catch(e){console.warn("L214 início",e)}
 try{const old=VW.bank;if(old)VW.bank=function(){let h=old.apply(this,arguments);const c=l214BankCarry();if(c>0n)h+=`<div class="card"><h3>Créditos bancários pendentes de precisão</h3><p>R$ ${l214Decimal(c,2).replace(".",",")} reservados; o saldo será atualizado quando puder representar o valor sem arredondamento indevido.</p></div>`;return h}}catch(e){}
 try{L81_LOG.unshift(["Lote 214","23/12/2026","Economia: Tesouro separado, CCoin preciso e auditoria","Fim do vínculo entre Tesouro público e banco privado. CCoin usa 12 casas decimais exatas nos créditos e pagamentos; a carteira/banco legado rejeita operações de débito e transferência que perderiam centavos. Níveis de negócio pagos com CCoin deixam de inflar o patrimônio em reais. A nuvem registra a movimentação financeira e exige cliente atualizado. Nenhum saldo antigo foi removido."])}catch(e){}
+try{L81_LOG.unshift(["Lote 215","24/12/2026","Ginásio de basquete e versões antigas","O ginásio de basquete só paga renda, e só cobra o salário do técnico, de quem já investiu nele: ampliação, patrocínio ou técnico novo. Um save alterado por uma versão antiga do jogo, que criava dinheiro ao abrir, não vale mais: o jogo volta para a última cópia da versão atual e avisa. Nenhum saldo foi mudado."])}catch(e){}
 </script>
 </body></html>

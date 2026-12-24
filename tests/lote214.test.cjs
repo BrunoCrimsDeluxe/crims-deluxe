@@ -27,7 +27,7 @@ assert.equal(run('l214Units("1.23e-6")'),1230000n);assert.equal(run('l214Units("
 (async()=>{const money=C.S.money,old=run('l214CCRead(L82())');assert.equal(await run('l214Vip(7,"upgrade",()=>pay(1e16))'),true);assert.equal(C.S.money,money);assert.equal(run('l214CCRead(L82())'),old-7000000000000n);
 assert.equal(await run('l214Vip(7,"cancelado",()=>false)'),false);assert.equal(run('l214CCRead(L82())'),old-7000000000000n);
 assert.match(h,/Math\.min\(20,Math\.max\(0,Number\(S\.biz/);
-assert.match(h,/L43_VER="v214"/);assert.match(h,/S\.l214ver=214/);assert.match(h,/after\.l82=JSON\.parse/);
+assert(+h.match(/L43_VER="v(\d+)"/)[1]>=214);assert(+h.match(/S\.l214ver=(\d+)/)[1]>=214);assert.match(h,/after\.l82=JSON\.parse/);
 assert(!h.includes('S.bank=(S.bank||0)+v;log("👑 Ditadura:'));
 assert(!h.includes('S.money=m0+BIG'));
 console.log('PASS: tesouro separado após recarga, recuperação de cópia antiga, transferência atômica, proteção de centavos, carry, CCoin exato, compra VIP sem saldo fictício, prestígio e ranking');
