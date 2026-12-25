@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v217</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v218</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6935,7 +6935,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s&&Number(o.l214ver)>=215&&o.l215s!==o.last)}/* a v214 grava l214ver=214 ao enviar para a nuvem e continua valendo */
-function l215Mark(o){o.l215s=o.last;o.l214ver=217;return o}
+function l215Mark(o){o.l215s=o.last;o.l214ver=218;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(!r||l215Old(r))return null;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
   const L=window.CD3_LOAD;L.ok=false;L.msg="Uma versão antiga do jogo mexeu neste save. O jogo voltou para a última cópia da versão atual (dia "+r.day+"). Feche as abas e cópias antigas do jogo.";return r}catch(e){return null}}
@@ -16177,7 +16177,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v217";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v218";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16216,7 +16216,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{S.l214ver=217;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
+function l43Json(){try{S.l214ver=218;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(L43.busy)return false;L43.busy=1;
@@ -22477,7 +22477,7 @@ function l117Fit(){const G=FB7G;if(!G)return;const w=G.cv.parentElement.clientWi
  /* Lote 135: em tela larga (PC) o campo fica deitado para ocupar a tela */
  const rot=w>h*1.15,FW=rot?FB7.H:FB7.W,FH=rot?FB7.W:FB7.H,s=Math.min(w/(FW+(rot?90:24)),h/(FH+(rot?24:90)));G.vw={s,d,rot,ox:(w-FW*s)/2,oy:(h-FH*s)/2}}
 function l117ToS(x,y){const G=FB7G,v=G.vw;if(G.me===2){x=FB7.W-x;y=FB7.H-y}if(v.rot)return [v.ox+(FB7.H-y)*v.s,v.oy+x*v.s];return [v.ox+x*v.s,v.oy+y*v.s]}
-function l117ToW(cx,cy){const G=FB7G,v=G.vw,r=G.cv.getBoundingClientRect();let a=(cx-r.left-v.ox)/v.s,b=(cy-r.top-v.oy)/v.s,x,y;if(v.rot){y=FB7.H-a;x=b}else{x=a;y=b}if(G.me===2){x=FB7.W-x;y=FB7.H-y}return [x,y]}
+function l117ToW(cx,cy){const G=FB7G,v=G.vw,r=l218Pt(G.cv,cx,cy);let a=(r.x-v.ox)/v.s,b=(r.y-v.oy)/v.s,x,y;if(v.rot){y=FB7.H-a;x=b}else{x=a;y=b}if(G.me===2){x=FB7.W-x;y=FB7.H-y}return [x,y]}
 function l117MyTurn(){const G=FB7G;return G&&G.st&&!G.st.end&&!G.anim&&G.st.t===G.me&&!G.lock}
 function l117Down(e){const G=FB7G;if(!l117MyTurn())return;const [x,y]=l117ToW(e.clientX,e.clientY);let bi=-1,bd=FB7.R+16;for(let k=0;k<FB7.N;k++){const i=(G.me-1)*FB7.N+k,q=G.st.p[i],d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}}if(bi<0)return;G.drag={i:bi,x,y};try{G.cv.setPointerCapture(e.pointerId)}catch(_){}}
 function l117MoveP(e){const G=FB7G;if(!G||!G.drag)return;const [x,y]=l117ToW(e.clientX,e.clientY);G.drag.x=x;G.drag.y=y}
@@ -25118,7 +25118,7 @@ function hcBeams(G,dt,pin,ein){const P=G.P,E=G.E,bp=P.beam,be=E.beam;
 function hcFx(G,dt){if(G.rings){G.rings.forEach(r=>r.l-=dt);G.rings=G.rings.filter(r=>r.l>0)}if(G.speedT>0)G.speedT-=dt;if(G.zoomK>0)G.zoomK=Math.max(0,G.zoomK-dt*.35);G.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=600*dt;p.l-=dt});G.parts=G.parts.filter(p=>p.l>0);
  G.txt.forEach(t=>{t.y+=60*dt;t.l-=dt});G.txt=G.txt.filter(t=>t.l>0);if(G.shake>0)G.shake=Math.max(0,G.shake-50*dt);
  if(G.parts.length>400)G.parts.splice(0,G.parts.length-400)}
-function hcCam(G,dt){const P=G.P,E=G.E,C=G.cam,W=G.vw||800,H=G.vh||450;
+function hcCam(G,dt){const P=G.P,E=G.E,C=G.cam,W=(G.vw||800)-l218Pad()*2,H=G.vh||450;
  const mx=(P.x+E.x)/2,my=(P.y+E.y)/2,sx=Math.abs(P.x-E.x)+(W<700?300:520),sy=Math.abs(P.y-E.y)+(W<700?330:420);
  const z=hcCl(Math.min(W/sx,(H*.82)/sy),Math.min(W/HC_W,H/1300)*1.05,W<700?.9:Math.max(1.35,Math.min(1.9,H/560)));
  C.z=hcLerp(C.z,z*(1+(G.zoomK||0)),Math.min(1,dt*(G.zoomK>.01?9:4)));C.x=hcLerp(C.x,mx,Math.min(1,dt*6));C.y=hcLerp(C.y,my,Math.min(1,dt*4));
@@ -25521,7 +25521,7 @@ function hcCtlBind(){const el=HC.el;if(!el)return;const I=HC.inp;
  el.querySelectorAll(".hc-pad").forEach(b=>{const k=b.dataset.k;const dn=e=>{e.preventDefault();e.stopPropagation();I.h[k]=true;I.c[k]=(I.c[k]||0)+1;b.classList.add("on");try{b.setPointerCapture(e.pointerId)}catch(_){}};
   const up=e=>{I.h[k]=false;b.classList.remove("on")};b.addEventListener("pointerdown",dn);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("lostpointercapture",up);b.addEventListener("contextmenu",e=>e.preventDefault())});
  const j=el.querySelector(".hc-joy"),kn=j&&j.querySelector(".hc-knob");if(!j)return;let pid=null;
- const mv=e=>{const r=j.getBoundingClientRect(),R=r.width/2;let dx=(e.clientX-r.left-R)/R,dy=(e.clientY-r.top-R)/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
+ const mv=e=>{const r=l218Pt(j,e.clientX,e.clientY),R=r.w/2;let dx=(r.x-R)/R,dy=(r.y-R)/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
   const ny=-dy;if(ny>.55&&I.jy<=.55)I.c.up=(I.c.up||0)+1;I.jy=ny;I.jx=Math.abs(dx)<.22?0:dx;I.jyv=Math.abs(ny)<.3?0:ny;kn.style.transform=`translate(${dx*R*.6}px,${dy*R*.6}px)`};
  j.addEventListener("pointerdown",e=>{e.preventDefault();pid=e.pointerId;try{j.setPointerCapture(pid)}catch(_){}mv(e)});
  j.addEventListener("pointermove",e=>{if(e.pointerId===pid)mv(e)});
@@ -25576,7 +25576,7 @@ function hcWalkStep(W,dt,inp){const H=W.hero;W.t+=dt;H.t+=dt;const h=hcH();
  if(near&&inp.pr.e){HC_ACT.wgo()}}
 HC_ACT.wgo=function(){const W=HC.wk;if(!W||!W.near)return;if(W.kind==="cidade"&&W.near.x)HC.lastDoorX=W.near.x;if(W.near.p==="cidade"&&W.kind==="floresta"){HC.lastDoorX=W.len?2620:null;hcBack();return}hcGo(W.near.p)};
 function hcMonFight(m){hcFightStart({e:{name:`${m.n}`,lv:m.lv,at:hcNpcAt(m.lv,"for",m.lv*7+m.key.length),look:m.look},bg:"floresta",pal:HC_CITIES[hcS().city].fpal,kind:"mon",mk:m.key,lv:m.lv,gold:15+m.lv*8,xp:18+m.lv*7})}
-function hcWalkDraw(c,W,Wd,Hd){const H=W.hero,z=hcCl(Hd/640,.55,1.6),gy=Hd*.8;W.cam.x=hcLerp(W.cam.x||H.x,H.x,.12);const half=Wd/2/z;W.cam.x=hcCl(W.cam.x,half,Math.max(half,W.len-half));
+function hcWalkDraw(c,W,Wd,Hd){const H=W.hero,z=hcCl(Hd/640,.55,1.6),gy=Hd*.8;W.cam.x=hcLerp(W.cam.x||H.x,H.x,.12);const half=(Wd-l218Pad()*2)/2/z;W.cam.x=hcCl(W.cam.x,half,Math.max(half,W.len-half));
  const C=HC_CITIES[W.ci],tx=x=>(x-W.cam.x)*z+Wd/2,ty=y=>gy-y*z;
  hcBg(c,W.kind==="cidade"?"cidade":"floresta",W.cam.x,z,Wd,Hd,gy,W.t,W.kind==="cidade"?C.pal:C.fpal);
  if(W.kind==="cidade"){
@@ -32596,6 +32596,7 @@ function l190BbHaltLive(){
   try{ov.querySelectorAll(".l191-stage").forEach(st=>st.classList.remove("l192-hold"))}catch(_){}
   try{ov.querySelectorAll("canvas").forEach(cv=>{try{const ctx=cv.getContext("2d");if(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)}}catch(_){}})}catch(_){}
  }
+ try{l218Sync()}catch(e){}
 }
 function l190BbClose(){
  L190_BB.holdClose=1;
@@ -32719,7 +32720,7 @@ function l190BbStartMatch(){
  };
  L190_BB.g=g;cancelAnimationFrame(L190_BB.raf);
  const ov=L190_BB.ov;if(!ov)return;
- ov.classList.add("l191-live");
+ ov.classList.add("l191-live");try{l218Sync()}catch(e){}
  try{document.body.classList.add("l192-bb-lock")}catch(e){}
  const body=ov.querySelector(".l190-bb-body");
  if(body)body.innerHTML=`<div class="l191-stage"><canvas class="l190-bb-court"></canvas>
@@ -32796,8 +32797,8 @@ function l190BbBindLive(){
  const stick=stage.querySelector(".l191-stick");
  const setStick=(e,on)=>{
   const g=L190_BB.g;if(!g)return;if(!on){g.stick={x:0,y:0,on:0};const i=stick&&stick.querySelector("i");if(i)i.style.transform="";return}
-  const r=stick.getBoundingClientRect();const p=e.touches?e.touches[0]:e;
-  let x=(p.clientX-r.left)/r.width*2-1,y=(p.clientY-r.top)/r.height*2-1;const m=Math.hypot(x,y)||1;if(m>1){x/=m;y/=m}
+  const p=e.touches?e.touches[0]:e,r=l218Pt(stick,p.clientX,p.clientY);
+  let x=r.x/r.w*2-1,y=r.y/r.h*2-1;const m=Math.hypot(x,y)||1;if(m>1){x/=m;y/=m}
   g.stick={x,y,on:1};const i=stick.querySelector("i");if(i)i.style.transform=`translate(${x*28}px,${y*28}px)`;
  };
  if(stick){
@@ -32838,9 +32839,9 @@ function l190BbBindLive(){
  }
 }
 function l190BbScreenToCourt(cv,cx,cy){
- const r=cv.getBoundingClientRect();const w=r.width,h=r.height;if(w<2||h<2)return null;
+ const r=l218Pt(cv,cx,cy),w=r.w,h=r.h;if(w<2||h<2)return null;
  const sc=Math.min(w/L191_CW,h/L191_CH),ox=(w-L191_CW*sc)/2,oy=(h-L191_CH*sc)/2;
- return {x:(cx-r.left-ox)/sc,y:(cy-r.top-oy)/sc};
+ return {x:(r.x-ox)/sc,y:(r.y-oy)/sc};
 }
 function l190BbAll(g){return g.home.concat(g.away).filter(p=>!p.out)}
 function l190BbTeam(g,t){return (t===0?g.home:g.away).filter(p=>!p.out)}
@@ -33804,7 +33805,7 @@ function l204BbBindGuest(g){
  window.addEventListener("keydown",kd,true);window.addEventListener("keyup",ku,true);window.addEventListener("blur",bl);window.addEventListener("resize",rs);L190_BB._live={kd,ku,bl,rs,ptrs};
  const add=(el,event,fn)=>{if(el){el.addEventListener(event,fn);ptrs.push(()=>el.removeEventListener(event,fn))}};
  const stick=ov.querySelector(".l191-stick");
- const mov=e=>{const r=stick.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.max(1,Math.hypot(x,y));g.stick={x:x/m,y:y/m,on:1};const i=stick.querySelector("i");if(i)i.style.transform="translate("+x/m*28+"px,"+y/m*28+"px)"};
+ const mov=e=>{const r=l218Pt(stick,e.clientX,e.clientY),x=r.x/r.w*2-1,y=r.y/r.h*2-1,m=Math.max(1,Math.hypot(x,y));g.stick={x:x/m,y:y/m,on:1};const i=stick.querySelector("i");if(i)i.style.transform="translate("+x/m*28+"px,"+y/m*28+"px)"};
  add(stick,"pointerdown",e=>{e.preventDefault();try{stick.setPointerCapture(e.pointerId)}catch(_){}mov(e);l205BbUrgent()});add(stick,"pointermove",e=>{if(g.stick.on)mov(e)});
  for(const ev of ["pointerup","pointercancel","lostpointercapture"])add(stick,ev,()=>{g.stick={x:0,y:0,on:0};l205BbUrgent();const i=stick.querySelector("i");if(i)i.style.transform=""});
  for(const b of ov.querySelectorAll("[data-bb]")){const a=b.dataset.bb;add(b,"pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}l204BbCmd(g,a==="shoot"?"down":a)});if(a==="shoot")for(const ev of ["pointerup","pointercancel"])add(b,ev,e=>{e.preventDefault();l204BbCmd(g,"up")})}
@@ -35825,7 +35826,9 @@ function l208DragPower(anchor,point,angle){return Math.max(0,Math.min(1,((anchor
 function l208Press(e,drag=null){const u=L208UI;if(!l208CanShot())return false;u.hold=performance.now();u.drag=drag;u.power=drag?0:.05;if(e?.pointerId!=null){try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}}return true}
 function l208Release(cancel=false){const u=L208UI;if(u.hold===null)return;const isDrag=!!u.drag,p=isDrag?u.power:Math.max(.08,Math.min(1,(performance.now()-u.hold)/1300));u.hold=null;u.drag=null;u.power=0;u.drawKey="";if(cancel||p<.08||!l208CanShot())return;if(u.mode==="solo")l208SoloShot(u.angle,p);else l208OnlineShot(u.angle,p)}
 function l208Mode(mode){const u=L208UI;if(u.anim||u.hold!==null||u.queued||(u.busy&&u.op!=="status"))return;u.mode=mode;u.err="";u.st=mode==="solo"?(l208Solo()?.state||l208Rack()):mode==="online"?u.net?.state||null:null;u.angle=0;u.aiAt=0;u.next=0;if(mode==="online"&&l208Uid())void l208Rpc("status");if(mode==="rank"&&l208Uid())void l208Rpc("rank");l208Hud(true)}
-function l208Hud(force=false){const u=L208UI,el=u.el;if(!el)return;const solo=l208Solo(),n=u.net;let label="",detail="",actions="";
+function l208Hud(force=false){const u=L208UI,el=u.el;if(!el)return;const solo=l208Solo(),n=u.net;
+ /* na horizontal o painel só aparece fora da partida ou pelo botão ☰ */
+ const play=!!(u.anim||(u.mode==="solo"?solo?.on:u.mode==="online"&&n?.phase==="playing"));if(play!==u.play){u.play=play;u.menu=false}el.classList.toggle("open",!play||!!u.menu);let label="",detail="",actions="";
  if(u.mode==="solo"){label=solo?.on?(u.st?.turn===0?"Sua vez":"Banca joga"):solo?.res==="win"?"Você venceu!":solo?.res==="lose"?"Partida finalizada":"Treino contra a banca";detail=solo?.on?("Aposta "+M(solo.bet)):("Vitória paga 1,9× · aposta "+M(l15Bet()));if(!solo?.on&&!u.anim)actions='<button data-p208="new">Nova partida</button>';else if(!u.anim)actions='<button data-p208="quit">Desistir</button>'}
  else if(u.mode==="online"){label=!l208Uid()?"Entre na sua conta":n?.phase==="waiting"?"Procurando adversário…":n?.phase==="playing"?(u.st?.turn===n.side?"Sua vez":"Vez do adversário"):n?.phase==="finished"?(n.state.winner===n.side?"Você venceu!":"Adversário venceu"):n?.phase==="abandoned"?"Partida abandonada":"Campeonato online";detail=n?.names?l208Escape(n.names.join(" × "))+" · "+(u.rtt||0)+" ms":"9 bolas · Liga semanal gratuita";
   if(!n||!["waiting","playing"].includes(n.phase))actions='<label>Código de sala (opcional)<input data-p208-room maxlength="24" placeholder="AMIGOS"></label><button data-p208="join">Buscar partida</button>';
@@ -35834,18 +35837,22 @@ function l208Hud(force=false){const u=L208UI,el=u.el;if(!el)return;const solo=l2
  if(u.anim)label="Bolas em movimento";const low=u.st?l208Low(u.st):1;
  const key=[u.mode,label,detail,actions,u.err,u.rankAt,low,u.st?.seq,u.busy].join("|");if(!force&&key===u.key)return;u.key=key;
  el.querySelector("[data-p208-title]").textContent=label;el.querySelector("[data-p208-detail]").innerHTML=detail;el.querySelector("[data-p208-target]").textContent="Bola alvo: "+low;el.querySelector("[data-p208-result]").textContent=u.st?.msg||"";
+ el.querySelector("[data-p208-m1]").textContent=label;el.querySelector("[data-p208-m2]").textContent="Bola alvo: "+low;el.querySelector("[data-p208-m3]").textContent=u.err||u.st?.msg||"";
  const a=el.querySelector("[data-p208-actions]");if(a.dataset.html!==actions){a.innerHTML=actions;a.dataset.html=actions}el.querySelector("[data-p208-error]").textContent=u.err;
  for(const b of el.querySelectorAll("[data-p208-tab]"))b.classList.toggle("active",b.dataset.p208Tab===u.mode);
  el.querySelector(".p208-stage").hidden=u.mode==="rank";const rank=el.querySelector(".p208-rank");rank.hidden=u.mode!=="rank";if(!rank.hidden){const rows=u.rank||[];rank.innerHTML=rows.length?'<table><thead><tr><th>Pos.</th><th>Jogador</th><th>Vitórias</th><th>Pts</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+l208Escape(r.nick)+'</td><td>'+Number(r.wins||0)+'</td><td>'+Number(r.points||0)+'</td></tr>').join("")+'</tbody></table>':'<p>Nenhuma partida pontuada nesta semana.</p>'}
 }
-function l208MakeTable(){const cv=document.createElement("canvas");cv.width=1120;cv.height=620;const c=cv.getContext("2d");c.clearRect(0,0,1120,620);
- const frame=c.createLinearGradient(0,0,1120,620);frame.addColorStop(0,"#8b5c32");frame.addColorStop(.32,"#2e1b14");frame.addColorStop(.75,"#5c3524");frame.addColorStop(1,"#201515");c.fillStyle="#080c12";c.beginPath();c.roundRect(12,16,1096,596,34);c.fill();c.fillStyle=frame;c.beginPath();c.roundRect(20,18,1080,580,30);c.fill();
- c.strokeStyle="#bca682";c.lineWidth=2;c.beginPath();c.roundRect(28,26,1064,564,23);c.stroke();
- c.save();c.translate(60,60);const f=c.createLinearGradient(0,0,1000,500);f.addColorStop(0,"#14594b");f.addColorStop(.5,"#17725b");f.addColorStop(1,"#0d443a");c.fillStyle=f;c.fillRect(-5,-5,1010,510);
+/* celular na horizontal: a madeira vai até as bordas da tela e o pano ocupa o máximo possível */
+function l208View(cv){if(!document.body.classList.contains("l218-land"))return null;const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,window.devicePixelRatio||1),k=W+"x"+H+"x"+d;if(W<50||H<50)return null;const u=L208UI;if(u.view?.k===k)return u.view;
+ const p=getComputedStyle(u.el.querySelector(".p208-pads")),l=46+(parseFloat(p.paddingLeft)||0),r=46+(parseFloat(p.paddingRight)||0),s=Math.min((W-l-r)/1000,(H-46)/500);return u.view={k,W,H,d,s,ox:l+(W-l-r-1000*s)/2,oy:(H-500*s)/2}}
+function l208MakeTable(v){const cv=document.createElement("canvas");cv.width=v?Math.round(v.W*v.d):1120;cv.height=v?Math.round(v.H*v.d):620;const c=cv.getContext("2d");if(v)c.setTransform(cv.width/1120,0,0,cv.height/620,0,0);c.clearRect(0,0,1120,620);
+ const frame=c.createLinearGradient(0,0,1120,620);frame.addColorStop(0,"#8b5c32");frame.addColorStop(.32,"#2e1b14");frame.addColorStop(.75,"#5c3524");frame.addColorStop(1,"#201515");if(v){c.fillStyle=frame;c.fillRect(0,0,1120,620)}else{c.fillStyle="#080c12";c.beginPath();c.roundRect(12,16,1096,596,34);c.fill();c.fillStyle=frame;c.beginPath();c.roundRect(20,18,1080,580,30);c.fill();
+ c.strokeStyle="#bca682";c.lineWidth=2;c.beginPath();c.roundRect(28,26,1064,564,23);c.stroke()}
+ c.save();if(v)c.setTransform(v.d*v.s,0,0,v.d*v.s,v.d*v.ox,v.d*v.oy);else c.translate(60,60);const f=c.createLinearGradient(0,0,1000,500);f.addColorStop(0,"#14594b");f.addColorStop(.5,"#17725b");f.addColorStop(1,"#0d443a");c.fillStyle=f;c.fillRect(-5,-5,1010,510);
  c.fillStyle="#ffffff07";for(let i=0;i<500;i+=4)c.fillRect(0,i,1000,1);c.strokeStyle="#0b3c32";c.lineWidth=16;c.strokeRect(-9,-9,1018,518);c.strokeStyle="#4e9877";c.lineWidth=3;c.strokeRect(-1,-1,1002,502);
  c.strokeStyle="#d7e9cd40";c.lineWidth=1;c.setLineDash([8,10]);c.beginPath();c.moveTo(250,0);c.lineTo(250,500);c.stroke();c.setLineDash([]);c.fillStyle="#dce7da88";for(const x of [250,700]){c.beginPath();c.arc(x,250,2.6,0,7);c.fill()}
  for(const [x,y] of L208P.holes){c.fillStyle="#10171b";c.beginPath();c.arc(x,y,26,0,Math.PI*2);c.fill();const p=c.createRadialGradient(x-5,y-6,3,x,y,24);p.addColorStop(0,"#020405");p.addColorStop(1,"#263135");c.fillStyle=p;c.beginPath();c.arc(x,y,21,0,7);c.fill()}
- c.fillStyle="#e6ddd0";for(let i=1;i<8;i++){if(i===4)continue;for(const y of [-31,531]){c.beginPath();c.moveTo(i*125,y-4);c.lineTo(i*125+5,y);c.lineTo(i*125,y+4);c.lineTo(i*125-5,y);c.closePath();c.fill()}}for(let i=1;i<4;i++)for(const x of [-31,1031]){c.beginPath();c.arc(x,i*125,3,0,7);c.fill()}c.restore();return cv
+ c.fillStyle="#e6ddd0";for(let i=1;i<8;i++){if(i===4)continue;for(const y of v?[]:[-31,531]){c.beginPath();c.moveTo(i*125,y-4);c.lineTo(i*125+5,y);c.lineTo(i*125,y+4);c.lineTo(i*125-5,y);c.closePath();c.fill()}}for(let i=1;i<4;i++)for(const x of [-31,1031]){c.beginPath();c.arc(x,i*125,3,0,7);c.fill()}c.restore();return cv
 }
 let L208TableCache=null;
 function l208Ball(c,b){const [id,x,y,on]=b;if(!on)return;const r=L208P.r;c.fillStyle="#0007";c.beginPath();c.ellipse(x+3,y+4,r,r*.8,0,0,7);c.fill();let f=c.createRadialGradient(x-4,y-5,1,x,y,r);f.addColorStop(0,id===0?"#fff":id===9?"#fff8d2":L208P.colors[id]);f.addColorStop(.52,L208P.colors[id]);f.addColorStop(1,id===0?"#b9c6c8":"#12181c");c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill();if(id){c.fillStyle="#f7f5e8";c.beginPath();c.arc(x+1,y,5.9,0,7);c.fill();c.font="bold 8px system-ui";c.fillStyle="#14171b";c.textAlign="center";c.textBaseline="middle";c.fillText(id,x+1,y+.5)}c.fillStyle="#ffffff80";c.beginPath();c.ellipse(x-4,y-5,3.7,2,Math.PI/4,0,7);c.fill()}
@@ -35856,7 +35863,8 @@ function l208Guide(c,st,a,p){if(!st||!st.balls[0][3])return;const b=st.balls[0],
  c.strokeStyle="#fff9";c.lineWidth=1.8;c.setLineDash([7,7]);c.beginPath();c.moveTo(x,y);c.lineTo(x+dx*len,y+dy*len);c.stroke();c.setLineDash([]);c.beginPath();c.arc(x+dx*len,y+dy*len,11.5,0,7);c.stroke();if(hit&&Math.hypot(hit[1]-x-dx*len,hit[2]-y-dy*len)<25){const ax=hit[1]-x-dx*len,ay=hit[2]-y-dy*len,d=Math.hypot(ax,ay)||1;c.strokeStyle="#f1d494cc";c.beginPath();c.moveTo(hit[1],hit[2]);c.lineTo(hit[1]+ax/d*80,hit[2]+ay/d*80);c.stroke()}
  c.save();c.translate(x,y);c.rotate(a);const pull=18+p*90;const gr=c.createLinearGradient(-210,0,-pull,0);gr.addColorStop(0,"#38221a");gr.addColorStop(.38,"#ad6b3c");gr.addColorStop(.43,"#f3d7a2");gr.addColorStop(1,"#dbbf8a");c.strokeStyle="#131b1a88";c.lineWidth=9;c.beginPath();c.moveTo(-pull-195,5);c.lineTo(-pull,5);c.stroke();c.strokeStyle=gr;c.lineWidth=6;c.beginPath();c.moveTo(-pull-195,0);c.lineTo(-pull,0);c.stroke();c.fillStyle="#82bcd2";c.fillRect(-pull-4,-3,5,6);c.restore()
 }
-function l208Draw(){const u=L208UI,cv=u.el?.querySelector("canvas");if(!cv||u.mode==="rank")return;const c=cv.getContext("2d");if(!L208TableCache)L208TableCache=l208MakeTable();c.drawImage(L208TableCache,0,0);c.save();c.translate(60,60);c.beginPath();c.rect(-27,-27,1054,554);c.clip();const st=u.anim?{balls:u.anim.balls}:u.st||l208Rack();if(!u.anim&&(l208CanShot()||u.hold!==null))l208Guide(c,st,u.angle,u.power);for(const b of st.balls)l208Ball(c,b);c.restore();u.el.querySelector("[data-p208-power]").style.width=Math.round(100*u.power)+"%";u.el.querySelector("[data-p208-shoot]").disabled=!(l208CanShot()||u.hold!==null)}
+function l208Draw(){const u=L208UI,cv=u.el?.querySelector("canvas");if(!cv||u.mode==="rank")return;const v=l208View(cv),k=v?v.k:"";if(!L208TableCache||L208TableCache.k!==k){L208TableCache=l208MakeTable(v);L208TableCache.k=k}const t=L208TableCache;if(cv.width!==t.width||cv.height!==t.height){cv.width=t.width;cv.height=t.height}
+ const c=cv.getContext("2d");c.drawImage(t,0,0);c.save();if(v)c.setTransform(v.d*v.s,0,0,v.d*v.s,v.d*v.ox,v.d*v.oy);else{c.translate(60,60);c.beginPath();c.rect(-27,-27,1054,554);c.clip()}const st=u.anim?{balls:u.anim.balls}:u.st||l208Rack();if(!u.anim&&(l208CanShot()||u.hold!==null))l208Guide(c,st,u.angle,u.power);for(const b of st.balls)l208Ball(c,b);c.restore();u.el.querySelector("[data-p208-power]").style.width=Math.round(100*u.power)+"%";u.el.querySelector(".p208-pw i").style.height=Math.round(100*u.power)+"%";u.el.querySelector("[data-p208-shoot]").disabled=!(l208CanShot()||u.hold!==null)}
 function l208Frame(now){const u=L208UI;if(!u.el)return;u.raf=requestAnimationFrame(l208Frame);const dt=Math.min(.10,Math.max(0,(now-u.last)/1000));u.last=now;
  if(u.owner!==l208Uid()){u.owner=l208Uid();u.queued=null;u.deferred=null;u.net=null;u.st=u.mode==="solo"?(l208Solo()?.state||l208Rack()):null;u.anim=null;u.hold=null;u.drag=null;u.rank=null;u.next=0;u.err="";l208Hud(true)}
  if(u.hold!==null&&!u.drag)u.power=Math.max(.05,Math.min(1,(now-u.hold)/1300));
@@ -35866,29 +35874,29 @@ function l208Frame(now){const u=L208UI;if(!u.el)return;u.raf=requestAnimationFra
  if(u.mode==="online"&&l208Uid()&&!u.busy&&!u.queued&&u.hold===null&&Date.now()>=u.next&&!document.hidden){u.next=Date.now()+1300;void l208Rpc("status")}
  const dk=[u.mode,u.st?.seq,u.st?.winner,u.angle,u.net?.id,u.net?.phase,l208CanShot(),u.st?.turn].join("|");if(u.anim||u.hold!==null||dk!==u.drawKey){l208Draw();u.drawKey=dk}if(!u.lastHud||now-u.lastHud>180){l208Hud();u.lastHud=now}
 }
-function l208Fullscreen(toggle=false){const u=L208UI,el=u.el;if(!el)return;if(document.fullscreenElement===el){if(toggle)document.exitFullscreen?.().catch(()=>{});return}if(el.requestFullscreen){try{const req=el.requestFullscreen();req?.catch(()=>{})}catch(e){}}}
-function l208Close(){const u=L208UI;if(!u.el)return;cancelAnimationFrame(u.raf);if(document.fullscreenElement===u.el){try{document.exitFullscreen?.().catch(()=>{})}catch(e){}}u.hold=null;u.drag=null;u.queued=null;u.deferred=null;u.anim=null;u.el.remove();u.el=null;if(u.map&&!L141.on){u.map=false;L159.back=true;l141Open()}u.map=false}
-function l208Open(fromMap=false){const u=L208UI;if(u.el)return;u.map=fromMap;u.owner=l208Uid();u.queued=null;u.deferred=null;u.net=null;u.rank=null;u.err="";u.mode="solo";u.st=l208Solo()?.state||l208Rack();u.anim=null;u.angle=0;u.aiAt=0;u.hold=null;u.drag=null;u.power=0;u.key="";u.drawKey="";u.lastHud=0;
+function l208Fullscreen(toggle=false){const u=L208UI,root=document.documentElement;if(!u.el||l218Touch())return;if(document.fullscreenElement){if(toggle)document.exitFullscreen?.().catch(()=>{});return}if(root.requestFullscreen){try{u.fs=true;root.requestFullscreen()?.catch(()=>{u.fs=false})}catch(e){u.fs=false}}}
+function l208Close(){const u=L208UI;if(!u.el)return;cancelAnimationFrame(u.raf);if(u.fs&&document.fullscreenElement){try{document.exitFullscreen?.().catch(()=>{})}catch(e){}}u.fs=false;u.hold=null;u.drag=null;u.queued=null;u.deferred=null;u.anim=null;u.el.remove();u.el=null;if(u.map&&!L141.on){u.map=false;L159.back=true;l141Open()}u.map=false}
+function l208Open(fromMap=false){const u=L208UI;if(u.el)return;u.map=fromMap;u.owner=l208Uid();u.queued=null;u.deferred=null;u.net=null;u.rank=null;u.err="";u.mode="solo";u.st=l208Solo()?.state||l208Rack();u.anim=null;u.angle=0;u.aiAt=0;u.hold=null;u.drag=null;u.power=0;u.key="";u.drawKey="";u.menu=false;u.play=null;u.lastHud=0;
  const el=document.createElement("div");el.className="p208";el.setAttribute("role","dialog");el.setAttribute("aria-label","Sinuca Clube Deluxe");el.setAttribute("aria-modal","true");
- el.innerHTML='<div class="p208-wrap"><header><div><small>CLUBE DELUXE · SINUCA</small><h2>Mesa de 9 bolas</h2></div><div class="p208-tools"><button type="button" data-p208="full" aria-label="Alternar tela cheia">⛶ Tela cheia</button><button type="button" data-p208="close" aria-label="Fechar sinuca">✕</button></div></header><nav><button data-p208-tab="solo">Solo</button><button data-p208-tab="online">Campeonato online</button><button data-p208-tab="rank">Classificação</button></nav><div class="p208-score"><div><b data-p208-title></b><small data-p208-detail></small></div><b data-p208-target></b></div><div class="p208-stage"><div class="p208-board"><canvas width="1120" height="620" aria-label="Mesa de sinuca. Mire, segure e arraste para trás para definir a força; solte para tacar."></canvas></div><div class="p208-controls"><div class="p208-force"><label>Força da tacada</label><div><i data-p208-power></i></div><small>Mire na mesa. Clique, segure e puxe para trás; solte para tacar. Quanto maior o recuo, maior a força.</small></div><button data-p208-shoot type="button">ESPAÇO · TACADA ALTERNATIVA</button></div></div><div class="p208-rank" hidden></div><p class="p208-result" data-p208-result></p><div class="p208-actions" data-p208-actions></div><p class="p208-error" role="status" data-p208-error></p><details><summary>Regras de 9 bolas · modo simplificado</summary>Acerte primeiro a menor bola ainda na mesa. Encaçapou legalmente? Continue. A bola 9 legalmente encaçapada vence, mesmo em combinação. Falta ou bola branca encaçapada passa a vez; branca volta ao ponto livre. Sem efeito, salto ou bola na mão livre.</details></div>';
+ el.innerHTML='<div class="p208-wrap"><header><div><small>CLUBE DELUXE · SINUCA</small><h2>Mesa de 9 bolas</h2></div><div class="p208-tools"><button type="button" data-p208="full" aria-label="Alternar tela cheia">⛶ Tela cheia</button><button type="button" data-p208="close" aria-label="Fechar sinuca">✕</button></div></header><nav><button data-p208-tab="solo">Solo</button><button data-p208-tab="online">Campeonato online</button><button data-p208-tab="rank">Classificação</button></nav><div class="p208-score"><div><b data-p208-title></b><small data-p208-detail></small></div><b data-p208-target></b></div><div class="p208-stage"><div class="p208-board"><canvas width="1120" height="620" aria-label="Mesa de sinuca. Mire, segure e arraste para trás para definir a força; solte para tacar."></canvas></div><div class="p208-controls"><div class="p208-force"><label>Força da tacada</label><div><i data-p208-power></i></div><small>Mire na mesa. Clique, segure e puxe para trás; solte para tacar. Quanto maior o recuo, maior a força.</small></div><button data-p208-shoot type="button">ESPAÇO · TACADA ALTERNATIVA</button></div></div><div class="p208-rank" hidden></div><p class="p208-result" data-p208-result></p><div class="p208-actions" data-p208-actions></div><p class="p208-error" role="status" data-p208-error></p><details><summary>Regras de 9 bolas · modo simplificado</summary>Acerte primeiro a menor bola ainda na mesa. Encaçapou legalmente? Continue. A bola 9 legalmente encaçapada vence, mesmo em combinação. Falta ou bola branca encaçapada passa a vez; branca volta ao ponto livre. Sem efeito, salto ou bola na mão livre.</details></div><div class="p208-pads"><button type="button" data-p208="close" aria-label="Fechar sinuca">✕</button><button type="button" data-p208="menu" aria-label="Abrir ou fechar o menu">☰</button><b data-p208-m1></b><b data-p208-m2></b><span data-p208-m3></span><div class="p208-pw" aria-hidden="true"><i></i></div></div>';
  document.body.appendChild(el);u.el=el;const cv=el.querySelector("canvas"),shot=el.querySelector("[data-p208-shoot]");
- const point=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*1120/r.width-60,y:(e.clientY-r.top)*620/r.height-60}};
+ const point=e=>{const r=l218Pt(cv,e.clientX,e.clientY),v=l208View(cv);if(v)return{x:(r.x-v.ox)/v.s,y:(r.y-v.oy)/v.s};return{x:r.x*1120/r.w-60,y:r.y*620/r.h-60}};
  const aim=e=>{if(!l208CanShot()||!u.st)return;const p=point(e),b=u.st.balls[0];if(Math.hypot(p.x-b[1],p.y-b[2])>26)u.angle=Math.atan2(p.y-b[2],p.x-b[1])};
- cv.addEventListener("pointerdown",e=>{if(e.button!==0||!l208CanShot())return;aim(e);const p=point(e);e.preventDefault();l208Press(e,{...p,angle:u.angle,id:e.pointerId})});
+ cv.addEventListener("pointerdown",e=>{if(u.menu){u.menu=false;l208Hud(true);return}if(e.button!==0||!l208CanShot())return;aim(e);const p=point(e);e.preventDefault();l208Press(e,{...p,angle:u.angle,id:e.pointerId})});
  cv.addEventListener("pointermove",e=>{if(u.drag&&u.drag.id===e.pointerId){u.power=l208DragPower(u.drag,point(e),u.drag.angle);return}if(e.pointerType==="mouse"||e.buttons)aim(e)});
  cv.addEventListener("pointerup",e=>{if(u.drag?.id!==e.pointerId)return;u.power=l208DragPower(u.drag,point(e),u.drag.angle);e.preventDefault();l208Release()});
  cv.addEventListener("pointercancel",e=>{if(u.drag?.id===e.pointerId)l208Release(true)});
  cv.addEventListener("lostpointercapture",e=>{if(u.drag?.id===e.pointerId)l208Release(true)});
  shot.addEventListener("pointerdown",e=>{e.preventDefault();l208Press(e)});shot.addEventListener("pointerup",e=>{e.preventDefault();l208Release()});shot.addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();if(!e.repeat)l208Press()}});shot.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();l208Release()}});shot.addEventListener("pointercancel",()=>l208Release(true));shot.addEventListener("lostpointercapture",()=>l208Release(true));
- el.addEventListener("click",e=>{const b=e.target.closest("[data-p208],[data-p208-tab]");if(!b)return;e.stopPropagation();const k=b.dataset.p208;if(b.dataset.p208Tab)return l208Mode(b.dataset.p208Tab);
-  if(k==="close")return l208Close();if(k==="full")return l208Fullscreen(true);if(k==="new")return l208New();if(k==="quit"&&confirm("Desistir e perder a aposta desta partida?")){const g=l208Solo();if(g?.on&&!u.anim){g.on=false;g.res="lose";try{l22CampRes("sin","lose",0)}catch(_){}save();l208Hud(true)}}
-  if(k==="rank")void l208Rpc("rank");if(k==="join"){const room=(el.querySelector("[data-p208-room]")?.value||"").trim().toUpperCase();if(!/^[A-Z0-9-]{0,24}$/.test(room)){u.err="Código inválido.";return l208Hud(true)}void l208Rpc("join",{p_room:room})}if(k==="leave"&&confirm("Sair da partida ou da fila?"))void l208Rpc("leave",{p_match:u.net?.id||null})});
+ el.addEventListener("click",async e=>{const b=e.target.closest("[data-p208],[data-p208-tab]");if(!b)return;e.stopPropagation();const k=b.dataset.p208;if(b.dataset.p208Tab)return l208Mode(b.dataset.p208Tab);
+  if(k==="close")return l208Close();if(k==="full")return l208Fullscreen(true);if(k==="menu"){u.menu=!u.menu;return l208Hud(true)}if(k==="new")return l208New();if(k==="quit"){const g=l208Solo();if(await uiConfirm("Desistir e perder a aposta desta partida?")&&g&&l208Solo()===g&&g.on&&!u.anim){g.on=false;g.res="lose";try{l22CampRes("sin","lose",0)}catch(_){}save();l208Hud(true)}}
+  if(k==="rank")void l208Rpc("rank");if(k==="join"){const room=(el.querySelector("[data-p208-room]")?.value||"").trim().toUpperCase();if(!/^[A-Z0-9-]{0,24}$/.test(room)){u.err="Código inválido.";return l208Hud(true)}void l208Rpc("join",{p_room:room})}if(k==="leave"){const id=u.net?.id||null;if(await uiConfirm("Sair da partida ou da fila?")&&u.el===el)void l208Rpc("leave",{p_match:id})}});
  u.last=performance.now();u.raf=requestAnimationFrame(l208Frame);l208Hud(true);l208Fullscreen()
 }
-document.addEventListener("keydown",e=>{if(!L208UI.el)return;if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)l208Press()}else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();l208Close()}},true);
+document.addEventListener("keydown",e=>{if(!L208UI.el||uiModalOpen())return;if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)l208Press()}else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();l208Close()}},true);
 document.addEventListener("keyup",e=>{if(L208UI.el&&e.code==="Space"&&L208UI.hold!==null&&!L208UI.drag){e.preventDefault();e.stopImmediatePropagation();l208Release()}},true);
 window.addEventListener("blur",()=>l208Release(true));
-document.addEventListener("fullscreenchange",()=>{const el=L208UI.el,b=el?.querySelector('[data-p208="full"]');if(b)b.textContent=document.fullscreenElement===el?"⛶ Sair da tela cheia":"⛶ Tela cheia"});
+document.addEventListener("fullscreenchange",()=>{const el=L208UI.el,b=el?.querySelector('[data-p208="full"]');if(b)b.textContent=document.fullscreenElement?"⛶ Sair da tela cheia":"⛶ Tela cheia"});
 A.l208PoolOpen=()=>l208Open(false);
 try{L85_TB.sin=["🎱","Sinuca","Mesa de 9 bolas · solo e campeonato online"]}catch(e){}
 {const legacy=sinView;sinView=function(){if(sinG()?.on)return legacy.apply(this,arguments);return '<div class="card l15-game"><h2>🎱 Clube Deluxe · Sinuca</h2><p>Mesa de 9 bolas com física, mira e força da tacada. Solo e campeonato entre jogadores reais.</p>'+B("🎱 Abrir mesa de sinuca","l208PoolOpen","","y")+'</div>'}}
@@ -36067,5 +36075,132 @@ PARTIDA
 TIME
 - O fôlego dos jogadores volta a 100 a cada dia.
 - Com o melhor técnico (+8), o jogo não cobra mais por outro igual.`])}catch(e){}
+</script>
+<style id="l218-styles">
+/* ===== Lote 218 · Basquete, Hero Combat, Sinuca e Futebol de Botão em tela cheia na horizontal (celular) ===== */
+body.l218-on{overflow:hidden}body.l218-on :is(#l141fab,#l21-fab){display:none!important}body.l218-land #toast{font-size:12.5px}
+body.l218-on #uim{z-index:1000300!important}body.l218-on #toast{z-index:1000310!important;pointer-events:none}
+body.l218-land{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--w:100vw;--h:100dvh}
+/* celular em pé: a tela do jogo é desenhada girada; o alto do aparelho vira o lado esquerdo do jogo */
+body.l218-rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--w:var(--l218w);--h:var(--l218h)}
+body.l218-rot :is(.hc-fs,.l117-fs,.p208,.l190-bb-ov.l191-live),body.l218-rot #uim{position:fixed!important;left:0;top:0;right:auto;bottom:auto;width:var(--w)!important;height:var(--h)!important;max-width:none;max-height:none;box-sizing:border-box;margin:0;transform-origin:0 0;transform:translateX(var(--h)) rotate(90deg)}
+body.l218-rot #toast{left:22px;top:50%;right:auto;bottom:auto;max-width:calc(var(--w)*.7);width:max-content;transform-origin:0 0;transform:rotate(90deg) translate(-50%,-100%)}
+body.l218-land:not(.l218-rot) #toast{bottom:22px}
+body.l218-land #uim{align-items:center;padding:8px calc(12px + var(--sr)) 8px calc(12px + var(--sl))}
+body.l218-land .uim-box{width:min(460px,100%);max-height:calc(var(--h) - 16px);overflow:auto;border-radius:14px}
+/* basquete */
+body.l218-land .l191-hud{padding:5px calc(96px + var(--sr)) 4px calc(96px + var(--sl))}
+body.l218-land .l191-board{max-width:380px;gap:6px}
+body.l218-land .l191-board .tm{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 8px;border-radius:9px}
+body.l218-land .l191-board .tm:last-child{flex-direction:row-reverse}
+body.l218-land .l191-board .tm b{font-size:20px}body.l218-land .l191-board .tm small{max-width:none;min-width:0}
+body.l218-land .l191-board .clk{display:flex;align-items:center;gap:6px;min-width:0;padding:2px 9px;border-radius:9px;font-size:13px}
+body.l218-land .l191-meta,body.l218-land .l191-msg{font-size:11px;margin-top:1px}
+body.l218-land .l191-meter{margin-top:5px;height:18px}
+body.l218-land .l191-exit{left:calc(10px + var(--sl));top:8px}body.l218-land .l191-pz{right:calc(10px + var(--sr));top:8px}
+body.l218-land .l191-touch{padding:0 calc(12px + var(--sr)) 12px calc(12px + var(--sl))}
+body.l218-land .l191-pads{grid-template-columns:repeat(2,68px);gap:6px;opacity:.8}
+body.l218-land .l191-pads button{min-height:38px;font-size:12px;padding:0}body.l218-land .l191-pads button.sh{min-height:50px;font-size:13px}
+body.l218-land .l191-stick{opacity:.85}
+body.l218-land .l192-hold :is(.l191-exit,.l191-pz){display:none}
+body.l218-land .l191-pcard{width:min(480px,100%);min-width:0;box-sizing:border-box;max-height:calc(var(--h) - 24px);touch-action:pan-x pan-y}
+body.l218-land .l191-pause{padding:12px}
+/* Hero Combat */
+body.l218-land .hc-fs{padding:0 var(--sr) 0 var(--sl);box-sizing:border-box}body.l218-land .hc-top{padding:5px 8px}
+body.l218-land .hc-fs.touch .hc-body canvas.hc-cv{height:100%!important}
+body.l218-land .hc-fs.touch .hc-ctl,body.l218-land .hc-fs.touch .hc-ctl.f,body.l218-land .hc-fs.touch .hc-ctl.w{top:auto;height:auto;align-items:flex-end;background:none;border-top:0;padding:0 14px 12px}
+body.l218-land .hc-fs.touch .hc-joy{width:122px;height:122px;opacity:.95}
+body.l218-land .hc-fs.touch .hc-ctl.f .hc-btns{grid-template-columns:repeat(2,60px);gap:7px;opacity:.95}
+body.l218-land .hc-fs.touch .hc-ctl.f .hc-pad{width:60px;height:60px}body.l218-land .hc-ctl.f .hc-pad small{color:#fff;text-shadow:0 1px 2px #000}
+body.l218-land .hc-fs.touch .hc-ctl.w .hc-btns{grid-template-columns:repeat(2,66px)}body.l218-land .hc-fs.touch .hc-ctl.w .hc-pad{width:66px;height:66px}
+body.l218-land .hc-map{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px}body.l218-land .hc-mapbg{width:calc((var(--h) - 62px)*1.6);max-width:72vmax}body.l218-land .hc-mapfoot{flex-direction:column;flex-wrap:nowrap;justify-content:center;margin:0}body.l218-land .hc-mapfoot .hc-b{white-space:normal}
+body.l218-land .hc-res,body.l218-land .hc-mgres{padding:8px}
+body.l218-land .hc-resb{max-height:calc(var(--h) - 16px);overflow:auto;padding:10px 16px;max-width:520px}
+body.l218-land .hc-combobox{max-height:none}
+/* futebol de botão */
+body.l218-land .l117-fs{display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:0 var(--sr) 0 var(--sl);box-sizing:border-box}
+body.l218-land .l117-top{grid-column:1;grid-row:1;flex-direction:column;align-items:stretch;justify-content:space-between;gap:6px;padding:8px 0 4px 8px;background:none;min-height:0}
+body.l218-land .l117-top>button{margin:0;width:100%}body.l218-land .l117-top>button span{display:inline!important}
+body.l218-land .l117-sb{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:5px}
+body.l218-land .l117-tm{justify-content:center;max-width:100%}
+body.l218-land .l117-cw{grid-column:2;grid-row:1/3}
+body.l218-land .l117-hint{grid-column:1;grid-row:2;font-size:10.5px;padding:0 0 8px 8px}
+body.l218-land .l117-wait{padding:8px}body.l218-land .l117-end{max-height:calc(var(--h) - 16px);overflow:auto;padding:10px 18px}body.l218-land .l117-end span{font-size:32px}
+/* sinuca: a mesa é a tela inteira; botões, avisos e força ficam na madeira; o painel abre por cima */
+body.l218-land .p208{display:block;background:#2e1b14}
+body.l218-land .p208-board{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block;container-type:normal}
+body.l218-land .p208 .p208-board canvas{width:100%!important;height:100%!important;max-width:none;max-height:none;aspect-ratio:auto;object-fit:fill;filter:none}
+body.l218-land .p208-stage{display:none}
+body.l218-land .p208-pads{display:block;position:absolute;inset:0;pointer-events:none;padding:0 var(--sr) 0 var(--sl)}
+body.l218-land .p208-pads button{pointer-events:auto;position:absolute;left:calc(4px + var(--sl));width:38px;min-height:38px;padding:0;font-size:17px;border-radius:50%;background:#0b161ecc}
+body.l218-land .p208-pads [data-p208="close"]{top:28%}body.l218-land .p208-pads [data-p208="menu"]{top:58%}
+body.l218-land .p208-pads b,body.l218-land .p208-pads span{position:absolute;font-size:11.5px;line-height:20px;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
+body.l218-land .p208-pads b{top:1px}body.l218-land .p208-pads [data-p208-m1]{left:15%;color:#ffe19e}body.l218-land .p208-pads [data-p208-m2]{right:15%}
+body.l218-land .p208-pads span{bottom:1px;left:15%}
+body.l218-land .p208-pw{position:absolute;right:calc(15px + var(--sr));top:22%;bottom:22%;width:14px;border-radius:8px;background:#0b161e;border:1px solid #bca682;overflow:hidden}
+body.l218-land .p208-pw i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#62bc87,#d4b95a,#e87449);background-size:100% 100%}
+body.l218-land .p208-wrap{display:none;position:absolute;z-index:2;right:calc(52px + var(--sr));top:26px;bottom:26px;width:min(330px,46%)!important;height:auto;min-height:0;padding:10px 12px;gap:7px;border:1px solid #bca682;border-radius:14px!important;box-shadow:0 10px 40px #000c;overflow:auto;touch-action:pan-x pan-y}
+body.l218-land .p208.open .p208-wrap{display:flex}
+body.l218-land .p208 header small,body.l218-land .p208-tools{display:none}body.l218-land .p208 h2{font-size:16px;margin:0}
+body.l218-land .p208-wrap button{min-height:34px;padding:6px 10px;font-size:12.5px;margin:0}
+body.l218-land .p208 nav button{flex:1 1 auto;font-size:11.5px;padding:5px 7px}
+body.l218-land .p208-score{padding:7px 10px}body.l218-land .p208-score b{font-size:14px}body.l218-land .p208-score small{font-size:11px}
+body.l218-land .p208-result{font-size:12px;padding:0}body.l218-land .p208-actions input{height:36px;min-height:0;width:100%;max-width:none}body.l218-land .p208-actions button{width:100%}
+body.l218-land .p208-rank{margin:0;min-height:0;flex:none}
+body:not(.l218-land) .p208-pads{display:none}
+/* telas baixas (celular pequeno) */
+body.l218-land .l117-fs{container-type:size}
+@container (max-height:365px){
+ body.l218-land .l117-top{gap:3px;padding-top:6px}body.l218-land .l117-top>button{padding:4px 8px}
+ body.l218-land .l117-hint{font-size:9px;line-height:1.25;padding-bottom:5px}
+}
+</style>
+<script>
+/* ===== Lote 218 · Jogos em tela cheia na horizontal (celular) =====
+   Android: tela cheia do navegador + trava na horizontal. Onde isso não existe (iPhone, aplicativo),
+   a tela do jogo é desenhada girada enquanto o aparelho estiver em pé; ao virar, encaixa sozinha. */
+const L218={el:null,fs:false,out:false,rot:false,t:0,nt:0};
+function l218Touch(){try{return !document.body.classList.contains("pc")&&(matchMedia("(pointer: coarse)").matches||("ontouchstart" in window&&innerWidth<1000))}catch(e){return false}}
+function l218Cur(){return L208UI.el||(FB7G&&FB7G.el)||document.querySelector(".l190-bb-ov.l191-live")||HC.el||null}
+/* ponto da tela em coordenadas do elemento (w/h sem o giro) */
+function l218Pt(el,cx,cy){const r=el.getBoundingClientRect();return L218.rot?{x:cy-r.top,y:r.right-cx,w:r.height,h:r.width}:{x:cx-r.left,y:cy-r.top,w:r.width,h:r.height}}
+/* largura reservada de cada lado para os controles do Hero Combat */
+function l218Pad(){return HC.touch&&document.body.classList.contains("l218-land")?144:0}
+function l218Pool(land){const u=L208UI,el=u.el,bd=el&&el.querySelector(".p208-board");if(!bd)return;const st=el.querySelector(".p208-stage"),to=land?el:st;if(bd.parentNode!==to)to.prepend(bd);u.drawKey=""}
+function l218Typing(){const a=document.activeElement;return !!a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|submit)$/.test(a.type))}
+function l218Layout(){const b=document.body,on=!!L218.el&&l218Touch(),up=innerHeight>innerWidth,land=on&&!(up&&l218Typing()),rot=land&&up;
+ if(rot){b.style.setProperty("--l218w",innerHeight+"px");b.style.setProperty("--l218h",innerWidth+"px")}
+ L218.rot=rot;b.classList.toggle("l218-on",!!L218.el);b.classList.toggle("l218-land",land);b.classList.toggle("l218-rot",rot);l218Pool(land)}
+function l218Lock(){try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape");if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function l218Native(){
+ if(L218.el&&l218Touch()){
+  if(document.fullscreenElement)return l218Lock();
+  const d=document.documentElement;if(L218.out||!d.requestFullscreen)return;
+  try{const p=d.requestFullscreen({navigationUI:"hide"});if(p&&p.then)p.then(()=>{L218.fs=true;if(L218.el)l218Lock();else l218Native()}).catch(()=>{})}catch(e){}
+ }else if(!L218.el){
+  try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+  if(L218.fs&&document.fullscreenElement)try{document.exitFullscreen().catch(()=>{})}catch(e){}
+  L218.fs=false}
+}
+function l218Sync(){const el=l218Cur();if(el!==L218.el){if(!L218.el)L218.out=false;L218.el=el;clearTimeout(L218.nt);L218.nt=setTimeout(l218Native,30)}l218Layout()}
+const l218Hook=f=>function(){try{return f.apply(this,arguments)}finally{try{l218Sync()}catch(e){console.error("L218",e)}}};
+hcOpen=l218Hook(hcOpen);hcClose=l218Hook(hcClose);
+l117Open=l218Hook(l117Open);l117CloseNow=l218Hook(l117CloseNow);
+l208Open=l218Hook(l208Open);l208Close=l218Hook(l208Close);
+window.addEventListener("resize",l218Layout);
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&L218.fs){L218.fs=false;if(L218.el)L218.out=true}l218Layout()});
+/* partida online começa sem toque: a tela cheia entra no primeiro toque */
+document.addEventListener("pointerup",()=>{if(L218.el&&!L218.fs&&!L218.out&&!document.fullscreenElement&&l218Touch())l218Native()},true);
+/* escrevendo com o aparelho em pé, a tela volta a ficar em pé para combinar com o teclado */
+document.addEventListener("focusin",()=>{if(L218.el){clearTimeout(L218.t);l218Layout()}});
+document.addEventListener("focusout",()=>{if(L218.el){clearTimeout(L218.t);L218.t=setTimeout(l218Layout,350)}});
+try{L81_LOG.unshift(["Lote 218","25/12/2026","Jogos em tela cheia na horizontal",`CELULAR
+- Basquete, Hero Combat, Sinuca e Futebol de Botão abrem em tela cheia com o celular na horizontal.
+- No iPhone, ou com o giro da tela travado, o jogo já aparece deitado: é só virar o aparelho.
+- Sinuca: a mesa ocupa a tela inteira; o menu abre no botão ☰.
+- Hero Combat: os botões ficam nos cantos e a câmera mantém os lutadores no meio, sem nada na frente.
+- Futebol de Botão: placar e botões ao lado do campo.
+SINUCA
+- Desistir e sair da partida usam a janela do jogo, e os avisos aparecem na frente da mesa.`])}catch(e){}
 </script>
 </body></html>
