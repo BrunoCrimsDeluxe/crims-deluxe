@@ -1,0 +1,85 @@
+{
+ "corridas": "undergroundPick settleUndergroundRace garageBuy garageBuyUsed raceUsedRefresh raceTransferDriver raceAdDeal garageRepair garageUpgrade garageSell startRaceChamp raceSponsor raceHireDriver raceHireMechanic raceExpand rcgo kDeliver l161Paint l161save repairAll",
+ "futebol": "wcAdvance wcRegister wcBet startClubLeague clubMatch buyPlayer playRound clubSell clubTrain clubCup clubCupBet clubCupPlay fpick fbTickets fbTrain fbMarketRefresh fbStadBuy ligaEnd ligaDaily tkCollect betPlace betCard ybScout ybSell l56Premios l117Finish l117Ins l117Sair l117Prem l156BrFix l156Up l156YBuy l156YRef l156CBuy l156CSell l156CRef gymYoga injTreat therapy",
+ "basquete": "l190BbDay l190BbStadUp l190BbHireCoach l190BbSponsor l190BbEnd",
+ "rpg": "rpgVictory rpgRecruit rpgTrain rpgSellItem rpgStory relicBuy relicSell relicRefresh oasisBuy rpgBagOverflow rpgInvSell rpgInvSellAll rpgBagExpand rpgRelSellAll rpgBuyPower rpgTalReset rpgForge finalBoss dunDoor eggMake l22Reward",
+ "hexen": "cgBuy cgShopBuy cgBasic cgSellOne cgSellDup cgFinish cgEnter maStart maFinish maPack maBuy maSellC maTorGo maTorAfter l71Ins l71Sair l71Prem l85MaClaim l85MaChest l90Receber l90Abrir l90Comprar l90Prensa l90FRoll l90FArt l90Forjar l94SellX",
+ "cassino": "end dartStart dartThrow sin rol bj l15Pay pkStart pkShow pkGo dmStart chStart sinStart sinShot darStart darThrow l22CampIn l22CampRes l22Join sin38End l85BjDbl pacStock pacEnd click buEndHand mgOver pbFinish trEndHand l120Ins l120Prem suEndHand l122Ins l122Sair l122Prem ucEnd ldEnd cqEnd cwG cwSoloEnd l129Pay cqoFin l208Settle l208New l52BfEnd open",
+ "loteria": "draw ltbuy l103LotDraw",
+ "imoveis": "imvDaily imvBuy imvSell imvFix imvRefresh l33ImvLv",
+ "bolsa": "trade day bvDaily bvBuy bvSell l95Trade l95LiqOld l95Sonda",
+ "espaco": "l40SpNew l40SpUp l40Launch l40LnEnd l40SpDay l42Sci l42Rp l56Up l56Fix l56Day l56Sol l68HosEnd l68AmiAct l74Hire l74Go l74Day l75Day l75Op l75UpWh l75UpF l75ShBuy l75ShUp l75ShSell l75PHire l93GravK",
+ "cambio": "l82Cv l82Pack",
+ "politica": "polLoan polRun polFund polEmp l24PopDay l24Com l24Tv l24Ev l24Don l24Send l24Rec l24Cons l24Ali l30Dit l30Impeach l30Raid l30QuizEnd act l30Orders l33Coal l33Desv l36Run l36LawMake l36LawDay l36SenVote l36Cab l36CabRun l36CabDay l38DesvAll l64Pay l88Criar l88Vot l88Dorme",
+ "guerra": "l23Xp l23EndJob l23Result cuff l23WarEnd l23WarBuy l23Rf l23Op l23Bond l24Peace l26CopCollect l30Rec l30Train l30TrainAll l38WarGo l85GwSync l85GwStart name",
+ "gangue": "conq org rec up ggFight ggArm ggDef ggParty ggOp ggTruce ggHeist ggBoss ggRaid ggSpy ggSab ggPact l30Coup l36Band l36Stock l36Arm l36FavDay l46Def l46Atk l66Sell l66Buy l66BuyAll tdefBuy l26MisTick l26Train l26Bonus l26Ask",
+ "vizinhos": "l48Apply l48Act l48Gift l48Lend l48Pay l48Assoc baiGift baiDate baiWed baiEv baiFightDo npcGift dGift",
+ "crime": "crime fight bail buy sell sellAll gear hsell bribe plate delBail delProm l30RR l30Talk l38FcGo l38Twr l164MkRes",
+ "trabalho": "work jobDone phoneDo baiHire baiDay facEnroll facClass l36Aula l40ExGo l40EscNew l40EscUp l40Take l40Resolve l40EscDay l39BkNew l39BkAg l39BkTake l39BkPut l39MgEnd hireStaff gym gymXp gymBox plan trainStamina",
+ "industria": "brbuild brew dbuy dbuyQty dsellQty dsell dsellall dsellgroup fbuild fmake ffbuild ffmake buyRaw buyRawN warehouse settleIndustry refUse ordDo l23AutoSell k",
+ "boate": "ncenter ncbuy ocSell ocdj ocUpgrade ocVip clubEat clubSmoke clubAct clubHire clubDaily l33Dj l24MgrRun l24RestEnter l24RestPay l24RestLeave venderGarcom",
+ "aeroporto": "l26CorEnd l26AirDay l26Buy l26Sell l26Sec l26Term l26AlNew l26PlBuy l26PlUsed l26PlSell l26PlUp l26PlFix l26NewRoutes l26GBuy l26GSell l36MgEnd l114Tick l114Solve l114Propina l114VanGo l114VanArrive l114Ger l114Up l114MgEnd l115Sim",
+ "mapa": "l142Faint l142Win l144Busted l144MWin l145CopDown l146Board l147RetStep l147Buy l149Smoke l150TaxiPay l162PzAct l162Buy pagar l195BlitzAction l200Capture l200Delivery",
+ "fazenda": "l170Sell l170Buy l171Hire",
+ "historia": "story check prkPick pres tutClaim",
+ "renda": "biz l33BizMgr l33BizMk l34BizAuto l91Renda",
+ "banco": "cdbApply fiiApply fiiRedeem fiiInvest dep wd loan repay settleCDB settleFII l33Bank",
+ "admin": "adm l49SetPath l104Cc",
+ "vida": "hurt rest100 eat heal hospTreat hospMed hospVac hospDischarge hospPlan rehab survHelp casaUp movBuy movSwap movSell hsBuy hsRef hsEat mkBuy buyHeatKit sleep casadorme l159Buy l164SetGen l104Gear",
+ "_trechos": {
+  "newDay": [
+   [
+    "mg.",
+    "corridas"
+   ],
+   [
+    "raceWages",
+    "corridas"
+   ],
+   [
+    "S.stk",
+    "bolsa"
+   ],
+   [
+    "hospPlan",
+    "vida"
+   ],
+   [
+    "l30Arrego",
+    "gangue"
+   ],
+   [
+    "L31_PSAL",
+    "guerra"
+   ],
+   [
+    "l27Iptu",
+    "imoveis"
+   ],
+   [
+    "l114Sal",
+    "aeroporto"
+   ],
+   [
+    "",
+    "banco"
+   ]
+  ],
+  "step": [
+   [
+    "CARS.length",
+    "corridas"
+   ],
+   [
+    "",
+    null
+   ]
+  ],
+  "topo": [
+   [
+    "",
+    "trabalho"
+   ]
+  ]
+ }
+}

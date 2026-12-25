@@ -50,7 +50,8 @@ function l224Journal(o){
  if(j.events.length>L224_MAX){j.dropped=(Number(j.dropped)||0)+j.events.length-L224_MAX;j.events=j.events.slice(-L224_MAX)}
  return j
 }
-function l224Record(o,account,before,after,source=l224Origin()){
+function l224Record(o,account,before,after,source){
+ const tag227=l227Take();if(!source)source=L224_CONTEXT||tag227||(L224_SUSPEND||before===after?"":l224Origin());
  if(L224_SUSPEND||before===after)return;
  const j=l224Journal(o);
  if(before===null||after===null){j.dropped=Math.min(1000000000,(Number(j.dropped)||0)+1);return}
