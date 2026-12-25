@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v219</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v220</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6935,7 +6935,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s&&Number(o.l214ver)>=215&&o.l215s!==o.last)}/* a v214 grava l214ver=214 ao enviar para a nuvem e continua valendo */
-function l215Mark(o){o.l215s=o.last;o.l214ver=219;return o}
+function l215Mark(o){o.l215s=o.last;o.l214ver=220;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(!r||l215Old(r))return null;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
   const L=window.CD3_LOAD;L.ok=false;L.msg="Uma versão antiga do jogo mexeu neste save. O jogo voltou para a última cópia da versão atual (dia "+r.day+"). Feche as abas e cópias antigas do jogo.";return r}catch(e){return null}}
@@ -16177,7 +16177,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v219";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v220";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16216,7 +16216,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{S.l214ver=219;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
+function l43Json(){try{S.l214ver=220;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(L43.busy)return false;L43.busy=1;
@@ -19042,12 +19042,13 @@ async function l214Vip(cc,what,fn){
  const before=S,session=l43Sess();if(!l85Has(cc))return toast("💱 Saldo CCoin insuficiente.");
  if(!await uiConfirm("💎 Pago com CCoin\n\n"+what+"\nPreço: "+l82C(cc)+"\nSeu saldo: "+l214CCText()))return false;
  if(S!==before||l43Sess()?.uid!==session?.uid||!l85Has(cc))return false;
- const oldPay=pay;let paid=false;
- // All the original upgrade/car/club callbacks charge synchronously using pay.
+ const oldPay=pay,oldAsk=uiConfirm;let paid=false;
+ // The original callbacks charge using pay; some (house, property, stadium, prosecutor) ask again in R$ first. That second question is answered here.
  pay=function(cost){if(paid||!Number.isFinite(cost)||cost<0)return 0;paid=l82Pay(cc,what);return paid?1:0};
- let result;try{result=fn()}finally{pay=oldPay}
- // restore immediately, before any await/timer can run unrelated actions.
- await result;
+ uiConfirm=async()=>true;
+ let on=true;const back=()=>{if(on){on=false;pay=oldPay;uiConfirm=oldAsk}};
+ // With the question already answered only microtasks are left; the timer restores everything before any click or other timer if a callback waits for something else.
+ const guard=setTimeout(back,0);try{await fn()}finally{clearTimeout(guard);back()}
  if(paid){toast("💎 "+what+" · −"+l82C(cc));save()}return paid
 }
 async function l85ViaCC(cc,what,brl,fn){return l214Vip(cc,what,fn)}
@@ -20839,9 +20840,10 @@ try{HOSP_PLANS.forEach(p=>{if(p.k==="basico"){p.fee=0;p.grave=.05;p.disc=.75;p.c
 function l99Plan(){const H=hospState();if(H.plan&&!(+H.pu>0))H.pu=S.day+7;/* quem já tinha plano pago em R$ ganha 7 dias */return H}
 A.hospPlan=async function(k){const p=HOSP_PLANS.find(x=>x.k===k);if(!p)return;const H=l99Plan();
  if(!k){if(!H.plan)return;if(!await uiConfirm("Cancelar o plano de saúde? Os dias que faltam não voltam em CCoin."))return;H.plan="";H.pu=0;log("🏥 Plano de saúde cancelado.");try{R(1)}catch(e){}return}
- const X=L99_PLAN[k];if(!X)return;const same=H.plan===k&&+H.pu>S.day;
- const ok=await l85ViaCC(X.cc,`${p.n} por ${L99_PLAN_DAYS} dias${same?" (renovação: soma aos dias que faltam)":""}`,1,async()=>{S.money-=1});
- if(!ok)return;H.pu=(same?+H.pu:S.day)+L99_PLAN_DAYS;H.plan=k;log(`🏥 ${p.n} ativo até o dia ${H.pu} (${l82C(X.cc)}).`);try{R(1)}catch(e){}};
+ const X=L99_PLAN[k];if(!X)return;const renew=()=>{const h=hospState();return h.plan===k&&+h.pu>S.day};
+ const ok=await l85ViaCC(X.cc,`${p.n} por ${L99_PLAN_DAYS} dias${renew()?" (renovação: soma aos dias que faltam)":""}`,1,()=>{
+  if(!pay(X.cc))return;const h=hospState();h.pu=(renew()?+h.pu:S.day)+L99_PLAN_DAYS;h.plan=k;log(`🏥 ${p.n} ativo até o dia ${h.pu} (${l82C(X.cc)}).`)});
+ if(ok)try{R(1)}catch(e){}};
 {const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{const H=l99Plan();if(H.plan&&+H.pu<=S.day){const p=HOSP_PLANS.find(x=>x.k===H.plan);H.plan="";H.pu=0;log("🏥 "+(p?p.n:"Plano")+" venceu. Renove no Hospital com CCoin.");toast("🏥 Seu plano de saúde venceu.")}}catch(e){}return r}}
 /* recuperação extra do plano (o Premium do Lote 54 dava vida +30% e energia +50%) */
 {const _st=step;step=function(dt){const hu0=S.hu,th0=S.th;const r=_st.apply(this,arguments);try{dt=Number(dt)||0;const H=hospState(),X=L99_PLAN[H.plan||""];if(dt>0&&X&&S.hp>0){
@@ -36284,5 +36286,10 @@ Toque na bola branca do canto para escolher onde o taco bate: em cima a branca s
 
 PRECISÃO
 A linha mostra a batida exata, para onde vai a bola da vez e para onde vai a branca. Vale no solo e no campeonato online.`])}catch(e){}
+try{L81_LOG.unshift(["Lote 220","25/12/2026","Plano de saúde volta a funcionar",`HOSPITAL
+- Contratar ou renovar o Plano Básico (₵ 15) e o Premium (₵ 40) desconta a CCoin e ativa o plano por 30 dias.
+
+COMPRAS EM CCOIN
+- Casas VIP, imóveis acima de R$ 10 milhões, estádios e o suborno do promotor mostravam o preço em CCoin, mas cobravam em reais. Agora cobram a CCoin mostrada, com uma confirmação só.`])}catch(e){}
 </script>
 </body></html>

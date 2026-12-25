@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const h=fs.readFileSync(__dirname+'/../index.html','utf8');
 const section=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b,i);assert(i>=0&&j>i,a);return h.slice(i,j)};
-const messages=[],C={console, M:String,toast:x=>messages.push(x),log:x=>messages.push(x), S:{bank:100,money:200,day:20,l18:{pol:{treas:20}},l30:{dit:{on:1}},l36:{},l82:{cc:9_999_999_999_821.27}},l43Sess:()=>null,l47G:()=>null,save(){},uiConfirm:async()=>true};
+const messages=[],C={console,setTimeout,clearTimeout, M:String,toast:x=>messages.push(x),log:x=>messages.push(x), S:{bank:100,money:200,day:20,l18:{pol:{treas:20}},l30:{dit:{on:1}},l36:{},l82:{cc:9_999_999_999_821.27}},l43Sess:()=>null,l47G:()=>null,save(){},uiConfirm:async()=>true};
 C.POL=()=>C.S.l18.pol;C.L30=()=>C.S.l30;C.L36=()=>C.S.l36;
 vm.createContext(C);
 function run(x){return vm.runInContext(x,C)}
