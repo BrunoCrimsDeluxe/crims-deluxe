@@ -6,7 +6,7 @@ const uid='test-player',other='another-player',session={uid,at:'test'},source=[1
 let upOk=true,patchFail=false,ask=true,account=uid,trace=[],logs=[];
 const C={queueMicrotask,console:{warn(){}},S:{money:2000,res:0,pres:16,mult:1,ach:{},ch:0,fp:0,l59u:uid},L48:{acoes:[]},L43:{paused:0},L7:()=>({stress:0}),GIFTS:[],M:x=>String(x),log:x=>logs.push(x),toast:x=>logs.push(x),hurt(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),ri:()=>10,l43Sess:()=>({uid:account}),l59Foreign:()=>C.S.l59u!==account,l207SameSession:s=>s.uid===account,save(){trace.push('local-save')},l43Up:async force=>{assert.equal(force,false);trace.push('cloud-save');return upOk},l43Fetch:async(path,opt)=>{trace.push('ack');assert(path.includes('para=eq.'+uid));assert(path.includes('&visto=eq.false'));assert.equal(opt.b.visto,true);if(patchFail)throw Error('network');return null},nw:()=>1e7,uiConfirm:async()=>ask,def:()=>({money:2000,bank:0,pres:0,day:1}),l71G:()=>{C.S.l39||={};C.S.l39.ma||={};C.S.l39.ma.l71||={};return C.S.l39.ma.l71},L81_LOG:[]};
 vm.createContext(C);
-vm.runInContext(fs.readFileSync(__dirname+"/../dev/lote224.js","utf8"),C);
+vm.runInContext(fs.readFileSync(__dirname+'/../dev/lote227/cliente227.js','utf8'),C);vm.runInContext(fs.readFileSync(__dirname+"/../dev/lote224.js","utf8"),C);
 vm.runInContext("S=l224Wrap(S)",C);
 vm.runInContext(section('function l48L(){','function l48Bai('),C);
 vm.runInContext(section('async function l48Apply(s){','/* a casa do servidor acompanha'),C);

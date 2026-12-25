@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const h=fs.readFileSync(__dirname+'/../index.html','utf8'),src=fs.readFileSync(__dirname+'/../dev/lote224.js','utf8'),ui=fs.readFileSync(__dirname+'/../dev/extrato224.js','utf8');
 const section=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b,i);assert(i>=0&&j>i,a);return h.slice(i,j)};
-assert(h.includes(src)&&h.includes(ui));assert(h.includes('· v224</title>')&&h.includes('L43_VER="v224"'));
+assert(h.includes(src)&&h.includes(ui));assert(+h.match(/· v(\d+)<\/title>/)[1]>=224&&+h.match(/L43_VER="v(\d+)"/)[1]>=224);
 const C={queueMicrotask,console,toast(){},M:String,log(){},S:null};
-vm.createContext(C);const run=x=>vm.runInContext(x,C),obj=x=>JSON.parse(JSON.stringify(x));
+C.l227Take=()=>null;vm.createContext(C);const run=x=>vm.runInContext(x,C),obj=x=>JSON.parse(JSON.stringify(x));
 run(src);run(section('function l214Units(','function hurt('));
 run(section('function l214CCRead(G){','function l82F('));
 run('S=l224Wrap({money:5000,bank:1000,loan:0,fii:{principal:0},cdb:[],day:3,l82:{cc:2,ccu:"2000000000000"}})');
