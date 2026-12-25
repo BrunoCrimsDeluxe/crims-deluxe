@@ -4,8 +4,10 @@ assert(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)?.[1])>=212);
 const section=(a,b)=>{const i=h.indexOf(a),j=h.indexOf(b,i);assert(i>=0&&j>i,a);return h.slice(i,j)};
 const uid='test-player',other='another-player',session={uid,at:'test'},source=[1,2,3,4].map((id,i)=>({id,para:uid,tipo:'devolver',valor:i===3?100000:5000000,visto:true}));
 let upOk=true,patchFail=false,ask=true,account=uid,trace=[],logs=[];
-const C={console:{warn(){}},S:{money:2000,res:0,pres:16,mult:1,ach:{},ch:0,fp:0,l59u:uid},L48:{acoes:[]},L43:{paused:0},L7:()=>({stress:0}),GIFTS:[],M:x=>String(x),log:x=>logs.push(x),toast:x=>logs.push(x),hurt(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),ri:()=>10,l43Sess:()=>({uid:account}),l59Foreign:()=>C.S.l59u!==account,l207SameSession:s=>s.uid===account,save(){trace.push('local-save')},l43Up:async force=>{assert.equal(force,false);trace.push('cloud-save');return upOk},l43Fetch:async(path,opt)=>{trace.push('ack');assert(path.includes('para=eq.'+uid));assert(path.includes('&visto=eq.false'));assert.equal(opt.b.visto,true);if(patchFail)throw Error('network');return null},nw:()=>1e7,uiConfirm:async()=>ask,def:()=>({money:2000,bank:0,pres:0,day:1}),l71G:()=>{C.S.l39||={};C.S.l39.ma||={};C.S.l39.ma.l71||={};return C.S.l39.ma.l71},L81_LOG:[]};
+const C={queueMicrotask,console:{warn(){}},S:{money:2000,res:0,pres:16,mult:1,ach:{},ch:0,fp:0,l59u:uid},L48:{acoes:[]},L43:{paused:0},L7:()=>({stress:0}),GIFTS:[],M:x=>String(x),log:x=>logs.push(x),toast:x=>logs.push(x),hurt(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),ri:()=>10,l43Sess:()=>({uid:account}),l59Foreign:()=>C.S.l59u!==account,l207SameSession:s=>s.uid===account,save(){trace.push('local-save')},l43Up:async force=>{assert.equal(force,false);trace.push('cloud-save');return upOk},l43Fetch:async(path,opt)=>{trace.push('ack');assert(path.includes('para=eq.'+uid));assert(path.includes('&visto=eq.false'));assert.equal(opt.b.visto,true);if(patchFail)throw Error('network');return null},nw:()=>1e7,uiConfirm:async()=>ask,def:()=>({money:2000,bank:0,pres:0,day:1}),l71G:()=>{C.S.l39||={};C.S.l39.ma||={};C.S.l39.ma.l71||={};return C.S.l39.ma.l71},L81_LOG:[]};
 vm.createContext(C);
+vm.runInContext(fs.readFileSync(__dirname+"/../dev/lote224.js","utf8"),C);
+vm.runInContext("S=l224Wrap(S)",C);
 vm.runInContext(section('function l48L(){','function l48Bai('),C);
 vm.runInContext(section('async function l48Apply(s){','/* a casa do servidor acompanha'),C);
 vm.runInContext(section('function l212KeepPrestige(before,after){','let L212_PRESTIGE_BUSY'),C);
@@ -40,7 +42,7 @@ vm.runInContext(section('let L212_PRESTIGE_BUSY=false;','try{L81_LOG.unshift(["L
  // Wrong account and cancelled prestige leave state intact.
  account=other;C.L48.acoes=[{id:99,para:uid,tipo:'devolver',valor:5e6,visto:false}];await C.l48Apply(session);assert.equal(C.S.money,2000);account=uid;
  ask=false;const s=C.S;await C.A.pres();assert.equal(C.S,s);
- assert(h.includes('l212KeepPrestige(before,S);log("🌟 Prestígio "'));
+ assert(h.includes('l212KeepPrestige(before,S)});log("🌟 Prestígio "'));
  assert(h.includes('const L24_SLEEP=1000'));assert(h.includes('function l211Close('));
  console.log('PASS: historical R$15M never repaid; new payments once, pending ACK retry, confirmed cloud save before ACK, wrong-account guard, prestige keeps all receipt/claim markers and no old cash');
 })().catch(e=>{console.error(e);process.exit(1)});

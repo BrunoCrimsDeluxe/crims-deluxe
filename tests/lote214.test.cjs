@@ -5,6 +5,7 @@ const messages=[],C={console,setTimeout,clearTimeout, M:String,toast:x=>messages
 C.POL=()=>C.S.l18.pol;C.L30=()=>C.S.l30;C.L36=()=>C.S.l36;
 vm.createContext(C);
 function run(x){return vm.runInContext(x,C)}
+run(fs.readFileSync(__dirname+'/../dev/lote224.js','utf8'));
 run(section('function l214Units(','function hurt('));
 run(section('function l214SeparateTreasury(){','function l36DitSync(){'));
 run(section('function l214CCRead(G){','function l82F(').replace('function L82(){','function L82(){'));

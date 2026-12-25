@@ -6,7 +6,7 @@ assert(+V>=215);assert.equal(h.match(/L43_VER="v(\d+)"/)[1],V);assert.equal(h.ma
 /* carimbo dos saves */
 const store={},C={console,CD3_SLOT:1,K:'k',window:{},fromOld:x=>x,def:()=>({money:1,novo:1}),fix:x=>x};
 C.localStorage=new Proxy(store,{get:(t,k)=>k==='getItem'?x=>t[x]??null:k==='setItem'?(x,v)=>{t[x]=String(v)}:t[k]});
-vm.createContext(C);vm.runInContext(section('function cd3Parse(raw)','let S=load()'),C);
+vm.createContext(C);vm.runInContext(section('function cd3Parse(raw)','/* Lote 224: diário local'),C);
 const load=o=>{store.k=JSON.stringify(o);return C.load()};
 const good={money:100,last:50,l215s:50,l214ver:215,day:9};store.crims3_l215_1=JSON.stringify(good);
 assert.equal(load({money:7,last:1}).money,7,'save sem carimbo é aceito');
