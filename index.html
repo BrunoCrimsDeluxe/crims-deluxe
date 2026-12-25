@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v215</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v216</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -951,6 +951,10 @@ body.l10-day{background:linear-gradient(180deg,#bfa04a 0%,#a98a38 55%,#937630 10
 .l15-cp{font-size:clamp(22px,8vw,34px);line-height:1;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",serif}
 .l15-cp.w{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 2px #000}
 .l15-cp.b{color:#141414;text-shadow:0 0 1px #fff8}
+.l15-cp{display:flex;width:88%;height:88%;pointer-events:none}.l15-cp svg{display:block;width:100%;height:100%;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.l15-cp.w svg{fill:#fff;stroke:#1a1a1a}.l15-cp.b svg{fill:#1b1b1f;stroke:#f4f0e4;stroke-width:1.1}.l15-cp svg .n{fill:none}.l15-cp.w svg .o{fill:#1a1a1a;stroke:none}.l15-cp.b svg .o{fill:#f4f0e4;stroke:none}
+.factory-nav button{min-width:0}@media(max-width:400px){.factory-nav button{font-size:10.5px!important;letter-spacing:-.4px;padding-left:1px!important;padding-right:1px!important}}
+.l216-i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;border:1px solid #888}.l216-i.w{background:#fff}.l216-i.b{background:#111;border-color:#eee}
 /* roleta */
 .l15-wheel{width:84px;height:84px;margin:4px auto 6px;border-radius:50%;background:conic-gradient(#a8231c 0 10%,#141414 0 20%,#a8231c 0 30%,#141414 0 40%,#1f7a4c 0 45%,#a8231c 0 55%,#141414 0 65%,#a8231c 0 75%,#141414 0 85%,#a8231c 0 95%,#141414 0);display:flex;align-items:center;justify-content:center;border:4px solid #c9a14a}
 .l15-wheel span{width:44px;height:44px;border-radius:50%;background:#1a1206;color:#ffe2a0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
@@ -6931,7 +6935,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s&&Number(o.l214ver)>=215&&o.l215s!==o.last)}/* a v214 grava l214ver=214 ao enviar para a nuvem e continua valendo */
-function l215Mark(o){o.l215s=o.last;o.l214ver=215;return o}
+function l215Mark(o){o.l215s=o.last;o.l214ver=216;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(!r||l215Old(r))return null;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
   const L=window.CD3_LOAD;L.ok=false;L.msg="Uma versão antiga do jogo mexeu neste save. O jogo voltou para a última cópia da versão atual (dia "+r.day+"). Feche as abas e cópias antigas do jogo.";return r}catch(e){return null}}
@@ -10788,12 +10792,21 @@ A.chSq=function(i){const G=chSt();if(!G||G.done)return;i=+i;if(G.sel!=null){cons
    if(G.b.filter(Boolean).length<=2)return chEnd(G,"draw","Só restam os reis.");if(G.plies>=200)return chEnd(G,"draw","Limite de lances.");G.msg=chInCheck(G.b,true)?"⚠️ Xeque! Proteja o rei.":"Sua vez.";return}}
  if(chW(G.b[i])){G.sel=G.sel===i?null:i;return}G.sel=null};
 A.chQuit=async function(){const G=chSt();if(!G||G.done)return;if(!await uiConfirm("Desistir da partida de Xadrez? Você perde a aposta."))return;chEnd(G,"lose","Você desistiu.")};
+/* Lote 216: peças em SVG; os símbolos ♟♜ viram emoji preto em vários celulares e ignoram a cor */
+const L216_CH={
+ p:'<circle cx="22.5" cy="13" r="5.5"/><path d="M18 19.5h9l-1.5 3c1 5 3.500 7.500 5 11.500h-16c1.500-4 4-6.500 5-11.500z"/><path d="M12 39c0-3 2-5 4-5h13c2 0 4 2 4 5z"/>',
+ r:'<path d="M12 8h5v4h3.500V8h4v4H28V8h5v8l-3 3H15l-3-3z"/><path d="M16 19h13l1.500 13h-16z"/><path d="M10 39v-4l3-3h19l3 3v4z"/>',
+ n:'<path d="M14 34c0-8 7-10 7.500-15-3 1-5 3.500-8 5.500-2 1-4.500-1-4-3.500 2-3 3-7 6-10l1-5 4 3c8 0 14 7 13.500 25z"/><circle class="o" cx="17" cy="14.500" r="1.200"/><path d="M11 39v-3l2-2h21l2 2v3z"/>',
+ b:'<circle cx="22.5" cy="7" r="2.500"/><path d="M22.500 9.500c-6 4.500-8 8.500-7 13 .5 2 2 3.500 3 4.500h8c1-1 2.500-2.500 3-4.500 1-4.500-1-8.500-7-13z"/><path class="n" d="M22.500 14v8M19 18h7"/><path d="M18 27h9l2 6H16z"/><path d="M10 39c0-3.500 3-6 6-6h13c3 0 6 2.500 6 6z"/>',
+ q:'<path d="M9 14l5 17h17l5-17-7 8-1.500-12-5 11-5-11L16 22z"/><circle cx="9" cy="12.500" r="2.300"/><circle cx="17.500" cy="9" r="2.300"/><circle cx="27.500" cy="9" r="2.300"/><circle cx="36" cy="12.500" r="2.300"/><path d="M11 39c0-4 1.500-8 3-8h17c1.500 0 3 4 3 8z"/>',
+ k:'<path d="M21 4h3v3h3v3h-3v4h-3v-4h-3V7h3z"/><path d="M22.500 13c4 0 5 3 4 6 4-4 11-3 11 3 0 4-4 7-6 10h-18c-2-3-6-6-6-10 0-6 7-7 11-3-1-3 0-6 4-6z"/><path d="M11 39c0-4 1.500-7 3-7h17c1.500 0 3 3 3 7z"/>'};
+function l216Pc(p){return `<svg viewBox="0 0 45 45" aria-hidden="true">${L216_CH[p.toLowerCase()]||""}</svg>`}
 function chView(){const G=chSt(),b=G?G.b:chInit(),on=G&&!G.done,tg=on&&G.sel!=null?chLegal(b,true).filter(m=>m[0]===G.sel).map(m=>m[1]):[],last=G&&G.last||[],chk=on&&chInCheck(b,true)?b.indexOf("K"):-1;
  const cells=b.map((p,i)=>{const r=i>>3,c=i&7,dk=(r+c)%2===1,cls=["l15-sq",dk?"d":"l",G&&G.sel===i?"sel":"",tg.includes(i)?"tg":"",last.includes(i)?"ls":"",i===chk?"chk":""].filter(Boolean).join(" ");
-  const pc=p?`<span class="l15-cp ${chW(p)?"w":"b"}">${CH_G[p.toLowerCase()]}︎</span>`:"";return on?`<button class="${cls}" data-a="chSq" data-p="${i}">${pc}</button>`:`<div class="${cls}">${pc}</div>`}).join("");
+  const pc=p?`<span class="l15-cp ${chW(p)?"w":"b"}">${l216Pc(p)}</span>`:"";return on?`<button class="${cls}" data-a="chSq" data-p="${i}">${pc}</button>`:`<div class="${cls}">${pc}</div>`}).join("");
  const mat=w=>b.filter(p=>p&&chW(p)===w&&p.toLowerCase()!=="k").reduce((a,p)=>a+Math.round(CH_V[p.toLowerCase()]),0);
  const btns=on?B("🏳️ Desistir","chQuit","","s2"):B("▶ Nova partida · aposta "+M(l15Bet()),"chStart","","y",S.money<l15Bet());
- return `<div class="card l15-game"><h2>♞ Xadrez</h2><div class="l15-score"><span>♔ Você <b>${mat(true)}</b></span><span>Lances <b>${G?Math.ceil(G.plies/2):0}</b></span><span>♚ Banca <b>${mat(false)}</b></span></div><div class="l15-board ch">${cells}</div>${G?`<p class="l15-msg ${G.res||""}">${esc(G.msg)}</p>`:`<p class="l15-msg">Toque numa peça branca e depois na casa destacada. Peão que chega ao fim vira rainha.</p>`}<div class="l15-act">${btns}</div><small class="l15-foot">Vitória paga 2,5× a aposta · empate devolve. Versão sem roque e sem en passant.</small></div>`}
+ return `<div class="card l15-game"><h2>♞ Xadrez</h2><div class="l15-score"><span><i class="l216-i w"></i> Você, brancas <b>${mat(true)}</b></span><span>Lances <b>${G?Math.ceil(G.plies/2):0}</b></span><span><i class="l216-i b"></i> Banca, pretas <b>${mat(false)}</b></span></div><div class="l15-board ch">${cells}</div>${G?`<p class="l15-msg ${G.res||""}">${esc(G.msg)}</p>`:`<p class="l15-msg">Toque numa peça branca e depois na casa destacada. Peão que chega ao fim vira rainha.</p>`}<div class="l15-act">${btns}</div><small class="l15-foot">Vitória paga 2,5× a aposta · empate devolve. Versão sem roque e sem en passant.</small></div>`}
 
 /* ---------- Sinuca, Dardos e Roleta ---------- */
 function sinView(){return `<div class="card l15-game"><h2>🎱 Sinuca</h2><p class="l15-msg">Duelo até 7 pontos. <b>Precisa</b>: 1 ponto por tacada. <b>Arriscada</b>: 2 pontos, mas erra bem mais. Vitória paga 1,8×. Nível e força melhoram a pontaria.</p><div class="l15-act">${B("🎯 Tacada precisa · "+M(l15Bet()),"sin",0,"g",S.money<l15Bet())+B("💥 Tacada arriscada · "+M(l15Bet()),"sin",1,"y",S.money<l15Bet())}</div>${S.cm&&String(S.cm).startsWith("🎱")?`<p class="l15-msg">${esc(S.cm)}</p>`:""}</div>`}
@@ -16164,7 +16177,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v215";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v216";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16203,7 +16216,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{S.l214ver=215;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
+function l43Json(){try{S.l214ver=216;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(L43.busy)return false;L43.busy=1;
@@ -26793,7 +26806,7 @@ const L145_COP=["Policial",2,0,"#1d335a","#111",["Parado! Polícia!","Mãos na c
  P.x=c.x;P.y=c.y;P.mv=false}}
 /* farol: Espaço dentro do carro (no celular, botão 💡) */
 function l145Farol(){const st=l144St();if(!st.car||!st.drv)return;st.farol=!st.farol;l141Msg(st.farol?"💡 Farol ligado":"🌑 Farol desligado",900)}
-window.addEventListener("keydown",e=>{if(!L141.on||e.key!==" ")return;const st=l144St();if(st.car&&st.drv){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)l145Farol()}},true);
+window.addEventListener("keydown",e=>{if(!L141.on||e.key!==" "||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||"")||uiModalOpen())return;const st=l144St();if(st.car&&st.drv){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)l145Farol()}},true);
 {const _dc=l144DrawCar;l144DrawCar=function(c,car,driving,night){const st=l144St(),on=!!st.farol&&driving;
  if(on){c.save();c.translate(car.x,car.y);c.rotate(car.a);c.globalCompositeOperation="lighter";const g=c.createLinearGradient(40,0,260,0);g.addColorStop(0,night?"#fff6c0aa":"#fff6c055");g.addColorStop(1,"#fff6c000");c.fillStyle=g;c.beginPath();c.moveTo(40,-14);c.lineTo(260,-80);c.lineTo(260,80);c.lineTo(40,14);c.fill();c.globalCompositeOperation="source-over";c.restore()}
  _dc(c,car,driving,night&&false);if(on){c.save();c.translate(car.x,car.y);c.rotate(car.a);c.fillStyle="#fffbe0";c.beginPath();c.arc(40,-11,5,0,7);c.arc(40,11,5,0,7);c.fill();c.restore()}}}
@@ -31613,7 +31626,7 @@ body.pc .home-grid,body.pc .grp-grid{grid-template-columns:repeat(auto-fill,minm
   }, 250);
 
   document.addEventListener("keydown", e => {
-    if (!L141.on || e.key.toLowerCase() !== "e" || !isNear()) return;
+    if (!L141.on || e.repeat || String(e.key).toLowerCase() !== "e" || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "") || uiModalOpen() || !isNear()) return;
     e.preventDefault();
     playing ? stopShow() : startShow();
   });
@@ -33855,25 +33868,6 @@ try{window.l190BbClose=l190BbClose;window.l190BbPauseToggle=l190BbPauseToggle;wi
 
 /* ===== Lote 189 · Hero Combat: missões, visuais e combate mais realista (leve) ===== */
 (function(){
-  // Missões compráveis dentro de casa (Hero Combat)
-  window.HC_MISSOES = [
-    {id:"patrulha", n:"Patrulha na Cidade", preco:2500, recompensa:8000, desc:"Elimine 5 inimigos na cidade."},
-    {id:"floresta", n:"Limpeza da Floresta", preco:4000, recompensa:12000, desc:"Derrote a ameaça na floresta."},
-    {id:"elite", n:"Caça a Elite", preco:8000, recompensa:25000, desc:"Enfrente um inimigo mais forte."}
-  ];
-
-  A.hcMissao = function(id) {
-    const m = HC_MISSOES.find(x => x.id === id);
-    if (!m) return;
-    if (!pay(m.preco)) return toast("Dinheiro insuficiente.");
-    // Marca missão ativa
-    if (!S.hcMissao) S.hcMissao = {};
-    S.hcMissao[id] = {ativa:true, progresso:0};
-    toast("Missão comprada: " + m.n);
-    log("🎯 Missão Hero Combat comprada: " + m.n);
-    save();
-  };
-
   // Melhorias leves de visual (cidade e floresta mais realistas via overlay simples)
   const oldHook = L141.hookO;
   if (oldHook) {
@@ -33908,34 +33902,27 @@ try{window.l190BbClose=l190BbClose;window.l190BbPauseToggle=l190BbPauseToggle;wi
   try { L81_LOG.unshift(["Lote 189","21/12/2026","Hero Combat melhorado", "Missões compráveis na casa. Visuais de cidade/floresta mais atmosféricos. Animações de combate mais suaves. Personagens e NPCs com melhor sensação de realismo (leve)."]); } catch(e) {}
 })();
 
-(function(){
-  window.HC_MISSOES = [
-    {id:"patrulha", n:"Patrulha na Cidade", preco:25, desc:"Elimine inimigos na cidade."},
-    {id:"floresta", n:"Limpeza da Floresta", preco:40, desc:"Derrote ameaças na floresta."},
-    {id:"elite", n:"Caça a Elite", preco:80, desc:"Enfrente um inimigo forte."}
-  ];
-  HC_ACT.hcmissao = function(id) {
-    const m = HC_MISSOES.find(x => x.id === id);
-    if (!m) return;
-    const s = hcS();
-    if (s.ouro < m.preco) return hcToast("Ouro insuficiente.");
-    s.ouro -= m.preco;
-    hcSaveSoon();
-    hcToast("Missão comprada: " + m.n);
-  };
-  const oldInit = HC_INIT.casa;
-  HC_INIT.casa = function() {
-    if (oldInit) oldInit();
-    setTimeout(() => {
-      const list = document.getElementById("hc-missoes-list");
-      if (!list) return;
-      list.innerHTML = HC_MISSOES.map(m => 
-        `<div style="margin:6px 0;padding:8px;background:#1a2230;border-radius:8px"><b>${m.n}</b><br><small>${m.desc}</small><br>
-         <button class="hc-b" onclick="HC_ACT.hcmissao('${m.id}')" style="margin-top:4px">Comprar · 🪙 ${m.preco}</button></div>`
-      ).join("");
-    }, 50);
-  };
-})();
+/* Lote 216 · Missões do Hero Combat: antes cobravam o ouro e não faziam nada. Agora têm objetivo, progresso e prêmio. */
+const L216_MIS=[
+ ["patrulha","Patrulha na Cidade",25,80,5,"Vença 5 lutas na Arena.",o=>o.kind==="arena"],
+ ["floresta","Limpeza da Floresta",40,120,3,"Derrote 3 monstros na floresta.",o=>o.kind==="mon"],
+ ["elite","Caça a Elite",80,250,1,"Vença 1 adversário de nível maior que o do seu herói.",(o,lv)=>(o.lv||0)>lv]
+];
+function l216Mis(){const s=hcS();if(!s.mis||typeof s.mis!=="object")s.mis={};return s.mis}
+HC_ACT.hcmissao=function(id){
+ const m=L216_MIS.find(x=>x[0]===id);if(!m)return;const s=hcS(),q=l216Mis();
+ if(q[id]!=null)return hcToast("Essa missão já está em andamento.");
+ if(s.ouro<m[2])return hcToast("Ouro insuficiente.");
+ s.ouro-=m[2];q[id]=0;hcSaveSoon();hcToast("🎯 Missão aceita: "+m[1]);hcRender()
+};
+function l216MisWin(o,lv){const q=l216Mis(),s=hcS();
+ for(const [id,n,,pr,al,,ok] of L216_MIS){if(q[id]==null||!ok(o,lv))continue;
+  if(++q[id]>=al){delete q[id];s.ouro+=pr;hcToast(`🎯 Missão cumprida: ${n}! +${pr} de ouro`);try{log(`🎯 Hero Combat: missão ${n} cumprida, +${pr} de ouro.`)}catch(e){}}
+  else hcToast(`🎯 ${n}: ${q[id]} de ${al}`)}}
+{const _e=hcFightEnd;hcFightEnd=function(win){const G=HCF,novo=!!hcH()&&HC.ended!==G,o=HC.fo||{},lv=novo?hcH().lv:0;
+ if(novo&&win){try{l216MisWin(o,lv)}catch(e){console.error("L216 missões",e)}}return _e.apply(this,arguments)}}
+{const _v=HC_VIEW.casa;HC_VIEW.casa=function(){return _v.apply(this,arguments).replace('<div id="hc-missoes-list"></div>',()=>{const s=hcS(),q=l216Mis();
+ return L216_MIS.map(([id,n,p,pr,al,d])=>`<div style="margin:6px 0;padding:8px;background:#1a2230;border-radius:8px"><b>${n}</b><br><small>${d} Prêmio: 🪙 ${pr}</small><br>${q[id]!=null?`<small><b>Em andamento: ${q[id]} de ${al}</b></small>`:`<button class="hc-b" data-h="hcmissao" data-p="${id}" style="margin-top:4px" ${s.ouro<p?"disabled":""}>Aceitar · 🪙 ${p}</button>`}</div>`).join("")})}}
 
 /* ===== Lote 191 · Basquete tela cheia 4x4 (v191) ===== */
 (function(){
@@ -36040,5 +36027,18 @@ try{l214SeparateTreasury();L82()}catch(e){console.warn("L214 início",e)}
 try{const old=VW.bank;if(old)VW.bank=function(){let h=old.apply(this,arguments);const c=l214BankCarry();if(c>0n)h+=`<div class="card"><h3>Créditos bancários pendentes de precisão</h3><p>R$ ${l214Decimal(c,2).replace(".",",")} reservados; o saldo será atualizado quando puder representar o valor sem arredondamento indevido.</p></div>`;return h}}catch(e){}
 try{L81_LOG.unshift(["Lote 214","23/12/2026","Economia: Tesouro separado, CCoin preciso e auditoria","Fim do vínculo entre Tesouro público e banco privado. CCoin usa 12 casas decimais exatas nos créditos e pagamentos; a carteira/banco legado rejeita operações de débito e transferência que perderiam centavos. Níveis de negócio pagos com CCoin deixam de inflar o patrimônio em reais. A nuvem registra a movimentação financeira e exige cliente atualizado. Nenhum saldo antigo foi removido."])}catch(e){}
 try{L81_LOG.unshift(["Lote 215","24/12/2026","Ginásio de basquete e versões antigas","O ginásio de basquete só paga renda, e só cobra o salário do técnico, de quem já investiu nele: ampliação, patrocínio ou técnico novo. Um save alterado por uma versão antiga do jogo, que criava dinheiro ao abrir, não vale mais: o jogo volta para a última cópia da versão atual e avisa. Nenhum saldo foi mudado."])}catch(e){}
+/* ===== Lote 216 · revisão geral ===== */
+/* O Racha só abre com 4 prestígios, mas o carro de quem ainda não liberou corria sozinho e ganhava R$ 30 mil a cada 5 dias */
+{const _s=settleUndergroundRace;settleUndergroundRace=function(){if(!l38Need(4))return;return _s.apply(this,arguments)}}
+try{L81_LOG.unshift(["Lote 216","24/12/2026","Revisão geral do jogo",`XADREZ
+- Peças desenhadas: brancas (você) de um lado e pretas (banca) do outro, iguais em qualquer celular.
+HERO COMBAT
+- As missões da casa agora valem: têm objetivo, mostram o progresso e pagam o prêmio. Antes cobravam o ouro e nada acontecia.
+RACHA CLANDESTINO
+- Só corre depois de liberado (4 prestígios). Antes, o carro de quem ainda não tinha liberado corria sozinho e ganhava R$ 30 mil a cada 5 dias.
+MAPA 2D
+- Dá para escrever espaço no chat enquanto dirige, e a letra E perto do palco não começa o show quando você está escrevendo.
+CELULAR
+- Fábricas: o botão Distribuidora não corta mais o texto em telas pequenas.`])}catch(e){}
 </script>
 </body></html>
