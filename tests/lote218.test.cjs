@@ -7,7 +7,7 @@ const body={classList:{contains:c=>cls.has(c),toggle:(c,v)=>v?cls.add(c):cls.del
 const doc={body,activeElement:null,fullscreenElement:null,querySelector:()=>C.bb,addEventListener:(k,f)=>ev[k]=f,documentElement:{},exitFullscreen:async()=>{calls.push('sair');doc.fullscreenElement=null}};
 const C={document:doc,window:{addEventListener:(k,f)=>ev[k]=f},matchMedia:()=>({matches:C.coarse}),coarse:true,innerWidth:390,innerHeight:844,bb:null,
  screen:{orientation:{lock:async o=>calls.push(o),unlock:()=>calls.push('soltar')}},console,setTimeout:f=>timers.push(f),clearTimeout(){},
- HC:{el:null},L208UI:{el:null},FB7G:null,hcOpen(){C.HC.el={}},hcClose(){C.HC.el=null},l117Open(){C.FB7G={el:{}}},l117CloseNow(){C.FB7G=null},l208Open(){C.L208UI.el={}},l208Close(){C.L208UI.el=null}};
+ HC:{el:null},L208UI:{el:null},FB7G:null,hcOpen(){C.HC.el={}},hcClose(){C.HC.el=null},l117Open(){C.FB7G={el:{}}},l117CloseNow(){C.FB7G=null},l208Open(){C.L208UI.el={querySelector:()=>null}},l208Close(){C.L208UI.el=null}};
 vm.createContext(C);vm.runInContext(h.slice(a,b),C);
 const run=()=>timers.splice(0).forEach(f=>f()),has=(...x)=>x.map(c=>cls.has('l218-'+c)),tick=()=>new Promise(r=>setImmediate(r));
 (async()=>{
@@ -29,6 +29,8 @@ const run=()=>timers.splice(0).forEach(f=>f()),has=(...x)=>x.map(c=>cls.has('l21
  C.hcOpen();run();await tick();assert.deepEqual(calls,['cheia','landscape']);C.hcClose();run();assert.deepEqual(calls.slice(2),['soltar','sair']);
  /* quem sai da tela cheia por conta própria não é levado de volta */
  calls.length=0;C.hcOpen();run();await tick();doc.fullscreenElement=null;ev.fullscreenchange();ev.pointerup();await tick();assert.deepEqual(calls,['cheia','landscape']);C.hcClose();run();
+ /* lutadores ficam entre os controles */
+ C.HC.touch=true;C.hcOpen();assert.equal(C.l218Pad(),144);C.hcClose();assert.equal(C.l218Pad(),0);run();
  /* computador fica como está */
  cls.add('pc');C.coarse=false;C.hcOpen();assert.deepEqual(has('land','rot'),[false,false]);
  /* a partida de basquete avisa ao começar e ao acabar */
