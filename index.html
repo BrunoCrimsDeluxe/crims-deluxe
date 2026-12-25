@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v220</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v221</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6935,7 +6935,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s&&Number(o.l214ver)>=215&&o.l215s!==o.last)}/* a v214 grava l214ver=214 ao enviar para a nuvem e continua valendo */
-function l215Mark(o){o.l215s=o.last;o.l214ver=220;return o}
+function l215Mark(o){o.l215s=o.last;o.l214ver=221;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(!r||l215Old(r))return null;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
   const L=window.CD3_LOAD;L.ok=false;L.msg="Uma versão antiga do jogo mexeu neste save. O jogo voltou para a última cópia da versão atual (dia "+r.day+"). Feche as abas e cópias antigas do jogo.";return r}catch(e){return null}}
@@ -7245,7 +7245,7 @@ async cdbApply(days){const terms={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},ra
 async cdbBreak(id){const i=S.cdb.findIndex(q=>String(q.id)===String(id));if(i<0)return;const q=S.cdb[i];if(!await uiConfirm("Resgatar antes do vencimento? Você recebe somente o principal, sem rendimento."))return;if(!S.cdb.includes(q)||!l214Credit(S,"bank",Number(q.principal)))return;S.cdb.splice(S.cdb.indexOf(q),1);log("🏦 CDB resgatado antecipadamente: principal de "+M(q.principal)+" devolvido sem juros.")},
 async depCustom(){const raw=await uiPrompt("Quanto deseja depositar?\nDinheiro disponível: "+M(S.money),String(Math.floor(S.money)));if(raw===null)return;const amount=Number(raw)===0?Math.floor(S.money):Math.floor(Number(raw));if(!(amount>0&&amount<=S.money))return toast("Informe um valor válido dentro do dinheiro disponível ou 0 para tudo.");this.dep(amount)},
 async wdCustom(){const raw=await uiPrompt("Quanto deseja sacar?\nSaldo disponível: "+M(S.bank),String(Math.floor(S.bank)));if(raw===null)return;const amount=Number(raw)===0?Math.floor(S.bank):Math.floor(Number(raw));if(!(amount>0&&amount<=S.bank))return toast("Informe um valor válido dentro do saldo bancário ou 0 para tudo.");this.wd(amount)},
-async fiiApply(){const raw=await uiPrompt("Quanto deseja investir no Fundo Imobiliário?\nSaldo disponível: "+M(S.bank),String(Math.min(10000,Math.floor(S.bank))));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>=100)||amount>S.bank)return toast("A aplicação mínima é R$ 100 e não pode superar seu saldo bancário.");S.bank-=amount;S.fii.principal+=amount;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+". Rendimento de 0,6% por dia de jogo. Carência de 3 dias para resgatar.");toast("Aplicação imobiliária realizada.")},
+async fiiApply(){const raw=await uiPrompt("Quanto deseja investir no Fundo Imobiliário?\nSaldo disponível: "+M(S.bank),String(Math.min(10000,Math.floor(S.bank))));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>=100)||amount>S.bank)return toast("A aplicação mínima é R$ 100 e não pode superar seu saldo bancário.");S.bank-=amount;S.fii.principal+=amount;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+". Rendimento de 0,2% por dia de jogo. Carência de 3 dias para resgatar.");toast("Aplicação imobiliária realizada.")},
 async fiiRedeem(){const principal=S.fii?.principal||0;if(principal<=0)return toast("Você não possui cotas para resgatar.");const raw=await uiPrompt("Quanto do capital deseja resgatar?\nCapital investido: "+M(principal)+"\nOs rendimentos já pagos não são descontados.",String(Math.floor(principal)));if(raw===null)return;const amount=Math.floor(Number(raw));if(!(amount>0&&amount<=principal))return toast("Informe um valor válido até o capital investido.");if(S.day<(Number(S.fii.lock)||0))return toast("Carência: o resgate libera no dia "+S.fii.lock+".");if(!l214Move(S.fii,"principal",S,"bank",amount))return;log("🏢 Resgate do fundo imobiliário: "+M(amount)+" devolvidos à conta. Rendimentos anteriores preservados.");toast("Capital resgatado para sua conta.")},
 
 dep(p){const a=p=="all"||Number(p)===0?Math.floor(S.money):+p;if(!(a>0&&a<=S.money))return toast("Valor indisponível.");if(!l214Move(S,"money",S,"bank",a))return;l214BankAccrue(0);log("Depósito: "+M(a))},
@@ -7306,7 +7306,7 @@ function settleFII(){
  try{const n=prkN("fii");if(n){bonus=Math.round(gain*.2*n);gain+=bonus}}catch(e){}
  if(!l214BankAccrue(gain))return;
  f.earned=(f.earned||0)+gain;f.lastPaidDay=S.day;
- log("🏢 Fundo imobiliário: rendimento diário de 0,6% (base) · "+M(gain)+" · capital "+M(f.principal)+(war?" · guerra −"+M(war):"")+(pen?" · impeachment −"+M(pen):"")+(bonus?" · prestígio +"+M(bonus):"")+".");
+ log("🏢 Fundo imobiliário: rendimento diário de 0,2% (base) · "+M(gain)+" · capital "+M(f.principal)+(war?" · guerra −"+M(war):"")+(pen?" · impeachment −"+M(pen):"")+(bonus?" · prestígio +"+M(bonus):"")+".");
  toast("Fundo imobiliário rendeu "+M(gain)+" hoje.")
 }
 function settleIndustry(){let wages=0;for(const id of Object.keys(S.staff||{}))wages+=factoryStaff(id)*150;if(wages){const paid=Math.min(S.money,wages);S.money-=paid;log("👷 Folha industrial: −"+M(paid)+(paid<wages?" (pagamento parcial)":"")+".")}(S.contracts||[]).forEach(c=>{if(c.days<=0)return;const have=S.di[c.product]||0;if(have>=c.qty){S.di[c.product]-=c.qty;const paid=c.qty*c.price;S.money+=paid;log("📄 Contrato cumprido: "+c.qty+" × "+c.name+" · +"+M(paid)+".")}else log("📄 Contrato não atendido: faltaram "+(c.qty-have)+" unidades de "+c.name+".");c.days--});S.contracts=(S.contracts||[]).filter(c=>c.days>0)}
@@ -8608,7 +8608,8 @@ VW.nit=function(){
 };
 
 /* ===== Revisão de economia (2026-11-27) ===== */
-const FII_RATE=.006;/* Lote 140: era 1,0% */
+const FII_RATE=.002;
+var L221_BIZ=.15,L221_HIST=.2;/* Lote 221: era 0,6% *//* Lote 140: era 1,0% */
 /* loteria: prêmio máximo cresce com o nível (nível 1 = R$ 500 mil; nível 50+ = R$ 10 mi) */
 function lotCap(){return Math.min(1e7,Math.max(5e5,(S.lv||1)*2e5))}
 /* patrocínio: exige corridas disputadas e nível */
@@ -9662,7 +9663,7 @@ function carUpgSpent(c,u){let s=0;["engine","tires","brakes"].forEach(k=>{for(le
 function carRepairCost(name,cond){const c=CARS.find(x=>x[0]===name)||CARS[0];return Math.round((100-clamp(Number(cond)||0,0,100))*Math.max(900,carPrice(c)*.006))}
 try{const mg=S.raceMgmt;if(mg&&Array.isArray(mg.usedCars)&&mg.usedCars.some(o=>o.condition>70))refreshUsedCarMarket()}catch(e){}
 /* ---------- Fundo imobiliário: investir tudo, metade ou um valor (do dinheiro em mãos) ---------- */
-function fiiInvest(amount){amount=Math.floor(Number(amount));if(!(amount>=100))return toast("A aplicação mínima é R$ 100.");if(amount>S.money)return toast("Você não tem esse valor em mãos.");S.fii=S.fii||{principal:0,earned:0,lastPaidDay:S.day};if(!l214Move(S,"money",S.fii,"principal",amount))return;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+" do dinheiro em mãos. Rendimento de 0,6% por dia. Carência de 3 dias para resgatar.");toast("Aplicado "+M(amount)+" no fundo.")}
+function fiiInvest(amount){amount=Math.floor(Number(amount));if(!(amount>=100))return toast("A aplicação mínima é R$ 100.");if(amount>S.money)return toast("Você não tem esse valor em mãos.");S.fii=S.fii||{principal:0,earned:0,lastPaidDay:S.day};if(!l214Move(S,"money",S.fii,"principal",amount))return;S.fii.lock=S.day+3;log("🏢 Fundo imobiliário: aplicação de "+M(amount)+" do dinheiro em mãos. Rendimento de 0,2% por dia. Carência de 3 dias para resgatar.");toast("Aplicado "+M(amount)+" no fundo.")}
 Object.assign(A,{
  fiiAll(){fiiInvest(Math.floor(S.money))},
  fiiHalf(){fiiInvest(Math.floor(S.money/2))},
@@ -10323,10 +10324,10 @@ function searchCard(){const L=L8(),fav=Object.entries(L.visits).sort((a,b)=>b[1]
  return `<div class="card l8 l8-fav"><div class="l8-fh">${B("🔎 Buscar tela","homeSearch","","s2")}</div>${fav.length?`<div class="l8-favs">${fav.map(c=>`<button class="y" data-a="homeGo" data-p="${c.k}"><span>${c.ic}</span><small>${esc(c.n)}</small></button>`).join("")}</div>`:`<p class="rpg-hint">As telas que você mais usa aparecem aqui como atalhos.</p>`}${res}</div>`}
 
 /* ---------- 9. Prestígio com bônus à escolha ---------- */
-const PRK=[["inc","💰","Renda +15%"],["xp","⭐","XP +20%"],["cash","💵","Começa com R$ 100 mil por prestígio"],["crime","🕶️","Crimes +15% de dinheiro"],["fab","🏭","Fábricas vendem +15%"],["en","⚡","Energia recupera 20% mais rápido"],["gang","☠️","Gangue +15% de poder"]];
+const PRK=[["inc","💰","Renda +15%"],["xp","⭐","XP +20%"],["cash","💵","R$ 10 mil por prestígio (até R$ 100 mil)"],["crime","🕶️","Crimes +15% de dinheiro"],["fab","🏭","Fábricas vendem +15%"],["en","⚡","Energia recupera 20% mais rápido"],["gang","☠️","Gangue +15% de poder"]];
 const prkN=k=>(S.prk||[]).filter(x=>x===k).length;
 A.pres=(o=>async function(){const keep=(S.prk||[]).slice(),p0=S.pres;await o.apply(this,arguments);if(S.pres>p0){S.prk=keep;L8().prkPend=PRK.slice().sort(()=>Math.random()-.5).slice(0,3).map(x=>x[0])}})(A.pres);
-A.prkPick=function(k){const L=L8();if(!L.prkPend||!L.prkPend.includes(k))return;S.prk=(S.prk||[]).concat([k]);L.prkPend=null;if(k==="cash")S.money+=100000*Math.max(1,S.pres);log("🌟 Bônus de prestígio: "+PRK.find(x=>x[0]===k)[2]+".")};
+A.prkPick=function(k){const L=L8();if(!L.prkPend||!L.prkPend.includes(k))return;S.prk=(S.prk||[]).concat([k]);L.prkPend=null;if(k==="cash")S.money+=10000*Math.min(10,Math.max(1,S.pres));log("🌟 Bônus de prestígio: "+PRK.find(x=>x[0]===k)[2]+".")};
 function prkCard(){const L=L8();if(!L.prkPend)return (S.prk||[]).length?`<div class="card l8"><h2>🌟 Bônus de prestígio</h2><div class="l7-bl">${S.prk.map(k=>{const x=PRK.find(y=>y[0]===k);return x?`<span>${x[1]} ${x[2]}</span>`:""}).join("")}</div></div>`:"";
  return `<div class="card l8 l8-alert"><h2>🌟 Escolha 1 bônus permanente</h2><div class="l7-grid3">${L.prkPend.map(k=>{const x=PRK.find(y=>y[0]===k);return `<button class="y" data-a="prkPick" data-p="${k}"><b>${x[1]}</b><small>${x[2]}</small></button>`}).join("")}</div></div>`}
 {const _i=inc;inc=function(){return _i.apply(this,arguments)*(1+.15*prkN("inc"))}}
@@ -16177,7 +16178,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v220";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v221";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16216,7 +16217,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{S.l214ver=220;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
+function l43Json(){try{S.l214ver=221;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
 function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(L43.busy)return false;L43.busy=1;
@@ -19032,7 +19033,7 @@ function l85Sm(v){const n=(+v||0)/L85_SM;return (n>=100?Math.round(n).toLocaleSt
 function l85R4(x){return Math.max(0.0001,Math.round((+x||0)*1e4)/1e4)}
 
 /* =================== 1. CCoin: itens VIP =================== */
-const L85_FERRARI=0.25,L85_WC=0.02;
+const L85_FERRARI=0.25,L85_WC=1;
 function l85ClubCC(p){return l85R4((+p||0)/1e8)}
 function l85UpgCC(car,kind,lv){const i=Math.max(0,CARS.findIndex(c=>c[0]===car)),f={engine:1.35,tires:1,brakes:1.1}[kind]||1;return l85R4(0.0005*(1+i*.5)*((+lv||0)+1)*f)}
 function l85Has(cc){return l214CCHas(L82(),cc)}
@@ -21407,7 +21408,7 @@ A.l104Gear=async function(p){const [t,id]=String(p).split(":"),cc=L104_VIP[id];i
 const L104_HM=[25e3,50e3,100e3,250e3,500e3,1e6,2e6,4e6,6e6,8e6,10e6,12e6,15e6,20e6,25e6,30e6,40e6,50e6,75e6,150e6];
 const L104_HI={4:[["v","c2"],"Colete tático"],9:[["w","fuz"],"Fuzil de assalto"],14:[["v","c5"],"Traje antibomba (VIP)"],19:[["w","rpg"],"Lança-foguetes (VIP) + Exoesqueleto (VIP)"]};
 const L104_ART=["🚌","🔫","🍺","🏪","👥","⚓","🗺️","👑","🏴","💰","💼","🤝","🎩","🏅","🏛️","🏭","🌆","📜","💎","☠️"];
-function l104HPrize(i){const base=L104_HM[i]||L104_HM[L104_HM.length-1];let m=base;try{m=Math.max(base,Math.round(nw()*(.005+.001*i)/1000)*1000)}catch(e){}
+function l104HPrize(i){const base=L104_HM[i]||L104_HM[L104_HM.length-1];let m=Math.round(base*L221_HIST/100)*100;
  return {m,xp:Math.round((S.lv||1)*100*(.5+.1*i)),res:25+10*i,it:L104_HI[i]||null,inc:2}}
 function l104HBonus(){return Math.min(40,2*Math.min(S.ch|0,STORY.length))}
 {const _i=inc;inc=function(){const a=_i.apply(this,arguments);try{const b=l104HBonus();if(b&&a>0)return a*(1+b/100)}catch(e){}return a}}
@@ -26001,11 +26002,11 @@ Object.assign(L97_HS,{4:200,5:500,6:1000});try{L82_VIP.casa="₵ 200 / 500 / 1.0
 /* ---------- balanceamento da economia (sem mexer em CCoin, Bolsa de Minérios e Câmbio) ----------
    Régua: dinheiro parado paga 0,15%/dia de imposto patrimonial. Renda fixa tem de render acima disso,
    e quem trabalha com o dinheiro (imóveis, negócios, boates, aeroporto) rende mais que a renda fixa. */
-const L140_CDB_OLD={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},L140_CDB={3:.0025,7:.0030,14:.0037,30:.0045,60:.0052};
+const L140_CDB_OLD={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},L140_CDB={3:.0008,7:.0010,14:.0012,30:.0015,60:.0018};
 {const _c=A.cdbApply;if(_c)A.cdbApply=async function(days){const n0=(S.cdb||[]).length;const r=await _c.apply(this,arguments);try{if((S.cdb||[]).length>n0){const q=S.cdb[S.cdb.length-1],o=L140_CDB_OLD[q.days],n=L140_CDB[q.days];if(o&&n)q.rate=+(q.rate*n/o).toFixed(5)}}catch(e){}try{R(1)}catch(e){}return r}}
 function l140Pc(x){return (x*100).toFixed(2).replace(".",",").replace(/0$/,"")+"%/dia"}
 {const _v=VW.bco;if(_v)VW.bco=function(){let h=_v.apply(this,arguments);try{for(const d in L140_CDB_OLD){const o=(L140_CDB_OLD[d]*100).toFixed(2).replace(".",",")+"%/dia";h=h.split(`CDB ${d} dias · ${o}`).join(`CDB ${d} dias · ${l140Pc(L140_CDB[d])}`)}
- h=h.replace(/1,0% do capital investido/g,"0,6% do capital investido").replace(/Rendimento de 1,0% por dia/g,"Rendimento de 0,6% por dia").replace(/rendimento diário de 1,0%/g,"rendimento diário de 0,6%").replace(/<small>1,0% sobre/g,"<small>0,6% sobre")}catch(e){}return h}}
+ h=h.replace(/1,0% do capital investido/g,"0,2% do capital investido").replace(/Rendimento de 1,0% por dia/g,"Rendimento de 0,2% por dia").replace(/rendimento diário de 1,0%/g,"rendimento diário de 0,2%").replace(/<small>1,0% sobre/g,"<small>0,2% sobre")}catch(e){}return h}}
 
 /* ---------- Dev Log ---------- */
 try{L81_LOG.unshift(["Lote 140","17/12/2026","Hero Combat: cidade, academia, voo e arena; casas em CCoin; economia",`HERO COMBAT
@@ -30161,7 +30162,7 @@ try{ACH.forEach(x=>{if(x[2]>0)x[2]=Math.round(x[2]*L168_G/100)*100})}catch(e){co
 try{JOBS.forEach(j=>{j[5]=Math.round(j[5]*L168_G/10)*10})}catch(e){console.error("L168 JOBS",e)}
 if(typeof l30RR==="function"){const _r=l30RR;l30RR=function(){const R=_r.apply(this,arguments);try{if(R&&Array.isArray(R.list)&&!R.l168){R.l168=1;R.list.forEach(x=>{x.lo=Math.max(100,Math.round(x.lo*L168_G/100)*100);x.hi=Math.max(x.lo+100,Math.round(x.hi*L168_G/100)*100)})}}catch(e){}return R}}
 /* --- 2. negócios sem crescimento exponencial --- */
-if(typeof bizBase==="function"){bizBase=function(b){const l=S.biz[b[0]]||0;if(!l)return 0;const L=Math.min(l,20);return b[3]*BIZ_BASE*L*Math.pow(1.12,L)*(1+.03*Math.max(0,l-20))}}
+if(typeof bizBase==="function"){bizBase=function(b){const l=S.biz[b[0]]||0;if(!l)return 0;const L=Math.min(l,20);return b[3]*BIZ_BASE*L*Math.pow(1.12,L)*(1+.03*Math.max(0,l-20))*L221_BIZ}}
 /* --- 3. Imposto sobre Grandes Fortunas --- */
 function l168Base(){let v=Math.max(0,S.money||0)+Math.max(0,S.bank||0)+Number(l214BankCarry())/100;try{v+=Math.max(0,(S.fii&&S.fii.principal)||0)}catch(e){}try{(S.cdb||[]).forEach(q=>v+=Math.max(0,q.principal||0))}catch(e){}return v}
 function l168Tax(w){w=w==null?l168Base():w;let t=0,lo=0;for(const [hi,r] of L168_TAX){if(w>lo)t+=(Math.min(w,hi)-lo)*r;lo=hi;if(w<=hi)break}return Math.round(t)}
@@ -36291,5 +36292,24 @@ try{L81_LOG.unshift(["Lote 220","25/12/2026","Plano de saúde volta a funcionar"
 
 COMPRAS EM CCOIN
 - Casas VIP, imóveis acima de R$ 10 milhões, estádios e o suborno do promotor mostravam o preço em CCoin, mas cobravam em reais. Agora cobram a CCoin mostrada, com uma confirmação só.`])}catch(e){}
+
+/* ===== LOTE 221 · economia: cada R$ 100 mil difícil =====
+   Negócios rendem 15% do que rendiam (L221_BIZ), FII 0,2%/dia, CDB 0,08% a 0,18%/dia, História com prêmio fixo menor,
+   prestígio: +25% de renda por prestígio até o 10º, depois +5% por prestígio. Copa do Mundo VIP: ₵ 1. */
+function l221PresMul(p){p=Math.max(0,Number(p)||0);return 1+.25*Math.min(p,10)+.05*Math.max(0,p-10)}
+function l221PresAdj(){const p=Math.max(0,Number(S.pres)||0);return l221PresMul(p)/(1+.25*p)}
+{const _i=inc;inc=function(){const a=_i.apply(this,arguments);try{if(a>0)return a*l221PresAdj()}catch(e){}return a}}
+try{L81_LOG.unshift(["Lote 221","25/12/2026","Economia: cada R$ 100 mil volta a ser difícil",`REAIS
+- Negócios: rendem 15% do que rendiam. O primeiro nível de um negócio agora se paga em cerca de 7 horas de jogo (antes, 1 hora).
+- Prestígio: cada um continua dando +25% de renda até o 10º. Do 11º em diante, cada prestígio dá +5%.
+- Bônus de prestígio em dinheiro: R$ 10 mil por prestígio, até R$ 100 mil (antes R$ 100 mil por prestígio, sem limite).
+- FII: 0,2% por dia (antes 0,6%). CDB: 0,08% a 0,18% por dia (antes 0,25% a 0,52%). O CDB continua rendendo menos que o FII.
+- História: prêmios dos capítulos menores e fixos. Antes cresciam com o patrimônio, sem limite.
+
+CCOIN
+- Continua raro: vem do admin, de prêmios e do Câmbio de ciência e minérios, sem mudança.
+- Copa do Mundo VIP: ₵ 1 (antes ₵ 0,02, quase de graça). Os outros preços VIP não mudaram.
+
+Nenhum saldo existente foi alterado.`])}catch(e){}
 </script>
 </body></html>
