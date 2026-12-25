@@ -43,7 +43,7 @@ S.money=10_000;S.bank=0;S.fii.principal=0;S.cdb=[];S.stk={};S.loan=0;delete S.l1
 evalIn('l211Ensure()');assert.equal(S.l168.base,10000);S.money+=1000;
 assert.equal(evalIn('l211Quote(S.l168.base).due'),0);
 evalIn('l211Ensure()');assert.equal(S.l168.base,10000);
-assert(h.includes('Fundo imobiliário: rendimento diário de 0,6%'));
+assert(h.includes('Fundo imobiliário: rendimento diário de 0,2%'));
 assert(!h.includes('Fundo imobiliário: rendimento diário de 1,0%'));
 assert(h.includes('const L24_SLEEP=1000'));
 console.log('PASS: daily net-gain progressive tax, 16% ceiling, no old tax, single charge, no principal withdrawal, loss/transfer/loan neutrality, migration, FII display and sleep cost');
