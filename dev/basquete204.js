@@ -99,7 +99,7 @@ function l204BbBindGuest(g){
  window.addEventListener("keydown",kd,true);window.addEventListener("keyup",ku,true);window.addEventListener("blur",bl);window.addEventListener("resize",rs);L190_BB._live={kd,ku,bl,rs,ptrs};
  const add=(el,event,fn)=>{if(el){el.addEventListener(event,fn);ptrs.push(()=>el.removeEventListener(event,fn))}};
  const stick=ov.querySelector(".l191-stick");
- const mov=e=>{const r=stick.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.max(1,Math.hypot(x,y));g.stick={x:x/m,y:y/m,on:1};const i=stick.querySelector("i");if(i)i.style.transform="translate("+x/m*28+"px,"+y/m*28+"px)"};
+ const mov=e=>{const r=l218Pt(stick,e.clientX,e.clientY),x=r.x/r.w*2-1,y=r.y/r.h*2-1,m=Math.max(1,Math.hypot(x,y));g.stick={x:x/m,y:y/m,on:1};const i=stick.querySelector("i");if(i)i.style.transform="translate("+x/m*28+"px,"+y/m*28+"px)"};
  add(stick,"pointerdown",e=>{e.preventDefault();try{stick.setPointerCapture(e.pointerId)}catch(_){}mov(e);l205BbUrgent()});add(stick,"pointermove",e=>{if(g.stick.on)mov(e)});
  for(const ev of ["pointerup","pointercancel","lostpointercapture"])add(stick,ev,()=>{g.stick={x:0,y:0,on:0};l205BbUrgent();const i=stick.querySelector("i");if(i)i.style.transform=""});
  for(const b of ov.querySelectorAll("[data-bb]")){const a=b.dataset.bb;add(b,"pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}l204BbCmd(g,a==="shoot"?"down":a)});if(a==="shoot")for(const ev of ["pointerup","pointercancel"])add(b,ev,e=>{e.preventDefault();l204BbCmd(g,"up")})}
