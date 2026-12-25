@@ -13,8 +13,8 @@ assert.equal(load({money:7,last:1}).money,7,'save sem carimbo é aceito');
 assert.equal(load({...good,money:120,last:60,l215s:60}).money,120,'save da versão atual é aceito');
 assert.equal(load({...good,money:1e15,last:60}).money,100,'save mexido por versão antiga volta para a cópia');
 assert.equal(C.window.CD3_LOAD.ok,false);assert.equal(JSON.parse(store.crims3_old_1).money,1e15,'o save recusado fica guardado');
-assert.equal(load({...good,money:130,last:60,l214ver:214}).money,130,'save enviado pela v214 é aceito');
-delete store.crims3_l215_1;assert.equal(load({...good,money:140,last:60}).money,140,'sem cópia boa, não apaga o jogo');
+assert.equal(load({...good,money:130,last:60,l214ver:214}).money,100,'save v214 com carimbo divergente não é aceito');
+delete store.crims3_l215_1;assert.equal(load({...good,money:140,last:60}).money,140,'sem cópia boa, preserva o jogo em revisão');assert.equal(C.window.CD3_L223_QUARANTINE,true);assert.equal(C.window.CD3_NOSAVE,true);
 /* ginásio */
 const G={M:String,log(){},S:{day:1,money:5000}};let b;G.L190S=()=>b;vm.createContext(G);vm.runInContext(section('function l215BbInv(b)','try{const _nd='),G);
 const mk=o=>({dayInc:-1,roster:[{stam:40}],team:{cash:0},stad:{income:8000,up:0},sponsors:[],coach:{b:1,sal:1500},...o});

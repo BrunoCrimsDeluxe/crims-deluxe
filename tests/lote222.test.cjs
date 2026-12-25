@@ -1,8 +1,8 @@
 // Lote 222: o "/dia" dos Negócios usa a renda real (l222BizK) e "Renda por dia" mostra o dia inteiro (l222Dia)
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const h=fs.readFileSync(__dirname+'/../index.html','utf8');
-assert(h.includes('· v222</title>'));
-assert.strictEqual((h.match(/D=bizDem\(\),mu=l222BizK\(\);/g)||[]).length,2);
+assert(Number(h.match(/· v(\d+)<\/title>/)[1])>=222);
+assert.strictEqual((h.match(/D=bizDem\(\),mu=l222BizK\(\)(?:,base=l222Dia\(\))?;/g)||[]).length,2);
 assert(!/M\(inc\(\)\)/.test(h));
 const src=fs.readFileSync(__dirname+'/../dev/lote222.js','utf8');
 const S={biz:{a:2,b:0},mult:1,pres:0};

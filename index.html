@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v222</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v223</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6622,6 +6622,30 @@ function uiConfirm(msg){const danger=/apagar|zerar|prestígio|reinicia|vender|re
 
 "use strict";
 const DAY=1200,$=s=>document.querySelector(s),K="crims3_"+(localStorage.crims3_slot||1);
+const L126_INC=300;
+const FII_RATE=.002;
+const L140_CDB_OLD={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},L140_CDB={3:.0008,7:.0010,14:.0012,30:.0015,60:.0018};
+/* Lote 223: consultas puras de renda. A declaração fica no script principal, antes do primeiro render. */
+function l222Dia(){return inc()*DAY/L126_INC}
+function l223WithBiz(biz,fn){const saved=S.biz;S.biz=biz;try{return fn()}finally{S.biz=saved}}
+function l222BizK(){
+ const raw=BIZ.reduce((v,b)=>v+bizInc(b),0);
+ if(!(raw>0))return 0;
+ const empty=Object.assign({},S.biz);BIZ.forEach(b=>empty[b[0]]=0);
+ const net=l222Dia()-l223WithBiz(empty,l222Dia);
+ return Number.isFinite(net)?net/raw:0
+}
+function l223BizNext(k,base=l222Dia()){
+ const next=Object.assign({},S.biz,{[k]:(Number(S.biz[k])||0)+1});
+ const delta=l223WithBiz(next,l222Dia)-base;
+ return Number.isFinite(delta)?delta:0
+}
+function l223TaxDaily(){
+ const gross=l27Gross()*DAY/L126_INC,net=l222Dia(),ir=Math.max(0,gross-net);
+ return {gross,net,ir,rate:gross>0?ir/gross*100:0}
+}
+function l223CdbSimulation(principal,days,rate){return Math.round(principal*Math.pow(1+rate,days))}
+
 const f=n=>Math.floor(n).toLocaleString("pt-BR"),M=n=>"R$ "+f(n),rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const BIZ=[["bar","🍺 Bar",15000,1200],["club","💃 Boate",40000,3800],["cas","🎰 Cassino",90000,9000],["lav","🧼 Lavanderia (esfria o procurado mais rápido)",150000,14000],["pad","🥖 Padaria",8000,700],["res","🍽️ Restaurante",30000,2800],["pos","⛽ Posto de gasolina",70000,6000],["hot","🏨 Hotel",120000,11000]];
@@ -6934,20 +6958,25 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
 /* Lote 215: versões antigas do jogo (até a v167) pagam a renda pela fórmula antiga e criavam trilhões ao abrir o save.
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
-function l215Old(o){return !!(o&&o.l215s&&Number(o.l214ver)>=215&&o.l215s!==o.last)}/* a v214 grava l214ver=214 ao enviar para a nuvem e continua valendo */
-function l215Mark(o){o.l215s=o.last;o.l214ver=222;return o}
+function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=223;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
- try{const r=cd3Parse(localStorage.getItem(L215_OK));if(!r||l215Old(r))return null;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
-  const L=window.CD3_LOAD;L.ok=false;L.msg="Uma versão antiga do jogo mexeu neste save. O jogo voltou para a última cópia da versão atual (dia "+r.day+"). Feche as abas e cópias antigas do jogo.";return r}catch(e){return null}}
+ const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
+ try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
+  window.CD3_L223_RECOVERED=true;try{localStorage.setItem("crims3_l223_review_"+CD3_SLOT,"1")}catch(e){}L.msg="Uma versão antiga alterou o save. Restauramos a última cópia íntegra deste aparelho. A cópia suspeita foi preservada.";return r
+ }}catch(e){}
+ window.CD3_L223_QUARANTINE=true;window.CD3_NOSAVE=true;L.msg="Save local suspeito sem cópia íntegra: salvamento e progresso pausados. Em Sistema, carregue sua nuvem ou uma cópia válida. O arquivo original foi preservado.";
+ return fix(o)
+}
 function load(){const L=window.CD3_LOAD={ok:true,msg:""};let raw=null;try{raw=localStorage[K]}catch(e){}
  if(raw){const r=l215Load(raw);if(r)return r}
  if(raw){try{const r=cd3Parse(raw);if(r)return r}catch(e){console.error("[CD3] load:",e)}
   try{localStorage.setItem("crims3_bad_"+CD3_SLOT,raw)}catch(e){}
   const tries=[["crims3_bk_"+CD3_SLOT,"a cópia automática"],["crims3_prev_"+CD3_SLOT,"o jogo anterior"]];for(let i=0;i<4;i++)tries.push(["crims3_qs_"+CD3_SLOT+"_"+i,i?"o Save "+i:"o Save rápido",1]);
-  for(const [k,nm,box] of tries){try{let t=localStorage.getItem(k);if(!t)continue;if(box)t=JSON.parse(t).st;const r=cd3Parse(t);if(r){L.ok=false;L.msg="O save principal estava danificado e o jogo voltou por "+nm+" (dia "+r.day+"). Uma cópia do save danificado foi guardada.";return r}}catch(e){}}
+  for(const [k,nm,box] of tries){try{let t=localStorage.getItem(k);if(!t)continue;if(box)t=JSON.parse(t).st;const r=cd3Parse(t);if(r&&!l215Old(r)){L.ok=false;L.msg="O save principal estava danificado e o jogo voltou por "+nm+" (dia "+r.day+"). Uma cópia do save danificado foi guardada.";return r}}catch(e){}}
   L.ok=false;L.lost=true;L.msg="O save estava danificado e não havia cópia boa. Uma cópia dele foi guardada para tentar recuperar depois."}
  try{const v=JSON.parse(localStorage.crims_deluxe_offline_v2||"null");if(v&&isFinite(v.money))return fromOld(v)}catch(e){}return def()}
-let S=load(),V=localStorage.crims3_v||"ini",LH="",NH="";try{ensureRpgSystems(S)}catch(e){console.error("RPG:",e)}
+let S=load();try{if(localStorage.getItem("crims3_l223_review_"+CD3_SLOT))window.CD3_L223_RECOVERED=true}catch(e){}let V=window.CD3_L223_QUARANTINE?"sys":(localStorage.crims3_v||"ini"),LH="",NH="";try{ensureRpgSystems(S)}catch(e){console.error("RPG:",e)}
 let CD3_BKT=0,CD3_SWARN=0,L215_T=0;const save=()=>{if(window.CD3_NOSAVE)return;try{S.last=Date.now();l215Mark(S);const j=JSON.stringify(S);localStorage[K]=j;const n=Date.now();if(n-L215_T>15000||document.hidden){L215_T=n;try{localStorage.setItem(L215_OK,j)}catch(e){}}if(n-CD3_BKT>60000&&S.day>0){CD3_BKT=n;try{localStorage.setItem("crims3_bk_"+CD3_SLOT,j)}catch(e){}}}catch(e){console.error("[CD3] save:",e);if(Date.now()-CD3_SWARN>60000){CD3_SWARN=Date.now();try{toast("⚠️ Não foi possível salvar agora (espaço do navegador cheio?).")}catch(_){}}}};
 const log=m=>{S.log.unshift(m);S.log.length=Math.min(S.log.length,80)};
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display="none",2200)}
@@ -7329,9 +7358,9 @@ function step(dt,incomeFactor=1){try{stepRpgSystems(dt)}catch(e){console.error("
  if(S.tm>=10){S.tm=0;DR.forEach(g=>S.dp[g[0]]=Math.round(g[2]*(S.dp[g[0]]/g[2]*.6+.4*rnd(.6,1.4))));GOODS.forEach(g=>S.pr[g[0]]=Math.round(g[2]*(S.pr[g[0]]/g[2]*.6+.4*rnd(.6,1.4))))}
  if(S.tn>=DAY){S.tn=0;newDay()}if(Math.random()<dt/60)news()}
 function check(){ACH.forEach((a,i)=>{if(!S.ach[i]&&a[1]()){S.ach[i]=1;S.money+=a[2];S.res+=20;log("🏆 Meta: "+a[0]+(a[2]?" (+"+M(a[2])+")":""))}})}
-function advanceOffline(seconds){const total=Math.min(Math.max(0,seconds),14400),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++){const dt=Math.min(5,total-i*5);step(dt,.25)}if(total>0)log("💤 Progresso offline: "+Math.floor(total/60)+" min simulados a 25% da renda passiva; dias, CDBs, contratos e produção foram atualizados.")}
+function advanceOffline(seconds){if(window.CD3_L223_QUARANTINE)return;const total=Math.min(Math.max(0,seconds),14400),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++){const dt=Math.min(5,total-i*5);step(dt,.25)}if(total>0)log("💤 Progresso offline: "+Math.floor(total/60)+" min simulados a 25% da renda passiva; dias, CDBs, contratos e produção foram atualizados.")}
 function advanceRealtime(seconds){const total=Math.min(Math.max(0,seconds),30),chunks=Math.ceil(total/5);for(let i=0;i<chunks;i++)step(Math.min(5,total-i*5),1)}
-function tick(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;l215Mark(S);if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();R();save()}
+function tick(){if(window.CD3_L223_QUARANTINE)return;const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;l215Mark(S);if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();R();save()}
 /* Lote 188: sem senha admin padrão no código. Só desbloqueia se houver hash em localStorage (definido neste aparelho). */
 const ADMIN_ACTIONS=new Set(["adminEdit","adminItem","adminBiz","adminTerr","adminPrice","adminOrg","adminExtra","adminResetStats","adm","need","adminPass","adminLock"]);
 function adminHash(t){let h1=0xdeadbeef^0,h2=0x41c6ce57^0;const str="crims3:"+t;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
@@ -7456,7 +7485,7 @@ cid(){return C("🌆 Mapa de territórios",DIS.map(d=>row((S.ter[d[0]]?"✓ ":""
 loja(){return C("🕶️ Mercado negro",`<p>Compre mercadorias, acompanhe o estoque e venda individualmente ou em lote. A venda parte de 82% da cotação e recebe bônus de nível de até 10%; vendas grandes aumentam sua exposição policial.</p>`+row("🧴 Kit de disfarce · "+M(18000),`Reduz imediatamente em 50% seu nível atual de procurado. No inventário: <b>${S.heatKits||0}</b>`,B("Comprar kit","buyHeatKit","","y")+B("Usar kit","useHeatKit","","g",!(S.heatKits>0)||S.heat<=0))+GOODS.map(g=>{const n=S.inv[g[0]]||0,unit=Math.round(S.pr[g[0]]*(.82+Math.min(.10,S.lv*.002)));return row(g[1]+" · "+M(S.pr[g[0]]),`Estoque: <b>${n}/100</b> · venda unitária estimada ${M(unit)} · lote ${M(unit*n)}`,B("Comprar","buy",g[0],"",n>=100)+B("Vender 1","sell",g[0],"g",n<1)+B("Vender tudo · "+n,"sellAll",g[0],"y",n<1))}).join("")+`<small>O estoque máximo por produto é 100 unidades. A pressão policial cresce conforme o volume vendido.</small>`)+
  C("🔫 Arsenal",WEP.map(w=>row(w[1]+(S.ew==w[0]?" ✓":""),`Poder +${w[3]} · ${S.w.includes(w[0])?"adquirida":M(w[2])}`,B(S.w.includes(w[0])?"Equipar":"Comprar","gear","w:"+w[0]))).join(""))+
  C("🚘 Garagem",VEH.map(w=>row(w[1]+(S.ev==w[0]?" ✓":""),`Poder +${w[3]} · ${S.v.includes(w[0])?"adquirido":M(w[2])}`,B(S.v.includes(w[0])?"Usar":"Comprar","gear","v:"+w[0]))).join(""))},
-bco(){const apps=S.cdb||[],invested=apps.reduce((a,q)=>a+q.principal,0),projected=apps.reduce((a,q)=>a+Math.round(q.principal*Math.pow(1+q.rate,q.days)),0),fii=S.fii||{principal:0,earned:0,lastPaidDay:S.day},daily=Math.round((fii.principal||0)*.08);return C("🏦 Banco Central · Área do cliente",`<div class="bank-hero"><small>SALDO DISPONÍVEL EM CONTA</small><div class="bank-balance">${M(S.bank)}</div><small>Dinheiro em mãos: ${M(S.money)} · CDB: ${M(invested)} · Fundo imobiliário: ${M(fii.principal||0)}</small></div><div class="bank-grid"><div class="s"><small>Aplicações em CDB</small><b>${apps.length}</b></div><div class="s"><small>Retorno projetado CDB</small><b class="gd">${M(Math.max(0,projected-invested))}</b></div><div class="s"><small>Capital no fundo imobiliário</small><b>${M(fii.principal||0)}</b></div><div class="s"><small>Rendimento imobiliário/dia</small><b class="gd">${M(daily)}</b></div><div class="s"><small>Patrimônio estimado</small><b>${M(nw())}</b></div><div class="s"><small>Renda passiva/dia</small><b>${M(l222Dia())}</b></div></div><h3>Conta corrente</h3><div class="bank-grid"><div class="bank-product"><b>Depósito</b><small>Transfira dinheiro em mãos para sua conta.</small>${B("Depositar 1.000","dep",1000,"g")}${B("Depositar 10.000","dep",10000,"g")}${B("Depositar tudo","dep","all","g")}${B("Outro valor","depCustom","","s2")}</div><div class="bank-product"><b>Saque</b><small>Retire saldo disponível para usar no jogo.</small>${B("Sacar 1.000","wd",1000,"b")}${B("Sacar 10.000","wd",10000,"b")}${B("Sacar tudo","wd","all","b")}${B("Outro valor","wdCustom","","s2")}</div></div>`)+C("🏢 Fundo Imobiliário · FII Renda Urbana",`<p>Invista em cotas de um fundo imobiliário fictício que distribui <b class="gd">1,0% do capital investido por dia de jogo</b>. O rendimento é calculado uma única vez quando o dia avança e cai diretamente na sua conta bancária. O capital aplicado continua investido; você pode resgatar parte ou todo o principal 3 dias depois da última aplicação. Os rendimentos já creditados não são perdidos no resgate.</p><div class="bank-grid"><div class="bank-product"><b>Capital investido</b><b>${M(fii.principal||0)}</b><small>Posição atual no fundo</small></div><div class="bank-product"><b>Próximo rendimento diário</b><b class="gd">${M(daily)}</b><small>1,0% sobre o capital investido</small></div><div class="bank-product"><b>Rendimentos acumulados</b><b class="gd">${M(fii.earned||0)}</b><small>Total já distribuído desde a aplicação</small></div><div class="bank-product"><b>Último pagamento</b><b>Dia ${fii.lastPaidDay||S.day}</b><small>O próximo crédito ocorre no próximo dia do jogo</small></div></div><div class="club-actions">${B("Investir tudo · "+M(Math.floor(S.money)),"fiiAll","","g",S.money<100)}${B("Investir metade · "+M(Math.floor(S.money/2)),"fiiHalf","","y",S.money<200)}${B("Investir valor","fiiApply","","s2",S.money<100)}</div>${B("Resgatar capital","fiiRedeem","","s2",!(fii.principal>0))}<p><small>Aplicação mínima: R$ 100. O FII não tem prazo de vencimento. O rendimento é simples, não reinveste automaticamente os pagamentos.</small></p>`)+C("📈 Investimentos · CDB com taxa fixa",`<p>Invista usando o saldo da conta. O rendimento é fixo por dia de jogo (120 segundos reais) e creditado automaticamente no vencimento. Aplicações antigas mantêm a taxa contratada. O resgate antecipado devolve somente o principal, sem juros. O imposto antigo de 0,15% foi retirado. Consulte o Imposto sobre Grandes Fortunas no fim desta tela.</p><div class="bank-grid"><div class="bank-product"><b>CDB 3 dias · 0,10%/dia</b><small>Prazo curto · taxa fixa</small>${B("Aplicar","cdbApply",3,"g",S.bank<100)}</div><div class="bank-product"><b>CDB 7 dias · 0,15%/dia</b><small>Prazo intermediário</small>${B("Aplicar","cdbApply",7,"g",S.bank<100)}</div><div class="bank-product"><b>CDB 14 dias · 0,22%/dia</b><small>Prazo médio</small>${B("Aplicar","cdbApply",14,"y",S.bank<100)}</div><div class="bank-product"><b>CDB 30 dias · 0,25%/dia</b><small>Prazo longo</small>${B("Aplicar","cdbApply",30,"y",S.bank<100)}</div><div class="bank-product"><b>CDB 60 dias · 0,28%/dia</b><small>Maior prazo · maior taxa</small>${B("Aplicar","cdbApply",60,"y",S.bank<100)}</div><div class="bank-product"><b>Simulação · R$ 10.000</b><small>30 dias a 0,25% ao dia</small><b class="gd">${M(Math.round(10000*Math.pow(1.0025,30)))}</b><small>Valor bruto estimado no vencimento</small></div></div>`+(apps.length?`<h3>📑 Minhas aplicações</h3>`+apps.map(q=>{const left=Math.max(0,q.maturityDay-S.day),total=Math.round(q.principal*Math.pow(1+q.rate,q.days)),gain=total-q.principal;return `<div class="cdb-item"><div class="cdb-top"><b>CDB · ${q.days} dias</b><small>${left===0?"Vencendo":"Vence em "+left+" dia(s)"}</small></div><p>Aplicado: <b>${M(q.principal)}</b> · Taxa: ${(q.rate*100).toFixed(2).replace(".",",")}%/dia</p><p>Retorno previsto: <b class="gd">${M(total)}</b> · Rendimento: ${M(gain)}</p>${bar((q.days-left)/q.days*100,"#e5ad42")}${B("Resgatar antecipadamente","cdbBreak",q.id,"s2")}</div>`}).join(""):`<p><small>Nenhuma aplicação ativa. Escolha um CDB acima para começar.</small></p>`)) +C("💳 Crédito",`<p>Dívida: <b class="${S.loan?"":"gd"}">${M(S.loan)}</b> · limite ${M(S.lv*20000)} · juros compostos de 0,8% ao dia; a dívida para de crescer ao chegar a 2x o limite</p>${B("Pegar R$ 10.000","loan","","y")}${B("Quitar","repay","","s2")}`)},
+bco(){const apps=S.cdb||[],invested=apps.reduce((a,q)=>a+q.principal,0),projected=apps.reduce((a,q)=>a+Math.round(q.principal*Math.pow(1+q.rate,q.days)),0),fii=S.fii||{principal:0,earned:0,lastPaidDay:S.day},daily=Math.round((fii.principal||0)*FII_RATE);return C("🏦 Banco Central · Área do cliente",`<div class="bank-hero"><small>SALDO DISPONÍVEL EM CONTA</small><div class="bank-balance">${M(S.bank)}</div><small>Dinheiro em mãos: ${M(S.money)} · CDB: ${M(invested)} · Fundo imobiliário: ${M(fii.principal||0)}</small></div><div class="bank-grid"><div class="s"><small>Aplicações em CDB</small><b>${apps.length}</b></div><div class="s"><small>Retorno projetado CDB</small><b class="gd">${M(Math.max(0,projected-invested))}</b></div><div class="s"><small>Capital no fundo imobiliário</small><b>${M(fii.principal||0)}</b></div><div class="s"><small>Rendimento imobiliário/dia</small><b class="gd">${M(daily)}</b></div><div class="s"><small>Patrimônio estimado</small><b>${M(nw())}</b></div><div class="s"><small>Renda passiva/dia</small><b>${M(l222Dia())}</b></div></div><h3>Conta corrente</h3><div class="bank-grid"><div class="bank-product"><b>Depósito</b><small>Transfira dinheiro em mãos para sua conta.</small>${B("Depositar 1.000","dep",1000,"g")}${B("Depositar 10.000","dep",10000,"g")}${B("Depositar tudo","dep","all","g")}${B("Outro valor","depCustom","","s2")}</div><div class="bank-product"><b>Saque</b><small>Retire saldo disponível para usar no jogo.</small>${B("Sacar 1.000","wd",1000,"b")}${B("Sacar 10.000","wd",10000,"b")}${B("Sacar tudo","wd","all","b")}${B("Outro valor","wdCustom","","s2")}</div></div>`)+C("🏢 Fundo Imobiliário · FII Renda Urbana",`<p>Invista em cotas de um fundo imobiliário fictício que distribui <b class="gd">1,0% do capital investido por dia de jogo</b>. O rendimento é calculado uma única vez quando o dia avança e cai diretamente na sua conta bancária. O capital aplicado continua investido; você pode resgatar parte ou todo o principal 3 dias depois da última aplicação. Os rendimentos já creditados não são perdidos no resgate.</p><div class="bank-grid"><div class="bank-product"><b>Capital investido</b><b>${M(fii.principal||0)}</b><small>Posição atual no fundo</small></div><div class="bank-product"><b>Próximo rendimento diário</b><b class="gd">${M(daily)}</b><small>1,0% sobre o capital investido</small></div><div class="bank-product"><b>Rendimentos acumulados</b><b class="gd">${M(fii.earned||0)}</b><small>Total já distribuído desde a aplicação</small></div><div class="bank-product"><b>Último pagamento</b><b>Dia ${fii.lastPaidDay||S.day}</b><small>O próximo crédito ocorre no próximo dia do jogo</small></div></div><div class="club-actions">${B("Investir tudo · "+M(Math.floor(S.money)),"fiiAll","","g",S.money<100)}${B("Investir metade · "+M(Math.floor(S.money/2)),"fiiHalf","","y",S.money<200)}${B("Investir valor","fiiApply","","s2",S.money<100)}</div>${B("Resgatar capital","fiiRedeem","","s2",!(fii.principal>0))}<p><small>Aplicação mínima: R$ 100. O FII não tem prazo de vencimento. O rendimento é simples, não reinveste automaticamente os pagamentos.</small></p>`)+C("📈 Investimentos · CDB com taxa fixa",`<p>Invista usando o saldo da conta. O rendimento é fixo por dia de jogo (20 minutos reais) e creditado automaticamente no vencimento. Aplicações antigas mantêm a taxa contratada. O resgate antecipado devolve somente o principal, sem juros. O imposto antigo de 0,15% foi retirado. Consulte o Imposto sobre Grandes Fortunas no fim desta tela.</p><div class="bank-grid"><div class="bank-product"><b>CDB 3 dias · 0,10%/dia</b><small>Prazo curto · taxa fixa</small>${B("Aplicar","cdbApply",3,"g",S.bank<100)}</div><div class="bank-product"><b>CDB 7 dias · 0,15%/dia</b><small>Prazo intermediário</small>${B("Aplicar","cdbApply",7,"g",S.bank<100)}</div><div class="bank-product"><b>CDB 14 dias · 0,22%/dia</b><small>Prazo médio</small>${B("Aplicar","cdbApply",14,"y",S.bank<100)}</div><div class="bank-product"><b>CDB 30 dias · 0,25%/dia</b><small>Prazo longo</small>${B("Aplicar","cdbApply",30,"y",S.bank<100)}</div><div class="bank-product"><b>CDB 60 dias · 0,28%/dia</b><small>Maior prazo · maior taxa</small>${B("Aplicar","cdbApply",60,"y",S.bank<100)}</div><div class="bank-product"><b>Simulação · R$ 10.000</b><small>30 dias a 0,15% ao dia (taxa de referência)</small><b class="gd">${M(l223CdbSimulation(10000,30,L140_CDB[30]))}</b><small>Valor bruto estimado no vencimento</small></div></div>`+(apps.length?`<h3>📑 Minhas aplicações</h3>`+apps.map(q=>{const left=Math.max(0,q.maturityDay-S.day),total=Math.round(q.principal*Math.pow(1+q.rate,q.days)),gain=total-q.principal;return `<div class="cdb-item"><div class="cdb-top"><b>CDB · ${q.days} dias</b><small>${left===0?"Vencendo":"Vence em "+left+" dia(s)"}</small></div><p>Aplicado: <b>${M(q.principal)}</b> · Taxa: ${(q.rate*100).toFixed(2).replace(".",",")}%/dia</p><p>Retorno previsto: <b class="gd">${M(total)}</b> · Rendimento: ${M(gain)}</p>${bar((q.days-left)/q.days*100,"#e5ad42")}${B("Resgatar antecipadamente","cdbBreak",q.id,"s2")}</div>`}).join(""):`<p><small>Nenhuma aplicação ativa. Escolha um CDB acima para começar.</small></p>`)) +C("💳 Crédito",`<p>Dívida: <b class="${S.loan?"":"gd"}">${M(S.loan)}</b> · limite ${M(S.lv*20000)} · juros compostos de 0,8% ao dia; a dívida para de crescer ao chegar a 2x o limite</p>${B("Pegar R$ 10.000","loan","","y")}${B("Quitar","repay","","s2")}`)},
 bol(){const s=S.stk[S.sel];return C("📈 Bolsa de valores",`<div class="tab">${STK.map(x=>B(x[0],"sel",x[0],x[0]==S.sel?"on":"s2")).join("")}</div><p>Preço: <b>${M(s.p)}</b> · Suas ações: <b>${f(s.sh)}</b> (${M(s.sh*s.p)})</p><canvas id="cv" width="700" height="260"></canvas>${B("Comprar 1","trade",1)}${B("Comprar 10","trade",10)}${B("Comprar 100","trade",100)}<br>${B("Vender 1","trade",-1,"g")}${B("Vender 10","trade",-10,"g")}${B("Vender 100","trade",-100,"g")}<p><small>${S.news} Dividendos de 0,2% da posição por dia.</small></p>`)+
  C("⚡ Day Trade",`<p>Chance de lucro de 47%. Ganho de 40% a 110% da aposta; perda total em caso de prejuízo.</p>${B("R$ 1.000","day",1000,"y")}${B("R$ 5.000","day",5000,"y")}${B("R$ 20.000","day",20000,"y")}<p>${S.dt||"Nenhuma operação ainda."}</p>`)},
 cas(){return VW.cas0()+VW.cas1()+VW.dartsView()},
@@ -8608,7 +8637,7 @@ VW.nit=function(){
 };
 
 /* ===== Revisão de economia (2026-11-27) ===== */
-const FII_RATE=.002;
+/* FII_RATE definido no início do jogo (L223). */
 var L221_BIZ=.15,L221_HIST=.2;/* Lote 221: era 0,6% *//* Lote 140: era 1,0% */
 /* loteria: prêmio máximo cresce com o nível (nível 1 = R$ 500 mil; nível 50+ = R$ 10 mi) */
 function lotCap(){return Math.min(1e7,Math.max(5e5,(S.lv||1)*2e5))}
@@ -10398,7 +10427,7 @@ function l8Sky(){try{const bd=document.body;bd.classList.toggle("l8-night",isNig
 
 /* ---------- 13. Mais leve: não desenha com a tela escondida e salva a cada 5 s ---------- */
 let L8_SAVE_T=0;
-tick=function(){const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;l215Mark(S);if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();if(!document.hidden)R();if(n-L8_SAVE_T>5000){L8_SAVE_T=n;save()}};
+tick=function(){if(window.CD3_L223_QUARANTINE)return;const n=Date.now();let el=Math.max(0,(n-S.last)/1000);S.last=n;l215Mark(S);if(el>30){advanceOffline(el);el=0}else if(el>5){advanceRealtime(el);el=0}else step(el);check();if(!document.hidden)R();if(n-L8_SAVE_T>5000){L8_SAVE_T=n;save()}};
 document.addEventListener("visibilitychange",()=>{try{if(document.hidden)save();else R(1)}catch(e){}});
 window.addEventListener("pagehide",()=>{try{save()}catch(e){}});
 {const _R=R;R=function(force){_R.apply(this,arguments);try{const v=document.getElementById("v");if(v)l8Poor(v);l8Sky()}catch(e){}}}
@@ -10475,7 +10504,7 @@ let L12_inStep=false;
 
 /* ---------- 3. Banco e fundo imobiliário: correções ---------- */
 /* o rendimento diário do FII aparecia como 8% (o real é 0,3%) */
-{const _b=VW.bco;VW.bco=function(){const fii=S.fii||{principal:0},wrong=M(Math.round((fii.principal||0)*.08)),right=M(Math.round((fii.principal||0)*FII_RATE));let h=_b.apply(this,arguments);if(wrong!==right)h=h.split(`<b class="gd">${wrong}</b>`).join(`<b class="gd">${right}</b>`);
+{const _b=VW.bco;VW.bco=function(){let h=_b.apply(this,arguments);
  h=h.replace("<small>Posição atual no fundo</small>","<small>Posição atual · aplicação sai do dinheiro em mãos, resgate volta para a conta</small>");
  return `<div class="card l12"><h2>🏭 Fábricas no automático</h2><p class="rpg-hint">Quando uma fábrica recomeça sozinha, o custo sai do <b>saldo do banco</b>, não do dinheiro em mãos. Deixe saldo na conta para elas não pararem.${L12().autoPaid?` Já pagos pelo banco: <b>${M(L12().autoPaid)}</b>.`:""}</p></div>`+h}}
 /* o resgate checava a carência só depois de pedir o valor */
@@ -13082,10 +13111,10 @@ const L27_RENT=.42;/* Lote 140: era .33 */
 /* 3. IPTU: 0,1% por dia do valor dos imóveis e da sua casa (≈1,2% ao ano, como nas capitais) */
 function l27IptuBase(){let v=0;try{(S.imv&&S.imv.owned||[]).forEach(p=>v+=imvValue(p)||0)}catch(e){}try{v+=hsValue()||0}catch(e){}return v}
 function l27Iptu(){return Math.round(l27IptuBase()*.001)}
-{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{const L=L27(),t=l27Iptu();L.ir=Math.round(l27IR(l27Gross()));if(t>0){let due=t;const a=Math.min(Math.max(0,S.money),due);S.money-=a;due-=a;const b=Math.min(Math.max(0,S.bank),due);S.bank-=b;L.iptu=a+b;if(a+b)log("🏠 IPTU do dia: −"+M(a+b)+" (0,1% do valor dos seus imóveis).")}else L.iptu=0;L.d=S.day}catch(e){console.error("L27",e)}return r}}
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{const L=L27(),t=l27Iptu();L.ir=Math.round(l223TaxDaily().ir);if(t>0){let due=t;const a=Math.min(Math.max(0,S.money),due);S.money-=a;due-=a;const b=Math.min(Math.max(0,S.bank),due);S.bank-=b;L.iptu=a+b;if(a+b)log("🏠 IPTU do dia: −"+M(a+b)+" (0,1% do valor dos seus imóveis).")}else L.iptu=0;L.d=S.day}catch(e){console.error("L27",e)}return r}}
 /* 4. Banco: quadro de impostos */
-function l27TaxCard(){const g=l27Gross(),ir=l27IR(g),ip=l27Iptu(),al=g>0?ir/g*100:0;
- return `<div class="card l27-tx"><h2>🧾 Impostos</h2><div class="l27-tg"><div><small>Renda dos negócios</small><b>${M(Math.round(g))}/dia</b></div><div><small>Imposto de renda</small><b class="bd">−${M(Math.round(ir))}</b><em>${al.toFixed(1).replace(".",",")}% efetivo</em></div><div><small>IPTU dos imóveis</small><b class="bd">−${M(ip)}/dia</b></div><div><small>Você recebe</small><b class="gd">${M(Math.round(g-ir))}/dia</b></div></div><p class="rpg-hint">1 dia de jogo vale 1 mês. O IR segue a tabela real: isento até ${M(2428.8)} por dia e no máximo 27,5%. O IPTU é 0,1% por dia do valor dos imóveis e da casa. O imposto patrimonial antigo foi retirado; o IGF é limitado ao ganho financeiro líquido do dia.</p></div>`}
+function l27TaxCard(){const q=l223TaxDaily(),g=q.gross,ir=q.ir,ip=l27Iptu(),al=q.rate;
+ return `<div class="card l27-tx"><h2>🧾 Impostos</h2><div class="l27-tg"><div><small>Renda passiva bruta</small><b>${M(Math.round(g))}/dia</b></div><div><small>Imposto de renda</small><b class="bd">−${M(Math.round(ir))}</b><em>${al.toFixed(1).replace(".",",")}% efetivo</em></div><div><small>IPTU dos imóveis</small><b class="bd">−${M(ip)}/dia</b></div><div><small>Após IR (estimativa)</small><b class="gd">${M(Math.round(q.net))}/dia</b></div></div><p class="rpg-hint">1 dia de jogo tem 20 minutos. O IR segue as faixas internas (até 27,5%); a estimativa acima usa o dia completo e a renda após multiplicadores. O IPTU é 0,1% por dia do valor dos imóveis e da casa. O imposto patrimonial antigo foi retirado; o IGF é limitado ao ganho financeiro líquido do dia.</p></div>`}
 {const _v=VW.bco;VW.bco=function(){const h=_v.apply(this,arguments);try{return l27TaxCard()+h}catch(e){return h}}}
 
 /* ===== Lote 28 (2026-11-30): menu mais simples — barra fixa com 5 seções e tela inicial "O que fazer agora" ===== */
@@ -14130,11 +14159,11 @@ Object.assign(A,{
   if(!await uiConfirm(`Contratar gerente para ${b[1].replace(/\s*\(.*\)$/,"")}?\n\nCusto único ${M(c)}. A renda deste negócio sobe 25% para sempre.`))return;if(!pay(c))return;L.bz.mgr[k]=S.day;log("👔 Gerente contratado: "+b[1]+".");toast("👔 Gerente contratado! +25%")},
  l33BizMk(k){const b=BIZ.find(x=>x[0]===k),L=L33();if(!b||!(S.biz[k]>0))return;if((L.bz.mk[k]||0)>=S.day)return toast("A campanha ainda está no ar.");const c=bizMkCost(b);if(!pay(c))return;L.bz.mk[k]=S.day+2;log("📣 Campanha de marketing: "+b[1]+" +50% por 3 dias.");toast("📣 Campanha no ar: +50% por 3 dias")}
 });
-VW.neg=function(){const L=L33(),D=bizDem(),mu=l222BizK();let tot=0,lv=0,own=0;BIZ.forEach(b=>{const l=S.biz[b[0]]||0;tot+=bizInc(b)*mu;lv+=l;if(l)own++});
+VW.neg=function(){const L=L33(),D=bizDem(),mu=l222BizK(),base=l222Dia();let tot=0,lv=0,own=0;BIZ.forEach(b=>{const l=S.biz[b[0]]||0;tot+=bizInc(b)*mu;lv+=l;if(l)own++});
  const nm=b=>b[1].replace(/^\S+\s/,"").replace(/\s*\(.*\)$/,"");
  const dem=`<div class="l33-dem"><div class="hi"><small>📈 EM ALTA HOJE</small><b>${BIZ_IC[D.hi]||""} ${esc(nm(BIZ.find(x=>x[0]===D.hi)))}</b><em>+40%</em></div><div class="lo"><small>📉 EM BAIXA HOJE</small><b>${BIZ_IC[D.lo]||""} ${esc(nm(BIZ.find(x=>x[0]===D.lo)))}</b><em>−20%</em></div></div>`;
  const syn=`<div class="l33-syn">${BIZ_SYN.map(s=>{const on=bizSynOn(s);return `<div class="${on?"on":""}"><b>${s[1]}</b><span>${s[2].map(k=>`<i class="${(S.biz[k]||0)>0?"ok":""}">${BIZ_IC[k]}</i>`).join("")}</span><small>${on?"ATIVA · ":""}+${Math.round(s[3]*100)}%</small></div>`}).join("")}</div>`;
- const cards=BIZ.map(b=>{const k=b[0],l=S.biz[k]||0,c=bizCost(b),inc1=bizInc(b)*mu,nxt=(()=>{S.biz[k]=l+1;const v=bizInc(b)*mu;S.biz[k]=l;return v})()-inc1,mg=!!L.bz.mgr[k],mk=(L.bz.mk[k]||0)>=S.day,m=l?bizMulOf(k):1,roi=nxt>0?Math.ceil(c/nxt):0;
+ const cards=BIZ.map(b=>{const k=b[0],l=S.biz[k]||0,c=bizCost(b),inc1=bizInc(b)*mu,nxt=l223BizNext(k,base),mg=!!L.bz.mgr[k],mk=(L.bz.mk[k]||0)>=S.day,m=l?bizMulOf(k):1,roi=nxt>0?Math.ceil(c/nxt):"—";
   const tags=[mg?"👔 Gerente":"",mk?"📣 até dia "+L.bz.mk[k]:"",D.hi===k?"📈 Alta":"",D.lo===k?"📉 Baixa":""].filter(Boolean).map(t=>`<em>${t}</em>`).join("");
   return `<div class="l33-nb${l?" on":""}"><div class="l33-nh"><i>${BIZ_IC[k]||"🏢"}</i><div><b>${esc(nm(b))}</b><small>${l?"Nível "+l+(m!==1?` · ×${m.toFixed(2).replace(".",",")}`:""):esc(BIZ_DESC[k]||"")}</small></div><span class="l33-nv">${l?l33S(inc1):"—"}<small>/dia</small></span></div>${tags?`<div class="l33-tg">${tags}</div>`:""}
   <div class="l33-nk"><span>Próximo nível <b class="gd">+${l33S(nxt)}</b></span><span>Se paga em <b>${roi} d</b></span></div>
@@ -14352,20 +14381,20 @@ A.l34BizAll=async function(){const Z=l34BzA(),list=BIZ.filter(b=>S.biz[b[0]]>0&&
  list.forEach(b=>{Z.mgr[b[0]]=S.day;Z.auto[b[0]]=1});Z.spent+=c;l34BzLog(`👔 ${list.length} gerente(s) contratado(s)`);l34BizAuto();toast("👔 Gerentes contratados!")};
 {const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{l34BizAuto()}catch(e){console.error(e)}return r}}
 setInterval(()=>{try{if(typeof S!=="object"||!S||!S.l33||!S.l33.bz)return;if(l34BizAuto()){save();if(V==="neg"&&!uiModalOpen())R(1)}}catch(e){}},30000);
-VW.neg=function(){const L=L33(),Z=l34BzA(),D=bizDem(),mu=l222BizK();let tot=0,lv=0,own=0;BIZ.forEach(b=>{const l=S.biz[b[0]]||0;tot+=bizInc(b)*mu;lv+=l;if(l)own++});
+VW.neg=function(){const L=L33(),Z=l34BzA(),D=bizDem(),mu=l222BizK(),base=l222Dia();let tot=0,lv=0,own=0;BIZ.forEach(b=>{const l=S.biz[b[0]]||0;tot+=bizInc(b)*mu;lv+=l;if(l)own++});
  const nm=b=>b[1].replace(/^\S+\s/,"").replace(/\s*\(.*\)$/,""),nmg=Object.keys(Z.mgr).length,wk=Object.keys(Z.mgr).filter(k=>Z.auto[k]).length,miss=BIZ.filter(b=>S.biz[b[0]]>0&&!Z.mgr[b[0]]).length;
  const hero=`<div class="l34-nh"><div class="l34-nhl"><small>RENDA DOS NEGÓCIOS</small><b>${l25Money(tot)}<em>/dia</em></b><span>🏢 ${own}/${BIZ.length} negócios · ⭐ ${lv} níveis</span></div><div class="l34-nhr"><small>BANCO</small><b>${l33S(S.bank||0)}</b><span>👔 ${wk}/${nmg} gerentes ativos</span></div></div>
  <div class="l33-dem"><div class="hi"><small>📈 EM ALTA HOJE</small><b>${BIZ_IC[D.hi]||""} ${esc(nm(BIZ.find(x=>x[0]===D.hi)))}</b><em>+40%</em></div><div class="lo"><small>📉 EM BAIXA HOJE</small><b>${BIZ_IC[D.lo]||""} ${esc(nm(BIZ.find(x=>x[0]===D.lo)))}</b><em>−20%</em></div></div>
  ${miss?B(`👔 Gerente em todos (${miss}) · ${l33S(BIZ.filter(b=>S.biz[b[0]]>0&&!Z.mgr[b[0]]).reduce((a,b)=>a+bizMgrCost(b),0))}`,"l34BizAll","","y l34-all"):""}
  <h3 class="l20-h">🔗 Sinergias · tenha os 3 negócios</h3><div class="l33-syn">${BIZ_SYN.map(s=>{const on=bizSynOn(s);return `<div class="${on?"on":""}"><b>${s[1]}</b><span>${s[2].map(k=>`<i class="${(S.biz[k]||0)>0?"ok":""}">${BIZ_IC[k]}</i>`).join("")}</span><small>${on?"ATIVA · ":""}+${Math.round(s[3]*100)}%</small></div>`}).join("")}</div>
  ${Z.log.length?`<h3 class="l20-h">📒 O que os gerentes fizeram</h3><div class="t6-hist">${Z.log.slice(0,4).map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:""}`;
- const cards=BIZ.map(b=>{const k=b[0],l=S.biz[k]||0,c=bizCost(b),inc1=bizInc(b)*mu,nxt=(()=>{S.biz[k]=l+1;const v=bizInc(b)*mu;S.biz[k]=l;return v})()-inc1,mg=!!Z.mgr[k],au=mg&&Z.auto[k],mk=(Z.mk[k]||0)>=S.day,m=l?bizMulOf(k):1,roi=nxt>0?Math.ceil(c/nxt):0;
+ const cards=BIZ.map(b=>{const k=b[0],l=S.biz[k]||0,c=bizCost(b),inc1=bizInc(b)*mu,nxt=l223BizNext(k,base),mg=!!Z.mgr[k],au=mg&&Z.auto[k],mk=(Z.mk[k]||0)>=S.day,m=l?bizMulOf(k):1,roi=nxt>0?Math.ceil(c/nxt):"—";
   const tags=[mg?(au?"👔 Gerente comprando":"👔 Gerente pausado"):"",mk?"📣 Marketing até dia "+Z.mk[k]:"",D.hi===k?"📈 Em alta":"",D.lo===k?"📉 Em baixa":""].filter(Boolean).map(t=>`<em>${t}</em>`).join("");
   if(!l)return `<div class="l34-nb off"><div class="l34-nbh"><i>${BIZ_IC[k]||"🏢"}</i><div><b>${esc(nm(b))}</b><small>${esc(BIZ_DESC[k]||"")}</small></div></div><div class="l34-nbk"><span>Rende <b class="gd">+${l33S(nxt)}/dia</b></span><span>Se paga em <b>${roi} d</b></span></div>${B("🛒 Comprar · "+l33S(c),"biz",k,"g",S.money<c)}</div>`;
   return `<div class="l34-nb${au?" auto":""}"><div class="l34-nbh"><i>${BIZ_IC[k]||"🏢"}</i><div><b>${esc(nm(b))}</b><small>Nível ${l}${m!==1?` · bônus ×${m.toFixed(2).replace(".",",")}`:""}</small></div><span class="l34-nv">${l33S(inc1)}<small>por dia</small></span></div>
   ${tags?`<div class="l33-tg">${tags}</div>`:""}<div class="l34-nbk"><span>Próximo nível <b class="gd">+${l33S(nxt)}</b></span><span>Se paga em <b>${roi} d</b></span></div>
   <div class="l34-nbb">${B("⬆ Nível "+(l+1)+"<small>"+l33S(c)+"</small>","biz",k,"y",S.money<c)}${B(mg?(au?"👔 Pausar<small>gerente</small>":"👔 Ligar<small>gerente</small>"):"👔 Gerente<small>"+l33S(bizMgrCost(b))+" (banco)</small>","l33BizMgr",k,mg?(au?"g":"s2"):"s2",!mg&&(S.bank||0)<bizMgrCost(b))}${B(mk?"📣 No ar<small>até dia "+Z.mk[k]+"</small>":"📣 Marketing<small>"+l33S(bizMkCost(b))+"</small>","l33BizMk",k,"s2",mk||S.money<bizMkCost(b))}</div></div>`}).join("");
- return `<div class="card l34-neg">${hero}</div><div class="l34-ngrid">${cards}</div><p class="rpg-hint">Gerente: custo único (do banco), +25% de renda e compra sozinho os níveis e o marketing com o dinheiro do banco, sem usar mais da metade do saldo numa compra. Toque em Pausar para ele parar de comprar.</p>`};
+ return `<div class="card l34-neg">${hero}</div><div class="l34-ngrid">${cards}</div><p class="rpg-hint">Valores por negócio são parcelas estimadas da renda líquida conjunta; o próximo nível mede a diferença da renda total, incluindo imposto e sinergias. Gerente: custo único (do banco), +25% de renda e compra sozinho os níveis e o marketing com o dinheiro do banco, sem usar mais da metade do saldo numa compra. Toque em Pausar para ele parar de comprar.</p>`};
 
 /* =================== 5. RADAR: tela maior e zoom + / − =================== */
 const L34_RZ=[.6,1,1.5,2.2,3.2,4.5];
@@ -14749,14 +14778,15 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n){if(l215Old(n))return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur)}catch(e){}n.last=Date.now();l215Mark(n);S=n;try{localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. Apague um Save antigo e tente de novo.")}cd3Reload()}
+function l37Apply(n,cloudMeta=null){if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=223;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=n;if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 /* aviso no Início quando o save principal veio quebrado e foi recuperado */
-function l37Note(){const L=window.CD3_LOAD;if(!L||L.ok||L.seen)return "";return `<div class="card l37-note"><b>🛟 Save recuperado</b><small>${L.msg}</small>${B("Entendi","l37Ok","","g")}</div>`}
+function l37Note(){const L=window.CD3_LOAD;if(window.CD3_L223_QUARANTINE)return `<div class="card l37-note"><b>⚠️ Save em revisão · somente leitura</b><small>${esc(L?.msg||"Recupere um save íntegro em Sistema.")}</small></div>`;if(!L||L.ok||L.seen)return "";return `<div class="card l37-note"><b>🛟 Save recuperado</b><small>${L.msg}</small>${B("Entendi","l37Ok","","g")}</div>`}
 A.l37Ok=function(){if(window.CD3_LOAD)window.CD3_LOAD.seen=true};
 {const _i=VW.ini;VW.ini=function(){return l37Note()+_i.apply(this,arguments)}}
+{const _s=VW.sys;VW.sys=function(){return l37Note()+_s.apply(this,arguments)}}
 /* aba Sistema > Backup: cópia automática e voltar ao jogo anterior */
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);h=h.replace(/Crims Deluxe 3 · versão \d+/,"Crims Deluxe 3 · versão 37");try{const bk=localStorage.getItem("crims3_bk_"+CD3_SLOT),pv=localStorage.getItem("crims3_prev_"+CD3_SLOT);let i1="",i2="";try{if(bk){const o=JSON.parse(bk);i1=" (dia "+o.day+")"}}catch(e){}try{if(pv){const o=JSON.parse(pv);i2=" (dia "+o.day+")"}}catch(e){}
  const card=`<div class="card l37"><h2>🛟 Recuperação</h2><p class="rpg-hint">O jogo guarda sozinho uma cópia a cada minuto. Se algo der errado ao carregar, use estes botões.</p><div class="l7-row">${B("🔁 Cópia automática"+i1,"l37Bk","","y",!bk)}${B("↩️ Jogo anterior ao último carregamento"+i2,"l37Prev","","s2",!pv)}</div></div>`;
@@ -16178,7 +16208,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v222";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v223";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16186,7 +16216,9 @@ function l43Set(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage
 function l43Sess(){return l43Get(L43_SK)}
 function l43Meta(){return l43Get(L43_MK)||{}}
 function l43Err(j,st){const m=String(j&&(j.msg||j.error_description||j.message||j.error)||"");
- if(/CD3_UPDATE_REQUIRED/i.test(m))return "Atualização obrigatória: recarregue a página do Crims Deluxe antes de salvar. Seu save na nuvem foi preservado.";
+ if(/CD3_UPDATE_REQUIRED/i.test(m))return "CD3_UPDATE_REQUIRED: atualização obrigatória. Recarregue o jogo; seu save na nuvem foi preservado.";
+ if(/CD3_SAVE_CONFLICT/i.test(m))return "CD3_SAVE_CONFLICT: outro aparelho ou o servidor alterou o save. Em Sistema, escolha qual manter.";
+ if(/CD3_ECONOMY_REVIEW/i.test(m))return "CD3_ECONOMY_REVIEW: movimentação bancária fora do padrão. Save na nuvem preservado; solicite revisão.";
  if(/invalid login/i.test(m))return "E-mail ou senha errados.";
  if(/already registered|already exists/i.test(m))return "Esse e-mail já tem conta. Use Entrar.";
  if(/not confirmed/i.test(m))return "Confirme o e-mail primeiro (veja sua caixa de entrada e o spam).";
@@ -16217,19 +16249,19 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){try{S.l214ver=222;L82();l214SeparateTreasury();save()}catch(e){}try{return localStorage[K]||JSON.stringify(S)}catch(e){return JSON.stringify(S)}}
-function l43Strip(j){/* compara o save sem o carimbo de hora, para não subir à toa */return j.replace(/"last":\d+,?/,"")}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=223;L82();l214SeparateTreasury();save();return JSON.stringify(S)}
+function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
-async function l43Up(force){if(L43.busy)return false;L43.busy=1;
+async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
  try{const s=await l43Tok();if(!s||!l207SameSession(s))return false;const j=l43Json();if(!force&&l43Strip(j)===L43.last){L43.st="ok";return true}
   const m=l43Meta();if(!force&&m.at){const r=await l43Remote(s,"updated_at");if(!l207SameSession(s))return false;if(r&&r.updated_at!==m.at){L43.paused=1;L43.st="conf";L43.msg="Outro aparelho salvou na nuvem.";setTimeout(()=>l43Ask(),50);return false}}
-  if(!l207SameSession(s))return false;const o=JSON.parse(j);const res=await l43Fetch("/rest/v1/saves?on_conflict=user_id,slot&select=updated_at",{m:"POST",tok:s.at,h:{"Prefer":"resolution=merge-duplicates,return=representation"},b:{user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER}});
+  if(!l207SameSession(s))return false;const o=JSON.parse(j);o.l223base=m.at||null;const res=await l43Fetch("/rest/v1/saves?on_conflict=user_id,slot&select=updated_at",{m:"POST",tok:s.at,h:{"Prefer":"resolution=merge-duplicates,return=representation"},b:{user_id:s.uid,slot:+CD3_SLOT,data:JSON.stringify(o),day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER}});
   if(!l207SameSession(s))return false;const at=res&&res[0]&&res[0].updated_at;if(!at)throw new Error("A nuvem não confirmou o salvamento.");l43Set(L43_MK,{at,day:o.day,t:Date.now()});L43.last=l43Strip(j);L43.st="ok";L43.msg="";return true}
- catch(e){L43.st=e.net?"net":"err";L43.msg=e.message;return false}finally{L43.busy=0}}
+ catch(e){L43.st=e.net?"net":"err";L43.msg=e.message;if(/CD3_SAVE_CONFLICT|CD3_ECONOMY_REVIEW|CD3_LOCAL_REVIEW|CD3_UPDATE_REQUIRED/i.test(L43.msg)){L43.paused=1;if(/CD3_SAVE_CONFLICT/.test(L43.msg))L43.st="conf";try{toast(L43.msg)}catch(_){} }return false}finally{L43.busy=0}}
 function l43Desc(o){return "dia "+(o.day|0)+", nível "+(o.lv|0)+", "+M(Number(o.money)||0)}
 function l43When(iso){try{const d=new Date(iso);return d.toLocaleDateString("pt-BR")+" às "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}catch(e){return ""}}
 async function l43Pull(s){const r=await l43Remote(s,"data,updated_at");if(!l207SameSession(s))throw new Error("A conta mudou durante a sincronização.");if(!r)throw new Error("Não há save na nuvem.");let n;try{n=fix(l37Sane(JSON.parse(r.data)))}catch(e){throw new Error("O save da nuvem está danificado. Use Versões anteriores.")}
- l43Set(L43_MK,{at:r.updated_at,day:n.day,t:Date.now()});L43.last="";l37Apply(n)}
+ if(!l37Apply(n,{at:r.updated_at,day:n.day,t:Date.now()}))throw new Error("Não foi possível gravar a cópia da nuvem neste aparelho.")}
 /* decide entre o save da nuvem e o deste aparelho */
 async function l43Ask(){if(L43.asked)return;L43.asked=1;try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!r){L43.paused=0;return l43Up(true)}
   const loc={day:S.day,lv:S.lv,money:S.money};
@@ -16239,7 +16271,9 @@ async function l43Ask(){if(L43.asked)return;L43.asked=1;try{const s=await l43Tok
 /* ao abrir o jogo (ou ao entrar na conta) */
 async function l43Boot(){const s0=l43Sess();if(!s0){L43.st="off";return}L43.st="sync";
  try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);const m=l43Meta();
-  if(!r){if(S.day>0)await l43Up(true);else L43.st="ok";return}
+  if(!r){window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}if(S.day>0)await l43Up(true);else L43.st="ok";return}
+  if(window.CD3_L223_QUARANTINE){L43.paused=0;return l43Pull(s)}
+  if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";return l43Ask()}
   if(m.at&&m.at===r.updated_at){L43.st="ok";L43.paused=0;return l43Up(false)}
   /* versão nova do jogo ou aparelho novo: jogo local recém-criado puxa a nuvem sem perguntar */
   if(!m.at&&(S.day|0)<=1){toast("☁️ Trazendo seu save da nuvem…");return l43Pull(s)}
@@ -16282,8 +16316,8 @@ function l43Home(){if(l43Sess())return "";const h=l43Get("crims3_cloud_hide");if
 {const _i=VW.ini;VW.ini=function(){return l43Home()+_i.apply(this,arguments)}}
 /* envio automático: a cada minuto se mudou; ao esconder/fechar, envio rápido sem esperar resposta */
 setInterval(()=>{try{if(l43Sess()&&!L43.paused&&L43.st!=="conf"&&!document.hidden)l43Up(false)}catch(e){}},60000);
-function l43Flush(){try{const s=l43Sess();if(!s||L43.busy||L43.paused||Date.now()>=s.exp)return;const j=l43Json(),stripped=l43Strip(j);if(stripped===L43.last||j.length>60000)return;const o=JSON.parse(j);
- const body={user_id:s.uid,slot:+CD3_SLOT,data:j,day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER};
+function l43Flush(){try{const s=l43Sess();if(!s||L43.busy||L43.paused||window.CD3_L223_QUARANTINE||window.CD3_L223_RECOVERED||!l43Meta().at||Date.now()>=s.exp)return;const j=l43Json(),stripped=l43Strip(j);if(stripped===L43.last||j.length>60000)return;const o=JSON.parse(j);
+ o.l223base=l43Meta().at||null;const body={user_id:s.uid,slot:+CD3_SLOT,data:JSON.stringify(o),day:o.day|0,lv:o.lv|0,money:Number(o.money)||0,client_ver:L43_VER};
  L43.busy=1;
  l43Fetch("/rest/v1/saves?on_conflict=user_id,slot&select=updated_at",{m:"POST",tok:s.at,keep:1,h:{"Prefer":"resolution=merge-duplicates,return=representation"},b:body}).then(res=>{if(!l207SameSession(s))return;const at=res?.[0]?.updated_at;if(!at)return;L43.last=stripped;l43Set(L43_MK,{at,day:o.day,t:Date.now(),flush:1})}).catch(()=>{}).finally(()=>{L43.busy=0})}catch(e){L43.busy=0}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)l43Flush()});window.addEventListener("pagehide",l43Flush);
@@ -16450,13 +16484,16 @@ const L46_FK="crims3_cloud_keep_local";let L46_PULL=0;
 {const _p=l43Pull;l43Pull=async function(){L46_PULL=1;try{return await _p.apply(this,arguments)}finally{L46_PULL=0}}}
 {const _a=l37Apply;l37Apply=function(){try{if(!L46_PULL)localStorage.setItem(L46_FK,"1")}catch(e){}return _a.apply(this,arguments)}}
 l43Ask=async function(){if(L43.asked)return;L43.asked=1;
- try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!r){L43.paused=0;return await l43Up(true)}
-  const rd=r.day|0,ld=S.day|0;let force=false;try{force=!!localStorage.getItem(L46_FK);localStorage.removeItem(L46_FK)}catch(e){}
-  if(rd>ld&&!force){try{log("☁️ Save da nuvem (dia "+rd+") era mais avançado que o deste aparelho (dia "+ld+"); o jogo carregou o da nuvem.")}catch(e){}L43.paused=0;await l43Pull(s)}
-  else{L43.paused=0;await l43Up(true)}}
- catch(e){L43.st=e.net?"net":"err";L43.msg=e.message}
+ try{const s=await l43Tok();if(!s)return;const r=await l43Remote(s);if(!l207SameSession(s))return;
+  if(!r){if(window.CD3_L223_QUARANTINE)return toast("Recupere uma cópia íntegra antes de enviar.");window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}L43.paused=0;return await l43Up(true)}
+  if(window.CD3_L223_QUARANTINE){L43.paused=0;return await l43Pull(s)}
+  const keepCloud=await uiShow({title:"☁️ Escolha o save",msg:"Na nuvem: "+l43Desc(r)+". Neste aparelho: "+l43Desc(S)+". A cópia não escolhida fica guardada. O dia maior não significa necessariamente um save válido.",ok:"Usar nuvem",cancel:"Manter neste aparelho"});
+  if(!l207SameSession(s))return;
+  if(keepCloud){L43.paused=0;await l43Pull(s)}
+  else if(keepCloud===false){if(!await uiConfirm("Substituir explicitamente o save da nuvem pela cópia deste aparelho?"))return;if(!l207SameSession(s))return;l43Set(L43_MK,{at:r.updated_at,day:r.day,t:Date.now()});window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}L43.paused=0;await l43Up(true)}
+ }catch(e){L43.st=e.net?"net":"err";L43.msg=e.message}
  finally{L43.asked=0;try{if(V==="sys")R(1)}catch(e){}}};
-{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 45/g,"versão 46").replace("O jogo envia sozinho a cada minuto quando algo mudou, e ao fechar.","O jogo envia sozinho a cada minuto quando algo mudou, e ao fechar. Se outro aparelho salvou, fica sempre o save mais avançado, sem perguntar.")}catch(e){}return h}}
+{const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{h=h.replace(/versão 45/g,"versão 46").replace("O jogo envia sozinho a cada minuto quando algo mudou, e ao fechar.","O jogo envia sozinho a cada minuto quando algo mudou, e ao fechar. Se outro aparelho salvou, a sincronização pausa até você escolher a cópia.")}catch(e){}return h}}
 
 /* ===== Fase 4 da versão online: ataques entre gangues de jogadores =====
    O servidor guarda o poder de cada gangue (só sobe aos poucos, trava contra trapaça) e calcula o combate.
@@ -17283,7 +17320,7 @@ function l55Casa(){const C_=L16().casa,h=hsCur(),L=L7(),tab=C_.tab||"gestao",sle
  if(e&&e.st===401&&owner&&!o._a55&&!o.signal?.aborted&&!o.keep&&!/^\/auth\//.test(path)){try{const s=l43Sess();if(s&&s.uid===owner){if(s.at===o.tok){s.exp=0;l43Set(L43_SK,s)}const n=await l43Tok();if(n&&n.uid===owner&&l43Sess()?.uid===owner&&n.at&&n.at!==o.tok&&!o.signal?.aborted)return _f.call(this,path,Object.assign({},o,{tok:n.at,_a55:1}))}}catch(x){}}
  throw e}}}
 /* depois de uma alteração do admin (feita no servidor), o envio seguinte não trava como "outro aparelho salvou" */
-{const _u=l43Up;l43Up=async function(force){try{if(!force&&!L43.busy&&!L43.paused){const s=l43Sess();const m=l43Meta();if(s&&m&&m.at&&l43Strip(l43Json())!==L43.last){const t=await l43Tok();if(t){const r=await l43Remote(t,"updated_at,day");if(r&&r.updated_at!==m.at&&(r.day|0)<=(S.day|0)){try{await l49Cmds()}catch(e){}return _u.call(this,true)}}}}}catch(e){}return _u.apply(this,arguments)}}
+/* L223: conflitos nunca autorizam envio automático pelo dia do jogo. */
 
 /* ---------- 3. Administração: Todas as contas com patrimônio que atualiza sozinho ---------- */
 const L55={nw:{},prev:{},dl:{},at:0,fix:0};
@@ -17697,16 +17734,15 @@ async function l62Fix(){if(!/l61_guard/.test(L43.msg||"")||Date.now()-L62_T<2000
    2) Depois do prestígio o jogo envia na hora para a nuvem.
    3) Sistema > Conta na nuvem ganha "🆕 Começar jogo novo nesta conta" (o save antigo fica em Versões anteriores). */
 function l63Pres(o){try{return Number(o&&o.stats&&o.stats.pres)||0}catch(e){return 0}}
-{const _a=l43Ask;l43Ask=async function(){try{if(!L43.asked){const s=await l43Tok();if(s){const r=await l43Remote(s,"day,updated_at,stats");
-   if(r&&(S.pres|0)>l63Pres(r)){L43.paused=0;try{localStorage.removeItem(L46_FK)}catch(e){}await l43Up(true);try{if(V==="sys")R(1)}catch(e){}return}}}}catch(e){}
- return _a.apply(this,arguments)}}
+/* L223: prestígio não autoriza sobrescrever um save remoto diferente. */
 {const _p=A.pres;A.pres=async function(){const p0=S.pres|0;const r=await _p.apply(this,arguments);try{if((S.pres|0)>p0&&l43Sess()){L43.paused=0;await l43Up(true)}}catch(e){}return r}}
 A.l63New=async function(){const s=l43Sess();if(!s)return toast("Entre na sua conta da nuvem primeiro.");
  if(!await uiConfirm("Começar um JOGO NOVO nesta conta?\n\nO jogo atual (dia "+(S.day|0)+") sai da nuvem. Ele continua guardado em Versões anteriores e em Recuperação, se quiser voltar."))return;
  if(!await uiConfirm("Tem certeza? O jogo novo começa no dia 1 e substitui o atual na nuvem."))return;
+ const t=await l43Tok(),remote=t&&await l43Remote(t,"updated_at,day");if(!l207SameSession(t))return;
  try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur)}catch(e){}
  const old=S;const n=fix({});n.last=Date.now();try{localStorage.removeItem(L215_OK)}catch(e){}if(old&&old.l51r)n.l51r=old.l51r;n.l59u=s.uid;
- S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){}L43.last="";L43.paused=0;try{l43Set(L43_MK,null)}catch(e){}try{localStorage.removeItem(L46_FK)}catch(e){}
+ S=n;try{localStorage[K]=JSON.stringify(n)}catch(e){}L43.last="";L43.paused=0;try{l43Set(L43_MK,remote?{at:remote.updated_at,day:remote.day,t:Date.now()}:null)}catch(e){}try{localStorage.removeItem(L46_FK)}catch(e){}
  let ok=false;try{ok=await l43Up(true)}catch(e){}
  toast(ok?"🆕 Jogo novo começou e já está salvo na nuvem.":"🆕 Jogo novo começou. Ele vai para a nuvem no próximo envio.");try{cd3Reload()}catch(e){try{R(1)}catch(_){}}};
 {const _s=VW.sys;VW.sys=function(){let h=_s.apply(this,arguments);try{if(l43Sess()){const b=B("🕘 Versões anteriores","l43Hist","","s2");const i=h.indexOf(b);if(i>=0&&h.indexOf("l63New")<0)h=h.slice(0,i+b.length)+B("🆕 Começar jogo novo nesta conta","l63New","","s2")+h.slice(i+b.length)}}catch(e){}return h}}
@@ -20014,7 +20050,7 @@ try{const _h=l78Host;l78Host=function(v){if(v==="sm")return null;return _h.apply
 {const _i=VW.ini;VW.ini=function(){let h=_i.apply(this,arguments);try{
  const sm=`<button class="s2" data-a="homeGo" data-p="sm"><span>📏</span><small>Salário mínimo</small></button>`;
  if(!h.includes('data-p="sm"'))h=h.replace(/(<button class="s2" data-a="homeGo" data-p="rko">[\s\S]*?<\/button>)/,"$1"+sm);
- const smc=`<div class="l93-smi" data-a="homeGo" data-p="sm" role="button" tabindex="0"><span>📏</span><div><small>SALÁRIO MÍNIMO</small><b>1 SM = ${M(typeof L85_SM!=="undefined"?L85_SM:1500)}</b></div><em>Renda/dia ${typeof l85Sm==="function"?l85Sm(Math.max(0,inc())):""} ›</em></div>`;
+ const smc=`<div class="l93-smi" data-a="homeGo" data-p="sm" role="button" tabindex="0"><span>📏</span><div><small>SALÁRIO MÍNIMO</small><b>1 SM = ${M(typeof L85_SM!=="undefined"?L85_SM:1500)}</b></div><em>Renda/dia ${typeof l85Sm==="function"?l85Sm(Math.max(0,l222Dia())):""} ›</em></div>`;
  h=h.replace(/(<div class="home-xp">)/,smc+"$1")}catch(e){}return h}}
 
 /* ---------- 6. Ferrari: só o preço em CCoin ---------- */
@@ -23650,7 +23686,7 @@ try{L81_LOG.unshift(["Lote 125","13/12/2026","Guerra mundial sem limite para o a
 
 /* ===== LOTE 126 (2026-12-14): dia de 20 min · boate e Futebol de Botão corrigidos · guerra online conta para General · política só online ·
    Última Carta no Cassino e na Copa ao vivo · Território (QG, Membros, Rivais e mapa em tela cheia) · Roubos organizado · sem Ferrari nos eventos ===== */
-const L126_INC=300;/* a renda corre no mesmo ritmo de antes (por segundo); o dia ficou 4× mais longo */
+/* L126_INC definido antes da primeira renderização (L223). */
 
 /* =================== 1. DIA DE 20 MINUTOS (10 de dia, 10 de noite) =================== */
 /* dormir paga a renda do resto do dia no mesmo ritmo por segundo */
@@ -26002,7 +26038,7 @@ Object.assign(L97_HS,{4:200,5:500,6:1000});try{L82_VIP.casa="₵ 200 / 500 / 1.0
 /* ---------- balanceamento da economia (sem mexer em CCoin, Bolsa de Minérios e Câmbio) ----------
    Régua: dinheiro parado paga 0,15%/dia de imposto patrimonial. Renda fixa tem de render acima disso,
    e quem trabalha com o dinheiro (imóveis, negócios, boates, aeroporto) rende mais que a renda fixa. */
-const L140_CDB_OLD={3:.0010,7:.0015,14:.0022,30:.0025,60:.0028},L140_CDB={3:.0008,7:.0010,14:.0012,30:.0015,60:.0018};
+/* Taxas CDB declaradas no início do jogo (L223). */
 {const _c=A.cdbApply;if(_c)A.cdbApply=async function(days){const n0=(S.cdb||[]).length;const r=await _c.apply(this,arguments);try{if((S.cdb||[]).length>n0){const q=S.cdb[S.cdb.length-1],o=L140_CDB_OLD[q.days],n=L140_CDB[q.days];if(o&&n)q.rate=+(q.rate*n/o).toFixed(5)}}catch(e){}try{R(1)}catch(e){}return r}}
 function l140Pc(x){return (x*100).toFixed(2).replace(".",",").replace(/0$/,"")+"%/dia"}
 {const _v=VW.bco;if(_v)VW.bco=function(){let h=_v.apply(this,arguments);try{for(const d in L140_CDB_OLD){const o=(L140_CDB_OLD[d]*100).toFixed(2).replace(".",",")+"%/dia";h=h.split(`CDB ${d} dias · ${o}`).join(`CDB ${d} dias · ${l140Pc(L140_CDB[d])}`)}
@@ -36312,21 +36348,13 @@ CCOIN
 
 Nenhum saldo existente foi alterado.`])}catch(e){}
 /* Lote 222: os valores "/dia" mostram o que o jogador recebe de verdade */
-function l222Dia(){return inc()*DAY/L126_INC}
-function l222BizK(){
- /* reais por dia que cada unidade de bizInc rende de fato, com todos os ajustes da renda (Lote 168, IR, prestígio, política...) */
- const sv=Object.assign({},S.biz);let raw=0,K=0;
- try{
-  BIZ.forEach(b=>raw+=bizInc(b));
-  if(!(raw>0)){const k=BIZ[0][0];S.biz[k]=1;raw=bizInc(BIZ[0])}
-  const i1=inc();BIZ.forEach(b=>S.biz[b[0]]=0);const i0=inc();
-  K=raw>0?(i1-i0)*DAY/L126_INC/raw:0
- }catch(e){K=0}finally{Object.keys(S.biz).forEach(k=>{if(!(k in sv))delete S.biz[k]});Object.assign(S.biz,sv)}
- if(!(K>0)||!isFinite(K)){try{K=S.mult*l221PresMul(S.pres)*L168_G*DAY/L126_INC}catch(e){K=S.mult}}
- return K}
 try{L81_LOG.unshift(["Lote 222","25/12/2026","Negócios mostram a renda certa por dia",`- O cartão de cada negócio, o total "Renda dos negócios", o "Próximo nível" e o "Se paga em" agora usam a renda que cai de fato no saldo, com o imposto, o limite do prestígio e os ajustes da economia.
 - Antes o cartão ignorava esses ajustes e mostrava mais do que o jogador recebia (com 20 prestígios, cerca de 70% a mais).
 - "Renda por dia" no Perfil, no Banco, no Início e no Painel também mostra o dia inteiro de jogo (20 min). Antes mostrava só 1/4 do dia.
 - Nenhuma renda ou saldo mudou, só o que aparece na tela.`])}catch(e){}
+try{L81_LOG.unshift(["Lote 223","25/12/2026","Integridade econômica e sincronização segura",`- Salvamentos antigos e conflitantes não sobrescrevem a nuvem automaticamente. Cópias suspeitas ficam guardadas; sem backup íntegro, o progresso local é pausado até recuperação.
+- A projeção do próximo nível de negócio compara a renda total antes/depois, com impostos e sinergias. Renda em salários mínimos, quadro de IR, simulação CDB e duração do dia corrigidos.
+- Proteção de servidor para duplicações bancárias de grande escala e alertas financeiros mais sensíveis; nenhum saldo anterior é removido.
+- Os contratos de CDB existentes mantêm as condições contratadas. Operações antigas em reais ainda usam Number; validação integral no servidor virá por etapas.`])}catch(e){}
 </script>
 </body></html>
