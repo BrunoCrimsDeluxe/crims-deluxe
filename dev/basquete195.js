@@ -60,7 +60,6 @@ l190BbChampReport=async function(){};
   if(oldInput){L195_BB.room=oldInput.value; if(document.activeElement===oldInput&&l195BbVisible()&&!L195_BB.state?.id&&!L195_BB.err)return}
   const r=oldPaint.apply(this,arguments),ov=L190_BB.ov;if(!ov||L190_BB.g?.live)return r;
   const tab=ov.querySelector('[data-l190="tab"][data-v="champ"]');if(tab)tab.textContent="🌐 Liga online";
-  if(L190_BB.tab==="jogo"){const body=ov.querySelector(".l190-bb-body"),hero=body?.querySelector(".l190-bb-hero");if(hero){const mode=document.createElement("div");mode.className="l195-mode";mode.innerHTML='<button data-l190="match"><small>PARTIDA LOCAL</small><b>4×4 arcade</b><span>Jogue em tempo real contra a IA.</span></button><button data-l190="tab" data-v="champ"><small>MULTIPLAYER</small><b>Liga online</b><span>Dispute contra jogadores reais.</span></button>';hero.after(mode)}}
   return r;
  };
  setInterval(()=>{if(!l195BbVisible()||L195_BB.busy||!l195BbAccount()||document.hidden)return;const s=L195_BB.state;if(!s||s.phase==="waiting"||s.phase==="playing"){void l195BbCall("status")}else if(Date.now()-L195_BB.rankAt>60000&&!L195_BB.err){void l195BbCall("rank")}},3000);

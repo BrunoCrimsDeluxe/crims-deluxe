@@ -17,7 +17,7 @@ assert.equal(load({...good,money:130,last:60,l214ver:214}).money,130,'save envia
 delete store.crims3_l215_1;assert.equal(load({...good,money:140,last:60}).money,140,'sem cópia boa, não apaga o jogo');
 /* ginásio */
 const G={M:String,log(){},S:{day:1,money:5000}};let b;G.L190S=()=>b;vm.createContext(G);vm.runInContext(section('function l215BbInv(b)','try{const _nd='),G);
-const mk=o=>({dayInc:-1,team:{cash:0},stad:{income:8000,up:0},sponsors:[],coach:{b:1,sal:1500},...o});
+const mk=o=>({dayInc:-1,roster:[{stam:40}],team:{cash:0},stad:{income:8000,up:0},sponsors:[],coach:{b:1,sal:1500},...o});
 const day=o=>{b=mk(o);G.S.money=5000;G.l190BbDay();G.l190BbDay();return G.S.money-5000};
 assert.equal(day({}),0,'sem investir: nada entra nem sai');
 assert.equal(day({stad:{income:9200,up:1}}),10304-1500);
