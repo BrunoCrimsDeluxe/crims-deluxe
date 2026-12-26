@@ -71,7 +71,7 @@ function l200Restore(n,spot){
  const candidates=[{x:l183LX(n.x),y:n.y},{x:n.x,y:l183LY(n.y)},...[-120,120,-240,240].flatMap(d=>[{x:l183LX(n.x),y:n.y+d},{x:n.x+d,y:l183LY(n.y)}])];
  const safe=candidates.find(o=>!l141Hit(o.x,o.y,12)&&l183Clear(n.x,n.y,o.x,o.y));
  if(safe){a.ctl=1;a.st="vai";a.path=[[safe.x,safe.y]];a.then=null}
- else {const del=L141_P.find(p=>p.k==="del");a.ctl=1;a.st="ferido";a.hid=1;a.hx=del?.dx||100;a.hy=(del?.dy||100)+34;a.wait=30;n.x=-9999;n.y=-9999}
+ else {const del=L141_P.find(p=>p.k==="del");a.ctl=1;a.st="ferido";a.preso=1;a.hid=1;a.hx=del?.dx||100;a.hy=(del?.dy||100)+34;a.wait=30;n.x=-9999;n.y=-9999}
 }
 function l200Cancel(reason,silent=false){
  const c=L200_C.case;if(!c)return;L200_C.case=null;
@@ -131,7 +131,7 @@ function l200Delivery(){
  p.l205Custody=[];l205Flags(p);p.bandidoT=180;let reward=0,valid=0;
  for(const q of records){if(q.kind==="cidadao"){
    const n=L205_DETAINED.get(q.i)||L141.npcs.find(n=>n.ai?.i===q.i);
-   L205_DETAINED.delete(q.i);if(n?.ai){delete n.ai.l200Hold;n.ai.hid=1;const ret=del.dy<0?L141_P.find(p=>p.k==="del")||del:del;n.ai.hx=ret.dx;n.ai.hy=ret.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+   L205_DETAINED.delete(q.i);if(n?.ai){delete n.ai.l200Hold;n.ai.hid=1;const ret=del.dy<0?L141_P.find(p=>p.k==="del")||del:del;n.ai.hx=ret.dx;n.ai.hy=ret.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.preso=1;n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
    if(q.justa!==false){reward+=L201_REWARD;valid++}
   }else{reward+=2500+Math.floor(Math.random()*2000)}
   if(!q.counted)p.presos=(p.presos||0)+1
