@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v228</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v229</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6959,7 +6959,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=228;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=229;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -14935,7 +14935,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=228;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=229;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16365,7 +16365,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v228";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v229";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16406,7 +16406,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=228;L82();l214SeparateTreasury();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=229;L82();l214SeparateTreasury();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -31309,7 +31309,7 @@ function l183Step(dt){if(!L141.on||!L183.on)return;const N=l183Minds(),P=L141.pl
    if(f.sayT<=0&&Math.random()<dt*.08){let v=null,vd=220;for(const o of N){if(o===n||o.ai&&o.ai.hid)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<vd){vd=d;v=o}}if(v){l142Say(f,"Passa a carteira! 🔫");l183Say(v,"Socorro! 😱",2.2)}}
    if(a.wait<=0&&f.st!=="chase"){l183Back(n,"Larguei essa vida de crime...");a.cr=Math.max(0,a.cr-.1)}continue}
   if(a.st==="perse"){const f=a.foe;if(!f||L142.foes.indexOf(f)<0)l183Back(n,"Perdi o suspeito de vista.");else{a.hx=f.x;a.hy=f.y}continue}
-  if(a.st==="ferido"){a.wait-=dt;if(a.wait<=0){l183Show(n,a.hx,a.hy);const s=l183Proj(a.hx,a.hy);a.path=[[s.x,s.y]];a.st="vai";a.then=null;l183Say(n,"Saí do hospital. Que dia...")}continue}
+  if(a.st==="ferido"){a.wait-=dt;if(a.wait<=0){l183Show(n,a.hx,a.hy);const s=l183Proj(a.hx,a.hy);a.path=[[s.x,s.y]];a.st="vai";a.then=null;l183Say(n,a.preso?"Saí da cadeia! Nunca mais volto pra lá.":"Saí do hospital. Que dia...");delete a.preso}continue}
   if(a.hid){a.wait-=dt;if(a.wait<=0){l183Show(n,a.hx,a.hy);
     if(a.st==="del"){a.cop=1;n.sh="#1f3f8f";n.l183cop=1;a.lei=Math.min(1,a.lei+.2);l183Say(n,"Agora eu sou da polícia! 👮",3);const P2=L141.pl;if(P2&&Math.hypot(P2.x-n.x,P2.y-n.y)<1600)l183Toast(`👮 ${a.nm} virou policial: a frota que te persegue ficou maior.`)}
     const s=l183Proj(n.x,n.y);a.path=[[s.x,s.y]];a.st="vai";a.then=null}continue}
@@ -35709,7 +35709,7 @@ function l200Restore(n,spot){
  const candidates=[{x:l183LX(n.x),y:n.y},{x:n.x,y:l183LY(n.y)},...[-120,120,-240,240].flatMap(d=>[{x:l183LX(n.x),y:n.y+d},{x:n.x+d,y:l183LY(n.y)}])];
  const safe=candidates.find(o=>!l141Hit(o.x,o.y,12)&&l183Clear(n.x,n.y,o.x,o.y));
  if(safe){a.ctl=1;a.st="vai";a.path=[[safe.x,safe.y]];a.then=null}
- else {const del=L141_P.find(p=>p.k==="del");a.ctl=1;a.st="ferido";a.hid=1;a.hx=del?.dx||100;a.hy=(del?.dy||100)+34;a.wait=30;n.x=-9999;n.y=-9999}
+ else {const del=L141_P.find(p=>p.k==="del");a.ctl=1;a.st="ferido";a.preso=1;a.hid=1;a.hx=del?.dx||100;a.hy=(del?.dy||100)+34;a.wait=30;n.x=-9999;n.y=-9999}
 }
 function l200Cancel(reason,silent=false){
  const c=L200_C.case;if(!c)return;L200_C.case=null;
@@ -35769,7 +35769,7 @@ function l200Delivery(){
  p.l205Custody=[];l205Flags(p);p.bandidoT=180;let reward=0,valid=0;
  for(const q of records){if(q.kind==="cidadao"){
    const n=L205_DETAINED.get(q.i)||L141.npcs.find(n=>n.ai?.i===q.i);
-   L205_DETAINED.delete(q.i);if(n?.ai){delete n.ai.l200Hold;n.ai.hid=1;const ret=del.dy<0?L141_P.find(p=>p.k==="del")||del:del;n.ai.hx=ret.dx;n.ai.hy=ret.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
+   L205_DETAINED.delete(q.i);if(n?.ai){delete n.ai.l200Hold;n.ai.hid=1;const ret=del.dy<0?L141_P.find(p=>p.k==="del")||del:del;n.ai.hx=ret.dx;n.ai.hy=ret.dy+32;n.ai.wait=120;n.ai.ctl=1;n.ai.st="ferido";n.ai.preso=1;n.ai.cr=Math.max(0,l200Clamp(n.ai.cr)-.2);n.ai.me=Math.max(0,l200Clamp(n.ai.me)-.2);n.x=-9999;n.y=-9999}
    if(q.justa!==false){reward+=L201_REWARD;valid++}
   }else{reward+=2500+Math.floor(Math.random()*2000)}
   if(!q.counted)p.presos=(p.presos||0)+1
@@ -36572,5 +36572,9 @@ try{L81_LOG.unshift(["Lote 228","25/12/2026","Venda de cartas consertada e jogo 
 JOGO MAIS LEVE
 - As fotos saíram do arquivo principal e só são baixadas quando aparecem na tela.
 - Abrir ou atualizar o jogo baixa cerca de um terço do que baixava.`])}catch(e){}
+
+try{L81_LOG.unshift(["Lote 229","26/12/2026","Fala de quem sai da cadeia",`MAPA
+- O cidadão solto na porta da Delegacia agora diz "Saí da cadeia! Nunca mais volto pra lá.". Antes ele falava que tinha saído do hospital.
+- Quem foi ferido continua com a fala do hospital.`])}catch(e){}
 </script>
 </body></html>
