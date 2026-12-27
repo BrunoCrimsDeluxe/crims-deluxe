@@ -1,4 +1,4 @@
--- Rodar depois de dev/economia227.sql, dentro de uma transação que termina em ROLLBACK. Só usa jogadores inventados.
+-- Rodar depois de dev/economia227.sql e dev/economia231.sql, dentro de uma transação que termina em ROLLBACK. Só usa jogadores inventados.
 create function pg_temp.sv(p_u uuid,p_money numeric,p_bank numeric,p_cc numeric,p_ev jsonb,p_extra jsonb default '{}') returns void language plpgsql as $$
 declare d jsonb;b timestamptz;c numeric;
 begin
@@ -38,7 +38,7 @@ begin
  select updated_at into rv from public.saves where user_id=u;r:=public.l227_recibo(1::smallint,rv);
  assert (r#>>'{corte,money}')::numeric=1007000-v,'recibo errado: '||r::text;
  -- saldo mexido sem diário não entra além da folga geral
- update crims_economy.l227_limite set tempo=0 where user_id=u and f='geral';
+ update crims_economy.l227_limite set tempo=0,lastro=0 where user_id=u;
  perform pg_temp.sv(u,9e9,10000,0,'[]');assert pg_temp.din(u)<20000,'saldo sem origem aceito: '||pg_temp.din(u);
  -- gasto volta no máximo pelo mesmo valor (venda/devolução)
  v:=pg_temp.din(u);update crims_economy.l227_limite set tempo=0,lastro=0 where user_id=u and f='boate';
@@ -53,8 +53,22 @@ begin
  perform pg_temp.sv(u,v,10000,300000,jsonb_build_array(pg_temp.e('a9','ccoin','loteria__l103LotDrawLocal',0,300000)));
  assert (select (data::jsonb#>>'{l82,cc}')::numeric from public.saves where user_id=u)=300000,'prêmio do servidor cortado';
  -- apagar e recriar o save não cria dinheiro
+ update crims_economy.l227_limite set tempo=0,lastro=0 where user_id=u;
  delete from public.saves where user_id=u;
  perform pg_temp.sv(u,9e12,10000,300000,'[]');assert pg_temp.din(u)<2e6,'recriar save criou dinheiro: '||pg_temp.din(u);
+ -- calibragem 231: troca temporária carteira/banco não vira gasto nem ganho
+ update crims_economy.l227_conta set gastos=0 where user_id=u;
+ v:=pg_temp.din(u);select lastro into r from (select to_jsonb(lastro) lastro from crims_economy.l227_limite where user_id=u and f='industria') q;
+ perform pg_temp.sv(u,v,10000,300000,jsonb_build_array(pg_temp.e('b1','money','industria__k',v,v+9e15),pg_temp.e('b2','money','industria__k',v+9e15,v)));
+ assert (select gastos from crims_economy.l227_conta where user_id=u)=0,'troca temporária virou gasto';
+ assert (select to_jsonb(lastro) from crims_economy.l227_limite where user_id=u and f='industria')=r,'troca temporária virou lastro';
+ -- diário perdido usa a folga dos outros sistemas, e só ela
+ update crims_economy.l227_limite set tempo=0,lastro=0 where user_id=u;update crims_economy.l227_limite set tempo=50000 where user_id=u and f='futebol';
+ perform pg_temp.sv(u,v+40000,10000,300000,'[]');assert pg_temp.din(u)=v+40000,'diário perdido cortado: '||pg_temp.din(u);
+ -- recibo perdido: o aparelho reenvia o saldo cheio e o servidor corta de novo
+ update crims_economy.l227_limite set tempo=0,lastro=0 where user_id=u;
+ perform pg_temp.sv(u,v+9e12,10000,300000,'[]');assert pg_temp.din(u)<v+2e6,'corte falhou';
+ n:=1;perform pg_temp.sv(u,v+9e12,10000,300000,'[]');assert pg_temp.din(u)<v+3e6,'reenvio passou: '||pg_temp.din(u);
  -- renda passiva acompanha o que o jogador possui
  assert crims_economy.l227_renda('{"biz":{"bar":20,"club":20,"cas":20,"lav":20,"pad":20,"res":20,"pos":20,"hot":20},"pres":0}')>2256349,'teto de renda baixo';
  assert crims_economy.l227_renda('{"biz":{"bar":20,"club":20,"cas":20,"lav":20,"pad":20,"res":20,"pos":20,"hot":20},"pres":999}')>119416208,'teto com prestígio baixo';
