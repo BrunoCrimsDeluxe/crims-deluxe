@@ -36890,7 +36890,7 @@ function l232Patch(owner,s,snapshot,r){
  try{for(const k of keys){if(Object.prototype.hasOwnProperty.call(r.patch,k))S[k]=r.patch[k];else delete S[k]}}
  finally{L224_SUSPEND--}
  l43Set(L43_MK,{at:r.revision,day:S.day,t:Date.now()});
- L43.last=l43Strip(r.data);L43.st="ok";L43.msg="";save();return true;
+ L43.last=l43Strip(JSON.stringify(r.data));L43.st="ok";L43.msg="";save();return true;
 }
 async function l232Refresh(force=false){
  const old=l43Sess();if(!old){L232.uid=null;L232.status=null;return null}
@@ -36962,6 +36962,9 @@ A.l232LotClaim=()=>l232Run("lot_claim");
 A.l232Refresh=()=>l232Refresh(true);
 {const old=A.rol;A.rol=function(c){if(!l232Online())return old.apply(this,arguments);return l232Run("roulette",Math.floor(l15Bet()*100)/100,c)}}
 {const old=A.ltbuy;A.ltbuy=async function(p){if(!l232Online())return old.apply(this,arguments);let item="r";if(p!=="r"){const q=await uiPrompt("Escolha um número de 1 a 2.000:");if(q==null)return;if(!/^\d{1,4}$/.test(String(q).trim())||+q<1||+q>2000)return toast("Número inválido.");item=String(+q)}return l232Run("lot_buy",null,item)}}
+// Unverified shop changes must not manipulate the shared market.
+{const old=l96Diff;l96Diff=function(a){if(l232Online())return;return old.apply(this,arguments)}}
+{const old=l75ShopSync;l75ShopSync=function(){const r=old.apply(this,arguments);if(l232Online())try{const n=L75_SHOP?.el?.querySelector(".l96-note");if(n)n.textContent="As operações locais de barras não alteram o preço da Bolsa até a validação pelo servidor."}catch(e){}return r}}
 // Retire the previous browser-side settlement path, which could mark the prize
 // seen even though the strict financial gate rejected the local money.
 l56Premios=async function(){if(l232Online())await l232Refresh(false)};
