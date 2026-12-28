@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v232</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v233</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6582,6 +6582,9 @@ body:not(.pc) .l70-deck{border-left:0;border-top:1px solid #ffffff26;max-height:
 <style>
 .l232-card{overflow:hidden}.l232-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin:10px 0}.l232-grid>div{padding:10px;border:1px solid #3a4e65;background:#192536;border-radius:9px}.l232-grid small,.l232-row small{display:block;color:#a6b5c9;font-size:11px;margin-bottom:4px}.l232-grid b{font-variant-numeric:tabular-nums;color:#e7f0ff;font-size:15px;overflow-wrap:anywhere}.l232-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.l232-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 5px;border-bottom:1px solid #354357;overflow-wrap:anywhere}.l232-receipts{max-height:340px;overflow:auto}.l232-card h3{margin:14px 0 7px}
 </style>
+<style>
+.l233-card{border-color:#326d69}.l233-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.l233-head h2{margin:0}.l233-list{display:grid;gap:5px;margin-top:10px}.l233-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff18}.l233-row small,.l233-legacy small{display:block;color:var(--muted,#a5b3bb);margin-top:4px;line-height:1.4}.l233-factory{border:1px solid #ffffff1a;border-radius:10px;padding:9px;margin:4px 0;background:#14222255}.l233-product{padding-left:10px}.l233-legacy{border-style:dashed;opacity:.9}.l233-row button{max-width:100%;white-space:normal}.l233-card .l232-actions{flex-wrap:wrap}.l233-card .l232-grid{margin:10px 0}.l233-card .rpg-hint{line-height:1.5}
+</style>
 </head><body><noscript><div style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0f15;color:#fff;font-family:sans-serif;padding:26px 20px;text-align:center;line-height:1.5"><div style="font-size:52px">📱</div><h2 style="color:#ffd27a;margin:8px 0">Este app não abre jogos</h2><p style="font-size:16px">Você abriu o Crims Deluxe 3 num <b>visualizador de arquivos</b>, que não roda o jogo (por isso a tela fica preta).</p><div style="text-align:left;background:#1a2230;border:1px solid #e0a030;border-radius:12px;padding:14px 16px;font-size:15px;max-width:460px;margin:16px auto"><b style="color:#ffd27a">Como abrir:</b><br>1. Volte para a conversa ou pasta onde está o arquivo.<br>2. Toque no arquivo e escolha <b>Abrir com</b> › <b>Chrome</b> (ou Samsung Internet).<br>3. No WhatsApp: toque nos <b>3 pontinhos ⋮</b> › <b>Abrir com</b> › <b>Chrome</b>.<br>4. Se não aparecer o Chrome, salve o arquivo em <b>Downloads</b> e abra pelo app <b>Chrome</b> › ⋮ › <b>Downloads</b>.</div><p style="font-size:13px;color:#aab">Se mesmo assim ficar preto, o JavaScript do navegador está desligado: Chrome › ⋮ › Configurações › Configurações do site › JavaScript › Permitido.</p></div></noscript>
 
 <div id="top"></div><main id="v"></main><div id="nav"></div><div id="toast"></div><div id="uim" hidden></div>
@@ -6965,7 +6968,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=232;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=233;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -14941,7 +14944,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=232;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=233;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16371,7 +16374,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v232";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v233";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16412,7 +16415,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=232;L82();l214SeparateTreasury();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=233;L82();l214SeparateTreasury();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -36890,7 +36893,7 @@ function l232Patch(owner,s,snapshot,r){
  try{for(const k of keys){if(Object.prototype.hasOwnProperty.call(r.patch,k))S[k]=r.patch[k];else delete S[k]}}
  finally{L224_SUSPEND--}
  l43Set(L43_MK,{at:r.revision,day:S.day,t:Date.now()});
- L43.last=l43Strip(JSON.stringify(r.data));L43.st="ok";L43.msg="";save();return true;
+ L43.last=l43Strip(typeof r.data==="string"?r.data:JSON.stringify(r.data));L43.st="ok";L43.msg="";save();return true;
 }
 async function l232Refresh(force=false){
  const old=l43Sess();if(!old){L232.uid=null;L232.status=null;return null}
@@ -36915,7 +36918,7 @@ async function l232Run(action,amount=null,item=null,quiet=false){
   const rev=l43Meta().at;if(!rev)throw Error("CD3_L232_NO_SAVE");
   L43.busy=1;locked=true;l231Settle();const snapshot=JSON.parse(JSON.stringify(S));
   dispatched=true;
-  const r=await l43Fetch("/rest/v1/rpc/l232_transact",{m:"POST",tok:s.at,timeoutMs:20000,b:{p_slot:+CD3_SLOT,p_request:request,p_revision:rev,p_action:action,p_amount:amount,p_item:item==null?null:String(item)}});
+  const r=await l43Fetch(action.startsWith("l233_")?"/rest/v1/rpc/l233_transact":"/rest/v1/rpc/l232_transact",{m:"POST",tok:s.at,timeoutMs:20000,b:{p_slot:+CD3_SLOT,p_request:request,p_revision:rev,p_action:action,p_amount:amount,p_item:item==null?null:String(item)}});
   if(!l232Patch(owner,s,snapshot,r)){
    // The server may have committed. Never repeat the debit blindly or overwrite other progress.
    if(l232Same(owner,s)){L43.paused=1;L43.st="conf";L43.msg="Pagamento registrado; confira o save oficial e o extrato.";save()}
@@ -37017,5 +37020,116 @@ async function l232Auto(){
 setTimeout(()=>l232Refresh(true),2000);
 setInterval(l232Auto,45000);
 try{L81_LOG.unshift(["Lote 232","28/12/2026","Pagamentos validados pelo servidor","ECONOMIA ONLINE\n- CDB, FII, roleta, loteria, Liga Nacional e novas cotas da Bolsa: operações atômicas e comprovantes do Supabase.\n- Soma exata de CCoin, prêmios únicos e tempo de investimento do servidor.\n- Saldos e posições antigos preservados; rendimentos/ativos sem comprovação não geram créditos novos.\n- Bloqueio rigoroso permanece ativo. Outras fontes serão migradas por sistema."])}catch(e){}
+
+/* ===== Lote 233 · economia produtiva validada ===== */
+var L233={uid:null,q:null,stamp:0,loading:false,error:"",active:false};
+const L233_VIEWS=["neg","brw","job","cas","sys"];
+function l233Enabled(){return L233.q?.enabled===true&&!L233.q?.no_save&&L233.uid===l43Sess()?.uid}
+function l233Now(){const n=Date.parse(L233.q?.server_time||"");return Number.isFinite(n)?n+Math.max(0,Date.now()-L233.stamp):Date.now()}
+function l233Price(c,a){const lv=Number(a?.level)||0;return c.kind==="biz"?Math.floor(c.base_price*.65*Math.pow(1.7,lv)):Math.round(c.base_price*.6*Math.pow(1.45,lv))}
+function l233Assets(){return L233.q?.assets||{}}
+function l233Catalog(kind){return (L233.q?.catalog||[]).filter(c=>c.kind===kind)}
+function l233Due(){return Object.values(l233Assets()).reduce((a,b)=>a+Number(b.due||0),0)}
+function l233Ready(t){return Date.parse(t)<=l233Now()}
+function l233Availability(){return L233.error?esc(L233.error):L233.q?.no_save?"Faça o primeiro salvamento em Sistema.":l233Enabled()?"Servidor ativo.":L233.q?"Pagamentos ainda em manutenção.":"Consultando o servidor…"}
+async function l233Refresh(force=false){
+ const s0=l43Sess();if(!s0){L233.uid=null;L233.q=null;return null}
+ if(L233.uid!==s0.uid){L233.uid=s0.uid;L233.q=null;L233.error="";L233.stamp=0;L233.loading=false}
+ if(L233.loading||(!force&&Date.now()-L233.stamp<15000))return L233.q;
+ L233.loading=true;L233.stamp=Date.now();
+ try{const s=await l43Tok();if(!l207SameSession(s))return null;
+  const q=await l43Fetch("/rest/v1/rpc/l233_status",{m:"POST",tok:s.at,b:{p_slot:+CD3_SLOT},timeoutMs:10000});
+  if(l207SameSession(s)&&L233.uid===s.uid){L233.q=q;L233.stamp=Date.now();L233.error="";if(!L232.busy&&!L233.active&&!uiModalOpen()&&L233_VIEWS.includes(V))try{R(1)}catch(e){}}
+  return q;
+ }catch(e){if(L233.uid===s0.uid){L233.error="Servidor de produção indisponível. Atualize o painel.";L233.stamp=Date.now()}return null}
+ finally{if(L233.uid===s0.uid)L233.loading=false}
+}
+{const old=l232Why;l232Why=function(e){const t=String(e?.message||e||"");
+ if(/CD3_L233_NOT_READY/.test(t))return "Operação ainda não disponível, já recebida ou em outro slot.";
+ if(/CD3_L233_COLLECT_FIRST/.test(t))return "Receba o rendimento anterior antes de melhorar.";
+ if(/CD3_L233_BATCH_WAIT/.test(t))return "Finalize o lote em produção antes de iniciar outro.";
+ if(/CD3_L233_NO_STOCK/.test(t))return "Sem estoque comprovado para vender.";
+ if(/CD3_L233_FACTORY_REQUIRED/.test(t))return "Construa a linha industrial verificada primeiro.";
+ return old(e)}}
+async function l233Run(action,item=null,amount=null){
+ if(L233.active||L232.busy){toast("Aguarde a operação em andamento.");return null}
+ if(!l233Enabled()){await l233Refresh(true);if(!l233Enabled()){toast("Pagamento do Lote 233 ainda indisponível.");return null}}
+ L233.active=true;
+ try{
+  const out=await l232Run("l233_"+action,amount,item);
+  if(out){
+   if(action==="biz_buy")toast("🏢 Nível "+out.level+" confirmado. Custo "+l232Money(out.cost));
+   else if(action==="biz_claim")toast("🏢 Renda comprovada: "+l232Money(out.income));
+   else if(action==="factory_buy")toast("🏭 Instalação confirmada: nível "+out.level);
+   else if(action==="factory_start")toast("🏭 Lote de "+out.quantity+" unidades iniciado. Pronto em "+l232When(out.ready_at));
+   else if(action==="factory_collect")toast("📦 "+out.quantity+" unidades no estoque verificado.");
+   else if(action==="factory_sell")toast("💰 Venda comprovada: "+l232Money(out.money));
+   else if(action==="job_start")toast("💼 Expediente iniciado. Receba depois de cinco segundos.");
+   else if(action==="job_claim")toast("💼 Salário comprovado: "+l232Money(out.money));
+   else if(action==="dart_throw")toast("🎯 "+out.points+" pontos · total "+out.score+(out.done?" · retorno "+l232Money(out.payout):""));
+  }
+  return out;
+ }finally{L233.active=false;L233.stamp=0;await l233Refresh(true);try{R(1)}catch(e){}}
+}
+A.l233Refresh=()=>l233Refresh(true);
+A.l233BizBuy=async k=>{const c=l233Catalog("biz").find(x=>x.k===k);if(!c)return;if(await uiConfirm(c.label+": comprar nível verificado por "+l232Money(l233Price(c,l233Assets()[k]))+"?"))return l233Run("biz_buy",k)};
+A.l233BizClaim=()=>l233Run("biz_claim");
+A.l233FactoryBuy=async k=>{const c=l233Catalog("factory").find(x=>x.k===k);if(!c)return;if(await uiConfirm(c.label+": construir ou melhorar por "+l232Money(l233Price(c,l233Assets()[k]))+"?"))return l233Run("factory_buy",k)};
+A.l233FactoryStart=k=>l233Run("factory_start",k);
+A.l233FactoryCollect=k=>l233Run("factory_collect",k);
+A.l233FactorySell=k=>l233Run("factory_sell",k);
+A.l233JobStart=k=>l233Run("job_start",k);
+A.l233JobClaim=()=>l233Run("job_claim");
+A.l233DartStart=()=>l233Run("dart_start",null,Math.floor(l15Bet()*100)/100);
+A.l233DartThrow=k=>l233Run("dart_throw",k);
+const l233Cash=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
+function l233Header(title,desc){return '<div class="card l232-card l233-card"><div class="l233-head"><h2>'+title+'</h2>'+B("Atualizar","l233Refresh","","s2")+'</div><p class="rpg-hint">'+desc+' '+l233Availability()+'</p>'}
+function l233BizCard(){
+ const a=l233Assets(),en=l233Enabled(),due=l233Due();
+ let h=l233Header("🏢 Negócios verificados","Novas compras e renda calculadas no servidor. Patrimônio antigo preservado abaixo; não gera crédito automático sem comprovação.");
+ h+='<div class="l232-grid"><div><small>Renda disponível</small><b>'+l233Cash(due)+'</b></div><div><small>Período de renda</small><b>20 min</b></div></div>'+B("Receber renda","l233BizClaim","","g",!en||due<=0);
+ h+='<div class="l233-list">'+l233Catalog("biz").map(c=>{const x=a[c.k]||{},lv=Number(x.level)||0;return '<div class="l233-row"><div><b>'+esc(c.label)+'</b><small>Nível verificado '+lv+'/10 · Rendimento '+l233Cash(x.income)+'/dia</small></div>'+B(lv>=10?"Nível máximo":"Comprar "+l233Cash(l233Price(c,x)),"l233BizBuy",c.k,"y",!en||lv>=10)+'</div>'}).join("")+'</div>';
+ return h+'<p class="rpg-hint">Renda base por nível e capital efetivamente pago, sem multiplicadores locais de gerente, prestígio ou marketing. Até 72 períodos por coleta; períodos adicionais continuam pendentes.</p></div>';
+}
+function l233FactoryCard(){
+ const a=l233Assets(),q=L233.q||{},en=l233Enabled(),p=l233Catalog("product"),b=q.batches||{},stock=q.stock||{};
+ let h=l233Header("🏭 Indústria verificada","Construa linhas, produza, recolha e venda com débito e estoque confirmados no servidor. Preço-base da matéria-prima: R$ 50/un.");
+ h+='<div class="l232-grid"><div><small>Estoque verificado</small><b>'+Object.values(stock).reduce((s,x)=>s+Number(x||0),0)+' / 500</b></div><div><small>Lotes em produção</small><b>'+Object.keys(b).length+'</b></div></div><div class="l233-list">';
+ for(const c of l233Catalog("factory")){const x=a[c.k]||{},lv=Number(x.level)||0,bt=b[c.k];h+='<div class="l233-factory"><div class="l233-row"><div><b>'+esc(c.label)+'</b><small>Nível '+lv+'/10'+(bt?' · Lote de '+bt.qty+' un. pronto '+l232When(bt.ready_at):'')+'</small></div>'+B(lv>=10?"Nível máximo":"Construir "+l233Cash(l233Price(c,x)),"l233FactoryBuy",c.k,"y",!en||lv>=10||!!bt)+'</div>';
+  if(bt)h+=B("Recolher lote","l233FactoryCollect",c.k,"g",!en||!l233Ready(bt.ready_at));
+  for(const pr of p.filter(z=>z.parent===c.k)){const qty=Number(stock[pr.k]||0);h+='<div class="l233-row l233-product"><div><b>'+esc(pr.label)+'</b><small>'+qty+' un. estocadas · Venda '+l233Cash(Math.round(pr.base_income*.85))+'/un.</small></div><div class="l232-actions">'+B("Produzir "+(lv?l233Cash(pr.base_price+50*lv):""),"l233FactoryStart",pr.k,"s2",!en||!lv||!!bt)+B("Vender "+qty,"l233FactorySell",pr.k,"g",!en||!qty)+'</div></div>'}
+  h+='</div>';
+ }
+ return h+'</div><p class="rpg-hint">As linhas comprovadas usam preços-base, tempo do servidor e 10 unidades por nível. O estoque legado separado permanece preservado. Cada linha aceita um lote por vez.</p></div>';
+}
+function l233JobCard(){
+ const q=L233.q||{},en=l233Enabled(),sh=q.shift,local=sh&&Number(sh.slot)===Number(CD3_SLOT),pending=sh&&!sh.claimed_at,held=sh&&(pending||Date.parse(sh.started_at)+1200000>l233Now());
+ let h=l233Header("💼 Expedientes verificados","Jardineiro e Pescador: um expediente de cinco segundos por conta a cada 20 minutos reais. Promoções usam somente experiência registrada no servidor.");
+ if(pending)h+='<p>Expediente em andamento · '+esc(l233Catalog("job").find(c=>c.k===sh.k)?.label||sh.k)+' · slot '+sh.slot+' · pronto '+l232When(sh.ready_at)+'</p>'+B("Receber salário","l233JobClaim","","g",!en||!local||!l233Ready(sh.ready_at));
+ for(const c of l233Catalog("job")){const xp=Number(q.xp?.[c.k]||0),m=xp>=360?3:xp>=180?2.2:xp>=90?1.7:xp>=30?1.3:1;h+='<div class="l233-row"><div><b>'+esc(c.label)+'</b><small>'+xp+' XP verificado · '+l233Cash(c.base_income*20*m)+' por expediente</small></div>'+B("Iniciar expediente","l233JobStart",c.k,"y",!en||!!held)+'</div>'}
+ return h+'<p class="rpg-hint">Diplomas e carreiras existentes continuam intactos. As profissões que exigem diploma e as atividades do Mapa 2D ainda não foram migradas.</p></div>';
+}
+function l233DartCard(){
+ const q=L233.q||{},en=l233Enabled(),dr=q.dart,active=dr&&!dr.done_at,local=dr&&Number(dr.slot)===Number(CD3_SLOT),cool=dr?.done_at&&Date.parse(dr.done_at)+3000>l233Now();
+ let h=l233Header("🎯 Dardos verificados","Três arremessos e apuração no servidor, sem aceitar pontuação ou probabilidade informada pelo navegador.");
+ h+='<div class="l232-grid"><div><small>Arremessos</small><b>'+(dr?.shots||0)+'/3</b></div><div><small>Pontos</small><b>'+(dr?.score||0)+'</b></div><div><small>Aposta registrada</small><b>'+l233Cash(dr?.bet)+'</b></div></div>';
+ if(dr?.done_at)h+='<p>Último retorno: <b>'+l233Cash(dr.payout)+'</b></p>';
+ if(active){h+='<div class="l232-actions">'+[["center","Centro"],["triple","Triplo"],["double","Duplo"],["outer","Borda"]].map(([k,label])=>B(label,"l233DartThrow",k,"s2",!en||!local)).join("")+'</div>';if(!local)h+='<p>Continue a rodada no slot '+dr.slot+'.</p>'}
+ else h+=B("Apostar "+l233Cash(l15Bet()),"l233DartStart","","y",!en||!!cool);
+ return h+'<p class="rpg-hint">120+ pontos: 105% da aposta; 85+: 80%; 50+: 35%; abaixo de 50: sem retorno. Precisão-base do servidor: 68%.</p></div>';
+}
+function l233Legacy(){return '<div class="card l233-legacy"><b>Registros e interface legados</b><small>Patrimônio anterior preservado. Use o painel verificado acima para novas operações que movimentam dinheiro.</small></div>'}
+for(const [view,card] of [["neg",l233BizCard],["brw",l233FactoryCard],["job",l233JobCard],["cas",l233DartCard]]){
+ const old=VW[view];if(typeof old==="function")VW[view]=function(){const h=old.apply(this,arguments);if(!l232Online())return h;l233Refresh();return card()+l233Legacy()+h};
+}
+{const old=VW.sys;VW.sys=function(){const h=old.apply(this,arguments);if(!l232Online())return h;l233Refresh();return h+l233Header("💳 Economia verificada · Lote 233","8 negócios, 6 linhas industriais, 11 produtos, 2 profissões iniciais e dardos. Os demais pagamentos não comprovados continuam bloqueados.")+'<p>As operações ficam no extrato do servidor.</p></div>'}}
+function l233LegacyAction(name,condition=()=>true){const old=A[name];if(typeof old==="function")A[name]=function(){if(l232Online()&&condition())return toast("Use o painel verificado desta aba. O patrimônio anterior foi preservado.");return old.apply(this,arguments)}}
+// Avoid spending money or consuming historical stock on local payouts that cannot be confirmed.
+for(const k of ["biz","bizSell","l33BizMgr","l33BizMk","l34BizAll","brbuild","fbuild","ffbuild","brew","fmake","ffmake","dbuy","dbuyQty","dsell","dsellall","dsellQty","dsellgroup","buyRawN","buyRaw","dartStart","dartThrow"])l233LegacyAction(k);
+l233LegacyAction("jobShift",()=>["jar","pes"].includes(jobState().k));
+{const old=l34BizAuto;l34BizAuto=function(){if(l232Online())return 0;return old.apply(this,arguments)}}
+{const old=l23AutoSell;l23AutoSell=function(){if(l232Online())return 0;return old.apply(this,arguments)}}
+setInterval(()=>{if(!document.hidden&&!uiModalOpen()&&!L232.busy&&!L233.active&&l232Online()&&L233_VIEWS.includes(V))l233Refresh(true)},15000);
+try{L81_LOG.unshift(["Lote 233","28/12/2026","Empresas, produção e salários verificados","ECONOMIA ONLINE\n- 8 negócios, 6 linhas industriais, 11 produtos, 2 profissões básicas e dardos com dinheiro liquidado pelo servidor.\n- Patrimônio anterior preservado. Ganhos não comprovados permanecem bloqueados."]);}catch(e){}
 </script>
 </body></html>
