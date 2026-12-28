@@ -1,0 +1,24 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8'),m=fs.readFileSync(__dirname+'/../dev/lote231/lote231.js','utf8').trim();
+assert(html.includes(m));
+assert(html.includes('L43_VER="v231"'));
+let scripts=0;
+for(const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)){new vm.Script(match[1]);scripts++}
+assert(scripts>0);
+const extract=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+const c={console,Date,Math,BigInt,Number,JSON,queueMicrotask:()=>{},L224_SUSPEND:0,l43Sess:()=>({uid:'x'}),toast:()=>{},S:null};
+vm.createContext(c);
+vm.runInContext(extract('function l224Parts(v){','function l224Origin(){')+extract('function l214Units(v,places=12){','function l214MoneyNext')+m.slice(0,m.indexOf('function l231Uuid()')),c);
+const run=(s)=>vm.runInContext(s,c);
+run('L231.mode="enforce";S={money:2000,bank:0,loan:0,fii:{principal:0},cdb:[],l82:{cc:999999910091.01,ccu:"999999910091010000000001"}}');
+assert.equal(run('l224Account(S,"ccoin")'),'999999910091.010000000001');
+run('l231Before(S);S.money+=100;l231Settle()');assert.equal(c.S.money,2000);
+run('l231Before(S);S.money-=100;S.bank+=100;l231Settle()');assert.equal(c.S.money,1900);assert.equal(c.S.bank,100);
+run('l231Before(S);S.money-=20;l231Settle()');assert.equal(c.S.money,1880);
+run('l231Before(S);S.l82.ccu="999999910091010000000002";l231Settle()');assert.equal(c.S.l82.ccu,'999999910091010000000001');
+run('l231Before(S);S.loan+=10000;S.money+=10000;l231Settle()');assert.equal(c.S.loan,0);assert.equal(c.S.money,1880);
+run('S.money=1880.123456; l231Before(S);S.money-=1;l231Settle()');assert.equal(c.S.money,1879.12);
+run('S.cdb=[{principal:100}];l231Before(S);S.cdb=[];S.bank+=120;l231Settle()');assert.equal(c.S.bank,200,'preserves transferred principal, not interest');
+run('L231.mode="observe";l231Before(S);S.money+=10;l231Settle()');assert.equal(c.S.money,1889.12);
+assert(html.includes('l231_admin_activity'));assert(html.includes('l231_activity_ping'));
+console.log('PASS: '+scripts+' inline script(s), exact CCoin, no unverified gain, money transfer, spending, legacy decimals and activity wiring');
