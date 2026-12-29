@@ -25,11 +25,11 @@ begin
   (v_b,1,v_data::text,2,8,80000000,'v240'),
   (v_b,2,v_data::text,2,8,80000000,'v240')
  on conflict (user_id,slot) do update set data=excluded.data, money=excluded.money;
+ insert into public.viz_casa(user_id,cidade) values (v_a,'rio'),(v_b,'rio') on conflict (user_id) do update set cidade='rio';
 
  perform set_config('request.jwt.claim.sub', v_b::text, true);
  perform set_config('request.jwt.claims', json_build_object('sub',v_b,'role','authenticated')::text, true);
  select updated_at into v_rev from public.saves where user_id=v_b and slot=1;
- insert into public.viz_casa(user_id,cidade) values (v_a,'rio'),(v_b,'rio') on conflict (user_id) do update set cidade='rio';
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_offer', 20000, v_a::text||'|borrow');
  select id::text into v_offer from crims_economy.l240_offer where from_user=v_b and closed_at is null;
 
@@ -72,6 +72,20 @@ begin
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_assoc', 100000, 'rio');
 
+ perform set_config('request.jwt.claim.sub', v_a::text, true);
+ perform set_config('request.jwt.claims', json_build_object('sub',v_a,'role','authenticated')::text, true);
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ select money into v_fundo from public.saves where user_id=v_a and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_offer', 15000, v_b::text||'|lend');
+ select id::text into v_offer from crims_economy.l240_offer where from_user=v_a and kind='lend' and closed_at is null;
+ perform set_config('request.jwt.claim.sub', v_b::text, true);
+ perform set_config('request.jwt.claims', json_build_object('sub',v_b,'role','authenticated')::text, true);
+ select updated_at into v_rev from public.saves where user_id=v_b and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_accept', null, v_offer);
+ if (select money from public.saves where user_id=v_a and slot=1) <> v_fundo-15000 then raise exception 'lend accept did not charge lender'; end if;
+
+ perform set_config('request.jwt.claim.sub', v_a::text, true);
+ perform set_config('request.jwt.claims', json_build_object('sub',v_a,'role','authenticated')::text, true);
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_sell', null, 'mov|sofa');
  if (v_out->'outcome'->>'sale')::numeric <> 25000 then raise exception 'sofa sale'; end if;

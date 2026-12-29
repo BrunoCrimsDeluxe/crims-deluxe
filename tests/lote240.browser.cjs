@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   window.l232Online=()=>true;
   window.uiConfirm=async()=>true;
   window.uiShow=async()=> '20000';
-  L240.q={enabled:true,offers:[{id:'off-1',from_user:'borrower',to_user:'lender',principal:20000,kind:'borrow'}],loans:[],inbox:0,sell:[],mint_day:0,mint_cap:400000};
+  L240.q={enabled:true,offers:[{id:'off-1',from_user:'borrower',to_user:'lender',principal:20000,kind:'borrow'},{id:'off-2',from_user:'lender',to_user:'borrower',principal:15000,kind:'lend'}],loans:[],inbox:0,sell:[{kind:'relic',k:'raro',price:16000,sale:8000},{kind:'mov',k:'cofre',price:700000,sale:350000}],mint_day:0,mint_cap:400000};
   window.l240Refresh=async()=>L240.q;
   window.l43Tok=async()=>({at:'t',uid:'lender'});
   window.l43Up=async()=>true; window.l43Meta=()=>({at:'rev'}); window.l232Same=()=>true;
@@ -34,8 +34,38 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   await new Promise(r=>setTimeout(r,50));
   if(!calls.includes('l240_loan_accept'))throw new Error('accept click did not call server');
   notes.push('panel click');
+  if(typeof L48!=='undefined')L48.open='borrower';
+  const viz=VW.viz();
+  if(!/Pedir empréstimo/.test(viz))throw new Error('ask loan button missing');
+  const ask=[...document.querySelectorAll('[data-a="l240AskLoan"]')];
+  document.body.insertAdjacentHTML('beforeend','<div id="l240-ask">'+viz+'</div>');
+  const askBtn=document.querySelector('#l240-ask [data-a="l240AskLoan"]');
+  if(!askBtn)throw new Error('ask button not rendered');
+  askBtn.click();
+  await new Promise(r=>setTimeout(r,40));
+  if(!calls.includes('l240_loan_offer'))throw new Error('ask click did not offer');
+  notes.push('ask loan');
+  if(typeof fbLiveSettle==='function'){
+   window.fbLive=()=>({action:'clubCupPlay',final:{x:1,y:1,pen:true,win:true,draw:false}});
+   window.fbLiveFinal=L=>L.final;
+   S.football=S.football||{};
+   S.football.pendingCup={comp:'rel',leagueRound:undefined};
+   S.football.lastMatch={x:0,y:9};
+   fbLiveSettle();
+   await new Promise(r=>setTimeout(r,40));
+   if(!calls.includes('l240_cup_prize'))throw new Error('penalty settle missing');
+   notes.push('penalty win');
+   window.fbLive=()=>({action:'clubCupPlay',final:{x:1,y:1,pen:true,win:false,draw:false}});
+   S.football.pendingCup={comp:'rel'};
+   fbLiveSettle();
+   await new Promise(r=>setTimeout(r,40));
+   if(calls.filter(x=>x==='l240_cup_prize').length<2)throw new Error('penalty loss missing');
+   notes.push('penalty loss');
+  }
   S.clubTeam=S.clubTeam||{name:'Teste',players:Array.from({length:12},(_,i)=>({id:'p'+i,n:'J'+i,pos:'MEI',ovr:60,age:22}))};
   S.football=S.football||{};
+  S.football.pendingCup=null;
+  S.football.clubLeague=null;
   const before=S.money;
   const enter=A.clubLeagueStart||A.clubCup;
   if(typeof startClubLeague==='function'){
@@ -43,6 +73,18 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
    if(S.money!==before)throw new Error('league charged locally '+before+' -> '+S.money);
    if(!(S.football&&S.football.clubLeague))throw new Error('league did not start');
    notes.push('league start');
+   S.football.clubLeague.finished=true;
+   S.football.pendingCup=null;
+   S.day=(S.football.brCd||0)+1;
+   S.football.brCd=0;
+   await startClubLeague();
+   if(!S.football.clubLeague||S.football.clubLeague.finished)throw new Error('second season did not start');
+   notes.push('second season');
+  }
+  if(typeof relSV==='function'){
+   const sale=relSV({id:'r1',rarity:'Rara'});
+   if(sale!==8000)throw new Error('relic sale '+sale);
+   notes.push('relic value');
   }
   L240.q.enabled=false;
   const off=VW.viz();
