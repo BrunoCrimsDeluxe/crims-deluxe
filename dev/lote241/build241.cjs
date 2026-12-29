@@ -1,0 +1,22 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..');
+let h=fs.readFileSync(root+'/index.html','utf8');
+function one(a,b){const i=h.indexOf(a);if(i<0||h.indexOf(a,i+a.length)>=0)throw Error('expected one: '+a.slice(0,120));h=h.slice(0,i)+b+h.slice(i+a.length)}
+if(h.includes('Lote 241 · rebalanceamento'))throw Error('lote 241 already applied');
+if(!h.includes('Lote 240 · o que estava pausado'))throw Error('lote 240 required first');
+one('<title>Crims Deluxe 3 · v240</title>','<title>Crims Deluxe 3 · v241</title>');
+one('L43_VER="v240"','L43_VER="v241"');
+h=h.replaceAll('l214ver=240','l214ver=241');
+h=h.replaceAll('S.l214ver=240','S.l214ver=241');
+one('money:2000,bank:0','money:5000,bank:0');
+one('mínimo 6 caracteres','mínimo 8 caracteres, com letras e números');
+h=h.replaceAll('A senha precisa ter pelo menos 6 caracteres.','A senha precisa ter pelo menos 8 caracteres, com letras e números.');
+one('if(String(pw).length<6){toast("A senha precisa ter pelo menos 8 caracteres, com letras e números.");return null}','if(String(pw).length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)){toast("A senha precisa ter pelo menos 8 caracteres, com letras e números.");return null}');
+h=h.replaceAll('Patrimônio mínimo: R$ 1.000.000','Patrimônio mínimo: R$ 3.000.000');
+h=h.replaceAll('R$ 1.000.000 de patrimônio','R$ 3.000.000 de patrimônio');
+h=h.replaceAll('Rendimento 0,2% por período de 20 min.','Rendimento 0,02% por período de 20 min.');
+const js=fs.readFileSync(__dirname+'/lote241.js','utf8').trim();
+const i=h.lastIndexOf('</script>');if(i<0)throw Error('no final script');
+h=h.slice(0,i)+'\n'+js+'\n'+h.slice(i);
+fs.writeFileSync(root+'/index.html',h);
+console.log('Built v241 '+Buffer.byteLength(h));

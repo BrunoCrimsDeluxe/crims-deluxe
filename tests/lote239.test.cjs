@@ -9,8 +9,8 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
 assert.equal(count,10);
-assert.ok(h.includes('<title>Crims Deluxe 3 · v240</title>'));
-assert.ok(h.includes('L43_VER="v240"'));assert.ok(h.includes('l214ver=240'));assert.ok(h.includes('S.l214ver=240'));
+assert.ok(h.includes('<title>Crims Deluxe 3 · v241</title>'));
+assert.ok(h.includes('L43_VER="v241"'));assert.ok(h.includes('l214ver=241'));assert.ok(h.includes('S.l214ver=241'));
 assert.ok(h.includes(js.trim()));
 assert.ok(js.includes('l239_imv_buy'));assert.ok(js.includes('70%'));assert.ok(js.includes('limitado pelo teto'));
 assert.ok(sql.includes('search_path=\'\''));
