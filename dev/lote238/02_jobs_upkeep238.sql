@@ -12,23 +12,28 @@ update crims_economy.l233_shift
 -- Manutenção 10%–25% só sobre a renda do negócio, nunca sobre a carteira.
 create or replace function crims_economy.l233_biz_pay(u uuid,sl smallint,e timestamptz,n timestamptz)
 returns numeric language plpgsql set search_path='' as $$
-declare x record; periods integer; gross numeric:=0; net numeric:=0; rate numeric; take numeric; g numeric;
+declare v_x record; v_periods integer; v_gross numeric:=0; v_net numeric:=0; v_rate numeric; v_take numeric; v_g numeric; v_on boolean;
 begin
- for x in select a.k,a.level,a.invested,a.paid_at,c.base_income from crims_economy.l233_asset a join crims_economy.l233_catalog c on c.k=a.k
+ v_on:=crims_economy.l238_on();
+ for v_x in select a.k,a.level,a.invested,a.paid_at,c.base_income from crims_economy.l233_asset a join crims_economy.l233_catalog c on c.k=a.k
   where a.user_id=u and a.slot=sl and a.epoch=e and c.kind='biz' for update of a loop
-  periods:=least(72,crims_economy.l232_periods(x.paid_at,n));
-  if periods>0 then
-   g:=periods*crims_economy.l233_income(x.base_income,x.level,x.invested);
-   rate:=crims_economy.l238_upkeep_rate(x.level);
-   take:=round(g*rate,2);
-   gross:=gross+g;
-   net:=net+round(g-take,2);
-   perform crims_economy.l238_tesouro(take);
-   update crims_economy.l233_asset a set paid_at=a.paid_at+make_interval(secs=>periods*1200)
-    where a.user_id=u and a.slot=sl and a.epoch=e and a.k=x.k;
+  v_periods:=least(72,crims_economy.l232_periods(v_x.paid_at,n));
+  if v_periods>0 then
+   v_g:=v_periods*crims_economy.l233_income(v_x.base_income,v_x.level,v_x.invested);
+   if v_on then
+    v_rate:=crims_economy.l238_upkeep_rate(v_x.level);
+    v_take:=round(v_g*v_rate,2);
+    v_net:=v_net+round(v_g-v_take,2);
+    perform crims_economy.l238_tesouro(v_take);
+   else
+    v_net:=v_net+v_g;
+   end if;
+   v_gross:=v_gross+v_g;
+   update crims_economy.l233_asset a set paid_at=a.paid_at+make_interval(secs=>v_periods*1200)
+    where a.user_id=u and a.slot=sl and a.epoch=e and a.k=v_x.k;
   end if;
  end loop;
- return net;
+ return v_net;
 end $$;
 
 create or replace function crims_economy.l233_apply(p_slot smallint,p_request uuid,p_revision timestamptz,p_action text,p_amount numeric,p_item text)
@@ -37,7 +42,7 @@ declare u uuid:=auth.uid(); n timestamptz:=clock_timestamp(); e timestamptz; s p
  b jsonb; d jsonb; v jsonb; outc jsonb:='{}'; args jsonb:=jsonb_build_object('amount',p_amount,'item',p_item); receipt crims_economy.l232_receipts%rowtype;
  c crims_economy.l233_catalog%rowtype; a crims_economy.l233_asset%rowtype; sh crims_economy.l233_shift%rowtype; dr crims_economy.l233_dart%rowtype; bt crims_economy.l233_batch%rowtype;
  cost numeric; income numeric:=0; lv int; qty int; available int; xp int; points int; mult numeric; changed jsonb; removed jsonb; affected int;
- parts int; win timestamptz; next_at timestamptz;
+ v_parts int; v_win timestamptz; v_next timestamptz; v_l238 boolean;
 begin
  if u is null then raise exception 'CD3_L232_LOGIN' using errcode='42501';end if;
  if p_slot is null or p_slot not between 1 and 3 or p_request is null or p_revision is null or length(coalesce(p_item,''))>60 then raise exception 'CD3_L232_REQUEST';end if;
@@ -102,35 +107,53 @@ begin
   outc:=jsonb_build_object('product',c.k,'quantity',qty,'money',income);
  elsif p_action='l233_job_start' then
   if c.k is null or c.kind<>'job' then raise exception 'CD3_L233_ITEM';end if;
+  v_l238:=crims_economy.l238_on();
   select * into sh from crims_economy.l233_shift where user_id=u and epoch=e;
-  if found then
-   if sh.claimed_at is null then raise exception 'CD3_L232_COOLDOWN'; end if;
-   win:=coalesce(sh.window_start,sh.started_at);
-   parts:=coalesce(sh.parts,0);
-   if n < win+interval '20 minutes' then
-    if parts>=4 then raise exception 'CD3_L232_COOLDOWN'; end if;
-    if sh.claimed_at+interval '5 minutes'>n then raise exception 'CD3_L232_COOLDOWN'; end if;
-   else
-    parts:=0; win:=n;
-   end if;
+  if not v_l238 then
+   if sh.user_id is not null and (sh.claimed_at is null or sh.started_at+interval '20 minutes'>n) then raise exception 'CD3_L232_COOLDOWN'; end if;
+   select j.xp into xp from crims_economy.l233_job_xp j where user_id=u and epoch=e and k=c.k;
+   income:=round(c.base_income*20*crims_economy.l233_rank(coalesce(xp,0)),2);
+   insert into crims_economy.l233_shift(user_id,epoch,slot,k,started_at,ready_at,wage,window_start,parts,claimed_at)
+     values(u,e,p_slot,c.k,n,n+interval '5 seconds',income,n,0,null)
+     on conflict(user_id,epoch) do update set slot=excluded.slot,k=excluded.k,started_at=n,ready_at=excluded.ready_at,wage=excluded.wage,claimed_at=null,window_start=excluded.window_start,parts=0;
+   outc:=jsonb_build_object('job',c.k,'ready_at',n+interval '5 seconds','wage',income);
   else
-   parts:=0; win:=n;
+   if sh.user_id is not null then
+    if sh.claimed_at is null then raise exception 'CD3_L232_COOLDOWN'; end if;
+    v_win:=coalesce(sh.window_start,sh.started_at);
+    v_parts:=coalesce(sh.parts,0);
+    if n < v_win+interval '20 minutes' then
+     if v_parts>=4 then raise exception 'CD3_L232_COOLDOWN'; end if;
+     if sh.claimed_at+interval '5 minutes'>n then raise exception 'CD3_L232_COOLDOWN'; end if;
+    else
+     v_parts:=0; v_win:=n;
+    end if;
+   else
+    v_parts:=0; v_win:=n;
+   end if;
+   select j.xp into xp from crims_economy.l233_job_xp j where user_id=u and epoch=e and k=c.k;
+   income:=round(c.base_income*20*crims_economy.l233_rank(coalesce(xp,0))/4,2);
+   insert into crims_economy.l233_shift(user_id,epoch,slot,k,started_at,ready_at,wage,window_start,parts,claimed_at)
+     values(u,e,p_slot,c.k,n,n+interval '5 seconds',income,v_win,v_parts,null)
+     on conflict(user_id,epoch) do update set slot=excluded.slot,k=excluded.k,started_at=n,ready_at=excluded.ready_at,wage=excluded.wage,claimed_at=null,window_start=excluded.window_start,parts=excluded.parts;
+   v_next:=n+interval '5 seconds';
+   outc:=jsonb_build_object('job',c.k,'ready_at',v_next,'wage',income,'parts',v_parts,'window_start',v_win);
   end if;
-  select j.xp into xp from crims_economy.l233_job_xp j where user_id=u and epoch=e and k=c.k;
-  income:=round(c.base_income*20*crims_economy.l233_rank(coalesce(xp,0))/4,2);
-  insert into crims_economy.l233_shift(user_id,epoch,slot,k,started_at,ready_at,wage,window_start,parts,claimed_at)
-    values(u,e,p_slot,c.k,n,n+interval '5 seconds',income,win,parts,null)
-    on conflict(user_id,epoch) do update set slot=excluded.slot,k=excluded.k,started_at=n,ready_at=excluded.ready_at,wage=excluded.wage,claimed_at=null,window_start=excluded.window_start,parts=excluded.parts;
-  next_at:=n+interval '5 seconds';
-  outc:=jsonb_build_object('job',c.k,'ready_at',next_at,'wage',income,'parts',parts,'window_start',win);
  elsif p_action='l233_job_claim' then
   select * into sh from crims_economy.l233_shift where user_id=u and epoch=e and slot=p_slot;
   if not found or sh.claimed_at is not null or sh.ready_at>n then raise exception 'CD3_L233_NOT_READY';end if;
   d:=crims_economy.l232_cash(d,'money',sh.wage);
-  update crims_economy.l233_shift set claimed_at=n, parts=coalesce(crims_economy.l233_shift.parts,0)+1 where user_id=u and epoch=e;
-  insert into crims_economy.l233_job_xp(user_id,epoch,k,xp) values(u,e,sh.k,5)
-    on conflict(user_id,epoch,k) do update set xp=crims_economy.l233_job_xp.xp+5;
-  outc:=jsonb_build_object('job',sh.k,'money',sh.wage,'xp',5);
+  if crims_economy.l238_on() then
+   update crims_economy.l233_shift set claimed_at=n, parts=coalesce(crims_economy.l233_shift.parts,0)+1 where user_id=u and epoch=e;
+   insert into crims_economy.l233_job_xp(user_id,epoch,k,xp) values(u,e,sh.k,5)
+     on conflict(user_id,epoch,k) do update set xp=crims_economy.l233_job_xp.xp+5;
+   outc:=jsonb_build_object('job',sh.k,'money',sh.wage,'xp',5);
+  else
+   update crims_economy.l233_shift set claimed_at=n where user_id=u and epoch=e;
+   insert into crims_economy.l233_job_xp(user_id,epoch,k,xp) values(u,e,sh.k,20)
+     on conflict(user_id,epoch,k) do update set xp=crims_economy.l233_job_xp.xp+20;
+   outc:=jsonb_build_object('job',sh.k,'money',sh.wage,'xp',20);
+  end if;
  elsif p_action='l233_dart_start' then
   cost:=crims_economy.l232_amount(p_amount,100,1000000000);
   select * into dr from crims_economy.l233_dart where user_id=u and epoch=e;
@@ -183,7 +206,11 @@ begin
   elsif coalesce(shrow.parts,0)>=4 then next_job:=coalesce(shrow.window_start,shrow.started_at)+interval '20 minutes';
   else next_job:=shrow.claimed_at+interval '5 minutes';
   end if;
-  sh:=sh||jsonb_build_object('next_at',next_job,'parts_max',4,'shift_minutes',5);
+  if crims_economy.l238_on() then
+   sh:=sh||jsonb_build_object('next_at',next_job,'parts_max',4,'shift_minutes',5);
+  else
+   sh:=sh||jsonb_build_object('next_at',case when shrow.claimed_at is null then shrow.ready_at else shrow.started_at+interval '20 minutes' end,'parts_max',1,'shift_minutes',20);
+  end if;
  end if;
  select to_jsonb(s)-'user_id'-'epoch' into dr from crims_economy.l233_dart s where user_id=u and epoch=e;
  select window_start,started into qw,qs from crims_economy.l233_quota where user_id=u and epoch=e;
@@ -193,9 +220,9 @@ begin
   'assets',coalesce((select jsonb_object_agg(a.k,jsonb_build_object(
      'level',a.level,'invested',a.invested,'paid_at',a.paid_at,
      'gross',case when c.kind='biz' then crims_economy.l233_income(c.base_income,a.level,a.invested) else 0 end,
-     'upkeep',case when c.kind='biz' then round(crims_economy.l233_income(c.base_income,a.level,a.invested)*crims_economy.l238_upkeep_rate(a.level),2) else 0 end,
-     'income',case when c.kind='biz' then round(crims_economy.l233_income(c.base_income,a.level,a.invested)*(1-crims_economy.l238_upkeep_rate(a.level)),2) else 0 end,
-     'due',case when c.kind='biz' then least(72,crims_economy.l232_periods(a.paid_at,n))*round(crims_economy.l233_income(c.base_income,a.level,a.invested)*(1-crims_economy.l238_upkeep_rate(a.level)),2) else 0 end
+     'upkeep',case when c.kind='biz' and crims_economy.l238_on() then round(crims_economy.l233_income(c.base_income,a.level,a.invested)*crims_economy.l238_upkeep_rate(a.level),2) else 0 end,
+     'income',case when c.kind='biz' then round(crims_economy.l233_income(c.base_income,a.level,a.invested)*(case when crims_economy.l238_on() then 1-crims_economy.l238_upkeep_rate(a.level) else 1 end),2) else 0 end,
+     'due',case when c.kind='biz' then least(72,crims_economy.l232_periods(a.paid_at,n))*round(crims_economy.l233_income(c.base_income,a.level,a.invested)*(case when crims_economy.l238_on() then 1-crims_economy.l238_upkeep_rate(a.level) else 1 end),2) else 0 end
    )) from crims_economy.l233_asset a join crims_economy.l233_catalog c on c.k=a.k where a.user_id=u and a.slot=p_slot and a.epoch=e),'{}'::jsonb),
   'batches',coalesce((select jsonb_object_agg(factory,to_jsonb(b)-'user_id'-'slot'-'epoch') from crims_economy.l233_batch b where user_id=u and slot=p_slot and epoch=e),'{}'::jsonb),
   'stock',coalesce((select jsonb_object_agg(k,qty) from crims_economy.l233_stock where user_id=u and slot=p_slot and epoch=e),'{}'::jsonb),

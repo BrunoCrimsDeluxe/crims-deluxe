@@ -9,8 +9,8 @@ Esta pasta **não** deve ser aplicada pela automação. O dono revisa, faz backu
 
 1. Cliente online: `pay` só aceita ações da lista segura; base de jovens, cassino local e Paciência antiga não cobram antes do servidor. Folha do clube, indústria local, IPTU e impostos ficam pausados. Logs não anunciam ganho que o L231 descartaria.
 2. Expedientes: 4 turnos de 5 minutos a cada 20 minutos, cada um paga 1/4. Contagem regressiva no cartão. Reiniciar online chama o servidor e volta a R$ 5.000 sem zerar limites anti-farm.
-3. Renda pelo servidor, com teto em `l238_caps`: partida aleatória, crimes iniciais, tutorial, metas (Casa completa exige os 4 cômodos no nível 3), Paciência (25%/30% por carta; volta do monte cobrada no servidor), base (revenda 70% do custo após 20 min), violão (6 por hora).
-4. Imposto de renda, IPTU, grandes fortunas e taxas de imóvel desligados. Manutenção 10–25% só sobre a renda do negócio, creditada em `public.gov.tesouro`. Luxo cosmético no servidor. Taxa de 5% só em compra P2P, também ao tesouro.
+3. Renda pelo servidor, com teto em `l238_caps`: partida aleatória (só com resultado e intervalo), crimes iniciais (nível mínimo), tutorial (total até R$ 3.000, uma vez por conta), metas pagas até R$ 5.000 (Casa completa não paga), Paciência (aposta até R$ 10.000, 15%/20% por carta, teto 2× o custo, 60 s mínimos, lucro diário R$ 30.000), base (revenda 70% do custo após 20 min), violão (6 por hora e 48 por dia).
+4. Imposto de renda, IPTU, grandes fortunas e taxas de imóvel desligados. Manutenção 10–25% só sobre a renda do negócio, creditada em `public.gov.tesouro`. Luxo cosmético no servidor. A taxa P2P de 5% não entra neste lote: o mercado de cartas em CCoin fica intacto e não há troca em reais liquidada no mesmo passo do servidor.
 5. Reembolso único de R$ 79.000 para o perfil Gean (`05_refund_gean.sql`).
 6. Mínimo de versão 238 no último arquivo.
 

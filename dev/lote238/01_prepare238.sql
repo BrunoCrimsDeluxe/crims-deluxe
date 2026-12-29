@@ -22,7 +22,8 @@ insert into crims_economy.l238_caps(k,hourly,daily,amount,note) values
  ('club_match',null,8,3500,'partidas aleatórias pagas por dia'),
  ('crime',12,40,4000,'crimes iniciais por hora/dia'),
  ('guitar',6,48,2000,'shows de violão por hora'),
- ('pac',null,12,0,'partidas de paciência por dia'),
+ ('pac',null,12,10000,'partidas de paciência por dia; amount = aposta máxima'),
+ ('pac_profit',null,null,30000,'lucro líquido diário máximo da paciência'),
  ('youth_cd_min',null,null,20,'minutos de espera para revenda'),
  ('p2p_fee_bps',null,null,500,'taxa P2P em pontos-base (5%)'),
  ('restart_hours',null,null,24,'intervalo mínimo entre reinícios'),
@@ -114,28 +115,40 @@ returns crims_economy.l238_caps language sql stable set search_path='' as $$
  select * from crims_economy.l238_caps where k=p_k
 $$;
 
-create or replace function crims_economy.l238_take(u uuid,e timestamptz,p_k text,p_hourly boolean)
+create or replace function crims_economy.l238_on()
+returns boolean language sql stable set search_path='' as $$
+ select coalesce((select enabled from crims_economy.l238_config where id=1),false)
+$$;
+
+create or replace function crims_economy.l238_take(p_user uuid,p_epoch timestamptz,p_k text,p_hourly boolean)
 returns void language plpgsql set search_path='' as $$
-declare cap crims_economy.l238_caps%rowtype; rec crims_economy.l238_usage%rowtype; n timestamptz:=clock_timestamp(); lim integer; win interval;
+declare
+ v_cap crims_economy.l238_caps%rowtype;
+ v_rec crims_economy.l238_usage%rowtype;
+ v_now timestamptz:=clock_timestamp();
+ v_lim integer;
+ v_win interval;
+ v_key text;
 begin
- select * into cap from crims_economy.l238_caps where k=p_k;
- if cap.k is null then raise exception 'CD3_L238_CAP'; end if;
- lim:=case when p_hourly then cap.hourly else cap.daily end;
- if lim is null then return; end if;
- win:=case when p_hourly then interval '1 hour' else interval '1 day' end;
+ select * into v_cap from crims_economy.l238_caps where k=p_k;
+ if v_cap.k is null then raise exception 'CD3_L238_CAP'; end if;
+ v_lim:=case when p_hourly then v_cap.hourly else v_cap.daily end;
+ if v_lim is null then return; end if;
+ v_win:=case when p_hourly then interval '1 hour' else interval '1 day' end;
+ v_key:=p_k||case when p_hourly then ':h' else ':d' end;
  insert into crims_economy.l238_usage(user_id,epoch,k,window_start,n)
-  values(u,e,p_k||case when p_hourly then ':h' else ':d' end,n,0)
+  values(p_user,p_epoch,v_key,v_now,0)
   on conflict (user_id,epoch,k) do nothing;
- select * into rec from crims_economy.l238_usage
-  where user_id=u and epoch=e and k=p_k||case when p_hourly then ':h' else ':d' end for update;
- if n>=rec.window_start+win then
-  update crims_economy.l238_usage set window_start=n,n=1
-   where user_id=u and epoch=e and k=rec.k;
+ select * into v_rec from crims_economy.l238_usage
+  where user_id=p_user and epoch=p_epoch and k=v_key for update;
+ if v_now>=v_rec.window_start+v_win then
+  update crims_economy.l238_usage set window_start=v_now,n=1
+   where user_id=p_user and epoch=p_epoch and k=v_key;
   return;
  end if;
- if rec.n>=lim then raise exception 'CD3_L238_CAP'; end if;
- update crims_economy.l238_usage set n=n+1
-  where user_id=u and epoch=e and k=rec.k;
+ if v_rec.n>=v_lim then raise exception 'CD3_L238_CAP'; end if;
+ update crims_economy.l238_usage set n=crims_economy.l238_usage.n+1
+  where user_id=p_user and epoch=p_epoch and k=v_key;
 end $$;
 
 create or replace function crims_economy.l238_tesouro(delta numeric)
@@ -151,5 +164,5 @@ returns numeric language sql immutable set search_path='' as $$
 $$;
 
 revoke execute on function crims_economy.l238_cap(text),crims_economy.l238_take(uuid,timestamptz,text,boolean),
- crims_economy.l238_tesouro(numeric),crims_economy.l238_upkeep_rate(integer)
+ crims_economy.l238_tesouro(numeric),crims_economy.l238_upkeep_rate(integer),crims_economy.l238_on()
  from public,anon,authenticated;
