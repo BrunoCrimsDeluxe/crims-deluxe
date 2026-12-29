@@ -7,7 +7,7 @@
 - Factories: L233 charged `base_price + 50*level` for `10*level` units, so margin exploded with level. New batch cost is `(base_price + 50)*level`. Duration is `max(10, round(base_duration*level/(1+0.08*(level-1))))` seconds. Account-wide cap: 6 batch starts per 20 minutes.
 - Food recipes Massas/Carne/Sobremesas: production `base_price` 1750/3500/2700 so level-1 margin sits at or above 1.20x. Sell prices unchanged.
 - In-flight batches keep stored cost, quantity and `ready_at`. Existing stock still sells at 85% of the catalog reference. Already collected business income is not clawed back. Future claims use the new income formula.
-- One verified brewery already at level 10 under L233 rules: options for the owner (not implemented) are listed in the pull request.
+- Owner decision: the verified brewery already at level 10 keeps that level. No refund and no reset. New Lote 234 batch cost, duration and quota apply to every future start. The migration does not rewrite `l233_asset` rows.
 - Simulation: `node dev/lote234/simular234.cjs`
 - Tests: `node tests/lote233.test.cjs`, `node tests/lote234.test.cjs`. Optional SQL: `tests/economia234.test.sql` in a rolled-back synthetic transaction after the migration.
 - Deploy order: publish v234 Pages, apply `01_rebalance234.sql`, run the rolled-back SQL test. Never disable L231 strict.

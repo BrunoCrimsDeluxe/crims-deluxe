@@ -2,6 +2,8 @@
 -- Apply only after owner review. Do not run against production from automation.
 -- Requires L233 already installed. Does not change player balances, assets, stock,
 -- in-flight batches, jobs or darts. Future claims/starts use the new formulas.
+-- Owner decision: existing verified factories, including the level-10 brewery, keep
+-- their current level. No refund and no reset. New batch rules apply to future starts.
 -- Existing L233 security (locks, receipts, exact cents, SECURITY DEFINER, search_path) is preserved.
 
 -- Catalog: three food recipes were below ~1.20x even at level 1. Sell prices stay.
