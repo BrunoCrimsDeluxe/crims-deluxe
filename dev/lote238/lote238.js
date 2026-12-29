@@ -7,15 +7,15 @@ function l238PayAllow(tag){
  if(!tag)return false;
  if(/^vida__/.test(tag))return true;
  if(tag==="trabalho__gym"||tag==="trabalho__plan"||tag==="trabalho__trainStamina")return true;
- if(tag==="imoveis__imvRefresh"||tag==="imoveis__imvBuy")return true;
- if(tag==="trabalho__l39BkPut")return false;
+ if(tag==="trabalho__l39BkPut"||tag==="trabalho__l39BkNew"||tag==="trabalho__l39BkAg")return false;
+ if(tag==="trabalho__l40EscNew"||tag==="trabalho__l40EscUp"||tag==="trabalho__topo")return false;
  if(/^trabalho__/.test(tag)||/^loja__/.test(tag)||/^vida__/.test(tag))return true;
  if(tag==="crime__bail"||tag==="gangue__org"||tag==="gangue__rec"||tag==="gangue__up")return true;
  if(/^rpg__/.test(tag))return true;
  return false;
 }
 function l238DenyTag(tag){
- return /cassino__|futebol__yb|futebol__l156Y|futebol__fpick|futebol__wcBet|futebol__wcRegister|futebol__startClubLeague|futebol__clubCup|corridas__startRaceChamp|corridas__underground|loteria__ltbuy|trabalho__l39BkPut|hexen__cgBuy|hexen__cgShopBuy/.test(String(tag||""));
+ return /cassino__|futebol__yb|futebol__l156Y|futebol__fpick|futebol__wcBet|futebol__wcRegister|futebol__startClubLeague|futebol__clubCup|corridas__startRaceChamp|corridas__underground|loteria__ltbuy|trabalho__l39BkPut|trabalho__l39BkNew|trabalho__l39BkAg|trabalho__l40EscNew|trabalho__l40EscUp|trabalho__topo|imoveis__|hexen__cgBuy|hexen__cgShopBuy/.test(String(tag||""));
 }
 if(typeof pay==="function"){const old=pay;pay=function(c){
  if(l238Online()){
@@ -33,6 +33,9 @@ function l238PauseDaily(){
  if(typeof collectWealthTax==="function"){collectWealthTax=function(){return 0}}
  if(typeof l223TaxDaily==="function"){const old=l223TaxDaily;l223TaxDaily=function(){const q=old.apply(this,arguments)||{};if(l238Online())return {gross:q.gross||0,net:q.net||0,ir:0,rate:0};return q}}
  if(typeof l27IR==="function"){const old=l27IR;l27IR=function(g){if(l238Online())return 0;return old.apply(this,arguments)}}
+ if(typeof imvDaily==="function"){const old=imvDaily;imvDaily=function(){if(l238Online())return;return old.apply(this,arguments)}}
+ if(typeof l40EscDay==="function"){const old=l40EscDay;l40EscDay=function(){if(l238Online())return;return old.apply(this,arguments)}}
+ if(typeof imvSmartBuy==="function"){const old=imvSmartBuy;imvSmartBuy=function(){if(l238Online())return 0;return old.apply(this,arguments)}}
 }
 l238PauseDaily();
 function l238Block(name,msg){
@@ -40,6 +43,12 @@ function l238Block(name,msg){
  if(old)A[name]=function(){if(l238Online())return l238Notice(msg||("🛡️ "+L238_BACK));return old.apply(this,arguments)};
 }
 ["ybScout","ybSell"].forEach(k=>l238Block(k,"🛡️ A base de jovens volta pelo servidor. Nada foi cobrado."));
+["imvBuy","imvRefresh","imvSell","imvFix","l33ImvLv"].forEach(k=>l238Block(k,"🛡️ Os aluguéis voltam pelo servidor. O imóvel continua seu e nada foi cobrado."));
+["l39BkNew","l39BkAg","l39BkPut"].forEach(k=>l238Block(k,"🛡️ O banco próprio volta pelo servidor. Nada foi cobrado."));
+["l40EscNew","l40EscUp"].forEach(k=>l238Block(k,"🛡️ O escritório volta pelo servidor. Nada foi cobrado."));
+["clubSell","movSell","relicSell"].forEach(k=>l238Block(k,"🛡️ Esta venda local não paga online. O item continua com você."));
+if(typeof l156CSell==="function"){const old=l156CSell;l156CSell=async function(){if(l238Online())return l238Notice("🛡️ Esta venda local não paga online. O contrato continua com você.");return old.apply(this,arguments)}}
+if(typeof VW!=="undefined"&&typeof VW.imv==="function"){const old=VW.imv;VW.imv=function(){const h=old.apply(this,arguments);if(!l238Online())return h;return `<div class="card"><b>Aluguéis voltam pelo servidor</b><p>Compra, venda, aluguel e condomínio de imóvel vago estão pausados online. Nada é cobrado e o imóvel não sai da sua carteira.</p></div>`+h}}
 if(typeof l156YBuy==="function"){const old=l156YBuy;l156YBuy=async function(){if(l238Online())return l238YouthBuy.apply(this,arguments);return old.apply(this,arguments)}}
 if(typeof l156YSell==="function"){const old=l156YSell;l156YSell=async function(){if(l238Online())return l238YouthSell.apply(this,arguments);return old.apply(this,arguments)}}
 if(typeof l156YVal==="function"){const old=l156YVal;l156YVal=function(y){if(!l238Online())return old(y);const cost=Number(y&& (y.pr||y.cost||y.paid))||25000;return Math.round(cost*0.70)}}
@@ -52,7 +61,7 @@ async function l238Refresh(force=false){
  if(!force&&Date.now()-L238.stamp<12000)return L238.q;
  try{const s=await l43Tok();if(!l207SameSession(s))return null;
   const q=await l43Fetch("/rest/v1/rpc/l238_status",{m:"POST",tok:s.at,b:{p_slot:+CD3_SLOT},timeoutMs:10000});
-  if(l207SameSession(s)){L238.q=q;L238.stamp=Date.now()}
+  if(l207SameSession(s)){L238.q=q;L238.stamp=Date.now();l238DropClaimed()}
   return q;
  }catch(e){return L238.q}
 }
@@ -72,7 +81,7 @@ function l238ApplyRestart(data,revision){
   try{if(typeof cd3Reload==="function")cd3Reload();else R(1)}catch(e){}
  }catch(e){console.error(e)}
 }
-async function l238Run(action,amount=null,item=null){
+async function l238Run(action,amount=null,item=null,quiet=false){
  if(!l238Online()){toast("Entre na conta para usar o servidor.");return null}
  if(typeof L43!=="undefined"&&L43.busy){await new Promise(r=>setTimeout(r,400));if(L43.busy){toast("Aguarde o salvamento em andamento.");return null}}
  if(L238.busy||(typeof L232!=="undefined"&&L232.busy)){toast("Aguarde a operação em andamento.");return null}
@@ -89,7 +98,7 @@ async function l238Run(action,amount=null,item=null){
   if(action==="l238_restart"&&r&&r.outcome&&r.outcome.restart){l238ApplyRestart(r.data,r.revision);return r.outcome}
   if(!l232Patch(owner,s,snapshot,r)){if(l232Same(owner,s)){L43.paused=1;L43.st="conf";L43.msg="Pagamento registrado; confira o save oficial."}toast("Movimento registrado no servidor. Carregue o save oficial em Sistema.");return null}
   return r.outcome||{};
- }catch(e){toast("⚠️ "+(typeof l232Why==="function"?l232Why(e):String(e.message||e)));return null}
+ }catch(e){if(!quiet)toast("⚠️ "+(typeof l232Why==="function"?l232Why(e):String(e.message||e)));return null}
  finally{if(locked)L43.busy=0;L238.busy=false;L238.stamp=0;try{R(1)}catch(e){}l238Refresh(true).catch(()=>{})}
 }
 
@@ -157,14 +166,7 @@ function l238WrapCasino(){
   if(!l238Online())return;
   try{
    const P=typeof pacG==="function"?pacG():null;if(!P||P.done)return;
-   const pr=l238PacPrize(P),wait=l238PacWait(P);
-   const b=typeof l118Body==="function"?l118Body():null;if(!b)return;
-   const cost=typeof pacCost==="function"?pacCost(P):(Number(P.bet)||0)+(Number(P.paid)||0);
-   const liq=pr-cost;
-   const hd=b.querySelector(".pac-hd");
-   if(hd)hd.innerHTML='<span>🂡 <b>'+(typeof pacCount==="function"?pacCount(P):0)+'</b>/52</span><span>Prêmio <b>'+M(pr)+'</b></span><span>Custo '+M(cost)+'</span><span>'+(liq>=0?"Lucro +":"Falta ")+M(Math.abs(liq))+'</span>';
-   const end=b.querySelector('[data-k="end"]');
-   if(end){end.textContent=wait>0?("Aguarde "+wait+" s"):("Encerrar e receber "+M(pr));end.disabled=wait>0}
+   l238PacHud();
   }catch(e){}
  }}
  if(typeof pacRules==="function"){const old=pacRules;pacRules=function(){
@@ -219,8 +221,23 @@ if(typeof clubMatch==="function"){const old=clubMatch;clubMatch=function(kind){
  l238Run("l238_club_match",null,result).then(out=>{if(out&&out.prize)log("⚽ Premiação confirmada pelo servidor: "+M(out.prize)+".")});
  return r;
 }}
+function l238PacHud(){
+ const P=typeof pacG==="function"?pacG():null;if(!P||P.done)return;
+ if(typeof L118!=="undefined"&&L118.g&&L118.g!=="pac")return;
+ const pr=l238PacPrize(P),wait=l238PacWait(P);
+ const b=typeof l118Body==="function"?l118Body():null;if(!b)return;
+ const cost=typeof pacCost==="function"?pacCost(P):(Number(P.bet)||0)+(Number(P.paid)||0);
+ const liq=pr-cost;
+ const hd=b.querySelector(".pac-hd");
+ if(hd)hd.innerHTML='<span>🂡 <b>'+(typeof pacCount==="function"?pacCount(P):0)+'</b>/52</span><span>Prêmio <b>'+M(pr)+'</b></span><span>Custo '+M(cost)+'</span><span>'+(liq>=0?"Lucro +":"Falta ")+M(Math.abs(liq))+'</span>';
+ const end=b.querySelector('[data-k="end"]');
+ if(end){end.textContent=wait>0?("Aguarde "+wait+" s"):("Encerrar e receber "+M(pr));end.disabled=wait>0}
+}
 if(typeof A.crime==="function"){const old=A.crime;A.crime=function(i){
  if(!l238Online())return old.apply(this,arguments);
+ try{if(typeof L26==="function"&&L26().car==="cop")return toast("👮 Policial não pode cometer roubos. Peça baixa da polícia (Delegacia) para voltar ao crime.")}catch(e){}
+ const left=L238.crimeAt?Math.ceil((20000-(Date.now()-L238.crimeAt))/1000):0;
+ if(left>0)return toast("Aguarde "+left+" s para o próximo crime.");
  const c=typeof CR!=="undefined"?CR[+i]:null;if(!c)return;
  if(S.lv<c[6])return toast("Requer nível "+c[6]);
  if(typeof l39CrP==="function"&&typeof l38Pr==="function"&&l38Pr()<l39CrP(i))return toast("Prestígio insuficiente para este crime.");
@@ -229,6 +246,7 @@ if(typeof A.crime==="function"){const old=A.crime;A.crime=function(i){
  if(S.en<c[1])return toast("Energia insuficiente.");
  l238Run("l238_crime",null,String(+i||0)).then(out=>{
   if(!out)return;
+  L238.crimeAt=Date.now();
   S.en=Math.max(0,S.en-(Number(out.energy)||c[1]));
   S.st.cr=(S.st.cr||0)+1;
   if(out.ok){S.heat=Math.min(100,(S.heat||0)+c[5]*.4);S.res=(S.res||0)+2;if(typeof gain==="function")gain(Number(out.xp)||0);toast("✅ "+c[0]+": +"+M(out.money)+" (servidor).")}
@@ -242,9 +260,11 @@ if(typeof A.tutClaim==="function"){const old=A.tutClaim;A.tutClaim=function(k){
  const T=typeof L8==="function"?L8().tut:null,t=typeof TUT!=="undefined"?TUT.find(x=>x[0]===k):null;
  if(!t||(T&&T.done[k])||!t[3]())return;
  if(!t[4]){if(T)T.done[k]=1;return}
- if(!l238Enabled())return toast("Pagamentos do Lote 238 ainda em manutenção.");
  if(l238Claimed("tut",k)){if(T)T.done[k]=1;return}
- l238Enqueue("tut",k);l238Pump();
+ l238Enqueue("tut",k);
+ const go=()=>{if(l238Claimed("tut",k)){if(T)T.done[k]=1;l238DropClaimed();return}l238Pump()};
+ if(!l238Enabled())l238Refresh(true).then(go).catch(()=>{});
+ else go();
 }}
 function l238AchKey(name){
  if(name==="Primeiro crime")return "cr1";
@@ -255,17 +275,30 @@ function l238AchKey(name){
 }
 function l238Claimed(kind,k){return !!(L238.q&&Array.isArray(L238.q.claimed)&&L238.q.claimed.some(x=>x.kind===kind&&x.k===k))}
 function l238Queue(){if(!S.l238q||!Array.isArray(S.l238q))S.l238q=[];return S.l238q}
+function l238MarkPaid(kind,k){
+ if(kind==="tut"){try{const T=typeof L8==="function"?L8().tut:null;if(T&&T.done)T.done[k]=1}catch(e){}}
+}
+function l238DropClaimed(){
+ const q=l238Queue();
+ q.forEach(item=>{if(!item.done&&l238Claimed(item.kind,item.k)){item.done=1;l238MarkPaid(item.kind,item.k)}});
+}
 function l238Enqueue(kind,k){const q=l238Queue();if(!q.some(x=>x.kind===kind&&x.k===k&&!x.done))q.push({kind,k,fail:0,next:0})}
 async function l238Pump(){
  if(!l238Online()||!l238Enabled()||L238.pump)return;
  if((typeof L43!=="undefined"&&L43.busy)||L238.busy||(typeof L232!=="undefined"&&L232.busy))return;
+ l238DropClaimed();
  const q=l238Queue();const item=q.find(x=>!x.done&&Date.now()>=(x.next||0));
  if(!item)return;
+ if(l238Claimed(item.kind,item.k)){item.done=1;l238MarkPaid(item.kind,item.k);return l238Pump()}
  L238.pump=1;
  try{
-  const out=await l238Run(item.kind==="tut"?"l238_tut":"l238_ach",null,item.k);
-  if(out){item.done=1;if(item.kind==="ach")toast("🏆 Meta paga pelo servidor: "+M(out.money));}
-  else {item.fail=(item.fail||0)+1;item.next=Date.now()+Math.min(60000,1000*Math.pow(2,item.fail))}
+  const out=await l238Run(item.kind==="tut"?"l238_tut":"l238_ach",null,item.k,true);
+  if(out){item.done=1;l238MarkPaid(item.kind,item.k);if(item.kind==="ach")toast("🏆 Meta paga pelo servidor: "+M(out.money));else if(item.kind==="tut")toast("Tarefa paga pelo servidor: "+M(out.money||0))}
+  else {
+   try{await l238Refresh(true)}catch(e){}
+   if(l238Claimed(item.kind,item.k)){item.done=1;l238MarkPaid(item.kind,item.k)}
+   else {item.fail=(item.fail||0)+1;item.next=Date.now()+Math.min(60000,1000*Math.pow(2,item.fail))}
+  }
  }catch(e){item.fail=(item.fail||0)+1;item.next=Date.now()+Math.min(60000,1000*Math.pow(2,item.fail))}
  L238.pump=0;
  try{save()}catch(e){}
@@ -279,7 +312,8 @@ if(typeof check==="function"){const old=check;check=function(){
  if(typeof ACH!=="undefined")ACH.forEach((a,i)=>{
   if(!S.ach[i]||!(a[2]>0))return;
   const key=l238AchKey(a[0]);
-  if(!key||l238Claimed("ach",key))return;
+  if(!key)return;
+  if(l238Claimed("ach",key)){S.ach[i]=1;return}
   l238Enqueue("ach",key);
  });
  if(S.res>res0+20*3)S.res=res0;
@@ -382,12 +416,12 @@ A.l238Lux=async k=>{if(!await uiConfirm("Comprar este item de luxo? O débito é
  if(/CD3_L238_ACH/.test(t))return "O servidor ainda não confirmou esta meta.";
  if(/CD3_L232_COOLDOWN/.test(t))return "Aguarde o tempo do servidor antes de repetir.";
  return old(e)}}
-setInterval(()=>{if(!l238Online()||document.hidden)return;if(typeof V!=="undefined"&&(V==="job"||V==="neg"||V==="cas")){try{R(1)}catch(e){}}},1000);
+setInterval(()=>{if(!l238Online()||document.hidden)return;if(typeof V!=="undefined"&&(V==="job"||V==="neg")){try{R(1)}catch(e){}}},1000);
 try{
  const P=typeof pacG==="function"?pacG():null;
  if(P&&!P.done&&S.l238pac&&S.l238pac.started)L238.pac={started:S.l238pac.started};
 }catch(e){}
-setInterval(()=>{try{if(l238Online()&&typeof pacG==="function"&&pacG()&&!pacG().done&&typeof pacRender==="function")pacRender()}catch(e){}},1000);
+setInterval(()=>{try{if(l238Online()&&typeof L118!=="undefined"&&L118.g==="pac")l238PacHud()}catch(e){}},1000);
 setInterval(()=>{try{l238Pump()}catch(e){}},1500);
 if(typeof setTimeout==="function")setTimeout(()=>{if(!l238Online())return;l238Refresh(true).then(q=>{
  if(!q||!q.pac||q.pac.done_at)return;

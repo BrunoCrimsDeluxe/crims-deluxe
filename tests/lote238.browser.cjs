@@ -63,6 +63,36 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
 
   if(typeof l238ServerRestart!=='function')throw new Error('restart missing');
   notes.push('restart ready');
+
+  window.uiConfirm=async()=>true;
+  const I=typeof imvState==='function'?imvState():null;
+  if(!I)throw new Error('imvState missing');
+  if(!I.market||!I.market.length){if(typeof imvNewMarket==='function')imvNewMarket(I)}
+  const buyId=I.market[0]&&I.market[0].id;
+  const owned0=(I.owned||[]).length;
+  const cash0=S.money,bank0=S.bank||0;
+  if(buyId)await A.imvBuy(buyId);
+  if(S.money!==cash0||(S.bank||0)!==bank0)throw new Error('rental buy changed balance');
+  if((imvState().owned||[]).length!==owned0)throw new Error('rental buy added property');
+  notes.push('rental buy blocked');
+
+  const sample=I.market[0]||{id:'own-l238',t:'kit',b:'centro',area:40,cond:40};
+  imvState().owned.push(Object.assign({},sample,{id:'own-l238',paid:100000,ten:null,list:false,cond:40}));
+  const cash1=S.money,bank1=S.bank||0;
+  await A.imvSell('own-l238');
+  if(!imvState().owned.some(p=>p.id==='own-l238'))throw new Error('rental sell removed property');
+  if(S.money!==cash1||(S.bank||0)!==bank1)throw new Error('rental sell changed balance');
+  notes.push('rental sell blocked');
+
+  const cash2=S.money,bank2=S.bank||0;
+  for(let d=0;d<5;d++)newDay();
+  if(S.money!==cash2||(S.bank||0)!==bank2)throw new Error('5 days changed balance '+cash2+' -> '+S.money+' bank '+bank2+' -> '+S.bank);
+  if(!imvState().owned.some(p=>p.id==='own-l238'))throw new Error('property vanished over 5 days');
+  notes.push('5 days balance '+S.money);
+
+  const tab=typeof VW.imv==='function'?VW.imv():'';
+  if(!/voltam pelo servidor/.test(tab))throw new Error('rental notice missing');
+  notes.push('rental notice');
   return {notes,calls:calls.length,loadErrors:0};
  });
  console.log('PASS browser',JSON.stringify(out));
