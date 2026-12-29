@@ -7,7 +7,8 @@ Nada disto deve ser aplicado pela automação. O dono revisa e publica.
 1. `01_prepare242.sql`
 2. `02_pay242.sql`
 3. `03_activate242.sql`
-4. Publicar o cliente v242
-5. `04_version_gate242.sql`
+4. `05_fix242.sql`
+5. Publicar o cliente v242
+6. `06_version_gate242.sql`
 
-`l242_config.enabled=false` desliga o lote.
+Não aplique `04_version_gate242.sql` se o gate ainda não subiu. O `06` fica por último.
