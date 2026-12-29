@@ -1,0 +1,97 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const puppeteer=require('puppeteer-core');
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'));
+const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html)});
+async function boot(page,port){
+ await page.goto('http://127.0.0.1:'+port+'/index.html',{waitUntil:'domcontentloaded',timeout:60000});
+ await page.waitForFunction(()=>typeof A!=='undefined'&&typeof newDay==='function',{timeout:30000});
+ await page.evaluate(()=>{
+  window.l43Sess=()=>({uid:'x'});
+  window.l232Online=()=>true;
+  if(typeof L238!=='undefined'){L238.uid='x';L238.q={enabled:true,claimed:[],crime_day:0,guitar_day:0}}
+  window.l238Enabled=()=>true;
+  window.uiConfirm=async()=>true;
+  window.uiPrompt=async(_m,def)=>def==null?'1000':String(def);
+  window.uiShow=async()=>true;
+  try{location.reload=function(){}}catch(e){}
+  window.cd3Reload=function(){};
+  window.__l238snap=JSON.stringify(S);
+ });
+}
+async function restore(page){
+ await page.evaluate(()=>{
+  const o=JSON.parse(window.__l238snap);
+  if(typeof fix==='function'){const n=fix(o);S=typeof l224Wrap==='function'?l224Wrap(n):n}
+  else S=o;
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
+  S.money=100000;S.bank=100000;
+  try{
+   if(typeof rpgState==='function')rpgState();
+   if(S.relics){S.relics.owned=S.relics.owned||[];if(!S.relics.owned.length&&typeof generateRandomRelic==='function'){const r=generateRandomRelic(1);r.rarity=r.rarity||'comum';S.relics.owned.push(r)}S.relics.equippedIds=S.relics.equippedIds||[]}
+   if(typeof imvState==='function'){const I=imvState();if(!I.owned.length){const p=(I.market&&I.market[0])||{id:'sw',t:'kit',b:'centro',area:40};I.owned.push(Object.assign({},p,{id:'sw-own',paid:80000,ten:null,list:false,cond:40}))}}
+   if(typeof L17==='function'){const B=L17().bai;B.staff=[0];B.npc=B.npc||{}}
+  }catch(e){}
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
+  window.l43Sess=()=>({uid:'x'});
+  window.l232Online=()=>true;
+  if(typeof L238!=='undefined'){L238.uid='x';L238.q={enabled:true,claimed:[],crime_day:0,guitar_day:0}}
+  window.l238Enabled=()=>true;
+  window.uiConfirm=async()=>true;
+  window.uiPrompt=async(_m,def)=>def==null?'1000':String(def);
+ });
+}
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const port=server.address().port;
+ const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-gpu']});
+ const page=await browser.newPage();
+ page.on('dialog',d=>d.accept().catch(()=>{}));
+ await boot(page,port);
+ const names=await page.evaluate(()=>Object.keys(A).filter(k=>typeof A[k]==='function').sort());
+ const offenders=[];
+ for(const name of names){
+  let row=null;
+  try{
+   await restore(page);
+   row=await page.evaluate(async(name)=>{
+    if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
+    S.money=100000;S.bank=100000;
+    if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
+    if(typeof l231Settle==='function')try{l231Settle()}catch(e){}
+    const before=(Number(S.money)||0)+(Number(S.bank)||0);
+    try{
+     const arg=/SellAll/i.test(name)?'comum':(/Sell|Buy|Hire|Fix|Claim|Tab/i.test(name)?'0':0);
+     const r=A[name].call(A,arg);
+     if(r&&typeof r.then==='function')await Promise.race([Promise.resolve(r).catch(()=>{}),new Promise(res=>setTimeout(res,30))]);
+    }catch(e){}
+    await new Promise(res=>setTimeout(res,0));
+    if(typeof l231Settle==='function')try{l231Settle()}catch(e){}
+    const after=(Number(S.money)||0)+(Number(S.bank)||0);
+    if(after<before-0.001)return name+' '+before+' -> '+after+' wallet '+S.money+' bank '+S.bank;
+    return null;
+   },name);
+  }catch(e){
+   await boot(page,port);
+   continue;
+  }
+  if(row)offenders.push(row);
+ }
+ await restore(page);
+ const day=await page.evaluate(()=>{
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
+  S.money=100000;S.bank=100000;
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
+  const before=S.money+S.bank;
+  for(let i=0;i<10;i++){try{newDay()}catch(e){}}
+  const after=S.money+S.bank;
+  return after<before-0.001?('newDay x10 '+before+' -> '+after+' wallet '+S.money+' bank '+S.bank):null;
+ }).catch(e=>'newDay NAVIGATED');
+ if(day)offenders.push(day);
+ console.log('SWEEP actions',names.length);
+ console.log('SWEEP offenders',offenders.length);
+ for(const row of offenders)console.log('OFFENDER',row);
+ await browser.close();server.close();
+ if(offenders.length)process.exit(2);
+ console.log('PASS sweep zero offenders');
+})().catch(e=>{console.error(e);server.close();process.exit(1)});

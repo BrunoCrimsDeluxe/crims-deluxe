@@ -3,27 +3,35 @@ var L238={uid:null,q:null,stamp:0,busy:false,tick:0,ach:{},pac:null};
 const L238_BACK="Isso volta pelo servidor. Nada foi cobrado.";
 function l238Online(){try{return typeof l232Online==="function"?l232Online():!!(typeof l43Sess==="function"&&l43Sess())}catch(e){return false}}
 function l238Notice(msg){try{toast(msg||L238_BACK)}catch(e){}}
-function l238PayAllow(tag){
- if(!tag)return false;
- if(/^vida__/.test(tag))return true;
- if(tag==="trabalho__gym"||tag==="trabalho__plan"||tag==="trabalho__trainStamina")return true;
- if(tag==="trabalho__l39BkPut"||tag==="trabalho__l39BkNew"||tag==="trabalho__l39BkAg")return false;
- if(tag==="trabalho__l40EscNew"||tag==="trabalho__l40EscUp"||tag==="trabalho__topo")return false;
- if(/^trabalho__/.test(tag)||/^loja__/.test(tag)||/^vida__/.test(tag))return true;
- if(tag==="crime__bail"||tag==="gangue__org"||tag==="gangue__rec"||tag==="gangue__up")return true;
- if(/^rpg__/.test(tag))return true;
+function l238DebitAllowed(){
+ if(!l238Online())return true;
+ if(L238.serverWrite)return true;
+ try{if(typeof L224_SUSPEND!=="undefined"&&L224_SUSPEND)return true}catch(e){}
  return false;
 }
-function l238DenyTag(tag){
- return /cassino__|futebol__yb|futebol__l156Y|futebol__fpick|futebol__wcBet|futebol__wcRegister|futebol__startClubLeague|futebol__clubCup|corridas__startRaceChamp|corridas__underground|loteria__ltbuy|trabalho__l39BkPut|trabalho__l39BkNew|trabalho__l39BkAg|trabalho__l40EscNew|trabalho__l40EscUp|trabalho__topo|imoveis__|hexen__cgBuy|hexen__cgShopBuy/.test(String(tag||""));
-}
+function l238PayAllow(tag){return !l238Online()}
+function l238DenyTag(tag){return l238Online()}
 if(typeof pay==="function"){const old=pay;pay=function(c){
- if(l238Online()){
-  const tag=typeof L227_TAG!=="undefined"?L227_TAG:null;
-  if(l238DenyTag(tag)||!l238PayAllow(tag)){l238Notice(/startClubLeague|clubCup|startRaceChamp/.test(String(tag||""))?"🛡️ Esta inscrição paga prêmio local, que o servidor não confirma. Nada foi cobrado.":"🛡️ "+L238_BACK);return 0}
- }
+ if(l238Online()&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);return 0}
  return old.apply(this,arguments);
 }}
+if(typeof l214Debit==="function"){const old=l214Debit;l214Debit=function(a,k,n){
+ if(l238Online()&&(k==="money"||k==="bank")&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);return false}
+ return old.apply(this,arguments);
+}}
+if(typeof l33Bank==="function"){const old=l33Bank;l33Bank=function(c){
+ if(l238Online()&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);return false}
+ return old.apply(this,arguments);
+}}
+if(typeof l227T==="function"){const old=l227T;l227T=function(tag,x){
+ const y=old.apply(this,arguments);
+ if(!l238Online()||x!==S||!y||typeof y!=="object")return y;
+ return new Proxy(y,{set(t,k,v){
+  if((k==="money"||k==="bank")&&Number(v)<Number(t[k])-1e-9&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);return true}
+  return Reflect.set(t,k,v);
+ }});
+}}
+if(typeof l232Patch==="function"){const old=l232Patch;l232Patch=function(){L238.serverWrite=1;return old.apply(this,arguments)}}
 function l238PauseDaily(){
  if(typeof clubDaily==="function"){const old=clubDaily;clubDaily=function(){if(l238Online())return;return old.apply(this,arguments)}}
  if(typeof settleIndustry==="function"){const old=settleIndustry;settleIndustry=function(){if(l238Online())return;return old.apply(this,arguments)}}
@@ -430,4 +438,74 @@ if(typeof setTimeout==="function")setTimeout(()=>{if(!l238Online())return;l238Re
  if(typeof uiConfirm!=="function")return;
  uiConfirm("Há uma paciência aberta no servidor. Encerrar agora sem prêmio?").then(ok=>{if(ok)l238Run("l238_pac_abort")});
 }).catch(()=>{})},800);
+function l238Cash(){return (Number(S&&S.money)||0)+(Number(S&&S.bank)||0)}
+function l238Restore(snap){
+ try{
+  const o=JSON.parse(snap);
+  const next=typeof fix==="function"?fix(o):o;
+  if(typeof l224Reset==="function")l224Reset(S,next,"l238_block");
+  else S=typeof l224Wrap==="function"?l224Wrap(next):next;
+ }catch(e){console.error(e)}
+}
+function l238GuardCall(fn,self,args){
+ if(!l238Online())return fn.apply(self,args);
+ const before=l238Cash();
+ let snap="";try{snap=JSON.stringify(S)}catch(e){}
+ L238.serverWrite=0;
+ const finish=()=>{
+  if(l238Cash()<before-0.001&&!L238.serverWrite&&snap){l238Restore(snap);l238Notice("🛡️ "+L238_BACK)}
+ };
+ try{
+  const r=fn.apply(self,args);
+  if(r&&typeof r.then==="function")return r.then(v=>{finish();return v},e=>{finish();throw e});
+  finish();
+  return r;
+ }catch(e){finish();throw e}
+}
+function l238InstallGuards(){
+ if(typeof A!=="object"||!A)return;
+ Object.keys(A).forEach(k=>{
+  const fn=A[k];
+  if(typeof fn!=="function"||fn._l238g)return;
+  let src="";try{src=Function.prototype.toString.call(fn)}catch(e){}
+  const localSell=/sell/i.test(k)&&k!=="ybSell"&&/\.money\s*\+=/.test(src);
+  const wrapped=function(){
+   if(l238Online()&&localSell){l238Notice("🛡️ Esta venda local não paga online. O item continua com você.");return}
+   return l238GuardCall(fn,this,arguments);
+  };
+  wrapped._l238g=1;
+  A[k]=wrapped;
+ });
+ if(typeof newDay==="function"&&!newDay._l238g){
+  const old=newDay;
+  const wrapped=function(){
+   if(!l238Online())return old.apply(this,arguments);
+   const m=S.money,b=S.bank;
+   const r=old.apply(this,arguments);
+   if((Number(S.money)||0)+(Number(S.bank)||0)<(Number(m)||0)+(Number(b)||0)-0.001&&!L238.serverWrite){S.money=m;S.bank=b}
+   return r;
+  };
+  wrapped._l238g=1;newDay=wrapped;
+ }
+ const chargeNames=["baiDay","clubDaily","settleIndustry","imvDaily","l40EscDay","l36CabDay","l36FavDay","l75Day","l39BkDay","rpgDaily"];
+ chargeNames.forEach(n=>{
+  let fn=null;try{fn=window[n]}catch(e){}
+  if(typeof fn!=="function"||fn._l238p)return;
+  const wrapped=function(){if(l238Online()&&n!=="rpgDaily")return;return fn.apply(this,arguments)};
+  wrapped._l238p=1;
+  try{window[n]=wrapped}catch(e){}
+ });
+ try{
+  Object.getOwnPropertyNames(window).forEach(n=>{
+   if(n==="newDay"||!/(Day|Daily)$/.test(n))return;
+   const fn=window[n];
+   if(typeof fn!=="function"||fn._l238p)return;
+   let src="";try{src=Function.prototype.toString.call(fn)}catch(e){}
+   if(!/\.money\s*-=|\.bank\s*-=|l33Bank\(|l214Debit\(/.test(src))return;
+   const wrapped=function(){if(l238Online())return;return fn.apply(this,arguments)};
+   wrapped._l238p=1;window[n]=wrapped;
+  });
+ }catch(e){}
+}
+l238InstallGuards();
 try{L81_LOG.unshift(["Lote 238","29/12/2026","Economia online sem perdas e renda pelo servidor","ECONOMIA ONLINE\n- No online, cobrança local só segue se a ação puder ser paga no servidor. Folha do clube, IPTU, impostos e apostas sem prêmio foram pausados.\n- Expedientes em 4 partes de 5 minutos, com contagem regressiva. Reiniciar passa pelo servidor (R$ 5.000).\n- Partidas, crimes iniciais, tutorial, metas, paciência, base, violão e luxo com teto e livro-caixa.\n- Manutenção dos negócios no lugar dos impostos. A taxa P2P só entra se a troca em reais for liquidada no mesmo passo do servidor."])}catch(e){}
