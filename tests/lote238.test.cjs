@@ -18,6 +18,7 @@ assert.ok(js.includes('l238PayAllow'));assert.ok(js.includes('L238_BACK'));
 assert.ok(js.includes('clubDaily'));assert.ok(js.includes('l211Close'));assert.ok(js.includes('l238AchKey'));
 assert.ok(js.includes('l238_restart'));assert.ok(js.includes('Próximo expediente'));
 assert.ok(js.includes('l238SwapCard'));assert.ok(!js.includes('pacPrize='));assert.ok(!js.includes('A.l90Comprar'));
+assert.ok(!js.includes('log=function'));assert.ok(js.includes('l238PacPrize'));assert.ok(js.includes('l238ServerRestart'));
 assert.ok(sql.includes('l238_pac_abort'));assert.ok(sql.includes('variable_conflict')||sql.includes('v_cards'));
 assert.ok(sql.includes("search_path=''")||sql.includes("search_path TO ''"));
 assert.ok(sql.includes('SECURITY DEFINER')||sql.includes('security definer'));

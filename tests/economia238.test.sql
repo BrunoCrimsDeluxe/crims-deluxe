@@ -27,7 +27,7 @@ begin
   (v_user,'authenticated','authenticated',now(),now()),
   (v_gean,'authenticated','authenticated',now(),now())
  on conflict do nothing;
- insert into public.profiles(user_id,nick) values (v_user,'Tester238'), (v_gean,'Gean Beck')
+ insert into public.profiles(user_id,nick) values (v_user,'l238stub_tester'), (v_gean,'Gean Beck l238stub')
  on conflict (user_id) do update set nick=excluded.nick;
 
  v_data:='{"money":20000000,"bank":0,"loan":0,"day":4,"lv":10,"xp":0,"pres":3,"cdb":[],"fii":{"principal":0,"earned":0},"l82":{"cc":9,"ccu":"9000000000000000"},"last":123,"l215s":123,"l214ver":238,"st":{"cr":2,"bj":5},"l51r":"reset-token","l53a":7}'::jsonb;
@@ -82,8 +82,11 @@ begin
  v_out:=public.l238_transact(1::smallint,gen_random_uuid(),v_rev,'l238_crime',null,'0');
  if v_out->'outcome' is null then raise exception 'crime1'; end if;
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
- v_out:=public.l238_transact(1::smallint,gen_random_uuid(),v_rev,'l238_crime',null,'3');
+ v_out:=public.l238_transact(1::smallint,gen_random_uuid(),v_rev,'l238_crime',null,'4');
  if v_out->'outcome' is null then raise exception 'crime2'; end if;
+ if coalesce((v_out#>>'{outcome,ok}')::boolean,false) and ((v_out#>>'{outcome,money}')::numeric<120 or (v_out#>>'{outcome,money}')::numeric>300) then
+  raise exception 'crime pichar fora da faixa %', v_out;
+ end if;
 
  -- partida: sem resultado falha; win e loss
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
@@ -103,8 +106,8 @@ begin
  -- violão duas vezes (teto horário e diário aplicados)
  update crims_economy.l238_usage set window_start=clock_timestamp()-interval '1 minute' where user_id=v_user and k='guitar:cd';
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
- v_out:=public.l238_transact(1::smallint,gen_random_uuid(),v_rev,'l238_guitar',null,'ok');
- if (v_out#>>'{outcome,money}')::numeric<>2000 then raise exception 'guitar1 %', v_out; end if;
+ v_out:=public.l238_transact(1::smallint,gen_random_uuid(),v_rev,'l238_guitar',null,'mus');
+ if (v_out#>>'{outcome,money}')::numeric<>2000 then raise exception 'guitar1 cliente nao escolhe valor %', v_out; end if;
  update crims_economy.l238_usage set window_start=clock_timestamp()-interval '1 minute' where user_id=v_user and k='guitar:cd';
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
  v_out:=public.l238_transact(1::smallint,gen_random_uuid(),v_rev,'l238_guitar',null,'ok');

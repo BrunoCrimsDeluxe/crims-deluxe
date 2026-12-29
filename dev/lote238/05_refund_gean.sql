@@ -1,4 +1,4 @@
--- Lote 238: reembolso único de R$ 79.000 para Gean Beck, slot 1.
+-- Lote 238: reembolso único de R$ 79.000 para Gean Beck, slot 1, como delta sobre o saldo atual.
 -- Idempotente. Falha se não houver exatamente um perfil com nick/nome ILIKE '%gean%'.
 -- Roda no SQL Editor como dono do banco: marca JWT da conta e consome o permit no gate L231.
 -- Motivo: 'L238 reembolso'. Não aplicar pela automação.

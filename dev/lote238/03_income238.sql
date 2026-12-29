@@ -122,14 +122,15 @@ begin
   v_out:=jsonb_build_object('prize',v_prize,'result',v_result);
 
  elsif p_action='l238_crime' then
-  v_crime:=greatest(0,least(3,coalesce(p_item,'0')::int));
-  v_need:=case v_crime when 0 then 1 when 1 then 2 when 2 then 4 else 8 end;
-  if v_lv<v_need then raise exception 'CD3_L238_LEVEL'; end if;
+  v_crime:=coalesce(p_item,'0')::int;
+  if v_crime<0 or v_crime>11 then raise exception 'CD3_L233_ITEM'; end if;
+  v_need:=case v_crime when 0 then 1 when 1 then 2 when 2 then 4 when 3 then 8 when 4 then 1 when 5 then 2 when 6 then 3 when 7 then 5 when 8 then 6 when 9 then 7 when 10 then 10 else 14 end;
+  if coalesce((v_data->>'lv')::int,1)<v_need then raise exception 'CD3_L238_LEVEL'; end if;
   perform crims_economy.l238_take(v_user,v_epoch,'crime',true);
   perform crims_economy.l238_take(v_user,v_epoch,'crime',false);
-  v_lo:=case v_crime when 0 then 200 when 1 then 800 when 2 then 2000 else 10000 end;
-  v_hi:=case v_crime when 0 then 400 when 1 then 1600 when 2 then 4000 else 20000 end;
-  v_chance:=case v_crime when 0 then 75 when 1 then 60 when 2 then 50 else 35 end;
+  v_lo:=case v_crime when 0 then 200 when 1 then 800 when 2 then 2000 when 3 then 10000 when 4 then 120 when 5 then 600 when 6 then 1500 when 7 then 2500 when 8 then 4000 when 9 then 7000 when 10 then 15000 else 32000 end;
+  v_hi:=case v_crime when 0 then 400 when 1 then 1600 when 2 then 4000 when 3 then 20000 when 4 then 300 when 5 then 1400 when 6 then 3200 when 7 then 5200 when 8 then 8500 when 9 then 15000 when 10 then 32000 else 65000 end;
+  v_chance:=case v_crime when 0 then 75 when 1 then 60 when 2 then 50 when 3 then 35 when 4 then 82 when 5 then 65 when 6 then 58 when 7 then 50 when 8 then 55 when 9 then 40 when 10 then 32 else 25 end;
   v_roll:=crims_economy.l232_random(100);
   if v_roll<v_chance then
    v_income:=v_lo+crims_economy.l232_random((v_hi-v_lo+1)::int);
@@ -144,9 +145,9 @@ begin
  elsif p_action='l238_tut' then
   v_pay:=case p_item when 'wk' then 200 when 'cr' then 300 when 'biz' then 400 when 'gym' then 300 when 'job' then 300 when 'org' then 400 when 'hero' then 400 when 'tr' then 300 when 'npc' then 400 else 0 end;
   if v_pay<=0 then raise exception 'CD3_L233_ITEM'; end if;
-  if exists(select 1 from crims_economy.l238_once where user_id=v_user and epoch='-infinity' and kind='tut' and k=p_item) then raise exception 'CD3_L233_NOT_READY'; end if;
-  if coalesce((select sum(paid) from crims_economy.l238_once where user_id=v_user and epoch='-infinity' and kind='tut'),0)+v_pay>3000 then raise exception 'CD3_L238_CAP'; end if;
-  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,'-infinity','tut',p_item,v_pay);
+  if exists(select 1 from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='tut' and k=p_item) then raise exception 'CD3_L233_NOT_READY'; end if;
+  if coalesce((select sum(paid) from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='tut'),0)+v_pay>3000 then raise exception 'CD3_L238_CAP'; end if;
+  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,v_epoch,'tut',p_item,v_pay);
   v_data:=crims_economy.l232_cash(v_data,'money',v_pay);
   v_out:=jsonb_build_object('tut',p_item,'money',v_pay);
 
@@ -158,8 +159,8 @@ begin
   if p_item='lv10' and v_lv<10 then raise exception 'CD3_L238_LEVEL'; end if;
   if p_item='cr1' and coalesce((v_data#>>'{st,cr}')::int,0)<1 then raise exception 'CD3_L238_ACH'; end if;
   if p_item='bj5' and coalesce((v_data#>>'{st,bj}')::int,0)<5 then raise exception 'CD3_L238_ACH'; end if;
-  if exists(select 1 from crims_economy.l238_once where user_id=v_user and epoch='-infinity' and kind='ach' and k=p_item) then raise exception 'CD3_L233_NOT_READY'; end if;
-  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,'-infinity','ach',p_item,v_pay);
+  if exists(select 1 from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='ach' and k=p_item) then raise exception 'CD3_L233_NOT_READY'; end if;
+  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,v_epoch,'ach',p_item,v_pay);
   v_data:=crims_economy.l232_cash(v_data,'money',v_pay);
   v_out:=jsonb_build_object('ach',p_item,'money',v_pay);
 
@@ -248,7 +249,12 @@ begin
   perform crims_economy.l238_take(v_user,v_epoch,'guitar',false);
   insert into crims_economy.l238_usage(user_id,epoch,k,window_start,n) values(v_user,v_epoch,'guitar:cd',v_now,1)
    on conflict(user_id,epoch,k) do update set window_start=v_now, n=1;
-  v_income:=case when coalesce(p_item,'')='mus' then 10000 else 2000 end;
+  -- Diploma de músico vem do save; o cliente não escolhe o valor.
+  v_income:=case when coalesce(v_data#>'{job,cur}','[]'::jsonb) ? 'mus' then 10000 else 2000 end;
+  if coalesce((select sum(o.paid) from crims_economy.l238_once o where o.user_id=v_user and o.epoch=v_epoch and o.kind='guitar' and o.at::date=(v_now at time zone 'utc')::date),0)+v_income>30000 then
+   raise exception 'CD3_L238_CAP';
+  end if;
+  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,v_epoch,'guitar',to_char(v_now,'YYYYMMDDHH24MISSMS'),v_income);
   v_data:=crims_economy.l232_cash(v_data,'money',v_income);
   v_out:=jsonb_build_object('money',v_income);
 
@@ -256,9 +262,9 @@ begin
   select * into v_lux from crims_economy.l238_luxury where k=p_item;
   if v_lux.k is null then raise exception 'CD3_L233_ITEM'; end if;
   if v_lv<10 then raise exception 'CD3_L238_LEVEL'; end if;
-  if exists(select 1 from crims_economy.l238_once where user_id=v_user and epoch='-infinity' and kind='lux' and k=p_item) then raise exception 'CD3_L232_LIMIT'; end if;
+  if exists(select 1 from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='lux' and k=p_item) then raise exception 'CD3_L232_LIMIT'; end if;
   v_data:=crims_economy.l232_cash(v_data,'money',-v_lux.price);
-  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,'-infinity','lux',p_item,v_lux.price);
+  insert into crims_economy.l238_once(user_id,epoch,kind,k,paid) values(v_user,v_epoch,'lux',p_item,v_lux.price);
   v_data:=jsonb_set(v_data,'{l238lux}',coalesce(v_data->'l238lux','{}'::jsonb)||jsonb_build_object(p_item,true),true);
   v_out:=jsonb_build_object('item',p_item,'cost',v_lux.price,'label',v_lux.label);
 
@@ -272,6 +278,12 @@ begin
   delete from crims_economy.l233_batch where user_id=v_user and slot=p_slot;
   delete from crims_economy.l233_stock where user_id=v_user and slot=p_slot;
   delete from crims_economy.l233_asset where user_id=v_user and slot=p_slot;
+  delete from crims_economy.l232_cdb where user_id=v_user and slot=p_slot;
+  delete from crims_economy.l232_fii where user_id=v_user and slot=p_slot;
+  delete from crims_economy.l232_stock where user_id=v_user and slot=p_slot;
+  delete from crims_economy.l232_lot_ticket where user_id=v_user and slot=p_slot;
+  delete from public.bolsa_pos where user_id=v_user;
+  delete from crims_economy.l238_youth where user_id=v_user and slot=p_slot;
   v_seed:=jsonb_build_object(
    'money',5000,'bank',0,'loan',0,'day',1,'lv',1,'xp',0,'pres',v_pres,'mult',1,
    'hp',100,'en',100,'hu',100,'th',100,'res',0,'heat',0,'jail',0,'hosp',0,
@@ -323,7 +335,9 @@ begin
   'luxury',(select jsonb_agg(to_jsonb(l) order by price) from crims_economy.l238_luxury l),
   'pac',(select to_jsonb(p)-'user_id'-'epoch' from crims_economy.l238_pac p where user_id=v_user and epoch=v_epoch),
   'youth',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'cost',cost,'bought_at',bought_at,'sale',round(cost*0.70,2),'ready_at',bought_at+interval '20 minutes') order by bought_at) from crims_economy.l238_youth where user_id=v_user and epoch=v_epoch and slot=p_slot and sold_at is null),'[]'::jsonb),
-  'restart',(select jsonb_build_object('last_at',r.last_at,'n',r.n) from crims_economy.l238_restart r where r.user_id=v_user)
+  'restart',(select jsonb_build_object('last_at',r.last_at,'n',r.n) from crims_economy.l238_restart r where r.user_id=v_user),
+  'claimed',coalesce((select jsonb_agg(jsonb_build_object('kind',kind,'k',k)) from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind in ('tut','ach','lux')),'[]'::jsonb),
+  'guitar_ready_at',(select window_start+interval '10 seconds' from crims_economy.l238_usage where user_id=v_user and epoch=v_epoch and k='guitar:cd')
  );
 end $$;
 

@@ -9,6 +9,7 @@ one('L43_VER="v237"','L43_VER="v238"');
 h=h.replaceAll('l214ver=237','l214ver=238');
 h=h.replaceAll('S.l214ver=237','S.l214ver=238');
 if(h.includes('const IMV_BUY_TAX=.04,IMV_SELL_FEE=.06;'))h=h.replace('const IMV_BUY_TAX=.04,IMV_SELL_FEE=.06;','const IMV_BUY_TAX=0,IMV_SELL_FEE=0;');
+if(h.includes('function showPay(){return l26Dip("mus")?10000:2000}'))h=h.replace('function showPay(){return l26Dip("mus")?10000:2000}','function showPay(){return typeof l238GuitarAmt==="function"?l238GuitarAmt():(l26Dip("mus")?10000:2000)}');
 const guitar='l227T("mapa__pagar",S).money += valor;';
 if(!h.includes(guitar))throw Error('guitar pay marker missing');
 h=h.replace(guitar,'if(typeof l238GuitarPay==="function")l238GuitarPay(valor);else l227T("mapa__pagar",S).money += valor;');
