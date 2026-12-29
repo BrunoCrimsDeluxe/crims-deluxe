@@ -62,7 +62,8 @@ async function restore(page){
  rpgBuyPower:'o pergaminho fica no inventário; a revenda local continua bloqueada',
  plan:'o plano barateia o treino e aumenta o ganho de força',
  fight:'a entrada compra a luta e o respeito; o prêmio em dinheiro é bloqueado',
- hsBuy:'a moradia fica com o jogador e melhora o descanso; não há revenda em dinheiro'
+ hsBuy:'a moradia fica com o jogador e melhora o descanso; não há revenda em dinheiro',
+ bail:'a fiança tira o jogador da prisão, sem retorno em dinheiro'
 };
 const offenders=[];
 const allowed=[];
@@ -75,7 +76,10 @@ const allowed=[];
     S.money=100000;S.bank=100000;
     if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
     if(typeof l231Settle==='function')try{l231Settle()}catch(e){}
+    if(name==='bail')S.jail=10;
     const before=(Number(S.money)||0)+(Number(S.bank)||0);
+    const inv0=JSON.stringify(S.inv||{});
+    const kits0=S.heatKits||0;
     try{
      const arg=/SellAll/i.test(name)?'comum':(/Sell|Buy|Hire|Fix|Claim|Tab/i.test(name)?'0':0);
      const r=A[name].call(A,arg);
@@ -85,6 +89,8 @@ const allowed=[];
     if(typeof l231Settle==='function')try{l231Settle()}catch(e){}
     const after=(Number(S.money)||0)+(Number(S.bank)||0);
     if(after<before-0.001)return name+' '+before+' -> '+after+' wallet '+S.money+' bank '+S.bank;
+    if(after===before&&name==='buy'&&JSON.stringify(S.inv||{})!==inv0)return 'FREE buy granted item after refused charge';
+    if(after===before&&name==='buyHeatKit'&&(S.heatKits||0)>kits0)return 'FREE buyHeatKit granted item after refused charge';
     return null;
    },name);
   }catch(e){

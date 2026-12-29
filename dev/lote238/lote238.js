@@ -16,12 +16,12 @@ const L238_SPEND={
  "rpg__rpgBuyPower":"rpgBuyPower: o pergaminho fica no inventário",
  "trabalho__plan":"plan: o plano barateia o treino e aumenta o ganho de força",
  "crime__fight":"fight: a entrada compra a luta; o prêmio em dinheiro é bloqueado",
- "vida__hsBuy":"hsBuy: a moradia fica com o jogador e melhora o descanso"
+ "vida__hsBuy":"hsBuy: a moradia fica com o jogador e melhora o descanso",
+ "crime__bail":"bail: a fiança tira o jogador da prisão"
 };
-const L238_SPEND_ACTION={eat:1,sleep:1,heal:1,gym:1,gymBox:1,gymXp:1,trainStamina:1,buyHeatKit:1,rpgBagExpand:1,rpgBuyPower:1,plan:1,fight:1,hsBuy:1};
+const L238_SPEND_ACTION={eat:1,sleep:1,heal:1,gym:1,gymBox:1,gymXp:1,trainStamina:1,buyHeatKit:1,rpgBagExpand:1,rpgBuyPower:1,plan:1,fight:1,hsBuy:1,bail:1};
 function l238DebitAllowed(){
  if(!l238Online())return true;
- if(L238.serverWrite)return true;
  try{if(typeof L224_SUSPEND!=="undefined"&&L224_SUSPEND)return true}catch(e){}
  const tag=typeof L227_TAG!=="undefined"?L227_TAG:null;
  return !!(tag&&L238_SPEND[tag]);
@@ -37,18 +37,21 @@ if(typeof l214Debit==="function"){const old=l214Debit;l214Debit=function(a,k,n){
  return old.apply(this,arguments);
 }}
 if(typeof l33Bank==="function"){const old=l33Bank;l33Bank=function(c){
- if(l238Online()&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);return false}
+ if(l238Online()&&!l238DebitAllowed()){L238.bankRefuse=1;l238Notice("🛡️ "+L238_BACK);return false}
+ return old.apply(this,arguments);
+}}
+if(typeof toast==="function"){const old=toast;toast=function(m){
+ if(L238.bankRefuse&&/Saldo insuficiente na conta corrente/.test(String(m||""))){L238.bankRefuse=0;return}
  return old.apply(this,arguments);
 }}
 if(typeof l227T==="function"){const old=l227T;l227T=function(tag,x){
  const y=old.apply(this,arguments);
  if(!l238Online()||x!==S||!y||typeof y!=="object")return y;
  return new Proxy(y,{set(t,k,v){
-  if((k==="money"||k==="bank")&&Number(v)<Number(t[k])-1e-9&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);return true}
+  if((k==="money"||k==="bank")&&Number(v)<Number(t[k])-1e-9&&!l238DebitAllowed()){l238Notice("🛡️ "+L238_BACK);const err=new Error("CD3_L238_BLOCK");err.l238=1;throw err}
   return Reflect.set(t,k,v);
  }});
 }}
-if(typeof l232Patch==="function"){const old=l232Patch;l232Patch=function(){L238.serverWrite=1;return old.apply(this,arguments)}}
 function l238PauseDaily(){
  if(typeof clubDaily==="function"){const old=clubDaily;clubDaily=function(){if(l238Online())return;return old.apply(this,arguments)}}
  if(typeof settleIndustry==="function"){const old=settleIndustry;settleIndustry=function(){if(l238Online())return;return old.apply(this,arguments)}}
@@ -466,18 +469,11 @@ function l238Restore(snap){
 }
 function l238GuardCall(fn,self,args){
  if(!l238Online())return fn.apply(self,args);
- const before=l238Cash();
- let snap="";try{snap=JSON.stringify(S)}catch(e){}
- L238.serverWrite=0;
- const finish=()=>{
-  if(l238Cash()<before-0.001&&!L238.serverWrite&&!L238_SPEND_ACTION[L238.guardName]&&snap){l238Restore(snap);l238Notice("🛡️ "+L238_BACK)}
- };
  try{
   const r=fn.apply(self,args);
-  if(r&&typeof r.then==="function")return r.then(v=>{finish();return v},e=>{finish();throw e});
-  finish();
+  if(r&&typeof r.then==="function")return r.then(v=>v,e=>{if(e&&e.l238)return;throw e});
   return r;
- }catch(e){finish();throw e}
+ }catch(e){if(e&&e.l238)return;throw e}
 }
 function l238InstallGuards(){
  if(typeof A!=="object"||!A)return;
@@ -500,7 +496,7 @@ function l238InstallGuards(){
    if(!l238Online())return old.apply(this,arguments);
    const m=S.money,b=S.bank;
    const r=old.apply(this,arguments);
-   if((Number(S.money)||0)+(Number(S.bank)||0)<(Number(m)||0)+(Number(b)||0)-0.001&&!L238.serverWrite){S.money=m;S.bank=b}
+   if((Number(S.money)||0)+(Number(S.bank)||0)<(Number(m)||0)+(Number(b)||0)-0.001){S.money=m;S.bank=b}
    return r;
   };
   wrapped._l238g=1;newDay=wrapped;
@@ -529,7 +525,10 @@ if(typeof A.fight==="function"){const old=A.fight;A.fight=function(){
  if(!l238Online())return old.apply(this,arguments);
  const before=S.money;
  const r=old.apply(this,arguments);
- if(S.money!==before&&S.money>before-10000)S.money=Math.max(0,before-10000);
+ if(S.money!==before&&S.money>before-10000){
+  S.money=Math.max(0,before-10000);
+  try{if(S.log&&S.log[0]&&/Vitória na briga/.test(S.log[0]))S.log[0]="🥊 Vitória na briga: entrada "+M(10000)+", sem prêmio em dinheiro. Respeito +12."}catch(e){}
+ }
  return r;
 }}
 if(typeof l91Renda==="function"){const old=l91Renda;l91Renda=function(){if(l238Online())return 0;return old.apply(this,arguments)}}

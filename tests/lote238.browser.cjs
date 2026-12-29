@@ -93,6 +93,96 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   const tab=typeof VW.imv==='function'?VW.imv():'';
   if(!/voltam pelo servidor/.test(tab))throw new Error('rental notice missing');
   notes.push('rental notice');
+
+  cd3Reload=function(){};
+  const cloud=typeof fix==='function'?fix(JSON.parse(JSON.stringify(S))):JSON.parse(JSON.stringify(S));
+  cloud.money=1200;cloud.bank=0;cloud.day=(S.day||1)+3;
+  S.money=50000;S.bank=1000;
+  if(typeof l37Apply!=='function')throw new Error('l37Apply missing');
+  l37Apply(cloud,{at:new Date().toISOString(),day:cloud.day,t:Date.now()});
+  if(S.money!==1200)throw new Error('cloud pull restored old balance '+S.money);
+  notes.push('cloud pull kept '+S.money);
+
+  S.money=50000;
+  window.l43Tok=async()=>({uid:'x',at:'t'});
+  window.l43Remote=async()=>({data:JSON.stringify(Object.assign({},cloud,{money:800})),updated_at:new Date().toISOString()});
+  window.uiShow=async()=>true;
+  L43.paused=1;L43.asked=0;
+  await A.l43Now();
+  if(S.money!==800)throw new Error('conflict pick cloud restored old balance '+S.money);
+  notes.push('conflict cloud kept '+S.money);
+
+  S.money=50000;S.biz=S.biz||{};S.biz.bar=2;
+  window.l238Run=async(action)=>{
+   if(action==='l238_restart'){
+    const seed=typeof def==='function'?def():{money:5000};
+    seed.money=5000;seed.biz={bar:0};
+    l238ApplyRestart(seed,'rev-restart');
+    return {restart:true,money:5000};
+   }
+   return {};
+  };
+  await A.reset();
+  if(S.money!==5000)throw new Error('restart rolled back to '+S.money);
+  if(S.biz&&S.biz.bar)throw new Error('restart kept business');
+  notes.push('restart kept 5000');
+
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
+  S.money=2000000;S.bank=0;S.pres=0;
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
+  window.l236Refresh=async()=>{L236.q={enabled:true};return L236.q};
+  window.l43Up=async()=>true;
+  window.l43Meta=()=>({at:'rev-pres'});
+  window.l43Fetch=async()=>({outcome:{ok:true}});
+  window.l207SameSession=()=>true;
+  await A.pres();
+  if(!(S.pres>=1))throw new Error('prestige did not complete, pres '+S.pres+' money '+S.money);
+  if(!(S.money<2000000))throw new Error('prestige kept old money '+S.money);
+  notes.push('prestige kept '+S.money+' pres '+S.pres);
+
+  S.money=50000;
+  if(typeof l51Wipe!=='function')throw new Error('l51Wipe missing');
+  l51Wipe('reset-test','x');
+  if(!(S.money<50000))throw new Error('world reset rolled back to '+S.money);
+  if(S.l51r!=='reset-test')throw new Error('world reset marker missing');
+  notes.push('world reset kept '+S.money);
+
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
+  S.money=20000;S.bank=0;
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
+  const snap=JSON.parse(JSON.stringify(S));
+  if(typeof l232Patch!=='function')throw new Error('l232Patch missing');
+  const owner=S;
+  const patched=l232Patch(owner,{uid:'x'},snap,{revision:'rev-pay',patch:{money:22000},removed:[],data:Object.assign({},snap,{money:22000})});
+  if(!patched||S.money!==22000)throw new Error('server payout patch failed '+S.money);
+  const bur=L118_G&&L118_G.bur;
+  if(!bur||typeof bur.click!=='function')throw new Error('buraco missing');
+  S.cb=1000;
+  bur.click('go');
+  if(S.money!==22000)throw new Error('buraco charged after server payout, money '+S.money);
+  notes.push('buraco refused after payout');
+
+  S.jail=10;S.money=20000;
+  A.bail();
+  if(S.jail!==0)throw new Error('bail did not free');
+  if(!(S.money<20000))throw new Error('bail did not charge');
+  notes.push('bail freed');
+
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
+  S.bank=100000;
+  if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
+  await A.l33AgBuy();
+  const toastText=(document.querySelector('#toast')||{}).textContent||'';
+  if(/Saldo insuficiente na conta corrente/.test(toastText))throw new Error('imobiliaria showed insufficient balance');
+  if(imvAg().buy.on)throw new Error('imobiliaria switch turned on');
+  notes.push('imobiliaria notice only');
+
+  S.money=50000;S.stamina=100;S.en=100;S.hu=100;S.th=100;S.jail=0;S.hosp=0;
+  const realRandom=Math.random;Math.random=()=>0;
+  try{A.fight()}finally{Math.random=realRandom}
+  if(S.money!==40000)throw new Error('won fight money '+S.money);
+  if(!/sem prêmio em dinheiro/.test(String(S.log&&S.log[0]||'')))throw new Error('fight log '+ (S.log&&S.log[0]));
+  notes.push('fight log');
   return {notes,calls:calls.length,loadErrors:0};
  });
  console.log('PASS browser',JSON.stringify(out));
