@@ -37531,17 +37531,15 @@ function l238PayAllow(tag){
  if(/^trabalho__/.test(tag)||/^loja__/.test(tag)||/^vida__/.test(tag))return true;
  if(tag==="crime__bail"||tag==="gangue__org"||tag==="gangue__rec"||tag==="gangue__up")return true;
  if(/^rpg__/.test(tag))return true;
- if(tag==="hexen__cgBuy"||tag==="hexen__cgShopBuy")return true;
- if(tag==="futebol__startClubLeague"||tag==="futebol__clubCup"||tag==="corridas__startRaceChamp")return true;
  return false;
 }
 function l238DenyTag(tag){
- return /cassino__|futebol__yb|futebol__l156Y|futebol__fpick|futebol__wcBet|futebol__wcRegister|corridas__underground|loteria__ltbuy|trabalho__l39BkPut/.test(String(tag||""));
+ return /cassino__|futebol__yb|futebol__l156Y|futebol__fpick|futebol__wcBet|futebol__wcRegister|futebol__startClubLeague|futebol__clubCup|corridas__startRaceChamp|corridas__underground|loteria__ltbuy|trabalho__l39BkPut|hexen__cgBuy|hexen__cgShopBuy/.test(String(tag||""));
 }
 if(typeof pay==="function"){const old=pay;pay=function(c){
  if(l238Online()){
   const tag=typeof L227_TAG!=="undefined"?L227_TAG:null;
-  if(l238DenyTag(tag)||!l238PayAllow(tag)){l238Notice("🛡️ "+L238_BACK);return 0}
+  if(l238DenyTag(tag)||!l238PayAllow(tag)){l238Notice(/startClubLeague|clubCup|startRaceChamp/.test(String(tag||""))?"🛡️ Esta inscrição paga prêmio local, que o servidor não confirma. Nada foi cobrado.":"🛡️ "+L238_BACK);return 0}
  }
  return old.apply(this,arguments);
 }}
@@ -37653,7 +37651,7 @@ function l238PacPrize(P){
  return Math.min(raw,cap);
 }
 function l238PacWait(P){
- const started=L238.pac&&L238.pac.started?L238.pac.started:0;
+ const started=(S&&S.l238pac&&S.l238pac.started)||(L238.pac&&L238.pac.started)||0;
  if(!started)return 0;
  return Math.max(0,60-Math.floor((Date.now()-started)/1000));
 }
@@ -37680,7 +37678,10 @@ function l238WrapCasino(){
    const P=typeof pacG==="function"?pacG():null;if(!P||P.done)return;
    const pr=l238PacPrize(P),wait=l238PacWait(P);
    const b=typeof l118Body==="function"?l118Body():null;if(!b)return;
-   b.querySelectorAll(".pac-hd b").forEach((el,i)=>{if(i===1)el.textContent=M(pr)});
+   const cost=typeof pacCost==="function"?pacCost(P):(Number(P.bet)||0)+(Number(P.paid)||0);
+   const liq=pr-cost;
+   const hd=b.querySelector(".pac-hd");
+   if(hd)hd.innerHTML='<span>🂡 <b>'+(typeof pacCount==="function"?pacCount(P):0)+'</b>/52</span><span>Prêmio <b>'+M(pr)+'</b></span><span>Custo '+M(cost)+'</span><span>'+(liq>=0?"Lucro +":"Falta ")+M(Math.abs(liq))+'</span>';
    const end=b.querySelector('[data-k="end"]');
    if(end){end.textContent=wait>0?("Aguarde "+wait+" s"):("Encerrar e receber "+M(pr));end.disabled=wait>0}
   }catch(e){}
@@ -37688,7 +37689,7 @@ function l238WrapCasino(){
  if(typeof pacRules==="function"){const old=pacRules;pacRules=function(){
   if(!l238Online())return old.apply(this,arguments);
   const md=typeof pacMd==="function"?pacMd():1,pc=md===3?0.20:0.15;
-  return "<p><b>Paciência</b> online: o servidor paga "+Math.round(pc*100)+"% da aposta por carta, com teto de 2× o custo numa vitória cheia. O empate fica perto de 26 cartas. A partida só pode ser encerrada depois de 60 segundos.</p>"+old.apply(this,arguments).replace(/cartas já pagam a aposta[\s\S]*?<\/li>/,"cartas sobem o prêmio; o teto é 2× o custo.</li>");
+  return "<p><b>Paciência</b> online: o servidor calcula o prêmio. Não vale a regra antiga de 15% ou 20% por carta sem teto. O pagamento é proporcional às cartas nas fundações, no máximo 2× o custo numa mesa completa. Cerca de 26 cartas empatam o custo. Só dá para encerrar depois de 60 segundos.</p><ul><li>Arraste ou toque nas cartas.</li><li>Rodar o monte de novo é cobrado pelo servidor e o valor aparece antes.</li><li>O botão Encerrar mostra o prêmio que o servidor vai pagar.</li></ul>";
  }}
  if(typeof pacStock==="function"){const old=pacStock;pacStock=function(){
   if(!l238Online())return old.apply(this,arguments);
@@ -37706,7 +37707,7 @@ function l238WrapCasino(){
     const bet=Math.min(10000,typeof l15Bet==="function"?l15Bet():1000);
     if(S.money<bet)return toast("Faltam "+M(bet-S.money)+".");
     toast("Paciência: aposta máxima R$ 10.000. O prêmio é pago pelo servidor, no máximo 2× o custo.");
-    l238Run("l238_pac_start",bet).then(out=>{if(!out)return;L238.pac={started:Date.now()};l118S().pac=pacNew(bet,pacMd());try{R(1)}catch(_){}pacRender()});
+    l238Run("l238_pac_start",bet).then(out=>{if(!out)return;L238.pac={started:Date.now()};S.l238pac={started:Date.now(),bet:bet};l118S().pac=pacNew(bet,pacMd());try{save()}catch(e){}try{R(1)}catch(_){}pacRender()});
     return;
    }
    if(l238Online()&&k==="end"){
@@ -37739,14 +37740,21 @@ if(typeof clubMatch==="function"){const old=clubMatch;clubMatch=function(kind){
 }}
 if(typeof A.crime==="function"){const old=A.crime;A.crime=function(i){
  if(!l238Online())return old.apply(this,arguments);
- const m0=S.money;
- const r=old.apply(this,arguments);
- const gained=S.money-m0;
- if(gained>0){
-  S.money=m0;
-  l238Run("l238_crime",null,String(+i||0)).then(out=>{if(out&&out.ok)toast("Crime pago pelo servidor: "+M(out.money));});
- }
- return r;
+ const c=typeof CR!=="undefined"?CR[+i]:null;if(!c)return;
+ if(S.lv<c[6])return toast("Requer nível "+c[6]);
+ if(typeof l39CrP==="function"&&typeof l38Pr==="function"&&l38Pr()<l39CrP(i))return toast("Prestígio insuficiente para este crime.");
+ if(L238.q&&Number(L238.q.crime_day)>=50000)return toast("Limite diário de crimes atingido. Nada foi gasto.");
+ if(S.jail>0||S.hosp>0)return toast("Você não pode cometer crimes agora.");
+ if(S.en<c[1])return toast("Energia insuficiente.");
+ l238Run("l238_crime",null,String(+i||0)).then(out=>{
+  if(!out)return;
+  S.en=Math.max(0,S.en-(Number(out.energy)||c[1]));
+  S.st.cr=(S.st.cr||0)+1;
+  if(out.ok){S.heat=Math.min(100,(S.heat||0)+c[5]*.4);S.res=(S.res||0)+2;if(typeof gain==="function")gain(Number(out.xp)||0);toast("✅ "+c[0]+": +"+M(out.money)+" (servidor).")}
+  else if(out.jail){S.jail=Number(out.jail)||20;toast("🚔 Preso em "+c[0]+". Multa do servidor: "+M(out.fine||0)+".")}
+  else toast("❌ "+c[0]+" falhou. Você se feriu.");
+  try{R(1)}catch(e){}
+ });
 }}
 if(typeof A.tutClaim==="function"){const old=A.tutClaim;A.tutClaim=function(k){
  if(!l238Online())return old.apply(this,arguments);
@@ -37755,7 +37763,7 @@ if(typeof A.tutClaim==="function"){const old=A.tutClaim;A.tutClaim=function(k){
  if(!t[4]){if(T)T.done[k]=1;return}
  if(!l238Enabled())return toast("Pagamentos do Lote 238 ainda em manutenção.");
  if(l238Claimed("tut",k)){if(T)T.done[k]=1;return}
- l238Run("l238_tut",null,k).then(out=>{if(!out)return;if(T)T.done[k]=1;toast("Tarefa concluída · +"+M(out.money)+" (servidor)")});
+ l238Enqueue("tut",k);l238Pump();
 }}
 function l238AchKey(name){
  if(name==="Primeiro crime")return "cr1";
@@ -37765,31 +37773,36 @@ function l238AchKey(name){
  return null;
 }
 function l238Claimed(kind,k){return !!(L238.q&&Array.isArray(L238.q.claimed)&&L238.q.claimed.some(x=>x.kind===kind&&x.k===k))}
+function l238Queue(){if(!S.l238q||!Array.isArray(S.l238q))S.l238q=[];return S.l238q}
+function l238Enqueue(kind,k){const q=l238Queue();if(!q.some(x=>x.kind===kind&&x.k===k&&!x.done))q.push({kind,k,fail:0,next:0})}
+async function l238Pump(){
+ if(!l238Online()||!l238Enabled()||L238.pump)return;
+ if((typeof L43!=="undefined"&&L43.busy)||L238.busy||(typeof L232!=="undefined"&&L232.busy))return;
+ const q=l238Queue();const item=q.find(x=>!x.done&&Date.now()>=(x.next||0));
+ if(!item)return;
+ L238.pump=1;
+ try{
+  const out=await l238Run(item.kind==="tut"?"l238_tut":"l238_ach",null,item.k);
+  if(out){item.done=1;if(item.kind==="ach")toast("🏆 Meta paga pelo servidor: "+M(out.money));}
+  else {item.fail=(item.fail||0)+1;item.next=Date.now()+Math.min(60000,1000*Math.pow(2,item.fail))}
+ }catch(e){item.fail=(item.fail||0)+1;item.next=Date.now()+Math.min(60000,1000*Math.pow(2,item.fail))}
+ L238.pump=0;
+ try{save()}catch(e){}
+}
 if(typeof check==="function"){const old=check;check=function(){
  if(typeof L232!=="undefined"&&L232.busy)return;
  if(!l238Online()||!l238Enabled())return old.apply(this,arguments);
- const ach0=Object.assign({},S.ach||{});
  const money0=S.money,res0=S.res;
  const r=old.apply(this,arguments);
  if(S.money!==money0)S.money=money0;
- if(typeof ACH==="undefined")return r;
- ACH.forEach((a,i)=>{
-  if(ach0[i]||!S.ach[i]||!(a[2]>0))return;
+ if(typeof ACH!=="undefined")ACH.forEach((a,i)=>{
+  if(!S.ach[i]||!(a[2]>0))return;
   const key=l238AchKey(a[0]);
-  if(!key)return;
-  if(l238Claimed("ach",key))return;
-  const st=L238.ach[key]||{fail:0,next:0,dead:0};
-  if(st.dead||Date.now()<st.next||st.busy)return;
-  st.busy=1;L238.ach[key]=st;
-  l238Run("l238_ach",null,key).then(out=>{
-   st.busy=0;
-   if(out){st.dead=1;toast("🏆 Meta paga pelo servidor: "+M(out.money));return}
-   st.fail++;
-   st.next=Date.now()+Math.min(60000,1000*Math.pow(2,st.fail));
-   if(st.fail>=4)st.dead=1;
-  });
+  if(!key||l238Claimed("ach",key))return;
+  l238Enqueue("ach",key);
  });
- if(S.res>res0+20)S.res=res0+20;
+ if(S.res>res0+20*3)S.res=res0;
+ l238Pump();
  return r;
 }}
 function l238GuitarAmt(){
@@ -37800,15 +37813,16 @@ function l238GuitarPay(valor){
  if(!l238Online()){l227T("mapa__pagar",S).money+=valor;return}
  const ready=L238.q&&L238.q.guitar_ready_at?Date.parse(L238.q.guitar_ready_at):0;
  if(ready&&ready>Date.now())return;
+ if(L238.q&&Number(L238.q.guitar_day)>=30000)return;
  if(L238.guitarBusy)return;
  L238.guitarBusy=1;
  l238Run("l238_guitar",null,null).then(out=>{L238.guitarBusy=0;if(out){try{l141Msg("🎸 +"+M(out.money)+" · servidor",1400)}catch(e){}}});
 }
 
 async function l238ServerRestart(){
- if(!await uiConfirm("Reiniciar este slot pelo servidor?\nO saldo volta a R$ 5.000. Prestígio e limites anti-farm da conta continuam."))return null;
+ if(!await uiConfirm("Reiniciar este slot pelo servidor?\nO saldo volta a R$ 5.000. CCoin, negócios e fábricas deste slot são apagados. Prestígio e limites anti-farm da conta continuam."))return null;
  const out=await l238Run("l238_restart");
- if(out)toast("Slot reiniciado pelo servidor. Saldo R$ 5.000.");
+ if(out){try{S.l86z=Date.now();save()}catch(e){}toast("Slot reiniciado pelo servidor. Saldo R$ 5.000.");}
  return out;
 }
 if(typeof A.reset==="function"){const old=A.reset;A.reset=async function(){
@@ -37890,8 +37904,10 @@ A.l238Lux=async k=>{if(!await uiConfirm("Comprar este item de luxo? O débito é
 setInterval(()=>{if(!l238Online()||document.hidden)return;if(typeof V!=="undefined"&&(V==="job"||V==="neg"||V==="cas")){try{R(1)}catch(e){}}},1000);
 try{
  const P=typeof pacG==="function"?pacG():null;
- if(l238Online()&&P&&!P.done&&!L238.pac){l118S().pac=null}
+ if(P&&!P.done&&S.l238pac&&S.l238pac.started)L238.pac={started:S.l238pac.started};
 }catch(e){}
+setInterval(()=>{try{if(l238Online()&&typeof pacG==="function"&&pacG()&&!pacG().done&&typeof pacRender==="function")pacRender()}catch(e){}},1000);
+setInterval(()=>{try{l238Pump()}catch(e){}},1500);
 if(typeof setTimeout==="function")setTimeout(()=>{if(!l238Online())return;l238Refresh(true).then(q=>{
  if(!q||!q.pac||q.pac.done_at)return;
  const P=typeof pacG==="function"?pacG():null;

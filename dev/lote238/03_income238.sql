@@ -125,21 +125,42 @@ begin
   v_crime:=coalesce(p_item,'0')::int;
   if v_crime<0 or v_crime>11 then raise exception 'CD3_L233_ITEM'; end if;
   v_need:=case v_crime when 0 then 1 when 1 then 2 when 2 then 4 when 3 then 8 when 4 then 1 when 5 then 2 when 6 then 3 when 7 then 5 when 8 then 6 when 9 then 7 when 10 then 10 else 14 end;
-  if coalesce((v_data->>'lv')::int,1)<v_need then raise exception 'CD3_L238_LEVEL'; end if;
+  if v_lv<v_need then raise exception 'CD3_L238_LEVEL'; end if;
+  v_pres:=coalesce((select p.pres from crims_economy.l236_progress p where p.user_id=v_user and p.slot=p_slot),0);
+  if v_pres < (case when v_crime=0 or v_crime=1 then 0 when v_crime=2 or v_crime=3 or v_crime=4 then 2 else 3 end) then raise exception 'CD3_L238_PRESTIGE'; end if;
+  if exists(select 1 from crims_economy.l238_usage where user_id=v_user and epoch=v_epoch and k='crime:cd:'||v_crime and window_start+interval '20 seconds'>v_now) then
+   raise exception 'CD3_L232_COOLDOWN';
+  end if;
+  if coalesce((select paid from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='crpay' and k=(v_now at time zone 'utc')::date::text),0)>=50000 then
+   raise exception 'CD3_L238_CAP';
+  end if;
   perform crims_economy.l238_take(v_user,v_epoch,'crime',true);
   perform crims_economy.l238_take(v_user,v_epoch,'crime',false);
+  insert into crims_economy.l238_usage(user_id,epoch,k,window_start,n) values(v_user,v_epoch,'crime:cd:'||v_crime,v_now,1)
+   on conflict(user_id,epoch,k) do update set window_start=v_now, n=1;
   v_lo:=case v_crime when 0 then 200 when 1 then 800 when 2 then 2000 when 3 then 10000 when 4 then 120 when 5 then 600 when 6 then 1500 when 7 then 2500 when 8 then 4000 when 9 then 7000 when 10 then 15000 else 32000 end;
   v_hi:=case v_crime when 0 then 400 when 1 then 1600 when 2 then 4000 when 3 then 20000 when 4 then 300 when 5 then 1400 when 6 then 3200 when 7 then 5200 when 8 then 8500 when 9 then 15000 when 10 then 32000 else 65000 end;
   v_chance:=case v_crime when 0 then 75 when 1 then 60 when 2 then 50 when 3 then 35 when 4 then 82 when 5 then 65 when 6 then 58 when 7 then 50 when 8 then 55 when 9 then 40 when 10 then 32 else 25 end;
   v_roll:=crims_economy.l232_random(100);
   if v_roll<v_chance then
    v_income:=v_lo+crims_economy.l232_random((v_hi-v_lo+1)::int);
+   if coalesce((select sum(paid) from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='crpay' and k=(v_now at time zone 'utc')::date::text),0)+v_income>50000 then
+    raise exception 'CD3_L238_CAP';
+   end if;
+   insert into crims_economy.l238_once(user_id,epoch,kind,k,paid)
+    values(v_user,v_epoch,'crpay',(v_now at time zone 'utc')::date::text,v_income)
+    on conflict(user_id,epoch,kind,k) do update set paid=crims_economy.l238_once.paid+excluded.paid;
    v_data:=crims_economy.l232_cash(v_data,'money',v_income);
-   v_out:=jsonb_build_object('ok',true,'money',v_income,'crime',v_crime);
+   v_out:=jsonb_build_object('ok',true,'money',v_income,'fine',0,'jail',0,'crime',v_crime,'energy',case v_crime when 0 then 8 when 1 then 15 when 2 then 20 when 3 then 35 when 4 then 6 when 5 then 12 when 6 then 18 when 7 then 22 when 8 then 25 when 9 then 30 when 10 then 40 else 50 end,'xp',case v_crime when 0 then 16 when 1 then 30 when 2 then 40 when 3 then 70 when 4 then 12 when 5 then 24 when 6 then 36 when 7 then 44 when 8 then 50 when 9 then 60 when 10 then 80 else 100 end);
   else
-   v_cost:=least(coalesce((v_data->>'money')::numeric,0),500);
-   if v_cost>0 then v_data:=crims_economy.l232_cash(v_data,'money',-v_cost); end if;
-   v_out:=jsonb_build_object('ok',false,'fine',v_cost,'crime',v_crime);
+   v_cost:=0;
+   if crims_economy.l232_random(100)<45 then
+    v_cost:=least(coalesce((v_data->>'money')::numeric,0),500);
+    if v_cost>0 then v_data:=crims_economy.l232_cash(v_data,'money',-v_cost); end if;
+    v_out:=jsonb_build_object('ok',false,'fine',v_cost,'jail',20,'crime',v_crime,'energy',case v_crime when 0 then 8 when 1 then 15 when 2 then 20 when 3 then 35 when 4 then 6 when 5 then 12 when 6 then 18 when 7 then 22 when 8 then 25 when 9 then 30 when 10 then 40 else 50 end,'xp',0);
+   else
+    v_out:=jsonb_build_object('ok',false,'fine',0,'jail',0,'hurt',1,'crime',v_crime,'energy',case v_crime when 0 then 8 when 1 then 15 when 2 then 20 when 3 then 35 when 4 then 6 when 5 then 12 when 6 then 18 when 7 then 22 when 8 then 25 when 9 then 30 when 10 then 40 else 50 end,'xp',0);
+   end if;
   end if;
 
  elsif p_action='l238_tut' then
@@ -337,7 +358,9 @@ begin
   'youth',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'cost',cost,'bought_at',bought_at,'sale',round(cost*0.70,2),'ready_at',bought_at+interval '20 minutes') order by bought_at) from crims_economy.l238_youth where user_id=v_user and epoch=v_epoch and slot=p_slot and sold_at is null),'[]'::jsonb),
   'restart',(select jsonb_build_object('last_at',r.last_at,'n',r.n) from crims_economy.l238_restart r where r.user_id=v_user),
   'claimed',coalesce((select jsonb_agg(jsonb_build_object('kind',kind,'k',k)) from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind in ('tut','ach','lux')),'[]'::jsonb),
-  'guitar_ready_at',(select window_start+interval '10 seconds' from crims_economy.l238_usage where user_id=v_user and epoch=v_epoch and k='guitar:cd')
+  'guitar_ready_at',(select window_start+interval '10 seconds' from crims_economy.l238_usage where user_id=v_user and epoch=v_epoch and k='guitar:cd'),
+  'guitar_day',coalesce((select sum(paid) from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='guitar' and at::date=(v_now at time zone 'utc')::date),0),
+  'crime_day',coalesce((select paid from crims_economy.l238_once where user_id=v_user and epoch=v_epoch and kind='crpay' and k=(v_now at time zone 'utc')::date::text),0)
  );
 end $$;
 
