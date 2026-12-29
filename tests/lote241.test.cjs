@@ -2,8 +2,8 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8');
 const js=fs.readFileSync(root+'/dev/lote241/lote241.js','utf8');
 const files=['01_prepare241.sql','02_rates241.sql','03_goals241.sql','04_activate241.sql','05_version_gate241.sql','06_review241.sql','07_version_gate241.sql','08_review241.sql','09_version_gate241.sql','10_wage241.sql','11_version_gate241.sql'];
-assert.ok(h.includes('<title>Crims Deluxe 3 · v241</title>'));
-assert.ok(h.includes('L43_VER="v241"'));
+assert.ok(h.includes('<title>Crims Deluxe 3 · v242</title>'));
+assert.ok(h.includes('L43_VER="v242"'));
 assert.ok(h.includes(js.trim()));
 assert.ok(h.includes('mínimo 8 caracteres, com letras e números'));
 assert.ok(!h.includes('mínimo 6 caracteres'));
@@ -30,4 +30,4 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  if(/\bsrc\s*=/.test(m[1])||/type=["']application\//.test(m[1]))continue;
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
-console.log('PASS v241 syntax, signup text, SQL WHERE, version gate');
+console.log('PASS v242 syntax, signup text, SQL WHERE, version gate');

@@ -9,8 +9,8 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
 assert.equal(count,10);
-assert.ok(h.includes('<title>Crims Deluxe 3 · v241</title>'));
-assert.ok(h.includes('L43_VER="v241"'));assert.ok(h.includes('l214ver=241'));assert.ok(h.includes('S.l214ver=241'));
+assert.ok(h.includes('<title>Crims Deluxe 3 · v242</title>'));
+assert.ok(h.includes('L43_VER="v242"'));assert.ok(h.includes('l214ver=242'));assert.ok(h.includes('S.l214ver=242'));
 assert.ok(h.includes(js.trim()));
 assert.ok(h.includes('rel="icon"'));
 assert.ok(js.includes('l240_loan_offer'));assert.ok(js.includes('proporcional')||js.includes('conservação'));
@@ -31,4 +31,4 @@ for(const f of files){
   if(!/\bwhere\b/i.test(stmt)) assert.fail(f+' DELETE/UPDATE without WHERE: '+stmt);
  }
 }
-console.log('PASS: v241 syntax, server markers, SQL WHERE, version gate, favicon');
+console.log('PASS: v242 syntax, server markers, SQL WHERE, version gate, favicon');
