@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8');
 const js=fs.readFileSync(root+'/dev/lote240/lote240.js','utf8');
-const files=['01_prepare240.sql','02_apply240.sql','03_activate240.sql','05_fix240.sql','06_review240.sql','07_final240.sql','04_version_gate240.sql'];
+const files=['01_prepare240.sql','02_apply240.sql','03_activate240.sql','05_fix240.sql','06_review240.sql','07_final240.sql','08_settle240.sql','04_version_gate240.sql'];
 const sql=files.map(f=>fs.readFileSync(root+'/dev/lote240/'+f,'utf8')).join('\n');
 let count=0;
 for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){

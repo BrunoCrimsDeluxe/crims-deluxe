@@ -81,8 +81,19 @@ begin
  perform set_config('request.jwt.claim.sub', v_b::text, true);
  perform set_config('request.jwt.claims', json_build_object('sub',v_b,'role','authenticated')::text, true);
  select updated_at into v_rev from public.saves where user_id=v_b and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_accept', null, v_offer);
- if (select money from public.saves where user_id=v_a and slot=1) <> v_fundo-15000 then raise exception 'lend accept did not charge lender'; end if;
+ declare v_lender_at timestamptz; v_lender_money numeric;
+ begin
+  select updated_at, money into v_lender_at, v_lender_money from public.saves where user_id=v_a and slot=1;
+  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_accept', null, v_offer);
+  if (select money from public.saves where user_id=v_a and slot=1) <> v_lender_money then raise exception 'lend accept charged lender from borrower tx'; end if;
+  if (select updated_at from public.saves where user_id=v_a and slot=1) is distinct from v_lender_at then raise exception 'lend accept rewrote lender save'; end if;
+  perform set_config('request.jwt.claim.sub', v_a::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub',v_a,'role','authenticated')::text, true);
+  delete from crims_economy.l240_usage where user_id=v_a and k='loan';
+  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_fund', null, v_offer);
+  if (select money from public.saves where user_id=v_a and slot=1) <> v_lender_money-15000 then raise exception 'lend fund did not charge lender'; end if;
+ end;
 
  perform set_config('request.jwt.claim.sub', v_a::text, true);
  perform set_config('request.jwt.claims', json_build_object('sub',v_a,'role','authenticated')::text, true);
@@ -149,18 +160,38 @@ begin
 
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_enter', null, 'league');
+ v_offer:=v_out->'outcome'->>'id';
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_prize', null, 'win');
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_prize', null, 'win|'||v_offer);
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_close', null, 'league');
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_close', null, 'league|'||v_offer);
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_enter', null, 'rel');
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_enter', null, 'nac');
+ v_offer:=v_out->'outcome'->>'id';
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_prize', null, 'rel|win');
+ begin
+  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_prize', null, 'nac|win|'||gen_random_uuid()::text);
+  raise exception 'stale cup id should fail';
+ exception when others then
+  if SQLERRM='stale cup id should fail' then raise; end if;
+ end;
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ if not (select open from crims_economy.l240_entry where user_id=v_a and slot=1 and kind='nac') then raise exception 'wrong id closed the cup'; end if;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_prize', null, 'nac|win|'||v_offer);
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_enter', null, 'race');
+ v_offer:=v_out->'outcome'->>'id';
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_prize', null, 'win');
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_prize', null, 'win|'||v_offer);
+ -- stale entry older than 6 hours is refunded and a new entry can start
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_enter', null, 'est');
+ update crims_economy.l240_entry set opened_at=clock_timestamp()-interval '7 hours' where user_id=v_a and slot=1 and kind='est' and open;
+ select money into v_fundo from public.saves where user_id=v_a and slot=1;
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_entry_stale', null, 'stale');
+ if (select money from public.saves where user_id=v_a and slot=1) <> v_fundo+40000 then raise exception 'stale cup was not refunded'; end if;
+ if (select open from crims_economy.l240_entry where user_id=v_a and slot=1 and kind='est') then raise exception 'stale cup stayed open'; end if;
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_wage', 1000, 'wage');
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
