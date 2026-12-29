@@ -1,5 +1,5 @@
 /* ===== Lote 231 · Segurança financeira e histórico de atividade ===== */
-var L231={mode:"loading",group:null,visit:null,uid:null,busy:false,activity:null,days:7,admin:null,error:"",held:0,lastNotice:0};
+var L231=(typeof L231!=="undefined"&&L231)||{mode:"loading",group:null,visit:null,uid:null,busy:false,activity:null,days:7,admin:null,error:"",held:0,lastNotice:0};
 function l231Strict(){return !!(L231&&L231.mode!=="observe"&&l43Sess())}
 function l231Diff(a,b){return l224Sum([String(a),String(b).startsWith("-")?String(b).slice(1):"-"+b])}
 function l231Positive(v){const p=l224Parts(v);return p!==null&&p.n>0n}

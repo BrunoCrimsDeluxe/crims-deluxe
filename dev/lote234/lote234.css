@@ -1,0 +1,6 @@
+#l234-save{position:sticky;top:0;z-index:30;margin:0;padding:10px 14px;background:#2a2418;color:#f3e6c8;border-bottom:2px solid #e0a030;font-size:13px;line-height:1.4}
+#l234-save b{display:block;margin-bottom:4px;color:#ffd27a}
+#l234-save p{margin:0 0 4px}
+#l234-save small{color:#cbb892}
+.l234-card{border-color:#e0a030}
+body.pc #l234-save{margin-left:272px}
