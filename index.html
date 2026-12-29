@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v235</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v236</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6976,7 +6976,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=235;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=236;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -15013,7 +15013,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=235;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=236;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16443,7 +16443,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v235";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v236";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16484,7 +16484,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=235;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=236;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -37360,5 +37360,113 @@ for(const [view,card] of [["neg",l233BizCard],["brw",l233FactoryCard]]){
  };
 }
 try{L81_LOG.unshift(["Lote 235","29/12/2026","Negócios e fábricas rebalanceados","ECONOMIA ONLINE\n- Negócios verificados passam a pagar cerca de 3 a 4 horas de retorno no nível 1; melhorias alongam o prazo.\n- Custo do lote industrial acompanha a quantidade; margem por lote fica estável.\n- Tempo de produção cresce com o nível e a conta inicia no máximo 6 lotes a cada 20 minutos.\n- Dardos, expedientes, saldos e patrimônio já construído não foram alterados retroativamente."]);}catch(e){}
+
+/* ===== Lote 236 · prestígio, nível e ranking conferidos no servidor ===== */
+var L236={q:null,stamp:0,busy:false,permit:false,notice:""};
+function l236Online(){return typeof l232Online==="function"?l232Online():!!(typeof l43Sess==="function"&&l43Sess())}
+function l236Why(e){
+ const t=String(e&&(e.message||e.msg)||e||"");
+ if(/PRESTIGE_NW/.test(t))return "O servidor recusou o prestígio: o patrimônio da cópia na nuvem ainda não chega a R$ 1.000.000.";
+ if(/UNVERIFIED_PRESTIGE|PRESTIGE_RESET|PRESTIGE_DECREASE|CD3_L236_PRESTIGE/.test(t))return "A nuvem não aceitou este save porque o prestígio mudou sem a ação verificada. Recarregue a página para voltar à última cópia da nuvem.";
+ if(/UNVERIFIED_LEVEL|LEVEL_DECREASE|INVALID_XP|XP_DECREASE|UNVERIFIED_INITIAL_PROGRESS|INVALID_PROGRESS/.test(t))return "A nuvem não aceitou este save porque o nível ou a experiência subiram além do que o tempo de jogo permite. Recarregue a página para voltar à última cópia da nuvem.";
+ if(/MAINTENANCE/.test(t))return "A conferência de prestígio ainda não foi ligada no servidor. Tente de novo depois da publicação.";
+ if(/REVISION|SAVE_CONFLICT/.test(t))return "Outro aparelho mudou o save. Em Sistema, escolha qual cópia manter.";
+ if(/LOGIN|NO_SAVE/.test(t))return "Entre na conta e salve na nuvem antes de fazer prestígio.";
+ return e&&e.net?"Sem conexão. O prestígio não foi confirmado.":"O servidor não confirmou o prestígio. A cópia da nuvem foi preservada.";
+}
+async function l236Refresh(force=false){
+ const s0=typeof l43Sess==="function"?l43Sess():null;
+ if(!s0){L236.q=null;return null}
+ if(L236.busy||(!force&&Date.now()-L236.stamp<15000))return L236.q;
+ L236.busy=true;
+ try{
+  const s=await l43Tok();if(!s||!l207SameSession(s))return null;
+  const q=await l43Fetch("/rest/v1/rpc/l236_status",{m:"POST",tok:s.at,b:{p_slot:+CD3_SLOT},timeoutMs:10000});
+  if(l207SameSession(s)){L236.q=q;L236.stamp=Date.now()}
+  return q;
+ }catch(e){L236.stamp=Date.now();return L236.q}
+ finally{L236.busy=false}
+}
+function l236Cloud(){try{return L43.last?JSON.parse(L43.last):null}catch(e){return null}}
+function l236WouldReject(o){
+ const cloud=l236Cloud();if(!cloud||!o||!L236.q||L236.q.enabled!==true)return "";
+ const bp=Math.floor(Number(cloud.pres)||0),ap=Math.floor(Number(o.pres)||0);
+ const bl=Math.floor(Number(cloud.lv)||1),al=Math.floor(Number(o.lv)||1);
+ if(ap<bp)return "PRESTIGE_DECREASE";
+ if(ap>bp+1)return "UNVERIFIED_PRESTIGE";
+ if(ap===bp+1&&!L236.permit)return "UNVERIFIED_PRESTIGE";
+ if(ap===bp&&al<bl&&!(al===1&&(o.day|0)===1))return "LEVEL_DECREASE";
+ return "";
+}
+{const old=typeof l234Plain==="function"?l234Plain:null;
+ if(old)l234Plain=function(msg){
+  const t=String(msg||"");
+  if(/CD3_L236_|UNVERIFIED_PRESTIGE|UNVERIFIED_LEVEL|PRESTIGE_|LEVEL_DECREASE|INVALID_XP|INVALID_PROGRESS/i.test(t))return l236Why(t);
+  return old(msg);
+ };
+}
+{const old=l43Err;l43Err=function(j,st){
+ const m=String(j&&(j.msg||j.error_description||j.message||j.error)||"");
+ if(/CD3_L236_|UNVERIFIED_PRESTIGE|UNVERIFIED_LEVEL/i.test(m))return m;
+ return old.apply(this,arguments);
+}}
+{const old=A.pres;A.pres=async function(){
+ if(!l236Online())return old.apply(this,arguments);
+ await l236Refresh(true);
+ if(!L236.q||L236.q.enabled!==true)return old.apply(this,arguments);
+ if(L236.busy)return toast("O prestígio já está sendo processado.");
+ const before=S,session=l43Sess();
+ if(nw()<1e6)return toast("Patrimônio mínimo: R$ 1.000.000");
+ if(!await uiConfirm("Prestígio reinicia o jogo e dá +25% de renda para sempre. O servidor confere o patrimônio de R$ 1.000.000. Continuar?"))return;
+ if(S!==before||((l43Sess()||{}).uid!==(session||{}).uid)||nw()<1e6)return toast("O jogo mudou durante a confirmação. Tente novamente.");
+ try{
+  if(!await l43Up(true)){if(typeof l234Notice==="function")l234Notice(L43.msg||"UNVERIFIED_PRESTIGE");else toast("Salve na nuvem antes de fazer prestígio.");return}
+  const s=await l43Tok();if(!l207SameSession(s))return;
+  const rev=l43Meta().at;if(!rev)return toast("Ainda não há save na nuvem.");
+  const request=typeof l231Uuid==="function"?l231Uuid():crypto.randomUUID();
+  const r=await l43Fetch("/rest/v1/rpc/l236_prestige",{m:"POST",tok:s.at,timeoutMs:20000,b:{p_slot:+CD3_SLOT,p_request:request,p_revision:rev}});
+  if(!r||!r.outcome)throw Error("CD3_L236_PRESTIGE");
+  L236.permit=true;
+  const prev=uiConfirm;uiConfirm=async()=>true;
+  try{await old.apply(this,arguments)}finally{uiConfirm=prev}
+  await l43Up(true);
+  L236.permit=false;
+ }catch(e){
+  L236.permit=false;
+  const msg=l236Why(e);
+  L236.notice=msg;
+  if(typeof l234Notice==="function")l234Notice(msg,String(e&&e.message||"CD3_L236_PRESTIGE"));
+  else toast(msg);
+ }
+}}
+{const old=l43Up;l43Up=async function(force){
+ try{
+  if(l236Online()&&L236.q&&L236.q.enabled===true){
+   const probe=JSON.parse(JSON.stringify({pres:S.pres,lv:S.lv,day:S.day,xp:S.xp}));
+   const why=l236WouldReject(probe);
+   if(why){L43.paused=1;L43.st="err";L43.msg=why;if(typeof l234Notice==="function")l234Notice(why,why);return false}
+  }
+ }catch(e){}
+ const ok=await old.apply(this,arguments);
+ if(ok)L236.permit=false;
+ else if(/CD3_L236_|UNVERIFIED_PRESTIGE|UNVERIFIED_LEVEL|PRESTIGE_|LEVEL_DECREASE/i.test(String(L43.msg||""))){
+  if(typeof l234Notice==="function")l234Notice(L43.msg,L43.msg);
+ }else if(!ok&&L236.q&&L236.q.enabled===true){
+  const cloud=l236Cloud();
+  if(cloud&&(((S.pres|0)>(cloud.pres|0))||((S.lv|0)>(cloud.lv|0)+2))){
+   const why=(S.pres|0)>(cloud.pres|0)?"UNVERIFIED_PRESTIGE":"UNVERIFIED_LEVEL";
+   L43.msg=why;if(typeof l234Notice==="function")l234Notice(why,why);
+  }
+ }
+ return ok;
+}}
+if(typeof l43Flush==="function"){const old=l43Flush;l43Flush=function(){
+ try{
+  if(l236Online()&&L236.q&&L236.q.enabled===true&&l236WouldReject({pres:S.pres,lv:S.lv,day:S.day,xp:S.xp}))return;
+ }catch(e){}
+ return old.apply(this,arguments);
+}}
+setTimeout(()=>{try{l236Refresh(true)}catch(e){}},1600);
+try{L81_LOG.unshift(["Lote 236","29/12/2026","Prestígio, nível e ranking conferidos","PROGRESSO ONLINE\n- Prestígio só sobe de 1 em 1, com patrimônio de R$ 1.000.000 conferido no servidor.\n- Nível não pode saltar além da experiência possível no tempo desde o último save aceito.\n- O ranking passa a ler o prestígio e o nível conferidos, não o número solto enviado pelo aparelho.\n- Contas atuais mantêm os valores que já tinham. Recusa de save reusa o aviso em português do Lote 234."])}catch(e){}
 </script>
 </body></html>
