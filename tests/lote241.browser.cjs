@@ -1,0 +1,36 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const puppeteer=require('puppeteer-core');
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'));
+const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html)});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-gpu']});
+ const page=await browser.newPage();
+ await page.goto('http://127.0.0.1:'+server.address().port+'/index.html',{waitUntil:'domcontentloaded',timeout:60000});
+ await page.waitForFunction(()=>typeof A!=='undefined'&&typeof VW.met==='function',{timeout:30000});
+ const notes=await page.evaluate(()=>{
+  const notes=[];
+  if(!document.documentElement.innerHTML.includes('mínimo 8 caracteres, com letras e números'))throw new Error('signup text');
+  notes.push('signup');
+  window.l43Sess=()=>({uid:'p'});
+  L241.q={enabled:true,jobs:0,ach:{cr1:500,lv5:1000,lv10:2500}};
+  l241Relabel();
+  const crime=ACH.find(a=>a[0]==='Primeiro crime');
+  const dirty=ACH.find(a=>a[0]==='Dono de bar');
+  if(!crime||crime[2]!==500)throw new Error('crime label '+ (crime&&crime[2]));
+  if(dirty&&dirty[2])throw new Error('unpaid achievement still shows money');
+  const html=VW.met();
+  if(/Dono de bar[\s\S]{0,80}Recompensa R\$/.test(html))throw new Error('bar reward still labeled');
+  notes.push('achievement labels');
+  const wk=TUT.find(t=>t[0]==='wk');
+  L241.q.jobs=5;
+  if(!wk[3]())throw new Error('tutorial work still blocked');
+  notes.push('tutorial work');
+  if(typeof def==='function'&&def().money!==5000)throw new Error('start money '+def().money);
+  notes.push('start 5000');
+  return notes;
+ });
+ console.log('PASS browser', JSON.stringify(notes));
+ await browser.close(); server.close();
+})().catch(e=>{console.error(e);server.close();process.exit(1)});

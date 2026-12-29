@@ -1,0 +1,79 @@
+-- Lote 241: RPCs com o lote ligado. Sempre ROLLBACK. Sequências voltam ao valor anterior.
+begin;
+
+do $$
+declare
+ v_user uuid:='00000000-0000-4000-8000-000000000241';
+ v_data jsonb;
+ v_rev timestamptz;
+ v_out jsonb;
+ v_seq_adm bigint;
+ v_seq_rej bigint;
+ v_adm_called boolean;
+ v_rej_called boolean;
+ v_money numeric;
+begin
+ select last_value, is_called into v_seq_adm, v_adm_called from public.adm_cmd_id_seq;
+ select last_value, is_called into v_seq_rej, v_rej_called from crims_economy.l231_rejections_id_seq;
+ if not crims_economy.l241_on() then raise exception 'L241 precisa estar ligado'; end if;
+ if crims_economy.l241_job_wage('pes',1200,0,true) <> 375 then raise exception 'pesca deveria pagar 375 por parte'; end if;
+ if crims_economy.l241_job_wage('jar',1000,0,true) <> 1250 then raise exception 'jardim deveria pagar 1250 por parte'; end if;
+ if crims_economy.l233_rank(400) <> 2 then raise exception 'promocao passou de 2x'; end if;
+
+ insert into auth.users(id,aud,role,created_at,updated_at) values (v_user,'authenticated','authenticated',now(),now()) on conflict do nothing;
+ v_data:='{"money":8000000,"bank":0,"loan":0,"day":2,"lv":8,"xp":0,"pres":0,"ch":0,"st":{"cr":1,"wk":0,"bj":0},"clubTeam":{"players":[{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70}]},"cdb":[],"fii":{"principal":0},"l82":{"cc":0,"ccu":"0"},"last":1,"l215s":1,"l214ver":241}'::jsonb;
+ insert into public.saves(user_id,slot,data,day,lv,money,client_ver) values (v_user,1,v_data::text,2,8,8000000,'v241')
+  on conflict (user_id,slot) do update set data=excluded.data, money=excluded.money;
+ perform set_config('request.jwt.claim.sub', v_user::text, true);
+ perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
+
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=crims_economy.l233_apply(1::smallint, gen_random_uuid(), v_rev, 'l233_job_start', null::numeric, 'jar');
+ if (v_out->'outcome'->>'wage')::numeric <> 1250 then raise exception 'salario do jardim %', v_out->'outcome'->>'wage'; end if;
+ update crims_economy.l233_shift set ready_at=clock_timestamp()-interval '1 second' where user_id=v_user and claimed_at is null;
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ perform crims_economy.l233_apply(1::smallint, gen_random_uuid(), v_rev, 'l233_job_claim', null::numeric, 'jar');
+ if (select money from public.saves where user_id=v_user and slot=1) <> 8001250 then raise exception 'jardim nao creditou 1250'; end if;
+
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=public.l238_transact(1::smallint, gen_random_uuid(), v_rev, 'l238_guitar', null, 'ok');
+ if (v_out->'outcome'->>'money')::numeric <> 500 then raise exception 'violao %', v_out->'outcome'; end if;
+
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=public.l238_transact(1::smallint, gen_random_uuid(), v_rev, 'l238_crime', null, '0');
+ if coalesce((v_out->'outcome'->>'ok')::boolean,false) and ((v_out->'outcome'->>'money')::numeric < 540 or (v_out->'outcome'->>'money')::numeric > 700) then
+  raise exception 'crime fora da faixa %', v_out->'outcome';
+ end if;
+
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=public.l238_transact(1::smallint, gen_random_uuid(), v_rev, 'l238_ach', null, 'lv5');
+ if (v_out->'outcome'->>'money')::numeric <> 1000 then raise exception 'meta nivel 5'; end if;
+
+ -- prestigio abaixo de 3 milhoes e recusado e o saldo permanece
+ update public.saves set money=100000, data=jsonb_set(data::jsonb,'{money}','100000'::jsonb)::text where user_id=v_user and slot=1;
+ select money into v_money from public.saves where user_id=v_user and slot=1;
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ begin
+  v_out:=public.l241_transact(1::smallint, gen_random_uuid(), v_rev, 'l241_prestige', null, 'pres');
+  raise exception 'prestigio baixo deveria falhar';
+ exception when others then
+  if SQLERRM='prestigio baixo deveria falhar' then raise; end if;
+ end;
+ if (select money from public.saves where user_id=v_user and slot=1) <> v_money then raise exception 'prestigio recusado alterou saldo'; end if;
+
+ -- liga abandonada que ja pagou premio e fechada sem mexer no dinheiro
+ insert into crims_economy.l240_entry(user_id,epoch,slot,kind,paid,returned,open,opened_at,touched_at,id)
+  values(v_user, crims_economy.l232_reset_at(v_user), 1, 'league', 20000, 1200, true, clock_timestamp()-interval '7 hours', clock_timestamp()-interval '7 hours', gen_random_uuid())
+  on conflict (user_id,epoch,slot,kind) do update set paid=20000, returned=1200, open=true, opened_at=clock_timestamp()-interval '7 hours', touched_at=clock_timestamp()-interval '7 hours';
+ select money into v_money from public.saves where user_id=v_user and slot=1;
+ v_out:=public.l241_status(1::smallint);
+ if (select open from crims_economy.l240_entry where user_id=v_user and slot=1 and kind='league') then raise exception 'liga abandonada continua aberta'; end if;
+ if (select money from public.saves where user_id=v_user and slot=1) <> v_money then raise exception 'fechar liga alterou saldo'; end if;
+
+ v_out:=public.l241_status(1::smallint);
+ raise notice 'L241_RPC_OK';
+
+ perform setval('public.adm_cmd_id_seq', v_seq_adm, v_adm_called);
+ perform setval('crims_economy.l231_rejections_id_seq', v_seq_rej, v_rej_called);
+end $$;
+rollback;
