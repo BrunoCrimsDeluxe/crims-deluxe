@@ -38228,7 +38228,7 @@ if(typeof VW!=="undefined"&&typeof VW.imv==="function"){const old=VW.imv;VW.imv=
  if(!L239.q)l239Refresh(true).then(()=>{try{R(1)}catch(e){}});
  const used=(L239.q&&L239.q.rent_day)||0,cap=l239Cap();
  const rows=l239Catalog().map(c=>{const pb=l239Payback(c),owned=l239HasType(c.k);return `<div class="it"><div><b>${esc(c.t)} · ${c.area} m²</b><br><small>Nível ${c.need_lv} · ${M(c.price)} · aluguel ${M(c.rent_hour)}/hora real · ${pb.text} · revenda ${M(Math.round(c.price*0.7))}</small></div>${owned?`<span class="rpg-hint">Já possui este tipo</span>`:B("Comprar · "+M(c.price),"imvBuy",c.k,"y",(S.lv||1)<c.need_lv||S.money<c.price)}</div>`}).join("");
- const mine=l239Owned().map(p=>`<div class="it"><div><b>${esc(p.id)}</b><br><small>Pago ${M(p.paid)} · conservação ${p.cond}% · ${p.occupied?"alugado":"vago"} · ${M(p.rent_hour)}/hora · venda ${M(p.sale)}</small></div>${B("Receber aluguel","l239Claim","","g")}${B(p.cond>=98?"Conservado":"Reformar","imvFix",p.id,"s2",p.cond>=98)}${B("Vender","imvSell",p.id,"")}</div>`).join("");
+ const mine=l239Owned().map(p=>{const c=l239Catalog().find(x=>x.k===p.k)||{};const nome=(c.t||"Imóvel")+" · "+(c.area||p.area||"")+" m²";const taxa=Math.round((Number(p.rent_hour)||0)*(Number(p.cond)||0))/100;return `<div class="it"><div><b>${esc(nome)}</b><br><small>Pago ${M(p.paid)} · conservação ${p.cond}% · aluguel ${M(taxa)}/hora pela conservação · venda ${M(p.sale)}</small></div>${B("Receber aluguel","l239Claim","","g")}${B(p.cond>=98?"Conservado":"Reformar","imvFix",p.id,"s2",p.cond>=98)}${B("Vender","imvSell",p.id,"")}</div>`}).join("");
  const legacy=(S.imv&&Array.isArray(S.imv.owned)?S.imv.owned:[]).filter(p=>p&&!String(p.id||"").includes("-")).length;
  return `<div class="card"><h2>🏘️ Aluguéis</h2><p>Compra, aluguel e venda passam pelo servidor. O condomínio do imóvel vago sai só do aluguel e não deixa a carteira negativa. A Imobiliária automática fica oculta online.</p><p class="rpg-hint">Teto de aluguel hoje: ${M(used)} de ${M(cap)} já usados.${legacy?" Imóveis antigos deste aparelho continuam guardados e não foram apagados.":""}</p>${B("Atualizar catálogo","imvRefresh","","s2")}<h3>À venda</h3>${rows||"<p>Carregando o catálogo do servidor…</p>"}<h3>Seus imóveis</h3>${mine||"<p>Nenhum imóvel no servidor.</p>"}</div>`;
 }}
@@ -38238,7 +38238,6 @@ A.l239Claim=async function(){
  if(out)toast("Aluguel creditado pelo servidor: "+M(out.rent||0));
 };
 try{L81_LOG.unshift(["Lote 239","29/12/2026","Aluguéis pelo servidor e penalidades sem travar","ALUGUÉIS\n- Compra, aluguel, reforma e venda de imóvel passam pelo servidor.\n- Revenda paga 70% do valor pago. O retorno leva cerca de 4 horas reais.\n- Penalidades continuam prendendo, internando e baixando a vida mesmo quando a multa em dinheiro não é cobrada."])}catch(e){}
-
 /* ===== Lote 240 · o que estava pausado volta pelo servidor ===== */
 var L240={q:null,stamp:0,tries:0};
 function l240Online(){try{return typeof l238Online==="function"?l238Online():false}catch(e){return false}}
@@ -38257,7 +38256,14 @@ async function l240Refresh(force=false){
   return L240.q;
  }
 }
-async function l240Transact(action,amount,item){
+let l240Chain=Promise.resolve();
+function l240Transact(action,amount,item){
+ const run=()=>l240TransactNow(action,amount,item);
+ const next=l240Chain.then(run,run);
+ l240Chain=next.catch(()=>{});
+ return next;
+}
+async function l240TransactNow(action,amount,item){
  if(!l240Online()){toast("Entre na conta para usar o servidor.");return null}
  if(typeof L43!=="undefined"&&L43.busy){toast("Aguarde o salvamento em andamento.");return null}
  if(typeof L238!=="undefined"&&L238.busy){toast("Aguarde a operação em andamento.");return null}
@@ -38292,17 +38298,35 @@ l240Wrap("l48Lend",async function(u){
  if(v==null)return;
  const x=Math.round(Number(String(v).replace(/[^\d]/g,"")));
  if(!(x>=10000&&x<=mx))return toast("Valor entre R$ 10 mil e "+M(mx)+".");
- const out=await l240Transact("l240_loan_lend",x,u);
- if(out){toast("Empréstimo enviado pelo servidor: "+M(out.principal)+". Devolução: "+M(out.due)+" (juros 2%).");try{await l48Post({para:u,tipo:"emprestimo",valor:x})}catch(e){}}
+ const out=await l240Transact("l240_loan_offer",x,u+"|lend");
+ if(out)toast("Oferta enviada. O vizinho precisa aceitar. Devolução prevista: "+M(out.due)+" (juros 2%, prazo 7 dias).");
 });
-l240Wrap("l48Pay",async function(id){
- const loan=(L240.q&&L240.q.loans||[]).find(x=>String(x.id)===String(id))||(L48.acoes||[]).find(x=>x.id===+id);
- const loanId=loan&&(loan.id||id);
- if(!loanId)return toast("Empréstimo não encontrado no servidor.");
- const due=loan.due||loan.valor;
- if(!await uiConfirm("Devolver "+M(due)+" pelo servidor? O valor inclui juros de 2% quando o empréstimo foi aberto no Lote 240."))return;
- const out=await l240Transact("l240_loan_pay",null,String(loanId));
+A.l240AskLoan=async function(u){
+ if(!l240On())return;
+ const v=await uiShow({title:"Pedir empréstimo",msg:"O vizinho precisa aceitar. Juros 2%, prazo 7 dias.",input:true,def:"10000",ok:"Pedir"});
+ if(v==null)return;
+ const x=Math.round(Number(String(v).replace(/[^\d]/g,"")));
+ const out=await l240Transact("l240_loan_offer",x,u+"|borrow");
+ if(out)toast("Pedido enviado. Aguarde o aceite.");
+};
+A.l240Accept=async function(id){
+ if(!l240On())return;
+ const out=await l240Transact("l240_loan_accept",null,id);
+ if(out)toast("Empréstimo aceito. O valor entra na sua próxima sincronização, no slot ativo.");
+};
+A.l240PayLoan=async function(id){
+ const loan=(L240.q&&L240.q.loans||[]).find(x=>String(x.id)===String(id));
+ if(!loan)return toast("Empréstimo não encontrado no servidor.");
+ const due=Math.max(0,(loan.due||0)-(loan.collected||0));
+ if(!await uiConfirm("Devolver "+M(due)+" pelo servidor? Juros de 2%. Prazo de 7 dias."))return;
+ const out=await l240Transact("l240_loan_pay",null,String(loan.id));
  if(out)toast("Empréstimo devolvido pelo servidor: "+M(out.paid)+".");
+};
+l240Wrap("l48Pay",async function(){
+ await l240Refresh(true);
+ const loan=(L240.q&&L240.q.loans||[]).find(x=>x.borrower&&typeof l43Sess==="function"&&x.borrower===l43Sess().uid);
+ if(!loan)return toast("Nenhum empréstimo do servidor para devolver.");
+ return A.l240PayLoan(loan.id);
 });
 l240Wrap("l48Assoc",async function(){
  const mx=Math.min(500000,Math.floor(S.money*.2));
@@ -38310,7 +38334,8 @@ l240Wrap("l48Assoc",async function(){
  const v=await uiShow({title:"Doar",msg:"A doação sai da sua conta pelo servidor e entra no fundo da associação.",input:true,def:"100000",ok:"Doar"});
  if(v==null)return;
  const x=Math.round(Number(String(v).replace(/[^\d]/g,"")));
- const out=await l240Transact("l240_assoc",x,null);
+ const city=(typeof L48!=="undefined"&&L48.casa&&L48.casa.cidade)||"geral";
+ const out=await l240Transact("l240_assoc",x,city);
  if(out)toast("Doação confirmada pelo servidor: "+M(out.donated)+".");
 });
 if(typeof l48Apply==="function"){const old=l48Apply;l48Apply=async function(s){
@@ -38330,8 +38355,12 @@ l240Wrap("l39BkNew",async function(){
 });
 l240Wrap("l39BkAg",async function(){
  const B=l39Bk();if(!B)return;
+ const next=(B.ag||1)+1;
+ const cost=[0,0,20000000,60000000,150000000,400000000][next]||0;
+ const cap=20000+(next-1)*5000;
+ if(!await uiConfirm("Abrir a agência "+next+" por "+M(cost)+"? O teto de rendimento do banco passa a "+M(cap)+" por dia."))return;
  const out=await l240Transact("l240_bank_ag",null,"ag");
- if(out){B.ag=out.agencies;toast("Agência aberta pelo servidor. Custo "+M(out.cost)+".")}
+ if(out){B.ag=out.agencies;toast("Agência aberta pelo servidor. Custo "+M(out.cost)+". Teto de rendimento "+M(out.yield_cap)+"/dia.")}
 });
 l240Wrap("l39BkPut",async function(v){
  const out=await l240Transact("l240_bank_put",+v||10000000,null);
@@ -38353,11 +38382,20 @@ if(typeof l39BkDay==="function"){const old=l39BkDay;l39BkDay=function(){
 l240Wrap("l40ExGo",async function(){
  const O=l40Oab();if(O.cart)return toast("Você já tem a carteira da OAB.");
  if(!await uiConfirm("Pagar a taxa do exame, "+M(5000)+", pelo servidor?"))return;
+ if(!l40HasDip())return toast("Primeiro forme-se em Advogado na Faculdade.");
+ if(O.ex&&O.ex.d===S.day&&O.ex.f)return toast("Você já fez o exame hoje. Tente amanhã.");
  const fee=await l240Transact("l240_exam",null,"exam");
  if(!fee)return;
- O.ex=O.ex||{};O.ex.d=S.day;
- toast("Taxa do exame paga pelo servidor. Responda o exame.");
+ const qs=maShuffle(L40_Q1.map((_,i)=>i)).slice(0,10);
+ O.ex={d:S.day,f:1,q:qs.map(i=>{const x=L40_Q1[i];return {i,op:maShuffle(x.slice(1))}}),a:[],ok:0,k:0};
+ toast("Taxa paga. O exame começou.");
+ try{R(1)}catch(e){}
 });
+if(typeof A.l40ExAns==="function"){const old=A.l40ExAns;A.l40ExAns=function(j){
+ const r=old.apply(this,arguments);
+ if(l240On()){const O=l40Oab();if(O.ex&&O.ex.res==="ok"&&!O.l240pass){O.l240pass=1;l240Transact("l240_exam_pass",null,"pass").then(out=>{if(out){O.cart=O.cart||"OAB";toast("Carteira da OAB confirmada pelo servidor.")}})}}
+ return r;
+}}
 l240Wrap("l40EscNew",async function(){
  const O=l40Oab();if(!O.cart)return toast("Precisa da carteira da OAB.");
  const n=(await uiPrompt("Nome do escritório:","Advocacia Crims")||"").trim().slice(0,30)||"Advocacia Crims";
@@ -38365,54 +38403,92 @@ l240Wrap("l40EscNew",async function(){
  const out=await l240Transact("l240_office_new",null,n);
  if(out){O.esc={n,lv:1,rep:30,adv:[],cs:[],d:S.day};toast("Escritório aberto pelo servidor.")}
 });
-l240Wrap("l40EscUp",async function(){
- const out=await l240Transact("l240_office_up",null,"up");
- if(out){const E=l40Esc();if(E)E.lv=out.lv;toast("Escritório nível "+out.lv+" pelo servidor.")}
+l240Wrap("l40EscUp",function(){
+ return toast("Subir o escritório continua oculto: o custo antigo não se paga em 30 dias. Nada foi cobrado.");
 });
 if(typeof l40EscDay==="function"){const old=l40EscDay;l40EscDay=function(){
  if(!l240On())return old.apply(this,arguments);
  const E=l40Esc();if(!E)return;
  const sal=(E.adv||[]).reduce((a,x)=>a+(Number(x.sal)||0),0);
- l240Transact("l240_office_day",sal,"day").then(out=>{if(out)log("Escritório: renda "+M(out.income)+", salários "+M(out.salary)+" pagos primeiro com a renda.")});
+ l240Transact("l240_office_day",sal,"day").then(out=>{if(!out)return;if(out.idle)log("Escritório: a renda "+M(out.income)+" não cobre os salários. A equipe ficou parada e nada saiu da carteira.");else log("Escritório: renda "+M(out.income)+", salários "+M(out.salary)+" pagos com a renda.")});
 }}
 if(typeof l40Resolve==="function"){const old=l40Resolve;l40Resolve=function(c,won){
  if(!l240On())return old.apply(this,arguments);
  const m0=S.money;const r=old.apply(this,arguments);if(S.money>m0)S.money=m0;return r;
 }}
 
-function l240Enter(action,item,then){
- return l240Transact(action,null,item).then(out=>{if(out&&then)then(out);return out});
+function l240SkipFee(fn){
+ L240.skipFee=1;
+ if(typeof l238DebitAllowed==="function"&&!l240SkipFee.hook){
+  const old=l238DebitAllowed;l240SkipFee.hook=1;
+  l238DebitAllowed=function(){if(L240.skipFee)return true;return old.apply(this,arguments)};
+ }
+ try{return fn()}finally{L240.skipFee=0}
 }
 if(typeof startClubLeague==="function"){const old=startClubLeague;startClubLeague=function(){
  if(!l240On())return old.apply(this,arguments);
- l240Enter("l240_league_enter","league",()=>{const m0=S.money;old.apply(this,arguments);if(S.money<m0)S.money=m0});
+ return l240Transact("l240_league_enter",null,"league").then(out=>{if(!out)return;l240SkipFee(()=>old.apply(this,arguments));toast("Inscrição paga pelo servidor. A temporada começou.")});
 }}
 if(typeof A.clubCup==="function"){const old=A.clubCup;A.clubCup=function(key){
  if(!l240On())return old.apply(this,arguments);
- l240Enter("l240_cup_enter",key,()=>{const m0=S.money;old.call(A,key);if(S.money<m0)S.money=m0});
+ return l240Transact("l240_cup_enter",null,key).then(out=>{if(!out)return;l240SkipFee(()=>old.call(A,key));toast("Inscrição paga pelo servidor. A copa começou.")});
 }}
-if(typeof startRaceChamp==="function"){const old=startRaceChamp;startRaceChamp=function(){
+l240Wrap.raceOld=typeof A.startRaceChamp==="function"?A.startRaceChamp:null;
+l240Wrap("startRaceChamp",function(){
+ return l240Transact("l240_race_enter",null,"race").then(out=>{if(!out)return;const old=l240Wrap.raceOld;l240SkipFee(()=>old.call(A));if(S.raceChamp)S.raceChamp.prize=75000;toast("Inscrição paga pelo servidor. Prêmio máximo: a taxa de R$ 75.000.")});
+});
+if(typeof A.clubCupPlay==="function"){const old=A.clubCupPlay;A.clubCupPlay=function(){
  if(!l240On())return old.apply(this,arguments);
- l240Enter("l240_race_enter","race",()=>{const m0=S.money;old.apply(this,arguments);if(S.money<m0)S.money=m0;if(S.raceChamp)S.raceChamp.prize=75000});
+ const p=S.football&&S.football.pendingCup;
+ const lg=p&&Number.isInteger(p.leagueRound);
+ const comp=p&&p.comp;
+ const m0=S.money;
+ const r=old.apply(this,arguments);
+ if(S.money>m0)S.money=m0;
+ const last=S.football&&S.football.lastMatch;
+ const win=last&&last.x>last.y;
+ const draw=last&&last.x===last.y;
+ if(lg){
+  l240Transact("l240_league_prize",null,win?"win":draw?"draw":"loss");
+  if(S.football.clubLeague&&S.football.clubLeague.finished)l240Transact("l240_league_close",null,"league");
+ }else if(comp){
+  l240Transact("l240_cup_prize",null,comp+"|"+(win?"win":"loss"));
+ }
+ return r;
+}}
+if(typeof A.rcgo==="function"){const old=A.rcgo;A.rcgo=function(){
+ if(!l240On())return old.apply(this,arguments);
+ const m0=S.money;const r=old.apply(this,arguments);if(S.money>m0)S.money=m0;
+ if(S.raceChamp&&S.raceChamp.finished)l240Transact("l240_race_prize",null,S.raceChamp.playerWon?"win":"loss");
+ return r;
 }}
 
+function l240SaleOf(kind,key){
+ const rows=(L240.q&&L240.q.sell)||[];
+ if(kind==="mov"){const r=rows.find(x=>x.kind==="mov"&&x.k===key);return r?r.sale:0}
+ if(kind==="relic"){const it=((S.relics&&S.relics.owned)||[]).find(x=>String(x.id)===String(key));const r=rows.find(x=>x.kind==="relic"&&x.k===((it&&it.rarity)||"comum"));return r?r.sale:0}
+ if(kind==="club"){const r=rows.find(x=>x.kind==="club");return r?r.sale:0}
+ const r=rows.find(x=>x.kind==="contract"&&x.k===key);return r?r.sale:0;
+}
 async function l240Sell(kind,key,remove){
+ const sale=l240SaleOf(kind,key);
+ if(!await uiConfirm("Vender pelo servidor por "+M(sale)+"? É 50% do preço de catálogo e entra no teto diário."))return;
  const out=await l240Transact("l240_sell",null,kind+"|"+key);
  if(!out)return;
  remove();
- toast("Venda confirmada pelo servidor: "+M(out.sale)+" (50% do valor registrado ou do valor conservador).");
+ toast("Venda confirmada pelo servidor: "+M(out.sale)+".");
 }
 l240Wrap("movSell",async function(k){
- if(!await uiConfirm("Vender este móvel pelo servidor? A revenda paga 50% e nunca dá lucro imediato."))return;
+ await l240Refresh(true);
  await l240Sell("mov",String(k),()=>{try{delete L12().mov[k]}catch(e){}});
 });
 l240Wrap("relicSell",async function(id){
- if(!await uiConfirm("Vender esta relíquia pelo servidor? A revenda paga 50%."))return;
+ await l240Refresh(true);
  await l240Sell("relic",String(id),()=>{if(S.relics)S.relics.owned=(S.relics.owned||[]).filter(x=>x.id!==id)});
 });
 l240Wrap("clubSell",async function(i){
  const t=S.clubTeam,p=t&&t.players[+i];if(!p)return;
- if(!await uiConfirm("Vender "+p.n+" pelo servidor? A revenda paga 50%."))return;
+ await l240Refresh(true);
  await l240Sell("club",String(p.id||p.n),()=>{t.players.splice(+i,1)});
 });
 l240Wrap("rpgRelSellAll",async function(r){
@@ -38424,7 +38500,7 @@ l240Wrap("rpgRelSellAll",async function(r){
 });
 if(typeof l156CSell==="function"){const old=l156CSell;l156CSell=async function(k){
  if(!l240On())return old.apply(this,arguments);
- if(!await uiConfirm("Vender este contrato pelo servidor? A revenda paga 50%."))return;
+ await l240Refresh(true);
  await l240Sell("contract",String(k),()=>{const o=l156T();if(o)o[k]=null});
 }}
 
@@ -38449,7 +38525,7 @@ if(typeof newDay==="function"){const old=newDay;newDay=function(){
  if(l240On()){
   const mg=S.raceMgmt||{};
   const wage=(mg.drivers||[]).reduce((a,d)=>a+(Number(d.wage)||0),0)+(Number(mg.mechanics)||0)*12000+(Number(mg.facility)||0)*5000;
-  if(wage>0)l240Transact("l240_race_wage",Math.min(wage,30000),"wage");
+  if(wage>0)l240Transact("l240_race_wage",Math.min(wage,30000),"wage").then(out=>{if(out)log("Folha do automobilismo no dia real: −"+M(out.wage)+". Teto R$ 30.000 por dia UTC.")});
   if(S.org)l240Transact("l240_org_day",null,"org");
  }
  return r;
@@ -38477,20 +38553,12 @@ if(typeof l238ApplyRestart==="function"){const old=l238ApplyRestart;l238ApplyRes
  try{if(typeof L239!=="undefined"){L239.q=null;L239.stamp=0}if(typeof l239Refresh==="function")l239Refresh(true).then(()=>{try{R(1)}catch(e){}})}catch(e){}
  return r;
 }}
-if(typeof VW!=="undefined"&&typeof VW.imv==="function"){const old=VW.imv;VW.imv=function(){
- let h=old.apply(this,arguments);
- if(!l239Online||!l239Online())return h;
- const cat=typeof l239Catalog==="function"?l239Catalog():[];
- const owned=typeof l239Owned==="function"?l239Owned():[];
- owned.forEach(p=>{
-  const c=cat.find(x=>x.k===p.k);
-  const name=c?((c.t||"imóvel")+" · "+(c.area||"")+" m²"):"Imóvel";
-  h=h.split(String(p.id)).join(name);
- });
- if(/conservação/.test(h)&&!/proporcional/.test(h))h=h.replace("A Imobiliária automática fica oculta online.","Aluguel proporcional à conservação, inclusive abaixo de 70%. Auto reforma passa pelo servidor.");
- return h;
+if(typeof l238ApplyRestart==="function"){const old=l238ApplyRestart;l238ApplyRestart=function(){
+ const r=old.apply(this,arguments);
+ try{L240.q=null;L240.stamp=0;l240Refresh(true)}catch(e){}
+ return r;
 }}
-
+setInterval(()=>{try{if(typeof l43Sess==="function"&&l43Sess()&&(!L240.q||Date.now()-L240.stamp>15000))l240Refresh(true).then(()=>{if(l240On()&&L240.q&&L240.q.inbox>0)l240Transact("l240_inbox",null,"inbox")})}catch(e){}},8000);
 try{l240Refresh(true)}catch(e){}
 try{L81_LOG.unshift(["Lote 240","29/12/2026","O que estava pausado volta pelo servidor","SERVIDOR\n- Empréstimo entre vizinhos, banco próprio, escritório, ligas, revendas e algumas rendas passam pelo servidor.\n- Cassino local, pacotes de cartas, compra inteligente e auto anunciar continuam ocultos.\n- Aluguel abaixo de 70% de conservação paga proporcionalmente."])}catch(e){}
 </script>

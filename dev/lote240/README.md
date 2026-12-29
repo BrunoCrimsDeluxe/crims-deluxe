@@ -5,8 +5,11 @@
 1. `01_prepare240.sql`
 2. `02_apply240.sql`
 3. `03_activate240.sql`
-4. Publicar o cliente v240
-5. `04_version_gate240.sql`
+4. `05_fix240.sql`
+5. Publicar o cliente v240
+6. `04_version_gate240.sql`
+
+Empréstimo: pedido ou oferta, aceite da outra conta, crédito na caixa de entrada, resgate no slot ativo. Vence em 7 dias. Depois disso, até 50% de cada renda do servidor é retida. Após 30 dias do vencimento o saldo é baixado. Reinício do slot fecha os empréstimos daquele slot.
 
 `l240_config.enabled=false` desliga o lote e o cliente volta ao comportamento v239.
 

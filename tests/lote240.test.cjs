@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8');
 const js=fs.readFileSync(root+'/dev/lote240/lote240.js','utf8');
-const files=['01_prepare240.sql','02_apply240.sql','03_activate240.sql','04_version_gate240.sql'];
+const files=['01_prepare240.sql','02_apply240.sql','03_activate240.sql','05_fix240.sql','04_version_gate240.sql'];
 const sql=files.map(f=>fs.readFileSync(root+'/dev/lote240/'+f,'utf8')).join('\n');
 let count=0;
 for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
@@ -13,7 +13,7 @@ assert.ok(h.includes('<title>Crims Deluxe 3 · v240</title>'));
 assert.ok(h.includes('L43_VER="v240"'));assert.ok(h.includes('l214ver=240'));assert.ok(h.includes('S.l214ver=240'));
 assert.ok(h.includes(js.trim()));
 assert.ok(h.includes('rel="icon"'));
-assert.ok(js.includes('l240_loan_lend'));assert.ok(js.includes('proporcional'));
+assert.ok(js.includes('l240_loan_offer'));assert.ok(js.includes('proporcional')||js.includes('conservação'));
 assert.ok(sql.includes("search_path=''"));
 assert.ok(sql.includes('substring(v from 2)::int>=240'));
 function sqlStatements(src){
