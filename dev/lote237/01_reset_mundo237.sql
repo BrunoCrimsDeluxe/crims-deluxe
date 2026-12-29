@@ -4,7 +4,8 @@
 -- Não altera auth.users. Não desliga L231/L232/L233/L236.
 
 -- ---------------------------------------------------------------------------
--- Classificação (public + crims_economy). Views não entram.
+-- Classificação (public + crims_economy + PvP cd3_bb195/cd3_bb204/cd3_pool208). Views não entram.
+-- DELETE/UPDATE de tabela inteira usam WHERE TRUE: o safeupdate do authenticator recusa comando sem WHERE.
 -- RESET  = progresso de jogador ou estado do mundo
 -- KEEP   = contas, apelidos, papéis, catálogo/config, protocolo de reset
 -- OPTION = chat, cartas autorais, gangues, auditoria
@@ -113,7 +114,13 @@ language sql immutable set search_path='' as $$
   ('crims_economy','l236_rejections','OPTION','recusas L236','manter'),
   ('crims_economy','ledger224_batches','RESET','apagar lotes do livro-caixa','sempre'),
   ('crims_economy','ledger224_entries','RESET','apagar lançamentos do livro-caixa','sempre'),
-  ('crims_economy','save_financial_history','RESET','apagar histórico financeiro','sempre')
+  ('crims_economy','save_financial_history','RESET','apagar histórico financeiro','sempre'),
+  ('cd3_bb195','matches','RESET','apagar partidas de basquete PvP','sempre'),
+  ('cd3_bb195','queue','RESET','apagar fila de basquete PvP','sempre'),
+  ('cd3_bb204','matches','RESET','apagar partidas de basquete arcade','sempre'),
+  ('cd3_bb204','queue','RESET','apagar fila de basquete arcade','sempre'),
+  ('cd3_pool208','matches','RESET','apagar partidas de sinuca online','sempre'),
+  ('cd3_pool208','queue','RESET','apagar fila de sinuca online','sempre')
 $$;
 
 revoke all on function crims_economy.l237_class() from public, anon, authenticated;
@@ -133,6 +140,7 @@ create or replace function crims_economy.l237_seq(p_schema text, p_table text, p
 returns void language plpgsql set search_path='' as $$
 declare seq text; mx bigint;
 begin
+  if to_regclass(format('%I.%I', p_schema, p_table)) is null then return; end if;
   seq := pg_get_serial_sequence(format('%I.%I', p_schema, p_table), p_col);
   if seq is null then return; end if;
   execute format('select coalesce(max(%I),0) from %I.%I', p_col, p_schema, p_table) into mx;
@@ -178,7 +186,6 @@ begin
   delete from crims_economy.l236_permits where user_id = p_alvo;
   delete from crims_economy.l236_receipts where user_id = p_alvo;
   delete from public.bolsa_pos where user_id = p_alvo;
-  delete from crims_economy.l232_stock where user_id = p_alvo;
   for sl in select s.slot from public.saves s where s.user_id = p_alvo loop
     insert into crims_economy.l236_progress(user_id,slot,pres,lv,xp,grandfather_pres,grandfather_lv,seen_at)
     values (p_alvo, sl, 0, 1, 0, 0, 1, clock_timestamp())
@@ -218,7 +225,9 @@ begin
   select count(*) into contas from auth.users;
   select count(*) into saves from public.saves;
   for rec in select * from crims_economy.l237_class() order by schema_name, table_name loop
-    execute format('select count(*) from %I.%I', rec.schema_name, rec.table_name) into n;
+    if to_regclass(format('%I.%I', rec.schema_name, rec.table_name)) is null then n := 0;
+    else execute format('select count(*) from %I.%I', rec.schema_name, rec.table_name) into n;
+    end if;
     itens := itens || jsonb_build_array(jsonb_build_object(
       'schema', rec.schema_name,
       'tabela', rec.table_name,
@@ -274,105 +283,113 @@ begin
   update public.gov set tax = 1, juros = 1, seg = 1, sal = 1, ind = 1, mil = 1, ext = 1, laws = '{}', proj = '{}', tesouro = 20000000,
     por = null, admin_on = false, admin_uid = null, admin_nick = null, el_auto = false, mundo_at = now(), updated_at = now(), arrec_at = now()
     where id = 1;
-  delete from public.el_voto;
-  delete from public.el_cand;
-  delete from public.el_res;
-  update public.el_mand set user_id = null, nick = 'Vago', decreto = null, votos = 0;
-  delete from public.dit_online;
-  delete from public.pol_voto;
-  delete from public.pol_lei;
-  delete from public.gov_gasto;
-  delete from public.lei_dep_voto;
-  delete from public.lei_dep;
-  delete from public.gw_pts;
-  delete from public.gw_war;
-  delete from public.gg_ataque;
-  delete from public.liga_premio;
-  delete from public.liga_jogo;
-  delete from public.liga_time;
-  delete from public.liga_div;
-  delete from public.liga_temp;
-  delete from public.fut_liga;
-  delete from public.cg_match;
-  delete from public.cg_insc;
-  delete from public.cg_tor;
-  delete from public.cg_anuncio;
-  delete from public.fb_match;
-  delete from public.fb_insc;
-  delete from public.fb_tor;
-  delete from public.cs_insc;
-  delete from public.cs_copa;
-  delete from public.cv_match;
-  delete from public.cv_insc;
-  delete from public.cv_tor;
-  delete from public.cq_lugar;
-  delete from public.cq_mesa;
-  delete from public.hc_luta;
-  delete from public.hc_fila;
-  delete from public.hc_heroi;
-  delete from public.viz_acao;
-  delete from public.viz_casa;
-  update public.viz_assoc set fundo = 0, nivel = 0, updated_at = now();
-  delete from public.bolsa_trade;
-  delete from public.bolsa_pos;
-  delete from public.bolsa_tick;
+  delete from public.el_voto where true;
+  delete from public.el_cand where true;
+  delete from public.el_res where true;
+  update public.el_mand set user_id = null, nick = 'Vago', decreto = null, votos = 0 where true;
+  delete from public.dit_online where true;
+  delete from public.pol_voto where true;
+  delete from public.pol_lei where true;
+  delete from public.gov_gasto where true;
+  delete from public.lei_dep_voto where true;
+  delete from public.lei_dep where true;
+  delete from public.gw_pts where true;
+  delete from public.gw_war where true;
+  delete from public.gg_ataque where true;
+  delete from public.liga_premio where true;
+  delete from public.liga_jogo where true;
+  delete from public.liga_time where true;
+  delete from public.liga_div where true;
+  delete from public.liga_temp where true;
+  delete from public.fut_liga where true;
+  delete from public.cg_match where true;
+  delete from public.cg_insc where true;
+  delete from public.cg_tor where true;
+  delete from public.cg_anuncio where true;
+  delete from public.fb_match where true;
+  delete from public.fb_insc where true;
+  delete from public.fb_tor where true;
+  delete from public.cs_insc where true;
+  delete from public.cs_copa where true;
+  delete from public.cv_match where true;
+  delete from public.cv_insc where true;
+  delete from public.cv_tor where true;
+  delete from public.cq_lugar where true;
+  delete from public.cq_mesa where true;
+  delete from public.hc_luta where true;
+  delete from public.hc_fila where true;
+  delete from public.hc_heroi where true;
+  delete from public.viz_acao where true;
+  delete from public.viz_casa where true;
+  update public.viz_assoc set fundo = 0, nivel = 0, updated_at = now() where true;
+  delete from public.bolsa_trade where true;
+  delete from public.bolsa_pos where true;
+  delete from public.bolsa_tick where true;
   update public.bolsa_ativo set q = 100000, r = round(100000 * p0, 10), vol = 0, n = 0, tn = 0, updated_at = now() where p0 is not null;
-  delete from public.farm_lote;
-  delete from public.mapa_casa;
-  delete from public.mapa_on;
-  delete from public.jogador_on;
+  delete from public.farm_lote where true;
+  delete from public.mapa_casa where true;
+  delete from public.mapa_on where true;
+  delete from public.jogador_on where true;
 
   -- Economia verificada restante (recibos/épocas globais)
-  delete from crims_economy.ledger224_entries;
-  delete from crims_economy.ledger224_batches;
-  delete from crims_economy.save_financial_history;
-  delete from crims_economy.l227_registro;
-  delete from crims_economy.l227_sorteio;
-  delete from crims_economy.l227_limite;
-  delete from crims_economy.l227_conta;
-  delete from crims_economy.l231_visits;
-  delete from crims_economy.l232_lot_ticket;
-  delete from crims_economy.l232_lot_round;
-  delete from crims_economy.l232_permits;
-  delete from crims_economy.l232_receipts;
-  delete from crims_economy.l232_cdb;
-  delete from crims_economy.l232_fii;
-  delete from crims_economy.l232_stock;
-  delete from crims_economy.l232_league_claim;
-  delete from crims_economy.l233_batch;
-  delete from crims_economy.l233_stock;
-  delete from crims_economy.l233_asset;
-  delete from crims_economy.l233_shift;
-  delete from crims_economy.l233_job_xp;
-  delete from crims_economy.l233_dart;
-  delete from crims_economy.l233_quota;
-  delete from crims_economy.l236_permits;
-  delete from crims_economy.l236_receipts;
+  delete from crims_economy.ledger224_entries where true;
+  delete from crims_economy.ledger224_batches where true;
+  delete from crims_economy.save_financial_history where true;
+  delete from crims_economy.l227_registro where true;
+  delete from crims_economy.l227_sorteio where true;
+  delete from crims_economy.l227_limite where true;
+  delete from crims_economy.l227_conta where true;
+  delete from crims_economy.l231_visits where true;
+  delete from crims_economy.l232_lot_ticket where true;
+  delete from crims_economy.l232_lot_round where true;
+  delete from crims_economy.l232_permits where true;
+  delete from crims_economy.l232_receipts where true;
+  delete from crims_economy.l232_cdb where true;
+  delete from crims_economy.l232_fii where true;
+  delete from crims_economy.l232_stock where true;
+  delete from crims_economy.l232_league_claim where true;
+  delete from crims_economy.l233_batch where true;
+  delete from crims_economy.l233_stock where true;
+  delete from crims_economy.l233_asset where true;
+  delete from crims_economy.l233_shift where true;
+  delete from crims_economy.l233_job_xp where true;
+  delete from crims_economy.l233_dart where true;
+  delete from crims_economy.l233_quota where true;
+  delete from crims_economy.l236_permits where true;
+  delete from crims_economy.l236_receipts where true;
   update crims_economy.l232_config set league_since = clock_timestamp() where id = 1;
 
   if coalesce(apagar_chat, false) then
-    delete from public.chat_msg;
-    delete from public.rua_msg;
+    delete from public.chat_msg where true;
+    delete from public.rua_msg where true;
   end if;
   if coalesce(apagar_cartas, false) then
-    delete from public.cg_carta;
-    delete from public.cg_loja;
+    delete from public.cg_carta where true;
+    delete from public.cg_loja where true;
   else
-    update public.cg_loja set vendas = 0, faturado = 0;
+    update public.cg_loja set vendas = 0, faturado = 0 where true;
   end if;
   if coalesce(apagar_gangs, true) then
-    delete from public.mg_conv;
-    delete from public.mg_mem;
-    delete from public.mg_gang;
+    delete from public.mg_conv where true;
+    delete from public.mg_mem where true;
+    delete from public.mg_gang where true;
   end if;
   if coalesce(apagar_auditoria, false) then
-    delete from public.saves_audit_log;
-    delete from crims_economy.l231_rejections;
-    delete from crims_economy.l236_rejections;
+    delete from public.saves_audit_log where true;
+    delete from crims_economy.l231_rejections where true;
+    delete from crims_economy.l236_rejections where true;
   end if;
 
+  -- PvP em schemas próprios: some se o schema ainda não existir nesta cópia.
+  if to_regclass('cd3_bb195.matches') is not null then delete from cd3_bb195.matches where true; end if;
+  if to_regclass('cd3_bb195.queue') is not null then delete from cd3_bb195.queue where true; end if;
+  if to_regclass('cd3_bb204.matches') is not null then delete from cd3_bb204.matches where true; end if;
+  if to_regclass('cd3_bb204.queue') is not null then delete from cd3_bb204.queue where true; end if;
+  if to_regclass('cd3_pool208.matches') is not null then delete from cd3_pool208.matches where true; end if;
+  if to_regclass('cd3_pool208.queue') is not null then delete from cd3_pool208.queue where true; end if;
+
   -- Ranking limpo: gp/gang já saem do save zerado; reconstrói todo mundo.
-  update public.ranking set gp = 0, gang = null, gp_at = null, lv = 1, day = 1, nw = 5000, res = 0, pw = 0, pres = 0;
+  update public.ranking set gp = 0, gang = null, gp_at = null, lv = 1, day = 1, nw = 5000, res = 0, pw = 0, pres = 0 where true;
   for u in select user_id from public.profiles loop
     perform public.rk_refresh(u.user_id);
   end loop;
@@ -405,6 +422,12 @@ begin
   perform crims_economy.l237_seq('crims_economy','ledger224_batches','id');
   perform crims_economy.l237_seq('crims_economy','ledger224_entries','id');
   perform crims_economy.l237_seq('crims_economy','save_financial_history','id');
+  perform crims_economy.l237_seq('cd3_bb195','matches','id');
+  perform crims_economy.l237_seq('cd3_bb195','queue','uid');
+  perform crims_economy.l237_seq('cd3_bb204','matches','id');
+  perform crims_economy.l237_seq('cd3_bb204','queue','uid');
+  perform crims_economy.l237_seq('cd3_pool208','matches','id');
+  perform crims_economy.l237_seq('cd3_pool208','queue','uid');
   if coalesce(apagar_chat, false) then
     perform crims_economy.l237_seq('public','chat_msg','id');
     perform crims_economy.l237_seq('public','rua_msg','id');
@@ -427,7 +450,8 @@ begin
   perform set_config('request.jwt.claim.role', '', true);
   perform set_config('request.jwt.claims', '', true);
   begin perform public.liga_nova(); exception when others then null; end;
-  begin perform public.cg_open(); exception when others then null; end;
+  begin perform public.cg_open('of'); exception when others then null; end;
+  begin perform public.cg_open('au'); exception when others then null; end;
   begin perform public.fb_open(); exception when others then null; end;
   begin perform public.cs_open(); exception when others then null; end;
   begin perform public.cv_open(); exception when others then null; end;

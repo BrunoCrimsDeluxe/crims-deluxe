@@ -64,7 +64,10 @@ begin
 
   prev := public.admin_reset_mundo_preview();
   if coalesce((prev->>'ok')::boolean,false) is not true then raise exception 'preview falhou'; end if;
-  if jsonb_array_length(prev->'tabelas') < 90 then raise exception 'preview incompleta %', jsonb_array_length(prev->'tabelas'); end if;
+  if jsonb_array_length(prev->'tabelas') < 100 then raise exception 'preview incompleta %', jsonb_array_length(prev->'tabelas'); end if;
+  if not exists(select 1 from jsonb_array_elements(prev->'tabelas') t where t->>'schema'='cd3_bb195' and t->>'tabela'='matches') then
+    raise exception 'preview sem cd3_bb195.matches';
+  end if;
 
   -- Confirmação errada não reseta
   begin
@@ -121,6 +124,30 @@ begin
   -- Cron-facing reopen: liga pode nascer de novo
   if not exists(select 1 from public.liga_temp where not fim) then
     raise exception 'liga_nova não reabriu temporada';
+  end if;
+  if not exists(select 1 from public.cg_tor where status='insc' and tipo='of') then
+    raise exception 'cg_open(of) não reabriu campeonato oficial';
+  end if;
+  if not exists(select 1 from public.cg_tor where status='insc' and tipo='au') then
+    raise exception 'cg_open(au) não reabriu campeonato autoral';
+  end if;
+  if to_regclass('cd3_bb195.matches') is not null and exists(select 1 from cd3_bb195.matches) then
+    raise exception 'cd3_bb195.matches sobrou';
+  end if;
+  if to_regclass('cd3_bb195.queue') is not null and exists(select 1 from cd3_bb195.queue) then
+    raise exception 'cd3_bb195.queue sobrou';
+  end if;
+  if to_regclass('cd3_bb204.matches') is not null and exists(select 1 from cd3_bb204.matches) then
+    raise exception 'cd3_bb204.matches sobrou';
+  end if;
+  if to_regclass('cd3_bb204.queue') is not null and exists(select 1 from cd3_bb204.queue) then
+    raise exception 'cd3_bb204.queue sobrou';
+  end if;
+  if to_regclass('cd3_pool208.matches') is not null and exists(select 1 from cd3_pool208.matches) then
+    raise exception 'cd3_pool208.matches sobrou';
+  end if;
+  if to_regclass('cd3_pool208.queue') is not null and exists(select 1 from cd3_pool208.queue) then
+    raise exception 'cd3_pool208.queue sobrou';
   end if;
 end $$;
 

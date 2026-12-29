@@ -28,8 +28,33 @@ assert.ok(sql.includes('grant execute on function public.admin_reset_mundo'));
 assert.ok(sql.includes('grant execute on function public.admin_reset_mundo_preview'));
 assert.ok(!/grant execute on function crims_economy/.test(sql));
 assert.ok(!/delete from auth\.users/i.test(sql));
+assert.ok(sql.includes("cg_open('of')"));assert.ok(sql.includes("cg_open('au')"));
+assert.ok(!/perform public\.cg_open\(\)/.test(sql));
+assert.equal((sql.match(/delete from crims_economy\.l232_stock where user_id = p_alvo;/g)||[]).length,1);
+for(const t of ['cd3_bb195','cd3_bb204','cd3_pool208'])assert.ok(sql.includes(t),t);
+assert.ok(sql.includes("to_regclass('cd3_bb195.matches')"));
+assert.ok(readme.includes('cd3_bb195'));assert.ok(readme.includes('cd3_pool208'));
 assert.ok(readme.includes('RESETAR MUNDO'));assert.ok(readme.includes('pg_dump'));
 assert.ok(readme.includes('admin_reset_mundo_preview'));
+
+function sqlStatements(src){
+ const noComment=src.replace(/--.*$/gm,'');
+ const out=[];
+ const re=/\b(delete\s+from|update)\s+([a-zA-Z_][\w\.]*)/gi;
+ let m;
+ while((m=re.exec(noComment))){
+  if(/^update$/i.test(m[1]) && /do\s+$/i.test(noComment.slice(Math.max(0,m.index-4), m.index))) continue;
+  const end=noComment.indexOf(';', m.index);
+  const stmt=noComment.slice(m.index, end<0?noComment.length:end);
+  out.push(stmt.replace(/\s+/g,' ').trim());
+ }
+ return out;
+}
+const dml=sqlStatements(sql);
+assert.ok(dml.length>=70,'expected many DELETE/UPDATE statements, got '+dml.length);
+for(const stmt of dml){
+ if(!/\bwhere\b/i.test(stmt)) assert.fail('DELETE/UPDATE without WHERE: '+stmt);
+}
 
 const tables=[
  'saves','saves_hist','ranking','profiles','adm','adm_cmd','el_cand','el_voto','el_mand','el_res','dit_online',
@@ -42,7 +67,8 @@ const tables=[
  'l231_config','l231_visits','l231_rejections','l232_config','l232_cdb','l232_fii','l232_stock','l232_league_claim',
  'l232_lot_ticket','l232_lot_round','l232_permits','l232_receipts','l233_config','l233_catalog','l233_asset',
  'l233_batch','l233_stock','l233_shift','l233_job_xp','l233_dart','l233_quota','l236_config','l236_progress',
- 'l236_permits','l236_receipts','l236_rejections','ledger224_batches','ledger224_entries','save_financial_history'
+ 'l236_permits','l236_receipts','l236_rejections','ledger224_batches','ledger224_entries','save_financial_history',
+ 'cd3_bb195','cd3_bb204','cd3_pool208'
 ];
 for(const t of tables)assert.ok(sql.includes("'"+t+"'"),'missing table '+t);
 

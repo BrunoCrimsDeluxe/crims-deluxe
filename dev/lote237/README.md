@@ -1,7 +1,7 @@
 # Lote 237 — Resetar Mundo (temporada nova)
 29/12/2026
 
-O botão **Resetar Mundo** passa a zerar o jogo inteiro: saves, economia verificada (L224–L236), ranking, política, ligas, torneios, bolsa, fazenda, mapa e presença. Logins (`auth.users`), apelidos (`profiles`) e o papel de administrador (`adm`) permanecem.
+O botão **Resetar Mundo** passa a zerar o jogo inteiro: saves, economia verificada (L224–L236), ranking, política, ligas, torneios, bolsa, fazenda, mapa, presença e as partidas PvP (`cd3_bb195`, `cd3_bb204`, `cd3_pool208`). Logins (`auth.users`), apelidos (`profiles`) e o papel de administrador (`adm`) permanecem.
 
 Esta pasta **não** deve ser aplicada pela automação. O dono revisa, faz backup, aplica o SQL e só então usa o botão.
 
@@ -81,8 +81,13 @@ Anúncios do mercado (`cg_anuncio`) são sempre apagados: são economia da tempo
 | crims_economy | l236_rejections | OPTION | manter (padrão) |
 | crims_economy | ledger224_batches / ledger224_entries | RESET | apaga |
 | crims_economy | save_financial_history | RESET | apaga |
+| cd3_bb195 | matches / queue | RESET | apaga basquete PvP (se o schema existir) |
+| cd3_bb204 | matches / queue | RESET | apaga basquete arcade (se o schema existir) |
+| cd3_pool208 | matches / queue | RESET | apaga sinuca online (se o schema existir) |
 
 `auth.users` nunca entra no reset.
+
+Todo `DELETE`/`UPDATE` de tabela inteira usa `WHERE TRUE`, porque o `safeupdate` do authenticator no Supabase recusa comando sem `WHERE`, inclusive dentro de RPC `SECURITY DEFINER`.
 
 Views (`viz_lista`, `l227_resumo`, `ledger224_*`, `review223`) acompanham as tabelas-base.
 
@@ -95,7 +100,7 @@ Faça isto **antes** do reset. O reset não tem desfazer.
 
 ```bash
 # Schema + dados de public e crims_economy. Não inclui senhas de auth, mas inclui saves.
-pg_dump "$DATABASE_URL" --schema=public --schema=crims_economy --format=custom --file="crims-antes-reset-$(date +%Y%m%d-%H%M).dump"
+pg_dump "$DATABASE_URL" --schema=public --schema=crims_economy --schema=cd3_bb195 --schema=cd3_bb204 --schema=cd3_pool208 --format=custom --file="crims-antes-reset-$(date +%Y%m%d-%H%M).dump"
 
 # Contas (sem isto não dá para religar saves aos logins)
 pg_dump "$DATABASE_URL" --schema=auth --table=auth.users --table=auth.identities --format=custom --file="crims-auth-antes-reset-$(date +%Y%m%d-%H%M).dump"
