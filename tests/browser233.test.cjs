@@ -23,7 +23,7 @@ const html=fs.readFileSync(path.resolve(__dirname,'../index.html'));
   }
   return {tested,title:document.title};
  });
- assert.equal(result.title,'Crims Deluxe 3 · v233');for(const t of result.tested){assert.ok(t.visible&&t.control,JSON.stringify(t));assert.ok(t.scrollWidth<=t.width+2,JSON.stringify(t))}
+ assert.ok(Number(String(result.title).match(/v(\d+)/)[1])>=233);for(const t of result.tested){assert.ok(t.visible&&t.control,JSON.stringify(t));assert.ok(t.scrollWidth<=t.width+2,JSON.stringify(t))}
  await page.setViewportSize({width:390,height:844});
  const mobile=await page.evaluate(()=>{V='brw';R(1);let el=document.querySelector('#v .l233-card');return {width:el.clientWidth,scrollWidth:el.scrollWidth}});assert.ok(mobile.scrollWidth<=mobile.width+2,JSON.stringify(mobile));
  console.log('PASS: desktop five actual HTML views, mobile industry card, all controls rendered; page errors:',JSON.stringify(errors.slice(0,5)));

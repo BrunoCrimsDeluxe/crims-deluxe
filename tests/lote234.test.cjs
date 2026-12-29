@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8'),js=fs.readFileSync(root+'/dev/lote234/lote234.js','utf8');
-assert.ok(h.includes('<title>Crims Deluxe 3 · v234</title>'));
-assert.ok(h.includes('L43_VER="v234"'));
+assert.ok(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1])>=234);
+assert.equal(h.match(/L43_VER="v(\d+)"/)[1],h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]);
 assert.ok(h.includes(js.trim()));
 assert.ok(h.indexOf('function l231Before')<h.indexOf('let S=l224Wrap(load())'),'L231 tracking must exist before the save proxy is used');
 assert.ok(h.includes('if(typeof l231Before==="function")l231Before(raw)'));

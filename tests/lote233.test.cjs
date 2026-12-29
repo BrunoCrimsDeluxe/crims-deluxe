@@ -5,7 +5,7 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  if(/\bsrc\s*=/.test(m[1])||/type=["']application\//.test(m[1]))continue;
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
-assert.equal(count,10);assert.ok(h.includes('<title>Crims Deluxe 3 · v234</title>'));
+assert.equal(count,10);assert.ok(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1])>=234);
 assert.ok(h.includes('action.startsWith("l233_")?"/rest/v1/rpc/l233_transact":"/rest/v1/rpc/l232_transact"'));
 let saves=0,meta=null;const S={money:200,bank:100,cdb:[],l82:{ccu:'123456789012345678901'},other:1};
 const c={S,L231:{group:{}},L224_SUSPEND:0,L43:{},L43_MK:'test',l207SameSession:s=>s==='session',l43Set:(k,v)=>meta=v,l43Strip:x=>x,save:()=>saves++,Date};
