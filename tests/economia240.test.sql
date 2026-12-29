@@ -186,12 +186,23 @@ begin
  -- stale entry older than 6 hours is refunded and a new entry can start
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_cup_enter', null, 'est');
- update crims_economy.l240_entry set opened_at=clock_timestamp()-interval '7 hours' where user_id=v_a and slot=1 and kind='est' and open;
+ update crims_economy.l240_entry set opened_at=clock_timestamp()-interval '7 hours', touched_at=clock_timestamp()-interval '7 hours' where user_id=v_a and slot=1 and kind='est' and open;
  select money into v_fundo from public.saves where user_id=v_a and slot=1;
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_entry_stale', null, 'stale');
  if (select money from public.saves where user_id=v_a and slot=1) <> v_fundo+40000 then raise exception 'stale cup was not refunded'; end if;
  if (select open from crims_economy.l240_entry where user_id=v_a and slot=1 and kind='est') then raise exception 'stale cup stayed open'; end if;
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_enter', null, 'league');
+ v_offer:=v_out->'outcome'->>'id';
+ update crims_economy.l240_entry set opened_at=clock_timestamp()-interval '7 hours', touched_at=clock_timestamp() where user_id=v_a and slot=1 and kind='league' and open;
+ select money into v_fundo from public.saves where user_id=v_a and slot=1;
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_entry_stale', null, 'stale');
+ if (select money from public.saves where user_id=v_a and slot=1) <> v_fundo then raise exception 'active league was refunded'; end if;
+ if not (select open from crims_economy.l240_entry where user_id=v_a and slot=1 and kind='league') then raise exception 'active league was closed'; end if;
+ select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_league_close', null, 'league|'||v_offer);
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_wage', 1000, 'wage');
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;

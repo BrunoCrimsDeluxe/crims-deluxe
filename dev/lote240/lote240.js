@@ -45,7 +45,7 @@ async function l240TransactNow(action,amount,item){
   const msg=String(e&&e.message||e);
   L240.err=msg;
   L240.perm=/CD3_L232_AMOUNT|CD3_L232_FUNDS|CD3_L238_CAP|CD3_L238_LEVEL|CD3_L233_ITEM|CD3_L240_SELF|CD3_L240_DEBT|CD3_L232_MAINTENANCE|CD3_L232_REQUEST|CD3_L232_ACTION/.test(msg);
-  if(/CD3_L232_FUNDS/.test(msg)&&action==="l240_loan_fund"){toast("Saldo insuficiente para pagar este empréstimo. A oferta continua aberta.");return null}
+  if(/CD3_L232_FUNDS/.test(msg)&&action==="l240_loan_fund"){if(!L240.quiet)toast("Saldo insuficiente para pagar este empréstimo. A oferta continua aberta.");return null}
   const refused=/CD3_L232_AMOUNT|CD3_L232_FUNDS|CD3_L232_COOLDOWN|CD3_L238_CAP|CD3_L238_LEVEL|CD3_L233_ITEM|CD3_L240_SELF|CD3_L240_DEBT|CD3_L232_MAINTENANCE|CD3_L232_REQUEST/.test(msg);
   if(locked&&sent&&!refused&&l232Same(owner,s)){L43.paused=1;L43.st="conf";L43.msg=msg}
   if(!L240.quiet)toast("⚠️ "+(typeof l232Why==="function"?l232Why(e):msg));
@@ -304,7 +304,8 @@ async function l240BootSettle(){
  if(!boot||boot.done||!l240On())return;
  boot.done=1;
  if(boot.action!=="clubCupPlay")return;
- if(Number(S.money)>Number(boot.money))S.money=boot.money;
+ const prize=Math.max(0,Number(boot.prize)||0);
+ if(prize>0&&Number(S.money)>=Number(boot.money)+prize)S.money=Number(S.money)-prize;
  const p=boot.pending||{};
  const lg=Number.isInteger(p.leagueRound);
  const win=!!(boot.final&&boot.final.win), draw=!!(boot.final&&boot.final.draw);
@@ -434,14 +435,41 @@ if(typeof l238ApplyRestart==="function"){const old=l238ApplyRestart;l238ApplyRes
  try{L240.q=null;L240.stamp=0;l240Refresh(true)}catch(e){}
  return r;
 }}
+function l240CompBusy(){
+ const F=S.football||{};
+ if(F.live||F.pendingCup)return true;
+ if(F.clubLeague&&!F.clubLeague.finished)return true;
+ if(S.raceChamp&&!S.raceChamp.finished)return true;
+ return false;
+}
 async function l240Sync(){
  if(!l240On())return;
+ await l240BootSettle();
  const uid=typeof l43Sess==="function"&&l43Sess()&&l43Sess().uid;
  const fund=(L240.q.offers||[]).filter(o=>o.kind==="lend"&&o.accepted_at&&o.from_user===uid);
- for(const o of fund){await l240Transact("l240_loan_fund",null,o.id)}
- if(L240.q.inbox>0)await l240Transact("l240_inbox",null,"inbox");
- if((L240.q.entries||[]).some(e=>e.stale))await l240Transact("l240_entry_stale",null,"stale");
- await l240BootSettle();
+ for(const o of fund){
+  const key=String(o.id);
+  L240.fundWait=L240.fundWait||{};
+  if(L240.fundWait[key]&&Date.now()<L240.fundWait[key])continue;
+  const seen=!!(L240.fundSaid&&L240.fundSaid[key]);
+  L240.quiet=seen?1:0;
+  const out=await l240Transact("l240_loan_fund",null,o.id);
+  L240.quiet=0;
+  if(out)toast("Empréstimo pago pelo servidor: "+M(out.principal)+".");
+  else{
+   L240.fundSaid=L240.fundSaid||{};
+   L240.fundSaid[key]=1;
+   L240.fundWait[key]=Date.now()+60000;
+  }
+ }
+ if(L240.q.inbox>0){
+  const inn=await l240Transact("l240_inbox",null,"inbox");
+  if(inn&&inn.claimed)toast("Recebido pelo servidor: "+M(inn.claimed)+".");
+ }
+ if(!l240CompBusy()&&(L240.q.entries||[]).some(e=>e.stale)){
+  const back=await l240Transact("l240_entry_stale",null,"stale");
+  if(back&&back.refund)toast("Inscrição parada reembolsada pelo servidor: "+M(back.refund)+".");
+ }
  await l240Flush();
 }
 setInterval(()=>{try{if(typeof l43Sess==="function"&&l43Sess()&&(!L240.q||Date.now()-L240.stamp>15000))l240Refresh(true).then(()=>l240Sync())}catch(e){}},8000);

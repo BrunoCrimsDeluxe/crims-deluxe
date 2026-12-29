@@ -9,10 +9,11 @@
 5. `06_review240.sql`
 6. `07_final240.sql`
 7. `08_settle240.sql`
-8. Publicar o cliente v240
-9. `04_version_gate240.sql`
+8. `09_touch240.sql`
+9. Publicar o cliente v240
+10. `04_version_gate240.sql`
 
-Empréstimo: pedido ou oferta, aceite da outra conta, crédito na caixa de entrada, resgate no slot ativo. Oferta de empréstimo: o devedor aceita e o credor paga depois, na própria transação. Inscrição de competição aberta há mais de 6 horas é reembolsada. Vence em 7 dias. Depois disso, até 50% de cada renda do servidor é retida. Após 30 dias do vencimento o saldo é baixado. Reinício do slot fecha os empréstimos daquele slot.
+Empréstimo: pedido ou oferta, aceite da outra conta, crédito na caixa de entrada, resgate no slot ativo. Oferta de empréstimo: o devedor aceita e o credor paga depois, na própria transação. Inscrição sem atividade há mais de 6 horas e sem prêmio pago é reembolsada. Competição ainda em andamento no aparelho não é reembolsada. Vence em 7 dias. Depois disso, até 50% de cada renda do servidor é retida. Após 30 dias do vencimento o saldo é baixado. Reinício do slot fecha os empréstimos daquele slot.
 
 `l240_config.enabled=false` desliga o lote e o cliente volta ao comportamento v239.
 
