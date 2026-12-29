@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8');
 const js=fs.readFileSync(root+'/dev/lote241/lote241.js','utf8');
-const files=['01_prepare241.sql','02_rates241.sql','03_goals241.sql','04_activate241.sql','05_version_gate241.sql'];
+const files=['01_prepare241.sql','02_rates241.sql','03_goals241.sql','04_activate241.sql','05_version_gate241.sql','06_review241.sql','07_version_gate241.sql'];
 assert.ok(h.includes('<title>Crims Deluxe 3 · v241</title>'));
 assert.ok(h.includes('L43_VER="v241"'));
 assert.ok(h.includes(js.trim()));

@@ -16516,7 +16516,7 @@ async function l43Boot(){const s0=l43Sess();if(!s0){L43.st="off";return}L43.st="
  catch(e){L43.st=e.net?"net":"err";L43.msg=e.message}finally{try{if(V==="sys")R(1)}catch(e){}}}
 /* conta */
 async function l43Cred(novo){const em=await uiShow({title:novo?"☁️ Criar conta":"☁️ Entrar",msg:"Seu e-mail:",input:true,ok:"Continuar",def:(l43Get("crims3_cloud_em")||"")});if(em==null)return null;const e=String(em).trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast("Esse e-mail não parece válido.");return null}
- const pw=await uiShow({title:novo?"☁️ Criar conta":"☁️ Entrar",msg:novo?"Crie uma senha (mínimo 8 caracteres, com letras e números):":"Sua senha:",input:true,password:true,ok:novo?"Criar conta":"Entrar"});if(pw==null)return null;if(String(pw).length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)){toast("A senha precisa ter pelo menos 8 caracteres, com letras e números.");return null}
+ const pw=await uiShow({title:novo?"☁️ Criar conta":"☁️ Entrar",msg:novo?"Crie uma senha (mínimo 8 caracteres, com letras e números):":"Sua senha:",input:true,password:true,ok:novo?"Criar conta":"Entrar"});if(pw==null)return null;if(novo&&(String(pw).length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))){toast("A senha precisa ter pelo menos 8 caracteres, com letras e números.");return null}
  if(novo){const pw2=await uiShow({title:"☁️ Criar conta",msg:"Repita a senha:",input:true,password:true,ok:"Criar conta"});if(pw2==null)return null;if(pw2!==pw){toast("As senhas não conferem.");return null}}
  l43Set("crims3_cloud_em",e);return {email:e,password:String(pw)}}
 A.l43New=async function(){const c=await l43Cred(true);if(!c)return;L43.st="sync";try{const j=await l43Fetch("/auth/v1/signup",{m:"POST",b:c});const s=l43Keep(j);
@@ -37787,7 +37787,7 @@ if(typeof A.crime==="function"){const old=A.crime;A.crime=function(i){
  if(left>0)return toast("Aguarde "+left+" s para o próximo crime.");
  const c=typeof CR!=="undefined"?CR[+i]:null;if(!c)return;
  if(S.lv<c[6])return toast("Requer nível "+c[6]);
- if(typeof l39CrP==="function"&&typeof l38Pr==="function"&&l38Pr()<l39CrP(i))return toast("Prestígio insuficiente para este crime.");
+ if(!(typeof l241On==="function"&&l241On())&&typeof l39CrP==="function"&&typeof l38Pr==="function"&&l38Pr()<l39CrP(i))return toast("Prestígio insuficiente para este crime.");
  if(L238.q&&Number(L238.q.crime_day)>=50000)return toast("Limite diário de crimes atingido. Nada foi gasto.");
  if(S.jail>0||S.hosp>0)return toast("Você não pode cometer crimes agora.");
  if(S.en<c[1])return toast("Energia insuficiente.");
@@ -38769,11 +38769,15 @@ async function l241Run(action,item){
  const revWait=async()=>{for(let i=0;i<4;i++){if(!(typeof L43!=="undefined"&&L43.busy))break;await new Promise(r=>setTimeout(r,250*(i+1)))}};
  await revWait();
  const s=await l43Tok();
- const rev=l43Meta().at;
  const request=typeof l231Uuid==="function"?l231Uuid():crypto.randomUUID();
  try{
   if(!await l43Up(false)||L43.paused)throw Error("CD3_L232_REVISION");
   const r=await l43Fetch("/rest/v1/rpc/l241_transact",{m:"POST",tok:s.at,timeoutMs:20000,b:{p_slot:+CD3_SLOT,p_request:request,p_revision:l43Meta().at,p_action:action,p_amount:null,p_item:item==null?null:String(item)}});
+  if(action==="l241_prestige"){
+   if(r&&r.data&&typeof l238ApplyRestart==="function")l238ApplyRestart(r.data,r.revision);
+   await l241Refresh();
+   return r;
+  }
   const snapshot=JSON.parse(JSON.stringify(S));
   if(!l232Patch(S,s,snapshot,r))return null;
   await l241Refresh();
@@ -38785,8 +38789,10 @@ if(typeof TUT!=="undefined"){
   if(t[0]==="wk")t[3]=()=>(S.st.wk||0)>=1||(typeof l22JobTurns==="function"&&l22JobTurns()>=5)||(L241.q&&Number(L241.q.jobs)>=5);
   if(t[0]==="biz")t[3]=()=>Object.values(S.biz||{}).some(x=>x>0)||!!(typeof L233!=="undefined"&&L233.q&&L233.q.assets&&Object.keys(L233.q.assets).length);
   if(t[0]==="job")t[3]=()=>!!(S.job&&(S.job.k||S.job.cur&&S.job.cur.length));
+  if(t[0]==="org")t[3]=()=>!!S.org||!!window.l241OrgSeen;
  });
 }
+if(typeof A.org==="function"){const old=A.org;A.org=async function(){window.l241OrgSeen=true;return old.apply(this,arguments)}}
 if(typeof STORY!=="undefined"&&STORY[0]){
  STORY[0][2]="Conclua 3 expedientes na C.L.T. O servidor confere os turnos.";
  STORY[0][3]=()=>((typeof l22JobTurns==="function"?l22JobTurns():0)+(Number(L241.q&&L241.q.jobs)||0))>=75||(S.st.wk||0)>=3;
@@ -38798,10 +38804,16 @@ if(typeof A.story==="function"){const old=A.story;A.story=async function(){
  if(out){S.ch=out.ch;toast("Capítulo 1 pago pelo servidor: "+M(out.money)+".")}
 }}
 if(typeof A.pres==="function"){const old=A.pres;A.pres=async function(){
- if(!l241On())return old.apply(this,arguments);
- if(!await uiConfirm("Prestígio reinicia este slot, exige R$ 3.000.000 de patrimônio no servidor e dá +25% de renda. Continuar?"))return;
- const out=await l241Run("l241_prestige","pres");
- if(out)toast("Prestígio "+out.pres+" confirmado. Bônus de renda +"+(25*out.pres)+"%.");
+ if(typeof l43Sess==="function"&&l43Sess()){
+  if(!L241.q)await l241Refresh();
+  if(!l241On()){toast("O prestígio do servidor ainda não carregou. Tente de novo.");return}
+  if(!await uiConfirm("Prestígio reinicia este slot, exige R$ 3.000.000 de patrimônio no servidor e dá até +50% de renda. Continuar?"))return;
+  const r=await l241Run("l241_prestige","pres");
+  const out=r&&r.outcome;
+  if(out)toast("Prestígio "+out.pres+" confirmado. Bônus de renda +"+Math.min(50,25*out.pres)+"%.");
+  return;
+ }
+ return old.apply(this,arguments);
 }}
 function l241AchPay(name){
  const map={"Primeiro crime":"cr1","Ficha suja (25 crimes)":"cr25","Nível 5":"lv5","Nível 10":"lv10","Nível 20":"lv20","Nível 30":"lv30","Trabalhador (50 turnos)":"job50"};
@@ -38835,5 +38847,19 @@ try{
  if(typeof FII_RATE!=="undefined"&&l241On()){}
 }catch(e){}
 try{l241Refresh().then(()=>{l241Relabel();if(typeof R==="function")R(1)})}catch(e){}
+
+if(typeof l43Up==="function"){const old=l43Up;l43Up=async function(force){
+ const ok=await old.apply(this,arguments);
+ if(ok||!/CD3_L231_BLOCKED/i.test(String(L43.msg||"")))return ok;
+ for(let i=0;i<3;i++){
+  await new Promise(r=>setTimeout(r,800*Math.pow(2,i)));
+  L43.paused=0;
+  if(typeof l240Refresh==="function")await l240Refresh(true).catch(()=>null);
+  const again=await old.call(this,true);
+  if(again)return true;
+  if(!/CD3_L231_BLOCKED/i.test(String(L43.msg||"")))return again;
+ }
+ return false;
+}}
 </script>
 </body></html>

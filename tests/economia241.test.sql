@@ -25,7 +25,7 @@ begin
  insert into public.saves(user_id,slot,data,day,lv,money,client_ver) values (v_user,1,v_data::text,2,8,8000000,'v241')
   on conflict (user_id,slot) do update set data=excluded.data, money=excluded.money;
  perform set_config('request.jwt.claim.sub', v_user::text, true);
- perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
+ perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
 
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
  v_out:=crims_economy.l233_apply(1::smallint, gen_random_uuid(), v_rev, 'l233_job_start', null::numeric, 'jar');
@@ -49,8 +49,32 @@ begin
  v_out:=public.l238_transact(1::smallint, gen_random_uuid(), v_rev, 'l238_ach', null, 'lv5');
  if (v_out->'outcome'->>'money')::numeric <> 1000 then raise exception 'meta nivel 5'; end if;
 
+ -- crime antigo 11 cai numa das 7 faixas e nao estoura
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claims','',true); perform set_config('request.jwt.claim.sub','',true);
+ update public.saves set lv=20, data=jsonb_set(data::jsonb,'{lv}','20'::jsonb)::text where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
+ insert into crims_economy.l236_progress(user_id,slot,pres,lv,xp) values (v_user,1,0,20,0)
+  on conflict (user_id,slot) do update set lv=20;
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=public.l238_transact(1::smallint, gen_random_uuid(), v_rev, 'l238_crime', null, '11');
+ if v_out->'outcome' is null then raise exception 'crime 11 sem resultado'; end if;
+
+ -- fabrica: venda cobre o custo e fica com 60% do lucro antigo
+ insert into crims_economy.l233_catalog(k,kind,label,base_price,base_income,parent,duration)
+  values ('pao','product','Pão',800,120,'ff',25) on conflict (k) do nothing;
+ insert into crims_economy.l233_stock(user_id,slot,epoch,k,qty)
+  values (v_user,1,crims_economy.l232_reset_at(v_user),'pao',10)
+  on conflict (user_id,slot,epoch,k) do update set qty=10;
+ select money into v_money from public.saves where user_id=v_user and slot=1;
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=crims_economy.l233_apply(1::smallint, gen_random_uuid(), v_rev, 'l233_factory_sell', null::numeric, 'pao');
+ if (v_out->'outcome'->>'money')::numeric <= 850 then raise exception 'fabrica vendeu abaixo do custo %', v_out->'outcome'; end if;
+
  -- prestigio abaixo de 3 milhoes e recusado e o saldo permanece
- update public.saves set money=100000, data=jsonb_set(data::jsonb,'{money}','100000'::jsonb)::text where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claims','',true); perform set_config('request.jwt.claim.sub','',true);
+ update public.saves set money=100000, data=jsonb_set(jsonb_set(data::jsonb,'{money}','100000'::jsonb),'{l82}','{"cc":7,"ccu":"7000000000000"}'::jsonb)::text where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
  select money into v_money from public.saves where user_id=v_user and slot=1;
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
  begin
@@ -60,6 +84,46 @@ begin
   if SQLERRM='prestigio baixo deveria falhar' then raise; end if;
  end;
  if (select money from public.saves where user_id=v_user and slot=1) <> v_money then raise exception 'prestigio recusado alterou saldo'; end if;
+
+ -- CDB ja resgatado nao entra no patrimonio
+ insert into crims_economy.l232_cdb(id,user_id,slot,principal,term,rate,started_at,due_at,redeemed_at,payout)
+  values (gen_random_uuid(), v_user, 1, 3200000, 3, 0.01, clock_timestamp(), clock_timestamp(), clock_timestamp(), 3232000);
+ if crims_economy.l241_networth(v_user,1::smallint,(select data::jsonb from public.saves where user_id=v_user and slot=1)) >= 3000000 then
+  raise exception 'CDB resgatado ainda conta no patrimonio';
+ end if;
+ delete from crims_economy.l232_cdb where user_id=v_user and slot=1;
+
+ -- prestigio com patrimonio suficiente aplica, guarda CCoin e reinicia o dinheiro
+ perform set_config('request.jwt.claims','',true); perform set_config('request.jwt.claim.sub','',true);
+ update public.saves set money=4000000, data=jsonb_set(jsonb_set(data::jsonb,'{money}','4000000'::jsonb),'{pres}','0'::jsonb)::text where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
+ select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
+ v_out:=public.l241_transact(1::smallint, gen_random_uuid(), v_rev, 'l241_prestige', null, 'pres');
+ if (select money from public.saves where user_id=v_user and slot=1) <> 5000 then raise exception 'prestigio nao reiniciou o dinheiro'; end if;
+ if (select data::jsonb#>>'{l82,cc}' from public.saves where user_id=v_user and slot=1) <> '7' then raise exception 'prestigio apagou CCoin'; end if;
+ if (select pres from crims_economy.l236_progress where user_id=v_user and slot=1) <> 1 then raise exception 'prestigio nao gravou o nivel'; end if;
+
+ -- o prestigio antigo fica recusado enquanto o lote 241 esta ligado
+ begin
+  perform public.l236_prestige(1::smallint, gen_random_uuid(), (select updated_at from public.saves where user_id=v_user and slot=1));
+  raise exception 'prestigio antigo deveria ser recusado';
+ exception when others then
+  if SQLERRM='prestigio antigo deveria ser recusado' then raise; end if;
+  if SQLERRM not like '%CD3_L241_PRESTIGE%' then raise; end if;
+ end;
+
+ -- liga ativa nao fecha so porque ficou 6 h parada
+ perform set_config('request.jwt.claims','',true); perform set_config('request.jwt.claim.sub','',true);
+ update public.saves set data=jsonb_set(data::jsonb,'{football}','{"clubLeague":{"finished":false,"season":1}}'::jsonb)::text where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
+ insert into crims_economy.l240_entry(user_id,epoch,slot,kind,paid,returned,open,opened_at,touched_at,id)
+  values(v_user, crims_economy.l232_reset_at(v_user), 1, 'league', 20000, 1200, true, clock_timestamp()-interval '7 hours', clock_timestamp()-interval '7 hours', gen_random_uuid())
+  on conflict (user_id,epoch,slot,kind) do update set paid=20000, returned=1200, open=true, opened_at=clock_timestamp()-interval '7 hours', touched_at=clock_timestamp()-interval '7 hours';
+ v_out:=public.l241_status(1::smallint);
+ if not (select open from crims_economy.l240_entry where user_id=v_user and slot=1 and kind='league') then raise exception 'liga ativa foi fechada'; end if;
+ perform set_config('request.jwt.claims','',true); perform set_config('request.jwt.claim.sub','',true);
+ update public.saves set data=(data::jsonb #- '{football,clubLeague}')::text where user_id=v_user and slot=1;
+ perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
 
  -- liga abandonada que ja pagou premio e fechada sem mexer no dinheiro
  insert into crims_economy.l240_entry(user_id,epoch,slot,kind,paid,returned,open,opened_at,touched_at,id)

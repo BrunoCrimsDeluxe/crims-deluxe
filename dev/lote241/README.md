@@ -10,8 +10,11 @@ As taxas novas valem só para ganhos depois de `activated_at`. Saldo, turno já 
 2. `02_rates241.sql`
 3. `03_goals241.sql`
 4. `04_activate241.sql`
-5. Publicar o cliente v241
-6. `05_version_gate241.sql`
+5. `06_review241.sql`
+6. Publicar o cliente v241
+7. `07_version_gate241.sql`
+
+Se `05_version_gate241.sql` ainda não foi aplicado, não aplique o 05: o 07 faz o mesmo gate e precisa ficar por último.
 
 `l241_config.enabled=false` desliga o lote. O cliente v241 continua exigindo o gate só depois do passo 6.
 
