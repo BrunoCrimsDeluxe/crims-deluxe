@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8');
 const js=fs.readFileSync(root+'/dev/lote239/lote239.js','utf8');
-const files=['01_prepare239.sql','02_rent239.sql','03_activate239.sql','05_fix239.sql','04_version_gate239.sql'];
+const files=['01_prepare239.sql','02_rent239.sql','03_activate239.sql','05_fix239.sql','06_cap239.sql','04_version_gate239.sql'];
 const sql=files.map(f=>fs.readFileSync(root+'/dev/lote239/'+f,'utf8')).join('\n');
 let count=0;
 for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
@@ -12,7 +12,7 @@ assert.equal(count,10);
 assert.ok(h.includes('<title>Crims Deluxe 3 · v239</title>'));
 assert.ok(h.includes('L43_VER="v239"'));assert.ok(h.includes('l214ver=239'));assert.ok(h.includes('S.l214ver=239'));
 assert.ok(h.includes(js.trim()));
-assert.ok(js.includes('l239_imv_buy'));assert.ok(js.includes('70%'));
+assert.ok(js.includes('l239_imv_buy'));assert.ok(js.includes('70%'));assert.ok(js.includes('limitado pelo teto'));
 assert.ok(sql.includes('search_path=\'\''));
 assert.ok(sql.includes('l239_imv_claim'));assert.ok(sql.includes('0.70'));
 assert.ok(sql.includes('substring(v from 2)::int>=239'));

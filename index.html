@@ -38170,6 +38170,18 @@ async function l239Transact(action,item){
 }
 function l239Owned(){return (L239.q&&Array.isArray(L239.q.owned))?L239.q.owned:[]}
 function l239Catalog(){return (L239.q&&Array.isArray(L239.q.catalog))?L239.q.catalog:[]}
+function l239Cap(){return Number((L239.q&&L239.q.rent_cap)||1000000)}
+function l239OwnedHour(){return l239Owned().reduce((s,p)=>s+(p.occupied===false?0:Number(p.rent_hour)||0),0)}
+function l239Payback(c){
+ const add=Number(c&&c.rent_hour)||0,price=Number(c&&c.price)||0,cap=l239Cap(),owned=l239OwnedHour();
+ if(!(add>0))return {h:null,limited:false,text:"sem aluguel"};
+ if((owned+add)*24<=cap+0.009){const h=Math.round(price/add*10)/10;return {h,limited:false,text:"retorno em "+h+" h"}}
+ const room=Math.max(0,cap-owned*24),eff=Math.min(add*24,room);
+ if(!(eff>0))return {h:null,limited:true,text:"sem retorno enquanto o teto estiver cheio · limitado pelo teto"};
+ const h=Math.round(price/(eff/24)*10)/10;
+ return {h,limited:true,text:"retorno em "+h+" h · limitado pelo teto"};
+}
+function l239HasType(k){return l239Owned().some(p=>p&&p.k===k)}
 const L239_OLD={buy:typeof A.imvBuy==="function"?A.imvBuy:null,sell:typeof A.imvSell==="function"?A.imvSell:null,refresh:typeof A.imvRefresh==="function"?A.imvRefresh:null,fix:typeof A.imvFix==="function"?A.imvFix:null};
 if(typeof A.imvBuy==="function"){A.imvBuy=async function(id){
  if(!l239Online())return toast("Entre na conta para comprar aluguel pelo servidor.");
@@ -38177,8 +38189,9 @@ if(typeof A.imvBuy==="function"){A.imvBuy=async function(id){
  const c=l239Catalog().find(x=>x.k===id)||l239Catalog().find(x=>x.k===String(id));
  if(!c)return toast("Este anúncio não está no catálogo do servidor.");
  if((S.lv||1)<c.need_lv)return toast("Requer nível "+c.need_lv+".");
- const used=(L239.q&&L239.q.rent_day)||0,cap=(L239.q&&L239.q.rent_cap)||7000000;
- if(!await uiConfirm("Comprar por "+M(c.price)+"?\nAluguel: "+M(c.rent_hour)+" por hora real.\nRetorno do valor em "+c.payback_h+" horas.\nTeto diário da conta: "+M(used)+" de "+M(cap)+" já usados.\nRevenda: 70% do que foi pago."))return;
+ if(l239HasType(c.k))return toast("Você já tem este tipo de imóvel neste slot.");
+ const used=(L239.q&&L239.q.rent_day)||0,cap=l239Cap(),pb=l239Payback(c);
+ if(!await uiConfirm("Preço: "+M(c.price)+"\nAluguel: "+M(c.rent_hour)+" por hora real.\nRetorno efetivo: "+pb.text+".\nTeto diário: "+M(used)+" de "+M(cap)+" já usados.\nRevenda: 70% do que foi pago."))return;
  const out=await l239Transact("l239_imv_buy",c.k);
  if(out)toast("Imóvel comprado pelo servidor.")
 }}
@@ -38213,8 +38226,8 @@ if(typeof A.l33ImvLv==="function"){A.l33ImvLv=function(){
 if(typeof VW!=="undefined"&&typeof VW.imv==="function"){const old=VW.imv;VW.imv=function(){
  if(!l239Online())return old.apply(this,arguments);
  if(!L239.q)l239Refresh(true).then(()=>{try{R(1)}catch(e){}});
- const used=(L239.q&&L239.q.rent_day)||0,cap=(L239.q&&L239.q.rent_cap)||7000000;
- const rows=l239Catalog().map(c=>`<div class="it"><div><b>${esc(c.t)} · ${c.area} m²</b><br><small>Nível ${c.need_lv} · ${M(c.price)} · aluguel ${M(c.rent_hour)}/hora real · retorno em ${c.payback_h} h · revenda ${M(Math.round(c.price*0.7))}</small></div>${B("Comprar · "+M(c.price),"imvBuy",c.k,"y",(S.lv||1)<c.need_lv||S.money<c.price)}</div>`).join("");
+ const used=(L239.q&&L239.q.rent_day)||0,cap=l239Cap();
+ const rows=l239Catalog().map(c=>{const pb=l239Payback(c),owned=l239HasType(c.k);return `<div class="it"><div><b>${esc(c.t)} · ${c.area} m²</b><br><small>Nível ${c.need_lv} · ${M(c.price)} · aluguel ${M(c.rent_hour)}/hora real · ${pb.text} · revenda ${M(Math.round(c.price*0.7))}</small></div>${owned?`<span class="rpg-hint">Já possui este tipo</span>`:B("Comprar · "+M(c.price),"imvBuy",c.k,"y",(S.lv||1)<c.need_lv||S.money<c.price)}</div>`}).join("");
  const mine=l239Owned().map(p=>`<div class="it"><div><b>${esc(p.id)}</b><br><small>Pago ${M(p.paid)} · conservação ${p.cond}% · ${p.occupied?"alugado":"vago"} · ${M(p.rent_hour)}/hora · venda ${M(p.sale)}</small></div>${B("Receber aluguel","l239Claim","","g")}${B(p.cond>=98?"Conservado":"Reformar","imvFix",p.id,"s2",p.cond>=98)}${B("Vender","imvSell",p.id,"")}</div>`).join("");
  const legacy=(S.imv&&Array.isArray(S.imv.owned)?S.imv.owned:[]).filter(p=>p&&!String(p.id||"").includes("-")).length;
  return `<div class="card"><h2>🏘️ Aluguéis</h2><p>Compra, aluguel e venda passam pelo servidor. O condomínio do imóvel vago sai só do aluguel e não deixa a carteira negativa. A Imobiliária automática fica oculta online.</p><p class="rpg-hint">Teto de aluguel hoje: ${M(used)} de ${M(cap)} já usados.${legacy?" Imóveis antigos deste aparelho continuam guardados e não foram apagados.":""}</p>${B("Atualizar catálogo","imvRefresh","","s2")}<h3>À venda</h3>${rows||"<p>Carregando o catálogo do servidor…</p>"}<h3>Seus imóveis</h3>${mine||"<p>Nenhum imóvel no servidor.</p>"}</div>`;

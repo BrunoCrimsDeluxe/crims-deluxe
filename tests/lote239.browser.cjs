@@ -16,13 +16,14 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   const notes=[];
   window.l43Sess=()=>({uid:'x'});
   window.l232Online=()=>true;
-  window.uiConfirm=async()=>true;
+  let confirmText='';
+  window.uiConfirm=async(msg)=>{confirmText=String(msg||'');return true};
   const owned=[];
-  window.l239Refresh=async()=>{L239.q={enabled:true,catalog:[{k:'kit-per',t:'kit',b:'per',area:30,price:81900,need_lv:1,rent_hour:20475,payback_h:4}],owned:owned.slice(),rent_day:0,rent_cap:100000};return L239.q};
+  window.l239Refresh=async()=>{L239.q={enabled:true,catalog:[{k:'kit-per',t:'kit',b:'per',area:30,price:81900,need_lv:1,rent_hour:20475,payback_h:4},{k:'mans-jar',t:'mans',b:'jar',area:500,price:13125000,need_lv:8,rent_hour:273437.5,payback_h:48}],owned:owned.slice(),rent_day:0,rent_cap:1000000};return L239.q};
   window.l239Transact=async(action,item)=>{
    if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;
    try{
-   if(action==='l239_imv_buy'){owned.push({id:'kit-1',k:item,paid:81900,cond:100,lv:0,sale:57330,rent_hour:20475,occupied:true});S.money-=81900;return {id:'kit-1',paid:81900}}
+   if(action==='l239_imv_buy'){if(owned.some(p=>p.k===item))throw new Error('second type');owned.push({id:item+'-1',k:item,paid:81900,cond:100,lv:0,sale:57330,rent_hour:20475,occupied:true});S.money-=81900;return {id:item+'-1',paid:81900}}
    if(action==='l239_imv_claim'){S.money+=1000;return {rent:1000}}
    if(action==='l239_imv_sell'){const i=owned.findIndex(p=>p.id===item);if(i>=0)owned.splice(i,1);S.money+=57330;return {sale:57330}}
    if(action==='l239_imv_fix'){return {cost:100}}
@@ -63,6 +64,9 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   await l239Refresh(true);
   await A.imvBuy('kit-per');
   if(!owned.length)throw new Error('buy did not own');
+  if(!/Preço:/.test(confirmText)||!/Aluguel:/.test(confirmText)||!/Retorno efetivo:/.test(confirmText)||!/Teto diário:/.test(confirmText)||!/70%/.test(confirmText))throw new Error('confirm missing fields '+confirmText);
+  await A.imvBuy('kit-per');
+  if(owned.length!==1)throw new Error('second kitnet bought');
   notes.push('buy');
   const before=S.money;
   await A.l239Claim();
@@ -73,7 +77,7 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   await A.l239Claim();
   if(S.money<vac)throw new Error('vacancy reduced wallet');
   notes.push('vacancy');
-  await A.imvSell(owned[0]&&owned[0].id||'kit-1');
+  await A.imvSell(owned[0]&&owned[0].id||'kit-per-1');
   if(owned.length)throw new Error('sell kept property');
   notes.push('sell');
   const bank=S.bank;
@@ -82,6 +86,8 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   notes.push('imobiliaria hidden');
   const html=VW.imv();
   if(!/retorno em 4 h/.test(html))throw new Error('payback missing');
+  if(!/limitado pelo teto/.test(html))throw new Error('cap payback missing');
+  if(/data-p="kit-per"/.test(html) && owned.some(p=>p.k==='kit-per'))throw new Error('owned kit still buyable');
   notes.push('payback shown');
   return {notes};
  });
