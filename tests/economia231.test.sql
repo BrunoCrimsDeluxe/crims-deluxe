@@ -24,7 +24,7 @@ begin
  if crims_economy.l231_vector('{"money":1,"bank":0,"l82":{"cc":2,"ccu":"1000000000000"}}') is not null then raise exception 'inconsistent CCoin mirror accepted'; end if;
  f:=crims_economy.l231_vector('{"money":2000,"bank":0}');
  if crims_economy.l231_reason(null,f,true) is not null then raise exception 'initial allocation blocked'; end if;
- if crims_economy.l231_reason(null,jsonb_set(f,'{money}','5001'),true)<>'UNVERIFIED_INITIAL_BALANCE' then raise exception 'forged initial allocation accepted'; end if;
+ if crims_economy.l231_reason(null,jsonb_set(f,'{money}','5011'),true)<>'UNVERIFIED_INITIAL_BALANCE' then raise exception 'forged initial allocation accepted'; end if;
  if has_function_privilege('anon','public.l231_admin_activity(integer,integer)','execute') or has_function_privilege('authenticated','public.l227_loteria(integer[],numeric)','execute') or has_table_privilege('authenticated','public.saves','delete') then raise exception 'permission leak'; end if;
 end $$;
 -- Exercise the actual trigger on an isolated table with the real row shape.

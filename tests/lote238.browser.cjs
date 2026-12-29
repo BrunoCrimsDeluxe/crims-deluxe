@@ -131,6 +131,7 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   S.money=2000000;S.bank=0;S.pres=0;
   if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
   window.l236Refresh=async()=>{L236.q={enabled:true};return L236.q};
+  L241.q={enabled:false};
   window.l43Up=async()=>true;
   window.l43Meta=()=>({at:'rev-pres'});
   window.l43Fetch=async()=>({outcome:{ok:true}});

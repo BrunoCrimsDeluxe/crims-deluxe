@@ -35,10 +35,16 @@ if(typeof TUT!=="undefined"){
   if(t[0]==="wk")t[3]=()=>(S.st.wk||0)>=1||(typeof l22JobTurns==="function"&&l22JobTurns()>=5)||(L241.q&&Number(L241.q.jobs)>=5);
   if(t[0]==="biz")t[3]=()=>Object.values(S.biz||{}).some(x=>x>0)||!!(typeof L233!=="undefined"&&L233.q&&L233.q.assets&&Object.keys(L233.q.assets).length);
   if(t[0]==="job")t[3]=()=>!!(S.job&&(S.job.k||S.job.cur&&S.job.cur.length));
-  if(t[0]==="org")t[3]=()=>!!S.org||!!window.l241OrgSeen;
+  if(t[0]==="org")t[3]=()=>!!S.org||!!S.l241OrgSeen;
  });
 }
-if(typeof A.org==="function"){const old=A.org;A.org=async function(){window.l241OrgSeen=true;return old.apply(this,arguments)}}
+if(typeof A.org==="function"){const old=A.org;A.org=async function(){S.l241OrgSeen=1;try{save()}catch(e){}return old.apply(this,arguments)}}
+if(typeof l39CrP==="function"){const old=l39CrP;l39CrP=function(i){if(typeof l241On==="function"&&l241On())return 0;return old(i)}}
+if(typeof CR!=="undefined"){
+ const tier=[[600,1000,1],[1200,2000,2],[2500,4000,4],[4000,6500,6],[6000,10000,9],[9000,15000,12],[12000,20000,15]];
+ const map=[0,1,2,3,0,1,2,3,4,5,6,6];
+ CR.forEach((c,i)=>{const t=tier[map[i]??6];if(!t)return;c[3]=t[0];c[4]=t[1];c[6]=t[2]});
+}
 if(typeof STORY!=="undefined"&&STORY[0]){
  STORY[0][2]="Conclua 3 expedientes na C.L.T. O servidor confere os turnos.";
  STORY[0][3]=()=>((typeof l22JobTurns==="function"?l22JobTurns():0)+(Number(L241.q&&L241.q.jobs)||0))>=75||(S.st.wk||0)>=3;
@@ -52,6 +58,8 @@ if(typeof A.story==="function"){const old=A.story;A.story=async function(){
 if(typeof A.pres==="function"){const old=A.pres;A.pres=async function(){
  if(typeof l43Sess==="function"&&l43Sess()){
   if(!L241.q)await l241Refresh();
+  if(!L241.q){toast("O prestígio do servidor ainda não carregou. Tente de novo.");return}
+  if(L241.q.enabled===false)return old.apply(this,arguments);
   if(!l241On()){toast("O prestígio do servidor ainda não carregou. Tente de novo.");return}
   if(!await uiConfirm("Prestígio reinicia este slot, exige R$ 3.000.000 de patrimônio no servidor e dá até +50% de renda. Continuar?"))return;
   const r=await l241Run("l241_prestige","pres");

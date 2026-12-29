@@ -269,7 +269,7 @@ if(typeof A.crime==="function"){const old=A.crime;A.crime=function(i){
  const c=typeof CR!=="undefined"?CR[+i]:null;if(!c)return;
  if(S.lv<c[6])return toast("Requer nível "+c[6]);
  if(!(typeof l241On==="function"&&l241On())&&typeof l39CrP==="function"&&typeof l38Pr==="function"&&l38Pr()<l39CrP(i))return toast("Prestígio insuficiente para este crime.");
- if(L238.q&&Number(L238.q.crime_day)>=50000)return toast("Limite diário de crimes atingido. Nada foi gasto.");
+ if(L238.q&&Number(L238.q.crime_day)>=Number((typeof l241On==="function"&&l241On()&&L241.q&&L241.q.crime_cap)||50000))return toast("Limite diário de crimes atingido. Nada foi gasto.");
  if(S.jail>0||S.hosp>0)return toast("Você não pode cometer crimes agora.");
  if(S.en<c[1])return toast("Energia insuficiente.");
  l238Run("l238_crime",null,String(+i||0)).then(out=>{
