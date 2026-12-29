@@ -77,6 +77,7 @@ const allowed=[];
     if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;
     if(typeof l231Settle==='function')try{l231Settle()}catch(e){}
     if(name==='bail')S.jail=10;
+    if(name==='l48Lend'||name==='l48Pay'){if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND++;S.money=200000;if(typeof L224_SUSPEND!=='undefined')L224_SUSPEND--;window.__loanPosted=0;window.l48Need=()=>true;window.l48Post=async()=>{window.__loanPosted=1;return {valor:50000}}}
     const before=(Number(S.money)||0)+(Number(S.bank)||0);
     const inv0=JSON.stringify(S.inv||{});
     const kits0=S.heatKits||0;
@@ -94,6 +95,7 @@ const allowed=[];
     if(document.getElementById('l30-q'))stuck.push('quiz-dom');
     if(typeof L159!=='undefined'&&L159.busy)stuck.push('L159.busy');
     if(stuck.length)return name+' stuck '+stuck.join(',');
+    if((name==='l48Lend'||name==='l48Pay')&&(after<before-0.001||window.__loanPosted))return name+' loan moved money or posted '+before+' -> '+after;
     if(after<before-0.001)return name+' '+before+' -> '+after+' wallet '+S.money+' bank '+S.bank;
     if(after===before&&name==='buy'&&JSON.stringify(S.inv||{})!==inv0)return 'FREE buy granted item after refused charge';
     if(after===before&&name==='buyHeatKit'&&(S.heatKits||0)>kits0)return 'FREE buyHeatKit granted item after refused charge';

@@ -54,7 +54,12 @@ begin
  v_out:=public.l239_transact(1::smallint, gen_random_uuid(), v_rev, 'l239_imv_fix', null, v_id);
  select id into v_id from crims_economy.l239_prop where user_id=v_user and k='apt-zn' and sold_at is null;
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
- v_out:=public.l239_transact(1::smallint, gen_random_uuid(), v_rev, 'l239_imv_up', null, v_id);
+ begin
+  v_out:=public.l239_transact(1::smallint, gen_random_uuid(), v_rev, 'l239_imv_up', null, v_id);
+  raise exception 'upgrade should be closed';
+ exception when others then
+  if SQLERRM='upgrade should be closed' then raise; end if;
+ end;
 
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
  v_out:=public.l239_transact(1::smallint, gen_random_uuid(), v_rev, 'l239_imv_sell', null, v_id);

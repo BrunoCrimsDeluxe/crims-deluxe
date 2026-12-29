@@ -10,8 +10,8 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
 assert.equal(count,10);
-assert.ok(h.includes('<title>Crims Deluxe 3 · v238</title>'));
-assert.ok(h.includes('L43_VER="v238"'));assert.ok(h.includes('l214ver=238'));assert.ok(h.includes('S.l214ver=238'));
+assert.ok(h.includes('<title>Crims Deluxe 3 · v239</title>'));
+assert.ok(h.includes('L43_VER="v239"'));assert.ok(h.includes('l214ver=239'));assert.ok(h.includes('S.l214ver=239'));
 assert.ok(h.includes(js.trim()));assert.ok(h.includes('L81_LOG.unshift(["Lote 238"'));
 assert.ok(h.includes('l238GuitarPay'));
 assert.ok(js.includes('l238PayAllow'));assert.ok(js.includes('L238_BACK'));

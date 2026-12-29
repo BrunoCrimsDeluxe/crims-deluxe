@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8');
 const js=fs.readFileSync(root+'/dev/lote239/lote239.js','utf8');
-const files=['01_prepare239.sql','02_rent239.sql','03_activate239.sql','04_version_gate239.sql'];
+const files=['01_prepare239.sql','02_rent239.sql','03_activate239.sql','05_fix239.sql','04_version_gate239.sql'];
 const sql=files.map(f=>fs.readFileSync(root+'/dev/lote239/'+f,'utf8')).join('\n');
 let count=0;
 for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){

@@ -143,6 +143,8 @@ begin
   update crims_economy.l239_prop set cond=100 where user_id=v_user and epoch=v_epoch and slot=p_slot and id=p_item;
   v_out:=jsonb_build_object('cost',v_cost,'id',p_item);
  elsif p_action='l239_imv_up' then
+  raise exception 'CD3_L232_ACTION';
+ elsif false then
   select * into v_prop from crims_economy.l239_prop where user_id=v_user and epoch=v_epoch and slot=p_slot and id=p_item and sold_at is null;
   if not found then raise exception 'CD3_L233_ITEM'; end if;
   if v_prop.lv>=3 then raise exception 'CD3_L233_ITEM'; end if;

@@ -20,13 +20,13 @@ create table if not exists crims_economy.l239_catalog(
 );
 insert into crims_economy.l239_catalog(k,t,b,area,price,need_lv,rent_hour) values
  ('kit-per','kit','per',30,81900,1,20475),
- ('apt-zn','apt','zn',70,322000,2,80500),
- ('casa-cen','casa','cen',120,794880,3,198720),
- ('sala-zs','sala','zs',50,605000,3,151250),
- ('loja-lit','loja','lit',80,1334000,4,333500),
- ('galp-zn','galp','zn',400,644000,5,161000),
- ('cob-jar','cob','jar',180,5103000,6,1275750),
- ('mans-jar','mans','jar',500,13125000,8,3281250)
+ ('apt-zn','apt','zn',70,322000,2,40250),
+ ('casa-cen','casa','cen',120,794880,3,49680),
+ ('sala-zs','sala','zs',50,605000,3,50416.67),
+ ('loja-lit','loja','lit',80,1334000,4,74111.11),
+ ('galp-zn','galp','zn',400,644000,5,26833.33),
+ ('cob-jar','cob','jar',180,5103000,6,141750),
+ ('mans-jar','mans','jar',500,13125000,8,273437.50)
 on conflict (k) do nothing;
 
 create table if not exists crims_economy.l239_prop(
