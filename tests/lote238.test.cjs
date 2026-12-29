@@ -69,7 +69,7 @@ const c={
 };
 vm.createContext(c);vm.runInContext(js,c);
 assert.equal(c.pay(10),0);
-c.L227_TAG='vida__eat';assert.equal(c.pay(10),0);
+c.L227_TAG='vida__eat';assert.equal(c.pay(10),1);
 c.L227_TAG='imoveis__imvBuy';assert.equal(c.pay(10),0);
 c.L227_TAG='trabalho__l39BkNew';assert.equal(c.pay(10),0);
 c.L227_TAG='trabalho__topo';assert.equal(c.pay(10),0);

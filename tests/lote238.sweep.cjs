@@ -49,7 +49,23 @@ async function restore(page){
  page.on('dialog',d=>d.accept().catch(()=>{}));
  await boot(page,port);
  const names=await page.evaluate(()=>Object.keys(A).filter(k=>typeof A[k]==='function').sort());
- const offenders=[];
+ const ALLOW={
+ eat:'comida recupera fome e sede, sem retorno em dinheiro',
+ sleep:'dormir recupera energia, vida e estresse; a renda do dia pulado fica bloqueada',
+ heal:'atendimento recupera vida',
+ gym:'treino aumenta força e XP',
+ gymBox:'boxe aumenta o nível de luta e XP',
+ gymXp:'treino dá XP',
+ trainStamina:'condicionamento aumenta estamina e recuperação de energia',
+ buyHeatKit:'o kit fica no inventário e só reduz procurado',
+ rpgBagExpand:'amplia a mochila',
+ rpgBuyPower:'o pergaminho fica no inventário; a revenda local continua bloqueada',
+ plan:'o plano barateia o treino e aumenta o ganho de força',
+ fight:'a entrada compra a luta e o respeito; o prêmio em dinheiro é bloqueado',
+ hsBuy:'a moradia fica com o jogador e melhora o descanso; não há revenda em dinheiro'
+};
+const offenders=[];
+const allowed=[];
  for(const name of names){
   let row=null;
   try{
@@ -75,7 +91,10 @@ async function restore(page){
    await boot(page,port);
    continue;
   }
-  if(row)offenders.push(row);
+  if(row){
+   if(ALLOW[name])allowed.push(name+': '+ALLOW[name]+' ('+row+')');
+   else offenders.push(row);
+  }
  }
  await restore(page);
  const day=await page.evaluate(()=>{
@@ -89,9 +108,12 @@ async function restore(page){
  }).catch(e=>'newDay NAVIGATED');
  if(day)offenders.push(day);
  console.log('SWEEP actions',names.length);
+ console.log('SWEEP allowed',allowed.length);
+ for(const row of allowed)console.log('ALLOWED',row);
+ for(const name of Object.keys(ALLOW))if(!allowed.some(r=>r.startsWith(name+':')))console.log('ALLOWED',name+': '+ALLOW[name]+' (sem queda nesta passagem)');
  console.log('SWEEP offenders',offenders.length);
  for(const row of offenders)console.log('OFFENDER',row);
  await browser.close();server.close();
  if(offenders.length)process.exit(2);
- console.log('PASS sweep zero offenders');
+ console.log('PASS sweep no unlisted money decreases');
 })().catch(e=>{console.error(e);server.close();process.exit(1)});
