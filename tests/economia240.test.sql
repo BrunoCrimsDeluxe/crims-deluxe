@@ -29,6 +29,7 @@ begin
  perform set_config('request.jwt.claim.sub', v_b::text, true);
  perform set_config('request.jwt.claims', json_build_object('sub',v_b,'role','authenticated')::text, true);
  select updated_at into v_rev from public.saves where user_id=v_b and slot=1;
+ insert into public.viz_casa(user_id,cidade) values (v_a,'rio'),(v_b,'rio') on conflict (user_id) do update set cidade='rio';
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_loan_offer', 20000, v_a::text||'|borrow');
  select id::text into v_offer from crims_economy.l240_offer where from_user=v_b and closed_at is null;
 
@@ -39,6 +40,7 @@ begin
  v_out:=public.l240_transact(1::smallint, v_req, v_rev, 'l240_loan_accept', null, v_offer);
  v_out:=public.l240_transact(1::smallint, v_req, v_rev, 'l240_loan_accept', null, v_offer);
  if (select money from public.saves where user_id=v_b and slot=1) <> 80000000 then raise exception 'borrower save was rewritten'; end if;
+ if (select money from public.saves where user_id=v_a and slot=1) <> 79980000 then raise exception 'lender not charged on accept'; end if;
  if (select updated_at from public.saves where user_id=v_b and slot=1) is distinct from (select updated_at from public.saves where user_id=v_b and slot=2) and false then null; end if;
 
  perform set_config('request.jwt.claim.sub', v_b::text, true);
@@ -64,11 +66,11 @@ begin
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_inbox', null, 'inbox');
 
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_assoc', 100000, 'centro');
- select fundo into v_fundo from public.viz_assoc where cidade='centro';
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_assoc', 100000, 'rio');
+ select fundo into v_fundo from public.viz_assoc where cidade='rio';
  if coalesce(v_fundo,0) < 100000 then raise exception 'assoc fund missing'; end if;
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_assoc', 100000, 'centro');
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_assoc', 100000, 'rio');
 
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_sell', null, 'mov|sofa');
@@ -148,12 +150,8 @@ begin
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_wage', 1000, 'wage');
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
- begin
-  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_wage', 1000, 'wage');
-  raise exception 'second wage should fail';
- exception when others then
-  if SQLERRM='second wage should fail' then raise; end if;
- end;
+ v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_race_wage', 1000, 'wage');
+ if coalesce((v_out->'outcome'->>'skipped')::boolean,false) is not true then raise exception 'second wage should skip'; end if;
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;
  v_out:=public.l240_transact(1::smallint, gen_random_uuid(), v_rev, 'l240_org_day', null, 'org');
  select updated_at into v_rev from public.saves where user_id=v_a and slot=1;

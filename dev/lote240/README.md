@@ -6,6 +6,7 @@
 2. `02_apply240.sql`
 3. `03_activate240.sql`
 4. `05_fix240.sql`
+5. `06_review240.sql`
 5. Publicar o cliente v240
 6. `04_version_gate240.sql`
 

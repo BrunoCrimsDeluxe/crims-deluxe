@@ -11,7 +11,13 @@ async function boot(page,port){
   window.l232Online=()=>true;
   if(typeof L238!=='undefined'){L238.uid='x';L238.q={enabled:true,claimed:[],crime_day:0,guitar_day:0}}
   window.l238Enabled=()=>true;
-  if(typeof L240!=='undefined')L240.q={enabled:false};
+  if(typeof L240!=='undefined')L240.q={enabled:true,offers:[],loans:[],inbox:0,sell:[],mint_day:0,mint_cap:400000};
+  const prevFetch=window.l43Fetch;
+  window.l43Fetch=async(path,opt)=>{
+   if(String(path).includes('l240_status'))return L240.q;
+   if(String(path).includes('l240_transact'))return {outcome:{skipped:true},data:JSON.stringify(S)};
+   return prevFetch?prevFetch(path,opt):{};
+  };
   window.uiConfirm=async()=>true;
   window.uiPrompt=async(_m,def)=>def==null?'1000':String(def);
   window.uiShow=async()=>true;
@@ -38,7 +44,13 @@ async function restore(page){
   window.l232Online=()=>true;
   if(typeof L238!=='undefined'){L238.uid='x';L238.q={enabled:true,claimed:[],crime_day:0,guitar_day:0}}
   window.l238Enabled=()=>true;
-  if(typeof L240!=='undefined')L240.q={enabled:false};
+  if(typeof L240!=='undefined')L240.q={enabled:true,offers:[],loans:[],inbox:0,sell:[],mint_day:0,mint_cap:400000};
+  const prevFetch=window.l43Fetch;
+  window.l43Fetch=async(path,opt)=>{
+   if(String(path).includes('l240_status'))return L240.q;
+   if(String(path).includes('l240_transact'))return {outcome:{skipped:true},data:JSON.stringify(S)};
+   return prevFetch?prevFetch(path,opt):{};
+  };
   window.uiConfirm=async()=>true;
   window.uiPrompt=async(_m,def)=>def==null?'1000':String(def);
  });
