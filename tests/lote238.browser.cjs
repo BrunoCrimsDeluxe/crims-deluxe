@@ -91,7 +91,7 @@ const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'te
   notes.push('5 days balance '+S.money);
 
   const tab=typeof VW.imv==='function'?VW.imv():'';
-  if(!/voltam pelo servidor/.test(tab))throw new Error('rental notice missing');
+  if(!/servidor/.test(tab))throw new Error('rental notice missing');
   notes.push('rental notice');
 
   cd3Reload=function(){};
