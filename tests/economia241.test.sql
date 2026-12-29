@@ -17,9 +17,10 @@ begin
  select last_value, is_called into v_seq_rej, v_rej_called from crims_economy.l231_rejections_id_seq;
  if not crims_economy.l241_on() then raise exception 'L241 precisa estar ligado'; end if;
  if crims_economy.l241_job_wage('pes',1200,0,true) <> 1500 then raise exception 'pesca deveria pagar 1500 por expediente'; end if;
- if crims_economy.l241_job_wage('jar',1000,0,true) <> 5000 then raise exception 'jardim deveria pagar 5000 por expediente'; end if;
- if crims_economy.l233_rank(400) <> 2 then raise exception 'promocao passou de 2x'; end if;
- if crims_economy.l233_rank(30) <> 1.25 then raise exception 'promocao inicial'; end if;
+ if crims_economy.l241_job_wage('jar',1000,0,true) <> 1250 then raise exception 'jardim deveria pagar 1250 por expediente'; end if;
+ if crims_economy.l233_rank(72) <> 2 then raise exception 'promocao passou de 2x'; end if;
+ if crims_economy.l233_rank(6) <> 1.25 then raise exception 'promocao inicial'; end if;
+ if crims_economy.l241_job_wage('jar',1000,375,true) <> 1562.50 then raise exception '15 expedientes nao podem chegar ao topo'; end if;
 
  insert into auth.users(id,aud,role,created_at,updated_at) values (v_user,'authenticated','authenticated',now(),now()) on conflict do nothing;
  v_data:='{"money":8000000,"bank":0,"loan":0,"day":2,"lv":8,"xp":0,"pres":0,"ch":0,"st":{"cr":1,"wk":0,"bj":0},"clubTeam":{"players":[{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70},{"ovr":70}]},"cdb":[],"fii":{"principal":0},"l82":{"cc":0,"ccu":"0"},"last":1,"l215s":1,"l214ver":241}'::jsonb;
@@ -30,14 +31,14 @@ begin
 
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
  v_out:=crims_economy.l233_apply(1::smallint, gen_random_uuid(), v_rev, 'l233_job_start', null::numeric, 'jar');
- if (v_out->'outcome'->>'wage')::numeric <> 5000 then raise exception 'salario do jardim %', v_out->'outcome'->>'wage'; end if;
+ if (v_out->'outcome'->>'wage')::numeric <> 1250 then raise exception 'salario do jardim %', v_out->'outcome'->>'wage'; end if;
  update crims_economy.l233_shift set ready_at=clock_timestamp()-interval '1 second' where user_id=v_user and claimed_at is null;
  perform set_config('request.jwt.claims','',true); perform set_config('request.jwt.claim.sub','',true);
  update public.saves set data=jsonb_set(jsonb_set(data::jsonb,'{xp}','1.5'::jsonb),'{res}','5.5'::jsonb)::text where user_id=v_user and slot=1;
  perform set_config('request.jwt.claim.sub', v_user::text, true); perform set_config('request.jwt.claims', json_build_object('sub',v_user,'role','authenticated')::text, true);
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;
  perform crims_economy.l233_apply(1::smallint, gen_random_uuid(), v_rev, 'l233_job_claim', null::numeric, 'jar');
- if (select money from public.saves where user_id=v_user and slot=1) <> 8005000 then raise exception 'jardim nao creditou 5000'; end if;
+ if (select money from public.saves where user_id=v_user and slot=1) <> 8001250 then raise exception 'jardim nao creditou 1250'; end if;
  if (select data::jsonb->>'res' from public.saves where user_id=v_user and slot=1) <> '5.5' then raise exception 'respeito fracionario foi alterado sem subir de nivel'; end if;
 
  select updated_at into v_rev from public.saves where user_id=v_user and slot=1;

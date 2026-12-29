@@ -18,17 +18,20 @@ async function l241Run(action,item){
  const request=typeof l231Uuid==="function"?l231Uuid():crypto.randomUUID();
  try{
   if(!await l43Up(false)||L43.paused)throw Error("CD3_L232_REVISION");
+  if(action==="l241_prestige"&&typeof L43!=="undefined")L43.busy=1;
   const r=await l43Fetch("/rest/v1/rpc/l241_transact",{m:"POST",tok:s.at,timeoutMs:20000,b:{p_slot:+CD3_SLOT,p_request:request,p_revision:l43Meta().at,p_action:action,p_amount:null,p_item:item==null?null:String(item)}});
   if(action==="l241_prestige"){
-   if(r&&r.data&&typeof l238ApplyRestart==="function")l238ApplyRestart(r.data,r.revision);
-   await l241Refresh();
+   try{
+    if(r&&r.data&&typeof l238ApplyRestart==="function")l238ApplyRestart(r.data,r.revision);
+    await l241Refresh();
+   }finally{if(typeof L43!=="undefined")L43.busy=0}
    return r;
   }
   const snapshot=JSON.parse(JSON.stringify(S));
   if(!l232Patch(S,s,snapshot,r))return null;
   await l241Refresh();
   return r.outcome||{};
- }catch(e){toast("⚠️ "+(typeof l232Why==="function"?l232Why(e):String(e.message||e)));return null}
+ }catch(e){if(typeof L43!=="undefined")L43.busy=0;toast("⚠️ "+(typeof l232Why==="function"?l232Why(e):String(e.message||e)));return null}
 }
 if(typeof TUT!=="undefined"){
  TUT.forEach(t=>{
@@ -40,11 +43,20 @@ if(typeof TUT!=="undefined"){
 }
 if(typeof A.org==="function"){const old=A.org;A.org=async function(){S.l241OrgSeen=1;try{save()}catch(e){}return old.apply(this,arguments)}}
 if(typeof l39CrP==="function"){const old=l39CrP;l39CrP=function(i){if(typeof l241On==="function"&&l241On())return 0;return old(i)}}
-if(typeof CR!=="undefined"){
- const tier=[[600,1000,1],[1200,2000,2],[2500,4000,4],[4000,6500,6],[6000,10000,9],[9000,15000,12],[12000,20000,15]];
+var L241_CR=typeof CR!=="undefined"?CR.map(c=>c.slice()):[];
+function l241CrimeList(){
+ if(typeof CR==="undefined")return;
+ const on=typeof l241On==="function"&&l241On();
+ const tier=[[8,0.25,600,1000,1],[15,0.35,1200,2000,2],[20,0.40,2500,4000,4],[35,0.45,4000,6500,6],[25,0.50,6000,10000,9],[30,0.55,9000,15000,12],[40,0.60,12000,20000,15]];
  const map=[0,1,2,3,0,1,2,3,4,5,6,6];
- CR.forEach((c,i)=>{const t=tier[map[i]??6];if(!t)return;c[3]=t[0];c[4]=t[1];c[6]=t[2]});
+ CR.forEach((c,i)=>{
+  const src=L241_CR[i];
+  if(!on){if(src){c[1]=src[1];c[2]=src[2];c[3]=src[3];c[4]=src[4];c[6]=src[6]}return}
+  const t=tier[map[i]??6];if(!t)return;
+  c[1]=t[0];c[2]=t[1];c[3]=t[2];c[4]=t[3];c[6]=t[4];
+ });
 }
+l241CrimeList();
 if(typeof STORY!=="undefined"&&STORY[0]){
  STORY[0][2]="Conclua 3 expedientes na C.L.T. O servidor confere os turnos.";
  STORY[0][3]=()=>((typeof l22JobTurns==="function"?l22JobTurns():0)+(Number(L241.q&&L241.q.jobs)||0))>=75||(S.st.wk||0)>=3;
@@ -100,7 +112,21 @@ try{
  const FII=0.0002;
  if(typeof FII_RATE!=="undefined"&&l241On()){}
 }catch(e){}
-try{l241Refresh().then(()=>{l241Relabel();if(typeof R==="function")R(1)})}catch(e){}
+if(typeof l238JobCard==="function"){const old=l238JobCard;l238JobCard=function(){
+ if(!l241On())return old.apply(this,arguments);
+ const q=typeof L233!=="undefined"&&L233.q||{},en=typeof l233Enabled==="function"&&l233Enabled(),sh=q.shift,local=sh&&Number(sh.slot)===Number(CD3_SLOT),pending=sh&&!sh.claimed_at;
+ const wait=typeof l238JobWait==="function"?l238JobWait(sh):"",held=!!(pending||wait);
+ let h=l233Header("💼 Expedientes verificados","Cada recebimento paga o salário do servidor. A promoção usa a quantidade de expedientes.");
+ if(wait)h+='<p>Próximo expediente em <b>'+esc(wait)+'</b>.</p>';
+ if(pending)h+='<p>Expediente em andamento · '+esc(l233Catalog("job").find(c=>c.k===sh.k)?.label||sh.k)+' · pronto '+l232When(sh.ready_at)+'</p>'+B("Receber salário","l233JobClaim","","g",!en||!local||!l233Ready(sh.ready_at));
+ for(const c of l233Catalog("job")){
+  const xp=Number(q.xp?.[c.k]||0),shifts=Math.floor(xp/25),m=shifts>=72?2:shifts>=36?1.75:shifts>=18?1.5:shifts>=6?1.25:1;
+  const pay=Math.round(Number(c.base_income)*1.25*m*100)/100;
+  h+='<div class="l233-row"><div><b>'+esc(c.label)+'</b><small>'+shifts+' expedientes · '+l233Cash(pay)+' por expediente</small></div>'+B(held&&wait?"Aguarde "+wait:"Iniciar expediente","l233JobStart",c.k,"y",!en||!!held)+'</div>';
+ }
+ return h+'<p class="rpg-hint">O relógio e o salário são do servidor.</p></div>';
+}}
+try{l241Refresh().then(()=>{l241CrimeList();l241Relabel();if(typeof R==="function")R(1)})}catch(e){}
 
 if(typeof l43Up==="function"){const old=l43Up;l43Up=async function(force){
  const ok=await old.apply(this,arguments);
