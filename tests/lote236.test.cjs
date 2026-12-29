@@ -10,8 +10,10 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
 assert.equal(count,10);
-assert.ok(h.includes('<title>Crims Deluxe 3 · v236</title>'));
-assert.ok(h.includes('L43_VER="v236"'));assert.ok(h.includes('l214ver=236'));assert.ok(h.includes('S.l214ver=236'));
+assert.ok(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1])>=236);
+assert.equal(h.match(/L43_VER="v(\d+)"/)[1],h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]);
+assert.ok(h.includes('l214ver='+h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]));
+assert.ok(h.includes('S.l214ver='+h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]));
 assert.ok(h.includes('Lote 234 · aviso de save recusado'));assert.ok(h.includes('Lote 235 · rebalanceamento'));
 assert.ok(h.includes(js.trim()));assert.ok(h.includes('L81_LOG.unshift(["Lote 236"'));
 assert.ok(h.indexOf('Lote 235 · rebalanceamento')<h.indexOf('Lote 236 · prestígio'));
