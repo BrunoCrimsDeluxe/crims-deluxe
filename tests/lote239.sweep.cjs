@@ -11,6 +11,7 @@ async function boot(page,port){
   window.l232Online=()=>true;
   if(typeof L238!=='undefined'){L238.uid='x';L238.q={enabled:true,claimed:[],crime_day:0,guitar_day:0}}
   window.l238Enabled=()=>true;
+  if(typeof L240!=='undefined')L240.q={enabled:false};
   window.uiConfirm=async()=>true;
   window.uiPrompt=async(_m,def)=>def==null?'1000':String(def);
   window.uiShow=async()=>true;
@@ -37,6 +38,7 @@ async function restore(page){
   window.l232Online=()=>true;
   if(typeof L238!=='undefined'){L238.uid='x';L238.q={enabled:true,claimed:[],crime_day:0,guitar_day:0}}
   window.l238Enabled=()=>true;
+  if(typeof L240!=='undefined')L240.q={enabled:false};
   window.uiConfirm=async()=>true;
   window.uiPrompt=async(_m,def)=>def==null?'1000':String(def);
  });
