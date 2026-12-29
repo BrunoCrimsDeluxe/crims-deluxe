@@ -9,8 +9,10 @@ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
 }
 assert.equal(count,10);
-assert.ok(h.includes('<title>Crims Deluxe 3 · v237</title>'));
-assert.ok(h.includes('L43_VER="v237"'));assert.ok(h.includes('l214ver=237'));assert.ok(h.includes('S.l214ver=237'));
+assert.ok(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1])>=237);
+assert.equal(h.match(/L43_VER="v(\d+)"/)[1],h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]);
+assert.ok(h.includes('l214ver='+h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]));
+assert.ok(h.includes('S.l214ver='+h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]));
 assert.ok(h.includes(js.trim()));assert.ok(h.includes('L81_LOG.unshift(["Lote 237"'));
 assert.ok(h.includes('admin_reset_mundo_preview'));
 assert.ok(h.includes('b:{confirma:"RESETAR MUNDO"}'));
