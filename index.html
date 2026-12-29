@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v233</title><script>(function(){
+<meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v234</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6968,7 +6968,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=233;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=234;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -14944,7 +14944,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=233;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=234;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16374,7 +16374,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v233";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v234";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16415,7 +16415,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=233;L82();l214SeparateTreasury();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=234;L82();l214SeparateTreasury();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -37131,5 +37131,42 @@ l233LegacyAction("jobShift",()=>["jar","pes"].includes(jobState().k));
 {const old=l23AutoSell;l23AutoSell=function(){if(l232Online())return 0;return old.apply(this,arguments)}}
 setInterval(()=>{if(!document.hidden&&!uiModalOpen()&&!L232.busy&&!L233.active&&l232Online()&&L233_VIEWS.includes(V))l233Refresh(true)},15000);
 try{L81_LOG.unshift(["Lote 233","28/12/2026","Empresas, produção e salários verificados","ECONOMIA ONLINE\n- 8 negócios, 6 linhas industriais, 11 produtos, 2 profissões básicas e dardos com dinheiro liquidado pelo servidor.\n- Patrimônio anterior preservado. Ganhos não comprovados permanecem bloqueados."]);}catch(e){}
+
+/* ===== Lote 234 · rebalanceamento de negócios e fábricas ===== */
+function l233BatchCost(pr,lv){lv=Number(lv)||0;return lv?(Number(pr.base_price)+50)*lv:0}
+function l233BatchSecs(pr,lv){lv=Number(lv)||0;return lv?Math.max(10,Math.round(Number(pr.duration)*lv/(1+0.08*(lv-1)))):0}
+function l233QuotaLeft(){const q=L233.q?.quota;if(!q)return null;const started=Number(q.started)||0,limit=Number(q.limit)||6;return Math.max(0,limit-started)}
+{const old=l232Why;l232Why=function(e){const t=String(e?.message||e||"");
+ if(/CD3_L233_QUOTA/.test(t))return "Limite de 6 lotes industriais a cada 20 minutos nesta conta.";
+ return old(e)}}
+l233BizCard=function(){
+ const a=l233Assets(),en=l233Enabled(),due=l233Due();
+ let h=l233Header("🏢 Negócios verificados","Novas compras e renda calculadas no servidor. Patrimônio antigo preservado abaixo; não gera crédito automático sem comprovação.");
+ h+='<div class="l232-grid"><div><small>Renda disponível</small><b>'+l233Cash(due)+'</b></div><div><small>Período de renda</small><b>20 min</b></div></div>'+B("Receber renda","l233BizClaim","","g",!en||due<=0);
+ h+='<div class="l233-list">'+l233Catalog("biz").map(c=>{const x=a[c.k]||{},lv=Number(x.level)||0;return '<div class="l233-row"><div><b>'+esc(c.label)+'</b><small>Nível verificado '+lv+'/10 · Rendimento '+l233Cash(x.income)+'/dia</small></div>'+B(lv>=10?"Nível máximo":"Comprar "+l233Cash(l233Price(c,x)),"l233BizBuy",c.k,"y",!en||lv>=10)+'</div>'}).join("")+'</div>';
+ return h+'<p class="rpg-hint">Cada período de 20 min paga 45% da fórmula original por dia (nível e capital efetivamente pago), sem multiplicadores locais. No nível 1 o retorno fica em cerca de 3 a 4 horas de jogo. Até 72 períodos por coleta; períodos adicionais continuam pendentes.</p></div>';
+};
+l233FactoryCard=function(){
+ const a=l233Assets(),q=L233.q||{},en=l233Enabled(),p=l233Catalog("product"),b=q.batches||{},stock=q.stock||{},left=l233QuotaLeft(),used=q.quota?Number(q.quota.started)||0:null;
+ let h=l233Header("🏭 Indústria verificada","Construa linhas, produza, recolha e venda com débito e estoque confirmados no servidor. O custo do lote acompanha a quantidade.");
+ h+='<div class="l232-grid"><div><small>Estoque verificado</small><b>'+Object.values(stock).reduce((s,x)=>s+Number(x||0),0)+' / 500</b></div><div><small>Lotes em produção</small><b>'+Object.keys(b).length+'</b></div><div><small>Lotes neste ciclo</small><b>'+(used==null?"—":used+" / 6")+'</b></div></div><div class="l233-list">';
+ for(const c of l233Catalog("factory")){const x=a[c.k]||{},lv=Number(x.level)||0,bt=b[c.k];h+='<div class="l233-factory"><div class="l233-row"><div><b>'+esc(c.label)+'</b><small>Nível '+lv+'/10'+(bt?' · Lote de '+bt.qty+' un. pronto '+l232When(bt.ready_at):'')+'</small></div>'+B(lv>=10?"Nível máximo":"Construir "+l233Cash(l233Price(c,x)),"l233FactoryBuy",c.k,"y",!en||lv>=10||!!bt)+'</div>';
+  if(bt)h+=B("Recolher lote","l233FactoryCollect",c.k,"g",!en||!l233Ready(bt.ready_at));
+  for(const pr of p.filter(z=>z.parent===c.k)){const qty=Number(stock[pr.k]||0),cost=l233BatchCost(pr,lv),secs=l233BatchSecs(pr,lv);h+='<div class="l233-row l233-product"><div><b>'+esc(pr.label)+'</b><small>'+qty+' un. estocadas · Venda '+l233Cash(Math.round(pr.base_income*.85))+'/un.'+(lv?' · Lote '+(lv*10)+' un. · '+secs+' s':'')+'</small></div><div class="l232-actions">'+B("Produzir "+(lv?l233Cash(cost):""),"l233FactoryStart",pr.k,"s2",!en||!lv||!!bt||left===0)+B("Vender "+qty,"l233FactorySell",pr.k,"g",!en||!qty)+'</div></div>'}
+  h+='</div>';
+ }
+ return h+'</div><p class="rpg-hint">Cada linha produz 10 unidades por nível. O custo do lote é (receita + R$ 50) × nível, para a margem ficar estável. O tempo cresce com o tamanho do lote. A conta inicia no máximo 6 lotes a cada 20 minutos. O estoque legado separado permanece preservado.</p></div>';
+};
+for(const [view,card] of [["neg",l233BizCard],["brw",l233FactoryCard]]){
+ const prev=VW[view];
+ if(typeof prev==="function")VW[view]=function(){
+  const html=prev.apply(this,arguments);
+  if(!l232Online())return html;
+  const legacy=html.indexOf('<div class="card l233-legacy">');
+  if(legacy<0)return html;
+  return card()+html.slice(legacy);
+ };
+}
+try{L81_LOG.unshift(["Lote 234","29/12/2026","Negócios e fábricas rebalanceados","ECONOMIA ONLINE\n- Negócios verificados passam a pagar cerca de 3 a 4 horas de retorno no nível 1; melhorias alongam o prazo.\n- Custo do lote industrial acompanha a quantidade; margem por lote fica estável.\n- Tempo de produção cresce com o nível e a conta inicia no máximo 6 lotes a cada 20 minutos.\n- Dardos, expedientes, saldos e patrimônio já construído não foram alterados retroativamente."]);}catch(e){}
 </script>
 </body></html>
