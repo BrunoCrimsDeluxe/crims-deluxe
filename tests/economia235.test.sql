@@ -1,4 +1,4 @@
--- Synthetic user, all test data and changes rolled back. Run after 01_rebalance234.sql.
+-- Synthetic user, all test data and changes rolled back. Run after 01_rebalance235.sql.
 begin;
 do $$
 declare u uuid:='00000000-0000-4000-8000-000000000244'; d jsonb; rev timestamptz; x jsonb; before_money numeric; ep timestamptz:='-infinity';
@@ -7,8 +7,8 @@ begin
  if has_function_privilege('anon','public.l233_transact(smallint,uuid,timestamptz,text,numeric,text)','execute') or has_function_privilege('authenticated','crims_economy.l233_apply(smallint,uuid,timestamptz,text,numeric,text)','execute') or has_table_privilege('authenticated','crims_economy.l233_quota','select') then raise exception 'permissions';end if;
  if (select prosecdef from pg_proc where oid='public.l233_transact(smallint,uuid,timestamptz,text,numeric,text)'::regprocedure) is not true then raise exception 'definer';end if;
  insert into auth.users(id,aud,role,created_at,updated_at) values(u,'authenticated','authenticated',now(),now());
- d:='{"money":1000000,"bank":50000,"loan":0,"day":1,"lv":1,"cdb":[],"fii":{"principal":0,"earned":0},"l82":{"cc":1000000,"ccu":"1000000000000000000"},"biz":{"bar":99999},"job":{"xp":{"jar":999999}},"last":123,"l215s":123,"l214ver":234}'::jsonb;
- insert into public.saves(user_id,slot,data,day,lv,money,client_ver) values(u,1,d::text,1,1,1000000,'v234');
+ d:='{"money":1000000,"bank":50000,"loan":0,"day":1,"lv":1,"cdb":[],"fii":{"principal":0,"earned":0},"l82":{"cc":1000000,"ccu":"1000000000000000000"},"biz":{"bar":99999},"job":{"xp":{"jar":999999}},"last":123,"l215s":123,"l214ver":235}'::jsonb;
+ insert into public.saves(user_id,slot,data,day,lv,money,client_ver) values(u,1,d::text,1,1,1000000,'v235');
  perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','session_id',gen_random_uuid())::text,true);
  update crims_economy.l233_config set enabled=true where id=1;
  select updated_at into rev from public.saves where user_id=u and slot=1;
@@ -65,5 +65,5 @@ begin
  if (select (data::jsonb->>'money')::numeric from public.saves where user_id=u and slot=1)<>before_money then raise exception 'forged gain';end if;
  if exists(select 1 from crims_economy.l232_permits where user_id=u) then raise exception 'unconsumed permit';end if;
 end $$;
-select 'PASS: lote 234 income, scaled batch cost, quota, jobs unchanged, rights and forged gains' result;
+select 'PASS: lote 235 income, scaled batch cost, quota, jobs unchanged, rights and forged gains' result;
 rollback;

@@ -1,4 +1,4 @@
--- Lote 234 — rebalance of verified businesses and factories.
+-- Lote 235 — rebalance of verified businesses and factories.
 -- Apply only after owner review. Do not run against production from automation.
 -- Requires L233 already installed. Does not change player balances, assets, stock,
 -- in-flight batches, jobs or darts. Future claims/starts use the new formulas.
@@ -167,7 +167,7 @@ begin
  else raise exception 'CD3_L232_ACTION';end if;
  v:=crims_economy.l231_vector(d::text);if v is null then raise exception 'CD3_L232_INVALID_RESULT';end if;
  insert into crims_economy.l232_permits(user_id,slot,xid,revision,expected_data) values(u,p_slot,txid_current(),s.updated_at,d);
- update public.saves set data=d::text,money=(v->>'money')::double precision,client_ver='v234'
+ update public.saves set data=d::text,money=(v->>'money')::double precision,client_ver='v235'
   where user_id=u and slot=p_slot and updated_at=s.updated_at returning * into saved;
  get diagnostics affected=row_count;
  if affected<>1 or exists(select 1 from crims_economy.l232_permits where user_id=u and slot=p_slot and xid=txid_current()) then raise exception 'CD3_L232_GUARD';end if;

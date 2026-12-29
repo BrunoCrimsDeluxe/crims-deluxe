@@ -43,7 +43,7 @@ function batchAfter(p,lv){
 const lines=[];
 function out(s=''){lines.push(s);console.log(s)}
 
-out('Lote 234 · simulação de negócios e fábricas verificadas');
+out('Lote 235 · simulação de negócios e fábricas verificadas');
 out('Dia de jogo = 20 min reais. Dardos e expedientes fora desta conta.');
 out('');
 out('=== NEGÓCIOS · retorno do nível 1 e lucro/hora ===');

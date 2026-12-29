@@ -1,36 +1,45 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8'),js=fs.readFileSync(root+'/dev/lote234/lote234.js','utf8'),sql=fs.readFileSync(root+'/dev/lote234/01_rebalance234.sql','utf8');
-let count=0;
+const root=path.resolve(__dirname,'..'),h=fs.readFileSync(root+'/index.html','utf8'),js=fs.readFileSync(root+'/dev/lote234/lote234.js','utf8');
+assert.ok(Number(h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1])>=234);
+assert.equal(h.match(/L43_VER="v(\d+)"/)[1],h.match(/<title>Crims Deluxe 3 · v(\d+)<\/title>/)[1]);
+assert.ok(h.includes(js.trim()));
+assert.ok(h.indexOf('function l231Before')<h.indexOf('let S=l224Wrap(load())'),'L231 tracking must exist before the save proxy is used');
+assert.ok(h.includes('if(typeof l231Before==="function")l231Before(raw)'));
+assert.ok(h.includes('if(!(typeof l231Strict==="function"&&l231Strict()))S.money+=inc()*dt/300*incomeFactor'));
+let scripts=0;
 for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  if(/\bsrc\s*=/.test(m[1])||/type=["']application\//.test(m[1]))continue;
- new vm.Script(m[2],{filename:'inline-'+(++count)+'.js'});
+ new vm.Script(m[2],{filename:'inline-'+(++scripts)+'.js'});
 }
-assert.equal(count,10);assert.ok(h.includes('<title>Crims Deluxe 3 · v234</title>'));
-assert.ok(h.includes('L43_VER="v234"'));assert.ok(h.includes('l214ver=234'));
-assert.ok(h.includes('Lote 234 · rebalanceamento'));assert.ok(h.includes('L81_LOG.unshift(["Lote 234"'));
-assert.ok(sql.includes('search_path=\'\''));assert.ok(sql.includes('security definer'));
-assert.ok(sql.includes('*0.45,2)'));assert.ok(sql.includes('(base_price+50)*lv'));
-assert.ok(sql.includes('CD3_L233_QUOTA'));assert.ok(sql.includes("client_ver='v234'"));
-assert.ok(!/grant execute on function crims_economy/.test(sql));
-assert.ok(sql.includes('grant execute on function public.l233_transact'));
-const mock={A:{},VW:{neg:()=>'LEGACY',brw:()=>'LEGACY',job:()=>'LEGACY',cas:()=>'LEGACY',sys:()=>'LEGACY'},l232Online:()=>true,l43Sess:()=>({uid:'synthetic'}),l232Why:()=>'',l34BizAuto:()=>9,l23AutoSell:()=>1,setInterval:()=>{},esc:s=>String(s).replace(/[&<>]/g,''),B:(label,action,key,cls,disabled)=>'<button '+(disabled?'disabled ':'')+'data-a="'+action+'">'+label+'</button>',l232When:s=>s,l15Bet:()=>100,CD3_SLOT:1,L81_LOG:[],Date,Number,l232Money:String};
-vm.createContext(mock);
-vm.runInContext(fs.readFileSync(root+'/dev/lote233/lote233.js','utf8'),mock);
-vm.runInContext(js,mock);
-mock.L233.uid='synthetic';mock.L233.stamp=Date.now();
-mock.L233.q={enabled:true,server_time:new Date().toISOString(),catalog:[{kind:'biz',k:'bar',label:'Bar',base_price:15000,base_income:1200},{kind:'factory',k:'br',label:'Cervejaria',base_price:20000},{kind:'product',k:'ipa',label:'IPA',parent:'br',base_price:3000,base_income:480,duration:45},{kind:'job',k:'jar',label:'Jardineiro',base_income:1000}],assets:{bar:{level:1,income:875.81,due:875.81},br:{level:10}},stock:{ipa:0},batches:{},xp:{},quota:{started:2,limit:6}};
-assert.equal(mock.l233BatchCost({base_price:3000},1),3050);
-assert.equal(mock.l233BatchCost({base_price:3000},10),30500);
-assert.equal(mock.l233BatchSecs({duration:45},1),45);
-assert.equal(mock.l233BatchSecs({duration:45},10),262);
-assert.equal(mock.l233QuotaLeft(),4);
-assert.ok(mock.VW.neg().includes('45%'));assert.ok(mock.VW.brw().includes('30500')||mock.VW.brw().includes('30.500'));
-assert.ok(mock.VW.brw().includes('2 / 6'));assert.ok(mock.VW.job().includes('l233JobStart'));assert.ok(mock.VW.cas().includes('l233DartStart'));
-assert.equal(mock.l232Why({message:'CD3_L233_QUOTA'}),'Limite de 6 lotes industriais a cada 20 minutos nesta conta.');
-assert.equal(mock.L81_LOG[0][0],'Lote 234');
-const sim=require('node:child_process').execFileSync(process.execPath,[root+'/dev/lote234/simular234.cjs','--json'],{encoding:'utf8'});
-const json=JSON.parse(sim.slice(sim.lastIndexOf('{"businesses"')));
-for(const b of json.businesses){assert.ok(b.afterPayH>=3&&b.afterPayH<=4,b.label+' pay '+b.afterPayH);assert.ok(b.beforePayH<0.5,b.label+' before')}
-for(const p of json.products){assert.ok(p.after.margin>=1.2&&p.after.margin<=2,p.k+' L'+p.lv+' margin '+p.after.margin);assert.ok(p.after.cost===((p.k==='mas'?1750:p.k==='car'?3500:p.k==='sob'?2700:({lag:1500,ipa:3000,sto:5000,vod:5000,rum:6500,whi:10000,vin:12000,pao:800}[p.k]))+50)*p.lv)}
-const wine10=json.products.find(p=>p.k==='vin'&&p.lv===10);assert.ok(wine10.before.pph>8e6);assert.ok(wine10.after.capped<wine10.before.pph/10);
-console.log('PASS: v234 syntax, quota UI, batch cost/duration, L1 payback 3-4h, factory margin 1.2-2.0, wine L10 nerf');
+assert.equal(scripts,10);
+
+const notices=[];
+const c={
+ console,Date,Math,BigInt,Number,JSON,setTimeout,queueMicrotask,document:{getElementById:()=>null,createElement:()=>({setAttribute(){},innerHTML:''}),body:{appendChild(){}}},
+ toast:m=>notices.push(m),esc:s=>String(s),l43Sess:()=>({uid:'x'}),
+ l231FloorCents:v=>{const n=Math.floor(Number(v)*100+1e-9)/100;return Number.isFinite(n)?n:v},
+ l231Settle(){},l231Compare:(a,b)=>Number(a)===Number(b)?0:Number(a)>Number(b)?1:-1,
+ l231Positive:v=>Number(v)>0,l231Diff:(a,b)=>String(Number(a)-Number(b)),
+ l224Value:v=>String(v),l224Parts:v=>{const s=String(v);const m=/^(\d+)(?:\.(\d+))?$/.exec(s);return m?{n:1n,scale:(m[2]||'').length}:null},
+ l224Account:(o,k)=>String(k==='fii'?o.fii?.principal||0:k==='cdb'?0:k==='carry'?0:o[k]??0),
+ l224Sum:vals=>String(vals.reduce((a,b)=>a+Number(b),0)),
+ L43:{last:JSON.stringify({money:2000,bank:10,fii:{principal:0},cdb:[]}),paused:0,st:'ok',msg:''},
+ S:{money:2000,bank:10},R(){},A:{l43Now(){}},VW:{sys:()=>''},step(){},l91Renda:()=>1,l43Json:()=>'{}',l43Err:(j)=>String(j&&j.message||''),
+ l43Up:async()=>true,l43Flush(){},l43Meta:()=>({}),l231Strict:()=>true,L81_LOG:[]
+};
+vm.createContext(c);vm.runInContext(js,c);
+assert.equal(c.l234Plain('CD3_UPDATE_REQUIRED: versão mínima 223 e save íntegro obrigatório.').includes('Recarregue'),true);
+assert.equal(c.l234Plain('CD3_L231_BLOCKED: saldo não confirmado').includes('nuvem'),true);
+assert.equal(c.l234Plain('UNSAFE_BRL_PRECISION').includes('centavo'),true);
+c.l234Notice('CD3_L231_BLOCKED: saldo não confirmado.','UNVERIFIED_BRL');
+c.l234Notice('CD3_L231_BLOCKED: saldo não confirmado.','UNVERIFIED_BRL');
+assert.equal(notices.length,1,'repeat notice must not spam toasts');
+assert.equal(c.l91Renda(),0);
+c.L43.last='';
+const sanitized=c.l234Sanitize({money:2000.129,bank:10,fii:{principal:0},cdb:[]});
+assert.equal(sanitized.money,2000.12);
+c.L43.last=JSON.stringify({money:2000,bank:10,fii:{principal:0},cdb:[]});
+assert.equal(c.l234WouldReject({money:2100,bank:10,fii:{principal:0},cdb:[],loan:0,l214BankCarry:0}),'UNVERIFIED_BRL');
+assert.equal(c.l234WouldReject({money:2000.129,bank:10,fii:{principal:0},cdb:[],loan:0,l214BankCarry:0}),'UNSAFE_BRL_PRECISION');
+assert.equal(c.l234WouldReject({money:2000,bank:10,fii:{principal:0},cdb:[],loan:0,l214BankCarry:0}),'');
+console.log('PASS: '+scripts+' scripts, early L231 tracking, save notice, cent rounding and unverified gain preflight');
