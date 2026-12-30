@@ -1,0 +1,88 @@
+-- Teste de integração: rodar dentro de BEGIN ... ROLLBACK (nunca persistir os dados do teste).
+do $test$
+declare adm uuid;u uuid;s public.saves%rowtype;r jsonb;q jsonb;h uuid;k uuid;b jsonb;e timestamptz;x numeric;cnt int;rejected boolean;pr int;
+begin
+ select user_id into strict adm from public.adm;
+ select z.user_id into strict u from public.saves z where z.user_id<>adm and z.slot=1 and crims_economy.l231_vector(z.data) is not null and crims_economy.l236_state(z.data::jsonb) is not null order by z.updated_at desc limit 1;
+ e:=crims_economy.l232_reset_at(u);
+ perform set_config('request.jwt.claim.sub',adm::text,true);perform set_config('request.jwt.claim.role','authenticated',true);perform set_config('request.jwt.claims',jsonb_build_object('sub',adm,'role','authenticated')::text,true);
+ execute 'set local role authenticated';
+ perform public.admin_apply_change(u,'set','money',to_jsonb('60000.25'::text),gen_random_uuid());
+ perform set_config('request.jwt.claim.sub',u::text,true);perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated')::text,true);
+ execute 'reset role';
+ update crims_economy.l238_pac set done_at=clock_timestamp() where user_id=u and epoch=e and done_at is null;
+ update crims_economy.l238_usage z set window_start=clock_timestamp()-interval '2 days',n=0 where z.user_id=u and z.epoch=e and z.k='pac:d';
+ execute 'set local role authenticated';
+ select * into strict s from public.saves where user_id=u and slot=1;
+ k:=gen_random_uuid();r:=public.economy_transact(1::smallint,k,s.updated_at,'l244_pac_start',1000,'3');
+ h:=(r#>>'{outcome,hand,id}')::uuid;
+ if ((r->>'data')::jsonb->>'money')::numeric<>59000.25 or r#>>'{outcome,hand,md}'<>'3' or jsonb_array_length(r#>'{outcome,hand,stock}')<>24 then raise exception 'start';end if;
+ if exists(select 1 from jsonb_array_elements(r#>'{outcome,hand,tab}') col cross join lateral jsonb_array_elements(col) c where c->>'u'='0' and c->>'c' is not null) then raise exception 'hidden cards leaked';end if;
+ if exists(select 1 from jsonb_array_elements(r#>'{outcome,hand,stock}') c where c::int<>0) then raise exception 'hidden stock leaked';end if;
+ q:=public.economy_transact(1::smallint,k,s.updated_at,'l244_pac_start',1000,'3');if q->>'duplicate'<>'true' then raise exception 'duplicate start';end if;
+ execute 'reset role';
+ select board into b from crims_economy.l244_pac_board where id=h;
+ select count(distinct v) into cnt from (select (c->>'c')::int v from jsonb_array_elements(b->'tab') col cross join lateral jsonb_array_elements(col) c union all select c::int from jsonb_array_elements(b->'stock') c) cards;
+ if cnt<>52 then raise exception 'deck';end if;
+ execute 'set local role authenticated';
+ q:=public.pacience_move(1::smallint,h,0,'stock');
+ if q#>>'{hand,seq}'<>'1' or jsonb_array_length(q#>'{hand,waste}')<>3 then raise exception 'draw 3';end if;
+ q:=public.pacience_move(1::smallint,h,0,'stock');
+ if q->>'stale'<>'true' or q#>>'{hand,seq}'<>'1' then raise exception 'replay';end if;
+ rejected:=false;begin perform public.pacience_move(1::smallint,gen_random_uuid(),1,'stock');exception when others then rejected:=sqlerrm like '%L244_HAND%';end;
+ if not rejected then raise exception 'wrong hand accepted';end if;
+ rejected:=false;begin perform public.pacience_move(1::smallint,h,1,'t|6|0|f|0');exception when others then rejected:=sqlerrm like '%L244_MOVE%';end;
+ if not rejected then raise exception 'hidden card moved';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ rejected:=false;begin perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_end',52,h::text);exception when others then rejected:=sqlerrm like '%L244_HAND%';end;
+ if not rejected then raise exception 'forged count accepted';end if;
+ rejected:=false;begin perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_end',null,h::text);exception when others then rejected:=sqlerrm like '%COOLDOWN%';end;
+ if not rejected then raise exception 'early payout';end if;
+ rejected:=false;begin perform public.l238_transact(1::smallint,gen_random_uuid(),s.updated_at,'l238_pac_end',52,'3');exception when others then rejected:=sqlerrm like '%L244_UPGRADE%';end;
+ if not rejected then raise exception 'legacy bypass';end if;
+ rejected:=false;begin perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_recycle',null,h::text);exception when others then rejected:=sqlerrm like '%L244_RECYCLE%';end;
+ if not rejected then raise exception 'early recycle';end if;
+ execute 'reset role';
+ -- deterministic private test fixture: ace exposed; all other 51 cards in waste. Never accessible to player role.
+ update crims_economy.l244_pac_board set board=jsonb_build_object('tab','[[{"c":0,"u":1}],[],[],[],[],[],[]]'::jsonb,'stock','[]'::jsonb,'waste',to_jsonb(array(select generate_series(1,51))),'fnd','[[],[],[],[]]'::jsonb),start_at=clock_timestamp()-interval '61 seconds' where id=h;
+ execute 'set local role authenticated';
+ q:=public.pacience_move(1::smallint,h,1,'t|0|0|f|0');
+ if q#>>'{hand,seq}'<>'2' or q#>>'{hand,fnd,0,0}'<>'0' then raise exception 'legal move';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_recycle',null,h::text);
+ if (r#>>'{outcome,hand,paid}')::numeric<>100 or ((r->>'data')::jsonb->>'money')::numeric<>58900.25 then raise exception 'recycle %',r->'outcome';end if;
+ q:=public.pacience_state(1::smallint);if q#>>'{hand,seq}'<>'3' or q#>>'{hand,fnd,0,0}'<>'0' then raise exception 'resumption';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ k:=gen_random_uuid();r:=public.economy_transact(1::smallint,k,s.updated_at,'l244_pac_end',null,h::text);
+ x:=round(1100*2/52.0,2);
+ if (r#>>'{outcome,cards}')::int<>1 or (r#>>'{outcome,money}')::numeric<>x or ((r->>'data')::jsonb->>'money')::numeric<>58900.25+x then raise exception 'payout %',r->'outcome';end if;
+ q:=public.economy_transact(1::smallint,k,s.updated_at,'l244_pac_end',null,h::text);if q->>'duplicate'<>'true' then raise exception 'settle duplicate';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ rejected:=false;begin perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_end',null,h::text);exception when others then rejected:=sqlerrm like '%L244_HAND%';end;
+ if not rejected then raise exception 'repeat settlement';end if;
+ q:=public.economy_statement(1::smallint,null,100);
+ if not exists(select 1 from jsonb_array_elements(q) v where v->>'source'='l244_pac_end' and v->>'proof'='server_calculated') then raise exception 'no proof';end if;
+ execute 'reset role';
+ if has_table_privilege('authenticated','crims_economy.l244_pac_board','select') or has_function_privilege('anon','public.pacience_move(smallint,uuid,integer,text)','execute') then raise exception 'permissions';end if;
+ -- Test a remaining pre-migration active hand: exact stake refund and no second refund.
+ insert into crims_economy.l238_pac(user_id,epoch,slot,bet,paid,pass,started_at) values(u,e,1,200,34.56,2,clock_timestamp()-interval '5 minutes')
+ on conflict(user_id,epoch) do update set slot=1,bet=200,paid=34.56,pass=2,started_at=excluded.started_at,done_at=null,cards=null,payout=0;
+ execute 'set local role authenticated';
+ q:=public.pacience_state(1::smallint);if q->>'legacy'<>'true' or (q->>'legacy_cost')::numeric<>234.56 then raise exception 'legacy visibility';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_legacy_refund',null,null);
+ if (r#>>'{outcome,refund}')::numeric<>234.56 or ((r->>'data')::jsonb->>'money')::numeric<>(s.data::jsonb->>'money')::numeric+234.56 then raise exception 'legacy refund';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ rejected:=false;begin perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l244_pac_legacy_refund',null,null);exception when others then rejected:=sqlerrm like '%NOT_READY%';end;
+ if not rejected then raise exception 'repeat legacy refund';end if;
+ perform set_config('request.jwt.claim.sub',adm::text,true);perform set_config('request.jwt.claims',jsonb_build_object('sub',adm,'role','authenticated')::text,true);
+ rejected:=false;begin perform public.pacience_move(1::smallint,h,3,'stock');exception when others then rejected:=sqlerrm like '%L244_HAND%';end;
+ if not rejected then raise exception 'another account move';end if;
+ perform set_config('request.jwt.claim.sub',u::text,true);perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated')::text,true);
+ execute 'reset role';
+ -- Explicitly reject fabricated local achievement statistics absent receipts.
+ select count(*) into cnt from crims_economy.l232_receipts where user_id=u and action='l238_crime' and outcome->>'ok'='true' and at>=e;
+ if cnt<25 and crims_economy.l241_ach_pay('cr25','{"st":{"cr":999999}}',1)<>0 then raise exception 'forged achievement';end if;
+ perform set_config('crims.l244test','{"charge_exact":true,"deck_unique":true,"hidden_cards":true,"hidden_stock":true,"duplicate_start":true,"draw_three":true,"stale_move":true,"private_hand":true,"illegal_hidden_move":true,"forged_count_rejected":true,"minimum_duration":true,"legacy_rpc_closed":true,"premature_recycle_rejected":true,"legal_foundation":true,"recycle_cost":true,"resume":true,"verified_payout":true,"settlement_idempotent":true,"no_second_payout":true,"ledger_proof":true,"private_permissions":true,"achievement_proof":true,"legacy_refund_exact":true,"legacy_refund_once":true,"cross_account_denied":true}',true);
+end $test$;
+select current_setting('crims.l244test',true)::jsonb as tests;
