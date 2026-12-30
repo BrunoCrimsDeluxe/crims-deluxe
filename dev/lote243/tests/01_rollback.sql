@@ -1,0 +1,81 @@
+-- Run after migration inside BEGIN ... ROLLBACK. It uses temporary changes to an eligible save and never commits them.
+do $test$
+declare adm uuid; u uuid; s public.saves%rowtype; r jsonb; rr jsonb; q jsonb; k uuid; h uuid; before_v jsonb; after_v jsonb;
+ b numeric; x numeric; y numeric; n int; a jsonb; xrev timestamptz; initial bigint; rejected boolean;
+begin
+ select user_id into strict adm from public.adm;
+ select z.user_id into strict u from public.saves z where z.user_id<>adm and z.slot=1 and crims_economy.l231_vector(z.data) is not null and crims_economy.l236_state(z.data::jsonb) is not null
+ order by z.updated_at desc limit 1;
+ perform set_config('request.jwt.claim.sub',adm::text,true);perform set_config('request.jwt.claim.role','authenticated',true);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',adm,'role','authenticated')::text,true);
+ execute 'set local role authenticated';
+ r:=public.admin_apply_change(u,'set','money',to_jsonb('60000.25'::text),gen_random_uuid());
+ r:=public.admin_apply_change(u,'set','bank',to_jsonb('1234.56'::text),gen_random_uuid());
+ r:=public.admin_apply_change(u,'set','loan',to_jsonb('0'::text),gen_random_uuid());
+ q:=public.admin_economy_audit(10);if jsonb_array_length(q->'accounts')<1 then raise exception 'admin audit';end if;
+ perform set_config('request.jwt.claim.sub',u::text,true);perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated')::text,true);
+ select * into strict s from public.saves where user_id=u and slot=1;
+ k:=gen_random_uuid();
+ r:=public.economy_transact(1::smallint,k,s.updated_at,'l243_bank_deposit',1000.11,null);
+ if r->'outcome'->>'moved'<>'1000.11' or (r->>'data')::jsonb->>'money'<>'59000.14' or ((r->>'data')::jsonb->>'bank')::numeric<>2234.67 then raise exception 'deposit failed %',r->'outcome';end if;
+ rr:=public.economy_transact(1::smallint,k,s.updated_at,'l243_bank_deposit',1000.11,null);
+ if rr->>'duplicate'<>'true' then raise exception 'idempotent';end if;
+ rr:=public.economy_receipt(1::smallint,k);if rr->>'found'<>'true' then raise exception 'receipt recovery';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bank_withdraw',0,'half');
+ if (r->'outcome'->>'moved')::numeric<>1117.33 or ((r->>'data')::jsonb->>'bank')::numeric<>1117.34 then raise exception 'withdraw half';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bank_withdraw',0,null);
+ if ((r->>'data')::jsonb->>'money')::numeric<>61234.81 or ((r->>'data')::jsonb->>'bank')::numeric<>0 then raise exception 'withdraw all lost cents';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bank_loan',null,null);
+ if ((r->>'data')::jsonb->>'loan')::numeric<>10000 or ((r->>'data')::jsonb->>'money')::numeric<>71234.81 then raise exception 'loan';end if;
+ execute 'reset role';
+ update crims_economy.l243_bank_clock set accrued_at=clock_timestamp()-interval '21 minutes' where user_id=u and slot=1;
+ execute 'set local role authenticated';
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bank_interest',null,null);
+ if (r->'outcome'->>'interest')::numeric<>80 or ((r->>'data')::jsonb->>'loan')::numeric<>10080 then raise exception 'interest';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bank_repay',0,null);
+ if ((r->>'data')::jsonb->>'loan')::numeric<>0 or ((r->>'data')::jsonb->>'money')::numeric<>61154.81 then raise exception 'repay';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bj_start',500,null);
+ a:=r->'outcome'->'hand';h:=(a->>'id')::uuid;
+ if a->>'done'='0' and (jsonb_array_length(a->'d')<>2 or a#>>'{d,1}'<>'1') then raise exception 'hidden dealer';end if;
+ if a->>'done'='0' then
+  select * into strict s from public.saves where user_id=u and slot=1;
+  rejected:=false;begin
+   perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bj_stand',null,gen_random_uuid()::text);
+  exception when others then rejected:=sqlerrm like '%HAND_CLOSED%';end;
+  if not rejected then raise exception 'mismatched hand not rejected';end if;
+  r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bj_stand',null,h::text);
+  if r->'outcome'->'hand'->>'done'<>'1' then raise exception 'stand';end if;
+ end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ rejected:=false;begin perform public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_bj_stand',null,h::text);
+ exception when others then rejected:=sqlerrm like '%HAND_CLOSED%';end;
+ if not rejected then raise exception 'settled hand double paid';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ b:=(s.data::jsonb->>'money')::numeric;
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'l243_day_trade',1000,null);
+ if ((r->>'data')::jsonb->>'money')::numeric<>b+(r->'outcome'->>'net')::numeric then raise exception 'daytrade';end if;
+ select * into strict s from public.saves where user_id=u and slot=1;
+ -- Common dispatch must preserve existing investments and receipt contract.
+ r:=public.economy_transact(1::smallint,gen_random_uuid(),s.updated_at,'league_claim',null,null);
+ if not (r?'outcome') then raise exception 'legacy dispatch';end if;
+ q:=public.economy_status(1::smallint);
+ if q->>'in_sync'<>'true' or (q->>'proven_batches')::integer<1 then raise exception 'reconciliation';end if;
+ q:=public.economy_statement(1::smallint,null,40);
+ if not exists(select 1 from jsonb_array_elements(q) v where v->>'proof'='server_calculated' and v->>'source'='l243_bank_deposit') then raise exception 'proof attached';end if;
+ rejected:=false;begin perform public.admin_economy_audit(1);exception when insufficient_privilege then rejected:=true;end;
+ if not rejected then raise exception 'non-admin read audit';end if;
+ execute 'reset role';
+ if has_table_privilege('authenticated','crims_economy.l243_blackjack','select') or has_function_privilege('anon','public.economy_transact(smallint,uuid,timestamptz,text,numeric,text)','execute') then raise exception 'permissions';end if;
+ before_v:=jsonb_build_object('money',100,'bank',100,'fii',0,'cdb',0,'loan',100,'ccu',0,'l214BankCarry',0);
+ after_v:=before_v||jsonb_build_object('loan',0);
+ if crims_economy.l231_reason(before_v,after_v,false)<>'UNVERIFIED_DEBT_REDUCTION' then raise exception 'free debt not blocked';end if;
+ if crims_economy.l231_reason(before_v,after_v||jsonb_build_object('money',0),false) is not null then raise exception 'legacy matched repayment rejected';end if;
+ perform set_config('crims.l243test',jsonb_build_object('deposit',true,'withdraw_exact_all',true,'withdraw_half',true,'loan',true,'interest',true,'repay',true,'blackjack_private',true,'settlement_single',true,'daytrade',true,'dispatch',true,'receipt_recovery',true,'idempotent',true,'reconciled',true,'proof',true,'non_admin_denied',true,'anon_denied',true,'debt_free_blocked',true)::text,true);
+end $test$;
+select current_setting('crims.l243test',true)::jsonb as tests;
