@@ -1,0 +1,11 @@
+# Crims Deluxe — Lote 246 (candidato de lançamento)
+- Mantém guarda de saldo L231/L245, permissões privadas, banco, CCoin e demais RPCs oficiais. Não migra/recalcula saldo existente.
+- Novos serviços: geladeira, restaurantes (entrada R$ 75, itens com preço fixo pago no pedido), lanchonete no mapa 2D, compra de casas comuns e reforma.
+- Recompensas/multas locais: entrega policial, blitz, combate/missão do mapa, Templo e vitória de basquete solo; limitadas por modalidade, intervalo, quantidade e teto bruto UTC por **conta**, não por slot. Apenas carteira em reais, nenhuma edição direta de saldo. Resultados locais são parcialmente comprovados.
+- Sinuca solo: entrada R$ 100–10.000, partida registrada, resultado declarado limitado, vitória até 1,9×, mínimo de 15 segundos, saldo diário compartilhado, liquidação única. Sinuca PvP gratuita segue servidor já existente.
+- Ações oficiais do 245 continuam disponíveis. Compra de casas VIP com CCoin, crédito de troca antigo, operação patrimonial sem registro, prêmio de modalidade não listada e demais rotas legadas bloqueadas permanecem indisponíveis. Comandas antigas podem ser arquivadas com confirmação, sem nova cobrança.
+- Fila de resultados locais agrupada a cada 5,5 s, protocolo de recuperação já existente, consulta de limite até 60 s.
+- A conta administrativa continua podendo alterar dinheiro e CCoin nos limites técnicos. Extrato mantém a classificação parcial.
+- Teto por nível **registrado pelo servidor**, não prova integral de progressão: 1–10 R$ 100 mil; 11–20 R$ 500 mil; 21–30 R$ 1 mi; 31–50 R$ 5 mi; 51–75 R$ 15 mi; 76–100 R$ 50 mi; acima de 100 R$ 100 mi. São valores máximos, ainda há tetos por modalidade.
+- Testes SQL em transação revertida, testes de sintaxe e mocks JavaScript. Chromium local indisponível; partida real e teste com jogadores simultâneos não verificados. Não existe garantia de inviolabilidade contra resultado local forjado: o servidor limita, mas não comprova integralmente.
+- Restauração: aplicar restore246.sql (preservando tabelas e comprovantes) e republicar index.html do backup 245. Não estornar movimentos legítimos após atualização.

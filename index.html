@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v245</title><script>(function(){
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v246</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6976,7 +6976,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=245;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=246;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -11230,7 +11230,7 @@ A.hsTab=function(k){if(["gestao","gela","quarto","mov"].includes(k))L16().casa.t
 A.hsRef=function(){const C_=L16().casa;if(!hsCur())return;if((C_.ref||0)>=HS_REF)return toast("Reforma no máximo.");const c=hsRefCost();if(!l227T("vida__hsRef",pay)(c))return;C_.ref=(C_.ref||0)+1;log("🔨 Reforma da casa: nível "+C_.ref+".");toast("🔨 Reforma nível "+C_.ref+"!")};
 A.hsEat=function(k){const x=FRIDGE.find(z=>z[0]===k);if(!x)return;if(!l227T("vida__hsEat",pay)(x[3]))return;for(const s in x[4])S[s]=Math.min(100,(S[s]||0)+x[4][s]);try{L8().tut.ate=true}catch(e){}log("🍽️ "+x[2]+".");toast(x[1]+" "+x[2])};
 {const _sl=A.sleep;A.sleep=function(){const L=L7(),done=L.last.sleep===S.day,r=_sl.apply(this,arguments);try{const h=hsCur();if(h&&!done&&L.last.sleep===S.day){const k=1+(L16().casa.ref||0)*.1;S.en=Math.min(100,S.en+Math.round(h[3]*k));S.hp=Math.min(100,S.hp+Math.round(h[4]*k))}}catch(e){}return r}}
-function hsCatalog(){const C_=L16().casa;return `<div class="hs-cat">${HS.map((h,i)=>{const own=C_.own===i,low=C_.own>i,cred=C_.own>=0&&!own&&!low?Math.round(hsValue()*.7):0;return `<div class="hs-it${own?" on":""}">${hsSvg(i)}<b>${h[1]}</b><small>Dormir +${h[3]} energia · +${h[4]} vida</small>${own?`<button class="on" disabled>✓ Sua casa</button>`:low?`<button class="s2" disabled>Já tem melhor</button>`:B(M(h[2]-cred),"hsBuy",i,"y",S.money<h[2]-cred)}</div>`}).join("")}</div>`}
+function hsCatalog(){const C_=L16().casa;return `<div class="hs-cat">${HS.map((h,i)=>{const own=C_.own===i,low=C_.own>i,cred=!l43Sess()&&C_.own>=0&&!own&&!low?Math.round(hsValue()*.7):0;return `<div class="hs-it${own?" on":""}">${hsSvg(i)}<b>${h[1]}</b><small>Dormir +${h[3]} energia · +${h[4]} vida</small>${own?`<button class="on" disabled>✓ Sua casa</button>`:low?`<button class="s2" disabled>Já tem melhor</button>`:B(M(h[2]-cred),"hsBuy",i,"y",S.money<h[2]-cred)}</div>`}).join("")}</div>`}
 function hsInside(){const C_=L16().casa,h=hsCur(),i=C_.own,L=L7(),tab=C_.tab||"gestao";
  const tabs=[["gestao","🛠️","Gestão","Reforma e cômodos"],["gela","🧊","Geladeira","Comida e bebida"],["quarto","🛏️","Quarto","Dormir"],["mov","🛋️","Móveis","Seus móveis"]];
  const top=`<div class="card hs-in"><div class="hs-inhd">${B("⬅ Sair","hsOut","","s2")}<div><small>DENTRO DE CASA</small><b>${h[1]}</b></div></div><div class="hs-tabs">${tabs.map(([k,ic,n,d])=>`<button class="hs-tab${k===tab?" on":""}" data-a="hsTab" data-p="${k}"><i>${ic}</i><b>${n}</b><small>${d}</small></button>`).join("")}</div></div>`;
@@ -15013,7 +15013,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=245;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=246;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16443,7 +16443,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v245";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v246";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16484,7 +16484,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=245;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=246;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -39079,7 +39079,7 @@ async function l243Recover(){
 }
 A.l243Recover=l243Recover;
 A.l243Refresh=async()=>{await l243Refresh(true);try{R(1)}catch(e){}};
-async function l243Run(action,amount=null,item=null){
+async function l243Run(action,amount=null,item=null,requestId=null){
  if(!l43Sess())return toast("Entre na conta para movimentar o saldo online.");
  if(L243.busy||L43.busy||L232.busy||L238.busy)return toast("Aguarde a operação anterior.");
  const owner=S;L243.busy=true;L238.busy=true;let locked=false,s=null,id=null,b=null;
@@ -39089,7 +39089,7 @@ async function l243Run(action,amount=null,item=null){
   if(!await l43Up(false)||!l232Same(owner,s)||L43.paused)throw Error("CD3_L232_REVISION");
   const rev=l43Meta().at;if(!rev)throw Error("CD3_L232_NO_SAVE");
   L43.busy=1;locked=true;l231Settle();
-  const snapshot=JSON.parse(JSON.stringify(S));id=l231Uuid();
+  const snapshot=JSON.parse(JSON.stringify(S));id=requestId||l231Uuid();
   b={p_slot:+CD3_SLOT,p_request:id,p_revision:rev,p_action:action,p_amount:amount,p_item:item==null?null:String(item)};
   const r=await l43Fetch("/rest/v1/rpc/economy_transact",{m:"POST",tok:s.at,b});
   if(!l232Same(owner,s))return null;
@@ -39100,7 +39100,7 @@ async function l243Run(action,amount=null,item=null){
   if(r.outcome?.hand&&L243.q&&L243.uid===s.uid)L243.q.blackjack=r.outcome.hand;
   L243.stamp=0;return r.outcome;
  }catch(e){toast("⚠️ "+l232Why(e));return null}
- finally{if(locked)L43.busy=0;L238.busy=false;L243.busy=false;l243Refresh(true).then(()=>{try{R(1)}catch(e){}});try{R(1)}catch(e){}}
+ finally{if(locked)L43.busy=0;L238.busy=false;L243.busy=false;l243Refresh(action!=="l246_hybrid").then(()=>{try{R(1)}catch(e){}});try{R(1)}catch(e){}}
 }
 function l243Amount(raw){if(raw==="all")return 0;const x=l242Decimal(raw);if(x===null||x.startsWith("-")||!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(x))return null;const n=Number(x);return Number.isFinite(n)&&l242Decimal(String(n))===x?n:null}
 function l243BankAction(action,raw,item=null){
@@ -39447,6 +39447,182 @@ l245Bind("clubCup",k=>A.l245Enter(k));l245Bind("startRaceChamp",()=>A.l245Enter(
 {const old=l232Why;l232Why=function(e){const m=String(e?.message||e||"");if(/L245_UNPROVEN|SERVER_TRANSACTION_REQUIRED/.test(m))return "Operação sem comprovação no servidor. Nenhum valor cobrado.";if(/L245_OPEN/.test(m))return "Já existe uma operação oficial ativa ou concluída hoje.";if(/L245_UNAVAILABLE/.test(m))return "Você não atende aos requisitos deste serviço.";return old.apply(this,arguments)}}
 Object.assign(L243_LABELS,{l245_match:"Futebol oficial",l245_tour_enter:"Inscrição oficial",l245_tour_play:"Competição: rodada oficial",l245_tour_close:"Encerramento de competição",l245_patrol_start:"Patrulha oficial",l245_patrol_decide:"Patrulha: resultado",l245_service:"Serviço verificado",l245_tut:"Tutorial comprovado",l245_stage_start:"Apresentação oficial",l245_stage_claim:"Apresentação: prêmio",l245_exam_start:"Exame OAB",l245_exam_answer:"Exame OAB: resposta",l245_office_new:"Escritório oficial",l245_office_day:"Escritório: renda"});
 try{L81_LOG.unshift(["Lote 245","30/12/2026","Economia estrita","O servidor autoriza toda alteração dos sete saldos. Rotas sem comprovação bloqueadas. Futebol, corridas, patrulha, prova OAB e serviços oficiais. Saldos e progresso anteriores preservados."])}catch(e){}
+
+
+/* ===== Lote 246 · economia híbrida controlada =====
+ * Animações e resultados locais não alteram saldos. Somente RPCs postam reais.
+ * Origem local = comprovação parcial (não é anticheat integral de minigame).
+ */
+const L246={key:"",queue:[],batch:null,busy:false,last:0,stats:null,statsAt:0,statsBusy:false,poolBusy:false};
+const L246_TAGS=new Set(["mapa__l200Delivery","mapa__l195BlitzAction","mapa__l200Capture","mapa__l142Faint","mapa__l144Busted","mapa__l142Win","mapa__l144MWin","mapa__l145CopDown","mapa__l147RetStep","rpg__rpgVictory","rpg__l22Reward","rpg__dunDoor","basquete__l190BbEnd"]);
+function l246Key(){const u=l43Sess()?.uid;return u?"cd3_l246_"+u+"_"+CD3_SLOT:""}
+function l246Context(){
+ const k=l246Key();if(k===L246.key)return k;
+ L246.key=k;L246.queue=[];L246.batch=null;L246.stats=null;L246.statsAt=0;
+ if(k)try{const p=JSON.parse(localStorage.getItem(k)||"{}");L246.queue=Array.isArray(p.queue)?p.queue.slice(0,64):[];L246.batch=p.batch&&typeof p.batch.id==="string"&&Array.isArray(p.batch.entries)?p.batch:null}catch(e){}
+ return k
+}
+function l246Persist(k){if(k&&k===L246.key)try{localStorage.setItem(k,JSON.stringify({queue:L246.queue,batch:L246.batch}))}catch(e){console.warn("Fila monetária local indisponível")}}
+function l246Queue(tag,delta){
+ const k=l246Context();if(!k||!L246_TAGS.has(tag)||!Number.isFinite(delta)||!delta)return false;
+ delta=Math.round(Math.max(-1e8,Math.min(1e8,delta))*100)/100;if(!delta)return false;
+ // Combine multiple rewards from a single local result, before the next flush.
+ const last=L246.queue[L246.queue.length-1];
+ if(last&&last[0]===tag&&Math.sign(last[1])===Math.sign(delta))last[1]=Math.round(Math.max(-1e8,Math.min(1e8,last[1]+delta))*100)/100;
+ else if(L246.queue.length<64)L246.queue.push([tag,delta]);
+ else {toast("Fila econômica cheia. Aguarde a conexão.");return false}
+ l246Persist(k);return true
+}
+// Intercept ONLY the explicitly listed local monetary sites. Other wallet writes
+// still pass through the strict L245 rollback and receipt guard.
+{const old=l227T;l227T=function(tag,x){
+ if(!l245Online()||x!==S||!L246_TAGS.has(tag)||L224_SUSPEND)return old.apply(this,arguments);
+ return new Proxy(x,{set(t,k,v){
+  if(k!=="money")return Reflect.set(t,k,v);
+  const d=Number(v)-Number(t.money);if(d)l246Queue(tag,d);
+  return true;
+ }});
+}}
+async function l246Flush(){
+ const k=l246Context(),sess=l43Sess();if(!k||!sess||L246.busy||L243.busy||L43.busy||L232.busy||L238.busy||L43.paused)return;
+ if(Date.now()-L246.last<5500||!L246.batch&&!L246.queue.length)return;
+ const pend=l243Pending(sess.uid,+CD3_SLOT);
+ if(pend){if(L246.batch?.id===pend.p_request){L246.batch=null;l246Persist(k)}return}
+ if(!L246.batch){L246.batch={id:l231Uuid(),entries:L246.queue.splice(0,16)};l246Persist(k)}
+ const b=L246.batch;L246.busy=true;L246.last=Date.now();
+ try{
+  const o=await l243Run("l246_hybrid",null,JSON.stringify(b.entries),b.id);
+  if(k!==l246Context()||L246.batch?.id!==b.id)return;
+  // Unknown response is owned by the existing durable recovery protocol.
+  const pending=l243Pending(sess.uid,+CD3_SLOT);
+  L246.batch=null;l246Persist(k);
+  if(o){L246.stats={...(L246.stats||{}),cap:o.daily_cap,used:o.daily_used};L246.statsAt=Date.now();
+    if(o.money)toast("💰 Resultado local confirmado dentro dos limites: "+M(Number(o.money)));
+    if(o.entries?.some(x=>Number(x.requested)!==Number(x.paid)))toast("🛡️ Recompensa ou multa ajustada ao limite do servidor.");
+  }else if(!pending)toast("Não foi possível confirmar este lote de resultados locais. Nenhum ganho foi lançado.");
+ }finally{L246.busy=false}
+}
+setInterval(()=>{l246Flush().catch(e=>console.warn("L246 fila",e))},5500);
+async function l246Stats(force=false){
+ const k=l246Context();if(!k||L246.statsBusy||!force&&L246.statsAt&&Date.now()-L246.statsAt<60000)return L246.stats;
+ L246.statsBusy=true;L246.statsAt=Date.now();
+ try{const s=await l43Tok();if(!s||k!==l246Key())return null;
+  const q=await l43Fetch("/rest/v1/rpc/economy_hybrid_status",{m:"POST",tok:s.at,b:{p_slot:+CD3_SLOT},timeoutMs:8000});
+  if(k===l246Key()){L246.stats=q;return q}
+ }catch(e){return null}finally{L246.statsBusy=false}
+}
+async function l246Service(k){
+ const o=await l243Run("l246_service",null,k);if(o){toast("✅ Serviço confirmado · "+M(Number(o.cost)));try{R(1)}catch(e){}}
+ return o
+}
+l245Bind("hsEat",async k=>{const x=FRIDGE.find(z=>z[0]===k);if(!x)return;return l246Service("fridge:"+k)});
+l245Bind("hsBuy",async i=>{i=Number(i);const h=HS[i];if(i>=4)return toast("Moradia VIP: compra em CCoin permanece bloqueada até registro oficial.");if(!h||L16().casa.own>=i)return toast("Você já possui esta moradia ou uma melhor.");
+ const owner=S;if(!await uiConfirm("Comprar "+h[1]+" por "+M(h[2])+"? Compra confirmada pelo servidor, sem crédito de troca não registrado." )||owner!==S)return;
+ const o=await l246Service("house:buy:"+i);if(o)try{l48SyncCasa()}catch(e){}return o});
+l245Bind("hsRef",async()=>{const o=await l246Service("house:ref");if(o)try{l48SyncCasa()}catch(e){}return o});
+// In the restaurant the catalog prices are fixed online. Each order is paid
+// before its effects, so a forged tab or unpaid bill cannot grant free services.
+{const old=l24RestPrice;l24RestPrice=function(r,base){return l245Online()?Number(base):old.apply(this,arguments)}}
+{const old=l24RestGen;l24RestGen=function(){const result=old.apply(this,arguments);if(l245Online())for(const r of L24().rest.list||[]){r.tk=75;r.mul=1}return result}}
+l245Bind("l24RestEnter",async i=>{
+ i=Number(i);const owner=S,R_=L24().rest;l24RestGen();const r=R_.list[i];if(!r||R_.at>=0)return;
+ if(S.jail>0||S.hosp>0)return toast("Você não pode sair agora.");
+ const o=await l246Service("rest:entry");if(!o||owner!==S)return;
+ const q=L24().rest;q.at=i;q.bill=[];q.tab="comida";q.t0=Date.now();q.msg="Entrada paga. Pedidos são cobrados na hora.";log("🍽️ Entrou na "+r.n);save();R(1);
+});
+l245Bind("l24RestBuy",async p=>{
+ const owner=S,r=l24RestCur();if(!r)return;
+ const [tab,j0]=String(p).split("|"),j=Number(j0),it=(l24RestItems(r,tab)||[])[j];if(!it)return;
+ const o=await l246Service("rest:"+(tab==="comida"?r.k:"all")+":"+tab+":"+j);if(!o||owner!==S)return;
+ const q=L24().rest;if(q.at>=0){q.msg=it[1]+" "+it[0]+" · "+M(Number(o.cost))+" pago.";q.log.unshift("Dia "+S.day+": "+r.n+" · "+it[0]+" · "+M(Number(o.cost))+" pago");q.log=q.log.slice(0,6);save();R(1)}
+});
+l245Bind("l24RestPay",()=>toast("Os novos pedidos são pagos na hora. Não há cobrança adicional."));
+l245Bind("l24RestLeave",async()=>{const q=L24().rest;if(q.bill?.length){if(!await uiConfirm("A comanda anterior à atualização será arquivada sem nova cobrança. Sair?"))return;q.legacyBill=(q.legacyBill||[]).concat(q.bill).slice(-40)}q.bill=[];q.at=-1;q.msg="";save();R(1)});
+{const old=l147Buy;l147Buy=async function(i){
+ if(!l245Online())return old.apply(this,arguments);
+ const owner=S,f=L147_FOOD[+i];if(!f)return;
+ const o=await l246Service("kiosk:"+Number(i));if(!o||owner!==S)return;
+ if(!L141.on)return;
+ const st=l144St();if(st.gf&&L146.g&&!L146.g.hid&&f[3]>0){st.gf.hp=Math.min(st.gf.mx,st.gf.hp+f[3]);L146.g.say="Obrigada!";L146.g.sayT=3}
+ if(f[4]==="boost")L147.boost=60;if(f[4]==="smoke")L147.smoke=4;
+ l141Msg(f[0]+" "+f[1]+" · pagamento confirmado",1600);try{save();l147Food()}catch(e){}
+}}
+function l246PoolLocal(id,bet){
+ l208Local().game={on:true,bet,state:l208Rack(),res:"",l246Id:id,l246At:Date.now()};
+ L208UI.st=l208Solo().state;L208UI.anim=null;L208UI.angle=0;L208UI.sx=L208UI.sy=0;L208UI.aiAt=0;save();l208Hud(true);
+}
+{const old=l208New;l208New=async function(){
+ if(!l245Online())return old.apply(this,arguments);
+ if(L246.poolBusy||l208Solo()?.on)return;
+ const owner=S,bet=l15Bet();if(!Number.isFinite(bet)||bet<100||bet>10000||Math.round(bet*100)!==bet*100)return toast("Aposta solo online: R$ 100 a R$ 10.000.");
+ L246.poolBusy=true;
+ try{
+  const q=await l246Stats(true);if(!q||owner!==S)return toast("Não foi possível consultar a partida registrada.");
+  if(q.pool){
+   const g=l208Solo();if(g?.l246Id===q.pool.id&&!g.on&&g.res){toast("Confirme o resultado da partida anterior antes de começar outra.");return;}
+   if(!await uiConfirm("Existe uma aposta registrada. Retomar a partida sem nova cobrança?")||owner!==S)return;
+   l246PoolLocal(q.pool.id,Number(q.pool.bet));return;
+  }
+  const o=await l243Run("l246_pool_start",bet);if(o&&owner===S){l246PoolLocal(o.id,Number(o.bet));L246.statsAt=0}
+ }finally{L246.poolBusy=false}
+}}
+async function l246PoolFinish(g){
+ if(!g?.l246Id||L246.poolBusy||g.l246Paid||!l245Online())return;
+ const owner=S;const key=l246Key();L246.poolBusy=true;
+ try{
+  const wait=Math.max(0,15500-(Date.now()-Number(g.l246At||0)));
+  if(g.res==="win"&&wait)await new Promise(r=>setTimeout(r,wait));
+  if(owner!==S||key!==l246Key()||l208Solo()!==g)return;
+  // Retain the finished match if another operation is busy; player may retry.
+  if(L243.busy||L43.busy||L232.busy||L238.busy||L43.paused)return;
+  const q=await l246Stats(true);if(!q||owner!==S||l208Solo()!==g)return;
+  if(q.pool?.id!==g.l246Id){g.l246Paid=true;save();toast("🎱 Partida já encerrada no servidor. Consulte o extrato.");return}
+  const o=await l243Run("l246_pool_end",null,g.l246Id+"|"+(g.res==="win"?"win":"lose"));
+  if(o&&owner===S&&l208Solo()===g){g.l246Paid=true;g.l246Prize=Number(o.money)||0;save();toast("🎱 Sinuca: "+(o.win?"prêmio confirmado "+M(g.l246Prize):"partida encerrada"));l208Hud(true)}
+ }finally{L246.poolBusy=false}
+}
+{const old=l208Settle;l208Settle=function(g){
+ if(!l245Online())return old.apply(this,arguments);
+ if(!g||!g.on||g.state.winner===null)return;
+ g.on=false;g.res=g.state.winner===0?"win":"lose";
+ try{l22CampRes("sin",g.res,0)}catch(e){}
+ if(g.l246Id){toast("🎱 Resultado da sinuca aguardando confirmação.");void l246PoolFinish(g)}
+ else toast("🎱 Partida anterior encerrada sem nova aposta ou prêmio.");
+}}
+setInterval(()=>{if(l245Online()){const g=l208Solo();if(g?.l246Id&&!g.on&&g.res&&!g.l246Paid&&!L246.poolBusy&&!L43.paused){void l246PoolFinish(g)}}},30000);
+{const old=l232Why;l232Why=function(e){
+ const s=String(e?.message||e);if(/L246_POOL_OPEN/.test(s))return "Já há uma partida de sinuca registrada.";
+ if(/L246_POOL_CLOSED/.test(s))return "A partida já foi encerrada no servidor.";
+ if(/L246_UNAVAILABLE/.test(s))return "Serviço indisponível neste momento.";
+ if(/L246_COOLDOWN/.test(s))return "Aguarde alguns segundos antes de repetir.";
+ return old.apply(this,arguments);
+}}
+{const old=l245Panel;l245Panel=function(section){
+ const h=old.apply(this,arguments);return l245Online()?h.replace("Ações locais no mapa não pagam.","Resultados locais do mapa passam por limites e são comprovados parcialmente.").replace("Nenhum pagamento ou despesa local é autorizado.","Serviços oficiais e recompensas locais limitadas são lançados pelo servidor.").replace("As operações sem comprovação permanecem bloqueadas.","Operações sem regra segura permanecem bloqueadas."):h;
+}}
+A.l246Refresh=async()=>{await l246Stats(true);R(1)};
+function l246Card(){
+ if(!l245Online())return "";
+ l246Context();if(!L246.statsBusy&&Date.now()-L246.statsAt>60000)l246Stats().then(()=>{if(V==="sys"||V==="bco")R(1)});
+ const q=L246.stats;
+ return C("🛡️ Economia híbrida",'<p>Saldo, banco, CCoin e patrimônio financeiro continuam sob controle do servidor. Resultados locais permitidos têm comprovação parcial e teto por conta (dia UTC).</p>'+(q?'<p>Recompensas locais: <b>'+M(Number(q.used||0))+' / '+M(Number(q.cap||0))+'</b></p>':'<p>Consulte o limite diário.</p>')+'<p>Fila local: '+(L246.queue.length+(L246.batch?.entries?.length||0))+' lançamento(s) aguardando confirmação.</p>'+B("Atualizar limites","l246Refresh","","s2"));
+}
+for(const k of ["sys","bco"]){const old=VW[k];if(typeof old==="function")VW[k]=function(){return l246Card()+old.apply(this,arguments)}}
+try{L243_LABELS.l246_service="Serviço com preço oficial";L243_LABELS.l246_hybrid="Recompensa local limitada";L243_LABELS.l246_pool_start="Sinuca: ingresso";L243_LABELS.l246_pool_end="Sinuca: liquidação parcial"}catch(e){}
+try{L81_LOG.unshift(["Lote 246","30/12/2026","Economia híbrida","Serviços com preços oficiais, recompensas locais limitadas, sinuca solo com entrada registrada e teto diário por conta. Banco, CCoin e saldo continuam protegidos."])}catch(e){}
+
+{const old=l24RestInside;l24RestInside=function(r){
+ if(!l245Online())return old.apply(this,arguments);
+ const q=L24().rest,tab=q.tab||"comida",items=l24RestItems(r,tab)||[];
+ return C("🍽️ "+esc(r.n),l24RestScene(r)+'<p>'+esc(q.msg||"Escolha um item. O servidor cobra o pedido na hora.")+'</p>'+B("Sair","l24RestLeave","","s2")
+  +'<div class="l7-row">'+["comida","bebida","cigarro"].map(t=>B(t,"l24RestTab",t,t===tab?"y":"s2")).join("")+'</div>'
+  +items.map((it,j)=>'<div class="it"><div><b>'+it[1]+' '+esc(it[0])+'</b><br><small>'+esc(fxText(it[3]))+'</small></div>'+B(M(it[2]),"l24RestBuy",tab+"|"+j,"y",S.money<it[2])+'</div>').join("")
+  +'<p class="rpg-hint">Preços fixos, pedidos pagos imediatamente. Nenhuma cobrança adicional no caixa.</p>');
+}}
+{const old=l24RestList;l24RestList=function(){
+ if(!l245Online())return old.apply(this,arguments);l24RestGen();const q=L24().rest;
+ return C("🍽️ Restaurantes da cidade",'<p>Entrada R$ 75. Escolha um restaurante; os preços dos pedidos são fixos.</p>'+q.list.map((r,i)=>'<div class="it"><div><b>'+esc(r.n)+'</b><br><small>'+esc(BAI[r.b][2])+'</small></div>'+B("Entrar · R$ 75","l24RestEnter",i,"g",S.money<75)+'</div>').join(""));
+}}
 
 </script>
 </body></html>
