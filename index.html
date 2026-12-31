@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v246</title><script>(function(){
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v247</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6976,7 +6976,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=246;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=247;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -7153,7 +7153,7 @@ function l224Reset(before,next,source,finish){
 
 /* Lote 234: o rastreio L231 precisa existir antes do primeiro tick, da renda e de L82(). */
 var L231=(typeof L231!=="undefined"&&L231)||{mode:"loading",group:null,visit:null,uid:null,busy:false,activity:null,days:7,admin:null,error:"",held:0,lastNotice:0};
-function l231Strict(){try{return !!(L231&&L231.mode!=="observe"&&typeof l43Sess==="function"&&l43Sess())}catch(e){return false}}
+function l231Strict(){return false}
 function l231Diff(a,b){return l224Sum([String(a),String(b).startsWith("-")?String(b).slice(1):"-"+b])}
 function l231Positive(v){const p=l224Parts(v);return p!==null&&p.n>0n}
 function l231Compare(a,b){const p=l224Parts(l231Diff(a,b));return p?p.n>0n?1:p.n<0n?-1:0:NaN}
@@ -7579,7 +7579,7 @@ function collectWealthTax(){return 0}
 function newDay(){S.day++;try{rpgState();rpgDaily()}catch(e){console.error("RPG:",e)}try{imvDaily()}catch(e){console.error("Imóveis:",e)}settleUndergroundRace();if(S.day%3===0)refreshUsedCarMarket();settleCDB();settleFII();settleIndustry();
  const mg=S.raceMgmt||{};let raceWages=(mg.drivers||[]).reduce((a,d)=>a+(Number(d.wage)||0),0)+(Number(mg.mechanics)||0)*12000+(Number(mg.facility)||0)*5000; if(raceWages){const paid=Math.min(S.money,raceWages);l227T("corridas__newDay",S).money-=paid;log("🏎️ Folha do automobilismo: −"+M(paid)+(paid<raceWages?" (caixa insuficiente)":"")+".");if(paid<raceWages){mg.unpaid=(mg.unpaid||0)+1;if(mg.unpaid>=2){const q=(mg.drivers||[]).pop();if(q)log("🏎️ "+q.name+" deixou a equipe por salários atrasados.");else if(mg.mechanics>0){mg.mechanics--;log("🔧 Um mecânico pediu demissão por salários atrasados.")}mg.unpaid=0}}else mg.unpaid=0}
  if(mg.sponsor&&mg.sponsor.days>0){const sp=mg.sponsor;l227T("corridas__newDay",S).money+=sp.daily;sp.earned=(sp.earned||0)+sp.daily;sp.days--;if(sp.days<=0){const races=(mg.totalRaces||0)-(sp.racesAtSign||0);if(races>=2){l227T("corridas__newDay",S).money+=sp.bonus;log("🤝 Patrocínio concluído: "+sp.name+" · bônus por cumprir 2 corridas: "+M(sp.bonus)+".")}else log("⚠️ Patrocínio encerrado sem bônus: faltaram corridas para cumprir a meta.");mg.sponsor=null}else log("🤝 Patrocínio "+sp.name+": +"+M(sp.daily)+" · "+sp.days+" dia(s) restante(s).")}
- wcAdvance();clubDaily();if(S.gm>0)S.gm--;if(!S.fc)fcnew();S.fc.d++;if(S.fc.d>=2){S.fc.d=0;playRound()}if(S.day%5==0){S.lot.pz=Math.min(ri(1,10)*1e6,lotCap());log("🎟️ Novo prêmio da loteria: "+M(S.lot.pz))}let dv=0;for(const k in S.stk)dv+=S.stk[k].sh*S.stk[k].p*.0005;l227T("bolsa__newDay",S).money+=dv;if(S.loan>0)l227T("banco__newDay",S).loan=Math.min(Math.ceil(S.loan*1.008),Math.max(S.loan,S.lv*40000));collectWealthTax()
+ wcAdvance();clubDaily();if(S.gm>0)S.gm--;if(!S.fc)fcnew();S.fc.d++;if(S.fc.d>=2){S.fc.d=0;playRound()}if(S.day%5==0){S.lot.pz=Math.min(ri(1,10)*1e6,lotCap());log("🎟️ Novo prêmio da loteria: "+M(S.lot.pz))}let dv=0;for(const k in S.stk)dv+=S.stk[k].sh*S.stk[k].p*.0005;l227T("bolsa__newDay",S).money+=dv;if(S.loan>0&&!l43Sess())l227T("banco__newDay",S).loan=Math.min(Math.ceil(S.loan*1.008),Math.max(S.loan,S.lv*40000));collectWealthTax()
  const m=Object.keys(S.ter).filter(k=>k!="cen");if(m.length&&Math.random()<.3){const mid=m[ri(0,m.length-1)],d=DIS.find(x=>x[0]==mid);if(d&&pw()<d[4]*rnd(.7,1.2)){delete S.ter[d[0]];log("⚠️ Rivais tomaram "+d[1]+".")}else log("🛡️ Você repeliu um ataque rival em "+d[1]+".")}
  log("📅 Dia "+S.day+" · dividendos (0,05%): "+M(dv))}
 function step(dt,incomeFactor=1){try{stepRpgSystems(dt)}catch(e){console.error("RPG:",e)}try{clubStep(dt,incomeFactor)}catch(e){}l224With(incomeFactor<1?"renda_passiva_offline":"renda_passiva",()=>{if(!(typeof l231Strict==="function"&&l231Strict()))S.money+=inc()*dt/300*incomeFactor});S.hu=Math.max(0,S.hu-.03*dt);S.th=Math.max(0,S.th-.04*dt);S.en=Math.min(100,S.en+(.1*(1+S.staminaLevel*.0125))*dt);S.stamina=Math.min(100+S.staminaLevel*5,S.stamina+(.035+S.staminaLevel*.004)*dt);
@@ -11679,7 +11679,7 @@ function polDay(){const P=POL();if(S.day>=P.next)polElection();
 {const _a=A.sellAll;if(_a)A.sellAll=function(){const m0=S.money,r=_a.apply(this,arguments);try{const g=S.money-m0,mu=polMul("black");if(g>0&&mu!==1)l227T("crime__sellAll",S).money+=Math.round(g*(mu-1))}catch(e){}return r}}
 /* Lote 211: a lei antiga não gera cobrança adicional de patrimônio. */
 {const _s=step;step=function(dt){const h0=S.heat||0,r=_s.apply(this,arguments);try{const d=h0-(S.heat||0),mu=polMul("heat");if(d>0&&mu!==1)S.heat=clamp((S.heat||0)-d*(mu-1),0,100)}catch(e){}return r}}
-{const _nd=newDay;newDay=function(){const l0=S.loan||0;const r=_nd.apply(this,arguments);try{if(l0>0&&S.loan>0){const rt=polMul("juros");if(rt!==.008)l227T("banco__newDay",S).loan=Math.max(0,Math.ceil(S.loan/1.008*(1+rt)))}polDay()}catch(e){console.error("Política:",e)}return r}}
+{const _nd=newDay;newDay=function(){const l0=S.loan||0;const r=_nd.apply(this,arguments);try{if(!l43Sess()&&l0>0&&S.loan>0){const rt=polMul("juros");if(rt!==.008)l227T("banco__newDay",S).loan=Math.max(0,Math.ceil(S.loan/1.008*(1+rt)))}polDay()}catch(e){console.error("Política:",e)}return r}}
 {const _bd=bvDaily;bvDaily=function(){const r=_bd.apply(this,arguments);try{const d=polMul("bv");if(d){const B_=bvState();BV.forEach(c=>{const q=B_.m[c[0]];if(q)q.fair*=1+d})}}catch(e){}return r}}
 {const _o=bvOpen;bvOpen=function(){return _o.apply(this,arguments)&&!polMktClosed()}}
 {const _b=bvBuy,_s2=bvSell;bvBuy=function(){if(polMktClosed())return toast("🏛️ O Presidente fechou o mercado financeiro até o dia "+POL().mkt+".");return _b.apply(this,arguments)};bvSell=function(){if(polMktClosed())return toast("🏛️ O Presidente fechou o mercado financeiro até o dia "+POL().mkt+".");return _s2.apply(this,arguments)}}
@@ -13059,7 +13059,7 @@ function L25(){if(!S.l25)S.l25={set:{}};if(!S.l25.set)S.l25.set={};return S.l25}
 {const _ps=A.polSet;A.polSet=function(p){const [k,v]=String(p).split("|"),P=POL();if(polIsMe()&&POL_SET[k]&&P[k]!==+v){const L=L25();if(L.set[k]===S.day)return toast("⏳ "+POL_SET[k][0]+" já foi mudado hoje. Pode mudar de novo amanhã (dia "+(S.day+1)+").");const b=P[k],r=_ps.apply(this,arguments);if(P[k]!==b)L.set[k]=S.day;return r}return _ps.apply(this,arguments)}}
 {const _v=VW.polit;VW.polit=function(){let h=_v.apply(this,arguments);try{const P=POL();if((P.tab||"ele")==="casa"&&polIsMe()){const L=L25(),done=Object.keys(POL_SET).filter(k=>L.set[k]===S.day).map(k=>POL_SET[k][0]);h=h.replace(/(<h3 class="l17-h3">⚙️ Economia do país<\/h3>)/,`$1<div class="l25-cd">⏳ Cada ajuste pode mudar 1 vez por dia.${done.length?" Já mudou hoje: <b>"+done.join(", ")+"</b>.":""}</div>`)}}catch(e){}return h}}
 /* 3. Dívida: com juros 0,5% e dívida grande, ela diminuía sozinha; com 0,8% ficava congelada (crédito de 100 bi saía de graça). Agora cresce pelos juros do Presidente até 2× o limite. */
-{const _nd=newDay;newDay=function(){const l0=S.loan||0;const r=_nd.apply(this,arguments);try{if(l0>0&&S.loan>0&&S.loan>=l0*.98){const rt=polMul("juros"),cap=Math.max(l0,2*polLimit());l227T("banco__newDay",S).loan=Math.min(Math.ceil(l0*(1+rt)),cap)}}catch(e){}return r}}
+{const _nd=newDay;newDay=function(){const l0=S.loan||0;const r=_nd.apply(this,arguments);try{if(!l43Sess()&&l0>0&&S.loan>0&&S.loan>=l0*.98){const rt=polMul("juros"),cap=Math.max(l0,2*polLimit());l227T("banco__newDay",S).loan=Math.min(Math.ceil(l0*(1+rt)),cap)}}catch(e){}return r}}
 /* 4. Tempo fora do jogo: fome e sede zeravam, o personagem morria várias vezes e perdia milhões. Fora do jogo ele se cuida sozinho. */
 let L25_OFF=false;
 {const _st=step;step=function(){const r=_st.apply(this,arguments);if(L25_OFF){try{S.hu=Math.max(S.hu,30);S.th=Math.max(S.th,30);S.hp=Math.max(S.hp,40);if(S.en!=null)S.en=Math.max(S.en,10)}catch(e){}}return r}}
@@ -15013,7 +15013,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=246;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=247;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16443,7 +16443,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v246";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v247";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16484,7 +16484,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=246;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=247;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -36795,9 +36795,14 @@ function l230Cover(){const on=l230Busy();document.body.classList.toggle("l230-on
 {const _s=l218Sync;l218Sync=function(){const r=_s.apply(this,arguments);l230Cover();return r}}
 for(const [get,set] of [[()=>l141Open,f=>l141Open=f],[()=>l141Close,f=>l141Close=f],[()=>l76Open,f=>l76Open=f],[()=>l76Close,f=>l76Close=f]]){const f=get();set(function(){try{return f.apply(this,arguments)}finally{l230Cover()}})}
 
+
+/* Snapshot of the established gameplay before strict economy wrappers. */
+const L247_BASE_A={...A}, L247_BASE_VW={...VW}, L247_BASE_ACH=ACH.map(a=>a[2]);
+const L247_BASE_F={pay,l214Debit,l214CCAdj,l33Bank,l227T,l91Renda,clubDaily,settleIndustry,imvDaily,l40EscDay,imvSmartBuy,l34BizAuto,l23AutoSell,l156CSell,l156YBuy,l156YSell,l156YVal,l156CVal,relSV,l147Buy,l159Buy,l30QuizEnd,l40Resolve,l39CrP,l24RestGen,l24RestPrice,l24RestInside,l24RestList,clubMatch,startClubLeague,fbLiveSettle,l23Result,newDay,step,check,settleCDB,settleFII,l208New,l208Settle};
+const L247_BASE_DAILY=Object.fromEntries(Object.getOwnPropertyNames(window).filter(n=>/(Day|Daily)$/.test(n)&&typeof window[n]==="function").map(n=>[n,window[n]]));
 /* ===== Lote 231 · Segurança financeira e histórico de atividade ===== */
 var L231=(typeof L231!=="undefined"&&L231)||{mode:"loading",group:null,visit:null,uid:null,busy:false,activity:null,days:7,admin:null,error:"",held:0,lastNotice:0};
-function l231Strict(){return !!(L231&&L231.mode!=="observe"&&l43Sess())}
+function l231Strict(){return false}
 function l231Diff(a,b){return l224Sum([String(a),String(b).startsWith("-")?String(b).slice(1):"-"+b])}
 function l231Positive(v){const p=l224Parts(v);return p!==null&&p.n>0n}
 function l231Compare(a,b){const p=l224Parts(l231Diff(a,b));return p?p.n>0n?1:p.n<0n?-1:0:NaN}
@@ -36893,7 +36898,7 @@ function l231Duration(s){s=Math.max(0,Math.floor(Number(s)||0));return Math.floo
 function l231Panel(){
  if(!l43Sess())return "";
  const mode=L231.mode;
- const econ=mode==="enforce"?"Bloqueio rigoroso ativo. Somente créditos confirmados pelo servidor serão reconhecidos. Pagamentos ainda não migrados estão suspensos.":"observe"===mode?"Fiscal em observação; bloqueio rigoroso ainda não ativado.":"Consultando o servidor…";
+ const econ=mode==="enforce"?"Compatibilidade ativa: regras locais funcionando; os movimentos são registrados no save. Apenas recibos oficiais comprovam a origem.":"observe"===mode?"Fiscal em observação; bloqueio rigoroso ainda não ativado.":"Consultando o servidor…";
  let h=`<div class="card l231-card"><h2>🛡️ Segurança econômica</h2><p class="rpg-hint">${esc(econ)}</p>${L231.held?`<p>Movimentos locais suspensos nesta sessão: <b>${L231.held}</b></p>`:""}</div>`;
  if(!L231.admin&&!adminOn())return h;
  const q=L231.activity;
@@ -38812,12 +38817,12 @@ function l241CrimeList(){
 }
 l241CrimeList();
 if(typeof STORY!=="undefined"&&STORY[0]){
- STORY[0][2]="Conclua 3 expedientes na C.L.T. O servidor confere os turnos.";
+ STORY[0][2]="Conclua 3 expedientes na C.L.T.";
  STORY[0][3]=()=>((typeof l22JobTurns==="function"?l22JobTurns():0)+(Number(L241.q&&L241.q.jobs)||0))>=75||(S.st.wk||0)>=3;
 }
 if(typeof A.story==="function"){const old=A.story;A.story=async function(){
  if(!l241On()||(S.ch|0)!==0)return old.apply(this,arguments);
- if(!STORY[0][3]())return toast("O servidor ainda não conferiu os 3 expedientes.");
+ if(!STORY[0][3]())return toast("Conclua os 3 expedientes.");
  const out=await l241Run("l241_story","0");
  if(out){S.ch=out.ch;toast("Capítulo 1 pago pelo servidor: "+M(out.money)+".")}
 }}
@@ -39151,7 +39156,7 @@ function l243Card(){
  if(L243.uid!==s.uid||(!L243.loading&&Date.now()-L243.stamp>30000))l243Refresh().then(()=>{if(V==="sys"||V==="bco")try{R(1)}catch(e){}});
  const q=L243.uid===s.uid?L243.q:null,p=l243Pending(s.uid,+CD3_SLOT);
  return C("🛡️ Central Econômica",
-  '<p class="rpg-hint">O saldo oficial está no Supabase. Modo estrito: toda alteração monetária precisa de autorização do servidor. Registros parciais são históricos; novos pagamentos sem prova são bloqueados.</p>'+
+  '<p class="rpg-hint">O saldo oficial está no Supabase. Modo compatível: gameplay local registrado no save, com comprovação específica apenas para as operações oficiais.</p>'+
   (q&&!q.no_save?'<div class="l49-kv"><div><small>Conciliação do saldo</small><b class="'+(q.in_sync?'gd':q.status==='reset_seed'?'muted':'rd')+'">'+(q.in_sync?'Conferido':q.status==='reset_seed'?'Reset administrativo':'Revisar')+'</b></div><div><small>Lotes com prova</small><b>'+f(q.proven_batches||0)+'</b></div><div><small>Parciais</small><b>'+f(q.partial_batches||0)+'</b></div><div><small>Sem prova específica</small><b>'+f(q.unlinked_batches||0)+'</b></div></div>':q?.no_save?'<p>Crie ou sincronize seu primeiro save.</p>':'<p>Consultando o servidor…</p>')+
   (L243.error?'<p class="rpg-hint">'+esc(L243.error)+'</p>':'')+
   (p?'<p class="rd">Protocolo pendente: '+esc(p.p_action)+'. Não repita a cobrança.</p>':'')+
@@ -39168,7 +39173,7 @@ try{ADMIN_ACTIONS.add("l243Audit")}catch(e){}
 function l243AuditCard(){
  if(!adminOn()||!l43Sess())return "";
  const a=L243.admin?.uid===l43Sess()?.uid?L243.admin.q:null;
- return C("📊 Auditoria econômica (ADM)",'<p class="rpg-hint">Conciliação somente leitura; não estorna nem corrige automaticamente saldos. Provas parciais anteriores são históricas; novas operações sem prova são bloqueadas.</p>'+B(L243.adminBusy?"Consultando…":"Conferir todas as contas","l243Audit","","y",L243.adminBusy)+
+ return C("📊 Auditoria econômica (ADM)",'<p class="rpg-hint">Conciliação somente leitura; não estorna nem corrige automaticamente saldos. Ganhos locais são conciliados no extrato, sem comprovação específica de origem.</p>'+B(L243.adminBusy?"Consultando…":"Conferir todas as contas","l243Audit","","y",L243.adminBusy)+
  (a?'<div style="margin-top:8px">'+a.accounts.map(x=>{const q=x.reconciliation;return '<div class="it"><div><b>'+esc(x.nick)+' · slot '+q.slot+'</b><br><small>Prova '+f(q.proven_batches)+' · parcial '+f(q.partial_batches)+' · sem prova '+f(q.unlinked_batches)+' · bloqueios '+f(q.rejections)+'</small></div><b class="'+(q.in_sync?'gd':q.status==='reset_seed'?'muted':'rd')+'">'+(q.in_sync?'OK':q.status==='reset_seed'?'Reset administrativo':'Revisar')+'</b></div>'}).join("")+'</div><details><summary>Últimos comprovantes do servidor</summary>'+a.recent.map(x=>'<div class="it"><div><b>'+esc(x.nick)+' · '+esc(L243_LABELS[x.action]||x.action)+'</b><br><small>'+esc(l243ProofLabel(x.coverage))+' · '+esc(l231Date(x.at))+'</small></div></div>').join("")+'</details><details><summary>Últimos ajustes administrativos</summary>'+a.admin_recent.map(x=>'<div class="it"><div><b>'+esc(x.nick)+' · '+esc(x.path)+'</b><br><small>'+esc(String(x.before??"—"))+' → '+esc(String(x.after??"—"))+' · '+esc(l231Date(x.at))+'</small></div></div>').join("")+'</details>':''));
 }
 {const old=VW.bco;VW.bco=function(){const h=old.apply(this,arguments);if(!l43Sess())return h;return l243Card()+h+C("🏦 Crédito pessoal validado",'<p class="rpg-hint">Depósito e saque preservam centavos. Crédito pessoal de R$ 10 mil: limite R$ 20 mil por nível, juros de 0,8% por 20 min de servidor apurados ao consultar ou movimentar a dívida. Sem cobrança retroativa anterior à primeira operação do lote.</p>'+B("Solicitar R$ 10.000","loan","","y")+B("Pagar dívida","repay","","g",!(S.loan>0))+B("Consultar/apurar juros","l243Interest","","s2",!(S.loan>0))) }}
@@ -39394,7 +39399,7 @@ function l245Panel(section){
  const busy=L243.busy||L43.busy;
  if(section==="fut"||section==="race"){
   title=section==="race"?"🏁 Campeonato oficial":"⚽ Competições oficiais";
-  h='<p class="rpg-hint">Taxas, placares e prêmios calculados pelo servidor. Partida local não gera dinheiro.</p>';
+  h='<p class="rpg-hint">Taxas, placares e prêmios calculados pelo servidor. Partida local segue as regras clássicas; esta modalidade oficial é separada.</p>';
   for(const [k,[name,fee]] of Object.entries(L245_TOURS)){
    if((k==="race")!==(section==="race"))continue;
    const t=q.tournaments?.find(x=>x.kind===k);
@@ -39406,11 +39411,11 @@ function l245Panel(section){
   }
  }else if(section==="pol"){
   title="🚓 Patrulha oficial";const p=q.patrol;
-  h='<p class="rpg-hint">Caso gerado pelo servidor. Acima de 60% em roubo ou mercado ilegal: prêmio de até R$ 500. Prisão injusta: multa de até R$ 500. Ações locais no mapa não pagam.</p>';
+  h='<p class="rpg-hint">Caso gerado pelo servidor. Acima de 60% em roubo ou mercado ilegal: prêmio de até R$ 500. Prisão injusta: multa de até R$ 500. Patrulhas locais seguem suas próprias regras.</p>';
   if(p&&!p.done)h+='<p>Roubo: <b>'+p.theft+'%</b> · Mercado ilegal: <b>'+p.illegal+'%</b></p>'+B("Prender","l245PatrolDecide",p.id+"|arrest","y",busy)+B("Liberar","l245PatrolDecide",p.id+"|release","s2",busy);
   else h+=B("Iniciar patrulha","l245PatrolStart","","y",busy);
  }else if(section==="stage"){
-  title="🎸 Palco oficial";h='<p class="rpg-hint">Apresentação de 10 segundos, R$ 500 por serviço concluído. Diploma local não multiplica o prêmio.</p>';
+  title="🎸 Palco oficial";h='<p class="rpg-hint">Apresentação de 10 segundos, R$ 500 por serviço concluído. O palco clássico mantém o bônus do diploma.</p>';
   h+=q.stage?B("Receber apresentação","l245StageClaim",q.stage.id,"y",busy):B("Iniciar apresentação","l245StageStart","","y",busy);
  }else if(section==="exam"){
   title="⚖️ OAB e escritório oficiais";const ex=q.exam;
@@ -39420,7 +39425,7 @@ function l245Panel(section){
    ex.question.options.forEach((x,i)=>{h+=B(esc(x),"l245ExamAnswer",ex.id+"|"+ex.seq+"|"+i,"s2",busy)})
   }
   if(ex?.result==="pass"){h+='<p>✅ Exame aprovado pelo servidor.</p>';h+=q.office?.lv?B("Receber rendimento diário","l245OfficeDay","","g",busy):B("Abrir escritório · R$ 3 mi","l245OfficeNew","","y",busy||S.money<3000000)}
- }else h='<p class="rpg-hint">Nenhum pagamento ou despesa local é autorizado. Abra as abas Futebol, Corridas, Delegacia ou OAB para as modalidades oficiais. As operações sem comprovação permanecem bloqueadas.</p>';
+ }else h='<p class="rpg-hint">Mecânicas locais são permitidas; estas são operações oficiais opcionais. Abra as abas Futebol, Corridas, Delegacia ou OAB para as modalidades oficiais. Operações locais são registradas sem comprovação de resultado.</p>';
  return C(title,h+'<div class="l7-row">'+refresh+'</div>')
 }
 for(const [k,section] of [["fut","fut"],["rc","race"],["gar","race"],["del","pol"],["sys","stage"]]){
@@ -39598,7 +39603,7 @@ setInterval(()=>{if(l245Online()){const g=l208Solo();if(g?.l246Id&&!g.on&&g.res&
  return old.apply(this,arguments);
 }}
 {const old=l245Panel;l245Panel=function(section){
- const h=old.apply(this,arguments);return l245Online()?h.replace("Ações locais no mapa não pagam.","Resultados locais do mapa passam por limites e são comprovados parcialmente.").replace("Nenhum pagamento ou despesa local é autorizado.","Serviços oficiais e recompensas locais limitadas são lançados pelo servidor.").replace("As operações sem comprovação permanecem bloqueadas.","Operações sem regra segura permanecem bloqueadas."):h;
+ const h=old.apply(this,arguments);return l245Online()?h.replace("Patrulhas locais seguem suas próprias regras.","Patrulhas locais seguem suas próprias regras.").replace("Mecânicas locais são permitidas; estas são operações oficiais opcionais.","Serviços oficiais e recompensas locais limitadas são lançados pelo servidor.").replace("Operações locais são registradas sem comprovação de resultado.","Operações sem regra segura permanecem bloqueadas."):h;
 }}
 A.l246Refresh=async()=>{await l246Stats(true);R(1)};
 function l246Card(){
@@ -39623,6 +39628,78 @@ try{L81_LOG.unshift(["Lote 246","30/12/2026","Economia híbrida","Serviços com 
  if(!l245Online())return old.apply(this,arguments);l24RestGen();const q=L24().rest;
  return C("🍽️ Restaurantes da cidade",'<p>Entrada R$ 75. Escolha um restaurante; os preços dos pedidos são fixos.</p>'+q.list.map((r,i)=>'<div class="it"><div><b>'+esc(r.n)+'</b><br><small>'+esc(BAI[r.b][2])+'</small></div>'+B("Entrar · R$ 75","l24RestEnter",i,"g",S.money<75)+'</div>').join(""));
 }}
+
+
+const L247_OFFICIAL_IMV={imvBuy:A.imvBuy,imvSell:A.imvSell,imvFix:A.imvFix};
+/* Lote 247 — jogo local + armazenamento e operações compartilhadas na nuvem. */
+l231Strict=()=>false;
+l231Settle=()=>{L231.group=null};
+l245ClientPermit=()=>true;
+l238DebitAllowed=()=>true;
+l238GuardCall=(fn,self,args)=>fn.apply(self,args);
+l238InstallGuards=()=>{};
+const L247_KEEP=new Set(("dep wd wdHalf depCustom wdCustom loan repay day cdbApply cdbBreak fiiApply fiiAll fiiHalf fiiRedeem rol ltbuy bj hit stand l85BjDbl l95Trade pres reset l63New l48Lend l48Pay l48Assoc l39BkNew l39BkAg l39BkPut l39BkTake l43Now l52Money l105CcAdm l53FiiAdd l53FiiSub l49Set l49Edit l87Mundo").split(" "));
+const L247_LOCAL=("l82Cv biz bizSell l33BizMgr l33BizMk l34BizAll brbuild fbuild ffbuild brew fmake ffmake dbuy dbuyQty dsell dsellall dsellQty dsellgroup buyRawN buyRaw dartStart dartThrow jobShift fight eat sleep heal gym gymBox gymXp trainStamina buyHeatKit rpgBagExpand rpgBuyPower plan hsBuy hsRef hsEat bail movSell relicSell clubSell rpgRelSellAll l24RestEnter l24RestBuy l24RestPay l24RestLeave ybScout ybSell imvBuy imvRefresh imvSell imvFix l33ImvLv l33AgRef l33AgBuy l33AgAd l33AgBuyNow l33AgRefNow l40ExGo l40ExAns l40EscNew l40EscUp clubCup startRaceChamp rcgo crime story tutClaim conq org l97Sci sin maPack cgBuy hospTreat hospMed hospVac hospPlan hospDischarge").split(" ");
+for(const k of Object.keys(L247_BASE_A)){
+ const cur=A[k];
+ // Remove blanket guards, never replace upgraded account/admin actions or shared money routes.
+ if(!L247_KEEP.has(k)&&typeof L247_BASE_A[k]==="function"&&(L247_LOCAL.includes(k)||cur?._l238g))A[k]=L247_BASE_A[k];
+}
+for(const k of L247_LOCAL)if(typeof L247_BASE_A[k]==="function"&&!L247_KEEP.has(k))A[k]=L247_BASE_A[k];
+// Restore daily functions wrapped by the blanket L238 scan, except official bank and financial instruments.
+for(const [k,fn] of Object.entries(L247_BASE_DAILY)){
+ if(k==="l39BkDay"||k==="l27Iptu"||k==="l211Close"||k==="l168Pay"||k==="collectWealthTax"||k==="l223TaxDaily"||k==="l27IR")continue;
+ if(window[k]?._l238p)window[k]=fn;
+}
+pay=L247_BASE_F.pay;l214Debit=L247_BASE_F.l214Debit;l214CCAdj=L247_BASE_F.l214CCAdj;l33Bank=L247_BASE_F.l33Bank;l227T=L247_BASE_F.l227T;
+l91Renda=L247_BASE_F.l91Renda;clubDaily=L247_BASE_F.clubDaily;settleIndustry=L247_BASE_F.settleIndustry;imvDaily=L247_BASE_F.imvDaily;l40EscDay=L247_BASE_F.l40EscDay;
+imvSmartBuy=L247_BASE_F.imvSmartBuy;l34BizAuto=L247_BASE_F.l34BizAuto;l23AutoSell=L247_BASE_F.l23AutoSell;
+l156CSell=L247_BASE_F.l156CSell;l156YBuy=L247_BASE_F.l156YBuy;l156YSell=L247_BASE_F.l156YSell;l156YVal=L247_BASE_F.l156YVal;l156CVal=L247_BASE_F.l156CVal;relSV=L247_BASE_F.relSV;
+l147Buy=L247_BASE_F.l147Buy;l159Buy=L247_BASE_F.l159Buy;l30QuizEnd=L247_BASE_F.l30QuizEnd;l40Resolve=L247_BASE_F.l40Resolve;l39CrP=L247_BASE_F.l39CrP;
+l24RestGen=L247_BASE_F.l24RestGen;l24RestPrice=L247_BASE_F.l24RestPrice;l24RestInside=L247_BASE_F.l24RestInside;l24RestList=L247_BASE_F.l24RestList;
+clubMatch=L247_BASE_F.clubMatch;startClubLeague=L247_BASE_F.startClubLeague;fbLiveSettle=L247_BASE_F.fbLiveSettle;l23Result=L247_BASE_F.l23Result;
+newDay=L247_BASE_F.newDay;
+// Monetary RPCs use a revision and must finish before the simulation can modify its financial state.
+step=function(){if(L232.busy||L238.busy||L243.busy)return;return L247_BASE_F.step.apply(this,arguments)};
+check=function(){if(L232.busy||L238.busy||L243.busy)return;return L247_BASE_F.check.apply(this,arguments)};
+settleCDB=function(){if(!l43Sess())return L247_BASE_F.settleCDB.apply(this,arguments)};
+settleFII=function(){if(!l43Sess())return L247_BASE_F.settleFII.apply(this,arguments)};
+// No second local settlement for a server-backed match already paid at entry.
+{const official=l208Settle;l208Settle=function(g){return g?.l246Id?official.apply(this,arguments):L247_BASE_F.l208Settle.apply(this,arguments)}}
+{const official=l208New;l208New=function(){return l43Sess()&&(L246.stats?.pool||l208Solo()?.l246Id&&!l208Solo()?.l246Paid)?official.apply(this,arguments):L247_BASE_F.l208New.apply(this,arguments)}}
+// Do not generate two payouts for the same local action. Existing protocol recovery stays available.
+l240BootSettle=async()=>{};
+l238Enqueue=()=>{};
+l238Pump=async()=>{};
+l241Relabel=()=>{if(typeof ACH!=="undefined")ACH.forEach((a,i)=>{if(L247_BASE_ACH[i]!==undefined)a[2]=L247_BASE_ACH[i]})};
+l241Relabel();
+A.rol=function(c){return l43Sess()?l232Run("roulette",Math.floor(l15Bet()*100)/100,c):L247_BASE_A.rol.apply(this,arguments)};
+l238GuitarAmt=()=>l26Dip("mus")?10000:2000;
+l238GuitarPay=(v)=>{l227T("mapa__pagar",S).money+=v;};
+VW.oab=function(){return L247_BASE_VW.oab.apply(this,arguments)+l245Panel("exam")};
+// Official real-estate portfolio retained separately; use the original legacy ids for older assets.
+{const live=VW.imv;VW.imv=function(){return L247_BASE_VW.imv.apply(this,arguments)+(l43Sess()?live.apply(this,arguments).replace("A Imobiliária automática fica oculta online.","A carteira oficial é separada das propriedades locais."):"")}}
+for(const k of ["imvBuy","imvSell","imvFix"]){
+ const local=A[k],online=L247_OFFICIAL_IMV[k];
+ A[k]=function(id){const hit=k==="imvBuy"?l239Catalog().some(c=>String(c.k)===String(id)):l239Owned().some(c=>String(c.id)===String(id));return l43Sess()&&hit?online.apply(this,arguments):local.apply(this,arguments)};
+}
+{const local=A.imvRefresh;A.imvRefresh=function(){const r=local.apply(this,arguments);if(l43Sess())void l239Refresh(true);return r}}
+l234WouldReject=function(o){
+ const cloud=l234Cloud();if(!o)return "";
+ for(const k of ["money","bank"]){if(cloud&&l234Same(o[k],cloud[k]))continue;const p=l224Parts(o[k]);if(!p||p.n<0n||p.scale>2||Number(o[k])>90071992547409.91)return "UNSAFE_BRL_PRECISION"}
+ return "";
+};
+// An old rejection is not a reason to discard the local save; allow one explicit retry.
+// Conflicts, admin commands, quarantined data and unknown payment receipts retain their recovery flow.
+{const old=A.l43Now;A.l43Now=async function(){
+ if(l43Sess()&&L43.paused&&/CD3_L231_BLOCKED|UNVERIFIED_BRL|SERVER_TRANSACTION_REQUIRED/.test(String(L43.msg||L234.reason||""))&&!l243Pending(l43Sess().uid,+CD3_SLOT)){
+  L43.paused=0;L43.msg="";l234ClearNotice();
+ }
+ return old.apply(this,arguments)
+}}
+l246Card=function(){return l43Sess()?C("Economia compatível · v247","<p>As mecânicas locais voltaram a funcionar. Seus saves, histórico e operações oficiais continuam na nuvem. Ganhos locais são registrados, mas a origem não é comprovada pelo servidor.</p><p>Operações entre jogadores e instrumentos do banco permanecem no servidor.</p>"):""};
+l233Legacy=function(){return '<div class="card l233-legacy"><b>Jogabilidade clássica</b><small>O patrimônio local voltou a ter suas funções; operações oficiais são independentes.</small></div>'};
+try{L81_LOG.unshift(["Lote 247","31/12/2026","Compatibilidade de lançamento","Hospital e CCoin, compras, mapa, profissões, minigames, futebol, corridas, negócios e indústria: regras locais restauradas. Nuvem, extrato, autenticação e operações oficiais preservados. Ganhos locais não são provas de resultado."])}catch(e){}
 
 </script>
 </body></html>
