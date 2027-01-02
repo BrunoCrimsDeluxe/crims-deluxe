@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v249</title><script>(function(){
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v251</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6988,7 +6988,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=249;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=251;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -15025,7 +15025,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=249;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=251;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16455,7 +16455,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v249";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v251";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16496,7 +16496,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=249;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=251;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -17614,9 +17614,9 @@ async function l55FutLoad(force){if(L55F.busy)return;if(!force&&L55F.rows&&Date.
 /* troca times da Liga Nacional por clubes de jogadores reais (um time aleatório por clube) */
 function l55FutMerge(){const rows=L55F.rows;if(!rows||!S.liga||!Array.isArray(S.liga.teams))return false;const me=(l43Sess()||{}).uid,L=S.liga;let ch=false;
  const real=rows.filter(r=>r.user_id!==me&&r.clube&&Date.now()-Date.parse(r.updated_at)<14*864e5);
- L.teams.forEach(T=>{if(!T.on)return;const r=real.find(x=>x.user_id===T.on);if(r){const n="🌐 "+r.clube,st=clamp(r.forca|0,40,120);if(T.n!==n||T.st!==st){T.n=n;T.st=st;T.nick=r.nick;ch=true}}});
+ L.teams.forEach(T=>{if(!T.on)return;const r=real.find(x=>x.user_id===T.on);if(r){const n="🌐 "+r.clube,st=clamp(r.forca|0,1,200);if(T.n!==n||T.st!==st){T.n=n;T.st=st;T.nick=r.nick;ch=true}}});
  real.forEach(r=>{if(L.teams.some(T=>T.on===r.user_id))return;const free=L.teams.map((T,i)=>i).filter(i=>!L.teams[i].mine&&!L.teams[i].on);if(!free.length)return;
-  const i=free[Math.floor(Math.random()*free.length)],T=L.teams[i],old=T.n;T.n="🌐 "+r.clube;T.st=clamp(r.forca|0,40,120);T.on=r.user_id;T.nick=r.nick;ch=true;
+  const i=free[Math.floor(Math.random()*free.length)],T=L.teams[i],old=T.n;T.n="🌐 "+r.clube;T.st=clamp(r.forca|0,1,200);T.on=r.user_id;T.nick=r.nick;ch=true;
   try{log("🌐 Liga Nacional: "+r.clube+" (de "+(r.nick||"um jogador")+") entrou no lugar do "+old+".")}catch(e){}});
  return ch}
 {const _n=ligaNew;ligaNew=function(){const r=_n.apply(this,arguments);try{l55FutMerge()}catch(e){}return r}}
@@ -39697,7 +39697,7 @@ l234WouldReject=function(o){
  }
  return old.apply(this,arguments)
 }}
-l246Card=function(){return l43Sess()?C("Economia compatível · v249","<p>As mecânicas locais voltaram a funcionar. Seus saves, histórico e operações oficiais continuam na nuvem. Ganhos locais são registrados, mas a origem não é comprovada pelo servidor.</p><p>Operações entre jogadores e instrumentos do banco permanecem no servidor.</p>"):""};
+l246Card=function(){return l43Sess()?C("Economia compatível · v251","<p>As mecânicas locais voltaram a funcionar. Seus saves, histórico e operações oficiais continuam na nuvem. Ganhos locais são registrados, mas a origem não é comprovada pelo servidor.</p><p>Operações entre jogadores e instrumentos do banco permanecem no servidor.</p>"):""};
 l233Legacy=function(){return '<div class="card l233-legacy"><b>Jogabilidade clássica</b><small>O patrimônio local voltou a ter suas funções; operações oficiais são independentes.</small></div>'};
 try{L81_LOG.unshift(["Lote 247","31/12/2026","Compatibilidade de lançamento","Hospital e CCoin, compras, mapa, profissões, minigames, futebol, corridas, negócios e indústria: regras locais restauradas. Nuvem, extrato, autenticação e operações oficiais preservados. Ganhos locais não são provas de resultado."])}catch(e){}
 
@@ -39711,5 +39711,14 @@ try{L81_LOG.unshift(["Lote 248","31/12/2026","Cartões clássicos","Retirados os
 /* Lote 249: revenda das propriedades adquiridas em CCoin. */
 try{L81_LOG.unshift(["Lote 249","31/12/2026","Revenda fixa de imóveis VIP","Boates e imóveis adquiridos em CCoin: revenda de R$ 10.000 por unidade, inclusive a liquidação de boates no impeachment. Compras em reais preservam o cálculo anterior. Novas aquisições registram a moeda paga. A carteira oficial de imóveis, comprada em reais, não muda."])}catch(e){}
 
+
+
+/* ===== Lote 251: a força publicada do clube é a mesma força da Liga Nacional ===== */
+{const original=clubPower;clubPower=function(){
+  if(!S.clubTeam)return 0;
+  const v=Number(original.apply(this,arguments));
+  return Number.isFinite(v)?Math.min(200,Math.max(1,Math.round(v))):1;
+}}
+try{L81_LOG.unshift(["Lote 251","02/01/2027","Futebol · força unificada","A Liga Nacional usa a mesma força publicada pelo clube, incluindo escalação, características, estádio e equipe técnica. Removida a fórmula antiga de 60 pontos e o teto isolado de 120. Classificação, partidas e prêmios anteriores preservados."])}catch(e){}
 </script>
 </body></html>
