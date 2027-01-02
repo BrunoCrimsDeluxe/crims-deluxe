@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://lvbenlctouzsntfrzquc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Crims Deluxe | Sentinel</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#141e29;--line:#263544;--muted:#a5b3c4;--text:#f1f5f9;--green:#7ce2b4;--amber:#ffc778;--red:#ff9b98;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0}main{max-width:1020px;margin:auto;padding:24px 18px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 22px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,5vw,37px);letter-spacing:-.05em}h2{font-size:19px}h3{font-size:17px;overflow-wrap:anywhere}p{margin-top:6px}small,.muted{color:var(--muted)}a{color:var(--green);text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}.brand{display:flex;align-items:center;gap:14px}.shield{width:44px;height:50px;border:2px solid var(--green);border-radius:9px 9px 20px 20px;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:24px}.note{padding:16px 0;color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.metric,.card,.gate{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.metric strong{display:block;font-size:clamp(18px,4vw,26px);font-weight:700;color:var(--green);overflow-wrap:anywhere}.toolbar,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar label{margin-left:auto}.toolbar select{max-width:100%}button,select,input,textarea{font:inherit;border:1px solid #405164;border-radius:8px;background:#192631;color:var(--text);padding:10px 12px}button{cursor:pointer;font-weight:650}button.primary{color:#08130e;background:var(--green);border-color:var(--green)}button.danger{color:var(--red);border-color:#935758}button:disabled{opacity:.45;cursor:not-allowed}.cards{display:grid;gap:12px}.card header{padding:0 0 12px}.tag{display:inline-block;padding:4px 8px;border:1px solid #66735f;border-radius:20px;color:var(--green);font-size:12px;white-space:nowrap}.tag.high{border-color:#8f6350;color:var(--amber)}dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.1fr);gap:4px 10px;margin:12px 0;font-size:14px}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere;text-align:right}details{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--green)}form{margin-top:14px;display:grid;gap:8px}textarea{width:100%;min-height:88px;resize:vertical}input{width:100%}.warn{color:var(--amber)}.hidden,[hidden]{display:none!important}#status{min-height:1.5em;margin:10px 0;color:var(--amber)}footer{margin-top:24px;color:var(--muted);font-size:13px}.empty{padding:22px 0}.pager{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.id{font-size:12px;color:var(--muted);overflow-wrap:anywhere}@media(max-width:520px){main{padding:14px 12px 40px}.summary{gap:8px}.metric,.card{padding:12px}.toolbar label{margin-left:0;width:100%}.toolbar select{width:100%}dl{font-size:13px}button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="shield" aria-hidden="true">S</div><div><h1>Crims Sentinel</h1><small>Central de vigilância econômica · Lote 250</small></div></div><a href="./index.html">Voltar ao jogo</a></header>
+<p class="note">A economia continua no navegador. O Sentinel apenas observa os registros sincronizados e solicita revisão humana.</p>
+<div id="status" role="status" aria-live="polite">Verificando sessão administrativa…</div>
+<section id="gate" class="gate" hidden><h2>Acesso administrativo</h2><p>Abra o jogo, entre na conta administrativa e volte para esta página. O Sentinel não solicita sua senha nem altera sua sessão.</p><div class="buttons"><a href="./index.html">Abrir Crims Deluxe</a><button id="retry" type="button">Verificar acesso</button></div></section>
+<section id="panel" hidden>
+<div class="summary"><div class="metric"><small>Última triagem horária</small><strong id="hourly">—</strong></div><div class="metric"><small>Última auditoria semanal</small><strong id="weekly">—</strong></div></div>
+<div class="toolbar"><h2>Caixa de alertas do administrador</h2><button id="refresh" type="button">Atualizar</button><label for="filter">Visualizar</label><select id="filter"><option value="open">Pendentes e em análise</option><option value="block_requested">Solicitações de bloqueio</option><option value="dismissed">Descartados</option><option value="all">Todos</option></select></div>
+<p id="indicator" role="status" aria-live="polite" class="muted"></p>
+<div id="cards" class="cards"></div>
+<div class="pager"><button id="prev" disabled>Anterior</button><button id="next" disabled>Próxima</button></div>
+<details><summary>Como executar uma solicitação de bloqueio</summary><p>Uma solicitação confirmada aqui é somente um registro de aprovação. Nenhuma conta é bloqueada pelo Sentinel. Se decidir executar a ação, confira o identificador da conta e abra o painel oficial de autenticação do Supabase com seu acesso de administrador. Não confunda a solicitação com um bloqueio realizado.</p><p><a href="https://supabase.com/dashboard/project/lvbenlctouzsntfrzquc/auth/users" target="_blank" rel="noopener noreferrer">Abrir administração de usuários</a></p></details>
+</section>
+<footer>Alertas são indícios, não provas de fraude. Dados de jogo local podem não ter comprovação de origem; mudanças de patrimônio e concessões legítimas exigem análise.</footer>
+</main>
+<script>
+(() => {
+'use strict';
+const URL='https://lvbenlctouzsntfrzquc.supabase.co',KEY='sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz',SK='crims3_cloud_sess';
+const by=id=>document.getElementById(id), panel=by('panel'),gate=by('gate'),cards=by('cards'),status=by('status');
+const LIMIT=30, labels={critical:'Triagem de movimentação',weekly_money:'Crescimento de dinheiro',weekly_ccoin:'Crescimento de CCoin',weekly_progress:'Crescimento de personagem',weekly_assets:'Crescimento de propriedades',duplicate_property:'IDs de imóveis repetidos'};
+const statusLabel={pending:'Pendente',investigating:'Em análise',dismissed:'Descartado',block_requested:'Bloqueio solicitado · não executado'};
+const fields={batches:'Lotes',unproven_batches:'Sem comprovação integral',proven_batches:'Comprovação integral',unproven_liquid_net:'Variação líquida sem prova (R$)',unproven_ccoin_net:'Variação CCoin sem prova',start_liquid:'Liquidez anterior (R$)',start_ccoin:'CCoin anterior',max_liquid_jump:'Maior aumento líquido (R$)',max_ccoin_jump:'Maior aumento CCoin',first_batch:'Primeiro lote',last_batch:'Último lote',audit_count:'Sinais prévios',lv_jump:'Maior salto de nível',pres_jump:'Maior salto de prestígio',first_audit:'Primeiro registro',last_audit:'Último registro',admin_commands:'Ordens administrativas no período',lv_before:'Nível anterior',lv_after:'Nível atual',prestige_before:'Prestígio anterior',prestige_after:'Prestígio atual',power_before:'Poder anterior',power_after:'Poder atual',clubs_before:'Boates anteriores',clubs_after:'Boates atuais',properties_before:'Imóveis anteriores',properties_after:'Imóveis atuais',duplicate_property_ids:'IDs repetidos'};
+let page=0,loading=false,reviewing=false,generation=0,lastSession=null;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;}
+function session(){try{const s=JSON.parse(localStorage.getItem(SK)||'null');return s&&typeof s.at==='string'&&s.uid&&Date.now()<Number(s.exp)?s:null}catch(_){return null}}
+function same(s){const n=session();return !!n&&n.uid===s.uid&&n.at===s.at}
+function time(v){if(!v)return '—';try{return new Date(v).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})}catch(_){return '—'}}
+function number(v){const str=String(v??'—');if(!/^[+-]?\d+(\.\d+)?$/.test(str))return str;const [a,b]=str.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(b===undefined?'':','+b)}
+async function api(s,path,body){if(!same(s))throw Error('session');const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(URL+'/rest/v1/'+path,{method:body===undefined?'GET':'POST',headers:{apikey:KEY,Authorization:'Bearer '+s.at,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('http_'+r.status);const out=await r.json();if(!same(s))throw Error('session');return out;}finally{clearTimeout(timer)}}
+function lock(message){generation++;lastSession=null;panel.hidden=true;gate.hidden=false;cards.replaceChildren();by('indicator').textContent='';by('hourly').textContent='—';by('weekly').textContent='—';status.textContent=message;}
+function desc(list,k,v){list.append(el('dt',k),el('dd',v))}
+function renderDecision(a,s){
+ const form=el('form'); const reason=el('textarea');reason.placeholder='Justificativa administrativa (mínimo 5 caracteres)';reason.required=true;reason.minLength=5;reason.maxLength=1000;reason.setAttribute('aria-label','Justificativa');
+ const action=el('select');action.setAttribute('aria-label','Decisão administrativa');[['investigating','Colocar em análise'],['dismissed','Descartar alerta'],['block_requested','Solicitar bloqueio (ação manual)']].forEach(([v,l])=>{const o=el('option',l);o.value=v;action.append(o)});
+ const confirmation=el('input');confirmation.placeholder='Digite SOLICITAR BLOQUEIO';confirmation.setAttribute('aria-label','Confirmação de solicitação de bloqueio');confirmation.autocomplete='off';confirmation.hidden=true;const warn=el('p','A confirmação registra sua decisão, mas não bloqueia a conta. A ação efetiva será manual no Supabase.','warn');warn.hidden=true;
+ const btn=el('button','Registrar decisão','primary');btn.type='submit';
+ action.addEventListener('change',()=>{const block=action.value==='block_requested';confirmation.hidden=warn.hidden=!block;confirmation.required=block;confirmation.value='';btn.textContent=block?'Confirmar solicitação':'Registrar decisão';btn.className=block?'danger':'primary'});
+ form.append(action,reason,confirmation,warn,btn);
+ form.addEventListener('submit',async e=>{e.preventDefault();if(reviewing||!same(s))return;const decision=action.value,why=reason.value.trim();
+ if(why.length<5){status.textContent='Informe uma justificativa válida.';return}
+ if(decision==='block_requested'&&(confirmation.value!=='SOLICITAR BLOQUEIO'||!window.confirm('Registrar solicitação de bloqueio para a conta '+a.user_id+'? Nenhum bloqueio será automático.')))return;
+ reviewing=true;btn.disabled=true;
+ try{const ok=await api(s,'rpc/sentinel250_decide',{p_alert_id:a.id,p_decision:decision,p_reason:why,p_confirmation:confirmation.value||null});if(ok!==true)throw Error('invalid');status.textContent=decision==='block_requested'?'Solicitação registrada. A conta NÃO foi bloqueada.':'Decisão registrada.';}
+ catch(_){status.textContent='Não foi possível confirmar a decisão. Atualize os alertas antes de tentar novamente.';}
+ finally{reviewing=false;btn.disabled=false;await refresh();}});
+ return form;
+}
+function render(a,s){
+ const card=el('article',undefined,'card'),head=el('header'),block=el('div'),ev=a.evidence||{};
+ block.append(el('h3',ev.nick||'Jogador sem apelido'),el('p','Slot '+a.slot+' · '+(labels[a.kind]||a.kind),'muted'),el('p',a.user_id,'id'));
+ head.append(block,el('span',statusLabel[a.status]||a.status,'tag '+(a.severity==='high'?'high':'')));card.append(head,el('p',time(a.period_start)+' — '+time(a.period_end),'muted'));
+ const list=el('dl');for(const [k,l] of Object.entries(fields))if(ev[k]!==null&&ev[k]!==undefined)desc(list,l,/batch|audit|commands|jump|net|start|before|after|ids/.test(k)?number(ev[k]):ev[k]);card.append(list);
+ card.append(el('small',ev.note||'Indício a analisar, não prova de fraude.'));
+ const history=el('details'),summary=el('summary','Histórico administrativo'),body=el('p','Abra para consultar.','muted');history.append(summary,body);
+ history.addEventListener('toggle',async()=>{if(!history.open)return;try{const rows=await api(s,'sentinel250_decisions?select=decision,reason,at,admin_id&alert_id=eq.'+encodeURIComponent(a.id)+'&order=id.desc&limit=50');body.replaceChildren();for(const r of rows)body.append(el('p',time(r.at)+' · '+(statusLabel[r.decision]||r.decision)+': '+r.reason));if(!rows.length)body.textContent='Nenhuma decisão registrada.';}catch(_){body.textContent='Não foi possível consultar.';}});
+ card.append(history);if(a.status==='pending'||a.status==='investigating')card.append(renderDecision(a,s));if(a.status==='block_requested')card.append(el('p','Solicitação confirmada. Confira a conta e execute, se necessário, no painel oficial do Supabase.','warn'));return card;
+}
+async function refresh(){
+ const s=session();if(!s){lock('Sessão ausente ou expirada. Abra o jogo e entre novamente.');return;}
+ if(loading||reviewing)return;if(lastSession&&!same(lastSession)){lock('Sessão alterada. Verificando novamente…');}
+ loading=true;const gen=++generation;by('refresh').disabled=true;
+ try{if(await api(s,'rpc/is_adm',{})!==true){lock('Acesso restrito ao administrador cadastrado no servidor.');return;}
+ const filter=by('filter').value,where=filter==='all'?'':filter==='open'?'&status=in.(pending,investigating)':'&status=eq.'+encodeURIComponent(filter);
+ const [rows,h,w]=await Promise.all([api(s,'sentinel250_alerts?select=id,user_id,slot,period_start,period_end,kind,severity,evidence,status,created_at&order=created_at.desc,id.desc&limit='+(LIMIT+1)+'&offset='+page*LIMIT+where),api(s,'sentinel250_runs?select=finished_at&kind=eq.hourly&order=finished_at.desc&limit=1'),api(s,'sentinel250_runs?select=finished_at&kind=eq.weekly&order=finished_at.desc&limit=1')]);
+ if(gen!==generation||!same(s))return;lastSession=s;gate.hidden=true;panel.hidden=false;
+ by('hourly').textContent=time(h[0]?.finished_at);by('weekly').textContent=time(w[0]?.finished_at);
+ cards.replaceChildren(...rows.slice(0,LIMIT).map(a=>render(a,s)));if(!rows.length)cards.append(el('p','Nenhum alerta nesta seleção.','empty muted'));
+ by('indicator').textContent=(page+1)+'ª página · '+Math.min(rows.length,LIMIT)+' alerta(s). Atualização automática a cada minuto enquanto esta página estiver visível.';
+ by('prev').disabled=page===0;by('next').disabled=rows.length<=LIMIT;
+ status.textContent=h.length||w.length?'Monitoramento somente de leitura. Nenhum bloqueio automático.':'Sem execução registrada. O agendamento pode ainda não estar ativo.';
+ }catch(e){if(gen===generation)lock('Não foi possível consultar o Sentinel. Verifique se o Lote 250 foi ativado e se sua sessão está válida.');}
+ finally{loading=false;by('refresh').disabled=false;}
+}
+by('refresh').addEventListener('click',refresh);by('retry').addEventListener('click',refresh);
+by('filter').addEventListener('change',()=>{page=0;refresh()});by('prev').addEventListener('click',()=>{page=Math.max(0,page-1);refresh()});by('next').addEventListener('click',()=>{page++;refresh()});
+window.addEventListener('storage',e=>{if(e.key===SK||e.key===null){lock('Sessão alterada.');if(!document.hidden)refresh();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.closest('form'))refresh();});
+setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest('form')&&!reviewing)refresh();},60000);
+refresh();
+})();
+</script>
+</body>
+</html>

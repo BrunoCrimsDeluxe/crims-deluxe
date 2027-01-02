@@ -1,0 +1,17 @@
+{
+  "name": "sentinel-test",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node tests/test250.mjs && node tests/ui250.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "jsdom": "26.1.0"
+  },
+  "private": true
+}
