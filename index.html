@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("type")==="recovery"||p.get("error_code")==="otp_expired"){var u=new URL("redefinir-senha.html",location.href);u.hash=location.hash;location.replace(u.href)}})();</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v252</title><script>(function(){
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2311151d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23ffd27a%22>C</text></svg>"><meta name="theme-color" content="#11151d"><title>Crims Deluxe 3 · v253</title><script>(function(){
  /* Lote 29: abre em qualquer celular. 1) navegador antigo: mostra aviso em vez de tela preta. 2) armazenamento bloqueado (app de arquivos, WhatsApp, visualizadores): usa memória e avisa. ES5 de propósito. */
  var ok=true;try{new Function("var a={};return a?.b??1")()}catch(e){ok=false}
  if(!ok){window.CD3_OLD=true;var show=function(){try{document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#11151d;min-height:100vh;padding:28px 20px;box-sizing:border-box;text-align:center"><div style="font-size:54px">📱</div><h2 style="color:#ffd27a">Navegador desatualizado</h2><p style="font-size:16px;line-height:1.5">O Crims Deluxe 3 precisa de um navegador mais novo.<br><br>Abra a <b>Play Store</b>, atualize o <b>Google Chrome</b> (ou o Samsung Internet) e abra o jogo de novo por ele.</p></div>'}catch(e){}};if(document.readyState!=="loading")show();else document.addEventListener("DOMContentLoaded",show)}
@@ -6961,7 +6961,7 @@ function l249TagLegacy(d){
 }
 
 /* Lote 252: identidade fictícia dos clubes de IA. Compatibilidade de saves. */
-const L252_NAMES=Object.freeze({"Flamengo":"Torvix","Palmeiras":"Velzun","Corinthians":"Kervan","São Paulo":"Orvex","Santos":"Nimbro","Vasco da Gama":"Zantor","Fluminense":"Ravixo","Botafogo":"Veldar","Grêmio":"Drevan","Internacional":"Noxira","Cruzeiro":"Lumvex","Atlético Mineiro":"Vortan","Athletico Paranaense":"Altrix","Bahia":"Zerion","Fortaleza":"Morvex","Sport Recife":"Bravon","Ceará":"Silvok","Coritiba":"Nexaro","Goiás":"Dazur","Red Bull Bragantino":"Solvix","Vitória":"Cavren","Juventude":"Vireon","Criciúma":"Tarvix","América Mineiro":"Eldron","Atlético Goianiense":"Nevora","Cuiabá":"Auvex","Chapecoense":"Corvyn","Ponte Preta":"Rulven","Guarani":"Jorvix","Avaí":"Tavren","Figueirense":"Fenvor","Paysandu":"Kaldor","Remo":"Odrin","CRB":"Velmox","Náutico":"Zavren"});
+const L252_NAMES=Object.freeze({"Flamengo":"Onça","Palmeiras":"Arara","Corinthians":"Guará","São Paulo":"Jacaré","Santos":"Tatu","Vasco da Gama":"Capivara","Fluminense":"Tucano","Botafogo":"Quati","Grêmio":"Ema","Internacional":"Sucuri","Cruzeiro":"Mico","Atlético Mineiro":"Jiboia","Athletico Paranaense":"Anta","Bahia":"Bugio","Fortaleza":"Ariranha","Sport Recife":"Harpia","Ceará":"Paca","Coritiba":"Cutia","Goiás":"Seriema","Red Bull Bragantino":"Boto","Vitória":"Sagui","Juventude":"Maritaca","Criciúma":"Irara","América Mineiro":"Coruja","Atlético Goianiense":"Gralha","Cuiabá":"Curió","Chapecoense":"Jandaia","Ponte Preta":"Uirapuru","Guarani":"Cervo","Avaí":"Gavião","Figueirense":"Falcão","Paysandu":"Canário","Remo":"Saíra","CRB":"Lambari","Náutico":"Jaú","Torvix":"Onça","Velzun":"Arara","Kervan":"Guará","Orvex":"Jacaré","Nimbro":"Tatu","Zantor":"Capivara","Ravixo":"Tucano","Veldar":"Quati","Drevan":"Ema","Noxira":"Sucuri","Lumvex":"Mico","Vortan":"Jiboia","Altrix":"Anta","Zerion":"Bugio","Morvex":"Ariranha","Bravon":"Harpia","Silvok":"Paca","Nexaro":"Cutia","Dazur":"Seriema","Solvix":"Boto","Cavren":"Sagui","Vireon":"Maritaca","Tarvix":"Irara","Eldron":"Coruja","Nevora":"Gralha","Auvex":"Curió","Corvyn":"Jandaia","Rulven":"Uirapuru","Jorvix":"Cervo","Tavren":"Gavião","Fenvor":"Falcão","Kaldor":"Canário","Odrin":"Saíra","Velmox":"Lambari","Zavren":"Jaú"});
 function l252Name(n){return typeof n==="string"&&Object.prototype.hasOwnProperty.call(L252_NAMES,n)?L252_NAMES[n]:n}
 function l252MigrateFootball(d){
  const F=d.football||{},L=d.liga||{},B=d.l18&&d.l18.bet||{},own=d.clubTeam&&d.clubTeam.name;
@@ -7028,7 +7028,7 @@ function cd3Parse(raw){if(!raw)return null;const o=JSON.parse(raw);if(o&&typeof 
    Toda gravação nova leva o carimbo l215s = last. Quem mudou o "last" sem mudar o carimbo foi uma versão antiga. Save sem carimbo é aceito. */
 const L215_OK="crims3_l215_"+CD3_SLOT;
 function l215Old(o){return !!(o&&o.l215s!=null&&o.l215s!==o.last)}
-function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=252;return o}
+function l215Mark(o){if(window.CD3_L223_QUARANTINE)return o;o.l215s=o.last;o.l214ver=253;return o}
 function l215Load(raw){let o;try{o=JSON.parse(raw)}catch(e){return null}if(!l215Old(o))return null;
  const L=window.CD3_LOAD;L.ok=false;try{localStorage.setItem("crims3_old_"+CD3_SLOT,raw)}catch(e){}
  try{const r=cd3Parse(localStorage.getItem(L215_OK));if(r&&!l215Old(r)&&(r.l59u||"")===(o.l59u||"")){
@@ -7308,13 +7308,13 @@ const FAB=[["vod","Vodka","🍸 Destilaria de Vodka",25000,5000,60],["rum","Rum"
 const fcost=q=>Math.round(q[3]*.6*Math.pow(1.45,S.fb[q[0]].l));
 const RC=[["lag","Lager",1500,30],["ipa","IPA",3000,45],["sto","Stout",5000,60]];
 function draw(){const L=S.lot;if(!L.t.length)return;const n=ri(1,2000);let w=0;L.t.forEach(x=>{if(x==n)w+=Math.min(L.pz,lotCap());else if(Math.abs(x-n)<=10)w+=10000});l227T("loteria__draw",S).money+=w;log("🎟️ Sorteio: número "+n+". "+(w?"Você ganhou "+M(w)+"!":"Sem prêmio desta vez."));L.h.unshift(n+(w?" · "+M(w):""));L.h.length=Math.min(L.h.length,5);L.t=[]}
-const TM=["Torvix","Velzun","Kervan","Orvex","Nimbro","Zantor","Ravixo","Veldar"];
+const TM=["Onça","Arara","Guará","Jacaré","Tatu","Capivara","Tucano","Quati"];
 const HN=[["Coelho",10,.8,150,300,0,15],["Pato",10,.72,200,400,0,15],["Veado",18,.6,600,1200,5,30],["Javali",25,.5,1200,2400,15,40],["Urso",35,.35,4000,8000,35,50]];
 function sched(){const t=[0,1,2,3,4,5,6,7],X=[];for(let r=0;r<7;r++){const m=[];for(let i=0;i<4;i++){const a=t[i],b=t[7-i];m.push(r%2?[b,a]:[a,b])}X.push(m);t.splice(1,0,t.pop())}return X}
 function fcnew(se,h){S.fc={s:se||1,r:0,d:0,sc:sched(),tb:TM.map(()=>[0,0,0,0,0,0,0]),st:TM.map(()=>ri(50,90)),bets:[],last:[],h:h||[]}}
 const FN=["Rafael","Caio","Davi","Lucas","Enzo","Pedro","Bruno","Gabriel","Mateus","João","André","Thiago","Felipe","Vitor","Igor","Samuel","Nicolas","Leonardo","Arthur","Heitor","Marcos","Daniel","Renan","Eduardo","Gustavo","Rodrigo","Diego","Murilo","Henrique","Otávio"],LN=["Lima","Martins","Souza","Ferreira","Costa","Alves","Rocha","Nunes","Ribeiro","Victor","Melo","Santos","Barros","Carvalho","Mendes","Dias","Freitas","Ramos","Gomes","Oliveira","Vieira","Castro","Silva","Lopes","Pereira","Araújo","Cardoso","Moreira","Teixeira","Monteiro"];
 const POS=["GOL","ZAG","LAT","VOL","MEI","ATA"];
-const CLUBS=["Torvix","Velzun","Kervan","Orvex","Nimbro","Zantor","Ravixo","Veldar","Drevan","Noxira","Lumvex","Vortan","Altrix","Zerion","Morvex","Bravon","Silvok","Nexaro","Dazur","Solvix"];
+const CLUBS=["Onça","Arara","Guará","Jacaré","Tatu","Capivara","Tucano","Quati","Ema","Sucuri","Mico","Jiboia","Anta","Bugio","Ariranha","Harpia","Paca","Cutia","Seriema","Boto"];
 const WC_NATIONS=["Brasil","Argentina","França","Alemanha","Espanha","Portugal","Inglaterra","Itália","Uruguai","Holanda","Croácia","Japão","México","Estados Unidos","Marrocos","Senegal"];
 const WC_FEE=250000,WC_ROUNDS=["Oitavas de final","Quartas de final","Semifinal","Final"],WC_PZ=[60000,150000,350000,1500000],WC_RUN=400000,WC_R=[[60,78],[66,84],[72,90],[78,94]];
 function wcPhase(day=S.day){return (day-1)%10}
@@ -8347,7 +8347,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||V==="ini"||uiModalO
    Cada partida jogada vira um registro pequeno em S.football.matches (times, placar, forças, semente).
    Os lances (gols, chances, cartões, escanteios, posse) e o movimento dos 22 jogadores são gerados
    a partir da semente, sempre iguais para a mesma partida e sempre batendo com o placar oficial. */
-const FB_COLORS={"Torvix":["#6442a8","#f1cf77"],"Velzun":["#c06b32","#16344f"],"Kervan":["#277b88","#f4e4b4"],"Orvex":["#40516e","#e5aa6e"],"Nimbro":["#8e5c84","#e2e9c1"],"Zantor":["#ae733e","#dcecf4"],"Ravixo":["#3c5179","#f3a5bd"],"Veldar":["#605d83","#f0bb72"],"Drevan":["#527d5c","#eacba2"],"Noxira":["#462d6e","#c9e8df"],"Lumvex":["#267582","#f2b54f"],"Vortan":["#a95d5c","#f2dfbd"],"Altrix":["#a57b3e","#283758"],"Zerion":["#3b6980","#e5c7fa"],"Morvex":["#745f45","#d6ecc0"],"Bravon":["#556292","#f8dea4"],"Silvok":["#687db0","#2d223d"],"Nexaro":["#92729c","#152f46"],"Dazur":["#2c7464","#e9c0b8"],"Solvix":["#8765aa","#f3e3b0"],"Cavren":["#a87953","#21334c"],"Vireon":["#507f9a","#d7e7b3"],"Tarvix":["#775b7d","#f4c18e"],"Eldron":["#3b716d","#edd2bd"],"Nevora":["#ac7f42","#4b294e"],"Auvex":["#6355a1","#e3d0b6"],"Corvyn":["#4e7391","#f5c4a4"],"Rulven":["#815872","#e2db9d"],"Jorvix":["#bb8e51","#304c62"],"Tavren":["#47656f","#eabbd8"],"Fenvor":["#8b644a","#bce2e8"],"Kaldor":["#7162a1","#f1bd91"],"Odrin":["#926a9a","#e9e3aa"],"Velmox":["#40817e","#f1d7cc"],"Zavren":["#aa7356","#382b68"]};
+const FB_COLORS={"Onça":["#6442a8","#f1cf77"],"Arara":["#c06b32","#16344f"],"Guará":["#277b88","#f4e4b4"],"Jacaré":["#40516e","#e5aa6e"],"Tatu":["#8e5c84","#e2e9c1"],"Capivara":["#ae733e","#dcecf4"],"Tucano":["#3c5179","#f3a5bd"],"Quati":["#605d83","#f0bb72"],"Ema":["#527d5c","#eacba2"],"Sucuri":["#462d6e","#c9e8df"],"Mico":["#267582","#f2b54f"],"Jiboia":["#a95d5c","#f2dfbd"],"Anta":["#a57b3e","#283758"],"Bugio":["#3b6980","#e5c7fa"],"Ariranha":["#745f45","#d6ecc0"],"Harpia":["#556292","#f8dea4"],"Paca":["#687db0","#2d223d"],"Cutia":["#92729c","#152f46"],"Seriema":["#2c7464","#e9c0b8"],"Boto":["#8765aa","#f3e3b0"],"Sagui":["#a87953","#21334c"],"Maritaca":["#507f9a","#d7e7b3"],"Irara":["#775b7d","#f4c18e"],"Coruja":["#3b716d","#edd2bd"],"Gralha":["#ac7f42","#4b294e"],"Curió":["#6355a1","#e3d0b6"],"Jandaia":["#4e7391","#f5c4a4"],"Uirapuru":["#815872","#e2db9d"],"Cervo":["#bb8e51","#304c62"],"Gavião":["#47656f","#eabbd8"],"Falcão":["#8b644a","#bce2e8"],"Canário":["#7162a1","#f1bd91"],"Saíra":["#926a9a","#e9e3aa"],"Lambari":["#40817e","#f1d7cc"],"Jaú":["#aa7356","#382b68"]};
 const FB_NUM=[1,3,4,2,6,5,8,10,7,9,11];
 const FB_BASE=[[.045,.5],[.17,.37],[.17,.63],[.21,.13],[.21,.87],[.3,.5],[.37,.29],[.37,.71],[.46,.19],[.49,.5],[.46,.81]];
 const FB_SCORE_W=[0,1,1,1,1,2,4,4,7,8,7];
@@ -15065,7 +15065,7 @@ l37Sane(S);
 A.l21Load=async function(i){i=+i;const raw=localStorage.getItem(l21Key(i));if(!raw)return toast("Esse espaço está vazio.");let o,n;try{o=JSON.parse(raw);n=fix(l37Sane(JSON.parse(o.st)))}catch(e){cd3Err(e,"l21Load");return toast("⚠️ Esse save está danificado. Tente outro espaço ou o Backup por código.")}
  if(!await uiConfirm(`Carregar ${i?"o Save "+i:"o Save rápido"} (dia ${o.day}, nível ${o.lv}, ${M(o.money)})? O progresso atual que não foi salvo será perdido.`))return;
  l37Apply(n)};
-function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=252;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
+function l37Apply(n,cloudMeta=null){if(cloudMeta)l224Clear(n);if(l215Old(n)&&!cloudMeta)return toast("⚠️ Este save foi alterado por uma versão antiga do jogo e não pode ser carregado.");try{const cur=localStorage[K];if(cur)localStorage.setItem("crims3_prev_"+CD3_SLOT,cur);n.last=Date.now();n.l215s=n.last;n.l214ver=253;localStorage[K]=JSON.stringify(n);try{localStorage.setItem(L215_OK,localStorage[K])}catch(e){}}catch(e){cd3Err(e,"gravar");return toast("⚠️ Sem espaço no navegador. A cópia anterior foi preservada.")}window.CD3_L223_QUARANTINE=false;window.CD3_L223_RECOVERED=false;try{localStorage.removeItem("crims3_l223_review_"+CD3_SLOT)}catch(e){}window.CD3_NOSAVE=false;S=l224Wrap(n);if(cloudMeta){l43Set(L43_MK,cloudMeta);L43.paused=0;L43.last=""}cd3Reload();return true}
 l8Load=function(v){let n;try{n=l37Sane(v.stk?fix(v):fromOld(v))}catch(e){cd3Err(e,"l8Load");return toast("⚠️ Esse backup está danificado.")}l37Apply(n)};
 A.l37Prev=async function(){const raw=localStorage.getItem("crims3_prev_"+CD3_SLOT);if(!raw)return toast("Não há jogo anterior guardado.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Voltar para o jogo que estava aberto antes do último carregamento (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
 A.l37Bk=async function(){const raw=localStorage.getItem("crims3_bk_"+CD3_SLOT);if(!raw)return toast("Ainda não há cópia automática.");let n;try{n=fix(l37Sane(JSON.parse(raw)))}catch(e){return toast("Cópia danificada.")}if(!await uiConfirm("Carregar a cópia automática (dia "+n.day+", nível "+n.lv+")?"))return;l37Apply(n)};
@@ -16495,7 +16495,7 @@ VW.esp=function(){const P=L40().sp;
    O jogo continua 100% offline: grava no aparelho como sempre e, com conta, manda o save para a nuvem quando mudou.
    Abrir uma versão nova do jogo e entrar na conta traz o save de volta, sem backup manual. ===== */
 /* PRIVACIDADE (Lote 188): Supabase Auth/sync é intencional (conta, save na nuvem, ranking). Só chave publishable no cliente — nunca service_role. Tokens ficam no localStorage do aparelho; erros de nuvem são redactados. Sem Google Fonts / sem senha admin padrão. */
-const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v252";
+const L43_URL="https://lvbenlctouzsntfrzquc.supabase.co",L43_KEY="sb_publishable_7OiRhDVVWYXOBuVgacAvMQ_7zoAFZdz",L43_VER="v253";
 const L43_SK="crims3_cloud_sess",L43_MK="crims3_cloud_meta_"+CD3_SLOT;
 const L43={st:"off",msg:"",busy:0,last:"",paused:0,lastTry:0,asked:0};
 function l43Get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -16536,7 +16536,7 @@ async function l43Tok(){const s=l43Sess();if(!s)return null;if(Date.now()<s.exp)
   if(!same())return null;if(!j?.access_token||j.user?.id!==s.uid)throw new Error("Resposta de sessão inválida.");return l43Keep(j)}
  catch(e){if(same()&&(e.st===400||e.st===401)){l43Set(L43_SK,null);L43.st="off";L43.msg="A sessão expirou. Entre de novo.";}throw e}
  finally{if(L207_refresh===task)L207_refresh=null}})();return task.promise}
-function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=252;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
+function l43Json(){if(window.CD3_L223_QUARANTINE)throw new Error("CD3_LOCAL_REVIEW: recupere um save íntegro antes de enviar.");S.l214ver=253;L82();l214SeparateTreasury();if(typeof l231Settle==="function")l231Settle();l224Seal(S);save();return JSON.stringify(S)}
 function l43Strip(j){try{const o=JSON.parse(j);delete o.last;delete o.l215s;delete o.l223base;delete o.l224local;delete o.l224journal;return JSON.stringify(o)}catch(e){return j}}
 async function l43Remote(s,cols){const r=await l43Fetch("/rest/v1/saves?select="+(cols||"day,lv,money,updated_at")+"&slot=eq."+CD3_SLOT,{tok:s.at});return r&&r[0]||null}
 async function l43Up(force){if(window.CD3_L223_RECOVERED){L43.paused=1;L43.st="conf";L43.msg="Cópia local recuperada. Escolha o save em Sistema.";return false}if(window.CD3_L223_QUARANTINE){L43.paused=1;L43.msg="Save local em revisão. Carregue uma cópia íntegra.";return false}if(L43.busy)return false;L43.busy=1;
@@ -39431,14 +39431,14 @@ A.l245OfficeNew=async()=>{if(await uiConfirm("Abrir escritório oficial por R$ 3
 A.l245OfficeDay=async()=>{const o=await l245Run("l245_office_day");if(o)toast("Renda do escritório: "+M(o.net))};
 l245Bind("l40ExGo",A.l245ExamStart);l245Bind("l40EscNew",A.l245OfficeNew);
 function l245Panel(section){
- if(!l245Online())return "";l245Context();
+ if(section==="fut"||!l245Online())return "";l245Context();
  if(!L245.loading&&Date.now()-L245.stamp>20000)l245Refresh().then(()=>{try{R(1)}catch(e){}});
  const q=L245.q,refresh=B("Atualizar","l245Refresh","","s2",L245.loading);
  let h="",title="Operações oficiais";
  if(!q)return C("🛡️ "+title,'<p class="rpg-hint">'+esc(L245.error||"Consultando estado oficial…")+'</p>'+refresh);
  const busy=L243.busy||L43.busy;
- if(section==="fut"||section==="race"){
-  title=section==="race"?"🏁 Campeonato oficial":"⚽ Competições oficiais";
+ if(section==="race"){
+  title="🏁 Campeonato oficial";
   h='<p class="rpg-hint">Taxas, placares e prêmios calculados pelo servidor. Partida local segue as regras clássicas; esta modalidade oficial é separada.</p>';
   for(const [k,[name,fee]] of Object.entries(L245_TOURS)){
    if((k==="race")!==(section==="race"))continue;
@@ -39468,7 +39468,7 @@ function l245Panel(section){
  }else h='<p class="rpg-hint">Mecânicas locais são permitidas; estas são operações oficiais opcionais. Abra as abas Futebol, Corridas, Delegacia ou OAB para as modalidades oficiais. Operações locais são registradas sem comprovação de resultado.</p>';
  return C(title,h+'<div class="l7-row">'+refresh+'</div>')
 }
-for(const [k,section] of [["fut","fut"],["rc","race"],["gar","race"],["del","pol"],["sys","stage"]]){
+for(const [k,section] of [["rc","race"],["gar","race"],["del","pol"],["sys","stage"]]){
  const old=VW[k];if(typeof old==="function")VW[k]=function(){return l245Panel(section)+old.apply(this,arguments)}
 }
 {const old=VW.oab;VW.oab=function(){return l245Online()?l245Panel("exam"):old.apply(this,arguments)}}
@@ -39737,7 +39737,7 @@ l234WouldReject=function(o){
  }
  return old.apply(this,arguments)
 }}
-l246Card=function(){return l43Sess()?C("Economia compatível · v252","<p>As mecânicas locais voltaram a funcionar. Seus saves, histórico e operações oficiais continuam na nuvem. Ganhos locais são registrados, mas a origem não é comprovada pelo servidor.</p><p>Operações entre jogadores e instrumentos do banco permanecem no servidor.</p>"):""};
+l246Card=function(){return l43Sess()?C("Economia compatível · v253","<p>As mecânicas locais voltaram a funcionar. Seus saves, histórico e operações oficiais continuam na nuvem. Ganhos locais são registrados, mas a origem não é comprovada pelo servidor.</p><p>Operações entre jogadores e instrumentos do banco permanecem no servidor.</p>"):""};
 l233Legacy=function(){return '<div class="card l233-legacy"><b>Jogabilidade clássica</b><small>O patrimônio local voltou a ter suas funções; operações oficiais são independentes.</small></div>'};
 try{L81_LOG.unshift(["Lote 247","31/12/2026","Compatibilidade de lançamento","Hospital e CCoin, compras, mapa, profissões, minigames, futebol, corridas, negócios e indústria: regras locais restauradas. Nuvem, extrato, autenticação e operações oficiais preservados. Ganhos locais não são provas de resultado."])}catch(e){}
 
@@ -39759,6 +39759,7 @@ try{L81_LOG.unshift(["Lote 249","31/12/2026","Revenda fixa de imóveis VIP","Boa
   const v=Number(original.apply(this,arguments));
   return Number.isFinite(v)?Math.min(200,Math.max(1,Math.round(v))):1;
 }}
+try{L81_LOG.unshift(["Lote 253","02/01/2027","Futebol · fauna brasileira","35 clubes de IA com nomes de animais da fauna brasileira. Retirado o painel Competições Oficiais do futebol; Liga Nacional e copas clássicas preservadas."])}catch(e){}
 try{L81_LOG.unshift(["Lote 252","02/01/2027","Futebol · clubes fictícios","Clubes de IA com nomes curtos e novos uniformes. Liga, amistosos e copas mantêm placares, força e clubes dos jogadores."])}catch(e){}
 try{L81_LOG.unshift(["Lote 251","02/01/2027","Futebol · força unificada","A Liga Nacional usa a mesma força publicada pelo clube, incluindo escalação, características, estádio e equipe técnica. Removida a fórmula antiga de 60 pontos e o teto isolado de 120. Classificação, partidas e prêmios anteriores preservados."])}catch(e){}
 </script>
